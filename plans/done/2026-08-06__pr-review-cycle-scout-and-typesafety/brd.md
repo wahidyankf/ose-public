@@ -56,12 +56,12 @@ repo is not evidence for another.
   stale measurement — its Phase 2 sweep expects to find 5, not 6.
 
 - **No cycle-number field exists today, in any of the four repos**: `grep -A8 "^## Consolidated
-Review Header" .claude/agents/pr-review-synthesis-maker.md | grep -c "\*\*Cycle\*\*"` (scoped to the
+  Review Header" .claude/agents/pr-review-synthesis-maker.md | grep -c "\*\*Cycle\*\*"` (scoped to the
   header's own block, not the whole file) returns `0` in each repo — the five existing header fields
   (Risk tier, Specialists fanned out, Security-sensitive-path override, Diff coverage, Prior-cycle
   human dismissals) are identical across all four; none names the cycle.
 - **No type-soundness discipline exists today, in any of the four repos**: `grep -ci
-"type.soundness\|type.safety" repo-governance/development/quality/pr-review-disciplines.md` returns
+  "type.soundness\|type.safety" repo-governance/development/quality/pr-review-disciplines.md` returns
   `0` in the discipline table itself, in every repo.
 - **`AGENTS.md` PR Review Cycle wording diverges structurally, not just numerically** — this is the
   most consequential baseline finding for this plan's per-repo edit design:

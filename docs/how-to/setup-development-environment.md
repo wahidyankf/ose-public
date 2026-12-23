@@ -8,7 +8,7 @@ tags:
   - setup
   - development
   - podman
-  - volta
+  - mise
 created: 2026-04-04
 ---
 
@@ -23,8 +23,8 @@ tests relevant to the project you are changing.
 
 ## Overview
 
-The monorepo contains projects in TypeScript, F#, and Python, plus course-example content in
-several more languages under `apps/ayokoding-web/content/` (C#, Java, Go, Rust, Elixir, Dart, Lua,
+The monorepo contains projects in TypeScript, Python, Go, and Elixir, plus course-example content in
+several languages under `apps/ayokoding-web/content/` (C#, Java, Go, Rust, Elixir, Dart, Lua,
 C, shell, and OpenTofu among them). Each language has its own runtime, but they all share the same Nx
 build system and git hooks. Repository tooling is not an in-tree project: `./rhino` and `./hippo`
 are wrappers that install and verify independently released executables pinned in `rhino.lock`
@@ -33,18 +33,17 @@ and `hippo.lock`.
 **Three setup paths**. These name what _you_ install by hand.
 
 - **Minimal** — Node.js + rootless Podman + jq. Covers git hooks for TypeScript and Markdown changes,
-  TypeScript projects, and basic end-to-end (E2E) tests. `npm run doctor` (the read-only
+  TypeScript projects, and basic end-to-end (E2E) tests. `pnpm run doctor` (the read-only
   `./rhino toolchain validate`) probes every toolchain `repo-config.yml` declares, so on this path
   it reports the ones you skipped; that is expected. A commit that stages a file whose formatter
-  you skipped (an `.fs`, `.py`, or `.sh` file, say) fails the pre-commit `format-staged` gate.
-- **Full** — Every toolchain declared under `toolchains` in `repo-config.yml`, so `npm run doctor`
-  reports no findings. Required for the .NET projects (the F# `fsharp-env-loader` library),
-  OpenAPI code generation (needs a Java runtime), and course content in other languages. The
+  you skipped (a `.py` or `.sh` file, say) fails the pre-commit `format-staged` gate.
+- **Full** — Every toolchain declared under `toolchains` in `repo-config.yml`, so `pnpm run doctor`
+  reports no findings. Required for OpenAPI code generation (which needs a Java runtime) and the other declared toolchains. The
   [tool inventory](../../repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
   lists each toolchain and where to install it.
-- **Automated** — When the read-only `npm run doctor` reports a missing or drifted toolchain, run
+- **Automated** — When the read-only `pnpm run doctor` reports a missing or drifted toolchain, run
   `./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`
-  and then `npm run doctor` again. It runs only the provision vectors `repo-config.yml` entries
+  and then `pnpm run doctor` again. It runs only the provision vectors `repo-config.yml` entries
   declare; an entry without one is installed through the tool inventory. Doctor accepts no
   arguments; the retired `--fix` and `--dry-run` forms exit 2.
 
@@ -69,21 +68,22 @@ If you only work on TypeScript projects, this is all you need:
 brew install jq
 # Podman: install and start a rootless Podman Machine; see Step 2 for the exact commands
 
-# 3. Install Volta (Node.js version manager)
-curl https://get.volta.sh | bash
-source ~/.zshrc   # or source ~/.bashrc on Ubuntu
+# 3. Install mise 2026.12.6 from its official release and verify the published checksum
+# Activate mise in your shell as described in Step 3
 
 # 4. Clone and bootstrap
 git clone https://github.com/wahidyankf/ose-public.git
 cd ose-public
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install # Installs deps + git hooks
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec playwright -- install # Installs test browsers
+mise trust
+mise install node pnpm
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile # Installs deps + git hooks
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install # Installs test browsers
 
 # 5. Verify
-npm run doctor
+pnpm run doctor
 ```
 
-Doctor lists any declared toolchain this minimal path skipped; `git`, `volta`, `node`, `npm`,
+Doctor lists any declared toolchain this minimal path skipped; `git`, `mise`, `node`, `pnpm`,
 `podman`, `jq`, `bash`, and `curl` must not be among them. Then you are ready. To run the push hook's
 registry gates and see their output, use `./rhino gate run --surface pre-push`, which screens the push
 for public safety first.
@@ -173,55 +173,26 @@ brew install jq
 sudo apt-get install -y jq
 ```
 
-### Step 3: Node.js via Volta
+### Step 3: Node.js and pnpm via mise
 
-[Volta](https://volta.sh/) pins Node.js and npm versions per-project. The pinned versions
-live in `package.json` under `volta.node` and `volta.npm`.
+Install mise 2026.12.6 from the official release for your platform, verify its published checksum,
+and activate mise in your shell. The exact runtime and package-manager pins live in `.mise.toml`.
 
-```bash
-curl https://get.volta.sh | bash
-source ~/.zshrc   # or source ~/.bashrc
-```
-
-After installation, entering the repo directory auto-installs the correct versions:
+From the cloned repository, review that manifest and run:
 
 ```bash
-cd ose-public
-node --version   # Expected: the `volta.node` value in package.json, prefixed with `v`
-npm --version    # Expected: the `volta.npm` value in package.json
+mise trust
+mise install node pnpm
+mise exec -- node --version   # v24.24.0
+mise exec -- pnpm --version   # 12.29.0
 ```
 
-If the versions don't match, force install by reading the pin rather than copying a version
-from this page:
+Follow [Phase 3](../../repo-governance/workflows/maintenance/development-environment-setup/006-phase-3-nodejs-ecosystem.md)
+for the pinned installation requirements.
 
-```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- \
-  volta install node@$(node -p "require('./package.json').volta.node")
-./hippo run --class transactional --resource-tier standard --disk-path . -- \
-  volta install npm@$(node -p "require('./package.json').volta.npm")
-```
-
-### Step 4: .NET SDK
-
-Required for the F# projects (the `fsharp-env-loader` library, which targets .NET 10 —
-`TargetFramework: net10.0` in `libs/fsharp-env-loader/fsharp-env-loader.fsproj`).
-Doctor proves only that `dotnet --version` runs, so install that major
-version. The pre-commit formatter also needs the `fantomas` and `csharpier` global tools at the
-versions `.config/dotnet-tools.json` pins — see
-[Phase 9](../../repo-governance/workflows/maintenance/development-environment-setup/011-phase-9-dotnet-ecosystem.md).
-
-```bash
-# macOS
-brew install dotnet
-
-# Linux — follow https://dotnet.microsoft.com/download
-
-dotnet --version
-```
-
-**Editing AyoKoding's Rust course content?** Install Rust separately — no app or lib needs it;
-the pre-commit `rustfmt` step over `.rs` files under `apps/ayokoding-web/content/` does, and
-doctor reports `rustfmt` when it is missing:
+Install Rust separately for the full toolchain setup. No active app or library currently needs it.
+The staged formatter still supports operational `.rs` files, and doctor reports `rustfmt` when it is missing.
+AyoKoding course files are excluded from the staged formatter.
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -229,25 +200,35 @@ source "$HOME/.cargo/env"
 rustc --version
 ```
 
-### Step 5: Clone and Bootstrap
+### Step 4: Clone and Bootstrap
 
 ```bash
 git clone https://github.com/wahidyankf/ose-public.git
 cd ose-public
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+mise trust
+mise install node pnpm
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
-The root bootstrap verifies the release pin and cached executable identity before `npm install`
+The root bootstrap verifies the release pin and cached executable identity before `pnpm install --frozen-lockfile`
 does three things:
 
-1. Installs all npm dependencies
-2. Runs `npm run doctor` automatically (postinstall script) to verify your toolchain — but discards
+1. Installs the locked pnpm workspace dependencies
+2. Runs `pnpm run doctor` automatically (postinstall script) to verify your toolchain — but discards
    its exit code, so a failed or skipped check never stops the install
 3. Sets up Husky git hooks (pre-commit, commit-msg, pre-push)
 
+### BEAM toolchain on the full setup path
+
+OSE Web uses Erlang/OTP 29.2 and Elixir 1.20.5 with Hex 2.8.0 and Rebar 3.28.1.
+The CI action uses the checksum-verified source bootstrap for Hex and Rebar, including the patched
+`ssl_verify_fun` 1.1.8 dependency. Follow the managed runtime setup and verification in
+[Phase 8](../../repo-governance/workflows/maintenance/development-environment-setup/010-phase-8-elixir-erlang-ecosystem.md).
+Run the full toolchain doctor after the BEAM runtime and Mix tools are available from a fresh shell.
+
 ### Coding-agent adapters and local files
 
-Agent adapters (the files each coding agent reads under its own `agents/` folder) are not committed. `npm install`
+Agent adapters (the files each coding agent reads under its own `agents/` folder) are not committed. `pnpm install --frozen-lockfile`
 generates them, and so do a merge, a branch checkout, and a session start in a harness that supports it. To run it by
 hand:
 
@@ -324,17 +305,17 @@ means HIPPO started nothing, and requires configuration or reservation replannin
 change workload class to gain admission, or delete state whose owner may still be live. See
 [Resource-Aware Development](../../repo-governance/development/practice/resource-aware-development.md).
 
-### Step 6: Keep local environment data out of onboarding
+### Step 5: Keep local environment data out of onboarding
 
 Do not restore, copy, or commit a real `.env` file as part of a first checkout. The public
 onboarding path does not require private environment values. When an application eventually needs
 configuration, read its README and its tracked `.env.example` only; keep real values local and
 uncommitted.
 
-### Step 7: Install Playwright Browsers
+### Step 6: Install Playwright Browsers
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec playwright -- install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install
 ```
 
 This downloads Chromium, Firefox, and WebKit (~500 MB total). Required for all `*-e2e`
@@ -343,7 +324,7 @@ projects.
 On Linux, also install system dependencies:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec playwright -- install-deps
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
 ```
 
 ## Verification
@@ -351,7 +332,7 @@ On Linux, also install system dependencies:
 ### Check all tools
 
 ```bash
-npm run doctor
+pnpm run doctor
 ```
 
 Expected output: `checked <n> declared toolchains, no findings`. Each finding names a toolchain
@@ -385,7 +366,7 @@ copying a set from this page:
 
 ```bash
 # Run a library's non-networked local-resource suite
-npm exec nx -- run fsharp-env-loader:test:integration
+pnpm exec nx run ts-env-loader:test:integration
 ```
 
 If this passes, the app's isolated filesystem and process-environment boundaries work correctly.
@@ -399,7 +380,7 @@ them through the app's E2E stack instead of `test:integration`.
 Doctor prints one line per finding, `[toolchain-validate] <id>: unavailable` or `probe-failed`.
 It reports presence only, not versions. Install the tool through the phase the
 [tool inventory](../../repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
-names, then run `npm run doctor` again.
+names, then run `pnpm run doctor` again.
 
 ### Pre-push hook times out
 
@@ -412,27 +393,17 @@ composes types/lint, `test:unit`, and the static `test:behaviour:coverage` per p
 `compat:min-version`. On a cold cache this takes a while. Warm them before opening the pull request:
 
 ```bash
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- \
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx \
   affected -t test:quick,compat:min-version
 ```
 
 Subsequent runs reuse cached results and complete in seconds.
 
-### Volta not switching Node.js version
+### mise not selecting the pinned tool versions
 
-Ensure Volta's shims are first in your PATH:
-
-```bash
-echo $PATH | tr ':' '\n' | head -5
-# ~/.volta/bin should appear before /usr/local/bin
-```
-
-If not, add to your shell profile:
-
-```bash
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
-```
+Run `mise exec -- node --version` and `mise exec -- pnpm --version` from the checkout root.
+If they differ from `.mise.toml`, review and trust the manifest, then run `mise install node pnpm`.
+Activate mise in your shell to use those tools directly.
 
 ### Podman reports a rootful or unreachable engine
 
@@ -466,25 +437,24 @@ lsof -i :5434
 Re-install browsers:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec playwright -- install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install
 ```
 
 On Linux, also run:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec playwright -- install-deps
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
 ```
 
 ## Version Reference
 
-Versions are pinned in these config files. `npm run doctor` checks only that each declared tool
+Versions are pinned in these config files. `pnpm run doctor` checks only that each declared tool
 runs; the version manager or project build enforces the pin:
 
 | Tool           | Version Source                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js        | `package.json` → `volta.node`                                                                                                         |
-| npm            | `package.json` → `volta.npm`                                                                                                          |
-| .NET           | `libs/fsharp-env-loader/fsharp-env-loader.fsproj` → `TargetFramework`                                                                 |
+| Node.js        | `.mise.toml` → `tools.node`                                                                                                           |
+| pnpm           | `.mise.toml` → `tools.pnpm`                                                                                                           |
 | Go             | `.github/actions/setup-go` → `go-version` input                                                                                       |
 | podman-compose | `pipx install podman-compose==1.6.0` (Step 2)                                                                                         |
 | Podman, jq     | Podman: the reviewed package pin in `.github/actions/setup-podman/action.yml` (Step 2; macOS has no pin); jq: any (no pinned version) |
@@ -497,6 +467,6 @@ Never hardcode version numbers in scripts — always read from these source-of-t
   Granular workflow with phases and success criteria. Its `scope: minimal` parameter selects
   which phases you run; the checker has no scope and always inspects every declared toolchain
 - [Reproducible Environments](../../repo-governance/development/workflow/reproducible-environments.md) —
-  Volta, npm, Podman reproducibility practices
+  mise, pnpm, Podman reproducibility practices
 - [Code Quality Convention](../../repo-governance/development/quality/code.md) — Git hooks and
   automated formatting

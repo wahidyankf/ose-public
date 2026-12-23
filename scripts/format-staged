@@ -4,13 +4,12 @@
 # owns language-specific formatter selection and never queries Git.
 set -euo pipefail
 
-prettier_paths=()
+oxfmt_paths=()
+sql_paths=()
 rust_paths=()
-fsharp_paths=()
 python_paths=()
 go_paths=()
 elixir_paths=()
-csharp_paths=()
 dart_paths=()
 shell_paths=()
 tofu_paths=()
@@ -18,103 +17,57 @@ lua_paths=()
 c_paths=()
 build_paths=()
 snapshot_root=$(pwd -P)
-
-# A global Fantomas app host cannot inherit the .NET runtime location from the
-# `dotnet` launcher. Discover the installed runtime only when an F# path needs
-# it, so Husky works on Homebrew and other layouts without a machine path.
-prepare_fantomas_runtime() {
-  local runtime_path dotnet_root
-  [[ -n "${DOTNET_ROOT:-}" ]] && return 0
-
-  runtime_path=$(dotnet --list-runtimes | awk '/^Microsoft\.NETCore\.App / { print $NF; exit }') || {
-    printf 'format-staged: cannot inspect the installed .NET runtime\n' >&2
-    return 1
-  }
-  runtime_path=${runtime_path#\[}
-  runtime_path=${runtime_path%\]}
-  dotnet_root=${runtime_path%/shared/Microsoft.NETCore.App}
-  if [[ "$dotnet_root" == "$runtime_path" || ! -x "$dotnet_root/dotnet" ]]; then
-    printf 'format-staged: cannot locate the installed .NET runtime\n' >&2
-    return 1
-  fi
-  export DOTNET_ROOT="$dotnet_root"
-}
+# The snapshot is an index copy of this repository, so its own .mise.toml is the reviewed toolchain pin. Trust that one
+# path so the mise node shim resolves inside the snapshot; mise keeps its default trust rules for every other path.
+export MISE_TRUSTED_CONFIG_PATHS="$snapshot_root${MISE_TRUSTED_CONFIG_PATHS:+:$MISE_TRUSTED_CONFIG_PATHS}"
 
 for path in "$@"; do
-  # Deleted paths are intentional in an index snapshot and have no bytes to format.
-  [[ -f "$path" ]] || continue
+	# Deleted paths are intentional in an index snapshot and have no bytes to format.
+	[[ -f "$path" ]] || continue
 
-  case "$path" in
-    # Course example sources are the programs the lessons mirror byte for byte, so the corpus keeps
-    # every non-Markdown file under its content tree as authored; only lesson Markdown is formatted.
-    # Two legacy lessons carry trailing spaces inside their fences, which prettier would strip; the corpus
-    # move must keep their bytes, so they are exempt by exact path. Remove this exemption when those
-    # spaces are fixed in the lessons.
-    apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ai-powered-apps/by-example/advanced.md | \
-      apps/ayokoding-web/content/en/learn/legacy/software-engineering/platforms/web/tools/ai-powered-apps/by-example/intermediate.md) ;;
-    apps/ayokoding-web/content/*.md) prettier_paths+=("$path") ;;
-    apps/ayokoding-web/content/*) ;;
-    *.md | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.json | *.yml | *.yaml | *.css | *.scss | *.html | *.sql | *.java)
-      prettier_paths+=("$path")
-      ;;
-    *.rs) rust_paths+=("$path") ;;
-    *.fs) fsharp_paths+=("$path") ;;
-    *.py) python_paths+=("$path") ;;
-    *.go) go_paths+=("$path") ;;
-    *.ex | *.exs) elixir_paths+=("$path") ;;
-    *.cs) csharp_paths+=("$path") ;;
-    *.dart) dart_paths+=("$path") ;;
-    *.sh) shell_paths+=("$path") ;;
-    *.tf) tofu_paths+=("$path") ;;
-    *.lua) lua_paths+=("$path") ;;
-    *.c | *.h) c_paths+=("$path") ;;
-    BUILD | BUILD.bazel | *.bzl) build_paths+=("$path") ;;
-  esac
+	case "$path" in
+	# Teaching code under course content remains byte-identical; the course prose is formatted.
+	apps/ayokoding-web/content/*/code/*) ;;
+	# Course content outside code is prose: only its Markdown is formatted, and every other file stays as authored.
+	apps/ayokoding-web/content/*)
+		if [[ "$path" == *.md || "$path" == *.mdx ]]; then
+			oxfmt_paths+=("$path")
+		fi
+		;;
+	*.md | *.mdx | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.json | *.jsonc | *.json5 | *.json.example | *.yml | *.yaml | *.toml | *.css | *.scss | *.less | *.html | *.vue | *.svelte | *.astro | *.graphql | *.gql)
+		oxfmt_paths+=("$path")
+		;;
+	*.sql) sql_paths+=("$path") ;;
+	*.rs) rust_paths+=("$path") ;;
+	*.py) python_paths+=("$path") ;;
+	*.go) go_paths+=("$path") ;;
+	*.ex | *.exs) elixir_paths+=("$path") ;;
+	*.dart) dart_paths+=("$path") ;;
+	*.sh) shell_paths+=("$path") ;;
+	*.tf) tofu_paths+=("$path") ;;
+	*.lua) lua_paths+=("$path") ;;
+	*.c | *.h) c_paths+=("$path") ;;
+	BUILD | BUILD.bazel | *.bzl) build_paths+=("$path") ;;
+	esac
 done
 
-if (( ${#prettier_paths[@]} > 0 )); then
-  prettier_path=$(command -v prettier)
-  prettier_bin_directory=$(CDPATH='' cd -P -- "$(dirname "$prettier_path")" && pwd)
-  node_modules_directory=$(CDPATH='' cd -P -- "$prettier_bin_directory/.." && pwd)
-  repository_root=$(CDPATH='' cd -P -- "$node_modules_directory/.." && pwd)
-  prettier_config=$(mktemp "${TMPDIR:-/tmp}/ose-prettier-snapshot-config.XXXXXX")
-  /bin/mv "$prettier_config" "$prettier_config.json"
-  prettier_config="$prettier_config.json"
-  trap '/bin/rm -f -- "$prettier_config"' EXIT HUP INT TERM
-
-  node scripts/prettier-snapshot-config.mjs \
-    "$snapshot_root/.prettierrc.json" \
-    "$repository_root" \
-    "$node_modules_directory" \
-    "$snapshot_root" \
-    "$prettier_config"
-  # Lesson fences mirror their course files byte for byte, so Markdown under the course content
-  # keeps embedded formatting off while every other path formats as before.
-  lesson_paths=()
-  other_paths=()
-  for path in "${prettier_paths[@]}"; do
-    case "$path" in
-      apps/ayokoding-web/content/*.md) lesson_paths+=("$path") ;;
-      *) other_paths+=("$path") ;;
-    esac
-  done
-  (( ${#other_paths[@]} == 0 )) || prettier --config "$prettier_config" --write "${other_paths[@]}"
-  (( ${#lesson_paths[@]} == 0 )) || prettier --config "$prettier_config" --embedded-language-formatting=off --write "${lesson_paths[@]}"
+if ((${#oxfmt_paths[@]} > 0)); then
+	node "$snapshot_root/scripts/format-oxfmt.mjs" staged -- "${oxfmt_paths[@]}"
 fi
-(( ${#rust_paths[@]} == 0 )) || rustfmt --edition 2024 "${rust_paths[@]}"
-if (( ${#fsharp_paths[@]} > 0 )); then
-  prepare_fantomas_runtime
-  fantomas "${fsharp_paths[@]}"
+if ((${#sql_paths[@]} > 0)); then
+	for path in "${sql_paths[@]}"; do
+		sql-formatter --fix -- "$path"
+	done
 fi
+((${#rust_paths[@]} == 0)) || rustfmt --edition 2024 "${rust_paths[@]}"
 # --no-cache keeps ruff from writing .ruff_cache next to the snapshot: Rhino rejects a mutator that
 # touches anything outside the index paths it selected, and a formatter run needs no cache.
-(( ${#python_paths[@]} == 0 )) || ruff format --no-cache "${python_paths[@]}"
-(( ${#go_paths[@]} == 0 )) || gofmt -w "${go_paths[@]}"
-(( ${#elixir_paths[@]} == 0 )) || scripts/format-elixir.sh "${elixir_paths[@]}"
-(( ${#csharp_paths[@]} == 0 )) || csharpier format "${csharp_paths[@]}"
-(( ${#dart_paths[@]} == 0 )) || dart format "${dart_paths[@]}"
-(( ${#shell_paths[@]} == 0 )) || shfmt -w "${shell_paths[@]}"
-(( ${#tofu_paths[@]} == 0 )) || tofu fmt "${tofu_paths[@]}"
-(( ${#lua_paths[@]} == 0 )) || stylua "${lua_paths[@]}"
-(( ${#c_paths[@]} == 0 )) || clang-format -i "${c_paths[@]}"
-(( ${#build_paths[@]} == 0 )) || buildifier "${build_paths[@]}"
+((${#python_paths[@]} == 0)) || ruff format --no-cache "${python_paths[@]}"
+((${#go_paths[@]} == 0)) || gofmt -w "${go_paths[@]}"
+((${#elixir_paths[@]} == 0)) || scripts/format-elixir.sh "${elixir_paths[@]}"
+((${#dart_paths[@]} == 0)) || dart format "${dart_paths[@]}"
+((${#shell_paths[@]} == 0)) || shfmt -w "${shell_paths[@]}"
+((${#tofu_paths[@]} == 0)) || tofu fmt "${tofu_paths[@]}"
+((${#lua_paths[@]} == 0)) || stylua "${lua_paths[@]}"
+((${#c_paths[@]} == 0)) || clang-format -i "${c_paths[@]}"
+((${#build_paths[@]} == 0)) || buildifier "${build_paths[@]}"

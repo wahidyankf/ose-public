@@ -116,6 +116,17 @@
               </button>
 
               <p role="status" aria-live="polite"></p>
+              <dialog data-progress-reset-dialog aria-labelledby="progress-reset-question">
+                <form method="dialog">
+                  <p id="progress-reset-question" data-reset-question></p>
+                  <button type="submit" value="cancel" autofocus>
+                    {{if eq .Shell.Lang "id"}}Batal{{else}}Cancel{{end}}
+                  </button>
+                  <button type="submit" value="confirm">
+                    {{if eq .Shell.Lang "id"}}Atur ulang{{else}}Reset{{end}}
+                  </button>
+                </form>
+              </dialog>
             </div>
 
             <p data-progress-blocked hidden>

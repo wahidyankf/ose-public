@@ -213,7 +213,7 @@ sequenceDiagram
 2. **4-way triage** per comment: code change / doc update / question-needs-only-explanation /
    disagree-won't-fix.
 3. **Apply sensible fixes** → push to the PR branch. **Reply on each thread**: "Fixed: `<what
-changed>`" OR a rejection **with a cited justification** (convention doc, test evidence, or
+   changed>`" OR a rejection **with a cited justification** (convention doc, test evidence, or
    intended-behavior-per-PR-description) — never a bare "won't fix".
 4. **Reject-path has a higher justification bar** than the accept-path.
 5. **Escalation**: the SAME maker finding rejected across cycles (e.g., 2+ consecutive) is surfaced to
@@ -229,7 +229,7 @@ A `*-to-pr` delivery (both `worktree-to-pr` and `main-to-pr`) is **DONE** when A
 2. **Every inline comment is answered** — fix applied or reasoned-reject on each thread.
 3. **All PR quality gates are GREEN** (local + CI on the PR).
 4. **Archival-in-PR** — the plan-to-done archival (`git mv plans/in-progress/<plan>
-plans/done/YYYY-MM-DD__<plan>` + README index updates) is committed **inside** the delivering PR.
+   plans/done/YYYY-MM-DD__<plan>` + README index updates) is committed **inside** the delivering PR.
 
 The `[HUMAN]` PR **merge sits OUTSIDE the AI done-boundary**: the AI hands off a green, fully-reviewed,
 archival-included PR; the human merges whenever they choose. "Done" (for the AI) ≠ "merged".
@@ -278,7 +278,7 @@ Because the change is prose-only and delivered via PR per repo:
 ## Open Questions
 
 1. **[Unverified] Structural validator vs prose enforcement.** This plan enforces the `## Delivery
-Mode` field via agent-checker prose only. If, during authoring, a deterministic `rhino-cli`
+   Mode` field via agent-checker prose only. If, during authoring, a deterministic `rhino-cli`
    validator for the field is judged genuinely necessary (e.g., to gate on the closed enum in CI like
    the existing `gherkin-keyword-cardinality` audit), that is a **separate, larger** change (new Rust
    command + its own Gherkin behavior tree, subject to the rhino-cli byte-identity boundary). It is

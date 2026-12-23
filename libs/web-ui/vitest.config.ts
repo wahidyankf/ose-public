@@ -1,13 +1,13 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import path from "path";
+import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
   test: {
     globals: true,
     environment: "jsdom",
-    setupFiles: [path.resolve(__dirname, "vitest.setup.ts")],
+    setupFiles: [path.resolve(import.meta.dirname, "vitest.setup.ts")],
     include: ["tests/unit/**/*.test.{ts,tsx}", "tests/unit/**/*.steps.{ts,tsx}"],
     coverage: {
       provider: "v8",
@@ -19,7 +19,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@open-sharia-enterprise/web-ui-token": path.resolve(__dirname, "../web-ui-token/src"),
+      "@open-sharia-enterprise/web-ui-token": path.resolve(import.meta.dirname, "../web-ui-token/src"),
     },
   },
 });

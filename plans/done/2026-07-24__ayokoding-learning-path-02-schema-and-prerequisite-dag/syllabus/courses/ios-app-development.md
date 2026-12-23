@@ -90,7 +90,7 @@ the `swift`/`xcodebuild` CLI form where possible.
   navigation. `[Verified]`
 - **Codable & URLSession** — developer.apple.com/documentation/foundation/urlsession: `URLSession`'s
   `func data(from:) async throws -> (Data, URLResponse)` fetches asynchronously; `Codable` (`Encodable &
-Decodable`) with `JSONDecoder().decode(T.self, from: data)` maps JSON to types. `[Verified]` on
+  Decodable`) with `JSONDecoder().decode(T.self, from: data)` maps JSON to types. `[Verified]` on
   URLSession async + Codable; `[Needs Verification]` on the exact `JSONDecoder` page wording.
 - **Swift concurrency** — developer.apple.com/documentation/swift/concurrency + swift.org: `async`/`await`
   functions; SwiftUI's `.task { }` modifier runs async work tied to the view's lifetime; an `actor`
@@ -103,7 +103,7 @@ Decodable`) with `JSONDecoder().decode(T.self, from: data)` maps JSON to types. 
 - **Testing** — developer.apple.com/documentation/xctest + swift.org/documentation/testing: XCTest
   (`XCTestCase`, `XCTAssert*`) and the newer **Swift Testing** framework (`@Test` functions, `#expect(...)`
   / `#require(...)` macros) run unit tests; XCUITest drives UI tests; `xcodebuild test -scheme <S>
--destination '<sim>'` runs them from the CLI. `[Verified]` on XCTest/Swift-Testing/xcodebuild;
+  -destination '<sim>'` runs them from the CLI. `[Verified]` on XCTest/Swift-Testing/xcodebuild;
   `[Needs Verification]` on the exact XCUITest API page.
 
 ## Concepts

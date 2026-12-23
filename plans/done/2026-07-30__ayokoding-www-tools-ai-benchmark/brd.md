@@ -40,7 +40,7 @@ An engineer therefore has no single place to see the trade-off that actually dri
   `docs/reference/ai-model-benchmarks.md` `[Repo-grounded]` for its own agent model-selection
   governance. That doc is currently stale — refreshed 2026-07-05, it asserts Claude Opus 5 does not
   exist, while Opus 5 shipped 2026-07-24 `[Web-cited — Claude Code model-config docs, accessed
-2026-07-28]`. Maintaining a second, public copy of the same data in parallel would double the
+  2026-07-28]`. Maintaining a second, public copy of the same data in parallel would double the
   staleness surface. Deriving the governance doc from the page's dataset removes a duplication the
   repo's own `repo-rules-checker` would otherwise flag.
 

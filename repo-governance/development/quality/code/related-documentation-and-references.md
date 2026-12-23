@@ -18,6 +18,6 @@ when_to_use: "Use for a related convention or reference."
 
 ## References
 
-- [Prettier Documentation](https://prettier.io/docs/en/)
+- [oxfmt Documentation](https://oxc.rs/docs/guide/usage/formatter.html)
 - [Husky Documentation](https://typicode.github.io/husky/)
 - [Conventional Commits](https://www.conventionalcommits.org/)

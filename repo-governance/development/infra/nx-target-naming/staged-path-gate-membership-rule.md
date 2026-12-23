@@ -22,11 +22,10 @@ graph. Everything else belongs in an Nx target (project-scoped) or a repository-
 
 The following checks satisfy both criteria and run as staged-path gates:
 
-- **Formatters** — the one `format-staged` mutation gate: `prettier`, `rustfmt`, `fantomas`,
-  `ruff format`, `gofmt`, `csharpier`, `dart format`, `shfmt`, `tofu fmt`, `stylua`,
+- **Formatters** — the one `format-staged` mutation gate: `oxfmt`, `rustfmt`,
+  `ruff format`, `gofmt`, `dart format`, `shfmt`, `tofu fmt`, `stylua`,
   `clang-format`, `buildifier`, and — via a wrapper, because it is invoked from a project root
-  rather than on bare file paths — Elixir's formatter. `*.java` goes through `prettier` with
-  `prettier-plugin-java`. See
+  rather than on bare file paths — Elixir's formatter. Java and SQL use pinned native formatters. See
   [Formatting and File-Type Linting](../nx-targets/formatting-and-file-type-linting.md).
 - **File-type linters**: `shellcheck` (shell scripts), `hadolint` (`Dockerfile`/`*.Dockerfile`),
   `actionlint` (`.github/workflows/*.{yml,yaml}`) — see

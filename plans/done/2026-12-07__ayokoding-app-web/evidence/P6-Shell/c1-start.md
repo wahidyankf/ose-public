@@ -7,7 +7,7 @@
   `git diff --stat 2241da449 40d80e7e7 -- apps specs libs repo-governance` is empty, so no app, spec, library, or rule
   changed since P6-Harness.
 - Reconciled with the ledger: the Delivery Branch Inventory row `ayokoding-web-p6-shell, -p6-content, -p6-learn,
--p6-pages` is `planned` and already names this branch, so no row was appended. Its status change belongs to C6.
+  -p6-pages` is `planned` and already names this branch, so no row was appended. Its status change belongs to C6.
 - Old app at start: `git status --short -- apps/ayokoding-www` is empty. The P6-Shell harness runs (baseline and
   probe) make the old dev server rewrite `apps/ayokoding-www/next-env.d.ts` and create `apps/ayokoding-www/AGENTS.md`.
   Both are reverted after each run, and the status is checked again at the end.
@@ -48,7 +48,7 @@ Tailwind and the typography plugin, copied by name as well:
 ## Default theme sources read at C1
 
 - Old app: `apps/ayokoding-www/src/app/[locale]/layout.tsx` sets `<ThemeProvider attribute="class" defaultTheme="light"
-enableSystem>` (next-themes, storage key `theme`).
+  enableSystem>` (next-themes, storage key `theme`).
 - New app: `parseTheme` in `apps/ayokoding-web/assets/js/progress.ts` returns `"dark"` only for a stored `dark`, otherwise
   `"light"`.
 - The baseline report says the old site renders dark with no stored theme. The code says light. The decision is taken

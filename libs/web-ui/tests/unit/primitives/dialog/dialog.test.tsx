@@ -1,23 +1,22 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import {
-  Dialog,
-  DialogClose,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
-} from "../../../../src/primitives/dialog/dialog";
+import { Dialog, DialogClose, DialogTrigger, DialogContent, DialogFooter, DialogTitle } from "#ui/primitives/dialog";
+import { DialogTestHeader } from "./dialog-test-header";
+
+const DIALOG_TRIGGER_LABEL = "Open Dialog";
+const DIALOG_TITLE = "Dialog Title";
+const DIALOG_FOOTER = "Footer";
+const DISMISS_BUTTON_LABEL = "Dismiss";
+
+const FIXTURE_TITLE_TEXT = "Title";
 
 describe("Dialog primitive", () => {
   it("mounts trigger in the DOM", () => {
     render(
       <Dialog>
-        <DialogTrigger>Open Dialog</DialogTrigger>
+        <DialogTrigger>{DIALOG_TRIGGER_LABEL}</DialogTrigger>
         <DialogContent>
-          <DialogTitle>Dialog Title</DialogTitle>
+          <DialogTitle>{DIALOG_TITLE}</DialogTitle>
         </DialogContent>
       </Dialog>,
     );
@@ -28,24 +27,21 @@ describe("Dialog primitive", () => {
     render(
       <Dialog open>
         <DialogContent showCloseButton={false}>
-          <DialogHeader>
-            <DialogTitle>Title</DialogTitle>
-            <DialogDescription>Description</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>Footer</DialogFooter>
+          <DialogTestHeader />
+          <DialogFooter>{DIALOG_FOOTER}</DialogFooter>
         </DialogContent>
       </Dialog>,
     );
-    expect(screen.getByText("Title").getAttribute("data-slot")).toBe("dialog-title");
-    expect(screen.getByText("Description").getAttribute("data-slot")).toBe("dialog-description");
-    expect(screen.getByText("Footer").getAttribute("data-slot")).toBe("dialog-footer");
+    expect(screen.getByText("Title").dataset.slot ?? null).toBe("dialog-title");
+    expect(screen.getByText("Description").dataset.slot ?? null).toBe("dialog-description");
+    expect(screen.getByText("Footer").dataset.slot ?? null).toBe("dialog-footer");
   });
 
   it("renders the default close button when open", () => {
     render(
       <Dialog open>
         <DialogContent>
-          <DialogTitle>Title</DialogTitle>
+          <DialogTitle>{FIXTURE_TITLE_TEXT}</DialogTitle>
         </DialogContent>
       </Dialog>,
     );
@@ -56,11 +52,11 @@ describe("Dialog primitive", () => {
     render(
       <Dialog open>
         <DialogContent showCloseButton={false}>
-          <DialogTitle>Title</DialogTitle>
-          <DialogClose>Dismiss</DialogClose>
+          <DialogTitle>{FIXTURE_TITLE_TEXT}</DialogTitle>
+          <DialogClose>{DISMISS_BUTTON_LABEL}</DialogClose>
         </DialogContent>
       </Dialog>,
     );
-    expect(screen.getByText("Dismiss").getAttribute("data-slot")).toBe("dialog-close");
+    expect(screen.getByText("Dismiss").dataset.slot ?? null).toBe("dialog-close");
   });
 });

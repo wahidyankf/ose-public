@@ -322,9 +322,9 @@ resolved, not merely delayed.
   `40001 SerializationFailure` on session B's commit, the retry re-reads fresh state, and the final count
   is `1` -- the invariant holds, captured transcript, not a hypothetical.
 - Every query in both scripts that carries a variable value uses a `%s` placeholder (co-20) -- `SELECT
-... WHERE id = %s` in `retry_take_off_call`, never string-built SQL.
+  ... WHERE id = %s` in `retry_take_off_call`, never string-built SQL.
 - `pyright anomaly_reproduce.py` and `pyright anomaly_fix.py` both report `0 errors, 0 warnings, 0
-informations`.
+  informations`.
 - Both listings on this page are the complete file, runnable exactly as shown against the SAME database
   the [Overview](./overview.md) page's `seed.sql` populates.
 

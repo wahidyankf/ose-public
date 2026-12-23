@@ -24,7 +24,7 @@ web — the `remotebrowser`↔MCP synergy payoff.
   (`agent-orchestration-subagents-and-observability`) — build all five and you have demystified the
   tools you use daily.
 - **Big ideas touched**: `abstraction-and-its-cost` (each subsystem is a clean seam), `determinism-vs-
-emergence` (deterministic engineering around a stochastic core), `security-by-design` (a code-editing
+  emergence` (deterministic engineering around a stochastic core), `security-by-design` (a code-editing
   agent must be safe by construction).
 
 ## Prerequisites

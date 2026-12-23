@@ -25,13 +25,13 @@ End-to-end projects keep browser and API behaviour separate from the application
 Run Nx targets from the workspace root. Replace `ose-web` with the project you chose above:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev ose-web
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web:test:quick
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build ose-web
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ose-web
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:test:quick
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ose-web
 ```
 
 Each project declares its available targets in `project.json`. Use
-`./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- show project <project-name>` to
+`./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx show project <project-name>` to
 inspect them, and follow the app README for app-specific setup.
 
 ## Structure and boundaries

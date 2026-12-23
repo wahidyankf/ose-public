@@ -39,13 +39,20 @@ const STRAY_ENV_FILENAMES = [".env", ".env.production", ".env.local"] as const;
 /** A `process.env`-shaped record: every entry is a string or absent. */
 export type EnvRecord = Record<string, string | undefined>;
 
-/** Reads `APP_ENV` from `env`, defaulting to `"local"` (rule 1). */
-export function resolveTier(env: EnvRecord): string {
-  const tier = env["APP_ENV"];
-  return tier && tier.length > 0 ? tier : DEFAULT_TIER;
+/** Reads `APP_ENV` from `env`, defaulting to `"local"` (rule 1).
+ * @param {Readonly<EnvRecord>} env - Environment values to read.
+ * @returns {string} The selected tier.
+ */
+export function resolveTier(env: Readonly<EnvRecord>): string {
+  const tier = env.APP_ENV;
+  return tier !== undefined && tier.length > 0 ? tier : DEFAULT_TIER;
 }
 
-/** Builds the absolute path to `tier`'s env file inside `appDir` (rule 2 — "one file"). */
+/** Builds the absolute path to `tier`'s env file inside `appDir` (rule 2 — "one file").
+ * @param {string} tier - Selected environment tier.
+ * @param {string} appDir - Directory containing the environment file.
+ * @returns {string} The tier file path.
+ */
 export function tierEnvFilePath(tier: string, appDir: string): string {
   return path.join(appDir, `.env.${tier}`);
 }
@@ -54,8 +61,11 @@ export function tierEnvFilePath(tier: string, appDir: string): string {
  * Throws if a stray auto-loaded env file sits beside the tier file at a non-local tier. Skipped
  * at "local": Next.js auto-loading a bare `.env` alongside an explicit `.env.local` tier file is
  * the one case this convention treats as safe, since local development is never a deploy target.
+ * @param {string} tier - Selected environment tier.
+ * @param {string} appDir - Directory to check.
+ * @param {TierEnvPort} port - File-system boundary.
  */
-function assertNoStrayEnvFile(tier: string, appDir: string, port: TierEnvPort): void {
+function assertNoStrayEnvFile(tier: string, appDir: string, port: Readonly<Pick<TierEnvPort, "exists">>): void {
   if (tier === DEFAULT_TIER) {
     return;
   }
@@ -76,7 +86,7 @@ export interface LoadTierEnvOptions {
   /** Directory containing the tier files. Defaults to the process working directory. */
   appDir?: string;
   /** The process-env-like record to read `APP_ENV` from and load tier values into. Defaults to `process.env`. */
-  env?: EnvRecord;
+  env?: Readonly<EnvRecord>;
   /** Injected file boundary. Unit tests supply an in-memory port; production uses Node/dotenv. */
   port?: TierEnvPort;
   /** Injected process boundary for the two defaults above. Unit tests supply a fixed one; production reads the real process. */
@@ -86,25 +96,26 @@ export interface LoadTierEnvOptions {
 /** Process boundary that supplies the defaults of {@link loadTierEnv}: the working directory and environment. */
 export interface ProcessPort {
   /** Returns the process working directory. */
-  cwd(): string;
+  readonly cwd: () => string;
   /** The live process environment record. */
-  env: EnvRecord;
+  readonly env: Readonly<EnvRecord>;
 }
 
 /** Filesystem/dotenv boundary used by {@link loadTierEnv}. */
 export interface TierEnvPort {
   /** Returns whether an env file exists at the exact absolute path. */
-  exists(filePath: string): boolean;
-  /** Loads values from one env file into `env` without replacing existing keys. */
-  load(filePath: string, env: EnvRecord): void;
+  readonly exists: (filePath: string) => boolean;
+  /** Returns the values one env file contributes, leaving out keys `existing` already has. A missing file contributes nothing. */
+  readonly load: (filePath: string, existing: Readonly<EnvRecord>) => Readonly<Record<string, string>>;
 }
 
 /**
  * Loads the current tier's `.env.<tier>` file into `options.env` (default `process.env`),
  * implementing rules 1-4 above. Call this explicitly from your own app's composition root — this
  * module never calls it on import.
+ * @param {LoadTierEnvOptions} options - Environment and boundary overrides.
  */
-export function loadTierEnv(options: LoadTierEnvOptions = {}): void {
+export function loadTierEnv(options: Readonly<LoadTierEnvOptions> = {}): void {
   const processPort = options.processPort ?? nodeProcessPort;
   const appDir = options.appDir ?? processPort.cwd();
   const env = options.env ?? processPort.env;
@@ -124,11 +135,12 @@ export function loadTierEnv(options: LoadTierEnvOptions = {}): void {
   // catches the file-read failure internally and reports it only via the returned `.error` field —
   // it never throws — so this function doesn't need to special-case a missing file itself.
   //
-  // `env` is typed as `EnvRecord` (`string | undefined` values) to match `process.env`; dotenv's
-  // own `DotenvPopulateInput` type requires `string` values, so the cast below is necessary. It's
-  // safe: dotenv only ever assigns to keys it read as strings from the parsed file, and reads via
-  // `hasOwnProperty` (which doesn't care whether an existing value is `undefined`).
-  port.load(tierEnvFilePath(tier, appDir), env);
+  // The port returns only the values the file contributes for keys the target does not already hold,
+  // so existing values are never replaced. The target is written with Object.assign, which takes its
+  // target without a mutability check; the caller owns the record and this is the one place it is updated.
+  // The lint profile types parameters as readonly, so the write goes through a mutable view of the same record.
+  const target: EnvRecord = env;
+  Object.assign(target, port.load(tierEnvFilePath(tier, appDir), env));
 }
 
 /**

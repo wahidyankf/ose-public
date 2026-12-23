@@ -51,7 +51,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "go tool golangci-lint fmt --diff ./cmd ./internal ./tests && go tool golangci-lint run ./cmd/... ./internal/... ./tests/... && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./cmd/... ./internal/... ./tests/... && go tool shfmt -d scripts && ../../node_modules/.bin/oxlint --deny-warnings assets/js",
+        "command": "go tool golangci-lint fmt --diff ./cmd ./internal ./tests && go tool golangci-lint run ./cmd/... ./internal/... ./tests/... && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-web -pretty-print=false ./cmd/... ./internal/... ./tests/... && go tool shfmt -d scripts && pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives assets/js",
         "cwd": "apps/ayokoding-web"
       },
       "cache": true,
@@ -61,7 +61,6 @@
         "{projectRoot}/go.mod",
         "{projectRoot}/go.sum",
         "{projectRoot}/assets/js/**/*",
-        "{projectRoot}/.oxlintrc.json",
         "{projectRoot}/.golangci.yml"
       ]
     },
@@ -174,23 +173,23 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run ayokoding-web:typecheck",
+            "command": "pnpm exec nx run ayokoding-web:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-web:lint",
+            "command": "pnpm exec nx run ayokoding-web:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-web:test:unit",
+            "command": "pnpm exec nx run ayokoding-web:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-web:test:unit:browser",
+            "command": "pnpm exec nx run ayokoding-web:test:unit:browser",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-web:test:behaviour:coverage",
+            "command": "pnpm exec nx run ayokoding-web:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],

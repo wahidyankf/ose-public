@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import path from "path";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   test: {
@@ -13,7 +13,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@open-sharia-enterprise/web-ui-token": path.resolve(__dirname, "src"),
+      "@open-sharia-enterprise/web-ui-token": fileURLToPath(new URL("src", import.meta.url)),
     },
   },
 });

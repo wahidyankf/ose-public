@@ -7,7 +7,7 @@ when_to_use: Use when writing a specs/apps/ file and checking whether a term nee
 
 Every NEW or MOVED file under `specs/apps/` must be readable by a **SWE-background Technical Product/Project Manager** — the kind of TPM embedded with a developer-tools team who has shipped software and reads code fluently. The contract is calibrated to gloss only the genuinely niche. Over-glossing mainstream SWE vocabulary is patronizing noise.
 
-**Terms that do NOT need glossing** (the SWE-background TPM already knows): TypeScript, JavaScript, Next.js, React, Node.js, Postgres, Docker, Kubernetes, REST, HTTP, JSON, YAML, OpenAPI, IndexedDB, FSM, finite state machine, CI, CD, CI/CD, ADR, Architecture Decision Record, build pipeline, lockfile, version pinning, Volta, npm, ESLint, Prettier, Mermaid, Playwright, Vercel, monorepo, Nx.
+**Terms that do NOT need glossing** (the SWE-background TPM already knows): TypeScript, JavaScript, Next.js, React, Node.js, Postgres, Docker, Kubernetes, REST, HTTP, JSON, YAML, OpenAPI, IndexedDB, FSM, finite state machine, CI, CD, CI/CD, ADR, Architecture Decision Record, build pipeline, lockfile, version pinning, mise, npm, Oxlint, oxfmt, Mermaid, Playwright, Vercel, monorepo, Nx.
 
 **Terms that DO need glossing on first use within each file** (genuinely niche to this product):
 

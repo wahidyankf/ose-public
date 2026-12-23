@@ -138,7 +138,7 @@
 - **co-21 · interfaces** — interfaces declare behaviour (with optional default method bodies); a class
   implements one with `: Iface`, enabling polymorphic dispatch.
 - **co-22 · objects-companion** — `object` is a lazily-initialised, thread-safe singleton; a `companion
-object` holds class-level members (constants, factory methods) reached via the class name.
+  object` holds class-level members (constants, factory methods) reached via the class name.
 - **co-23 · when-expression** — `when` matches a value against cases (or acts as a conditionless if-else
   chain) and returns a value; as an expression it must be exhaustive.
 - **co-24 · if-expression** — `if` is an expression returning a value (`val m = if (a > b) a else b`), so

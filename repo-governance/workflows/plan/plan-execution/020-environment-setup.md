@@ -8,8 +8,8 @@ when_to_use: Use when running or auditing a plan's Phase 0 (environment setup an
 Before implementing anything, ensure the development environment is ready.
 
 **Note**: The first phase of every delivery checklist must be **Phase 0: Environment Setup and
-Baseline**, executed by the `repo-setup-manager` agent. Phase 0 covers guarded `npm install`,
-read-only `rtk npm run doctor` (provisioning only on reported drift), a baseline test run, and preexisting failure
+Baseline**, executed by the `repo-setup-manager` agent. Phase 0 covers guarded `pnpm install --frozen-lockfile`,
+read-only `rtk pnpm run doctor` (provisioning only on reported drift), a baseline test run, and preexisting failure
 resolution. If the delivery checklist contains a Phase 0, delegate it to `repo-setup-manager` before
 proceeding to Step 2. The steps below are the orchestrator-level mirror of Phase 0 — they describe
 what must be true before any plan work begins.
@@ -24,13 +24,13 @@ and file counts never define the boundary. See
 
 **Orchestrator action**:
 
-- Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` **at the selected worktree
+- Run `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile` **at the selected worktree
   root**, not only the primary checkout. This installs its `node_modules` and activates Husky hooks
   through `prepare`; without it, later Git or Nx work can fail despite another checkout being
   initialized
-- Run `rtk npm run doctor` to validate all tooling; only when it reports drift, run
+- Run `rtk pnpm run doctor` to validate all tooling; only when it reports drift, run
   `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`
-  and then `rtk npm run doctor` again
+  and then `rtk pnpm run doctor` again
 - Set up project-specific requirements (env vars, DB, Podman, etc.) as specified in the plan
 - Verify dev server starts for affected projects
 - Run existing quality gates to establish a baseline: `./rhino gate run --surface pre-push` and affected `test:quick` (the pre-push surface runs no `test:quick`)

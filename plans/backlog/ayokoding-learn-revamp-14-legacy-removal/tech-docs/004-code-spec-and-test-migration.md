@@ -260,9 +260,9 @@ the six scenarios' current assertions and the fixture carries exactly the elemen
 
 One conditional row covers text that plans 06 to 13 may have written:
 
-| Id  | File                                                                                                | Action                                                  |
+| Id | File | Action |
 | --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| C5  | any page under `content/en/learn/courses/` or `content/en/learn/paths/` that names a legacy address | Phase 0 measures with `rtk git grep -n -E "learn/legacy | legacy/" -- apps/ayokoding-web/content/en/learn/courses apps/ayokoding-web/content/en/learn/paths`; at authoring the result is empty. For each hit, a Markdown link is repointed by the longest-prefix rule of [003](./003-docs-repoint-and-link-validation.md#1-link-target-longest-prefix-row-first-listed-slug-course-root), and plain text is reworded to name the topic without the address. Each is a text-only change, listed in the file ledger and the final report. |
+| C5 | any page under `content/en/learn/courses/` or `content/en/learn/paths/` that names a legacy address | Phase 0 measures with `rtk git grep -n -E "learn/legacy | legacy/" -- apps/ayokoding-web/content/en/learn/courses apps/ayokoding-web/content/en/learn/paths`; at authoring the result is empty. For each hit, a Markdown link is repointed by the longest-prefix rule of [003](./003-docs-repoint-and-link-validation.md#1-link-target-longest-prefix-row-first-listed-slug-course-root), and plain text is reworded to name the topic without the address. Each is a text-only change, listed in the file ledger and the final report. |
 
 ## The deletion itself
 

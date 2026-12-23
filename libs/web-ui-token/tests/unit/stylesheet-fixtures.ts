@@ -1,6 +1,6 @@
 // In-memory stand-ins for src/tokens.css and src/organiclever.css. The unit bindings read these strings through
 // the stylesheet seam in tokens-export.steps.ts; the real files are read on disk by tests/integration.
-import { colorTokens } from "../../src/colors";
+import { colorTokens } from "@open-sharia-enterprise/web-ui-token";
 
 const HUES = ["terracotta", "honey", "sage", "teal", "sky", "plum"];
 

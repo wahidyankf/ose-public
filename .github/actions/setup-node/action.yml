@@ -1,53 +1,53 @@
 name: "Setup Node.js"
-description: "Install Node.js via Volta, run npm ci, and configure Nx cache"
+description: "Install pinned mise tools, restore the pnpm store, and configure Nx cache"
 inputs:
-  node-version:
-    description: "Node.js version"
-    required: false
-    default: "24"
-  run-npm-ci:
-    description: "Whether to restore the npm cache and run npm ci. Set false for jobs whose gates resolve no node-managed tool."
+  install-dependencies:
+    description: "Whether to restore the pnpm store and install dependencies."
     required: false
     default: "true"
 runs:
   using: "composite"
   steps:
-    - name: Install Node.js via Volta
-      uses: volta-cli/action@615a78f6c83e116339c53b94f3f82b4d6c0b7d18 # v5
-
-    - name: Cache npm dependencies
-      if: inputs.run-npm-ci == 'true' && github.ref == 'refs/heads/main'
+    # The pnpm store is restored before mise runs, at a fixed path, so the frozen install below reads it.
+    - name: Restore pnpm store
+      if: inputs.install-dependencies == 'true' && github.ref == 'refs/heads/main'
       uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
-        path: ~/.npm
-        key: npm-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+        path: ${{ runner.temp }}/pnpm-store
+        key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: |
-          npm-${{ runner.os }}-
+          pnpm-${{ runner.os }}-
 
-    - name: Restore npm dependencies
-      if: inputs.run-npm-ci == 'true' && github.ref != 'refs/heads/main'
+    - name: Restore pnpm store (pull request)
+      if: inputs.install-dependencies == 'true' && github.ref != 'refs/heads/main'
       uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
-        path: ~/.npm
-        key: npm-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+        path: ${{ runner.temp }}/pnpm-store
+        key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: |
-          npm-${{ runner.os }}-
+          pnpm-${{ runner.os }}-
 
-    - name: Install dependencies
-      if: inputs.run-npm-ci == 'true'
+    - name: Install pinned Node.js and pnpm
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      with:
+        version: 2026.12.6
+        install_args: node pnpm
+
+    - name: Retire bundled npm from managed Node
       shell: bash
-      run: npm ci
+      run: python3 -I -B scripts/retire-ci-node-npm.py "$(command -v mise)"
+
+    - name: Install locked dependencies
+      if: inputs.install-dependencies == 'true'
+      shell: bash
+      run: ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile --ignore-scripts --store-dir "$RUNNER_TEMP/pnpm-store"
 
     - name: Configure Nx cache
       if: github.ref == 'refs/heads/main'
       uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
         path: .nx/cache
-        key: nx-${{ runner.os }}-${{ hashFiles('nx.json', 'package-lock.json') }}
-        # Only the broadest OS-level fallback is a meaningful restore-keys
-        # prefix here: the exact `key` above has no dynamic suffix (DD-8), so
-        # a middle tier reproducing that same key plus a trailing "-" can
-        # never prefix-match anything actually saved under this scheme.
+        key: nx-${{ runner.os }}-${{ hashFiles('nx.json', 'pnpm-lock.yaml') }}
         restore-keys: |
           nx-${{ runner.os }}-
 
@@ -56,6 +56,6 @@ runs:
       uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
         path: .nx/cache
-        key: nx-${{ runner.os }}-${{ hashFiles('nx.json', 'package-lock.json') }}
+        key: nx-${{ runner.os }}-${{ hashFiles('nx.json', 'pnpm-lock.yaml') }}
         restore-keys: |
           nx-${{ runner.os }}-

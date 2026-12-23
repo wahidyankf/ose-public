@@ -234,7 +234,7 @@ and Go have recipes; Java has none. The change:
    `https://repo.maven.apache.org/maven2/<group path>/<artifact>/<version>/<artifact>-<version>.jar` with
    `java.net.http`, computes SHA-256, and fails on any difference or any missing line.
 2. The catalog `install` block names the lockfile (`jars.lock`), the install argv (`java /opt/tools/JarFetch.java
-/deps/lock/jars.lock /deps/java`), and an environment variable `JARS=/deps/java` for run time.
+   /deps/lock/jars.lock /deps/java`), and an environment variable `JARS=/deps/java` for run time.
 3. The lock is generated once, in a throwaway container with network: Maven resolves the closure of the
    course's `pom.xml` (Spring Boot 4.1.1 parent), the executor computes each jar's SHA-256, and writes
    `learning/code/jars.lock` with a header recording the Boot version and the direct dependencies.

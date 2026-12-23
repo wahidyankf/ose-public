@@ -152,8 +152,8 @@ No phase may create an additional worktree or branch. The final phase is the onl
       (`d2c1d87a4`) is therefore the first commit on this plan's declared worktree branch and is
       included in the sole terminal PR. Before Phase 1, confirm the promoted path is present in
       `HEAD` and absent from the backlog with `git ls-tree -r --name-only HEAD --
-plans/in-progress/ayokoding-learning-path-07-course-authoring-low-level-systems/README.md |
-grep -c .` (**1**) and the same query against `plans/backlog/.../README.md` (**0**).
+  plans/in-progress/ayokoding-learning-path-07-course-authoring-low-level-systems/README.md |
+  grep -c .` (**1**) and the same query against `plans/backlog/.../README.md` (**0**).
       Execution never runs out of `plans/backlog/`; this exception changes only the unavailable
       direct-push mechanism, not the promotion or the one-PR delivery boundary. See
       [plan-execution → Execute Plan from Backlog](../../../repo-governance/workflows/plan/plan-execution/example-usage-and-iteration-example.md#execute-plan-from-backlog).

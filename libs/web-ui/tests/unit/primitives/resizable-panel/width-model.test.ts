@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { clampWidth, parsePersistedWidth } from "../../../../src/primitives/resizable-panel/width-model";
+import { clampWidth, parsePersistedWidth } from "#ui/primitives/resizable-panel/width-model";
+
+const EXPECTED_MAXIMUM_WIDTH_PX = 350;
+const EXPECTED_MINIMUM_WIDTH_PX = 150;
+const EXPECTED_IN_RANGE_WIDTH_PX = 250;
 
 describe("clampWidth", () => {
   it("clamps a requested width above the maximum to 35% of the viewport", () => {
@@ -10,7 +14,7 @@ describe("clampWidth", () => {
 
     const result = clampWidth(requestedPx, viewportPx, minPct, maxPct);
 
-    expect(result).toBe(350);
+    expect(result).toBe(EXPECTED_MAXIMUM_WIDTH_PX);
   });
 
   it("clamps a requested width below the minimum to 15% of the viewport", () => {
@@ -21,7 +25,7 @@ describe("clampWidth", () => {
 
     const result = clampWidth(requestedPx, viewportPx, minPct, maxPct);
 
-    expect(result).toBe(150);
+    expect(result).toBe(EXPECTED_MINIMUM_WIDTH_PX);
   });
 
   it("keeps a requested width already inside the band unchanged", () => {
@@ -32,7 +36,7 @@ describe("clampWidth", () => {
 
     const result = clampWidth(requestedPx, viewportPx, minPct, maxPct);
 
-    expect(result).toBe(250);
+    expect(result).toBe(EXPECTED_IN_RANGE_WIDTH_PX);
   });
 });
 

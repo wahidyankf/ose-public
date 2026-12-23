@@ -22,5 +22,5 @@ when_to_use: "Use when writing, reviewing, or fixing a commit that might contain
 ## Related Documentation
 
 - [Code Quality Convention](./code.md) - Git hooks and pre-commit automation that help catch violations before they reach the remote
-- [Reproducible Environments](../workflow/reproducible-environments.md) - Volta pinning, package-lock.json, and `.env.example` templates for consistent developer environments
+- [Reproducible Environments](../workflow/reproducible-environments.md) - mise pinning, pnpm-lock.yaml, and `.env.example` templates for consistent developer environments
 - [Commit Message Convention](../workflow/commit-messages.md) - Conventional Commits format for the corrective commit

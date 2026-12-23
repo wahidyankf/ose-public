@@ -10,7 +10,7 @@ preserve localized content and user-facing values.
 ## Repository Overview
 
 **open-sharia-enterprise** — Sharia-compliant Nx monorepo, pre-alpha.
-Trunk-Based Dev on `main`. Node.js 24 (Volta), npm.
+Trunk-Based Dev on `main`. Node.js 24.24.0 via mise, pnpm 12.29.0.
 
 **See**: [monorepo-structure.md](./docs/reference/monorepo-structure.md) (app naming),
 [web-sites.md](./docs/reference/web-sites.md) (domains, ports)
@@ -36,12 +36,14 @@ Filenames: lowercase kebab-case.
 ## Build, Test, Lint
 
 ```bash
-rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
-rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run [project]:test:quick
-rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- affected -t build,test:quick,lint
+rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
+rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run [project]:test:quick
+rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx affected -t build,test:quick,lint
 ```
 
-**See**: [nx-targets.md](./repo-governance/development/infra/nx-targets.md)
+**See**: [nx-targets.md](./repo-governance/development/infra/nx-targets.md) and
+[JavaScript Toolchain](./repo-governance/conventions/structure/javascript-toolchain.md).
+Preserve AyoKoding teaching examples under `apps/ayokoding-web/content/` during the toolchain migration.
 
 Local compute uses the checksum-pinned root `./hippo` consumer. Independent compute may overlap
 only through HIPPO admission; dependency, shared-output, byte-identity, transactional, and

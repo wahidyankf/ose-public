@@ -1,11 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
+import RootPage from "@/app/page";
 
 // The route renders HomeContent; the unit double records the call and renders nothing.
 const { homeContent } = vi.hoisted(() => ({ homeContent: vi.fn<() => null>(() => null) }));
 vi.mock("@/features/home", () => ({ HomeContent: homeContent }));
-
-import RootPage from "@/app/page";
 
 describe("RootPage", () => {
   afterEach(() => {

@@ -1,6 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Badge } from "./badge";
+
+const DEFAULT_LABEL = "default";
+const OUTLINE_LABEL = "outline";
+const SECONDARY_LABEL = "secondary";
+const DESTRUCTIVE_LABEL = "destructive";
 
 const meta: Meta<typeof Badge> = {
   title: "Components/Badge",
@@ -35,13 +40,13 @@ export const AllVariants: Story = {
   render: () => (
     <div className="flex flex-wrap gap-2">
       <Badge variant="default" hue="teal">
-        default
+        {DEFAULT_LABEL}
       </Badge>
       <Badge variant="outline" hue="teal">
-        outline
+        {OUTLINE_LABEL}
       </Badge>
-      <Badge variant="secondary">secondary</Badge>
-      <Badge variant="destructive">destructive</Badge>
+      <Badge variant="secondary">{SECONDARY_LABEL}</Badge>
+      <Badge variant="destructive">{DESTRUCTIVE_LABEL}</Badge>
     </div>
   ),
 };

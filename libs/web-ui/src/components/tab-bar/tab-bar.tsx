@@ -1,5 +1,9 @@
 "use client";
 
+import type { JSX } from "react";
+import { Icon } from "#ui/components/icon";
+import { cn } from "#ui/utils/cn";
+
 export interface TabItem {
   id: string;
   label: string;
@@ -7,15 +11,12 @@ export interface TabItem {
 }
 
 export interface TabBarProps {
-  tabs: TabItem[];
-  current: string;
-  onChange: (id: string) => void;
+  readonly tabs: readonly Readonly<TabItem>[];
+  readonly current: string;
+  readonly onChange: (id: string) => void;
 }
 
-import { Icon, type IconName } from "../icon/icon";
-import { cn } from "../../utils/cn";
-
-export function TabBar({ tabs, current, onChange }: TabBarProps) {
+export function TabBar({ tabs, current, onChange }: TabBarProps): JSX.Element {
   return (
     <div
       role="tablist"
@@ -28,13 +29,15 @@ export function TabBar({ tabs, current, onChange }: TabBarProps) {
           type="button"
           role="tab"
           aria-selected={current === tab.id}
-          onClick={() => onChange(tab.id)}
+          onClick={() => {
+            onChange(tab.id);
+          }}
           className={cn(
             "flex min-h-[48px] flex-1 flex-col items-center justify-center gap-[3px]",
             current === tab.id ? "font-bold text-[var(--hue-teal)]" : "font-medium text-muted-foreground",
           )}
         >
-          <Icon name={tab.icon as IconName} size={20} />
+          <Icon name={tab.icon} size={20} />
           <span className="text-[10px]">{tab.label}</span>
         </button>
       ))}

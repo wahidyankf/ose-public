@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, afterEach } from "vitest";
-import ThemeToggle from "../../../../src/components/theme-toggle/theme-toggle";
+import { ThemeToggle } from "#ui/components/theme-toggle";
 
 describe("ThemeToggle scenarios", () => {
   afterEach(() => {

@@ -101,14 +101,14 @@ test.describe("User Management", () => {
 
 ```bash
 # Show trace for failed tests
-npx playwright show-trace trace.zip
+pnpm exec playwright show-trace trace.zip
 ```
 
 **Inspector**: Step-through debugging
 
 ```bash
 # Debug specific test
-npx playwright test login.spec.ts --debug
+pnpm exec playwright test login.spec.ts --debug
 ```
 
 **Headed Mode**: Visual debugging

@@ -343,8 +343,8 @@ graph TD
 - [x] [AI] `grep -Fc "bare-repo-governance-hardening" plans/in-progress/README.md` prints at least 1,
       and the same grep against `plans/backlog/README.md` exits 1
 - [x] [AI] `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md links
-validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
-apps/ose-www/content` reports zero broken links (no surviving link points at a deleted
+  validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
+  apps/ose-www/content` reports zero broken links (no surviving link points at a deleted
       brief)
 - [x] [AI] `git status --porcelain` lists nothing unexpected — every changed path is one this phase
       authored
@@ -353,7 +353,7 @@ apps/ose-www/content` reports zero broken links (no surviving link points at a d
 > `in-progress` index; the repository is self-consistent (no dangling links to the deleted files) and no
 > governance document has been touched yet. Safe to stop. To resume: run
 > `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md links validate
---exclude plans/done --exclude apps/ayokoding-www/content --exclude apps/ose-www/content` and
+> --exclude plans/done --exclude apps/ayokoding-www/content --exclude apps/ose-www/content` and
 > confirm it is still clean.
 
 ---
@@ -466,8 +466,8 @@ apps/ose-www/content` reports zero broken links (no surviving link points at a d
       `no-destructive-git-operations.md`, `worktree-and-artifact-cleanup.md`, `git-push-safety.md`,
       `worktree-setup.md`, and `docs/reference/sdlc-gate-standard.md`
       — acceptance: `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md
-links validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
-apps/ose-www/content` reports zero broken links in `<C1>`
+  links validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
+  apps/ose-www/content` reports zero broken links in `<C1>`
       — **Result**: §Related Documentation written with all five links. The `cargo run` form above
       could not be invoked this session (no Bash tool available — see the Phase 2 Gate note); every
       link target
@@ -588,7 +588,7 @@ apps/ose-www/content` reports zero broken links in `<C1>`
 > document has been edited (`worktree-and-artifact-cleanup.md` confirmed unchanged by inspection), so
 > the corpus is internally consistent. Nothing is staged or committed. Safe to stop. To resume: run
 > `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md links validate
---exclude plans/done --exclude apps/ayokoding-www/content --exclude apps/ose-www/content`
+> --exclude plans/done --exclude apps/ayokoding-www/content --exclude apps/ose-www/content`
 > (**corrected during PR-review cycle 3** — the bare form named here previously exits 1 on
 > pre-existing repo-wide broken links unrelated to this plan; see the Phase 2 Gate item above for the
 > measured counts),
@@ -663,7 +663,7 @@ apps/ose-www/content` reports zero broken links in `<C1>`
       fixed and added as rows below, bringing the table to six rows.
       — **LOW finding (confidence 88) from PR-review cycle 2, re-derived this cycle rather than
       trusted**: "all 8 occurrences" no longer re-derives. `grep -noE
-"main-to-origin-main|main-to-\*|main-to-pr" repo-governance/workflows/plan/plan-multi-repo-parity-planning.md`
+  "main-to-origin-main|main-to-\*|main-to-pr" repo-governance/workflows/plan/plan-multi-repo-parity-planning.md`
       at this cycle's head returns **9 matching lines** (L18, 151, 206, 217, 227, 354, 460, 463,
       555), and counting raw substring occurrences rather than lines gives **13**, not 8 — L206
       alone carries 3 on one line (`main-to-*`, `main-to-origin-main`, `main-to-pr`), L217 carries 2,
@@ -791,8 +791,8 @@ apps/ose-www/content` reports zero broken links in `<C1>`
       removed `#saturation-not-a-fixed-count-loop-exit` anchor was removed with it** — confirmed via
       `grep -rn "saturation-not-a-fixed-count"` finding zero remaining matches outside this
       historical-record paragraph, and `cargo run ... -- md links validate --exclude plans/done
---exclude apps/ayokoding-www/content --exclude apps/ose-www/content` reporting `All links
-valid! No broken links found.` after the removal.
+  --exclude apps/ayokoding-www/content --exclude apps/ose-www/content` reporting `All links
+  valid! No broken links found.` after the removal.
       — **Precondition (b) stays supreme — the cap bounds cycles, it does not waive findings.** Nothing
       in this reversal touches the pre-existing, unedited "Escalation on cycle exhaustion with
       unresolved threads" rule (`pr-review-quality-gate.md`, §Loop-Exit and Escalation Rules): if the
@@ -878,7 +878,7 @@ valid! No broken links found.` after the removal.
       `NX No tasks were run` for each of the four targets, rc 0 — an **empty affected set**, which
       certifies nothing on its own; (2) the same four targets re-run over this plan's actual merged
       changeset range, `npx nx affected -t typecheck lint test:quick specs:coverage
---base=2b719347a~1 --head=main` (`2b719347a` is PR #79's merge commit), which is **non-empty**
+  --base=2b719347a~1 --head=main` (`2b719347a` is PR #79's merge commit), which is **non-empty**
       — "Successfully ran targets typecheck, lint, test:quick for 2 projects" plus `test:specs` for
       `ayokoding-www`, rc 0, zero failures. Independently, these same four targets ran under the
       `pre-push` hook on **every** push of the PR branch — no push in this plan used `--no-verify`
@@ -887,8 +887,8 @@ valid! No broken links found.` after the removal.
       `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md links validate
       --exclude plans/done --exclude apps/ayokoding-www/content --exclude apps/ose-www/content`
       and `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md mermaid
-validate` and `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md
-heading-hierarchy validate` — all exit 0
+  validate` and `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md
+  heading-hierarchy validate` — all exit 0
       — **Corrected during PR-review cycle 3 (final)**: this checkbox's literal `md links validate`
       command previously named the bare, unqualified form, which is unsatisfiable in this repo (see
       below) — now names the same exclude-qualified form the Result always actually ran
@@ -1576,7 +1576,7 @@ heading-hierarchy validate` — all exit 0
       directions, as written. The four-row table was located by content; this region of the file was
       byte-identical to `ose-public`'s pre-PR version, so the note applied exactly as authored.
       **This file also carried a C5-derivative site** the step does not name — its `[AI] merges by
-default` paragraph stated the pre-reversal "a floor, not a ceiling" rule and linked the deleted
+  default` paragraph stated the pre-reversal "a floor, not a ceiling" rule and linked the deleted
       `#saturation-not-a-fixed-count-loop-exit` anchor. Fixed here rather than left to contradict
       `<MERGE>`; see the C5 step below for the full site list
 - [x] [AI] **C4a** — in `<INFRA-WT>/<PARITY>`, rewrite meta-question #1's condition to bind to the
@@ -1825,10 +1825,7 @@ default` paragraph stated the pre-reversal "a floor, not a ceiling" rule and lin
     mislabelled link in `<MERGE>`.
   - **Cycle 3** — two HIGHs, both worth naming. (i) The C5 hunk, while rewriting `<GATE>`'s
     precondition (a) for the floor→ceiling reversal, had **silently deleted the unrelated
-    `and the review loop did not exit \`escalated\`` conjunct** — from the single copy `<MERGE>`
-    designates as _normative_, while six derivative copies in the same PR kept it. (ii) Cycle 2's own
-    `best-practices.md` fix was half-applied: it changed the comment line to
-    `worktree-to-origin-main`and left the primary-checkout commands (`git push origin main`, no
+    `and the review loop did not exit \`escalated\``conjunct** — from the single copy`<MERGE>`designates as _normative_, while six derivative copies in the same PR kept it. (ii) Cycle 2's own`best-practices.md`fix was half-applied: it changed the comment line to`worktree-to-origin-main`and left the primary-checkout commands (`git push origin main`, no
     `git worktree add`) underneath, so the label and the body of one five-line example contradicted
     each other. Both are recorded in`learnings.md`.
 
@@ -2441,8 +2438,8 @@ default` paragraph stated the pre-reversal "a floor, not a ceiling" rule and lin
       file's reverse-chronological order. The grep prints `1`
 - [x] [AI] Update any other README that references this plan
       — acceptance: `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md
-links validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
-apps/ose-www/content` exits 0 — this check's `--exclude plans/done` covers the rest of the repo
+  links validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
+  apps/ose-www/content` exits 0 — this check's `--exclude plans/done` covers the rest of the repo
       **but is blind to the very folder this phase just moved into `plans/done/`** (see the
       companion staged-only check below, added during PR-review cycle 3, which closes that gap)
       — **Result**: no other README references this plan — an exhaustive
@@ -2460,7 +2457,7 @@ apps/ose-www/content` exits 0 — this check's `--exclude plans/done` covers the
 - [x] [AI] Stage the archival move and README edits (`git add` the moved folder plus
       `plans/in-progress/README.md` and `plans/done/README.md`), then run a **second, scoped** link
       check that is not blind to `plans/done/`: `cargo run --release --quiet --manifest-path
-apps/rhino-cli/Cargo.toml -- md links validate --staged-only` (no `--exclude` flags — this
+  apps/rhino-cli/Cargo.toml -- md links validate --staged-only` (no `--exclude` flags — this
       form scans **only staged files**, so it never touches the ~137 pre-existing unstaged broken
       links elsewhere under `plans/done/`, while still exercising every link inside the
       newly-archived folder and the two edited READMEs)
@@ -2544,8 +2541,8 @@ apps/rhino-cli/Cargo.toml -- md links validate --staged-only` (no `--exclude` fl
       make this falsifiable in both directions — a copy-instead-of-move would satisfy the first
       clause alone
 - [x] [AI] `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md links
-validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
-apps/ose-www/content` exits 0 — the pre-push exclude form, not the bare repo-wide form:
+  validate --exclude plans/done --exclude apps/ayokoding-www/content --exclude
+  apps/ose-www/content` exits 0 — the pre-push exclude form, not the bare repo-wide form:
       **re-measured during PR-review cycle 3**: exactly 138 pre-existing broken links (not "~93")
       live under `plans/done/` (137) and `apps/ayokoding-www/content` (1), so the unqualified form
       can never exit 0 in this repo. **This exclude form is deliberately blind to `plans/done/`,

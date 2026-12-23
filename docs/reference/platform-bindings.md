@@ -48,7 +48,7 @@ The first pull past the change that stopped tracking these files **deletes** the
 
 ### Adapter generation at session start
 
-`scripts/generate-local-adapters.sh` also runs after a merge, a branch checkout, and `npm install`, per
+`scripts/generate-local-adapters.sh` also runs after a merge, a branch checkout, and `pnpm install --frozen-lockfile`, per
 [Adapter Generation Hooks](../../repo-governance/conventions/structure/multi-harness-binding/adapter-generation-hooks.md).
 Each session-start binding below is declared and tested with stub programs; **none is proven by a live session**.
 
@@ -114,7 +114,7 @@ adapter is added on 2026-10-12; its hook allow path is verified by the adapter t
     it in the user's global `~/.codex/config.toml` as
     `[projects."<absolute path>"] trust_level = "trusted"`, keyed by absolute path. A second,
     finer mechanism covers hooks: `[hooks.state."<absolute path>:<event>:<i>:<j>"] trusted_hash =
-"sha256:…"`, keyed by path **and** content, so editing `.codex/hooks.json` re-prompts. Until a
+    "sha256:…"`, keyed by path **and** content, so editing `.codex/hooks.json` re-prompts. Until a
     teammate trusts this repository on their own machine, everything under `.codex/` does nothing
     for them. Verified 2026-08-19 against codex-cli 0.146.0.
 
@@ -156,7 +156,7 @@ must never carry content that diverges from `AGENTS.md`. See the
 
 `.claude/settings.json` configures the Claude Code sessions opened in this repository:
 
-- A `PostToolUse` hook runs Prettier and then `markdownlint-cli2 --fix` on every Markdown file an
+- A `PostToolUse` hook runs Oxfmt and then `markdownlint-cli2 --fix` on every Markdown file an
   edit tool writes, alongside the standard formatting and lint pipeline. The hook reads the tool
   payload with `jq`, so `jq` must be installed.
 - Reading and editing under `.claude/` and `.opencode/` is pre-authorized, so no approval prompt
@@ -227,7 +227,7 @@ The active session chooses the model. Installed Command Code 1.77 pure caller/re
 leaves receive supported session reasoning effort; absent or unsupported effort supplies no override. This is scoped
 native evidence, not a provider-call or discovery proof, and omission is not a claim about every runtime version.
 
-`.commandcode/settings.local.json` and all `.commandcode/taste/` contents are personal and ignored by Git, Prettier,
+`.commandcode/settings.local.json` and all `.commandcode/taste/` contents are personal and ignored by Git, Oxfmt,
 and Markdownlint. RHINO excludes directory names, so the declared `taste` scanner exclusion matches that name at any
 depth; no governed tracked `taste` directory exists when it is added. This does not disable learning or alter global
 Git settings. No optional instruction shim or duplicated skills tree is shipped.

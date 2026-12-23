@@ -84,7 +84,7 @@ lines, and the new B-tree skip-scan capability).
   design, `CREATE STATISTICS` for correlated columns, declarative range partitioning with verified
   pruning and a measured bulk-delete tradeoff against a single big index, denormalization measured
   honestly in both directions (reads faster, writes costlier), a non-blocking `REFRESH ...
-CONCURRENTLY` proven via real thread timing, a connection-pooling benchmark, the full
+  CONCURRENTLY` proven via real thread timing, a connection-pooling benchmark, the full
   isolation-level anomaly matrix side by side, `SERIALIZABLE`'s measured bookkeeping overhead and
   real retry rate under contention, buffer-driven I/O tuning, a genuine planner-cost-constant plan
   flip, slow-query-log triage, `pg_stat_statements` top-N ranking (with its non-default setup

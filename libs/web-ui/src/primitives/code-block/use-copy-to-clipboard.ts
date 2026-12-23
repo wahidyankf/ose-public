@@ -44,10 +44,12 @@ export interface UseCopyToClipboardResult {
  * component has unmounted — so **neither** `setCopied`/`setError` (from the async clipboard write) nor
  * the revert timer can ever touch an unmounted tree, and rapid re-copies don't stack overlapping
  * reverts.
+ * @param {UseCopyToClipboardOptions} options - Reset timing options.
+ * @returns {UseCopyToClipboardResult} Copy status and action.
  */
 export function useCopyToClipboard({
   resetMs = DEFAULT_RESET_MS,
-}: UseCopyToClipboardOptions = {}): UseCopyToClipboardResult {
+}: Readonly<UseCopyToClipboardOptions> = {}): UseCopyToClipboardResult {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState(false);
   // A ref (not state) because the timeout id is bookkeeping the render output never reads; storing
@@ -76,7 +78,7 @@ export function useCopyToClipboard({
 
   const copy = useCallback(
     async (value: string) => {
-      let ok = false;
+      let ok: boolean;
       try {
         await navigator.clipboard.writeText(value);
         ok = true;
@@ -85,7 +87,9 @@ export function useCopyToClipboard({
         ok = false;
       }
       // The write is async; bail if the component unmounted while it was in flight.
-      if (!mountedRef.current) return;
+      if (!mountedRef.current) {
+        return;
+      }
       // Cancel a still-pending revert from a prior copy before starting a fresh success/error window.
       clearPending();
       // `copied` and `error` are mutually exclusive: a resolved write shows success and clears any

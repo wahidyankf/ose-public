@@ -45,16 +45,16 @@ history is the raw context) and draws on `creating-ai-powered-apps` (embeddings/
 - 2026-07-18 — the chosen embedding model + vector store versions and APIs are `[Unverified]` (version-
   volatile) — pin each at authoring. The "lost-in-the-middle" degradation is a documented research finding:
   `[Web-cited: Liu et al., "Lost in the Middle: How Language Models Use Long Contexts", arXiv:2307.03172
-(2023; TACL 2024) — https://arxiv.org/abs/2307.03172 ; accessed 2026-07-22]` — performance is highest
+  (2023; TACL 2024) — https://arxiv.org/abs/2307.03172 ; accessed 2026-07-22]` — performance is highest
   when relevant information sits at the start or end of the context and degrades in the middle.
 - 2026-07-20 — **co-23 durability split**. The **principle** is durable spine: order context
   stable-before-variable so a reusable prefix survives across calls. The **mechanism** is volatile and
   belongs only in this note — providers differ, and at time of writing Anthropic uses **explicit cache
   breakpoints** the caller places, while OpenAI applies an **automatic threshold of 1,024
   tokens**. Both mechanisms `[Web-cited: Anthropic prompt caching (explicit`cache_control`breakpoints) —
-https://platform.claude.com/docs/en/build-with-claude/prompt-caching ; and OpenAI prompt caching
-(automatic for prompts ≥ 1,024 tokens, cache hits in 128-token increments) —
-https://developers.openai.com/api/docs/guides/prompt-caching ; both accessed 2026-07-22]`. The specific
+  https://platform.claude.com/docs/en/build-with-claude/prompt-caching ; and OpenAI prompt caching
+  (automatic for prompts ≥ 1,024 tokens, cache hits in 128-token increments) —
+  https://developers.openai.com/api/docs/guides/prompt-caching ; both accessed 2026-07-22]`. The specific
   discount and TTL numbers (e.g. Anthropic cache-read ≈ 10% of input, 5-min default TTL) are vendor-
   specific and volatile — re-verify at authoring, and never state co-23 in terms of one vendor's mechanism.
 
@@ -141,8 +141,8 @@ https://developers.openai.com/api/docs/guides/prompt-caching ; both accessed 202
   compaction, retrieval, and memory rather than around a term. The name is given here so a learner can
   connect this material to the job-market vocabulary they will meet.
   `[Web-cited: Simon Willison, "Context engineering" (2025-06-27) — https://simonwillison.net/2025/Jun/27/context-engineering/ ;
-and Anthropic, "Effective context engineering for AI agents" (2025-09-29) —
-https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents ; both accessed 2026-07-22]`
+  and Anthropic, "Effective context engineering for AI agents" (2025-09-29) —
+  https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents ; both accessed 2026-07-22]`
   — the term's mid-2025 emergence, Willison's write-up date, and Anthropic's 2025-09-29 methodology are
   confirmed; the exact Lütke/Karpathy tweet timestamps (~2025-06-18/06-25) are corroborated but vary by
   hours across secondary sources. Treat the vocabulary as volatile — it shifted once within 2025 and may

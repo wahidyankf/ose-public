@@ -85,7 +85,7 @@ nothing; its evidence artifacts ride the Phase 1 PR
 
 1. [AI] Sync the worktree to latest `origin/main` and branch:
    `git fetch origin && git checkout main && git pull && git checkout -b
-ayokoding-learning-path-03-navigation-ui/<phase-slug>`.
+   ayokoding-learning-path-03-navigation-ui/<phase-slug>`.
 2. [AI] Stage only this phase's paths (`git add <explicit paths>` — never `git add -A`), commit
    thematically (Conventional Commits, imperative, no period), push the branch, open a **draft PR**
    against `main` (`gh pr create --draft --base main ...`) — CI runs on the PR.
@@ -296,7 +296,7 @@ back to the source plan; do not renumber to "close the gaps".
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `evidence/phase-0-snapshot.txt`
   (extended). Recorded exported signatures for `content-url.ts` (`contentUrl(locale, slug,
-pathId?)`, pathId already landed by url-restructure, additive-only), `prev-next.tsx`
+  pathId?)`, pathId already landed by url-restructure, additive-only), `prev-next.tsx`
   (`PrevNextProps`/`PrevNext`, no pathId passed today), `breadcrumb.tsx` (`BreadcrumbProps`/
   `Breadcrumb`/private `hrefFor`, DWT-001 mobile-collapse noted), and `tree-builder.ts` (6
   exports; `computePrevNext` groups siblings by parent-slug and weight, never crossing a parent
@@ -311,7 +311,7 @@ pathId?)`, pathId already landed by url-restructure, additive-only), `prev-next.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `evidence/phase-0-snapshot.txt`
   (extended). Recorded `resizable-sidebar.tsx` (`hidden … md:block` gate, `storageKey
-="ayokoding-sidebar-width"`, `minPct=15`/`maxPct=35`) and `mobile-nav.tsx` (single
+  ="ayokoding-sidebar-width"`, `minPct=15`/`maxPct=35`) and `mobile-nav.tsx` (single
   `Sheet`/`SheetContent side="left"`, preset-width storage key
   `"ayokoding-mobilenav-width"`, `SidebarTree` as the swap target). Also captured
   host-invariant baseline grep counts (`function ResizableSidebar`=1,
@@ -486,7 +486,7 @@ pathId?)`, pathId already landed by url-restructure, additive-only), `prev-next.
       `png="<PLAN>assets/$s-option-$o-desktop.png"; html="<PLAN>assets/src/$s-option-$o-desktop.html";
       test "$png" -nt "$html"` holds (mtime check), i.e.
       `for s in landing-hero paths-hub category-landing arc-landing path-landing course-path; do for o in a b; do
-png="<PLAN>assets/$s-option-$o-desktop.png"; html="<PLAN>assets/src/$s-option-$o-desktop.html"; test "$png" -nt "$html" || echo "STALE $s-$o"; done; done`
+  png="<PLAN>assets/$s-option-$o-desktop.png"; html="<PLAN>assets/src/$s-option-$o-desktop.html"; test "$png" -nt "$html" || echo "STALE $s-$o"; done; done`
       prints nothing after this step. Falsifiable the other way: **all 12 `.png` already exist on disk**
       today (verified — none is missing), so the pre-step count of `STALE` lines is not a fixed number;
       it depends on which stems were most recently re-rendered relative to their HTML source, and drifts
@@ -776,7 +776,7 @@ png="<PLAN>assets/$s-option-$o-desktop.png"; html="<PLAN>assets/src/$s-option-$o
   across all 6 screens' Hi-fi finalists blocks, each caption viewport-specific — none copied from
   its desktop alt text). Verified both grep counts return 12 (were 0 before). Ran the pre-push
   link-validator form (`--exclude plans/done --exclude apps/ayokoding-www/content --exclude
-apps/ose-www/content`): `All links valid! No broken links found.` — all 24 new targets resolve.
+  apps/ose-www/content`): `All links valid! No broken links found.` — all 24 new targets resolve.
   Along the way, caught and fixed a real defect: this checkbox's own copy of the Option-B paths-hub
   card count ("six cards"/"six badged cards") was wrong — visual inspection confirmed 8 cards,
   matching the desktop caption's own "eight path cards"; fixed in the source checkboxes above, my
@@ -855,7 +855,7 @@ apps/ose-www/content`): `All links valid! No broken links found.` — all 24 new
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: none (verification only). All three
   pass: (1) filtered link validation — `All links valid! No broken links found.`; (2) cross-plan
   filter — grep exits 1 (no match); (3) heading-hierarchy — `PASSED: no heading hierarchy
-violations found` (exit 0); markdownlint — `Summary: 0 error(s)` across 6 files (exit 0).
+  violations found` (exit 0); markdownlint — `Summary: 0 error(s)` across 6 files (exit 0).
 
 - [x] [AI] Draft PR opened; 3-cycle PR-Review complete; CI green; PR `[AI]`-merged; deployed (no-op —
       plan artefacts only).
@@ -1393,7 +1393,7 @@ violations found` (exit 0); markdownlint — `Summary: 0 error(s)` across 6 file
   `npx nx run ayokoding-www:specs:behavior:coverage` exits 0 ("Spec coverage valid! 40 specs, 282
   scenarios, 1023 steps — all covered."). **Correction**: the 9 scenarios were initially tagged
   `@unit @e2e` (mirroring `resizable-sidebar.feature`'s precedent); `nx run
-ayokoding-www-fe-e2e:specs:e2e:coverage` failed ("9 new unbound scenario(s) found") because no
+  ayokoding-www-fe-e2e:specs:e2e:coverage` failed ("9 new unbound scenario(s) found") because no
   Playwright step bindings exist yet for these scenarios — that gate filters to `@e2e`-tagged
   scenarios specifically
   (`apps/rhino-cli/src/application/e2e_coverage/parser.rs`). Retagged all 9 to `@unit` only;
@@ -1430,7 +1430,7 @@ ayokoding-www-fe-e2e:specs:e2e:coverage` failed ("9 new unbound scenario(s) foun
 - [x] [AI] Fix ALL failures — including preexisting issues not caused by these changes.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/course-library.test.ts` (preexisting typecheck bug found during a full
+  course-paths/shell/course-library.test.ts` (preexisting typecheck bug found during a full
   `typecheck` run — `libraryCourseIds.sort()` on a readonly array — fixed to
   `[...libraryCourseIds].sort()`, not caused by this plan's own diff but fixed per Root Cause
   Orientation rather than deferred).
@@ -1512,7 +1512,7 @@ course-paths/shell/course-library.test.ts` (preexisting typecheck bug found duri
 > _Suggested executor: `swe-typescript-dev` + `swe-e2e-dev`._
 >
 > **E2E target discipline**: `ayokoding-www:test:e2e` is `echo 'no-op: target not applicable for this
-project'` and always exits 0, so **no RED clause may point at it**. E2E for this app lives entirely in
+> project'` and always exits 0, so **no RED clause may point at it**. E2E for this app lives entirely in
 > the paired `ayokoding-www-fe-e2e` project (`npx bddgen && npx playwright test`) [Repo-grounded].
 
 ### Cycle 3.1 — Path landing + path card
@@ -1534,7 +1534,7 @@ project'` and always exits 0, so **no RED clause may point at it**. E2E for this
   ```
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www-fe-e2e/src/steps/
-course-paths.steps.ts` _(New file)_ — the spec failed as expected (no `path-landing.tsx` yet;
+  course-paths.steps.ts` _(New file)_ — the spec failed as expected (no `path-landing.tsx` yet;
   step definitions had nothing to render against).
 
 - [x] [AI] **GREEN (e2e fixture)** — add the fixture manifest under `<E2E>` _(New file)_ — a small
@@ -1545,13 +1545,13 @@ course-paths.steps.ts` _(New file)_ — the spec failed as expected (no `path-la
       data.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www-fe-e2e/fixtures/
-manifests/careers/{interview-ready/backend-track,immediately-effective/frontend-track,
+  manifests/careers/{interview-ready/backend-track,immediately-effective/frontend-track,
   immediately-effective/backend-track,fundamentally-strong/generalist-track}.json`,
   `apps/ayokoding-www-fe-e2e/fixtures/manifests/skills/e2e-fixture-{alpha,beta}.json` _(New files)_,
   `apps/ayokoding-www-fe-e2e/fixtures/manifests/README.md` _(New file, documents the set and why no
   dedicated "empty" fixture is needed)_, `apps/ayokoding-www-fe-e2e/playwright.config.ts` (wires
   `AYOKODING_WEB_MANIFESTS_DIR` into the local `webServer.env`), `infra/dev/ayokoding-www/
-docker-compose.yml` + `apps/ayokoding-www/Dockerfile` (same wiring for the CI docker e2e job).
+  docker-compose.yml` + `apps/ayokoding-www/Dockerfile` (same wiring for the CI docker e2e job).
   `just-enough-python` is the shared multi-badge course ID across two manifests, per the
   scenario's own design.
 
@@ -1565,7 +1565,7 @@ docker-compose.yml` + `apps/ayokoding-www/Dockerfile` (same wiring for the CI do
       section renders its fixture cards and no placeholder).
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/{path-landing.tsx,path-card.tsx}` _(New files; `path-card.tsx` also exports
+  course-paths/shell/{path-landing.tsx,path-card.tsx}` _(New files; `path-card.tsx` also exports
   `CategorySection`/`ArcGroup`)_, `<ROUTE>` wired to dispatch hub/category/arc/path-landing per
   `resolvePathsRoute`'s `resolution.kind`. Both commands exit 0.
 
@@ -1574,9 +1574,9 @@ course-paths/shell/{path-landing.tsx,path-card.tsx}` _(New files; `path-card.tsx
       `npx nx run ayokoding-www-fe-e2e:test:e2e && npx nx run ayokoding-www:lint` — acceptance: both exit 0.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/course-path-nav.ts` (new exported `manifestCourseOrder(manifest)` helper,
+  course-paths/shell/course-path-nav.ts` (new exported `manifestCourseOrder(manifest)` helper,
   wrapping `normalizeCourseRef`), `apps/ayokoding-www/src/features/course-paths/shell/
-{path-rail.tsx,path-landing.tsx}` (both now call the shared helper instead of mapping
+  {path-rail.tsx,path-landing.tsx}` (both now call the shared helper instead of mapping
   `normalizeCourseRef` independently). Both commands exit 0.
 
 ### Cycle 3.1a — Empty path-list state (shared, R7)
@@ -1598,7 +1598,7 @@ course-paths/shell/course-path-nav.ts` (new exported `manifestCourseOrder(manife
   ```
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/empty-path-list-state.test.tsx` _(New file)_ — failed as expected (module not
+  course-paths/shell/empty-path-list-state.test.tsx` _(New file)_ — failed as expected (module not
   found).
 
 - [x] [AI] **GREEN** — author `<FEAT>shell/empty-path-list-state.tsx` _(New file)_ per
@@ -1606,7 +1606,7 @@ course-paths/shell/empty-path-list-state.test.tsx` _(New file)_ — failed as ex
       — command: `npx nx run ayokoding-www:test:unit` — acceptance: exits 0.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/empty-path-list-state.tsx` _(New file)_. Exits 0.
+  course-paths/shell/empty-path-list-state.tsx` _(New file)_. Exits 0.
 
 - [x] [AI] **REFACTOR** — the component takes a `fallbackHref`/`fallbackLabel` prop pair, no hardcoded
       "careers" string inside it (so `arc-landing.tsx` can reuse it verbatim with a different fallback)
@@ -1648,7 +1648,7 @@ course-paths/shell/empty-path-list-state.tsx` _(New file)_. Exits 0.
       exit 0; only the careers-shaped fixture spec is asserted at this cycle.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/category-landing.tsx` _(New file)_. Both commands exit 0.
+  course-paths/shell/category-landing.tsx` _(New file)_. Both commands exit 0.
 
 - [x] [AI] **REFACTOR** — the careers branch reads its arc list from the loaded manifest index once, not
       per card — command: `npx nx run ayokoding-www-fe-e2e:test:e2e && npx nx run ayokoding-www:lint` —
@@ -1689,7 +1689,7 @@ course-paths/shell/category-landing.tsx` _(New file)_. Both commands exit 0.
       exit 0; both the careers and skills fixture specs pass together.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/ramp-milestone-strip.tsx` _(New file)_, `category-landing.tsx`'s skills branch
+  course-paths/shell/ramp-milestone-strip.tsx` _(New file)_, `category-landing.tsx`'s skills branch
   rewired to the real `path-card.tsx`/`RampMilestoneStrip` design. Both commands exit 0; both
   fixture specs pass together.
 
@@ -1734,7 +1734,7 @@ course-paths/shell/ramp-milestone-strip.tsx` _(New file)_, `category-landing.tsx
       exit 0; only the two-role fixture spec is asserted at this cycle.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/arc-landing.tsx` _(New file)_. Both commands exit 0.
+  course-paths/shell/arc-landing.tsx` _(New file)_. Both commands exit 0.
 
 - [x] [AI] **REFACTOR** — the role grid reads the arc's role count once, not per card — command:
       `npx nx run ayokoding-www-fe-e2e:test:e2e && npx nx run ayokoding-www:lint` — acceptance: both
@@ -1776,7 +1776,7 @@ course-paths/shell/arc-landing.tsx` _(New file)_. Both commands exit 0.
       exit 0; both the two-role and one-role fixture specs pass together.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-course-paths/shell/syllabus-preview.tsx` _(New file)_, rendered inline in `arc-landing.tsx`'s
+  course-paths/shell/syllabus-preview.tsx` _(New file)_, rendered inline in `arc-landing.tsx`'s
   single-role branch. Both commands exit 0 (once the step-text correction above was applied).
 
 - [x] [AI] **REFACTOR** — the role grid and `SyllabusPreview` list share the same "number is order"
@@ -1847,7 +1847,7 @@ course-paths/shell/syllabus-preview.tsx` _(New file)_, rendered inline in `arc-l
       exit 0.
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `<ROUTE>` calls `serverCaller.content.
-getBySlug` for the resolved path's slug (best-effort, silent no-op on `NOT_FOUND` per the careers
+  getBySlug` for the resolved path's slug (best-effort, silent no-op on `NOT_FOUND` per the careers
   no-regression clause below) and threads `bodyHtml` into `<FEAT>shell/path-landing.tsx`, which
   renders it via the shipped `MarkdownRenderer` between the title and the syllabus. Both commands
   exit 0.
@@ -1908,7 +1908,7 @@ getBySlug` for the resolved path's slug (best-effort, silent no-op on `NOT_FOUND
       and the existing `<APPSHELL>landing.test.tsx` is extended rather than deleted (it still exits 0).
 
   **Date**: 2026-07-25. **Status**: Done. **Files Changed**: `apps/ayokoding-www/src/features/
-app-shell/shell/hero.tsx` (adds the "Choose your path" eyebrow + `HERO_CAREERS_CARD_CAP`-capped
+  app-shell/shell/hero.tsx` (adds the "Choose your path" eyebrow + `HERO_CAREERS_CARD_CAP`-capped
   `PathCard` grid in `context="hero"`, sourced from the same `careersManifests(manifests)` helper the
   paths hub uses, plus "Compare all paths →" to `/{locale}/learn/paths`, a tertiary
   "Explore skills paths →" to `/{locale}/learn/paths/skills`, and "Browse the full course library →"
@@ -1971,11 +1971,11 @@ app-shell/shell/hero.tsx` (adds the "Choose your path" eyebrow + `HERO_CAREERS_C
   hamburger) drive it via external `open`/`onOpenChange` state, never `Dialog.Trigger` — so focus
   silently fell to `<body>` on every close, a genuine WCAG 2.4.3 (Focus Order) failure. Root-caused by
   reading `node_modules/@radix-ui/react-dialog/dist/index.mjs` directly. Fixed: `apps/ayokoding-www/
-src/features/app-shell/shell/use-mobile-nav-open.ts` and `mobile-nav-open-provider.tsx` now track
+  src/features/app-shell/shell/use-mobile-nav-open.ts` and `mobile-nav-open-provider.tsx` now track
   `lastTriggerRef` (the `document.activeElement` at the moment `setOpen(true)` is called);
   `mobile-nav.tsx`'s `SheetContent` gets an explicit `onCloseAutoFocus` that restores focus to it.
   Regression test added per the Regression Test Mandate: `apps/ayokoding-www/src/features/app-shell/
-shell/mobile-nav.test.tsx`, new describe block "Cycle 3.4 — focus returns to the control that opened
+  shell/mobile-nav.test.tsx`, new describe block "Cycle 3.4 — focus returns to the control that opened
   the drawer when it is dismissed" (RED confirmed against pre-fix code — `document.activeElement` was
   `<body>` — then GREEN after the fix). Both commands exit 0.
 
@@ -1993,7 +1993,7 @@ shell/mobile-nav.test.tsx`, new describe block "Cycle 3.4 — focus returns to t
   names), and the third is a `test.fixme` mention inside a prose comment in
   `ia-navigation-revamp.steps.ts`, not an actual call. No `course-paths` step definition contains
   `.skip`/`.fixme`, confirmed via `grep -n "test.skip\|test.fixme" apps/ayokoding-www-fe-e2e/src/
-steps/course-paths*.steps.ts` returning no matches — the acceptance clause's intent ("no skip/fixme
+  steps/course-paths*.steps.ts` returning no matches — the acceptance clause's intent ("no skip/fixme
   introduced by this cycle") holds; its literal repo-wide grep count does not, since it does not scope
   to files this cycle touched.
 
@@ -2027,7 +2027,7 @@ the first time here, at the e2e level, rather than via its own dedicated unit-le
     config silently **skips** (never fails) a scenario whose Gherkin step text has no exact-matching
     step definition, which masked all three of the following until scenarios were cross-referenced
     step-by-step against every registered definition text: 1. `apps/ayokoding-www-fe-e2e/src/steps/course-paths.steps.ts` — `"the page renders one arc card
-per arc with its member role(s) previewed"` had unescaped literal parentheses, which Cucumber
+    per arc with its member role(s) previewed"` had unescaped literal parentheses, which Cucumber
     Expressions parse as optional-text syntax rather than literal characters; fixed to
     `role\\(s\\)`. 2. Same file — `arc-landing-one-role.feature`'s `When` step reads "a reader opens that arc's
     landing page" but the registered definition was missing the "a reader opens" prefix; fixed to
@@ -2043,7 +2043,7 @@ per arc with its member role(s) previewed"` had unescaped literal parentheses, w
     text that contains the arc name as a substring (Playwright's `name` option is substring-matching,
     case-insensitive, by default); fixed with `exact: true`.
   - **Section-scoping bug** — `"no path card from either category is rendered outside its category's
-section"` used `section:has(h2)`, which also matches the hub's own outer wrapping `<section>`
+    section"` used `section:has(h2)`, which also matches the hub's own outer wrapping `<section>`
     (itself an ancestor of both category sections' `has`-matched `<h2>`); fixed to scope directly via
     `section[aria-labelledby='careers-heading']` / `[...='skills-heading']`.
   - **Fixture content cross-reference bug** —
@@ -2078,7 +2078,7 @@ section"` used `section:has(h2)`, which also matches the hub's own outer wrappin
     `path-banner.test.tsx`'s existing `setOpen` call-signature assertion updated to match (now
     asserts the trigger element is passed, not just `true`). Re-verified directly against `webkit`:
     `npx playwright test --project=webkit -g "The path rail collapses into the existing navigation
-drawer on a phone"` passes.
+    drawer on a phone"` passes.
   - **Manifest-integrity check was locale-scoped, crashing every page in an under-translated locale
     (genuine pre-existing defect, root-caused)** — also surfaced only under this aggregate run's full
     `en` + `id` locale coverage: `loadRoutePathData` validated every loaded manifest's `courseOrder`
@@ -2119,7 +2119,7 @@ drawer on a phone"` passes.
   exercised by a Phase 0-2 change). **Files Changed and deviations**:
   - **`vitest.config.ts` double-project glob match (genuine pre-existing defect, root-caused)** —
     `nx run ayokoding-www:test:unit`'s official invocation (not the narrower `--project unit
---project unit-fe <file>` filter used during individual cycles' GREEN steps) failed for
+    --project unit-fe <file>` filter used during individual cycles' GREEN steps) failed for
     `index-generator.unit.test.ts` and `service.unit.test.ts` with "Attempted to access a
     server-side environment variable on the client": the `unit-fe` project's
     `src/features/**/*.test.{ts,tsx}` glob is a suffix match, so `*` also swallows a
@@ -2159,9 +2159,9 @@ drawer on a phone"` passes.
     `paths-hub-category-grouping.steps.tsx`, `skills-path-landing-body.steps.tsx`,
     `landing-hero.steps.tsx`, `course-paths-accessibility.steps.tsx` (named distinctly from the
     pre-existing, unrelated `accessibility.steps.tsx`, which binds `gherkin/app-shell/
-accessibility.feature`) — all New files under `apps/ayokoding-www/test/unit/fe-steps/`.
+    accessibility.feature`) — all New files under `apps/ayokoding-www/test/unit/fe-steps/`.
   - `npx nx affected -t typecheck lint test:quick test:unit specs:behavior:coverage
---base=origin/ayokoding-learning-path-03-navigation-ui/feature` exits 0 (25 projects, 6
+    --base=origin/ayokoding-learning-path-03-navigation-ui/feature` exits 0 (25 projects, 6
     dependency tasks); `specs:behavior:coverage` reports "Spec coverage valid! 40 specs, 282
     scenarios, 1023 steps — all covered." `npx nx run ayokoding-www-fe-e2e:test:e2e` exits 0 (final
     clean 3-browser local run, after the WebKit focus-restoration fix above: 623 passed, 166
@@ -2248,7 +2248,7 @@ accessibility.feature`) — all New files under `apps/ayokoding-www/test/unit/fe
     resolved 25 affected projects — this plan's own diff is 118 files, entirely confined to
     `apps/ayokoding-www*`, `infra/dev/ayokoding-www/`, `specs/apps/ayokoding/behavior/ayokoding-www/`,
     and this plan's own folder (verified via `git diff --name-only $(git merge-base origin/main HEAD)
-HEAD`), but `rhino-cli`'s `specs:**` glob (repo-wide by design, needed for its own cross-repo
+    HEAD`), but `rhino-cli`'s `specs:**` glob (repo-wide by design, needed for its own cross-repo
     cardinality validation) treats any new `.feature` file anywhere as touching it, and most other
     projects declare `implicitDependencies: ["rhino-cli"]`, cascading "affected" status to the whole
     monorepo whenever a plan adds Gherkin anywhere — the exact reason Phase 3 scoped `--base` narrowly.
@@ -2300,11 +2300,11 @@ HEAD`), but `rhino-cli`'s `specs:**` glob (repo-wide by design, needed for its o
     Changed**: none — this checklist item's own premise (that the canonical course route was static
     before this plan's `searchParams` wiring) does not hold, so no boundary fix was needed or applied.
     The build's route table shows `ƒ /[locale]/[...slug]` (Dynamic) — but so does `ƒ /`, `ƒ
-/[locale]`, and `ƒ /[locale]/browse`, none of which this plan touches. Traced the cause to
+    /[locale]`, and `ƒ /[locale]/browse`, none of which this plan touches. Traced the cause to
     `apps/ayokoding-www/src/app/layout.tsx` (the ROOT layout), which calls `headers()`
     unconditionally to resolve the active locale for `<html lang>` — a Dynamic API that taints
     **every** route under it, repo-wide, unrelated to course-paths. Confirmed via `git show
-15ca44ace:apps/ayokoding-www/src/app/layout.tsx` (the Phase 0 baseline commit): byte-identical
+    15ca44ace:apps/ayokoding-www/src/app/layout.tsx` (the Phase 0 baseline commit): byte-identical
     `headers()` call already present before this plan's Phase 1 started. Independently confirmed by
     temporarily stripping the `searchParams` read out of `page.tsx` entirely (diagnostic-only edit,
     reverted via `git checkout --` immediately after, confirmed byte-identical restore via `diff`) and
@@ -2589,7 +2589,7 @@ HEAD`), but `rhino-cli`'s `specs:**` glob (repo-wide by design, needed for its o
   errors throughout (3 errors surfaced transiently on the one-role arc landing before the
   syllabus-preview fix landed; 0 after). **768px** — 0 errors throughout. **375px** — 0 errors
   throughout, including through the mobile-drawer open/close cycle (2 pre-existing `Missing
-Description` Radix warnings noted above, not errors). No failed network requests observed at any
+  Description` Radix warnings noted above, not errors). No failed network requests observed at any
   breakpoint (all navigations returned `200`, confirmed via `curl` for the landing route and via
   Playwright's own navigation success for every other route).
 
@@ -2997,7 +2997,7 @@ Description` Radix warnings noted above, not errors). No failed network requests
   - **Reproducibility**: Always, for any arc/path label long enough to exceed the rail's ~158px item
     width (confirmed for 2 of the 6 current fixture labels).
   - **Suggested clarification** (hypothesis): apply `truncate` (Tailwind's `overflow-hidden
-text-ellipsis whitespace-nowrap` combination) instead of bare `whitespace-nowrap`, and add a `title`
+    text-ellipsis whitespace-nowrap` combination) instead of bare `whitespace-nowrap`, and add a `title`
     attribute mirroring the full label so a hover reveals the complete text.
 
   **Date**: 2026-07-25. **Status**: Fixed (with a deliberate deviation from the suggested-clarification
@@ -3039,7 +3039,7 @@ text-ellipsis whitespace-nowrap` combination) instead of bare `whitespace-nowrap
     Enough Bash", "6 · Version Control & Git" render in plain black/gray text with no underline. (2)
     Inspect the DOM — both are real `<a href="...">` elements
     (confirmed live: `<a class="rounded-md px-2 py-1 text-sm hover:bg-accent hover:text-foreground"
-href="/en/learn/courses/just-enough-bash?path=skills/e2e-fixture-alpha">5 · Just Enough Bash</a>`) —
+    href="/en/learn/courses/just-enough-bash?path=skills/e2e-fixture-alpha">5 · Just Enough Bash</a>`) —
     the only affordance is a background-color change on `:hover`, invisible to touch users and to any
     sighted user who hasn't already moved a mouse over the row. (3) On the same page's/course's content
     body, compare the "Learning / Overview / Beginner Examples / …" table-of-contents links, which
@@ -3133,7 +3133,7 @@ href="/en/learn/courses/just-enough-bash?path=skills/e2e-fixture-alpha">5 · Jus
     Chromium (Playwright 1.60.0, headless), 375px, `en`, 2026-07-25.
   - **Steps to reproduce**: (1) Open the URL above at 375px. (2) Tap the "View path" button (confirmed
     live: `<button aria-expanded="false" aria-controls="mobile-nav-drawer"
-aria-label="View path: Open path course list — E2E Fixture Alpha Skills Path, course 1 of 2">`). (3)
+    aria-label="View path: Open path course list — E2E Fixture Alpha Skills Path, course 1 of 2">`). (3)
     In the opened drawer, observe a "Drawer width" label above two toggle buttons, "Default" and "Wide",
     positioned above the actual path/course list content. (4) Tap "Wide" — the drawer panel's measured
     width live-changes from 280px to 360px (`getBoundingClientRect().width`), with no other visible
@@ -3439,7 +3439,7 @@ aria-label="View path: Open path course list — E2E Fixture Alpha Skills Path, 
     `./evidence/phase-5-rule15-dwt-arc-landing-two-role-en-1280px.png`,
     `./evidence/phase-5-rule15-dwt-path-landing-en-1280px.png` (the live renders); computed-style
     excerpt: `{ borderLeftWidth: "4px", borderLeftColor: "lab(86.1348 0.424385 5.35419)", borderTopWidth:
-"1px", borderTopColor: "lab(86.1348 0.424385 5.35419)" }` on the `immediately-effective` `ArcCard`.
+    "1px", borderTopColor: "lab(86.1348 0.424385 5.35419)" }` on the `immediately-effective` `ArcCard`.
   - **Reproducibility**: Always (every card on every affected screen, all breakpoints, both colour
     schemes — confirmed identical in dark mode; this is a static, code-level omission, not a display
     artefact).
@@ -3492,7 +3492,7 @@ aria-label="View path: Open path course list — E2E Fixture Alpha Skills Path, 
     `Starts with: 1. 4 · Just Enough Python · 2. 7 · Data Structures & Algorithms Essentials →`. (3)
     Compare against `prd.md`'s own Screen 1b hi-fi mockup text for this exact component
     (`../assets/arc-landing-option-a-desktop.png`'s single-role panel): `"Starts with: 1. Just Enough
-Nvim · 2. Just Enough Lua · 3. Extending Neovim → ..."` — a clean single index per item, because the
+    Nvim · 2. Just Enough Lua · 3. Extending Neovim → ..."` — a clean single index per item, because the
     mockup's course titles carry no embedded number of their own. (4) Compare against the structurally
     analogous full syllabus on `path-landing.tsx` (Screen 2) for the SAME two courses
     (`./evidence/phase-5-rule15-dwt-path-landing-en-1280px.png`, `/en/learn/paths/skills/e2e-fixture-alpha`)
@@ -3613,7 +3613,7 @@ Nvim · 2. Just Enough Lua · 3. Extending Neovim → ..."` — a clean single i
   reconciliation doc comment in `hero.tsx` itself). RED: added an `id`-locale test per touched
   component asserting the Indonesian string renders; confirmed failing pre-fix (English string
   rendered instead). GREEN: routed every identified hardcoded string through `t(locale, key)`. `npx nx
-run ayokoding-www:test:unit`/`typecheck`/`lint` all green. Re-verified live: `/id`
+  run ayokoding-www:test:unit`/`typecheck`/`lint` all green. Re-verified live: `/id`
   (`./evidence/phase-5-rule15-dwt-fix-hero-en-1280px.png` — en control; id captured via unit tests, no
   further live `id` screenshot needed since every touched surface's `id` assertion is unit-tested
   directly), `/id/learn/paths/skills/e2e-fixture-alpha`
@@ -3671,7 +3671,7 @@ run ayokoding-www:test:unit`/`typecheck`/`lint` all green. Re-verified live: `/i
   with no resolvable content page" test to assert the humanized fallback instead of omission). RED:
   updated the test to assert `{ "does-not-exist": "Does Not Exist" }` instead of the key being absent;
   confirmed failing pre-fix. GREEN: one-line fallback change. `npx nx run
-ayokoding-www:test:unit`/`typecheck`/`lint` all green. Re-verified live at
+  ayokoding-www:test:unit`/`typecheck`/`lint` all green. Re-verified live at
   `/id/learn/paths/skills/e2e-fixture-alpha`
   (`./evidence/phase-5-rule15-dwt-fix-path-landing-id-fallback-1280px.png`): the syllabus now shows
   "Just Enough Bash" / "Version Control And Git" (humanized) instead of the raw
@@ -3788,7 +3788,7 @@ ayokoding-www:test:unit`/`typecheck`/`lint` all green. Re-verified live at
       `TypeScript quality gate` job's `nx affected` invocation excludes `test:e2e` entirely — see CI job
       command in the Phase 6 CI evidence below). Routed to Phase 7 Knowledge Capture as a
       `plans/backlog/` candidate rather than fixed inline (out of this plan's scope). `nx run
-ayokoding-www:build` — exit 0.
+  ayokoding-www:build` — exit 0.
 - [x] [AI] Monitor the final `main` CI run (poll every ~2 min; one
       `gh run view --json status,conclusion` per wakeup; never `gh run watch`) — acceptance: all GitHub
       Actions green; fix root causes and push follow-ups (own PR → review → `[AI]` merge) until green.
@@ -3802,11 +3802,11 @@ ayokoding-www:build` — exit 0.
       rendering layer with no regression for no-path readers.
       Evidence: `apps-ayokoding-www-deployer` force-pushed `main`@`0834ac1b7` to `prod-ayokoding-www`
       (`a103eb8b5..0834ac1b7`). Direct verification: `https://www.ayokoding.com/en` → 200, `.../en
-/learn/paths` → 200 (`<title>Paths | AyoKoding</title>`), `.../en/learn/courses/just-enough-nvim`
+  /learn/paths` → 200 (`<title>Paths | AyoKoding</title>`), `.../en/learn/courses/just-enough-nvim`
       (no `?path=`) → 200, final URL unchanged (no redirect to a `?path=`-bearing URL),
       `<title>1 · Just Enough Nvim | AyoKoding</title>`.
 - [x] [AI] Fast-forward local `main` after the last side-worktree push (`git checkout main && git pull
---ff-only`) so the primary checkout does not silently diverge — acceptance: `git status` reports
+  --ff-only`) so the primary checkout does not silently diverge — acceptance: `git status` reports
       `main` up to date with `origin/main`.
       Evidence: base checkout (`~/ose-projects/ose-public`) `git status` → `On branch main...
       Your branch is up to date with 'origin/main'` at `0834ac1b7`, working tree clean.
@@ -3853,7 +3853,7 @@ ayokoding-www:build` — exit 0.
       its terminal routing state.
       Evidence: all 3 surviving entries are non-code (`.claude/agents/`, workflow docs) and small —
       routed inline: 2 to `.claude/agents/pr-review-fixer.md`, 1 to `repo-governance/workflows/plan/
-plan-execution.md`. No code-homed (`apps/`/`libs/`/tests) learning surfaced, so no new
+  plan-execution.md`. No code-homed (`apps/`/`libs/`/tests) learning surfaced, so no new
       `plans/backlog/` filing was needed — the one candidate that would have been code-homed
       (`course-rehome-redirects.feature` concurrency) is already tracked by the existing backlog plan
       `harden-ayokoding-www-fe-e2e-bulk-link-concurrency`.
@@ -3908,7 +3908,7 @@ plan-execution.md`. No code-homed (`apps/`/`libs/`/tests) learning surfaced, so 
       link after that plan archives into `plans/done/YYYY-MM-DD__…` — command 1 alone cannot see it,
       because it excludes `plans/done`.
       **Evidence**: command 1 → `All links valid! No broken links found.` Command 2 → `grep -F
-"ayokoding-learning-path-03-navigation-ui"` on command-1's output, exit 1 (no match). Command 3
+  "ayokoding-learning-path-03-navigation-ui"` on command-1's output, exit 1 (no match). Command 3
       (`md heading-hierarchy validate` + `markdownlint-cli2`, scoped to `<PLAN>`) → both exit 0, 6 files
       linted, 0 errors.
 - [x] [AI] Verify ALL manual assertions pass (Playwright MCP) with committed evidence in
@@ -3934,16 +3934,16 @@ plan-execution.md`. No code-homed (`apps/`/`libs/`/tests) learning surfaced, so 
       remaining 6 (Screen 4) belong to `ayokoding-learning-path-01-url-restructure`. Do NOT copy that
       plan's renders into this folder to make the number read 42 — a duplicated matrix drifts.
       **Evidence**: `find <PLAN>assets -name '*-option-*-*.png' | wc -l` → `36`. `grep -o -- "Selected:
-Option B — Left path rail" <PLAN>prd.md | wc -l` → `1`. `grep -c "Selection: PENDING" <PLAN>prd.md`
+  Option B — Left path rail" <PLAN>prd.md | wc -l` → `1`. `grep -c "Selection: PENDING" <PLAN>prd.md`
       → `0`.
 - [x] [AI] Verify the no-path invariant one last time on production: a canonical course URL renders the
       generic sidebar with no path chrome — acceptance: confirmed with a committed screenshot.
       **Evidence**: Playwright MCP navigated to `https://www.ayokoding.com/en/learn/courses/just-enough-nvim`
       (no `?path=`) on production — final URL unchanged (no redirect), title `1 · Just Enough Nvim |
-AyoKoding`. Screenshot committed:
+  AyoKoding`. Screenshot committed:
       ![Production canonical course URL with no `?path=` renders the generic sidebar with no path chrome](./evidence/phase-8-prod-no-path-invariant-en-1280px.png)
 - [x] [AI] Move: `git mv plans/in-progress/ayokoding-learning-path-03-navigation-ui/
-plans/done/YYYY-MM-DD__ayokoding-learning-path-03-navigation-ui/` using today's completion date (the
+  plans/done/YYYY-MM-DD__ayokoding-learning-path-03-navigation-ui/` using today's completion date (the
       `evidence/` and `assets/` subfolders move with it).
       **Evidence**: `git mv` to `plans/done/2026-07-25__ayokoding-learning-path-03-navigation-ui/` — 169
       files renamed (README/brd/prd/tech-docs/delivery/learnings + `assets/` + `evidence/`).

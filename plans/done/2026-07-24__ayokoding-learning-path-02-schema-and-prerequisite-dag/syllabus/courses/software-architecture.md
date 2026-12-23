@@ -67,7 +67,7 @@ Python where code appears, else annotated C4 diagrams.
   `I = Ce / (Ca + Ce)` (0 = maximally stable, 1 = maximally unstable). Source: R.C. Martin (SDP / _Clean
   Architecture_). Constantine & Yourdon's _Structured Design_ (Yourdon Press/Prentice-Hall, 1975 & **1979**
   editions) is `[Web-cited: Yourdon & Constantine, _Structured Design_ —
-https://www.goodreads.com/book/show/946145.Structured_Design ; accessed 2026-07-22]`; note the
+  https://www.goodreads.com/book/show/946145.Structured_Design ; accessed 2026-07-22]`; note the
   coupling/cohesion vocabulary itself predates the book (Stevens, Myers & Constantine, "Structured Design,"
   _IBM Systems Journal_, 1974) — attribute the terms to that lineage, the textbook to 1979.
 - **Dependency Inversion Principle** — "High-level modules should not depend on low-level modules. Both

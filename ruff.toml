@@ -1,0 +1,4 @@
+# scripts/retire-ci-node-npm.py and scripts/test-ci-node-npm.py are adopted byte for byte from ose-rules, so the Python
+# formatter leaves them as they are. force-exclude keeps the exclusion when format-staged names the files explicitly.
+force-exclude = true
+exclude = ["scripts/retire-ci-node-npm.py", "scripts/test-ci-node-npm.py"]

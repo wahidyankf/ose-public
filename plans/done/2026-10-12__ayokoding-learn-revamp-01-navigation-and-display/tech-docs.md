@@ -117,7 +117,7 @@ toolchain against the class list used by `MARKDOWN_PROSE_CLASS` in
 - **Headings.** `src/features/content/core/parser.ts` runs `rehype-autolink-headings` with
   `{ behavior: "wrap" }`, which wraps every heading's text in `<a href="#id">`. The typography
   plugin styles every `a` with `color: var(--tw-prose-links); text-decoration: underline;
-font-weight: 500`, and `MARKDOWN_PROSE_CLASS` adds `prose-a:text-primary` (the app's primary is
+  font-weight: 500`, and `MARKDOWN_PROSE_CLASS` adds `prose-a:text-primary` (the app's primary is
   blue, `hsl(221.2 83.2% 53.3%)` in `src/app/globals.css`). So every section heading renders blue and
   underlined, like a link.
 - **Inline code.** The typography plugin emits `.prose :where(code)::before` and `::after` with

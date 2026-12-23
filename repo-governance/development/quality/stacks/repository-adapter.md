@@ -18,7 +18,7 @@ decisions and deviations. Commands, test levels, and omitted targets live in eac
 | Pack          | Status  | Reason                                                                                                                                                                   |
 | ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `typescript`  | adapted | the [TypeScript style guide](../../../../docs/explanation/software-engineering/programming-languages/typescript/README.md) wins where stricter                           |
-| `javascript`  | adapted | `scripts/*.mjs` carry no type-check gate yet; see [Adopter Decisions](repository-adapter/adopter-decisions.md)                                                           |
+| `javascript`  | adapted | project-wide `checkJs` with three frozen evidence waivers; see [Adopter Decisions](repository-adapter/adopter-decisions.md)                                              |
 | `fsharp`      | adapted | the [F# style guide](../../../../docs/explanation/software-engineering/programming-languages/f-sharp/README.md) wins where stricter; F# is the default for a new backend |
 | `golang`      | adopted | as written; `ayokoding-web` is the Go project (see [Project Applicability](repository-adapter/project-applicability.md))                                                 |
 | `python`      | adopted | as written                                                                                                                                                               |

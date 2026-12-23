@@ -36,24 +36,23 @@ The `public-safety-commit-message` gate there screens each message for public-sa
 **Tool**: [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint).
 `@commitlint/cli` and `@commitlint/config-conventional` are pinned devDependencies in `package.json`.
 
-**Configuration**: `commitlint.config.js`
+**Configuration**: the `commitlint` key in `package.json`
 
-```javascript
-module.exports = {
-  extends: ["@commitlint/config-conventional"],
-};
+```json
+"commitlint": {
+  "extends": ["@commitlint/config-conventional"]
+}
 ```
 
 **Note for Node.js 24+**: Node v24 introduced changes to module loading. Ensure:
 
-- Project has `package.json` (this project uses npm workspaces )
-- Or rename config to `commitlint.config.mjs` if using ES6 modules
+- Project has `package.json` (this project uses pnpm workspaces )
 
 **Run it yourself** against a message file; it exits 1 on a violation:
 
 ```bash
 ./hippo run --class ephemeral --resource-tier light --disk-path . -- \
-  npm exec -- commitlint --edit <message-file>
+  pnpm exec commitlint --edit <message-file>
 ```
 
 **Validates:**

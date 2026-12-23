@@ -229,7 +229,7 @@ Colocated under `object-oriented-programming-essentials/learning/code/`; every e
 - **ex-52 · invariant-in-init-and-setter** — enforce the same rule in both `__init__` and the setter — verify
   neither path admits an invalid state. (co-17, co-07)
 - **ex-53 · repr-round-trip** — write a `__repr__` that reconstructs the object — verify `eval(repr(obj)) ==
-obj`. (co-04, co-05)
+  obj`. (co-04, co-05)
 - **ex-54 · encapsulated-collection** — expose a read-only copy/tuple of an internal `list` — verify caller
   mutation of the returned view leaves internals untouched. (co-02, co-16)
 - **ex-55 · duck-typed-function** — `total_area(shapes: Iterable[HasArea]) -> float` calling `.area()` —

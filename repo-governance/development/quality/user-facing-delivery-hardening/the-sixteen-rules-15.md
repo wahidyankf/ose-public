@@ -19,7 +19,7 @@ when_to_use: "Use when a web-UI feature-change plan is nearing archival."
    supported locales** (e.g., `/en/` and `/id/` paths for a bilingual app — a single-locale retest is
    incomplete). **Record each resulting finding in `delivery.md` as a new unchecked task-list
    checkbox**, source-attributed (`- [ ] EWT-NNN:` / `- [ ] UWT-NNN:` / `- [ ] DWT-NNN: <defect> —
-fix before archival`), in a labelled "Rule-15 three-tester retest follow-ups" section, and each
+   fix before archival`), in a labelled "Rule-15 three-tester retest follow-ups" section, and each
    SG-### spec-gap / USS-### spec-suggestion as its own unchecked checkbox folded into the `specs/**`
    coverage steps per [Feature Change Completeness](.././feature-change-completeness.md). The
    in-place append is performed by invoking each tester with **`output-mode: delivery`** and the

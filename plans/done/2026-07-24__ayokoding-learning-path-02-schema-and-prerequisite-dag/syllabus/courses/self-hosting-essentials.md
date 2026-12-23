@@ -46,7 +46,7 @@ minimal app code (a small service from earlier courses) and focuses on ops/confi
   managed buildpack platform) — pin and re-verify at authoring; keep the module portable across a couple of
   proxy/PaaS choices. Current-as-of value for the hedge: Caddy latest stable **v2.11.4**
   `[Web-cited: caddyserver/caddy releases — https://github.com/caddyserver/caddy/releases ; accessed
-2026-07-22]` (Nginx and the PaaS choice still to be pinned when a concrete version is drafted).
+  2026-07-22]` (Nginx and the PaaS choice still to be pinned when a concrete version is drafted).
 - 2026-07-18 — `[Needs Verification]`: any provider-specific VM provisioning UI/CLI — keep the steps
   provider-agnostic where possible.
 

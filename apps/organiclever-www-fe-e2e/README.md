@@ -8,23 +8,23 @@ forms, and the static page meets its WCAG-focused checks from a visitor's point 
 
 ```bash
 # Install Chromium once on this machine
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www-fe-e2e:install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www-fe-e2e:install
 
 # Run all browser scenarios; the test target starts the site it needs
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www-fe-e2e:test:e2e
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www-fe-e2e:test:e2e
 ```
 
 For an interactive investigation, use
-`./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www-fe-e2e:test:e2e:ui`.
+`./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www-fe-e2e:test:e2e:ui`.
 To open the last report, use
-`./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www-fe-e2e:test:e2e:report`.
+`./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www-fe-e2e:test:e2e:report`.
 
 ## Checks and specs
 
 ```bash
-npm exec nx -- run organiclever-www-fe-e2e:test:quick
-npm exec nx -- run organiclever-www-fe-e2e:test:behaviour:coverage
-npm exec nx -- run organiclever-www-fe-e2e:test:e2e
+pnpm exec nx run organiclever-www-fe-e2e:test:quick
+pnpm exec nx run organiclever-www-fe-e2e:test:behaviour:coverage
+pnpm exec nx run organiclever-www-fe-e2e:test:e2e
 ```
 
 The default target is `http://localhost:3200`. Set `BASE_URL` only to check another running

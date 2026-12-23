@@ -11,8 +11,7 @@ exists.
 1. **Baseline** — `WebFetch` the target(s) for rendered text, headings, nav labels, and link
    discovery; `Bash curl -sS -D - -o /dev/null` to read the redirect/locale-prefix/trailing-slash
    structure that feeds the URL-naturalness pass.
-2. **Interactive walkthrough & responsive passes** — write a Playwright script to `local-tmp/` and
-   run it via `npx playwright` to navigate each task step, click, fill benign data, resize to each
+2. **Interactive walkthrough & responsive passes** — drive the browser with the Playwright MCP tools to navigate each task step, click, fill benign data, resize to each
    breakpoint, capture screenshots, read console/network for surprising behaviour, and time perceived
    latency on key interactions (flag > ~400 ms without a progress indicator). Iterate the walkthrough
    over EVERY supported locale × EVERY breakpoint, and save cited screenshots under the resolved

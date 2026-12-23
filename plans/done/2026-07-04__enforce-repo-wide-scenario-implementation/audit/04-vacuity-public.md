@@ -102,11 +102,11 @@ specific, verifiable ways:
    `project.json` invocation passes none of them — it uses the pooled whole-app-dir mode.
 2. **The `@covers`-marker engine is not wired to this command at all.**
    `application::behavior_coverage::validator::validate()` (the per-scenario, per-level, `// @covers
-<spec>:<title>` marker engine documented in `02-covers-adoption-public.md`) is never called from
+   <spec>:<title>` marker engine documented in `02-covers-adoption-public.md`) is never called from
    `commands/specs_coverage.rs::run`/`run_domain` — grepping the whole `apps/rhino-cli/src/commands/`
    tree for `behavior_coverage` returns nothing. rhino-cli's own test source confirms this explicitly:
    `apps/rhino-cli/tests/specs_tree.rs:6-16` states _"The live CLI verb `specs behavior-coverage
-validate` (`commands::specs_coverage::run`) is a different thing — Gherkin-step-vs-test-implementation
+   validate` (`commands::specs_coverage::run`) is a different thing — Gherkin-step-vs-test-implementation
    gap checking, not `@covers` level-tag validation. The real `@covers` engine is dead/unwired CLI
    code"_. The `@covers`-marker engine currently exists only as dead code from the live command's
    perspective — exercised solely by rhino-cli's own `tests/specs_tree.rs` cucumber suite

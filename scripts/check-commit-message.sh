@@ -3,7 +3,7 @@
 # The registry binds the message text into RHINO_GATE_MESSAGE, so this script never trusts a file path.
 # At pull-request that text is every message in the range joined into one blob, and an empty range leaves it empty.
 # Each commit is linted on its own by scripts/check-commit-range.sh.
-# Commitlint reads the message on standard input and checks it against commitlint.config.js.
+# Commitlint reads the message on standard input and checks it against the commitlint key in package.json.
 set -euo pipefail
 
 if [ -z "${RHINO_GATE_MESSAGE:-}" ]; then
@@ -16,4 +16,4 @@ if [ -z "${RHINO_GATE_MESSAGE:-}" ]; then
 	echo "RHINO_GATE_MESSAGE is required" >&2
 	exit 1
 fi
-printf '%s\n' "$RHINO_GATE_MESSAGE" | npm exec -- commitlint
+printf '%s\n' "$RHINO_GATE_MESSAGE" | pnpm exec commitlint

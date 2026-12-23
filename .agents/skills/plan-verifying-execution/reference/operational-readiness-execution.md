@@ -24,7 +24,7 @@ protocols. These are CRITICAL findings if missing.
 
 3. **Preexisting Issues Were Fixed**
    - Review git log for fix commits addressing preexisting issues (e.g., `fix(lint): resolve
-preexisting ...`)
+     preexisting ...`)
    - Run quality gates to confirm no preexisting failures remain
    - If preexisting failures still exist in affected projects, report as HIGH finding
    - The root cause orientation principle requires proactive fixing of encountered issues
@@ -49,9 +49,9 @@ preexisting ...`)
 
 6. **Environment Setup Was Performed**
    - Verify the plan included environment setup steps and they were completed
-   - Check that `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` and then
-     `rtk npm run doctor` ran at the selected worktree root before any work, with
-     `./rhino toolchain provision --apply` and a repeat `rtk npm run doctor` wherever it reported
+   - Check that `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile` and then
+     `rtk pnpm run doctor` ran at the selected worktree root before any work, with
+     `./rhino toolchain provision --apply` and a repeat `rtk pnpm run doctor` wherever it reported
      drift; another checkout or inferred equivalent does not count
    - Missing setup evidence: MEDIUM finding
 

@@ -32,8 +32,8 @@ user rejects it, Phase 2 removes `windows` from the closed reason list and Phase
   `worktrees/ayokoding-learn-revamp-05-code-harness/`; initial branch
   `ayokoding-learn-revamp-05-code-harness-base`; creator Muse Code session `muted-ara`;
   created 2026-10-18T~06:20Z via `rtk git worktree add -b
-ayokoding-learn-revamp-05-code-harness-base worktrees/ayokoding-learn-revamp-05-code-harness
-origin/main` from the repository root; initialized with `npm install` (exit 0, Husky hooks
+  ayokoding-learn-revamp-05-code-harness-base worktrees/ayokoding-learn-revamp-05-code-harness
+  origin/main` from the repository root; initialized with `npm install` (exit 0, Husky hooks
   installed) and `npm run doctor` (exit 0, no toolchain drift).
 - **Delivery Branch Inventory:**
 

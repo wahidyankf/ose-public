@@ -67,7 +67,7 @@ names, and the staging area, and every id you print is checked against what the 
   search results 2026-10-09). The maker states the date and re-checks.
 - The index file format version 2 (`gitformat-index`), the pack format and its offset delta (`gitformat-pack`):
   the maker reads both pages and cites them. The maker verifies by a Phase 2 probe that `update-index
---cacheinfo` writes zero stat fields so the raw index bytes are reproducible; if not, the unit compares
+  --cacheinfo` writes zero stat fields so the raw index bytes are reproducible; if not, the unit compares
   `ls-files --stage` instead.
 - The shell toolchain's Git version is whatever its Debian snapshot holds (probably 2.47); the course never
   prints it.
@@ -216,7 +216,7 @@ names, and the staging area, and every id you print is checked against what the 
 - **ex-56 · three-state-compare** — classify files across HEAD, index, and working tree — verify six states.
   (co-26) [D]
 - **ex-57 · status-short** — print the short status codes — verify the output equals real Git's `status
---porcelain` for the same tree. (co-26) [S]
+  --porcelain` for the same tree. (co-26) [S]
 - **ex-58 · ignore-rules** — match globs, directories, and negation — verify a table of paths. (co-26)
 - **ex-59 · line-diff-lcs** — compute a line diff with the longest common subsequence — verify the edit script.
   (co-27) [D]

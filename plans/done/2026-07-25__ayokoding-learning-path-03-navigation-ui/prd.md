@@ -1737,15 +1737,15 @@ Screens 0, 1, and 2 selected Option A; **Screen 3 selected Option B** (left path
   `<p className="mt-2 text-muted-foreground">` "Eight paths, two ways in."
 - **`CategorySection`** (net-new, one per category, in document order Careers then Skills): a
   `<section aria-labelledby="{category}-heading">` with an eyebrow `<h2 id="{category}-heading"
-className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">` — "Careers ·
+  className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">` — "Careers ·
   converging within your role" (`text-[var(--hue-honey-ink)]`-adjacent neutral) / "Skills · up and
   running fast, then deeper and deeper" (`text-[var(--hue-sky-ink)]`).
 - **Careers section body**: one **`ArcGroup`** (net-new) per arc, each an `<h3 className="mt-6 text-xs
-font-medium uppercase tracking-wide text-muted-foreground">` arc name followed by
+  font-medium uppercase tracking-wide text-muted-foreground">` arc name followed by
   `<ul className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">` containing that arc's
   role `PathCard`s (1 for `interview-ready` / `fundamentally-strong`, 2 for `immediately-effective`).
 - **Skills section body**: no `ArcGroup` wrapper — a flat `<ul className="mt-4 grid grid-cols-1 gap-4
-md:grid-cols-2">` of the **four** subject `PathCard`s (amendment A10 — up from two) directly under
+  md:grid-cols-2">` of the **four** subject `PathCard`s (amendment A10 — up from two) directly under
   the section heading.
 - **`PathCard`** (net-new, composes the existing **`SectionCard` pattern** — the whole card is a single
   `<Link className="group block focus-visible:outline-none">`, so there is **no** nested button and no

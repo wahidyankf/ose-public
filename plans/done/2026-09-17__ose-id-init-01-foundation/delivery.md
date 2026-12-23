@@ -167,7 +167,7 @@ blocks the gate.
       (new worktree, branch `ose-id-init-01-foundation-base` from `origin/main`@`d9a832b6a`),
       `evidence/phase-0/worktree-identity.md` (new). No prior worktree was registered for this plan;
       provisioned cleanly with `rtk git worktree add -b ose-id-init-01-foundation-base
-worktrees/ose-id-init-01-foundation origin/main`. Branch inventory recorded.
+  worktrees/ose-id-init-01-foundation origin/main`. Branch inventory recorded.
 - [x] [AI] Inside the resolved worktree, run
       `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm install` and
       `rtk npm run doctor -- --fix` (the wrapper admits Doctor transactionally through HIPPO);
@@ -176,7 +176,7 @@ worktrees/ose-id-init-01-foundation origin/main`. Branch inventory recorded.
       **Date**: 2026-09-16. **Status**: Done. **Files Changed**: none (dependency install/doctor only;
       `node_modules/` is gitignored). `npm install` exited 0 (1572 packages added, doctor 19/19 tools
       OK). `npm run doctor -- --fix` exited 0 ("Nothing to fix — all tools are installed."). `git
-status --short` returned empty — no secret or unexplained generated change.
+  status --short` returned empty — no secret or unexplained generated change.
 - [x] [AI] Inspect generators and nearest projects with
       `rtk npm exec nx -- show projects`, `rtk rg -n "net10.0|CSharp|Next.js" apps project.json`, and
       `rtk rg -n "test:e2e|test:integration|test:quick" repo-governance apps`; record selected sibling
@@ -281,12 +281,12 @@ status --short` returned empty — no secret or unexplained generated change.
       (AC-FND-01..08, AC-FND-04 split BE/WEB); 7 new owner/corpus/domain README indexes; edited
       `specs/apps/ose/README.md` (owner/product count, two new annotated bullets); new
       `evidence/phase-1/specs.txt`. `specs audit` → EXIT 0 (`SPECS AUDIT PASSED: all 2 validators
-passed`); `specs structure validate` and `specs counts validate` → EXIT 0 each; the repo's own
+  passed`); `specs structure validate` and `specs counts validate` → EXIT 0 each; the repo's own
       Gherkin parser/tag-policy validator (`validateFeatureSource`) → 0 errors across all 9 files (19
       expanded scenarios); zero `AC-FND`/`ose-id-init`/`@tag` occurrences in any `.feature` file; zero
       duplicate scenario titles. One unrelated `readme-index` finding was reported against a file
       created concurrently by the architecture-lane checkbox (`id-be/architecture/hexagonal-dependency-
-boundary.md`, unannotated link) — not this checkbox's scope, tracked under that checkbox instead.
+  boundary.md`, unannotated link) — not this checkbox's scope, tracked under that checkbox instead.
       Noted for later: `repo-config.yml` `md-readme-index.trees` does not yet list the two new owners
       (routed to Phase 5 Automatic Rule-Impact Coverage); `tech-docs/004`'s file-impact tree says
       `architecture/*.md` while the enforced convention is one `architecture.md` per owner (flagged for
@@ -333,15 +333,15 @@ boundary.md`, unannotated link) — not this checkbox's scope, tracked under tha
       any accessibility or scope finding returns to the owning diagram before adapter work.
       **Date**: 2026-09-16. **Status**: Done (delegated to `specs-maker`). **Files Changed**: 8 new files
       — `architecture.md` (canonical index) + `architecture/{README.md,hexagonal-dependency-boundary.md,
-routes-configuration-and-health.md}` under `id-be`, `architecture.md` +
+  routes-configuration-and-health.md}` under `id-be`, `architecture.md` +
       `architecture/{README.md,runtime-guard-and-status-reporting.md}` under `id-web`, and
       `evidence/phase-1/architecture.txt`. `md mermaid validate specs/apps/ose` → EXIT 0 (19 diagrams, 0
       findings); rerun with `--max-label-len 20` (the stricter registry gate) → EXIT 0; `specs structure
-validate --app ose` → EXIT 0; `md links validate specs/apps/ose` → EXIT 0 (12575 links). All 8
+  validate --app ose` → EXIT 0; `md links validate specs/apps/ose` → EXIT 0 (12575 links). All 8
       diagrams carry `accTitle`/`accDescr`, the verified accessible palette, and text-based (not
       color-only) status. Structural note: the checkbox/tech-docs/004 said `architecture/*.md` only, but
       the enforced convention (`repo-governance/conventions/structure/specs-directory-structure/logical-
-owner-corpus.md`; `RhinoCli.Application/src/Specs.fs`) requires a single `<owner>/architecture.md`
+  owner-corpus.md`; `RhinoCli.Application/src/Specs.fs`) requires a single `<owner>/architecture.md`
       canonical index — satisfied both by adding `architecture.md` as the indexed root with the detail
       views still under `architecture/`; corrected `tech-docs/004`'s file-impact tree to list both.
       Corrected a stated premise in this checkbox's own delegation brief: `ose-id-web` DOES read the
@@ -353,7 +353,7 @@ owner-corpus.md`; `RhinoCli.Application/src/Specs.fs`) requires a single `<owner
       case exists because `ose-id-be` is the repository's first C# application, and
       `tech-docs/005-bdd-spec-delta-and-adapter-map.md` already commits every backend binding to `.cs`
       files (e.g. `LocalStackPolicySteps.cs`, `HealthSteps.cs`). Without this extension, `nx run-many -t
-test:coverage:behaviour --projects=ose-id-be,...` cannot detect any C# binding and would silently
+  test:coverage:behaviour --projects=ose-id-be,...` cannot detect any C# binding and would silently
       misreport every backend scenario as unbound even after Phase 2 implements them. Adopt Reqnroll
       (`Reqnroll.xUnit`, MIT-licensed, the SpecFlow successor) as the C# Gherkin step-binding library:
       `[Binding]` classes with `[Given("...")]`/`[When("...")]`/`[Then("...")]` string-pattern method
@@ -363,7 +363,7 @@ test:coverage:behaviour --projects=ose-id-be,...` cannot detect any C# binding a
       existing test suite, and record the convention in
       `docs/explanation/software-engineering/programming-languages/c-sharp/testing-standards.md`.
       Acceptance: the script's own test suite passes, a synthetic fixture `.cs` file with a `[Given("a
-case")]` binding is detected identically to the Java case, and
+  case")]` binding is detected identically to the Java case, and
       `apps/rhino-cli/scripts/rhino-bin.sh gate run --surface=pre-push` remains green for the changed
       `scripts/` and `docs/` paths. Save the diff summary and test transcript at
       `evidence/phase-1/bdd-tooling-csharp-extension.txt`.
@@ -390,8 +390,8 @@ case")]` binding is detected identically to the Java case, and
       bindings are zero. Any unrelated or structurally invalid finding returns to the owning specs checkbox;
       missing new bindings continue only to the adapter-map checkbox.
       **Date**: 2026-09-16. **Status**: Done (delegated to `swe-csharp-dev` for backend, `swe-typescript-
-dev` for web, in parallel). **Files Changed**: `apps/ose-id-be/{project.json,behaviour-
-coverage.json}`, `apps/ose-id-be-e2e/{project.json,behaviour-coverage.json}`,
+  dev` for web, in parallel). **Files Changed**: `apps/ose-id-be/{project.json,behaviour-
+  coverage.json}`, `apps/ose-id-be-e2e/{project.json,behaviour-coverage.json}`,
       `apps/ose-id-web/{project.json,behaviour-coverage.json}`,
       `apps/ose-id-web-e2e/{project.json,behaviour-coverage.json}` (all new — registration/config only,
       zero `.cs`/`.ts`/`.tsx` source, zero `.csproj`, per grounding: `nx run-many` against unregistered
@@ -541,12 +541,12 @@ coverage.json}`, `apps/ose-id-be-e2e/{project.json,behaviour-coverage.json}`,
       remains visible to readiness, and every forbidden DDL probe is denied. No test-only lifecycle
       command or route may be introduced because foundation metadata has no removal lifecycle.
       **Date**: 2026-09-16. **Status**: Done. **Files Changed**: `OseId.Infrastructure/Persistence/
-Migrations/20260916060219_CreateIdentityFoundation.cs` (audit envelope, named constraints, hard-
+  Migrations/20260916060219_CreateIdentityFoundation.cs` (audit envelope, named constraints, hard-
       delete guard trigger raising SQLSTATE `OS001`, least-privilege grants), `OseIdMigrationDbContext(
-Factory).cs`, `MigrationHistoryQuery.cs`, `NpgsqlMigrationHistoryReader.cs`,
+  Factory).cs`, `MigrationHistoryQuery.cs`, `NpgsqlMigrationHistoryReader.cs`,
       `IMigrationHistoryReader.cs`, `ReadSchemaState.cs`, `OseId.Migrator/Program.cs` (forward-only
       migrator executable); `apps/ose-id-be-e2e/steps/{PostgresResource.cs,OseIdDatabase.cs,
-DatabasePrivilegeProcessSteps.cs,DatabaseAuditProcessSteps.cs}` (owned Postgres bootstrap, real DDL/
+  DatabasePrivilegeProcessSteps.cs,DatabaseAuditProcessSteps.cs}` (owned Postgres bootstrap, real DDL/
       DELETE probes). Live-verified against real PostgreSQL 17-alpine: migration succeeds; a real `DELETE`
       of migration history fails with SQLSTATE `OS001`/`hard_delete_rejected`; the row stays visible to
       readiness; every DDL probe (CREATE/ALTER/DROP/CREATE INDEX) is denied with `42501`; a self-`GRANT`
@@ -563,9 +563,9 @@ DatabasePrivilegeProcessSteps.cs,DatabaseAuditProcessSteps.cs}` (owned Postgres 
       parameters, timeouts, and cancellation; the schema contains only migration/foundation metadata;
       planned row bounds are met; and sanitized evidence records stable schema digests.
       **Date**: 2026-09-16. **Status**: Done. **Files Changed**: `evidence/phase-3-schema/{compiled-sql-
-snapshot.txt,catalog-manifest-before-after.txt,explain-10000-rows.txt,README.md}`,
+  snapshot.txt,catalog-manifest-before-after.txt,explain-10000-rows.txt,README.md}`,
       `evidence/phase-3-quality-matrix/{README.md,affected-matrix-35-projects.txt,test-quick-ose-id-be-
-and-e2e.txt,coverage-integration-adapter.txt}`, `PersistenceRuntimeBoundaryTests.cs` (+1 fact
+  and-e2e.txt,coverage-integration-adapter.txt}`, `PersistenceRuntimeBoundaryTests.cs` (+1 fact
       proving `CreateIdentityFoundation.Down()` throws `NotSupportedException` rather than running or
       being silently ignored), `tech-docs/002-runtime-persistence-and-statelessness.md` (corrected: the
       readiness query's planner choice is Sequential Scan, not an index scan — measured, not assumed;
@@ -607,7 +607,7 @@ and-e2e.txt,coverage-integration-adapter.txt}`, `PersistenceRuntimeBoundaryTests
       contract and absence of any EF runtime query path, and no container/volume survives the E2E target.
       **Date**: 2026-09-16. **Status**: Done. **Files Changed**:
       `evidence/phase-3-persistence/{e2e-run-1.txt,e2e-run-2-fresh-database.txt,
-hippo-shed-container-sweep-finding.md}`, `apps/ose-id-be-e2e/steps/PostgresResource.cs` (+
+  hippo-shed-container-sweep-finding.md}`, `apps/ose-id-be-e2e/steps/PostgresResource.cs` (+
       `RemoveStaleContainers()`, called at the top of `Start()`). A first attempt at this requirement hit
       a live HIPPO shed (exit=75) mid-run from a host-level swap-baseline condition, which killed the
       test process outside its own `[AfterTestRun]` cleanup and left a container behind — HIPPO's
@@ -636,10 +636,10 @@ hippo-shed-container-sweep-finding.md}`, `apps/ose-id-be-e2e/steps/PostgresResou
       chronic swap pressure — the same defect class as `learnings.md`'s "Unguarded Nx fan-out
       exhausted host memory" entry, here hitting the pre-commit registry instead of an Nx target).
       Root-caused and fixed in `aaace039b` (`fix(governance): admit the pre-commit gate chain
-through a HIPPO boundary`) by two changes: (1) `repo-config.yml` gains a `pre-commit` entry
+  through a HIPPO boundary`) by two changes: (1) `repo-config.yml` gains a `pre-commit` entry
       in `gate-surface-guards`, mirroring the existing `pre-push` entry, so `gate run
---surface pre-commit` now re-executes once through `./hippo run --class transactional
---disk-path .` before any registry gate runs; (2) `apps/rhino-cli/src/RhinoCli.Cli/src/Gate.fs`
+  --surface pre-commit` now re-executes once through `./hippo run --class transactional
+  --disk-path .` before any registry gate runs; (2) `apps/rhino-cli/src/RhinoCli.Cli/src/Gate.fs`
       now passes `--concurrent false` to `npx lint-staged`, since the HIPPO wrap alone caps each
       dotnet-hosted process's own thread pool but not how many such processes lint-staged spawns
       at once. **Verified**: 3 consecutive clean `gate run --surface=pre-commit` runs under the
@@ -677,7 +677,7 @@ through a HIPPO boundary`) by two changes: (1) `repo-config.yml` gains a `pre-co
       `apps/ose-id-be/`; rerun focused targets. Acceptance: HTTP/body states match PRD and PostgreSQL
       recovery does not require backend restart.
       **Date**: 2026-09-16. **Status**: Done. **Files Changed**: `OseId.Host/{HealthEndpoints.cs
-(new),OseIdHost.cs,OseIdProcess.cs,PersistenceConfiguration.cs (new)}`,
+  (new),OseIdHost.cs,OseIdProcess.cs,PersistenceConfiguration.cs (new)}`,
       `OseId.Domain/Health/ReadinessPolicy.cs`, `tests/{unit,integration}` health bindings,
       `ose-id-be-e2e/steps/HealthProcessSteps.cs` (new). Verified: Unit 80/80, Integration 26/26,
       E2E 14/14 green through real Docker Postgres + spawned backend process HTTP calls.
@@ -730,11 +730,11 @@ through a HIPPO boundary`) by two changes: (1) `repo-config.yml` gains a `pre-co
       twice consecutively, cleanly, with zero leftover containers or ports both times; Unit 80/80
       and Integration 26/26 reconfirmed green in the same pass. **Verified (8)**: a fresh
       `foundation-ready` stack start (run `87c4a7254c4e`) reached `postgres ready`, `backend
-ready`, and `web ready` cleanly on the first attempt after the fix.
+  ready`, and `web ready` cleanly on the first attempt after the fix.
 - [x] [AI] **REFACTOR:** deduplicate lifecycle primitives without moving network/container use into Unit
       or Integration. Run backend/web E2E twice; acceptance: identical results and no owned resources remain.
       **Date**: 2026-09-16. **Status**: Done. **Files Changed**: `apps/ose-id-be-e2e/steps/
-LocalStackRunnerProcess.cs` (new) extracts the process lifecycle (spawn, diagnostics/marker
+  LocalStackRunnerProcess.cs` (new) extracts the process lifecycle (spawn, diagnostics/marker
       capture, `SendSigterm`, graceful-then-forceful `Dispose`, repository-root discovery,
       `docker`/`IsListening` probes) that `LocalStackSteps.cs` and `LocalStackRunnerTests.cs`
       previously duplicated verbatim; both files now consume it instead, removing ~150 duplicate
@@ -753,7 +753,7 @@ LocalStackRunnerProcess.cs` (new) extracts the process lifecycle (spawn, diagnos
       exercised by the same 18-case E2E target (`health.feature`'s outage/recovery scenario,
       `UnknownFixtureProfileFailsAfterReadinessAndCleansUpEverything`'s failure-path cleanup, and
       `TwoInstancesBothBackendsBecomeReadyAndBothStop`/`TwoConcurrentRunsUseIndependentRunIdsAndBoth
-CleanUpFully`), which ran twice consecutively post-refactor above with every readiness
+  CleanUpFully`), which ran twice consecutively post-refactor above with every readiness
       transition observed (postgres/backend/web markers asserted in order each time) and an empty
       final inventory confirmed both times (`docker ps` empty, all allocated ports free).
 
@@ -814,8 +814,8 @@ CleanUpFully`), which ran twice consecutively post-refactor above with every rea
       `apps/ose-id-be-e2e/README.md` (new "Local stack (`serve`)" section: fixture profiles, ports,
       cleanup guarantee), `apps/ose-id-web/README.md` (local-stack pointer).
       `apps/ose-id-web-e2e/README.md` needed no change (already accurate). Validators: `md links
-validate` 12,593 links/0 broken; `md heading-hierarchy validate` 3,046 files/0 findings; `md
-frontmatter validate` 3,424 files/0 findings. No Mermaid diagrams added/changed this phase.
+  validate` 12,593 links/0 broken; `md heading-hierarchy validate` 3,046 files/0 findings; `md
+  frontmatter validate` 3,424 files/0 findings. No Mermaid diagrams added/changed this phase.
 - [x] [AI] Follow `tech-docs/003-local-stack-and-verification.md` manually. Save sanitized liveness,
       readiness, outage/recovery, route-negative, two-instance, accessible web, and empty-inventory proof
       under `evidence/manual/`. Delete temporary raw logs/config after extracting allowed evidence.
@@ -1132,7 +1132,7 @@ if rtk rg -q 'stack trace|connection string|127\.0\.0\.1:8501|/Users/|/home/|C:\
 - [x] [AI] Re-run rule gates and the manual runbook from a clean stack; acceptance: docs match observed
       commands, no secret/absolute path is recorded, and propagation has no unresolved finding.
       **Date**: 2026-09-17. **Status**: Done. `rtk ./hippo run --class transactional --resource-tier standard --disk-path . --
-apps/rhino-cli/scripts/rhino-bin.sh gate run --surface=pre-push` (repo-wide, run `bgnnpoi42`)
+  apps/rhino-cli/scripts/rhino-bin.sh gate run --surface=pre-push` (repo-wide, run `bgnnpoi42`)
       surfaced two real, in-scope gaps, both root-caused and fixed: 1. `ose-id-be-e2e:test:coverage:e2e` failed: `route-disclosure.feature` (the `RouteDisclosureGuard`
       security fix from the API Quality Gate above) was never registered in
       `apps/ose-id-be-e2e/OseId.Be.E2E.csproj`'s `<ReqnrollFeatureFile>` list and had no E2E-layer step
@@ -1158,7 +1158,7 @@ apps/rhino-cli/scripts/rhino-bin.sh gate run --surface=pre-push` (repo-wide, run
       `README INDEX AUDIT PASSED: no orphan or ghost references found` (was `FAILED: 2 finding(s)`).
       One further, unrelated, non-blocking finding surfaced and was investigated to conclusion rather
       than bypassed: the same gate run also reports `specs/apps/ose/lms-be/contracts/generated: missing
-README` (a hard-coded check independent of `--fail-kinds`, so it can't be suppressed via
+  README` (a hard-coded check independent of `--fail-kinds`, so it can't be suppressed via
       `repo-config.yml`'s declared `fail-kinds: [orphan, ghost]` for this gate id). Root-caused: that
       directory is listed in `.gitignore` (`specs/apps/ose/lms-be/contracts/generated/`) and its two
       files (`openapi-bundled.json`/`.yaml`) carry today's mtime — regenerated local build output from
@@ -1191,7 +1191,7 @@ README` (a hard-coded check independent of `--fail-kinds`, so it can't be suppre
       against the shared foundation-ready stack and jointly cover every declared state (ready,
       postgres-down/restored, backend-down, keyboard/zoom, both colour schemes, both breakpoints) per
       each tester's own coverage-map table above. `grep -n "\[ \].*\(AET\|EWT\|UWT\|DWT\)-[0-9]"
-delivery.md` returns zero matches — no unchecked defect remains.
+  delivery.md` returns zero matches — no unchecked defect remains.
 
 > **Pause Safety:** implementation and repository contracts are reconciled with repeatable evidence.
 > Safe to stop. To resume, rerun the documented local stack smoke target and rules-quality gate.
@@ -1348,23 +1348,23 @@ down; the Rule-9 pass's own `backend-down-1280px-{light,dark}.png` already cover
       (specs-ground-truth accuracy). **Area**: `specs/apps/ose/id-web/architecture{.md,/runtime-guard-and-status-reporting.md}`.
       **Environment**: worktree `ose-id-init-01-foundation`, base HEAD `83b73f6b6b910ffeaf988323a9fd0a7b18e08f17`;
       live `http://127.0.0.1:3500/` and a second isolated `ose-id-be-e2e:serve
---fixture-profile=foundation-backend-down` run (ports 5439/8502/3501).
+  --fixture-profile=foundation-backend-down` run (ports 5439/8502/3501).
       **Steps to reproduce**: (1) Read `architecture.md`'s Components table ("Backend health adapter |
       Reading backend readiness on the server and sanitizing the result"), System Context diagram
       ("The readiness read happens on the shell's own server side"), and
       `runtime-guard-and-status-reporting.md`'s Request Path diagram (`READ["Read backend
-readiness"] --> OK["200 status page"] / DEGRADED["503 status page sanitized"]`) and "What the
+  readiness"] --> OK["200 status page"] / DEGRADED["503 status page sanitized"]`) and "What the
       Shell Reports" table (distinct PostgreSQL/Schema rows). Both files open with "The current,
       as-built system" / "canonical as-built description," each requiring an update "in the same
       delivery unit" as any implementation change. (2) `docker stop
-ose-id-local-stack-pg-343df6ee39d1`, then `curl http://127.0.0.1:3500/` — response unchanged. (3)
+  ose-id-local-stack-pg-343df6ee39d1`, then `curl http://127.0.0.1:3500/` — response unchanged. (3)
       Start a fully separate stack with `--fixture-profile=foundation-backend-down` (backend stops
       itself after readiness) and `curl` its own web origin with the backend already refused
       (`curl: (7) Failed to connect ... 127.0.0.1 8502`) — response unchanged in substance. (4) Read
       `apps/ose-id-web/src/contexts/foundation/application/service-status.ts`'s own doc comment: "What
       this deliberately does not do is read the backend... the read itself arrives with the backend's
       health surface in a later slice," and `readServiceStatus()` unconditionally returns `{ readable:
-true, report: foundationStatusReport() }` — no branch ever produces the `PostgreSQL`/`Schema`
+  true, report: foundationStatusReport() }` — no branch ever produces the `PostgreSQL`/`Schema`
       rows or the `503` the architecture docs describe.
       **Expected Result**: per `architecture.md` ("current, as-built system") and
       `runtime-guard-and-status-reporting.md` (Request Path diagram, "What the Shell Reports" table),
@@ -1408,7 +1408,7 @@ true, report: foundationStatusReport() }` — no branch ever produces the `Postg
       no `Content-Security-Policy`/`X-Content-Type-Options`/`X-Frame-Options`/`Referrer-Policy` anywhere.
       **Evidence**: `http-edge-case-headers.txt`. **Reproducibility**: Always.
       **Disposition**: same class and materiality as this plan's own `AET-003` (backend `Server:
-Kestrel` disclosure), already dispositioned "low-materiality passive-security observation... no
+  Kestrel` disclosure), already dispositioned "low-materiality passive-security observation... no
       action expected." Also consistent with the repository default: of the six Next.js apps checked
       (`ayokoding-www`, `organiclever-app-web`, `organiclever-www`, `ose-app-web`, `ose-id-web`,
       `ose-www`), only `ayokoding-www` sets `poweredByHeader: false` plus a `headers()` CSP block —
@@ -1517,7 +1517,7 @@ companion screenshots/JSON in the same folder.
       **Date**: 2026-09-17. **Status**: Accepted, no code change — taking the tester's own offered
       alternative. This page has no destructive action, mutation, or capability behind any method
       (unlike the backend's `RouteDisclosureGuard` case, this is the app's only route — `matcher:
-["/"]` — so there is no route-existence fact a wrong method could disclose that `GET` does not
+  ["/"]` — so there is no route-existence fact a wrong method could disclose that `GET` does not
       already reveal). `TRACE`'s framework-default `500` was confirmed clean (generic body, no leak);
       `POST`/`PUT`/`DELETE`/`PATCH` rendering the same inert page and `OPTIONS`'s framework-default
       `400` both have zero live impact. Adding a method-restriction middleware for a scenario that
@@ -1731,7 +1731,7 @@ that does exist.
       `apps/ose-id-web/src/contexts/foundation/application/service-status.ts`
       (`foundationStatusReport()` sets `tone: "positive"` for the web-shell row, `tone: "neutral"`
       for backend/authentication), `apps/ose-id-web/src/contexts/foundation/presentation/
-readiness-row.tsx` (state-value span's className now keyed off the domain `tone` field —
+  readiness-row.tsx` (state-value span's className now keyed off the domain `tone` field —
       `font-semibold text-foreground` for positive, `font-normal text-muted-foreground` for neutral —
       never off `stateLabel` text), plus regression assertions in all 3 test layers. Deliberately
       typographic, never colour-only (`AC-FND-07` preserved); no new colors, icons, or interactive
@@ -1962,7 +1962,7 @@ colour schemes — comfortably clears WCAG AA text thresholds and reads as inten
       and a barely-visible `shadow-sm` on the `Card` only. (4) The rendered screenshot reads as "two of
       the same white card stacked," not "one distinct notice followed by one distinct data panel."
       **Expected (designed) result**: the `Alert` primitive (`libs/web-ui/src/components/alert/
-alert.tsx`) ships dedicated `info`/`success`/`warning` variants (e.g. `info`:
+  alert.tsx`) ships dedicated `info`/`success`/`warning` variants (e.g. `info`:
       `bg-[var(--hue-sky-wash)] text-[var(--hue-sky-ink)] border-[var(--hue-sky)]`) purpose-built for
       exactly this kind of calm, permanent notice, and this variant API is already exercised
       cross-app: sibling `organiclever-app-web` renders `<Alert variant="info">` for an analogous
@@ -2213,7 +2213,7 @@ http://127.0.0.1:8501/health/ready` -> `200` (`{"status":"ready","components":{"
       (`LocalStackRunnerProcess.cs`'s and `local-stack.mjs`'s own `startWeb()` spawn each
       resolving the real interpreter path via `volta which node`, then a third, deeper-nested
       occurrence closed by making `stopProcess()` signal the whole process group via `detached:
-true` + negative-PID `signalOwned()` rather than one captured PID) recorded in
+  true` + negative-PID `signalOwned()` rather than one captured PID) recorded in
       `learnings.md`'s new "Volta's `node` shim silently defeats programmatic SIGTERM..." entry.
       Verified: three consecutive full runs tracking the fix to completion — run 1 (pre-fix) 4/26
       failed; run 2 (first fix only) 0 exit-code failures but 2 new `IsListening` failures plus 2
@@ -2228,7 +2228,7 @@ true` + negative-PID `signalOwned()` rather than one captured PID) recorded in
       product-token, or deployment behavior present in any of the changes.
 - [x] [AI] Verify all applicable rule-15 EWT/UWT/DWT and rule-16 AET defects are fixed. A defect deferral requires explicit user permission; SG proposals/suggestions receive an explicit disposition.
       **Date**: 2026-09-17. **Status**: Done. `grep -n "\[ \].*\(AET\|EWT\|UWT\|DWT\)-[0-9]"
-delivery.md` returns zero matches — no unchecked defect remains anywhere in this file. Every
+  delivery.md` returns zero matches — no unchecked defect remains anywhere in this file. Every
       `SG-###`/`USS-###` proposal (SG-001..005, USS-001..002) carries an explicit terminal
       disposition — see this phase's own Knowledge Capture triage bullet above, which resolved
       all 7 to **(4) Discarded, with reason**; none silently dropped.
@@ -2240,7 +2240,7 @@ delivery.md` returns zero matches — no unchecked defect remains anywhere in th
       `evidence/preliminary-delivery-audit.md`'s Audit verdict addendum.
 - [x] [AI] Run `rtk git mv plans/in-progress/ose-id-init-01-foundation/ plans/done/<completion-date>__ose-id-init-01-foundation/`. Update `plans/in-progress/README.md` by removing the active entry, update `plans/done/README.md` with the resolved date, and update every repository reference found by `rtk rg -n "plans/in-progress/ose-id-init-01-foundation|ose-id-init-01-foundation" . --glob '*.md'` so no active-plan link remains.
       **Date**: 2026-09-17. **Status**: Done. `rtk git mv plans/in-progress/ose-id-init-01-foundation/
-plans/done/2026-09-17__ose-id-init-01-foundation/` (exit 0). `plans/in-progress/README.md`'s
+  plans/done/2026-09-17__ose-id-init-01-foundation/` (exit 0). `plans/in-progress/README.md`'s
       "Active Plans" section now reads "No plans are currently in progress." `plans/done/README.md`
       gained a new top entry, "2026-09-17: ose-id-init-01-foundation," matching the file's own
       established per-entry style. `rg` found 16 genuinely broken cross-references (real Markdown
@@ -2280,7 +2280,7 @@ plans/done/2026-09-17__ose-id-init-01-foundation/` (exit 0). `plans/in-progress/
       Phase 5's `b851283d1`, so this gate's own change set is the Volta-shim local-stack-runner fix
       plus the archival move/index/reference/evidence changes — split into two commits for
       reviewability: `fix(ose-id): resolve Volta node-shim SIGTERM signal loss in the local-stack
-runner` (the two source files) and `chore(plans): archive ose-id-init-01-foundation` (the plan
+  runner` (the two source files) and `chore(plans): archive ose-id-init-01-foundation` (the plan
       move, three README indexes, 15 backlog cross-reference fixes, and this delivery/learnings/audit
       evidence).
 
@@ -2315,7 +2315,7 @@ runner` (the two source files) and `chore(plans): archive ose-id-init-01-foundat
       checksum: commit `aaace039b` (already on this branch, predating this session, documented in
       `learnings.md`'s "shared pre-commit gate batch" entry) changed the file but never regenerated
       `apps/rhino-cli/parity-manifest.sha256`; regenerated via `rhino-bin.sh parity manifest
-generate` and committed (`779ebf653`) — propagating to the private sibling remains a separate,
+  generate` and committed (`779ebf653`) — propagating to the private sibling remains a separate,
       out-of-repo obligation, noted in the commit message. (3) `test-boundary` flagged
       `TestHostFixture`'s `HttpClient` as unallowlisted network use; it is
       `Microsoft.AspNetCore.TestHost`'s in-memory transport (binds no socket, reserves no port, per
@@ -2385,12 +2385,12 @@ generate` and committed (`779ebf653`) — propagating to the private sibling rem
       (gitignored, per the `local-tmp/<agent-family>/` convention).
 - [x] [AI] Inspect `rtk git diff --check`, `rtk git status --short`, and the full `origin/main...HEAD` diff. Acceptance: the tree is clean, generated files trace to exact sources, all plan lifecycle changes are present, and account, provider, company, product-token, or deployment remains absent.
       **Date**: 2026-09-17. **Status**: Done. `rtk git diff --check`: exit 0, no output. `rtk git
-status --short`: clean after discarding two classes of regenerated noise from this phase's own
+  status --short`: clean after discarding two classes of regenerated noise from this phase's own
       test runs — `apps/ose-id-web/tsconfig.json` (Next.js `local-stack-runs` auto-append, the
       recurring pattern from earlier phases) and three `apps/ayokoding-www/content/.../_index.md`
       files (the ayokoding e2e build's `AYOKODING_WEB_SHOW_DRAFTS=true` fixture-content
       auto-injection into source `_index.md` files, unrelated to `ose-id`, discarded via `git
-checkout --`). `origin/main...HEAD`: 372 files changed, 26,516 insertions(+), 769 deletions(-)
+  checkout --`). `origin/main...HEAD`: 372 files changed, 26,516 insertions(+), 769 deletions(-)
       — reviewed via `--stat` and targeted `grep` across `apps/ose-id-be/src/` and
       `apps/ose-id-web/src/`'s added lines for `account|provider|company|product.?token|deployment`:
       zero matches in authored source (only the expected plan-prose mentions already reviewed during
@@ -2414,7 +2414,7 @@ checkout --`). `origin/main...HEAD`: 372 files changed, 26,516 insertions(+), 76
       `local-stack-runs` auto-append" note undersold the defect: those entries were not only
       transient noise from in-flight test runs but had already accumulated to **116 lines** across
       roughly 58 historical run IDs baked into committed HEAD (confirmed via `git show
-HEAD:apps/ose-id-web/tsconfig.json | grep -c local-stack-runs` → 116) and already pushed.
+  HEAD:apps/ose-id-web/tsconfig.json | grep -c local-stack-runs` → 116) and already pushed.
       Root cause: `apps/ose-id-web/next.config.ts`'s custom `distDir`
       (`.next/local-stack-runs/<runId>`, set by `apps/ose-id-be-e2e/scripts/local-stack.mjs` so
       concurrent runs never clobber each other's build output) makes Next's own TypeScript-setup

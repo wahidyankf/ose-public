@@ -26,8 +26,8 @@ plan-quality-gate: PASS (1 cycle, 0 open)
     it was re-provisioned from fresh `origin/main` at
     `73634ddceb60068acb481928dd5f1d70554920f6` (checkpoint PR #680 merge commit) with
     `rtk git worktree add -b ayokoding-learn-revamp-01-navigation-and-display-base
-worktrees/ayokoding-learn-revamp-01-navigation-and-display origin/main`; `npm install
---include=dev` exit 0 (`.husky/_` present); `rtk npm run doctor` exit 0 (24 toolchains, no
+    worktrees/ayokoding-learn-revamp-01-navigation-and-display origin/main`; `npm install
+    --include=dev` exit 0 (`.husky/_` present); `rtk npm run doctor` exit 0 (24 toolchains, no
     findings); delivery branch recreated from the synced base; freshness gate passed
     (`merge-base --is-ancestor origin/main HEAD` @ `73634ddce`).
 - **Delivery Branch Inventory:**
@@ -340,7 +340,7 @@ Phase 0 opens no PR. Its evidence rides the DU-01 PR.
 - [x] [AI] Write the title inventory script at `local-tmp/ayokoding-learn/plan-01/title-inventory.py`
       implementing [tech-docs.md §4.1](./tech-docs.md#41-title-strip-rule-closed-list) steps 1–2 in
       read-only mode. Run it with `python3 -I`. Acceptance: it prints 76 `(slug, oldTitle,
-newTitle)` rows and a list of files with matches. Copy the counts table and the file list into
+  newTitle)` rows and a list of files with matches. Copy the counts table and the file list into
       `<plan>/evidence/phase-0-inventory.md` under "Title inventory". If the count is not 76, stop and
       record why.
 
@@ -366,7 +366,7 @@ newTitle)` rows and a list of files with matches. Copy the counts table and the 
   - Brief: exit 0; 150 files (markdown 94 + code 56) across 42 courses — the measured numbers
     recorded (expectation was "about 153 in about 42 courses"). Per-pattern: accuracy-note text
     246, anchor 36, unverified 118, needs-verification 11, verified 3. Headings `## / ### Accuracy
-notes`: 23; anchors: 36.
+    notes`: 23; anchors: 36.
 
 - [x] [AI] In the same evidence file, record the union of both file lists as the **frozen content
       edit ledger**. Later phases may edit course files only from this ledger.
@@ -389,7 +389,7 @@ notes`: 23; anchors: 36.
   - **Status**: complete
   - **Files Changed**: none
   - Brief: after restoring the dev-rewritten `apps/ayokoding-www/next-env.d.ts`, `git status
---short` lists only `plans/in-progress/ayokoding-learn-revamp-01-navigation-and-display/`
+    --short` lists only `plans/in-progress/ayokoding-learn-revamp-01-navigation-and-display/`
     changes (delivery.md checklist updates + `evidence/`).
 
 - [x] [AI] `<plan>/evidence/phase-0-baseline.md` records exit 0 for `QUICK`, `E2E-QUICK`, `E2E`, and
@@ -565,7 +565,7 @@ notes`: 23; anchors: 36.
   - **Status**: complete
   - **Files Changed**: `apps/ayokoding-www/tests/unit/fe-steps/navigation.steps.tsx`
   - Brief: delegated to `swe-developer`. UNIT-FE exit 1 — both S8 assertions fail (`expected
-'Paths' to be 'Overview'`; received order Paths, Courses, Legacy, Overview from the real
+    'Paths' to be 'Overview'`; received order Paths, Courses, Legacy, Overview from the real
     weights 90/95/96/100); all 41 pre-existing assertions in the file pass. tsc + oxlint clean.
 
 - [x] [AI] **RED (e2e):** in `apps/ayokoding-www-fe-e2e/tests/e2e/steps/navigation.steps.ts`, open
@@ -838,7 +838,7 @@ notes`: 23; anchors: 36.
   - **Status**: complete
   - **Files Changed**: `tests/unit/features/course-paths/shell/path-landing.test.tsx`
   - Brief: exit 1 — 1 failed / 8 passed (only the changed row test: `expected 'Just Enough Python'
-to match /^1\s*Just Enough Python$/u`); link-name assertions pass already and stay green.
+    to match /^1\s*Just Enough Python$/u`); link-name assertions pass already and stay green.
 
 - [x] [AI] **RED (rail):** in `tests/unit/features/course-paths/shell/path-rail.test.tsx`, assert each
       `listitem` shows its position number, the current row still has `aria-current="page"`, the `▸`
@@ -992,7 +992,7 @@ to match /^1\s*Just Enough Python$/u`); link-name assertions pass already and st
     `apps/ayokoding-www-fe-e2e/tests/e2e/steps/course-paths.steps.ts`
   - Brief: unit 16/17 pass — only the scroll Then fails (scrollTop stays 0); And (page at top)
     passes. Targeted e2e: 3 failed after retries in all three browsers (`Expected: <= 201,
-Received: 249` — row bottom 48px below the container's visible bottom). Viewport 200 was
+    Received: 249` — row bottom 48px below the container's visible bottom). Viewport 200 was
     sufficient; no 160 fallback needed. playwright-bdd has no `And` keyword — And binds via Then.
 
 - [x] [AI] **GREEN:** create `apps/ayokoding-www/src/features/course-paths/shell/active-course-scroll.ts`
@@ -1127,7 +1127,7 @@ Received: 249` — row bottom 48px below the container's visible bottom). Viewpo
     Fixed by `npx playwright install chromium firefox webkit` in `apps/ayokoding-www-fe-e2e`; the
     rerun (`--skip-nx-cache`, fresh 3270-page fixture build) ran the chromium segment: **only S10
     failed**, for exactly the expected symptom — `expect(article).not.toContainText("[Needs
-Verification]")` received the rendered page; the References-heading And already passes from the
+    Verification]")` received the rendered page; the References-heading And already passes from the
     mechanical pass. HIPPO then pressure-shed the run (swap-critical) refusing the firefox/webkit
     segments; the full three-browser clean run is the Phase 6 GREEN item + Phase 6 Gate, per the
     failure-handling rule (no retry-until-green, root cause only).
@@ -1154,7 +1154,7 @@ Verification]")` received the rendered page; the References-heading And already 
   - **Status**: complete
   - **Files Changed**: 48 ledger course files (mechanical heading/anchor/link-text pass)
   - Brief: dry run matched Phase 0 exactly — 23 headings renamed (21 `##` + 1 `## Accuracy notes and
-citations` + 1 `###`), 36 anchors fixed, 32 "Accuracy notes" link texts renamed (4 anchors carry
+    citations` + 1 `###`), 36 anchors fixed, 32 "Accuracy notes" link texts renamed (4 anchors carry
     non-Accuracy link texts, which the rule leaves), 48 files; apply exit 0 with the same totals.
     Zero-hit prose mentions of "Accuracy …" are left to the Phase 6 content pass (steps 3–10).
     Four course overviews outside the current hit set name sections "Accuracy and safety notes"
@@ -1282,7 +1282,7 @@ citations` + 1 `###`), 36 anchors fixed, 32 "Accuracy notes" link texts renamed 
   - **Date**: 2026-10-11
   - **Status**: complete
   - **Files Changed**: 20 course overview files (1 blank line each after the renamed `##/###
-References` headings — the MD022/MD032 pattern already present at HEAD for the old "Accuracy
+    References` headings — the MD022/MD032 pattern already present at HEAD for the old "Accuracy
     notes" headings, now inside changed files, fixed per the fix-all-failures rule); learn/courses
     `_index.md` unchanged by the heading renames (title-driven index, verified in sync)
   - Brief: `lint:md` exit 0 after the blank-line fixes (was 34 errors); `GEN-INDEXES` exit 0,
@@ -1967,7 +1967,7 @@ References` headings — the MD022/MD032 pattern already present at HEAD for the
   - **Date**: 2026-10-12
   - **Status**: complete
   - Brief: PR #681 `fix(ayokoding-www): learn references conversion and rail polish (plan 01
-phases 6-9)` (title reflects the carried scope: rules conversion, rail polish, rule-15
+    phases 6-9)` (title reflects the carried scope: rules conversion, rail polish, rule-15
     fixes) with scope/verification/rollback and the new-code cost/benefit; plan linked first-line.
 
 - [x] [AI] Poll the PR checks every 2 minutes with `rtk gh pr checks <number>` (never

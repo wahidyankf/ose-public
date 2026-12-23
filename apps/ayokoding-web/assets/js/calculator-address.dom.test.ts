@@ -3,8 +3,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { focusEmptyGrossInput, initCalculatorAddress, syncCalculatorAddress } from "./calculator-address";
 
 // A fake location and history keep the rewrite checks exact: the test reads the address the code would write.
-function address(search: string, hash = "") {
-  const replaceState = vi.fn();
+type ReplaceState = (data: unknown, unused: string, url?: string | URL | null) => void;
+type ReplaceStateMock = ReturnType<typeof vi.fn<ReplaceState>>;
+
+function address(
+  search: string,
+  hash = "",
+): {
+  location: { pathname: string; search: string; hash: string };
+  history: { state: { keep: boolean }; replaceState: ReplaceStateMock };
+  replaceState: ReplaceStateMock;
+} {
+  const replaceState = vi.fn<ReplaceState>();
   return {
     location: { pathname: "/en/tools/cost-of-living-calculator", search, hash },
     history: { state: { keep: true }, replaceState },

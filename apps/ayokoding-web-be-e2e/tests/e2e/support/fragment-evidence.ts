@@ -3,23 +3,25 @@
 // (status, content type, cache control, the push URL when present, body length, and body digest), and the visible
 // outcomes the case asserted. It never holds a body, a household or salary record, a source path, or other headers.
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { promises } from "node:fs";
 import path from "node:path";
-import type { APIRequestContext } from "@playwright/test";
 import { bodyOf, headerOf, statusOf } from "./http";
+import { hostEnv } from "./env";
+
+const JSON_INDENT_SPACES = 2;
 
 // FragmentSnapshot is the response identity and body of one recorded exchange, taken before the next request overwrites
 // the scenario state.
-export type FragmentSnapshot = {
-  status: number;
-  contentType: string;
-  cacheControl: string;
-  hxPushUrl: string;
-  body: string;
-};
+export interface FragmentSnapshot {
+  readonly status: number;
+  readonly contentType: string;
+  readonly cacheControl: string;
+  readonly hxPushUrl: string;
+  readonly body: string;
+}
 
-// snapshotOf copies the last recorded response of the request context.
-export function snapshotOf(request: APIRequestContext): FragmentSnapshot {
+// The `snapshotOf` helper copies the last recorded response of the request context.
+export function snapshotOf(request: object): FragmentSnapshot {
   return {
     status: statusOf(request),
     contentType: headerOf(request, "content-type"),
@@ -29,38 +31,45 @@ export function snapshotOf(request: APIRequestContext): FragmentSnapshot {
   };
 }
 
-// kebabCase turns a test title into the evidence file stem.
+// The `kebabCase` helper turns a test title into the evidence file stem.
 export function kebabCase(title: string): string {
   return title
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replaceAll(/[^a-z0-9]+/gu, "-")
+    .replaceAll(/^-+|-+$/gu, "");
 }
 
-// writeFragmentEvidence writes `<kebab-case-title>.json` into FRAGMENT_EVIDENCE_DIR. It does nothing when the variable
+// The `writeFragmentEvidence` helper writes `<kebab-case-title>.json` into FRAGMENT_EVIDENCE_DIR. It does nothing when the variable
 // is unset or empty.
-export function writeFragmentEvidence(
+export async function writeFragmentEvidence(
   title: string,
   requestUri: string,
   snapshot: FragmentSnapshot,
   assertedOutcomes: readonly string[],
-): void {
-  const directory = process.env.FRAGMENT_EVIDENCE_DIR;
-  if (directory === undefined || directory === "") return;
+): Promise<void> {
+  const directory = hostEnv().FRAGMENT_EVIDENCE_DIR;
+  if (directory === undefined || directory === "") {
+    return;
+  }
   const response: Record<string, string | number> = {
     status: snapshot.status,
     contentType: snapshot.contentType,
     cacheControl: snapshot.cacheControl,
-    bodyBytes: Buffer.byteLength(snapshot.body, "utf8"),
+    bodyBytes: globalThis.Buffer.byteLength(snapshot.body, "utf8"),
     bodySha256: createHash("sha256").update(snapshot.body, "utf8").digest("hex"),
   };
-  if (snapshot.hxPushUrl !== "") response.hxPushUrl = snapshot.hxPushUrl;
+  if (snapshot.hxPushUrl !== "") {
+    response.hxPushUrl = snapshot.hxPushUrl;
+  }
   const record = {
     case: title,
     requestUri,
     response,
     assertedOutcomes: [...assertedOutcomes],
   };
-  mkdirSync(directory, { recursive: true });
-  writeFileSync(path.join(directory, `${kebabCase(title)}.json`), `${JSON.stringify(record, null, 2)}\n`);
+  await promises.mkdir(directory, { recursive: true });
+  await promises.writeFile(
+    path.join(directory, `${kebabCase(title)}.json`),
+    `${JSON.stringify(record, null, JSON_INDENT_SPACES)}\n`,
+  );
 }

@@ -18,7 +18,6 @@ when_to_use: Use when copying an existing project's tag set as a template or che
 | `ose-web-be-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
 | `ose-web-fe-e2e`          | `["type:e2e", "platform:playwright", "lang:ts", "domain:ose"]`          |
 | `ayokoding-data`          | `["type:lib", "lang:ts", "domain:ayokoding"]`                           |
-| `fsharp-env-loader`       | `["type:lib", "lang:fsharp", "domain:config"]`                          |
 | `ts-env-loader`           | `["type:lib", "lang:ts", "domain:config"]`                              |
 | `web-ui`                  | `["type:lib", "lang:ts", "domain:ui"]`                                  |
 | `web-ui-token`            | `["type:lib", "lang:ts", "domain:ui"]`                                  |

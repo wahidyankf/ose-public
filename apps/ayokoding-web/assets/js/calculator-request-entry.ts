@@ -4,4 +4,4 @@ import { initCalculatorAddress } from "./calculator-address";
 import { initCalculatorRequests } from "./calculator-request";
 
 initCalculatorRequests(document);
-initCalculatorAddress(document, window);
+initCalculatorAddress(document, globalThis);

@@ -136,8 +136,8 @@ attempted afterward:
    "socket gone / connection refused / database system is starting up" and one further full-suite
    run immediately found a second manifestation of the _same_ transition: the temp instance can also
    forcibly close a client that is already connected to it when told to shut down (`FATAL:
-terminating connection due to administrator command` / `server closed the connection
-unexpectedly` / `connection to server was lost`), which the narrower pattern did not match and so
+   terminating connection due to administrator command` / `server closed the connection
+   unexpectedly` / `connection to server was lost`), which the narrower pattern did not match and so
    was not retried. Widened the pattern to cover both manifestations, and — because a retried
    statement can now legitimately be replayed against a role/database it already half-created before
    losing its connection — made "already exists" on a retry a success rather than a conflict: on a
@@ -149,7 +149,7 @@ unexpectedly` / `connection to server was lost`), which the narrower pattern did
    and two unretried `Psql()` calls for its own role/database bootstrap — the identical shape Fixes
    4 and 6 had already root-caused and fixed once, in a sibling implementation nobody had connected
    to the same root cause because the two files were written independently. Surfaced by `Report
-PostgreSQL becoming unavailable after startup` failing with the same raw connection error in the
+   PostgreSQL becoming unavailable after startup` failing with the same raw connection error in the
    same full-suite run that exposed Fix 6's gap. Fixed by porting the same two changes — a `psql`
    `SELECT 1;`-based readiness probe sharing a single deadline with the bootstrap statements, and
    bounded retry-on-connection-race (plus already-exists-is-success) for those statements — into
@@ -167,7 +167,7 @@ PostgreSQL becoming unavailable after startup` failing with the same raw connect
    Surfaced on the very first fresh-stack start after several other concurrent/sequential HIPPO-
    guarded processes had run (heavier Docker-daemon load, more jitter — the same conditions that
    made Fix 6's race likelier in the first place), failing with `FATAL: database "ose_id" does not
-exist` on the very next statement that tried to connect to it. This one slipped past all six of
+   exist` on the very next statement that tried to connect to it. This one slipped past all six of
    the full-suite runs that found Fixes 1-7 — the race needs the connection to die at the exact
    point _between_ the first `CREATE ROLE` committing and the `CREATE DATABASE` statement, a narrower
    window than the ones those runs happened to hit. Fixed by splitting that one combined call into

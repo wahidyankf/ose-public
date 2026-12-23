@@ -70,7 +70,7 @@ grounding. Unverifiable specifics are marked `[Needs Verification]` and never sh
   `dotnet test` runner (via `Microsoft.NET.Test.Sdk`) also works with no third-party dependency.
   Pin the exact Expecto version **at authoring time** (version-volatile) — 11.1.0 confirmed as the
   current latest release `[Web-cited: NuGet Expecto gallery, latest 11.1.0 released 2026-06-17 —
-https://www.nuget.org/packages/Expecto ; accessed 2026-07-22]`; re-confirm at authoring since it floats.
+  https://www.nuget.org/packages/Expecto ; accessed 2026-07-22]`; re-confirm at authoring since it floats.
   (github.com/haf/expecto/releases, nuget.org/packages/Expecto)
 - **Ionide / FSAutoComplete** provides the F# LSP for Neovim/VSCode (DD-17); versions float, left
   unpinned. (ionide.io)

@@ -1,7 +1,22 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
-import { Button } from "../button/button";
+import { Button } from "#ui/primitives/button";
+import {
+  TooltipDemoBottomContent,
+  TooltipDemoBottomTrigger,
+  TooltipDemoRightContent,
+  TooltipDemoRightTrigger,
+  TooltipDemoLeftContent,
+  TooltipDemoLeftTrigger,
+  TooltipDemoTopContent,
+  TooltipDemoTopTrigger,
+} from "./tooltip-demo-parts";
+
+const HOVER_ME_LABEL = "Hover me";
+const THIS_IS_A_TOOLTIP_LABEL = "This is a tooltip";
+const HOVER_FOR_OFFSET_TOOLTIP_LABEL = "Hover for offset tooltip";
+const TOOLTIP_WITH_SIDE_OFFSET_LABEL = "Tooltip with side offset";
 
 const meta: Meta<typeof Tooltip> = {
   title: "Primitives/Tooltip",
@@ -23,78 +38,83 @@ export default meta;
 type Story = StoryObj<typeof Tooltip>;
 
 export const Default: Story = {
-  render: () => (
-    <Tooltip>
+  render: () => {
+    const trigger = (
       <TooltipTrigger asChild>
-        <Button variant="outline">Hover me</Button>
+        <Button variant="outline">{HOVER_ME_LABEL}</Button>
       </TooltipTrigger>
+    );
+    const tooltipContent = (
       <TooltipContent>
-        <p>This is a tooltip</p>
+        <p>{THIS_IS_A_TOOLTIP_LABEL}</p>
       </TooltipContent>
-    </Tooltip>
-  ),
+    );
+    return (
+      <Tooltip>
+        {trigger}
+        {tooltipContent}
+      </Tooltip>
+    );
+  },
 };
 
 export const WithOffset: Story = {
   name: "With Offset",
-  render: () => (
-    <Tooltip>
+  render: () => {
+    const trigger = (
       <TooltipTrigger asChild>
-        <Button variant="outline">Hover for offset tooltip</Button>
+        <Button variant="outline">{HOVER_FOR_OFFSET_TOOLTIP_LABEL}</Button>
       </TooltipTrigger>
+    );
+    const tooltipContent = (
       <TooltipContent sideOffset={8}>
-        <p>Tooltip with side offset</p>
+        <p>{TOOLTIP_WITH_SIDE_OFFSET_LABEL}</p>
       </TooltipContent>
-    </Tooltip>
-  ),
+    );
+    return (
+      <Tooltip>
+        {trigger}
+        {tooltipContent}
+      </Tooltip>
+    );
+  },
 };
 
 export const AllSides: Story = {
   name: "All Sides",
-  render: () => (
-    <div className="flex flex-col items-center gap-4">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">
-            Top
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent side="top">
-          <p>Top tooltip</p>
-        </TooltipContent>
-      </Tooltip>
+  render: () => {
+    const topTrigger = <TooltipDemoTopTrigger />;
+    const topContent = <TooltipDemoTopContent />;
+    const leftTrigger = <TooltipDemoLeftTrigger />;
+    const leftContent = <TooltipDemoLeftContent />;
+    const rightTrigger = <TooltipDemoRightTrigger />;
+    const rightContent = <TooltipDemoRightContent />;
+    const horizontalTooltips = (
       <div className="flex gap-8">
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="outline" size="sm">
-              Left
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="left">
-            <p>Left tooltip</p>
-          </TooltipContent>
+          {leftTrigger}
+          {leftContent}
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button variant="outline" size="sm">
-              Right
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            <p>Right tooltip</p>
-          </TooltipContent>
+          {rightTrigger}
+          {rightContent}
         </Tooltip>
       </div>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="sm">
-            Bottom
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent side="bottom">
-          <p>Bottom tooltip</p>
-        </TooltipContent>
-      </Tooltip>
-    </div>
-  ),
+    );
+    const bottomTrigger = <TooltipDemoBottomTrigger />;
+    const bottomContent = <TooltipDemoBottomContent />;
+    return (
+      <div className="flex flex-col items-center gap-4">
+        <Tooltip>
+          {topTrigger}
+          {topContent}
+        </Tooltip>
+        {horizontalTooltips}
+        <Tooltip>
+          {bottomTrigger}
+          {bottomContent}
+        </Tooltip>
+      </div>
+    );
+  },
 };

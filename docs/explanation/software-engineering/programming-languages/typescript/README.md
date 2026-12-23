@@ -88,11 +88,11 @@ All TypeScript code MUST follow the standards documented here:
 
 TypeScript development in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](../../../../../repo-governance/principles/software-engineering/README.md):
 
-1. **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - TypeScript automates through ESLint, Prettier, Husky hooks, automated testing with Jest/Vitest, and CI/CD pipelines
+1. **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - TypeScript automates through Oxlint, Oxfmt, Husky hooks, automated testing with Jest/Vitest, and CI/CD pipelines
 2. **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - TypeScript enforces through explicit typing, no `any` types, explicit error handling with Result pattern, clear function signatures
 3. **[Immutability Over Mutability](../../../../../repo-governance/principles/software-engineering/immutability.md)** - TypeScript encourages immutable patterns through `readonly`, `const`, frozen objects, and functional programming patterns
 4. **[Pure Functions Over Side Effects](../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - TypeScript supports through first-class functions, arrow functions, functional core/imperative shell architecture
-5. **[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - TypeScript enables through Volta pinning, package-lock.json, strict tsconfig, deterministic builds
+5. **[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - TypeScript enables through mise pins, pnpm-lock.yaml, strict tsconfig, deterministic builds
 
 **See Also**: [Functional Programming](functional-programming.md) — pure functions patterns, [Best Practices](best-practices.md) — explicit coding standards, [Type Safety](type-safety.md) — immutable type patterns.
 
@@ -121,11 +121,12 @@ timeline
             : Never-Initializing Checks
 ```
 
-**Platform Strategy**: TypeScript 5.0+ (baseline) → TypeScript 5.4+ (milestone) → TypeScript 5.6+ (stable) → TypeScript 5.9.3+ (latest)
+**Platform Strategy**: The repository pins TypeScript 7.0.2 for operational development. Earlier 5.x
+releases are language-feature milestones.
 
-### Current Baseline: TypeScript 5.0+ (Decorators Era)
+### TypeScript 5.0 (Decorators Era)
 
-**Platform Standard**: TypeScript 5.0 is the minimum required version for all TypeScript projects in the platform.
+TypeScript 5.0 established the decorator and type-system features used by the platform.
 
 **Rationale**:
 
@@ -134,16 +135,16 @@ timeline
 - Enum members as union types for better discriminated unions
 - Foundation for modern TypeScript patterns (2023-2026)
 
-### Recommended Version: TypeScript 5.4+ (Inference Control)
+### TypeScript 5.4 (Inference Control)
 
-**Migration Path**: Projects are encouraged to use TypeScript 5.4+ for enhanced features:
+TypeScript 5.4 introduced these inference features:
 
 - `NoInfer` utility type prevents unwanted type inference
 - Preserved type narrowing in closures eliminates redundant checks
 - Native `Object.groupBy` and `Map.groupBy` support
 - Improved control flow analysis for complex conditionals
 
-### Current Stable: TypeScript 5.6+ (Strictness & Standards)
+### TypeScript 5.6 (Strictness & Standards)
 
 **Features**:
 
@@ -152,9 +153,9 @@ timeline
 - Disallowed nonsensical comparisons
 - Region-priority resolution in Intl APIs
 
-### Latest Release: TypeScript 5.9 (Monorepo Optimization)
+### TypeScript 5.9 (Monorepo Optimization)
 
-**Released**: November 2024 (version 5.9.3 as of January 24, 2026)
+Earlier compiler releases introduced monorepo development features:
 
 **Major Features**:
 
@@ -212,7 +213,7 @@ timeline
 | [Testing](testing.md) — Testing foundations                                                  | Testing foundations | N/A   | Testing pyramid, test types, tooling |
 | [Test-Driven Development](test-driven-development.md) — TDD practices                        | TDD practices       | 1,800 | Jest, Vitest, Property testing       |
 | [Behaviour-Driven Development](behaviour-driven-development.md) — canonical Gherkin adapters | BDD with Gherkin    | 1,500 | Vitest Cucumber, Playwright BDD, E2E |
-| [Linting & Formatting](linting-and-formatting.md) — Code quality                             | Code quality        | 1,400 | ESLint 9.x/10.x, Prettier, Hooks     |
+| [Linting & Formatting](linting-and-formatting.md)                                            | Code quality        | 1,400 | oxlint, oxfmt, hooks                 |
 
 ## TypeScript in the Platform
 
@@ -720,316 +721,115 @@ class ZakatCalculator {
 
 ```bash
 # Build specific library
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build ts-zakat-calculator
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build ts-zakat-calculator
 
 # Run fast quality gate (PR gate standard)
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-zakat-calculator:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-zakat-calculator:test:quick
 
 # Run isolated unit tests
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ts-zakat-calculator:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-zakat-calculator:test:unit
 
 # Lint specific library
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- lint ts-zakat-calculator
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx lint ts-zakat-calculator
 
 # Build only affected projects (after git changes)
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t build
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t build
 
 # Run quality gate for affected projects
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:quick
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t test:quick
 
 # Visualize dependency graph
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- graph
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph
 ```
 
 **See**: [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for canonical target names.
 
 ## Reproducible TypeScript Development
 
-### Version Management with Volta
+### Version Management with mise
 
-**Volta** is the recommended tool for pinning Node.js and npm versions across the team.
+The root `.mise.toml` declares the Node.js and pnpm versions used by developers and CI.
 
-**Setup Volta**:
+```toml
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
+```
+
+The root `package.json` declares `"packageManager": "pnpm@12.29.0"`. The shared CI setup action pins mise to
+2026.12.6. Install the declared tools with mise and confirm the versions from the repository root.
 
 ```bash
-# Install Volta
-curl https://get.volta.sh | bash
-
-# Pin Node.js version for project
-volta pin node@24.16.0
-
-# Pin npm version
-volta pin npm@11.11.0
+mise install
+mise exec -- node --version
+mise exec -- pnpm --version
 ```
 
-**package.json configuration** (automatically added by Volta):
+### Lockfile and Dependency Installation
 
-```json
-{
-  "volta": {
-    "node": "24.16.0",
-    "npm": "11.11.0"
-  }
-}
-```
-
-**Benefits**:
-
-- **Team Consistency**: All developers use same Node.js/npm versions
-- **Automatic Switching**: Volta switches versions when entering project directory
-- **CI/CD Alignment**: Use same versions in continuous integration
-- **No Manual Management**: No need to manually install/switch Node versions
-
-### package-lock.json Importance
-
-**Why package-lock.json matters**:
-
-```json
-{
-  "name": "ose-platform",
-  "version": "1.0.0",
-  "lockfileVersion": 3,
-  "requires": true,
-  "packages": {
-    "node_modules/typescript": {
-      "version": "5.9.3",
-      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
-      "integrity": "sha512-..."
-    }
-  }
-}
-```
-
-**Critical for reproducibility**:
-
-- **Exact Versions**: Locks exact versions of all dependencies and transitive dependencies
-- **Integrity Checks**: SHA-512 hashes verify package contents haven't changed
-- **Deterministic Installs**: `npm ci` installs exact versions from lock file
-- **Security**: Prevents supply chain attacks through version pinning
-- **Team Alignment**: All developers install identical dependency tree
-
-**Best practices**:
+`pnpm-lock.yaml` records the resolved dependency graph, including transitive dependencies and package integrity
+information. The workspace sets `minimumReleaseAge: 10080`, which is seven days. Follow the
+[Dependency Bump Stability Policy](../../../../../repo-governance/development/workflow/dependency-bump-policy.md)
+for the additional review and soak requirements that apply to ordinary dependencies.
 
 ```bash
-# Always commit package-lock.json
-git add package-lock.json
-git commit -m "chore: update dependencies"
-
-# Use npm ci in CI/CD (not npm install)
-npm ci  # Clean install from lock file
-
-# Update lock file when adding dependencies
-npm install new-package
-git add package.json package-lock.json
-git commit -m "feat: add new-package dependency"
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
+
+Commit the reviewed manifest and lockfile together when an approved dependency change needs a new resolution.
 
 ### Docker Development Containers
 
-**Dockerfile for reproducible development**:
-
-```dockerfile
-FROM node:24.16.0-alpine
-
-# Install system dependencies
-RUN apk add --no-cache git
-
-# Set working directory
-WORKDIR /app
-
-# Copy package files
-COPY package.json package-lock.json ./
-
-# Install dependencies with exact versions
-RUN npm ci
-
-# Copy source code
-COPY . .
-
-# Build TypeScript
-RUN npm run build
-
-# Expose port
-EXPOSE 3000
-
-# Start application
-CMD ["npm", "start"]
-```
-
-**docker-compose.yml for local development**:
-
-```yaml
-version: "3.8"
-
-services:
-  app:
-    build: .
-    volumes:
-      - .:/app
-      - /app/node_modules
-    ports:
-      - "3000:3000"
-    environment:
-      - NODE_ENV=development
-      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/ose_platform
-
-  db:
-    image: postgres:16
-    environment:
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=ose_platform
-    ports:
-      - "5432:5432"
-```
+Where a container needs Node.js, the official Node image is the permitted alternative to provisioning Node through
+mise. Select an approved exact `node:24.24.0` image and verify its digest when image pins require one. Provision
+pnpm 12.29.0 through the image's reviewed bootstrap, copy the workspace manifests and `pnpm-lock.yaml`, and install
+with `pnpm install --frozen-lockfile`. The application determines its build and runtime commands.
 
 ### Environment Reproducibility
 
-**Create .env.example** (committed to repository):
+Use committed example files to declare environment variable names and placeholders. Keep deployment values in the
+approved external storage defined by the repository's
+[Secrets and Environment Standards](../../../../../repo-governance/conventions/security/secrets-and-env-standards.md).
+Run the checks from the root after activating the mise tools.
 
 ```bash
-# Node.js Environment
-NODE_ENV=development
-
-# Database
-DATABASE_URL=postgresql://localhost:5432/ose_platform
-DATABASE_POOL_SIZE=10
-
-# Redis
-REDIS_URL=redis://localhost:6379
-
-# API Keys (use placeholder values)
-API_KEY_PLACEHOLDER=your-api-key-here
-JWT_SECRET_PLACEHOLDER=your-jwt-secret-here
-
-# Feature Flags
-ENABLE_ZAKAT_CALCULATOR=true
-ENABLE_MURABAHA_CONTRACTS=true
+pnpm exec nx run-many -t typecheck
+pnpm run lint
+pnpm run format:check
+pnpm run test
 ```
 
-**Setup script** (setup.sh):
-
-```bash
-#!/bin/bash
-set -e
-
-echo "🔧 Setting up OSE Platform development environment..."
-
-# Check Node.js version
-REQUIRED_NODE_VERSION="24.16.0"
-CURRENT_NODE_VERSION=$(node -v | cut -d'v' -f2)
-
-if [ "$CURRENT_NODE_VERSION" != "$REQUIRED_NODE_VERSION" ]; then
-  echo "❌ Node.js version mismatch!"
-  echo "   Required: $REQUIRED_NODE_VERSION"
-  echo "   Current: $CURRENT_NODE_VERSION"
-  echo "   Install Volta and run: volta pin node@$REQUIRED_NODE_VERSION"
-  exit 1
-fi
-
-# Copy .env.example if .env doesn't exist
-if [ ! -f .env ]; then
-  echo "📋 Copying .env.example to .env..."
-  cp .env.example .env
-  echo "⚠️  Please update .env with your actual values"
-fi
-
-# Install dependencies
-echo "📦 Installing dependencies..."
-npm ci
-
-# Build TypeScript
-echo "🔨 Building TypeScript..."
-npm run build
-
-# Run database migrations
-echo "🗄️  Running database migrations..."
-npm run migrate
-
-echo "✅ Setup complete! Run 'npm run dev' to start development server."
-```
+The root scripts include HIPPO admission where needed.
 
 ### Strict tsconfig.json
 
-**Recommended tsconfig.json for reproducibility**:
+The root compiler configuration checks repository-owned JavaScript as well as TypeScript. Projects retain their own
+compiler configuration for their source files. The following options are an excerpt of the root configuration.
 
 ```json
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "esnext",
-    "lib": ["ES2024", "DOM"],
-    "moduleResolution": "bundler",
+    "allowJs": true,
+    "checkJs": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "incremental": true,
-    "tsBuildInfoFile": ".tsbuildinfo",
-    "outDir": "./dist",
-    "rootDir": "./src"
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
+    "noEmit": true
+  }
 }
 ```
 
-**Strict mode benefits**:
-
-- **noUncheckedIndexedAccess**: Prevents `undefined` access bugs with array/object indexing
-- **exactOptionalPropertyTypes**: Distinguishes between `undefined` and missing properties
-- **noImplicitReturns**: Ensures all code paths return values
-- **noUnusedLocals/Parameters**: Catches dead code
+The compiler checks assignment and nullability without executing code or generating artifacts. The independent lint
+check uses type information to catch additional defects.
 
 ### CI/CD Configuration
 
-**GitHub Actions workflow** (.github/workflows/ci.yml):
+The repository's shared [setup action](../../../../../.github/actions/setup-node/action.yml) provisions the pinned
+tools through mise and runs `pnpm install --frozen-lockfile --ignore-scripts` when dependencies are required.
+The [pull-request workflow](../../../../../.github/workflows/pr-quality-gate.yml) runs the declared registry checks,
+including `js-lint`, `js-typecheck`, `js-audit` and `format-check`. The formatting check only verifies files.
+A nonzero check exit blocks the merge.
 
-```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24.16.0"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Type check
-        run: npm run type-check
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Test
-        run: npm run test:ci
-
-      - name: Build
-        run: npm run build
-```
-
-**See**: [Reproducibility First principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
+See the [Reproducibility First principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md).
 
 ## Cross-Language Comparisons
 
@@ -1209,7 +1009,6 @@ fn calculate_zakat(wealth: f64, nisab: f64) -> Result<f64, ZakatError> {
 **OSE Platform Usage**:
 
 - **TypeScript**: `organiclever-www` — the web frontend
-- **F#**: `fsharp-env-loader` (shared env-loading library; its app consumers live outside this repo)
 
 **When to Choose**:
 
@@ -1311,7 +1110,7 @@ let describeStatus status =
 
 **Choose F# when**:
 
-- Building backend services where functional-first design and domain modelling matter (no F# backend remains in this repo; F# survives here as `libs/fsharp-env-loader`)
+- Building backend services where functional-first design and domain modelling matter (no F# backend remains in this repo)
 - Building document-processing or data-transformation pipelines (illustrative — no F# pipeline app remains in this repo)
 - Domain modelling that benefits from exhaustive discriminated unions and pattern matching
 - Functional-first design within the .NET ecosystem
@@ -1400,32 +1199,29 @@ async function processDonation(data: DonationInput): Promise<Result<Donation, Er
 
 ## Tools and Ecosystem
 
-### Core Tools (Latest Versions)
+### Pinned Core Tools
 
-- **TypeScript**: 5.9.3 (latest stable)
-- **Node.js**: 24.16.0 LTS (Volta managed)
-- **npm**: 11.11.0
+- Node.js 24.24.0 and pnpm 12.29.0, provisioned by mise 2026.12.6
+- TypeScript 7.0.2
+- oxlint 1.97.0 with oxlint-tsgolint 7.0.2009
+- oxfmt 0.82.0
 
-### Package Managers
-
-- **npm**: 11.11.0 (default)
-- **pnpm**: 10.28.1 (fast, disk-efficient)
-- **bun**: 1.3.6 (ultra-fast)
+Exact versions are declared in the repository's tool configuration and manifest.
 
 ### Testing
 
 - **Jest**: 30.2.0 (mature, feature-rich)
 - **Vitest**: 4.0.18 (fast, Vite-powered)
-- **@amiceli/vitest-cucumber**: 6.3.0 (canonical Gherkin Unit bindings)
-- **playwright-bdd**: 8.5.1 (canonical Gherkin E2E bindings)
 - **Playwright**: 1.57.0 (E2E, component testing)
 - **fast-check**: 3.x (property-based testing)
+- **Cucumber**: 10.x (BDD with Gherkin)
 
 ### Code Quality
 
-- **ESLint**: 9.39.0 / 10.0.0 (flat config)
-- **Prettier**: 3.8.0 (formatting)
-- **Husky**: 9.x (Git hooks)
+- oxlint for linting, with type-aware checks and all seven categories at error
+- oxfmt for formatting
+- TypeScript for independent type checking
+- Husky and the Rhino gate registry for lifecycle checks
 
 ### Web Frameworks
 
@@ -1437,7 +1233,7 @@ async function processDonation(data: DonationInput): Promise<Result<Donation, Er
 
 ### Monorepo
 
-- **Nx**: 22.5.2 (build system)
+- **Nx**: 20.x (build system)
 - **pnpm workspaces**: Package management
 
 ## Resources and References
@@ -1470,7 +1266,7 @@ async function processDonation(data: DonationInput): Promise<Result<Donation, Er
 - [TypeScript Functional Programming](./functional-programming.md) — Functional programming patterns and practices in TypeScript
 - [TypeScript Idioms](./idioms.md) — TypeScript-specific patterns and conventions for writing idiomatic code
 - [TypeScript Interfaces and Types](./interfaces-and-types.md) — Deep dive into TypeScript's interface and type system
-- [TypeScript Linting and Formatting](./linting-and-formatting.md) — Code quality with ESLint and Prettier for TypeScript
+- [TypeScript Linting and Formatting](./linting-and-formatting.md) — Code quality with Oxlint and Oxfmt for TypeScript
 - [TypeScript Memory Management](./memory-management.md) — Memory management and garbage collection in TypeScript/Node.js
 - [TypeScript Modules and Dependencies](./modules-and-dependencies.md) — Module systems and dependency management in TypeScript
 - [TypeScript Performance](./performance.md) — Performance optimization and profiling for TypeScript applications
@@ -1482,7 +1278,7 @@ async function processDonation(data: DonationInput): Promise<Result<Donation, Er
 
 ---
 
-**TypeScript Version**: 5.0+ (baseline), 5.4+ (milestone), 5.6+ (stable), 5.9.3+ (latest stable)
+**TypeScript Version**: 7.0.2 (repository pin)
 **Documentation**: Core files and version-specific files organized by category
 **Maintainers**: OSE Documentation Team
 

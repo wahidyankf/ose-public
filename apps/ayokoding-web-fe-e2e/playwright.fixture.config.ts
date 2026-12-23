@@ -2,6 +2,7 @@ import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 import { browserEnv } from "./browser-fonts";
+import { hostEnv } from "./tests/e2e/support/env";
 
 // Fixture config for the browser boundary. It runs the browser scenarios that need the parity fixture: those tagged
 // @fixture, which have no real-corpus witness (an empty path category, a malformed manifest, the parity bilingual
@@ -35,21 +36,28 @@ const bddTestDir = defineBddConfig({
   outputDir: ".features-gen/fe-fixture",
 });
 
-const browsers = [
-  { name: "chromium", device: devices["Desktop Chrome"] },
-  { name: "firefox", device: devices["Desktop Firefox"] },
-  { name: "webkit", device: devices["Desktop Safari"] },
+// A browser names its device, so the table holds readonly values and the descriptor is looked up per project.
+interface BrowserSpec {
+  readonly name: string;
+  readonly deviceName: keyof typeof devices;
+}
+const browsers: readonly BrowserSpec[] = [
+  { name: "chromium", deviceName: "Desktop Chrome" },
+  { name: "firefox", deviceName: "Desktop Firefox" },
+  { name: "webkit", deviceName: "Desktop Safari" },
 ];
 
-export default defineConfig({
+const isCI = Boolean(process.env.CI);
+
+const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, webServer, projects } = defineConfig({
   // Measured basis: the longest test took 2.8 s across three browsers (evidence/P3-E2E/fe-e2e-2.raw.txt). 15 s bounds a hang.
-  timeout: 15000,
+  timeout: 15_000,
   fullyParallel: false,
   workers: 1,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: isCI,
   // Zero retries everywhere: a failure is evidence, never flake to absorb.
   retries: 0,
-  reporter: process.env.CI ? [["list"], ["html"]] : "list",
+  reporter: isCI ? [["list"], ["html"]] : "list",
   use: {
     baseURL: "http://localhost:3191",
     trace: "retain-on-failure",
@@ -60,18 +68,17 @@ export default defineConfig({
     url: "http://localhost:3191/en",
     reuseExistingServer: false,
     // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
-    timeout: 10000,
+    timeout: 10_000,
     cwd: workspaceRoot,
     env: {
       AYOKODING_WEB_PORT: "3191",
       AYOKODING_WEB_FIXTURE: "parity",
     },
   },
-  projects: [
-    ...browsers.map(({ name, device }) => ({
-      name: `bdd-fixture-${name}`,
-      testDir: bddTestDir,
-      use: { ...device, launchOptions: { env: browserEnv } },
-    })),
-  ],
+  projects: browsers.map((browser: BrowserSpec) => ({
+    name: `bdd-fixture-${browser.name}`,
+    testDir: bddTestDir,
+    use: { ...devices[browser.deviceName], launchOptions: { env: browserEnv(hostEnv()) } },
+  })),
 });
+export { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, webServer, projects };

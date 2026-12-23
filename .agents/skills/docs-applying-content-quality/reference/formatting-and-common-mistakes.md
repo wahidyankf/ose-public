@@ -96,11 +96,11 @@ Before publishing any markdown content, verify:
 **Wrong**:
 
 ```
-npm install
+pnpm install --frozen-lockfile
 ```
 
 **Right**:
 
 ```bash
-npm install
+pnpm install --frozen-lockfile
 ```

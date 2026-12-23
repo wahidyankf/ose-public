@@ -1,5 +1,5 @@
-import { expect } from "@playwright/test";
-import { createBdd } from "playwright-bdd";
+import type { Page } from "@playwright/test";
+import { createBdd, test } from "playwright-bdd";
 import { backendState } from "./backend-helpers";
 
 // @scenario specs/apps/ose/web/behaviours/frontend/search/search-page.feature: The search page returns matching results
@@ -9,20 +9,27 @@ import { backendState } from "./backend-helpers";
 // scrapes the rendered results into the shared state; the shared Then steps
 // in backend-api.steps.ts assert over it for both the api and web scenarios.
 
-const { When } = createBdd();
+const { When: when } = createBdd();
+const { expect } = test;
 
-When("a visitor searches for {string}", async ({ page }, term: string) => {
+when("a visitor searches for {string}", async ({ page }: { readonly page: Page }, term: string) => {
   await page.goto(`/search?q=${encodeURIComponent(term)}`);
   const items = page.locator("section ul li");
   const count = await items.count();
-  const results: Array<{ title: string; slug: string; excerpt: string }> = [];
-  for (let index = 0; index < count; index++) {
-    const item = items.nth(index);
-    const title = ((await item.locator("a").first().textContent()) ?? "").trim();
-    const href = (await item.locator("a").first().getAttribute("href")) ?? "";
-    const excerpt = ((await item.locator("p").first().textContent()) ?? "").trim();
-    results.push({ title, slug: href.replace(/^\/(updates\/)?/, ""), excerpt });
-  }
+  const results = await Promise.all(
+    Array.from({ length: count }, (_, index) => index).map(async (index) => {
+      const item = items.nth(index);
+      const [rawTitle, rawHref, rawExcerpt] = await Promise.all([
+        item.locator("a").first().textContent(),
+        item.locator("a").first().getAttribute("href"),
+        item.locator("p").first().textContent(),
+      ]);
+      const title = (rawTitle ?? "").trim();
+      const href = rawHref ?? "";
+      const excerpt = (rawExcerpt ?? "").trim();
+      return { title, slug: href.replace(/^\/(?:updates\/)?/u, ""), excerpt };
+    }),
+  );
   backendState.searchResults = results;
   if (count === 0) {
     await expect(page.locator("section").first()).toContainText("No results found.");

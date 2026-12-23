@@ -11,7 +11,7 @@ when_to_use: Use to find an existing automation to reuse or extend.
 
 **Files**:
 
-- `pre-commit` - Format code with Prettier
+- `pre-commit` - Format code with oxfmt
 - `commit-msg` - Lint the commit message with Commitlint (the `commit-message` gate)
 
 **Automation benefits**:
@@ -39,9 +39,9 @@ when_to_use: Use to find an existing automation to reuse or extend.
 - PASS: Catches complex issues (contradictions, broken links)
 - PASS: On-demand (not every commit)
 
-## Prettier Configuration
+## oxfmt Configuration
 
-**Location**: `.prettierrc.json`, run by the `format-staged` gate in `repo-config.yml`
+**Location**: `.oxfmtrc.json`, run by the `format-staged` gate in `repo-config.yml`
 
 **What it automates**:
 

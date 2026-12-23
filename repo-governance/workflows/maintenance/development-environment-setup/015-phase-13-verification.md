@@ -53,12 +53,12 @@ E2E verification in the next section.
 
 ```bash
 # Start a backend
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:dev &
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web:dev &
 
 # Wait for it to be ready, then run E2E
 sleep 5
 ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
-  npm exec nx -- run ayokoding-web-be-e2e:test:e2e
+  pnpm exec nx run ayokoding-web-be-e2e:test:e2e
 
 # Stop the backend
 kill %1

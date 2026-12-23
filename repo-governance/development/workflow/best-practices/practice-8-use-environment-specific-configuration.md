@@ -11,10 +11,10 @@ when_to_use: Use when a value differs between local development and production a
 
 ```bash
 # Development
-NODE_ENV=development npm run dev
+NODE_ENV=development pnpm run dev
 
 # Production
-NODE_ENV=production npm run build
+NODE_ENV=production pnpm run build
 
 # .env.example (committed)
 DATABASE_URL=

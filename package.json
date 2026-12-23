@@ -1,38 +1,45 @@
 {
   "name": "open-sharia-enterprise",
   "version": "1.0.0",
-  "description": "Open source platform for researching and building trustworthy, Sharia-compliant enterprise products.",
   "private": true,
+  "description": "Open source platform for researching and building trustworthy, Sharia-compliant enterprise products.",
+  "keywords": [],
+  "license": "MIT",
+  "author": "",
   "workspaces": [
     "apps/*",
     "libs/*"
   ],
+  "type": "commonjs",
+  "imports": {
+    "#ose-web/mermaid-init": "./apps/ose-web/priv/static/js/mermaid-init.js",
+    "#ose-web/search": "./apps/ose-web/priv/static/js/search.js",
+    "#ose-web/theme": "./apps/ose-web/priv/static/js/theme.js"
+  },
   "scripts": {
     "build": "./hippo run --class ephemeral --resource-tier heavy --disk-path . -- nx run-many -t build",
     "test": "./hippo run --class ephemeral --resource-tier heavy --disk-path . -- nx run-many -t test:quick",
-    "test:validators": "./hippo run --class ephemeral --resource-tier light --disk-path . -- node --test scripts/ayokoding-web-test-deploy-prod.test.mjs scripts/caller-runtime-contract.test.mjs scripts/container-compose.test.mjs scripts/container-healthcheck-loopback.test.mjs scripts/container-image-qualified.test.mjs scripts/container-runtime-check.test.mjs scripts/dockerfile-workspace-deps.test.mjs scripts/format-staged.test.mjs scripts/lint-gates.test.mjs scripts/no-docker-binary-calls.test.mjs scripts/ose-web-test-deploy-prod.test.mjs scripts/setup-podman-contract.test.mjs scripts/workflow-container-lookup.test.mjs scripts/workflow-language-lanes.test.mjs",
+    "test:validators": "./hippo run --class ephemeral --resource-tier light --disk-path . -- node --test scripts/ayokoding-web-test-deploy-prod.test.mjs scripts/caller-runtime-contract.test.mjs scripts/container-compose.test.mjs scripts/container-healthcheck-loopback.test.mjs scripts/container-image-qualified.test.mjs scripts/container-runtime-check.test.mjs scripts/dockerfile-workspace-deps.test.mjs scripts/format-staged.test.mjs scripts/lint-gates.test.mjs scripts/no-docker-binary-calls.test.mjs scripts/ose-web-test-deploy-prod.test.mjs scripts/setup-podman-contract.test.mjs scripts/workflow-container-lookup.test.mjs scripts/workflow-language-lanes.test.mjs scripts/toolchain-migration.test.mjs scripts/ci-pnpm-toolchain.test.mjs scripts/oxfmt-safe-config.test.mjs scripts/oxfmt-safe-css.test.mjs scripts/oxfmt-safe-mirror.test.mjs scripts/oxfmt-safe-toolchain.test.mjs scripts/oxfmt-safe-apply.test.mjs scripts/oxfmt-safe-main.test.mjs scripts/oxfmt-safe-entry.test.mjs scripts/format-oxfmt-security.test.mjs scripts/organiclever-image-scan.test.mjs",
     "lint": "./hippo run --class ephemeral --resource-tier standard --disk-path . -- nx run-many -t lint",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "lint:md:fix": "markdownlint-cli2 --fix \"**/*.md\"",
-    "format:md": "prettier --write \"**/*.md\"",
-    "format:md:check": "prettier --check \"**/*.md\"",
+    "format:md": "node scripts/format-oxfmt.mjs markdown-write --",
+    "format:md:check": "node scripts/format-oxfmt.mjs markdown-check --",
     "affected:build": "./hippo run --class ephemeral --resource-tier standard --disk-path . -- nx affected -t build",
     "affected:test": "./hippo run --class ephemeral --resource-tier standard --disk-path . -- nx affected -t test:quick",
     "affected:lint": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx affected -t lint",
     "graph": "./hippo run --class service --resource-tier standard --disk-path . -- nx graph",
     "nx": "./hippo run --class transactional --resource-tier standard --disk-path . -- nx",
     "prepare": "husky && (bash scripts/generate-local-adapters.sh || true)",
-    "postinstall": "npm run doctor || true",
+    "postinstall": "pnpm run doctor || true",
     "doctor": ".github/scripts/run-doctor.sh",
-    "nx:show": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx show"
+    "nx:show": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx show",
+    "format:check": "node scripts/format-oxfmt.mjs check --",
+    "format": "node scripts/format-oxfmt.mjs write --"
   },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
-  "type": "commonjs",
-  "volta": {
-    "node": "24.16.0",
-    "npm": "11.11.0"
+  "dependencies": {
+    "lucide-react": "0.577.0",
+    "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@bazel/buildifier": "8.2.1",
@@ -40,37 +47,44 @@
     "@commitlint/config-conventional": "20.5.0",
     "@cucumber/gherkin": "32.2.0",
     "@cucumber/messages": "27.2.0",
-    "@hey-api/openapi-ts": "0.94.2",
+    "@hey-api/openapi-ts": "0.97.3",
     "@johnnymorganz/stylua-bin": "2.5.2",
     "@openapitools/openapi-generator-cli": "2.30.2",
-    "@redocly/cli": "2.22.1",
+    "@redocly/cli": "2.33.2",
     "@stoplight/spectral-cli": "6.15.0",
-    "eslint-plugin-jsx-a11y": "6.10.2",
+    "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.28.1",
     "husky": "9.1.7",
+    "js-yaml": "5.4.1",
     "jsdom": "29.0.0",
     "markdownlint-cli2": "0.21.0",
-    "nx": "22.5.4",
-    "oxlint": "1.78.0",
-    "prettier": "3.8.1",
-    "prettier-plugin-java": "2.11.0",
-    "prettier-plugin-sql": "0.20.0",
-    "prettier-plugin-tailwindcss": "0.7.2",
-    "tsx": "4.21.0"
-  },
-  "dependencies": {
-    "lucide-react": "0.577.0",
-    "tailwindcss": "4.2.1"
+    "nx": "22.7.10",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "postcss": "8.5.23",
+    "sql-formatter": "15.6.10",
+    "tsx": "4.21.0",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
   },
   "optionalDependencies": {
     "@esbuild/linux-x64": "0.28.0",
-    "@next/swc-linux-x64-gnu": "16.4.3",
-    "@next/swc-linux-x64-musl": "16.4.3",
-    "@nx/nx-linux-x64-gnu": "22.5.4",
-    "@nx/nx-linux-x64-musl": "22.5.4",
+    "@next/swc-linux-x64-gnu": "16.4.5",
+    "@next/swc-linux-x64-musl": "16.4.5",
+    "@nx/nx-linux-x64-gnu": "22.7.10",
+    "@nx/nx-linux-x64-musl": "22.7.10",
     "@rollup/rollup-linux-x64-gnu": "4.59.0",
-    "@tailwindcss/oxide-linux-x64-gnu": "4.2.1",
-    "@tailwindcss/oxide-linux-x64-musl": "4.2.1",
+    "@tailwindcss/oxide-linux-x64-gnu": "4.3.5",
+    "@tailwindcss/oxide-linux-x64-musl": "4.3.5",
     "lightningcss-linux-x64-gnu": "1.32.0",
     "lightningcss-linux-x64-musl": "1.32.0"
-  }
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "packageManager": "pnpm@12.29.0"
 }

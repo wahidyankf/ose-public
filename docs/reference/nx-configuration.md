@@ -20,7 +20,7 @@ Complete reference for Nx workspace configuration files, options, and settings.
 | `nx.json`            | Root        | Workspace-wide Nx configuration                  |
 | `project.json`       | Per-project | Project-specific Nx configuration                |
 | `tsconfig.base.json` | Root        | Base TypeScript configuration with path mappings |
-| `package.json`       | Root        | Workspace manifest with npm workspaces           |
+| `package.json`       | Root        | Root package manifest and pnpm workspace         |
 | `.nxignore`          | Root        | Files to exclude from Nx processing              |
 
 ## `nx.json` (Workspace Configuration)
@@ -323,10 +323,10 @@ Per-project:
       "executor": "nx:run-commands",
       "options": {
         "commands": [
-          "npx nx run ts-utils:typecheck",
-          "npx nx run ts-utils:lint",
-          "npx nx run ts-utils:test:unit",
-          "npx nx run ts-utils:test:behaviour:coverage"
+          "pnpm exec nx run ts-utils:typecheck",
+          "pnpm exec nx run ts-utils:lint",
+          "pnpm exec nx run ts-utils:test:unit",
+          "pnpm exec nx run ts-utils:test:behaviour:coverage"
         ],
         "parallel": false
       }
@@ -348,7 +348,7 @@ Per-project:
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "eslint libs/ts-utils/src",
+        "command": "pnpm exec oxlint --type-aware --deny-warnings libs/ts-utils/src",
         "cwd": "."
       }
     }
@@ -606,15 +606,10 @@ Enable all strict type checking.
 
 ### Relevant Fields
 
-#### `workspaces`
+#### Workspace membership
 
-npm workspaces configuration.
-
-**Type**: string[]
-
-**Value**: `["apps/*", "libs/*"]`
-
-**Purpose**: Enables dependency hoisting and workspace features
+`pnpm-workspace.yaml` declares `apps/*` and `libs/*` plus the dependency policy.
+Each package declares its own dependencies.
 
 #### `scripts`
 
@@ -639,27 +634,10 @@ Nx wrapper scripts.
 
 **Note**: Use `test:quick` (not `test`) as the standard fast quality gate target. See [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) for canonical target names.
 
-#### `volta`
+#### Runtime and package-manager pins
 
-Node.js and npm version pinning.
-
-**Type**: object
-
-**Fields**:
-
-- `node` (string): Node.js version
-- `npm` (string): npm version
-
-**Example**:
-
-```json
-{
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
-}
-```
+`.mise.toml` declares Node.js 24.24.0 and pnpm 12.29.0. The root `package.json` declares
+`"packageManager": "pnpm@12.29.0"`, and `pnpm-lock.yaml` records the resolved dependency graph.
 
 ## `.nxignore` (Nx Ignore File)
 
@@ -714,7 +692,7 @@ Skip Nx cache.
 **Usage**:
 
 ```bash
-NX_SKIP_NX_CACHE=true ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+NX_SKIP_NX_CACHE=true ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 ```
 
 #### `NX_DAEMON`
@@ -724,7 +702,7 @@ Enable/disable Nx daemon.
 **Usage**:
 
 ```bash
-NX_DAEMON=false ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+NX_DAEMON=false ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 ```
 
 ## Related Documentation

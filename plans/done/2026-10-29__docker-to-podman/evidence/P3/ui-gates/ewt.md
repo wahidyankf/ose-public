@@ -138,7 +138,7 @@ Three Mermaid diagrams in the course content have invalid syntax and never rende
 - Observed: beginner has 9 diagrams, 7 render (the failing ones are "Example 19: Condition -- wait and notify" and
   "Example 28: asyncio.gather Runs asyncio.sleep Tasks Concurrently"); intermediate has 9, 8 render (the failing one is
   "Example 50: asyncio.create_task Schedules Work CONCURRENTLY, Not Sequentially"). Console shows `[mermaid] Failed to
-render diagram: Parse error on line 9 / 11 / 7`. The raw diagram source stays on the page as the block, visible and
+  render diagram: Parse error on line 9 / 11 / 7`. The raw diagram source stays on the page as the block, visible and
   focusable. Causes visible in the console messages: a `;` inside a message text of a `sequenceDiagram`, and a
   participant alias `Loop` that collides with the `loop` keyword. Same result in all three engines and all viewports.
   `advanced` (15), `learning/capstone/overview` (1) and the vitest by-example page (8) render all their diagrams.

@@ -6,14 +6,14 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx tsc --noEmit",
+        "command": "pnpm exec tsc --noEmit",
         "cwd": "libs/ts-env-loader"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx oxlint --deny-warnings .",
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "libs/ts-env-loader"
       }
     },
@@ -22,7 +22,7 @@
       "options": {
         "commands": [
           {
-            "command": "npx vitest run --coverage --coverage.thresholds.lines=99",
+            "command": "pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
             "forwardAllArgs": false
           },
           {
@@ -35,13 +35,18 @@
         "forwardAllArgs": false
       },
       "cache": true,
-      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/tests/unit/**/*"],
+      "inputs": [
+        "{projectRoot}/src/**/*",
+        "{projectRoot}/tests/unit/**/*",
+        "{projectRoot}/vitest.config.ts",
+        "{workspaceRoot}/specs/libs/ts-env-loader/behaviours/**/*.feature"
+      ],
       "outputs": ["{projectRoot}/coverage"]
     },
     "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --config vitest.integration.config.ts --coverage --coverage.thresholds.lines=99",
+        "command": "pnpm exec vitest run --config vitest.integration.config.ts --coverage --coverage.thresholds.lines=99",
         "cwd": "libs/ts-env-loader"
       },
       "cache": true,
@@ -55,7 +60,7 @@
     "test:e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --config vitest.e2e.config.ts",
+        "command": "pnpm exec vitest run --config vitest.e2e.config.ts",
         "cwd": "libs/ts-env-loader"
       },
       "cache": true,
@@ -71,19 +76,19 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run ts-env-loader:typecheck",
+            "command": "pnpm exec nx run ts-env-loader:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ts-env-loader:lint",
+            "command": "pnpm exec nx run ts-env-loader:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ts-env-loader:test:unit",
+            "command": "pnpm exec nx run ts-env-loader:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ts-env-loader:test:behaviour:coverage",
+            "command": "pnpm exec nx run ts-env-loader:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -93,7 +98,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/specs/libs/ts-env-loader/behaviours/**/*.feature",
         "{workspaceRoot}/libs/ts-env-loader/tests/unit/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/libs/ts-env-loader/vitest.config.ts",
@@ -114,7 +119,7 @@
     "deps:audit": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npm audit"
+        "command": "pnpm audit --audit-level=low"
       },
       "cache": false
     },

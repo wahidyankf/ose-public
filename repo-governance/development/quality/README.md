@@ -19,8 +19,8 @@ level systems, content preservation, quality gate standards.
 
 ## Documents
 
-- [Code Quality Convention](./code.md) — Code quality tools (Prettier, Husky, the Rhino gate registry, and an on-demand Commitlint config) and git hooks. Use when configuring, debugging, or bypassing a code-quality git hook or formatter.
-- [Markdown Quality Standards](./markdown.md) — Automated markdown linting and formatting standards using Prettier and markdownlint-cli2. Use when checking markdown linting/formatting config, fixing a violation, or troubleshooting a gate.
+- [Code Quality Convention](./code.md) — Code quality tools (oxfmt, Husky, the Rhino gate registry, and an on-demand Commitlint config) and git hooks. Use when configuring, debugging, or bypassing a code-quality git hook or formatter.
+- [Markdown Quality Standards](./markdown.md) — Automated markdown linting and formatting standards using oxfmt and markdownlint-cli2. Use when checking markdown linting/formatting config, fixing a violation, or troubleshooting a gate.
 - [Stack Standards](./stacks/README.md) — The adopted language, framework, and tooling standards and the repository adapter that records their decisions. Use when writing or reviewing code in a stack this repository builds with.
 - [Testing Standards](./testing/README.md) — Language-neutral testing standards shared by every stack. Use when judging whether coverage measures meaningful behaviour.
 - [Quality Checks](./checks/README.md) — The test and gate contract: surface placement, test levels and targets, the behaviour corpus, and the coverage floor. Use when deciding which gate, test level, or coverage floor a change must meet.

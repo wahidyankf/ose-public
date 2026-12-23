@@ -20,16 +20,16 @@ toolchain, or verifying an environment after adding a new project language.
 
 **Goal**: Set up a complete local development environment with all toolchains required for pre-commit, pre-push, integration tests, and E2E tests across all projects
 
-**Termination**: npm run doctor reports no findings for the declared toolchains and nx affected -t test:quick passes for all projects
+**Termination**: pnpm run doctor reports no findings for the declared toolchains and nx affected -t test:quick passes for all projects
 
 ## Inputs
 
 - **`platform`** (enum: macos, linux, optional, default `macos`) — Target operating system
-- **`scope`** (enum: full, minimal, optional, default `full`) — full: every phase, covering every declared toolchain; minimal: core phases only (Git, Podman, jq, Volta, Node.js, npm). Doctor has no scope: it always probes every declared toolchain
+- **`scope`** (enum: full, minimal, optional, default `full`) — full: every phase, covering every declared toolchain; minimal: core phases only (Git, Podman, jq, mise, Node.js, pnpm). Doctor has no scope: it always probes every declared toolchain
 
 ## Outputs
 
-- **`doctor-status`** (enum: clean, findings) — Result of npm run doctor after setup
+- **`doctor-status`** (enum: clean, findings) — Result of pnpm run doctor after setup
 - **`tools-installed`** (number) — Count of tools successfully installed and verified
 
 ## Contents
@@ -43,12 +43,11 @@ toolchain, or verifying an environment after adding a new project language.
 
 - [Phase 1: System Package Manager](./development-environment-setup/004-phase-1-system-package-manager.md) — Homebrew/apt.
 - [Phase 2: Core Tools](./development-environment-setup/005-phase-2-core-tools.md) — Git, Podman, jq.
-- [Phase 3: Node.js Ecosystem](./development-environment-setup/006-phase-3-nodejs-ecosystem.md) — Volta, Node, npm.
+- [Phase 3: Node.js Ecosystem](./development-environment-setup/006-phase-3-nodejs-ecosystem.md) — mise, Node, pnpm.
 - [Phase 4: Go Ecosystem](./development-environment-setup/007-phase-4-go-ecosystem.md) — Go toolchain.
 - [Phase 6: Python Ecosystem](./development-environment-setup/008-phase-6-python-ecosystem.md) — full scope only.
 - [Phase 7: Rust Ecosystem](./development-environment-setup/009-phase-7-rust-ecosystem.md) — full scope only.
 - [Phase 8: Elixir/Erlang Ecosystem](./development-environment-setup/010-phase-8-elixir-erlang-ecosystem.md) — full scope only.
-- [Phase 9: .NET Ecosystem](./development-environment-setup/011-phase-9-dotnet-ecosystem.md) — full scope only.
 - [Phase 10: Dart/Flutter Ecosystem](./development-environment-setup/012-phase-10-dart-flutter-ecosystem.md) — full scope only.
 - [Phase 11: Repository Bootstrap](./development-environment-setup/013-phase-11-repository-bootstrap.md) — clone, install, env, doctor.
 - [Phase 12: Playwright Browsers](./development-environment-setup/014-phase-12-playwright-browsers.md) — E2E browser install.

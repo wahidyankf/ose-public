@@ -1,11 +1,7 @@
 /**
- * The repo-wide runtime port contract, shared by every port-binding app in this repository and
- * mirrored by `libs/fsharp-env-loader`'s `PortResolver` module, so a TypeScript service and an F#
- * service accept and reject exactly the same port values.
- *
- * What is mirrored: the three-tier precedence below, the grammar of a valid port (plain decimal
- * digits, 1-65535 — see `parsePort`), blank-falls-through, and fail-loudly-on-malformed. What is
- * NOT mirrored: the exact error wording.
+ * The repo-wide runtime port contract shared by every port-binding app in this repository.
+ * It defines the three-tier precedence, valid decimal ports (1-65535; see `parsePort`), blank
+ * values falling through, and errors on malformed values.
  *
  * Precedence, highest first:
  *   1. CLI flag  — an explicit `--port` passed at start time.
@@ -31,10 +27,10 @@
 
 /** A `process.env`-shaped record. Structurally identical to `./index.ts`'s `EnvRecord`, redeclared
  * here so this module imports nothing at all. */
-type EnvLike = Record<string, string | undefined>;
+type EnvLike = Readonly<Record<string, string | undefined>>;
 
 const MIN_PORT = 1;
-const MAX_PORT = 65535;
+const MAX_PORT = 65_535;
 
 export interface ResolvePortOptions {
   /** Value of an explicit `--port` flag, if one was passed. Highest precedence. */
@@ -47,8 +43,11 @@ export interface ResolvePortOptions {
   env?: EnvLike;
 }
 
-/** Treats empty/whitespace-only as absent, so a blank env var falls through instead of erroring. */
-function presentValue(value: string | number | undefined): string | undefined {
+/** Treats empty/whitespace-only as absent, so a blank env var falls through instead of erroring.
+ * @param {string | number | null | undefined} value - Input from a flag or environment record.
+ * @returns {string | undefined} The trimmed value or undefined when absent.
+ */
+function presentValue(value: string | number | null | undefined): string | undefined {
   if (value === undefined || value === null) {
     return undefined;
   }
@@ -57,9 +56,13 @@ function presentValue(value: string | number | undefined): string | undefined {
 }
 
 /** Matches plain decimal digits only — the same grammar F#'s `NumberStyles.None` admits. */
-const DECIMAL_ONLY = /^[0-9]+$/;
+const DECIMAL_ONLY = /^[0-9]+$/u;
 
-/** Parses one tier's value, throwing with the tier's name so the error says which knob was wrong. */
+/** Parses one tier's value, throwing with the tier's name so the error says which knob was wrong.
+ * @param {string} text - Port value to parse.
+ * @param {string} source - Name of the value's source.
+ * @returns {number} A valid port number.
+ */
 function parsePort(text: string, source: string): number {
   // The digits-only gate comes first because Number() alone is too permissive for a port: it accepts
   // "0x10" (16), "0b1010" (10), "1e3" (1000) and "+3100", none of which is a port designation anyone
@@ -81,9 +84,11 @@ function parsePort(text: string, source: string): number {
 /**
  * Resolves a listener port by the flag > env var > fallback precedence documented above.
  *
- * @throws if a tier is present but does not hold a valid port number.
+ * @param {ResolvePortOptions} options - Flag, environment, and fallback values.
+ * @returns {number} The selected valid port number.
+ * @throws {Error} if a tier is present but does not hold a valid port number.
  */
-export function resolvePort(options: ResolvePortOptions): number {
+export function resolvePort(options: Readonly<ResolvePortOptions>): number {
   const env = options.env ?? process.env;
 
   const flagValue = presentValue(options.flag);

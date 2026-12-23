@@ -37,8 +37,8 @@ The lesson and section last-updated line shows the calendar date in the reader's
 ## Targets (from the worktree root)
 
 ```bash
-rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick
-rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web:test:integration
+rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web:test:quick
+rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ayokoding-web:test:integration
 ```
 
 Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only. The `content/` tree is course data, and its example programs are not part of this app, so package patterns never walk it.

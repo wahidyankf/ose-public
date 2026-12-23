@@ -34,7 +34,7 @@ This workflow respects three core principles:
 
 This practice implements/respects the following conventions:
 
-- **[Code Quality Convention](../../quality/code.md)**: The "make it right" stage applies code quality standards (Prettier formatting, linting) before the "make it fast" stage to ensure clean code before optimization.
+- **[Code Quality Convention](../../quality/code.md)**: The "make it right" stage applies code quality standards (oxfmt formatting, linting) before the "make it fast" stage to ensure clean code before optimization.
 
 - **[Content Quality Principles](../../../conventions/writing/quality.md)**: Implementation workflow follows the same progressive layering philosophy - start simple (work), add structure and clarity (right), then refine performance (fast).
 

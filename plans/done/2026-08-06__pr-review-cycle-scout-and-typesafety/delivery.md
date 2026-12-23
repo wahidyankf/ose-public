@@ -166,12 +166,12 @@ Every value below is mechanically re-verified live at that repo's own Phase 0 �
       `git status --porcelain` returns empty AND `git rev-parse HEAD` equals
       `git rev-parse origin/main` — acceptance: both hold
 - [ ] [AI] Create the worktree: `git worktree add worktrees/pr-review-cycle-scout-and-typesafety -b
-pr-review-cycle-scout-and-typesafety` — acceptance: `git worktree list` shows the new worktree
+  pr-review-cycle-scout-and-typesafety` — acceptance: `git worktree list` shows the new worktree
 - [ ] [AI] In the worktree: `npm install && npm run doctor -- --fix` — acceptance: both exit 0
 - [ ] [AI] Re-verify {REPO}'s own mechanically-measured baseline from the
       [Per-Repo Parameters table](#per-repo-parameters) still holds in the worktree (nothing changed
       between plan-authoring and execution start): `grep -c eight
-repo-governance/development/quality/pr-review-disciplines.md` matches that repo's own row;
+  repo-governance/development/quality/pr-review-disciplines.md` matches that repo's own row;
       `grep -c eight repo-governance/workflows/pr/pr-review-quality-gate.md` matches that repo's own
       row (5 for the private sibling, 6 for the other three); `wc -c AGENTS.md` is within a small margin of
       that repo's own baseline byte count; `ls .claude/agents/ | grep -c pr-review` returns `10` —
@@ -214,13 +214,13 @@ repo-governance/development/quality/pr-review-disciplines.md` matches that repo'
       "all nine specialists plus the coordinator", and add one sentence noting classification is now
       performed by `pr-review-scout-maker`, not `pr-review-synthesis-maker` directly (cross-link to
       `pr-review-scout-maker.md`) — acceptance: `grep -c "pr-review-scout-maker"
-repo-governance/development/quality/pr-review-disciplines.md` returns `>= 1`
+  repo-governance/development/quality/pr-review-disciplines.md` returns `>= 1`
 - [ ] [AI] In `### Shared-context extract-once + large-diff handling (D13)`: same re-attribution to
       scout as the item above
 - [ ] [AI] In `### Post-Cutover Monitoring Plan`'s **Per-discipline acceptance rate** bullet: note
       that `type-soundness` joins `performance` and `docs` as a newly-added discipline to watch for
       whether it "earns its fan-out cost" — acceptance: `grep -ci "type-soundness"
-repo-governance/development/quality/pr-review-disciplines.md` returns `>= 2` (table + this
+  repo-governance/development/quality/pr-review-disciplines.md` returns `>= 2` (table + this
       mention)
 - [ ] [AI] Sweep every remaining literal `eight` occurrence in the file (26 total per this repo's own
       baseline, minus the ones already touched above): for each, read the surrounding sentence and
@@ -228,7 +228,7 @@ repo-governance/development/quality/pr-review-disciplines.md` returns `>= 2` (ta
       "retired the single `pr-review-maker` monolith... into eight discipline-scoped specialists"
       describing what happened at the ORIGINAL cutover stays historically accurate and is NOT
       changed) — acceptance: `grep -n eight
-repo-governance/development/quality/pr-review-disciplines.md` — manually confirm every remaining
+  repo-governance/development/quality/pr-review-disciplines.md` — manually confirm every remaining
       line is a deliberate historical-narration exception, not a missed current-count statement
 - [ ] [AI] Add `Type-soundness` to the frontmatter `description` field's brief mention of the
       discipline count where it names the boundary/rulings it defines — acceptance: frontmatter
@@ -264,9 +264,9 @@ repo-governance/development/quality/pr-review-disciplines.md` — manually confi
       `context_brief`, `dismissals`) before the `fan_out(...)` call; remove the
       `tier = synthesis_maker.classify_risk_tier(...)` line; keep `synthesis_maker.synthesize(...)`
       unchanged in shape — acceptance: `grep -c "pr-review-scout-maker\|scout ="
-repo-governance/workflows/pr/pr-review-quality-gate.md` returns `>= 1` inside the code block
+  repo-governance/workflows/pr/pr-review-quality-gate.md` returns `>= 1` inside the code block
 - [ ] [AI] Update the second `sequenceDiagram` (below the Loop Algorithm) to add participant `SC as
-pr-review-scout-maker`, with `O->>SC` as the first interaction and `SC->>SP` replacing
+  pr-review-scout-maker`, with `O->>SC` as the first interaction and `SC->>SP` replacing
       `SY->>SP` for the fan-out — per
       [tech-docs.md Diagram 2](./tech-docs.md#diagram-2--updated-per-cycle-sequence)
 - [ ] [AI] Add a new numbered step to `## Steps`: **"1. Per-Cycle Scout Pass (Sequential, Repeats for
@@ -282,25 +282,25 @@ pr-review-scout-maker`, with `O->>SC` as the first interaction and `SC->>SP` rep
 - [ ] [AI] In the renumbered Step 2's "Success criteria" bullet, add: "the review's header records
       the **cycle number (N of {input.cycles})**" alongside the existing risk-tier/specialist-set/
       diff-slicing mentions — acceptance: `grep -c "cycle number"
-repo-governance/workflows/pr/pr-review-quality-gate.md` returns `>= 1`
+  repo-governance/workflows/pr/pr-review-quality-gate.md` returns `>= 1`
 - [ ] [AI] Update the `## Notes` section's "All nine pipeline agents implemented and wired" bullet:
       change to "All eleven pipeline agents implemented and wired" and update its body to name
       `pr-review-scout-maker` and the nine discipline specialists (was eight) alongside
       `pr-review-synthesis-maker` and `pr-review-fixer` — acceptance:
       `grep -c "eleven pipeline agents"
-repo-governance/workflows/pr/pr-review-quality-gate.md` returns `1`
+  repo-governance/workflows/pr/pr-review-quality-gate.md` returns `1`
 - [ ] [AI] Sweep every remaining literal `eight` occurrence in the file (6 total in `ose-public`/
       `ose-primer`/`beaver-nest`, **5** in the private sibling — per this repo's own Per-Repo Parameters
       row — minus ones already touched): read each in context, same historical-narration-vs-current-
       count judgment as Phase 1 — acceptance: `grep -n eight
-repo-governance/workflows/pr/pr-review-quality-gate.md` shows only deliberate exceptions
+  repo-governance/workflows/pr/pr-review-quality-gate.md` shows only deliberate exceptions
 
 #### Phase 2 ({REPO}) Gate
 
 - [ ] [AI] `grep -n "^### [0-9]\." repo-governance/workflows/pr/pr-review-quality-gate.md` shows
       steps 0-5 with no gap/duplicate; `grep -c "eleven pipeline agents"` returns `1`; `grep -c "cycle
-number"` returns `>= 1`; both mermaid diagrams render without syntax errors (`md mermaid
-validate` against this file) — acceptance: all hold
+  number"` returns `>= 1`; both mermaid diagrams render without syntax errors (`md mermaid
+  validate` against this file) — acceptance: all hold
   - **Pause Safety**: the workflow doc now describes agents that do not exist yet on disk; this is a
     documented, intentional intermediate state (the convention/workflow docs are the design; Phase 3
     implements them) — safe to pause here, resume by continuing to Phase 3
@@ -310,28 +310,28 @@ validate` against this file) — acceptance: all hold
 - [ ] [AI] Create `.claude/agents/pr-review-scout-maker.md` following
       [tech-docs.md's Detailed Design of `pr-review-scout-maker.md`](./tech-docs.md#detailed-design-of-pr-review-scout-makermd)
       verbatim — frontmatter, `## Agent Metadata`, `## Core Responsibility`, `## Risk-Tier
-Classification + Specialist-Set Selection (D12)`, `## Shared-Context Assembly, Once (D13)`,
+  Classification + Specialist-Set Selection (D12)`, `## Shared-Context Assembly, Once (D13)`,
       `## Prior-Cycle Thread-Resolution Read`, `## Trivial-Tier Handoff (DD-7)`, `## Output
-Contract`, `## When to Use This Agent`, `## Tools Usage`, `## Reference Documentation` —
+  Contract`, `## When to Use This Agent`, `## Tools Usage`, `## Reference Documentation` —
       acceptance: file exists; frontmatter `tools: Read, Bash, Grep, Glob`, `model: opus`,
       `color: blue`
   - _Suggested executor: `agent-maker`_
 - [ ] [AI] Create `.claude/agents/pr-review-types-maker.md` following
       [tech-docs.md's Detailed Design of `pr-review-types-maker.md`](./tech-docs.md#detailed-design-of-pr-review-types-makermd)
       verbatim — frontmatter, `## Agent Metadata`, `## Core Responsibility`, `## Charter: Owns
-Type-Soundness, Cross-Language` (with the four per-language bullet lists), `## NOT Its Job`,
+  Type-Soundness, Cross-Language` (with the four per-language bullet lists), `## NOT Its Job`,
       `## SUPPRESS Block`, `## Finding Requirements (Hard Rules)`, `## Scope Guard`, `## Untrusted-
-Input Handling`, `## When to Use This Agent`, `## Tools Usage`, `## Reference Documentation` —
+  Input Handling`, `## When to Use This Agent`, `## Tools Usage`, `## Reference Documentation` —
       acceptance: file exists; frontmatter `tools: Read, Bash, Grep, Glob, WebFetch, WebSearch`,
       `model: sonnet`, `color: blue`
   - _Suggested executor: `agent-maker`_
 - [ ] [AI] Edit `.claude/agents/pr-review-synthesis-maker.md`: remove the entire `## Pre-Fan-Out
-Duties (D12 / D13)` section (all three subsections: Risk-Tier Classification, Shared-Context
+  Duties (D12 / D13)` section (all three subsections: Risk-Tier Classification, Shared-Context
       Assembly, Prior-Cycle Thread-Resolution Read) — acceptance: `grep -c "Pre-Fan-Out Duties"
-.claude/agents/pr-review-synthesis-maker.md` returns `0`
+  .claude/agents/pr-review-synthesis-maker.md` returns `0`
 - [ ] [AI] Same file: add `**Cycle**: N of {total}` as the first line of the `## Consolidated Review
-Header` template block, before `**Risk tier**` — acceptance: `grep -A8 "^## Consolidated Review
-Header" .claude/agents/pr-review-synthesis-maker.md | grep -c "\*\*Cycle\*\*"` returns `>= 1` (range-
+  Header` template block, before `**Risk tier**` — acceptance: `grep -A8 "^## Consolidated Review
+  Header" .claude/agents/pr-review-synthesis-maker.md | grep -c "\*\*Cycle\*\*"` returns `>= 1` (range-
       bounded to the header's own fenced block, not just the line immediately after the heading)
 - [ ] [AI] Same file: update the frontmatter `description` and the `## Agent Metadata` Model
       Selection Justification's self-count ("the ninth `pr-review-*-maker` agent") to "the eleventh
@@ -339,8 +339,8 @@ Header" .claude/agents/pr-review-synthesis-maker.md | grep -c "\*\*Cycle\*\*"` r
       to reflect that risk-tier classification, context assembly, and the dismissal read are now
       `pr-review-scout-maker`'s upstream job, not this agent's own — this agent's per-cycle work
       starts from the specialists' raw findings scout's fan-out already ran — acceptance: `grep -c
-"eleventh" .claude/agents/pr-review-synthesis-maker.md` returns `>= 1`; `grep -c
-"pr-review-scout-maker" .claude/agents/pr-review-synthesis-maker.md` returns `>= 1`
+  "eleventh" .claude/agents/pr-review-synthesis-maker.md` returns `>= 1`; `grep -c
+  "pr-review-scout-maker" .claude/agents/pr-review-synthesis-maker.md` returns `>= 1`
 - [ ] [AI] Run `repo-rules-checker`'s discipline-conformance audit (per
       [pr-review-disciplines.md's Enforcement section](../../../repo-governance/development/quality/pr-review-disciplines.md#enforcement))
       against both new agent files, confirming each carries a `SUPPRESS`-equivalent scope guard and a
@@ -353,7 +353,7 @@ Header" .claude/agents/pr-review-synthesis-maker.md | grep -c "\*\*Cycle\*\*"` r
 #### Phase 3 ({REPO}) Gate
 
 - [ ] [AI] Both new agent files exist with compliant frontmatter and naming; `pr-review-synthesis-
-maker.md` no longer contains its old Pre-Fan-Out Duties section and now carries the Cycle
+  maker.md` no longer contains its old Pre-Fan-Out Duties section and now carries the Cycle
       header field; `repo-rules-checker` reports 0 findings against all three touched/new agent files
       — acceptance: all hold
   - **Pause Safety**: agent files exist on disk but `.opencode/`/`.cursor/`/`.amazonq/` mirrors are
@@ -367,14 +367,14 @@ maker.md` no longer contains its old Pre-Fan-Out Duties section and now carries 
       `pr-review-types-maker` in the PR Review Cycle family list (alongside the existing 8 discipline + synthesis-maker + fixer entries), one-line descriptions mirroring the existing entries'
       style; update the existing `pr-review-synthesis-maker` catalog line's "atop the eight
       sonnet-tier specialists" → "atop the nine sonnet-tier specialists" — acceptance: `grep -c
-"pr-review-scout-maker\|pr-review-types-maker" .claude/agents/README.md` returns `>= 2`
+  "pr-review-scout-maker\|pr-review-types-maker" .claude/agents/README.md` returns `>= 2`
 - [ ] [AI] Edit `AGENTS.md`'s PR Review Cycle bullet, per **this repo's own edit shape** from the
       [Per-Repo Parameters table](#per-repo-parameters) — do NOT copy another repo's diff:
   - `ose-public` / `ose-primer` / `beaver-nest`: change the single word `eight` → `nine`, no other
     change, per [DD-6](./tech-docs.md#design-decisions).
   - The private sibling: no literal `eight` exists in the bullet — instead add `pr-review-types-maker` to
     the explicit specialist list (`pr-review-{architecture,logic,governance,security,integrity,
-performance,docs,instruction,types}-maker`) and prepend a short clause naming
+    performance,docs,instruction,types}-maker`) and prepend a short clause naming
     `pr-review-scout-maker` as the stage-0 classifier ahead of the fan-out, per
     [DD-6](./tech-docs.md#design-decisions).
 
@@ -384,8 +384,8 @@ performance,docs,instruction,types}-maker`) and prepend a short clause naming
   for the private sibling) AND `grep -c "nine discipline\|pr-review-types-maker" AGENTS.md` returns `>= 1`
 
 - [ ] [AI] Run `npm run generate:bindings` — acceptance: exits 0; `.opencode/agents/pr-review-scout-
-maker.md` and `.opencode/agents/pr-review-types-maker.md` now exist; `.opencode/agents/pr-
-review-synthesis-maker.md` reflects the trimmed source
+  maker.md` and `.opencode/agents/pr-review-types-maker.md` now exist; `.opencode/agents/pr-
+  review-synthesis-maker.md` reflects the trimmed source
 - [ ] [AI] Run `npm run validate:sync` — acceptance: exits 0, 0 drift findings across
       `.opencode/`/`.cursor/`/`.amazonq/`
 - [ ] [AI] Run `nx run rhino-cli:instruction-size:validation` (or this repo's own equivalent target —
@@ -466,7 +466,7 @@ which is deprecated, schedule-only, and must not be monitored or gated on, in an
       in `ose-public` — no cross-repo exemption applies there, so archival-in-PR is a required
       Done-Definition item for this track only, not deferred to a post-merge step):
       `git mv plans/in-progress/pr-review-cycle-scout-and-typesafety
-plans/done/YYYY-MM-DD__pr-review-cycle-scout-and-typesafety` (today's completion date); update
+  plans/done/YYYY-MM-DD__pr-review-cycle-scout-and-typesafety` (today's completion date); update
       `plans/in-progress/README.md` (remove the Active Plans entry) and `plans/done/README.md` (add a
       Completed Projects entry summarizing the three shipped enhancements and the four-repo dogfood
       result); commit as `chore(plans): archive pr-review-cycle-scout-and-typesafety` and push to the
@@ -550,16 +550,16 @@ Phase 6, not a second archival, and not a repeat of any repo's own delivery.
 - [ ] [AI] Commit `learnings.md` (created in Phase 6) directly to `ose-public`'s `origin/main` from
       its local checkout:
       `git add plans/done/YYYY-MM-DD__pr-review-cycle-scout-and-typesafety/learnings.md
-&& git commit -m "docs(plans): record knowledge-capture learnings for
-pr-review-cycle-scout-and-typesafety" && git push origin main` — acceptance: `git log -1 --stat`
+  && git commit -m "docs(plans): record knowledge-capture learnings for
+  pr-review-cycle-scout-and-typesafety" && git push origin main` — acceptance: `git log -1 --stat`
       shows the commit pushed to `ose-public`'s `origin/main`
 - [ ] [AI] Verify no double-archival occurred in `ose-public`: `git log --oneline --
-plans/in-progress/README.md plans/done/README.md | head -5` shows exactly one archival-related
+  plans/in-progress/README.md plans/done/README.md | head -5` shows exactly one archival-related
       commit (the one from `ose-public`'s Track A Phase 5 PR) — acceptance: holds
 - [ ] [AI] Verify all four repos actually completed — the negative control for
       [prd.md's silent-partial-rollout risk](./prd.md#product-level-risks): for each of `ose-public`,
       `ose-primer`, the private sibling, `beaver-nest`, `grep -c "nine discipline\|nine specialist"
-repo-governance/development/quality/pr-review-disciplines.md` returns `>= 1` on that repo's own
+  repo-governance/development/quality/pr-review-disciplines.md` returns `>= 1` on that repo's own
       `origin/main` — acceptance: all four repos return `>= 1`; if any returns `0`, the plan is NOT
       done — that repo's track did not actually complete and must be resumed, not silently treated as
       out of scope

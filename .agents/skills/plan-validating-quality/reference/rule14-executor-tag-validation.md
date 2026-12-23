@@ -18,7 +18,7 @@ action.
    **MEDIUM** (imprecise granularity); `[HUMAN → AI]` is not this repo's vocabulary (only three tags
    exist).
 4. **Tagging is orthogonal to suggested-executor** — don't conflate `[AI]`/`[HUMAN]` with `_Suggested
-executor: <agent>_`; both may appear on one step. Confusion: **MEDIUM**.
+   executor: <agent>_`; both may appear on one step. Confusion: **MEDIUM**.
 5. **Git-mechanical steps must be `[AI]`** — worktree provisioning (`git worktree add`), commit and
    push (to the PR branch or `origin main`), and worktree removal are git-mechanical and an agent
    performs them directly. A `[HUMAN]`-tagged worktree-create/-remove/push step is **HIGH** — including

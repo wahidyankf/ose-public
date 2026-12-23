@@ -4,16 +4,12 @@
 // after the suite finishes. The proof reads the configuration the suite runs
 // with; it starts no server and no browser.
 import { expect, test } from "@playwright/test";
-import config from "../../playwright.real-corpus.config";
+import { use, webServer } from "#config/real-corpus";
 
-type OwnedServer = {
-  command: string;
-  url: string;
-  reuseExistingServer: boolean;
-  env?: Record<string, string>;
-};
-
-const owned = config.webServer as OwnedServer;
+const owned = webServer;
+if (owned === undefined || Array.isArray(owned)) {
+  throw new TypeError("the acceptance configuration must own exactly one web server");
+}
 
 test("Playwright starts its own Go server on port 3191 and never reuses a listener", () => {
   expect(owned.url).toBe("http://localhost:3191/en");
@@ -26,7 +22,7 @@ test("the owned server and the base URL name no development port", () => {
     command: owned.command,
     env: owned.env,
     url: owned.url,
-    baseURL: config.use?.baseURL,
+    baseURL: use?.baseURL,
   });
-  expect(settings).not.toMatch(/3101|3102/);
+  expect(settings).not.toMatch(/3101|3102/u);
 });

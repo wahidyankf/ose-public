@@ -19,5 +19,14 @@ for argument in "$@"; do
 	fi
 done
 
-"$directory/container-runtime-check" --compose
+preflight="$directory/container-runtime-check"
+if [ ! -e "$preflight" ]; then
+	printf '%s\n' 'container-compose: preflight is missing' >&2
+	exit 127
+fi
+if [ ! -f "$preflight" ] || [ ! -x "$preflight" ]; then
+	printf '%s\n' 'container-compose: preflight is not executable' >&2
+	exit 126
+fi
+"$preflight" --compose
 exec podman compose "$@"

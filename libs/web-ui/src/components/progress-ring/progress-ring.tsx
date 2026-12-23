@@ -1,3 +1,10 @@
+import type { ReactElement } from "react";
+
+const DEFAULT_SIZE = 80;
+const DEFAULT_STROKE = 6;
+const DIAMETER_FACTOR = 2;
+const FULL_PERCENT = 100;
+
 export interface ProgressRingProps {
   size?: number;
   stroke?: number;
@@ -7,33 +14,40 @@ export interface ProgressRingProps {
 }
 
 export function ProgressRing({
-  size = 80,
-  stroke = 6,
+  size = DEFAULT_SIZE,
+  stroke = DEFAULT_STROKE,
   progress,
   color = "var(--hue-teal)",
   bg = "var(--warm-100)",
-}: ProgressRingProps) {
-  const radius = (size - stroke) / 2;
-  const circ = 2 * Math.PI * radius;
+}: Readonly<ProgressRingProps>): ReactElement {
+  const radius = (size - stroke) / DIAMETER_FACTOR;
+  const circ = DIAMETER_FACTOR * Math.PI * radius;
   const clampedProgress = Math.max(0, Math.min(1, progress));
 
-  const percent = Math.round(clampedProgress * 100);
+  const percent = Math.round(clampedProgress * FULL_PERCENT);
 
   return (
     <>
       <progress
         className="sr-only"
         value={percent}
-        max={100}
+        max={FULL_PERCENT}
         aria-valuenow={percent}
         aria-valuemin={0}
-        aria-valuemax={100}
+        aria-valuemax={FULL_PERCENT}
       />
       <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }} aria-hidden="true">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={bg} strokeWidth={stroke} />
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={size / DIAMETER_FACTOR}
+          cy={size / DIAMETER_FACTOR}
+          r={radius}
+          fill="none"
+          stroke={bg}
+          strokeWidth={stroke}
+        />
+        <circle
+          cx={size / DIAMETER_FACTOR}
+          cy={size / DIAMETER_FACTOR}
           r={radius}
           fill="none"
           stroke={color}

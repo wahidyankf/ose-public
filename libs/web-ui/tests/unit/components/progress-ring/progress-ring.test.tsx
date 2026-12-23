@@ -1,6 +1,9 @@
 import { render } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { ProgressRing } from "../../../../src/components/progress-ring/progress-ring";
+import { ProgressRing } from "#ui/components/progress-ring";
+
+const EXPECTED_PROGRESS_VALUE = 75;
+const EXPECTED_PROGRESS_MAX = 100;
 
 describe("ProgressRing", () => {
   it("renders progressbar role", () => {
@@ -43,8 +46,8 @@ describe("ProgressRing native value", () => {
   it("reports the value through a native progress element", () => {
     const { container } = render(<ProgressRing progress={0.75} />);
     const bar = container.querySelector("progress");
-    expect(bar?.value).toBe(75);
-    expect(bar?.max).toBe(100);
+    expect(bar?.value).toBe(EXPECTED_PROGRESS_VALUE);
+    expect(bar?.max).toBe(EXPECTED_PROGRESS_MAX);
   });
 
   it("hides the decorative ring from assistive technology", () => {

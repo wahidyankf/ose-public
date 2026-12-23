@@ -855,7 +855,7 @@ Never run production/shared-system examples or publish an image solely to valida
   the migrated callers, `.github/workflows/publish-images.yml` and the deleted
   `.github/actions/setup-docker-cache/action.yml`. `setup-docker-cache`, `stop-docker-before-fe-e2e`, Buildx
   and Docker login no longer appear under `.github/`; the image build lines use `podman build --layers
---format docker` and `podman login --password-stdin` (fake-registry trace in `evidence/P2/publishing.md`). CI
+  --format docker` and `podman login --password-stdin` (fake-registry trace in `evidence/P2/publishing.md`). CI
   run 40693498144 selected the pinned row (`ubuntu/resolute/amd64`, `podman=5.7.0+ds2-3build1`). The validators
   repeat passes: `npm run test:validators` on `60a35faf1` exited 0, 197 of 197, including
   `setup-podman-contract.test.mjs` (`evidence/P2/local-gates.md`). The pin remains a provisional CI row until PR
@@ -1177,7 +1177,7 @@ Never run production/shared-system examples or publish an image solely to valida
   the plan owner, O1 and O2 are out of scope). Gate exit codes are in `evidence/P2/local-gates.md` and
   `evidence/P4/delivery-readiness.md`. The `(runtime proof pending)` note at `docker-artifact-cleanup.md` is
   replaced by the Compose-label fact, `./rhino governance word-budget validate` and `./rhino harness adapters
-validate` exit 0 on the archival tree. Wiring `test:validators` into a declared gate was deferred by the
+  validate` exit 0 on the archival tree. Wiring `test:validators` into a declared gate was deferred by the
   maintainer on 2026-10-29 ("Tunda, lapor"; knowledge-capture item 17).
 
 ### Docs propagation and architecture reconciliation

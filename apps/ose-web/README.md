@@ -44,8 +44,8 @@ The corpus lives at `specs/apps/ose/web/`; see
 ## Run
 
 ```bash
-npx nx run ose-web:install    # mix deps.get
-npx nx run ose-web:dev        # Phoenix server on OSE_WEB_PORT (default 3210)
+pnpm exec nx run ose-web:install    # mix deps.get
+pnpm exec nx run ose-web:dev        # Phoenix server on OSE_WEB_PORT (default 3210)
 ```
 
 Environment (see `.env.example`): `OSE_WEB_PORT`, `OSE_WEB_CONTENT_DIR` (default
@@ -56,7 +56,7 @@ Environment (see `.env.example`): `OSE_WEB_PORT`, `OSE_WEB_CONTENT_DIR` (default
 ## Release
 
 ```bash
-npx nx run ose-web:release    # MIX_ENV=prod mix release --overwrite
+pnpm exec nx run ose-web:release    # MIX_ENV=prod mix release --overwrite
 ```
 
 The release is written to `apps/ose-web/_build/prod/rel/ose_web/`; `bin/ose_web start` runs it.
@@ -65,7 +65,7 @@ The release is written to `apps/ose-web/_build/prod/rel/ose_web/`; `bin/ose_web 
 
 ```bash
 bash apps/ose-web/scripts/release-gate.sh
-# or: npx nx run ose-web-be-e2e:test:release-gate
+# or: pnpm exec nx run ose-web-be-e2e:test:release-gate
 ```
 
 The script builds the release, starts it on `OSE_WEB_GATE_PORT` (default 3230) with the
@@ -81,12 +81,12 @@ adapter, then production code. Every scenario binds at unit
 (`test/integration/*_test.exs`); E2E binds in the two e2e homes.
 
 ```bash
-npx nx run ose-web:test:unit         # ExUnit unit layer, hard-fails below 99% lines
-npx nx run ose-web:test:integration  # file adapter, env wiring, config, LiveView renders
-npx nx run ose-web:test:architecture # layering rules over lib/, source-level
-npx nx run ose-web:test:quick        # typecheck + lint + unit + architecture + static behaviour coverage
-npx nx run ose-web-be-e2e:test:e2e   # backend corpus over HTTP (development build)
-npx nx run ose-web-fe-e2e:test:e2e   # full corpus in a browser (development build)
+pnpm exec nx run ose-web:test:unit         # ExUnit unit layer, hard-fails below 99% lines
+pnpm exec nx run ose-web:test:integration  # file adapter, env wiring, config, LiveView renders
+pnpm exec nx run ose-web:test:architecture # layering rules over lib/, source-level
+pnpm exec nx run ose-web:test:quick        # typecheck + lint + unit + architecture + static behaviour coverage
+pnpm exec nx run ose-web-be-e2e:test:e2e   # backend corpus over HTTP (development build)
+pnpm exec nx run ose-web-fe-e2e:test:e2e   # full corpus in a browser (development build)
 ```
 
 `test:unit` enforces the 99% line floor over `lib/` through ExUnit cover

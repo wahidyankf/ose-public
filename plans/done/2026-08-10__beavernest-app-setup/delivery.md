@@ -968,7 +968,7 @@ checkbox names a different working directory.
 - [x] [AI] Verify the Phase 4 dependency edit with
       `grep -E '"\^|"~' apps/beaver-nest-fe/package.json && { echo 'FAIL: caret/tilde found'; exit 1; } || echo 'OK: all exact'`
       followed by `npm audit --audit-level=moderate`; acceptance: the exact-pin command reports `OK: all
-exact`, the audit exits 0, and their sanitized results are added to the Phase 4 evidence file and
+  exact`, the audit exits 0, and their sanitized results are added to the Phase 4 evidence file and
       `tech-docs.md` clearance table before continuing.
 - [x] [AI] **GREEN** — add `apps/beaver-nest-fe/{index.html,vite.config.ts}` and
       `apps/beaver-nest-fe/src/{main,App}.tsx`; run `npm exec -- nx run beaver-nest-fe:test:unit`;
@@ -1600,7 +1600,7 @@ exact`, the audit exits 0, and their sanitized results are added to the Phase 4 
       acceptance: an absent/unsafe development directory fails before either dev server starts, the
       backend receives only the canonical development directory, Compose never references
       `BEAVER_NEST_BE_DEVELOPMENT_DATA_DIRECTORY`, and the bound `Development uses a separate SQLite
-directory` scenario passes.
+  directory` scenario passes.
 - [x] [AI] **REFACTOR** — keep the development wrapper's environment handoff explicit and limited to
       its development directory, loopback ports, and `nx run-many` invocation; rerun
       `npm exec -- nx run beaver-nest-be:test:specs && bash infra/dev/beaver-nest-app/tests/development-data-isolation.sh && bash infra/dev/beaver-nest-app/tests/development-ports.sh`;

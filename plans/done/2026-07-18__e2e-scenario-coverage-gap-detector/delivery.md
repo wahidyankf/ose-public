@@ -452,7 +452,7 @@ stateDiagram-v2
 > projects are: `ayokoding-www-be-e2e`, `ayokoding-www-fe-e2e`, `organiclever-app-web-e2e`,
 > `organiclever-be-e2e`, `organiclever-www-be-e2e`, `organiclever-www-fe-e2e`, `ose-app-web-e2e`,
 > `ose-be-e2e`, `ose-www-be-e2e`, `ose-www-fe-e2e`, `wahidyankf-www-fe-e2e` `[Repo-grounded: grep
-defineBddConfig]`.
+> defineBddConfig]`.
 > _Suggested executor: `swe-e2e-dev` (Playwright/e2e project config)._
 
 - [x] [AI] For `ayokoding-www-fe-e2e` (the `skip-scenario` project): generate its baseline by running

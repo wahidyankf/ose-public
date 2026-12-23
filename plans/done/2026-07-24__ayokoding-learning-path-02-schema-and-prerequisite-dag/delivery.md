@@ -66,7 +66,7 @@ stop point's PR.
 >    no new schema or core logic ships in either.
 > 3. **Phase 5** — no PR of its own. It is a **gate-only** verification phase confirming the prior
 >    stop point's PR is merged and integrated (`Zero open plan PRs; every prior phase merged to
-main`, Phase 5 Gate) — it ships no diff to review.
+>    main`, Phase 5 Gate) — it ships no diff to review.
 > 4. **Phases 6 + 7** — one PR, merging at the Phase 7 Gate. `learnings.md` triage (6) and the
 >    archival move + link repoint (7) are both docs-only, serially dependent (7 checks that 6 is
 >    fully triaged first), and together form the plan's closing stop point.
@@ -111,7 +111,7 @@ that the prior stop point's PR merged) — see `DN-14` above.
 1. [AI] **At the start of a stop point's first phase only**: sync the worktree to latest
    `origin/main` and branch:
    `git fetch origin && git checkout main && git pull && git checkout -b
-ayokoding-learning-path-02-schema-and-prerequisite-dag/<stop-point-slug>`. Every later phase inside
+   ayokoding-learning-path-02-schema-and-prerequisite-dag/<stop-point-slug>`. Every later phase inside
    the same stop point continues committing to this SAME branch — no new branch, no new PR, until
    the stop point's closing phase.
 2. [AI] Stage only the current phase's paths (`git add <explicit paths>` — never `git add -A`),
@@ -513,7 +513,7 @@ to the source plan is recorded here so a reader auditing the split can trace eve
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**: none (verification only).
   `<BASELINE_SHA>` = `c9445c3164c90cf8f1ad83618ee373b0cfa61fe6` (= `origin/main` HEAD at worktree
   provisioning time). Check (a) 40-hex SHA: pass. Check (b) `git ls-tree -r --name-only <SHA> --
-<PLAN>/syllabus | wc -l` = 128. Check (c) `git diff --name-only <SHA> -- <PLAN>/syllabus | grep -c .`
+  <PLAN>/syllabus | wc -l` = 128. Check (c) `git diff --name-only <SHA> -- <PLAN>/syllabus | grep -c .`
   = 0 (baseline already carries all plan-authoring-time corpus corrections).
 
 - [x] [AI] Enter/provision the worktree and install dependencies in the root worktree: `npm install`
@@ -626,7 +626,7 @@ to the source plan is recorded here so a reader auditing the split can trace eve
       — acceptance: `test -d <PLAN>/evidence` returns 0.
 
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**: `evidence/` (new directory). `mkdir -p
-<PLAN>/evidence` ran; `test -d <PLAN>/evidence` returned 0. `evidence/phase-0-baseline.txt` was
+  <PLAN>/evidence` ran; `test -d <PLAN>/evidence` returned 0. `evidence/phase-0-baseline.txt` was
   written into it afterward (recorded under the preceding snapshot steps).
 
 ### Phase 0 Gate
@@ -763,7 +763,7 @@ to the source plan is recorded here so a reader auditing the split can trace eve
   this rebased branch (`origin/main` already includes `01`'s merge): (a)
   `grep -rl "^prerequisites:" <COURSES> | grep -c "_index.md"` prints `37`; (b)
   `grep -rEn "^prerequisites:[^]]*,[^]]*$" <COURSES> | grep -c .` prints `0`. `test -f
-<PLAN01>/tech-docs.md` returns 0 (reachable, read-only, untouched). No genuine contradiction found
+  <PLAN01>/tech-docs.md` returns 0 (reachable, read-only, untouched). No genuine contradiction found
   between `<PLAN01>/tech-docs.md`'s non-contradicting subset and this plan's canonical statement.
 
 - [x] [AI] Record in `<PLAN>/evidence/phase-1-contract-agreement.txt` the shipped-frontmatter
@@ -785,7 +785,7 @@ to the source plan is recorded here so a reader auditing the split can trace eve
   `plans/in-progress/ayokoding-learning-path-02-schema-and-prerequisite-dag/evidence/phase-1-contract-agreement.txt`
   (new) — records both counts (37, 0) and the archival SHA
   `8b57263a5f739bc44292d0913e6c06c81adab9af`. `git log -1 --format=%H -- <PLAN01> | grep -qE
-"^[0-9a-f]{40}$"` exits 0.
+  "^[0-9a-f]{40}$"` exits 0.
 
 ### 1.2 `PathManifest` zod schema — TDD cycle
 
@@ -827,7 +827,7 @@ to the source plan is recorded here so a reader auditing the split can trace eve
   `apps/ayokoding-www/src/features/course-paths/core/schemas.test.ts` (new) — six `it()` blocks
   (a)-(f) inside one `describe("PathManifestSchema", ...)`. `npx nx run ayokoding-www:test:unit`
   fails with `Failed to resolve import "./schemas" from
-"src/features/course-paths/core/schemas.test.ts"`; 89 other test files still pass (2746 passed / 6
+  "src/features/course-paths/core/schemas.test.ts"`; 89 other test files still pass (2746 passed / 6
   skipped), confirming no regression from the new failing suite.
 
   **Gherkin (underpins) →** the `pathId` and `courseOrder` shape asserted by "A path manifest is a
@@ -901,8 +901,8 @@ to the source plan is recorded here so a reader auditing the split can trace eve
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**:
   `apps/ayokoding-www/src/features/course-paths/core/schemas.ts` — `PathManifest` and `CourseRef`
   types exported via `z.infer`. The depth guard `grep -nE ...` prints no output and exits 1; `npx nx
-run ayokoding-www:test:unit` and `npx nx run ayokoding-www:lint` both exit 0; `grep -n "^import"
-apps/ayokoding-www/src/features/course-paths/core/schemas.ts` prints exactly one line
+  run ayokoding-www:test:unit` and `npx nx run ayokoding-www:lint` both exit 0; `grep -n "^import"
+  apps/ayokoding-www/src/features/course-paths/core/schemas.ts` prints exactly one line
   (`import { z } from "zod";`).
 
 ### 1.3 `<MANIFESTS>` directory and its README
@@ -1053,8 +1053,8 @@ apps/ayokoding-www/src/features/course-paths/core/schemas.ts` prints exactly one
   to `## Stage 0 · Software-engineering foundation (from-scratch entry, R3)`; both intra-file anchors
   rewritten to `#stage-0--software-engineering-foundation-from-scratch-entry-r3`, computed via
   `node -e 'console.log(require("github-slugger").slug("Stage 0 · Software-engineering foundation
-(from-scratch entry, R3)"))'` against the repo-local `node_modules/github-slugger`. The `md links
-validate` command prints `All links valid! No broken links found.`
+  (from-scratch entry, R3)"))'` against the repo-local `node_modules/github-slugger`. The `md links
+  validate` command prints `All links valid! No broken links found.`
 
 - [x] [AI] Re-confirm the `syllabus/` file **count** is unaffected by this in-place content edit —
       `find <PLAN>/syllabus -type f | wc -l`
@@ -1234,7 +1234,7 @@ validate` command prints `All links valid! No broken links found.`
   `@wip` had zero effect there (54 step gaps before the fix). Fixed via TDD: `parser.rs` now tracks
   `ParsedScenario.is_wip`; `checker.rs`'s `check_shared_steps`/`check_one_to_one` skip step-gap (and
   scenario-gap) reporting for `@wip` scenarios. Verified: `npx nx run
-ayokoding-www:specs:behavior:coverage` → "Spec coverage valid! 30 specs, 272 scenarios, 983
+  ayokoding-www:specs:behavior:coverage` → "Spec coverage valid! 30 specs, 272 scenarios, 983
   steps — all covered." (exit 0). Full detail in
   `evidence/phase-2-specs-coverage-delta.txt`.
 
@@ -1280,7 +1280,7 @@ ayokoding-www:specs:behavior:coverage` → "Spec coverage valid! 30 specs, 272 s
 
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**: none (verification only). Command
   printed `GHERKIN KEYWORD CARDINALITY AUDIT PASSED: every scenario uses each primary keyword at
-most once` and exited 0.
+  most once` and exited 0.
 
 ### 2.1 TDD cycle 1 — course-ref normalization (`manifest.ts`)
 
@@ -1298,8 +1298,8 @@ most once` and exited 0.
   `rtk proxy npx vitest run --project unit-fe src/features/course-paths/core/manifest.test.ts`
   (nx's cached `test:unit` target does not surface a single-file RED signal usefully, so the
   underlying vitest invocation was used directly for this step): failed with `Failed to resolve
-import "./manifest" from "src/features/course-paths/core/manifest.test.ts". Does the file
-exist?` — correct failure reason (module does not exist yet).
+  import "./manifest" from "src/features/course-paths/core/manifest.test.ts". Does the file
+  exist?` — correct failure reason (module does not exist yet).
 
   **Gherkin (underpins) →** the `courseOrder` element shape asserted by "A path manifest is a valid
   topological entry into the prerequisite DAG" and "Every manifest course reference resolves to a
@@ -1330,7 +1330,7 @@ exist?` — correct failure reason (module does not exist yet).
 
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**:
   `apps/ayokoding-www/src/features/course-paths/core/manifest.ts` (new). `npx nx run
-ayokoding-www:test:unit` exited 0: 91 test files, 2754 passed / 6 skipped — both new assertions
+  ayokoding-www:test:unit` exited 0: 91 test files, 2754 passed / 6 skipped — both new assertions
   pass, no regression.
 
 - [x] [AI] **REFACTOR** — make `normalizeCourseRef` total (never throws on a well-typed input) and
@@ -1361,7 +1361,7 @@ ayokoding-www:test:unit` exited 0: 91 test files, 2754 passed / 6 skipped — bo
   `apps/ayokoding-www/src/features/course-paths/core/path-nav.test.ts` (new). Ran via
   `rtk proxy npx vitest run --project unit-fe src/features/course-paths/core/path-nav.test.ts`:
   failed with `Failed to resolve import "./path-nav" from
-"src/features/course-paths/core/path-nav.test.ts". Does the file exist?` — correct failure
+  "src/features/course-paths/core/path-nav.test.ts". Does the file exist?` — correct failure
   reason.
 
   **Gherkin (underpins) →** "Prev and next follow the active path's order"; "A course omitted from a
@@ -1406,7 +1406,7 @@ ayokoding-www:test:unit` exited 0: 91 test files, 2754 passed / 6 skipped — bo
 
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**:
   `apps/ayokoding-www/src/features/course-paths/core/path-nav.ts` (new). Ran via `rtk proxy npx
-vitest run --project unit-fe src/features/course-paths/core/path-nav.test.ts`: 1 file, 4 passed.
+  vitest run --project unit-fe src/features/course-paths/core/path-nav.test.ts`: 1 file, 4 passed.
 
 - [x] [AI] **REFACTOR** — replace any repeated linear scan with a single index lookup and confirm
       `path-nav.ts` performs no IO
@@ -1433,9 +1433,9 @@ vitest run --project unit-fe src/features/course-paths/core/path-nav.test.ts`: 1
   `apps/ayokoding-www/src/features/course-paths/core/path-context.test.ts` (new). Ran via
   `rtk proxy npx vitest run --project unit-fe src/features/course-paths/core/path-context.test.ts`:
   failed with `Failed to resolve import "./path-context" from
-"src/features/course-paths/core/path-context.test.ts". Does the file exist?` — correct failure
+  "src/features/course-paths/core/path-context.test.ts". Does the file exist?` — correct failure
   reason. Signature chosen: `parsePathContext(searchParams: URLSearchParams, manifests: readonly
-PathManifest[]): string | null`.
+  PathManifest[]): string | null`.
 
   **Gherkin (underpins) →** "A course deep-linked without path context renders the canonical view";
   "An invalid path context falls back to the canonical view"; "A course opened without path context
@@ -1471,7 +1471,7 @@ PathManifest[]): string | null`.
 
   **Date**: 2026-07-24. **Status**: Done. **Files Changed**:
   `apps/ayokoding-www/src/features/course-paths/core/path-context.ts` (new). Ran via `rtk proxy npx
-vitest run --project unit-fe src/features/course-paths/core/path-context.test.ts`: 1 file, 4
+  vitest run --project unit-fe src/features/course-paths/core/path-context.test.ts`: 1 file, 4
   passed.
 
 - [x] [AI] **REFACTOR** — make the validation gate explicit (a single membership test against the
@@ -1533,7 +1533,7 @@ vitest run --project unit-fe src/features/course-paths/core/path-context.test.ts
   `/en/learn/courses/x?path=careers/interview-ready/software-engineer` and assertion (b) expects
   `/en/learn/courses/x` (no `/c/`, matching the real current shape, not the stale `/c/`-prefixed
   literals this step's own acceptance text still quotes). Ran via `rtk proxy npx vitest run
---project unit-fe src/features/content/core/content-url.test.ts`: 9 tests, 1 failed exactly as
+  --project unit-fe src/features/content/core/content-url.test.ts`: 9 tests, 1 failed exactly as
   expected — `expected '/en/learn/courses/x' to be '/en/learn/courses/x?path=careers/inte…'` (wrong
   value, third arg silently ignored) — and the characterization assertion (b) plus all 7
   pre-existing assertions passed unchanged (8 passed, 1 failed).
@@ -1895,7 +1895,7 @@ vitest run --project unit-fe src/features/course-paths/core/path-context.test.ts
   ambiguous-lockfile-root bug),
   `apps/ayokoding-www-fe-e2e/src/steps/cost-of-living-calculator.steps.ts` (added missing
   `waitForLoadState` — preexisting race condition). `NX Successfully ran targets test:quick,
-test:unit, test:integration, test:e2e for 25 projects and 11 tasks they depend on`, exit 0. All 25
+  test:unit, test:integration, test:e2e for 25 projects and 11 tasks they depend on`, exit 0. All 25
   `test:e2e` projects passed (78/39/42/2/2/29/18/12/1/1/578 across projects, plus the smaller
   suites), after root-causing and fixing: a stale leftover `ayokoding-www` production server holding
   a broken build; five apps in this worktree (`organiclever-app-web`, `ose-app-web`,
@@ -2094,7 +2094,7 @@ test:unit, test:integration, test:e2e for 25 projects and 11 tasks they depend o
       break is inside this plan's folder, fix it. If it is outside, fix it at root cause per Root Cause
       Orientation, or — where it belongs to another plan's in-flight edits — re-run after that plan
       lands and record the deferral. The acceptance value stays `All links valid! No broken links
-found.` precisely so that a non-zero residue must be explained rather than excluded away.
+  found.` precisely so that a non-zero residue must be explained rather than excluded away.
 
   **Gherkin (binds) →** "The schema and prerequisite-DAG surface builds and validates green"
 
@@ -2382,7 +2382,7 @@ found.` precisely so that a non-zero residue must be explained rather than exclu
       `ayokoding-learning-path-03-navigation-ui` and
       `ayokoding-learning-path-04-course-authoring` check before they start.
       **Result**: `test -f .../schemas.ts` → exit 0 (file present). `npx nx run
-ayokoding-www:typecheck` → exit 0. Both hold.
+  ayokoding-www:typecheck` → exit 0. Both hold.
 
 ### Phase 5 Gate
 
@@ -2613,7 +2613,7 @@ ayokoding-www:typecheck` → exit 0. Both hold.
       **0** and `test -d apps/ayokoding-www/src/features/course-paths/shell` returns non-zero
       — acceptance: both hold.
       **Result**: `find` → **0** `.yaml` files under `manifests/`. `test -d
-apps/ayokoding-www/src/features/course-paths/shell` → non-zero (directory does not exist).
+  apps/ayokoding-www/src/features/course-paths/shell` → non-zero (directory does not exist).
       Both hold.
 
 ### 7.2 Count the inbound cross-plan links (before the move)
@@ -2679,7 +2679,7 @@ apps/ayokoding-www/src/features/course-paths/shell` → non-zero (directory does
       returns 0 and `test -d <PLAN>`
       returns non-zero.
       **Result**: `git mv plans/in-progress/ayokoding-learning-path-02-schema-and-prerequisite-dag
-plans/done/2026-07-24__ayokoding-learning-path-02-schema-and-prerequisite-dag` exit 0.
+  plans/done/2026-07-24__ayokoding-learning-path-02-schema-and-prerequisite-dag` exit 0.
       `test -d plans/done/2026-07-24__ayokoding-learning-path-02-schema-and-prerequisite-dag/syllabus`
       → 0. `test -d plans/in-progress/ayokoding-learning-path-02-schema-and-prerequisite-dag` →
       non-zero.
@@ -2779,7 +2779,7 @@ plans/done/2026-07-24__ayokoding-learning-path-02-schema-and-prerequisite-dag` e
       prevent.
       **Result**: committed as `chore(plans): move ayokoding-learning-path-02-schema-and-prerequisite-dag to done`
       (see the delivery-checklist-tick + archival commit that follows this evidence write — `git show
---stat HEAD` confirmed to list the renamed plan folder plus modified files across all 5 sibling
+  --stat HEAD` confirmed to list the renamed plan folder plus modified files across all 5 sibling
       folders from the per-folder breakdown, satisfying the falsifiable-both-ways acceptance).
 
 ### Phase 7 Gate

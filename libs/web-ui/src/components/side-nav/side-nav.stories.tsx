@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SideNav } from "./side-nav";
-import type { TabItem } from "../tab-bar/tab-bar";
+import type { TabItem } from "#ui/components/tab-bar";
 
 const tabs: TabItem[] = [
   { id: "home", label: "Home", icon: "home" },
@@ -21,9 +21,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const HomeActive: Story = {
-  args: { brand, tabs, current: "home", onChange: () => {} },
+  args: {
+    brand,
+    tabs,
+    current: "home",
+    onChange: () => {
+      /* The static story keeps its selected route fixed. */
+    },
+  },
 };
 
 export const HistoryActive: Story = {
-  args: { brand, tabs, current: "history", onChange: () => {} },
+  args: {
+    brand,
+    tabs,
+    current: "history",
+    onChange: () => {
+      /* The static story keeps its selected route fixed. */
+    },
+  },
 };

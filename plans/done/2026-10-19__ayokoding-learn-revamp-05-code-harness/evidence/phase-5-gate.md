@@ -292,10 +292,10 @@ windows-static learning/code/ex-01-hello/run.yaml:1: failed ayokoding.examples.e
    ×2, `windows-static` ×2 — every derived (`ayokoding-toolchain/`) run.**
    Captured the real argv through an `AYOKODING_CONTAINER_CLI` logging
    wrapper (in `/tmp`, outside the repo): the harness plans `docker run
-... ayokoding-toolchain/<id>:<hash>@sha256:<hash> ...`. Locally-built
+   ... ayokoding-toolchain/<id>:<hash>@sha256:<hash> ...`. Locally-built
    images carry no RepoDigest (verified: `docker image inspect` shows
    `RepoDigests=[]`), so the daemon answers `Unable to find image
-locally` and then `pull access denied` — `docker run` exits 125
+   locally` and then `pull access denied` — `docker run` exits 125
    (reproduced by hand). The same argv with the bare tag exits 0, and the
    image itself is arm64-healthy (`bash --version` exits 0), so neither
    the `Dockerfile` nor the fixture is at fault: the fix is to resolve
@@ -316,7 +316,7 @@ locally` and then `pull access denied` — `docker run` exits 125
    `linux/amd64` stderr warning (images are amd64-only).
 4. **Sync mismatches in smoke lesson bytes:** `ktlint.md:11`,
    `swift-parse.md:9` (`fence body line 2 differs: expected "" found
-""` — invisible whitespace/newline drift).
+   ""` — invisible whitespace/newline drift).
 
 Determinism note: the direct diagnostic run and the official hippo run
 agree line-for-line on every failure, so none of this is flake or host

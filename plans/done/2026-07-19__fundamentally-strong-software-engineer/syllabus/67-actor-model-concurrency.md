@@ -55,16 +55,16 @@ contrast with CSP ([`65-csp-style-concurrency`](./65-csp-style-concurrency.md)).
   communicate via message passing" and are "extremely lightweight". `[Verified]`
 - **Links vs monitors** — hexdocs `Process.html`: `spawn_link` establishes a bidirectional link (a crash
   propagates an exit signal); `Process.monitor/1` delivers a one-way `{:DOWN, ref, :process, object,
-reason}` message. "Links are bidirectional" is verbatim; the "monitors are unidirectional" wording is
+  reason}` message. "Links are bidirectional" is verbatim; the "monitors are unidirectional" wording is
   inferred from the one-way `:DOWN` semantics: `[Needs Verification]` on wording, `[Verified]` on behaviour.
 - **GenServer** — hexdocs `GenServer.html` (verbatim callback return shapes): `init/1` →
   `{:ok, state} | {:ok, state, timeout | :hibernate | {:continue, arg}} | :ignore | {:stop, reason}`;
   `handle_call/3` → `{:reply, reply, new_state} | {:noreply, new_state} | {:stop, reason, reply,
-new_state} | ...`; `handle_cast/2` / `handle_info/2` → `{:noreply, new_state} | {:stop, reason,
-new_state} | ...`. `GenServer.call/3` default timeout **5000 ms**; `cast/2` returns `:ok`. `genservers.html`:
+  new_state} | ...`; `handle_cast/2` / `handle_info/2` → `{:noreply, new_state} | {:stop, reason,
+  new_state} | ...`. `GenServer.call/3` default timeout **5000 ms**; `cast/2` returns `:ok`. `genservers.html`:
   "Calls are synchronous and the server must send a response back ... the client is waiting" (a "useful
   back-pressure mechanism"); casts "should be used sparingly". Name collision → `{:error,
-{:already_started, pid}}`. `[Verified]`
+  {:already_started, pid}}`. `[Verified]`
 - **Supervisors** — hexdocs `Supervisor.html` (verbatim strategies): `:one_for_one` "if a child process
   terminates, only that process is restarted"; `:one_for_all` "all other child processes are terminated
   and then all ... are restarted"; `:rest_for_one` "the terminated child process and the rest of the
@@ -123,7 +123,7 @@ new_state} | ...`. `GenServer.call/3` default timeout **5000 ms**; `cast/2` retu
 - **co-08 · genserver-start-link** — `start_link/3` starts and links the server; `init/1` returns
   `{:ok, state}` to set the initial state.
 - **co-09 · handle-call** — `handle_call/3` serves synchronous requests, returning `{:reply, reply,
-state}`; the client blocks until it replies — a natural back-pressure mechanism.
+  state}`; the client blocks until it replies — a natural back-pressure mechanism.
 - **co-10 · handle-cast** — `handle_cast/2` serves asynchronous, fire-and-forget requests, returning
   `{:noreply, state}` with no reply to the caller.
 - **co-11 · handle-info** — `handle_info/2` receives non-OTP messages (raw `send`, timeouts, monitor
@@ -231,7 +231,7 @@ Contiguous `ex-01..ex-78`. Every example cites the `co-NN` it exercises. Concept
 - **ex-48 · registry-via-tuple** — start a GenServer with `name: {:via, Registry, {R, "w"}}` — verify it
   is addressable by that name. (co-22)
 - **ex-49 · registry-unique-keys** — register a duplicate unique key — verify `{:error,
-{:already_registered, pid}}`. (co-22)
+  {:already_registered, pid}}`. (co-22)
 - **ex-50 · registry-duplicate-keys** — a `:duplicate` registry with many entries under one key — verify
   a lookup returns all. (co-22)
 - **ex-51 · genserver-registered-name** — `GenServer.start_link(Mod, arg, name: :srv)` — verify calls by

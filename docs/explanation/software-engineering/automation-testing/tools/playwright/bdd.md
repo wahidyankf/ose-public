@@ -53,9 +53,9 @@ Both are required. This document assumes you understand Gherkin syntax and Playw
 ```mermaid
 flowchart TD
     accTitle: Architecture Overview
-    accDescr: npx bddgen turns the feature files under specs into generated spec files under .features-gen, and npx playwright test runs those specs against the step definitions under tests/steps.
-    F["specs/**/*.feature"] -->|npx bddgen| G[".features-gen/<br/>**/*.spec.ts"]
-    G -->|npx playwright test| S["tests/steps/**/*.ts"]
+    accDescr: pnpm exec bddgen turns the feature files under specs into generated spec files under .features-gen, and pnpm exec playwright test runs those specs against the step definitions under tests/steps.
+    F["specs/**/*.feature"] -->|pnpm exec bddgen| G[".features-gen/<br/>**/*.spec.ts"]
+    G -->|Playwright test| S["tests/steps/**/*.ts"]
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
 ```
 
@@ -257,14 +257,14 @@ The `test:e2e` target in `project.json` must run `bddgen` before `playwright tes
     "test:e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx bddgen && npx playwright test",
+        "command": "pnpm exec bddgen && pnpm exec playwright test",
         "cwd": "apps/ose-web-be-e2e"
       }
     },
     "test:e2e:ui": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx bddgen && npx playwright test --ui",
+        "command": "pnpm exec bddgen && pnpm exec playwright test --ui",
         "cwd": "apps/ose-web-be-e2e"
       }
     }
@@ -288,7 +288,7 @@ apps/ose-web-be-e2e/
 Always regenerate before running tests:
 
 ```bash
-npx bddgen && npx playwright test
+pnpm exec bddgen && pnpm exec playwright test
 ```
 
 ## Related Documentation

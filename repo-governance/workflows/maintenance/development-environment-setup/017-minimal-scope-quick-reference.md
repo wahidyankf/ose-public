@@ -11,14 +11,14 @@ For `scope: minimal` (core development only — TypeScript projects, git hooks, 
 | ----- | --------- | --------------------------------- |
 | 1     | 1.1-1.2   | Homebrew                          |
 | 2     | 2.1-2.3   | Git, Podman, Compose provider, jq |
-| 3     | 3.1-3.2   | Volta, Node.js 24, npm            |
-| 11    | 11.1-11.4 | npm deps, env restore, git hooks  |
+| 3     | 3.1-3.2   | mise, Node.js 24, pnpm            |
+| 11    | 11.1-11.4 | pnpm deps, env restore, git hooks |
 | 12    | 12.1      | Playwright browsers               |
 | 13    | 13.1-13.2 | Verification                      |
 
 This covers: pre-commit hooks, pre-push hooks, TypeScript unit tests, and basic E2E tests.
 
-`npm run doctor` has no minimal mode. It probes every toolchain declared in `repo-config.yml`, so
+`pnpm run doctor` has no minimal mode. It probes every toolchain declared in `repo-config.yml`, so
 after a minimal setup it reports the language toolchains this scope skips (Go, .NET, Java, and the
 formatters in Phases 2.4 and 4 through 10). Treat those findings as expected, not as setup failure.
 

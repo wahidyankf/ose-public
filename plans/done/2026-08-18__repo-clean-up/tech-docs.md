@@ -77,7 +77,7 @@ were named — another instance of the same vacuous-check shape this plan is rem
 Roughly forty files name one or both CLIs outside `plans/done/**`. They fall into four classes:
 
 1. **Live instructions that would break** — `repo-governance/development/quality/code/
-14-ayokoding-www-link-validation.md` (documents `nx run ayokoding-www:links:check`, a target that
+   14-ayokoding-www-link-validation.md` (documents `nx run ayokoding-www:links:check`, a target that
    does not exist), `apps/README.md`, `docs/reference/monorepo-structure.md`,
    `docs/how-to/setup-development-environment.md`.
 2. **Illustrative examples in convention docs** — the `bdd-spec-test-mapping/**`,
@@ -87,7 +87,7 @@ Roughly forty files name one or both CLIs outside `plans/done/**`. They fall int
    the surrounding guidance.
 3. **Generated or descriptive inventories** — `docs/reference/project-dependency-graph.md`,
    `docs/reference/system-architecture/*.md`, `docs/explanation/software-engineering/licensing/
-dependency-compatibility.md`, `.dockerignore`.
+   dependency-compatibility.md`, `.dockerignore`.
 4. **Agent-harness instruction surfaces** — two `.claude/skills/` reference files state the CLIs
    as live fact:
    - `docs-validating-links/reference/internal-link-validation.md:16` — "Their content links are
@@ -107,7 +107,7 @@ dependency-compatibility.md`, `.dockerignore`.
    or `.amazonq/`.
 
 5. **Live forward-looking plan idea** — `plans/ideas/q2-not-urgent-important/
-beavernest-first-deploy.md` proposes deploying `beavernest-app-web` to Vercel (9 mentions) and
+   beavernest-first-deploy.md` proposes deploying `beavernest-app-web` to Vercel (9 mentions) and
    cites an `apps/beavernest-app-web/README.md` that does not exist. It is a substantive proposal,
    not index prose, and becomes unexecutable once the directory is deleted.
 6. **Historical record — do not touch** — `apps/*/content/**` published articles,

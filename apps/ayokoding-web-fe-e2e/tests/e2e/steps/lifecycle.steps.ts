@@ -4,13 +4,15 @@
 // stub is started inside the Given steps that need it, mirroring the godog
 // step-level external stubs.
 import { createBdd } from "playwright-bdd";
-import { stateFor } from "../support/state";
+import { stateFor } from "#support/state";
 
 const { After } = createBdd();
 
-After(async ({ page }) => {
+After(async ({ page }: Readonly<{ page: object }>) => {
   const state = stateFor(page);
-  for (const server of state.owned.splice(0)) {
-    await server.close();
-  }
+  await Promise.all(
+    state.owned.splice(0).map(async (server) => {
+      await server.close();
+    }),
+  );
 });

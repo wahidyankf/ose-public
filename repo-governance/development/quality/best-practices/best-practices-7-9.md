@@ -74,7 +74,7 @@ staged paths through a wrapper script rather than formatting the whole project.
 ```bash
 # scripts/format-staged — one formatter per extension, over the handed paths only
 case "$path" in
-  *.md | *.ts | *.json) prettier_paths+=("$path") ;;
+  *.md | *.ts | *.json) oxfmt_paths+=("$path") ;;
   *.rs) rust_paths+=("$path") ;;
   *.go) go_paths+=("$path") ;;
 esac
@@ -84,7 +84,7 @@ esac
 
 ```bash
 # Format entire repo on every commit (DO NOT DO THIS)
-prettier --write .  # SLOW!
+oxfmt .  # SLOW!
 
 # Running cargo fmt from repo root without --manifest-path (DO NOT DO THIS)
 # Formats entire workspace, not just staged files

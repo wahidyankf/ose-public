@@ -89,7 +89,7 @@ examples that recur throughout this topic:
 - An **outcome statement** is verifiable: does it name a change in user _behavior_, or does it
   quietly still name a _feature_? Read the sentence, check.
 - A **RICE score** is verifiable: does the arithmetic actually equal `(Reach × Impact ×
-Confidence) ÷ Effort`, with every factor's unit stated? Recompute it, check.
+  Confidence) ÷ Effort`, with every factor's unit stated? Recompute it, check.
 - An **A/B experiment design** is verifiable: does it name exactly one hypothesis, exactly one
   primary metric, and at least one guardrail? Count them, check.
 

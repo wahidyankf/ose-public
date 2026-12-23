@@ -2,6 +2,7 @@ import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 import { browserEnv } from "./browser-fonts";
+import { hostEnv } from "./tests/e2e/support/env";
 
 // The browser boundary's one config. It binds every feature file under the corpus except the HTTP-only files: the nine
 // the HTTP home binds (008), and the operations readiness file, whose steps only the Go suite binds. The server starts
@@ -38,7 +39,7 @@ const testDir = defineBddConfig({
   outputDir: ".features-gen/fe-real-corpus",
 });
 
-// htmx-fragments.spec.ts moved to the HTTP home's fixture config: it asserts fixture content the real corpus lacks.
+// The `htmx-fragments.spec.ts` test moved to the HTTP home's fixture config: it asserts fixture content the real corpus lacks.
 const specFiles = [
   "browser-progress.spec.ts",
   "design-fidelity.spec.ts",
@@ -57,29 +58,37 @@ const specFiles = [
 // report the cached 200, so every `statusOf(page)` assertion after a repeat navigation saw 304
 // (evidence/P6-Harness/e2e-304-diagnosis.md). This boundary asserts rendering, and the HTTP home pins caching, so
 // Firefox runs with no HTTP cache and every navigation is a plain 200.
-const firefoxNoCache = {
+const firefoxNoCache: Readonly<{ firefoxUserPrefs: Readonly<Record<string, boolean>> }> = {
   firefoxUserPrefs: {
     "browser.cache.disk.enable": false,
     "browser.cache.memory.enable": false,
   },
 };
 
-const browsers = [
-  { name: "chromium", device: devices["Desktop Chrome"], launchOptions: {} },
-  { name: "firefox", device: devices["Desktop Firefox"], launchOptions: firefoxNoCache },
-  { name: "webkit", device: devices["Desktop Safari"], launchOptions: {} },
+// A browser names its device, so the table holds readonly values and the descriptor is looked up per project.
+interface BrowserSpec {
+  readonly name: string;
+  readonly deviceName: keyof typeof devices;
+  readonly launchOptions: Readonly<{ firefoxUserPrefs?: Readonly<Record<string, boolean>> }>;
+}
+const browsers: readonly BrowserSpec[] = [
+  { name: "chromium", deviceName: "Desktop Chrome", launchOptions: {} },
+  { name: "firefox", deviceName: "Desktop Firefox", launchOptions: firefoxNoCache },
+  { name: "webkit", deviceName: "Desktop Safari", launchOptions: {} },
 ];
 
-export default defineConfig({
+const isCI = Boolean(process.env.CI);
+
+const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, webServer, projects } = defineConfig({
   // Measured basis: the longest test took 2.8 s across three browsers (evidence/P3-E2E/fe-e2e-2.raw.txt). 15 s bounds a hang.
-  timeout: 15000,
+  timeout: 15_000,
   // One worker: progress, storage, and port-stub scenarios share origin state and loopback listeners, so they must not overlap.
   fullyParallel: false,
   workers: 1,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: isCI,
   // Zero retries everywhere: a failure is evidence, never flake to absorb.
   retries: 0,
-  reporter: process.env.CI ? [["list"], ["html"]] : "list",
+  reporter: isCI ? [["list"], ["html"]] : "list",
   use: {
     baseURL: "http://localhost:3191",
     trace: "retain-on-failure",
@@ -90,23 +99,24 @@ export default defineConfig({
     url: "http://localhost:3191/en",
     reuseExistingServer: false,
     // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
-    timeout: 10000,
+    timeout: 10_000,
     cwd: workspaceRoot,
     env: {
       AYOKODING_WEB_PORT: "3191",
     },
   },
-  projects: browsers.flatMap(({ name, device, launchOptions }) => [
+  projects: browsers.flatMap((browser: BrowserSpec) => [
     {
-      name: `bdd-${name}`,
+      name: `bdd-${browser.name}`,
       testDir,
-      use: { ...device, launchOptions: { ...launchOptions, env: browserEnv } },
+      use: { ...devices[browser.deviceName], launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv()) } },
     },
     {
-      name: `specs-${name}`,
+      name: `specs-${browser.name}`,
       testDir: "tests/e2e",
       testMatch: specFiles,
-      use: { ...device, launchOptions: { ...launchOptions, env: browserEnv } },
+      use: { ...devices[browser.deviceName], launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv()) } },
     },
   ]),
 });
+export { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, webServer, projects };

@@ -2,21 +2,21 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import nodePath from "node:path";
 import test from "node:test";
 
 // The three lint gates receive every staged or changed path from Rhino and must pick out their own
 // file type. A selector that misses a file is a gate that passes without looking, so each case below
 // proves both directions: a finding at the warning threshold fails, and an unselected or clean path
 // passes.
-const lintShell = resolve(import.meta.dirname, "lint-shell");
-const lintDockerfiles = resolve(import.meta.dirname, "lint-dockerfiles");
-const lintWorkflows = resolve(import.meta.dirname, "lint-workflows");
+const lintShell = nodePath.resolve(import.meta.dirname, "lint-shell");
+const lintDockerfiles = nodePath.resolve(import.meta.dirname, "lint-dockerfiles");
+const lintWorkflows = nodePath.resolve(import.meta.dirname, "lint-workflows");
 
-// shellcheck SC2034 (unused variable) is warning-level; SC2086 (unquoted expansion) is info-level.
+// The shellcheck rule SC2034 (unused variable) is warning-level; SC2086 (unquoted expansion) is info-level.
 const shellWarning = "#!/usr/bin/env bash\nunused=1\n";
 const shellInfoOnly = "#!/usr/bin/env bash\nset -euo pipefail\necho $1\n";
-// hadolint DL3025 (shell-form CMD) is warning-level.
+// The hadolint rule DL3025 (shell-form CMD) is warning-level.
 const dockerWarning = "FROM alpine:3.20\nCMD node server.js\n";
 const dockerClean = 'FROM alpine:3.20\nCMD ["true"]\n';
 const workflowClean = [
@@ -42,19 +42,33 @@ const workflowBroken = [
   "",
 ].join("\n");
 
+/**
+ * @param {Record<string, string>} files
+ * @returns {string}
+ */
 function workspace(files) {
-  const root = mkdtempSync(join(tmpdir(), "ose-lint-gates-"));
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-lint-gates-"));
   for (const [path, content] of Object.entries(files)) {
-    mkdirSync(dirname(join(root, path)), { recursive: true });
-    writeFileSync(join(root, path), content);
+    mkdirSync(nodePath.dirname(nodePath.join(root, path)), { recursive: true });
+    writeFileSync(nodePath.join(root, path), content);
   }
   return root;
 }
 
+/**
+ * @param {string} script
+ * @param {string} root
+ * @param {readonly string[]} paths
+ * @returns {import("node:child_process").SpawnSyncReturns<string>}
+ */
 function run(script, root, paths) {
   return spawnSync(script, paths, { cwd: root, encoding: "utf8" });
 }
 
+/**
+ * @param {Record<string, string>} files
+ * @param {(root: string) => void} body
+ */
 function withWorkspace(files, body) {
   const root = workspace(files);
   try {
@@ -68,7 +82,7 @@ test("lint-shell fails on a warning-level finding in a selected *.sh path", () =
   withWorkspace({ "tools/bad.sh": shellWarning }, (root) => {
     const result = run(lintShell, root, ["tools/bad.sh"]);
     assert.equal(result.status, 1);
-    assert.match(result.stdout, /SC2034/);
+    assert.match(result.stdout, /SC2034/u);
   });
 });
 
@@ -103,7 +117,7 @@ test("lint-dockerfiles fails on a warning-level finding in every Dockerfile name
     withWorkspace({ [path]: dockerWarning }, (root) => {
       const result = run(lintDockerfiles, root, [path]);
       assert.equal(result.status, 1, path);
-      assert.match(result.stdout, /DL3025/, path);
+      assert.match(result.stdout, /DL3025/u, path);
     });
   }
 });
@@ -131,7 +145,7 @@ test("lint-workflows lints every workflow when any workflow path changes", () =>
       // workflow set is linted.
       const result = run(lintWorkflows, root, [".github/workflows/clean.yml"]);
       assert.equal(result.status, 1);
-      assert.match(result.stdout, /broken\.yml/);
+      assert.match(result.stdout, /broken\.yml/u);
     },
   );
 });
@@ -165,27 +179,35 @@ test("CI installs, and the registry declares, every lint gate binary before the 
   const job = [];
   let current = null;
   for (const line of workflow.split("\n")) {
-    const header = /^ {2}([a-z][a-z0-9-]*):\s*$/.exec(line);
-    if (header) current = header[1];
-    if (current === "repository-policy") job.push(line);
+    const header = /^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/u.exec(line)?.groups?.job;
+    if (header !== undefined) {
+      current = header;
+    }
+    if (current === "repository-policy") {
+      job.push(line);
+    }
   }
-  const setup = job.findIndex((line) => /uses:\s*\.\/\.github\/actions\/setup-lint-tools\s*$/.test(line));
+  const setup = job.findIndex((line) => /uses:\s*\.\/\.github\/actions\/setup-lint-tools\s*$/u.test(line));
   const surface = job.findIndex((line) => line.includes("gate run --surface pull-request"));
-  assert.ok(setup >= 0, "the repository-policy job never uses setup-lint-tools");
+  assert.notEqual(setup, -1, "the repository-policy job never uses setup-lint-tools");
   assert.ok(surface > setup, "setup-lint-tools must run before the pull-request surface");
 
   for (const binary of ["shellcheck", "hadolint", "actionlint"]) {
     assert.match(
       action,
-      new RegExp(`install -m 0755 \\S+ "\\$bin/${binary}"`),
+      new RegExp(String.raw`install -m 0755 \S+ "\$bin/${binary}"`, "u"),
       `setup-lint-tools never installs ${binary}`,
     );
     assert.match(
       config,
-      new RegExp(`- \\{ id: ${binary}, executable: ${binary}, probe: \\[--version\\], required: true \\}`),
+      new RegExp(String.raw`- \{ id: ${binary}, executable: ${binary}, probe: \[--version\], required: true \}`, "u"),
       `repo-config.yml toolchains does not declare ${binary}`,
     );
-    assert.match(config, new RegExp(`- id: ${binary}\\n\\s+type: check`), `repo-config.yml declares no ${binary} gate`);
+    assert.match(
+      config,
+      new RegExp(String.raw`- id: ${binary}\n\s+type: check`, "u"),
+      `repo-config.yml declares no ${binary} gate`,
+    );
   }
 });
 
@@ -199,12 +221,12 @@ test("CI installs every setup-lint-tools-owned format binary before the pull-req
   for (const binary of ["ruff", "tofu"]) {
     assert.match(
       action,
-      new RegExp(`install -m 0755 \\S+ "\\$bin/${binary}"`),
+      new RegExp(String.raw`install -m 0755 \S+ "\$bin/${binary}"`, "u"),
       `setup-lint-tools never installs ${binary}`,
     );
     assert.match(
       config,
-      new RegExp(`- \\{ id: ${binary}, executable: ${binary}, probe: \\[--version\\], required: true \\}`),
+      new RegExp(String.raw`- \{ id: ${binary}, executable: ${binary}, probe: \[--version\], required: true \}`, "u"),
       `repo-config.yml toolchains does not declare ${binary}`,
     );
   }
@@ -215,13 +237,25 @@ test("CI installs every setup-lint-tools-owned format binary before the pull-req
 // change set can push the full list past the argument limit, so they take regular-files at no cost. actionlint is
 // triggered by workflow paths and takes regular-files as a decision: its cost is the deletion-only gap, where a change
 // that only deletes a workflow or local composite action no longer triggers it. repo-config.yml records that gap.
+/**
+ * @param {string} config
+ * @param {string} id
+ * @returns {string}
+ */
 function gateEntry(config, id) {
   const lines = config.split("\n");
   const start = lines.indexOf(`    - id: ${id}`);
-  assert.ok(start >= 0, `repo-config.yml declares no ${id} gate`);
-  let end = start + 1;
-  while (end < lines.length && !/^ {4}- id: |^\S/.test(lines[end])) end += 1;
-  return lines.slice(start, end).join("\n");
+  assert.notEqual(start, -1, `repo-config.yml declares no ${id} gate`);
+  const header = lines[start];
+  assert.ok(header !== undefined);
+  const gate = [header];
+  for (const line of lines.slice(start + 1)) {
+    if (/^ {4}- id: |^\S/u.test(line)) {
+      break;
+    }
+    gate.push(line);
+  }
+  return gate.join("\n");
 }
 
 test("pull-request gates declare regular-files inputs, with the actionlint deletion-only gap recorded", () => {
@@ -229,7 +263,7 @@ test("pull-request gates declare regular-files inputs, with the actionlint delet
   for (const id of ["format-staged", "md-mermaid", "shellcheck", "hadolint", "actionlint"]) {
     assert.match(
       gateEntry(config, id),
-      /^ {8}staged:\n {10}kind: regular-files$/m,
+      /^ {8}staged:\n {10}kind: regular-files$/mu,
       `${id} does not take regular-files`,
     );
   }

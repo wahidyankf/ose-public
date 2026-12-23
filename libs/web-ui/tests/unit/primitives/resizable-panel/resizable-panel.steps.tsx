@@ -1,10 +1,24 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, cleanup, fireEvent } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { expect } from "vitest";
 
-import { ResizablePanel } from "../../../../src/primitives/resizable-panel/resizable-panel";
+import { ResizablePanel } from "#ui/primitives/resizable-panel";
+
+const PANEL_CONTENT = "content";
+const INITIAL_WIDTH_PX = 250;
+const NEAR_MAXIMUM_WIDTH_PX = 340;
+const NEAR_MINIMUM_WIDTH_PX = 160;
+const RIGHT_DRAG_PX = 60;
+const LARGE_RIGHT_DRAG_PX = 100;
+const LARGE_LEFT_DRAG_PX = -100;
+const WIDENED_WIDTH_PX = 310;
+const MAXIMUM_WIDTH_PX = 350;
+const MINIMUM_WIDTH_PX = 150;
+const KEYBOARD_WIDENED_WIDTH_PX = 260;
+const KEYBOARD_NARROWED_WIDTH_PX = 230;
+const RESTORED_WIDTH_PX = 300;
 
 // @scenario specs/libs/web-ui/behaviours/resizable-panel/resizable-panel.feature: Widen the panel by dragging the handle right
 // @scenario specs/libs/web-ui/behaviours/resizable-panel/resizable-panel.feature: Dragging past the maximum stops at the maximum
@@ -22,44 +36,65 @@ import { ResizablePanel } from "../../../../src/primitives/resizable-panel/resiz
 // @scenario specs/libs/web-ui/behaviours/resizable-panel/resizable-panel.feature: Re-clamp a persisted width that falls outside the band on load
 // @scenario specs/libs/web-ui/behaviours/resizable-panel/resizable-panel.feature: A saved width inside the band is restored on load
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/resizable-panel/resizable-panel.feature"),
+  path.resolve(
+    import.meta.dirname,
+    "../../../../../../specs/libs/web-ui/behaviours/resizable-panel/resizable-panel.feature",
+  ),
 );
 
-function getHandle(container: HTMLElement): HTMLElement {
+function getHandle(container: Readonly<Pick<Element, "querySelector">>): HTMLElement {
   const handle = container.querySelector('[data-slot="resizable-panel-handle"]');
   if (!(handle instanceof HTMLElement)) {
-    throw new Error("resizable handle not found");
+    throw new TypeError("resizable handle not found");
   }
   return handle;
 }
 
-function getPanelWidthPx(container: HTMLElement): number {
+function getPanelWidthPx(container: Readonly<Pick<Element, "querySelector">>): number {
   const panel = container.querySelector('[data-slot="resizable-panel"]');
   if (!(panel instanceof HTMLElement)) {
-    throw new Error("resizable panel not found");
+    throw new TypeError("resizable panel not found");
   }
-  return Number.parseFloat(panel.style.width);
+  return Number(panel.style.width.replace("px", ""));
 }
 
-/** Simulates a single pointer drag: press down at x=0, move by `deltaX`, release. */
-function dragHandleBy(handle: HTMLElement, deltaX: number) {
+/**
+ * Simulates a single pointer drag: press down at x=0, move by `deltaX`, release.
+ * @param {HTMLElement} handle - The rendered resize handle receiving the initial pointer event.
+ * @param {number} deltaX - The horizontal displacement in pixels before release.
+ */
+function dragHandleBy(handle: HTMLElement, deltaX: number): void {
   fireEvent.pointerDown(handle, { clientX: 0 });
   fireEvent.pointerMove(document, { clientX: deltaX });
   fireEvent.pointerUp(document);
 }
 
-describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
-  Scenario("Widen the panel by dragging the handle right", ({ Given, When, Then }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+  ScenarioOutline: (
+    description: string,
+    callback: Parameters<FeatureContext["ScenarioOutline"]>[1],
+  ) => ReturnType<FeatureContext["ScenarioOutline"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario, ScenarioOutline }: FeatureView) => {
+  Scenario("Widen the panel by dragging the handle right", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("a resizable panel rendered at 250 pixels with a 150 to 350 pixel band", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-drag-widen" defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      expect(getPanelWidthPx(container)).toBe(250);
+      expect(getPanelWidthPx(container)).toBe(INITIAL_WIDTH_PX);
       expect(getHandle(container).getAttribute("aria-valuemin")).toBe("150");
       expect(getHandle(container).getAttribute("aria-valuemax")).toBe("350");
     });
@@ -68,29 +103,29 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-drag-widen" defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      dragHandleBy(getHandle(container), 60);
+      dragHandleBy(getHandle(container), RIGHT_DRAG_PX);
       resultWidthPx = getPanelWidthPx(container);
     });
 
     Then("the panel width becomes 310 pixels", () => {
-      expect(resultWidthPx).toBe(310);
+      expect(resultWidthPx).toBe(WIDENED_WIDTH_PX);
     });
   });
 
-  Scenario("Dragging past the maximum stops at the maximum", ({ Given, When, Then }) => {
+  Scenario("Dragging past the maximum stops at the maximum", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("a resizable panel rendered at 340 pixels with a 150 to 350 pixel band", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-drag-clamp" defaultWidth={340} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      expect(getPanelWidthPx(container)).toBe(340);
+      expect(getPanelWidthPx(container)).toBe(NEAR_MAXIMUM_WIDTH_PX);
       expect(getHandle(container).getAttribute("aria-valuemax")).toBe("350");
     });
 
@@ -98,29 +133,29 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-drag-clamp" defaultWidth={340} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      dragHandleBy(getHandle(container), 100);
+      dragHandleBy(getHandle(container), LARGE_RIGHT_DRAG_PX);
       resultWidthPx = getPanelWidthPx(container);
     });
 
     Then("the panel width stops at 350 pixels", () => {
-      expect(resultWidthPx).toBe(350);
+      expect(resultWidthPx).toBe(MAXIMUM_WIDTH_PX);
     });
   });
 
-  Scenario("Dragging past the minimum stops at the minimum", ({ Given, When, Then }) => {
+  Scenario("Dragging past the minimum stops at the minimum", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("a resizable panel rendered at 160 pixels with a 150 to 350 pixel band", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-drag-clamp-min" defaultWidth={160} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      expect(getPanelWidthPx(container)).toBe(160);
+      expect(getPanelWidthPx(container)).toBe(NEAR_MINIMUM_WIDTH_PX);
       expect(getHandle(container).getAttribute("aria-valuemin")).toBe("150");
     });
 
@@ -128,19 +163,19 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-drag-clamp-min" defaultWidth={160} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      dragHandleBy(getHandle(container), -100);
+      dragHandleBy(getHandle(container), LARGE_LEFT_DRAG_PX);
       resultWidthPx = getPanelWidthPx(container);
     });
 
     Then("the panel width stops at 150 pixels", () => {
-      expect(resultWidthPx).toBe(150);
+      expect(resultWidthPx).toBe(MINIMUM_WIDTH_PX);
     });
   });
 
-  Scenario("Dragging updates the width as the pointer moves", ({ Given, When, Then }) => {
+  Scenario("Dragging updates the width as the pointer moves", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
     const storageKey = "steps-drag-live-update";
 
@@ -149,10 +184,10 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       localStorage.removeItem(storageKey);
       const { container } = render(
         <ResizablePanel storageKey={storageKey} defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      expect(getPanelWidthPx(container)).toBe(250);
+      expect(getPanelWidthPx(container)).toBe(INITIAL_WIDTH_PX);
     });
 
     When("the user drags the separator handle 60 pixels to the right without releasing", () => {
@@ -160,7 +195,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       localStorage.removeItem(storageKey);
       const { container } = render(
         <ResizablePanel storageKey={storageKey} defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
@@ -170,14 +205,14 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     Then("the panel width becomes 310 pixels", () => {
-      expect(resultWidthPx).toBe(310);
-      // release the still-active drag so it doesn't leak document-level listeners
+      expect(resultWidthPx).toBe(WIDENED_WIDTH_PX);
+      // Release the still-active drag so it doesn't leak document-level listeners
       // into the next scenario's `fireEvent` calls
       fireEvent.pointerUp(document);
     });
   });
 
-  Scenario("Releasing the drag persists the final width to localStorage", ({ Given, When, Then }) => {
+  Scenario("Releasing the drag persists the final width to localStorage", ({ Given, When, Then }: StepView) => {
     let persistedValue: string | null;
     const storageKey = "steps-drag-persist-on-release";
 
@@ -186,10 +221,10 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       localStorage.removeItem(storageKey);
       const { container } = render(
         <ResizablePanel storageKey={storageKey} defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      expect(getPanelWidthPx(container)).toBe(250);
+      expect(getPanelWidthPx(container)).toBe(INITIAL_WIDTH_PX);
     });
 
     When("the user drags the separator handle 60 pixels to the right", () => {
@@ -197,10 +232,10 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       localStorage.removeItem(storageKey);
       const { container } = render(
         <ResizablePanel storageKey={storageKey} defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      dragHandleBy(getHandle(container), 60);
+      dragHandleBy(getHandle(container), RIGHT_DRAG_PX);
       persistedValue = localStorage.getItem(storageKey);
     });
 
@@ -209,27 +244,27 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
-  Scenario("ArrowRight widens the panel by the keyboard step", ({ Given, When, Then }) => {
+  Scenario("ArrowRight widens the panel by the keyboard step", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("the separator handle is focused on a panel at 250 pixels", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-keyboard-widen" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
       handle.focus();
       expect(document.activeElement).toBe(handle);
-      expect(getPanelWidthPx(container)).toBe(250);
+      expect(getPanelWidthPx(container)).toBe(INITIAL_WIDTH_PX);
     });
 
     When("the user presses ArrowRight", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-keyboard-widen" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
@@ -239,18 +274,18 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     Then("the panel width becomes 260 pixels", () => {
-      expect(resultWidthPx).toBe(260);
+      expect(resultWidthPx).toBe(KEYBOARD_WIDENED_WIDTH_PX);
     });
   });
 
-  Scenario("The handle reports the new width through aria-valuenow", ({ Given, When, Then }) => {
+  Scenario("The handle reports the new width through aria-valuenow", ({ Given, When, Then }: StepView) => {
     let ariaValueNow: string | null;
 
     Given("the separator handle is focused on a panel at 250 pixels", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-aria-valuenow" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
@@ -262,7 +297,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-aria-valuenow" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
@@ -276,27 +311,27 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
-  Scenario("ArrowLeft narrows the panel by the keyboard step", ({ Given, When, Then }) => {
+  Scenario("ArrowLeft narrows the panel by the keyboard step", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("the separator handle is focused on a panel at 250 pixels with a keyboard step of 20 pixels", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-keyboard-narrow" defaultWidth={250} viewportPx={1000} keyboardStep={20}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
       handle.focus();
       expect(document.activeElement).toBe(handle);
-      expect(getPanelWidthPx(container)).toBe(250);
+      expect(getPanelWidthPx(container)).toBe(INITIAL_WIDTH_PX);
     });
 
     When("the user presses ArrowLeft", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-keyboard-narrow" defaultWidth={250} viewportPx={1000} keyboardStep={20}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
@@ -306,11 +341,11 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     Then("the panel width becomes 230 pixels", () => {
-      expect(resultWidthPx).toBe(230);
+      expect(resultWidthPx).toBe(KEYBOARD_NARROWED_WIDTH_PX);
     });
   });
 
-  Scenario("The handle is a vertical separator", ({ Given, When, Then, And }) => {
+  Scenario("The handle is a vertical separator", ({ Given, When, Then, And }: StepView) => {
     let handleRole: string | null;
     let handleOrientation: string | null;
 
@@ -318,7 +353,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-separator-semantics" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       expect(getHandle(container).isConnected).toBe(true);
@@ -328,7 +363,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-separator-semantics" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const results = await axe(container);
@@ -348,14 +383,14 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
-  Scenario("Dragging the handle does not select text", ({ Given, When, Then }) => {
+  Scenario("Dragging the handle does not select text", ({ Given, When, Then }: StepView) => {
     let handleClassName: string;
 
     Given("a resizable panel is rendered", () => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="given-no-select" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       expect(getHandle(container).isConnected).toBe(true);
@@ -365,11 +400,11 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-no-select" defaultWidth={250} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
-      dragHandleBy(handle, 60);
+      dragHandleBy(handle, RIGHT_DRAG_PX);
       handleClassName = handle.className;
     });
 
@@ -382,7 +417,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
-  Scenario("The handle's accessible label can be localized", ({ Given, When, Then }) => {
+  Scenario("The handle's accessible label can be localized", ({ Given, When, Then }: StepView) => {
     let handleAriaLabelAttr: string | null;
 
     Given('a resizable panel is rendered with a custom handle label "Ubah ukuran panel"', () => {
@@ -394,7 +429,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
           viewportPx={1000}
           handleAriaLabel="Ubah ukuran panel"
         >
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       expect(getHandle(container).getAttribute("aria-label")).toBe("Ubah ukuran panel");
@@ -409,7 +444,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
           viewportPx={1000}
           handleAriaLabel="Ubah ukuran panel"
         >
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       handleAriaLabelAttr = getHandle(container).getAttribute("aria-label");
@@ -420,7 +455,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
-  Scenario("Reset the panel to its default width by double-clicking the handle", ({ Given, When, Then }) => {
+  Scenario("Reset the panel to its default width by double-clicking the handle", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("a resizable panel rendered at 250 pixels has been dragged to 310 pixels", () => {
@@ -433,11 +468,11 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
           maxPct={35}
           viewportPx={1000}
         >
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
-      dragHandleBy(getHandle(container), 60);
-      expect(getPanelWidthPx(container)).toBe(310);
+      dragHandleBy(getHandle(container), RIGHT_DRAG_PX);
+      expect(getPanelWidthPx(container)).toBe(WIDENED_WIDTH_PX);
     });
 
     When("the user double-clicks the separator handle", () => {
@@ -450,58 +485,61 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
           maxPct={35}
           viewportPx={1000}
         >
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       const handle = getHandle(container);
-      dragHandleBy(handle, 60);
-      expect(getPanelWidthPx(container)).toBe(310);
+      dragHandleBy(handle, RIGHT_DRAG_PX);
+      expect(getPanelWidthPx(container)).toBe(WIDENED_WIDTH_PX);
       fireEvent.doubleClick(handle);
       resultWidthPx = getPanelWidthPx(container);
     });
 
     Then("the panel width returns to 250 pixels", () => {
-      expect(resultWidthPx).toBe(250);
+      expect(resultWidthPx).toBe(INITIAL_WIDTH_PX);
     });
   });
 
-  ScenarioOutline("Home and End jump the panel to the edges of the band", ({ Given, When, Then }, examples) => {
-    let resultWidthPx: number;
-    const key = String(examples["key"] ?? "");
-    const width = Number(examples["width"]);
+  ScenarioOutline(
+    "Home and End jump the panel to the edges of the band",
+    ({ Given, When, Then }: StepView, examples: Readonly<Record<string, string | null | undefined>>) => {
+      let resultWidthPx: number;
+      const key = examples.key ?? "";
+      const width = Number(examples.width);
 
-    Given("the separator handle is focused on a panel at 250 pixels with a 150 to 350 pixel band", () => {
-      cleanup();
-      const { container } = render(
-        <ResizablePanel storageKey="given-edge-keys" defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
-        </ResizablePanel>,
-      );
-      const handle = getHandle(container);
-      handle.focus();
-      expect(document.activeElement).toBe(handle);
-      expect(getPanelWidthPx(container)).toBe(250);
-    });
+      Given("the separator handle is focused on a panel at 250 pixels with a 150 to 350 pixel band", () => {
+        cleanup();
+        const { container } = render(
+          <ResizablePanel storageKey="given-edge-keys" defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
+            {PANEL_CONTENT}
+          </ResizablePanel>,
+        );
+        const handle = getHandle(container);
+        handle.focus();
+        expect(document.activeElement).toBe(handle);
+        expect(getPanelWidthPx(container)).toBe(INITIAL_WIDTH_PX);
+      });
 
-    When("the user presses <key>", () => {
-      cleanup();
-      const { container } = render(
-        <ResizablePanel storageKey={`steps-edge-${key}`} defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
-        </ResizablePanel>,
-      );
-      const handle = getHandle(container);
-      handle.focus();
-      fireEvent.keyDown(handle, { key });
-      resultWidthPx = getPanelWidthPx(container);
-    });
+      When("the user presses <key>", () => {
+        cleanup();
+        const { container } = render(
+          <ResizablePanel storageKey={`steps-edge-${key}`} defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
+            {PANEL_CONTENT}
+          </ResizablePanel>,
+        );
+        const handle = getHandle(container);
+        handle.focus();
+        fireEvent.keyDown(handle, { key });
+        resultWidthPx = getPanelWidthPx(container);
+      });
 
-    Then("the panel width becomes <width> pixels", () => {
-      expect(resultWidthPx).toBe(width);
-    });
-  });
+      Then("the panel width becomes <width> pixels", () => {
+        expect(resultWidthPx).toBe(width);
+      });
+    },
+  );
 
-  Scenario("Re-clamp a persisted width that falls outside the band on load", ({ Given, When, Then }) => {
+  Scenario("Re-clamp a persisted width that falls outside the band on load", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("a corrupted localStorage value of 999999 pixels for the panel width", () => {
@@ -512,18 +550,18 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-reclamp-on-load" defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       resultWidthPx = getPanelWidthPx(container);
     });
 
     Then("the panel width renders at the maximum band width, not the corrupted value", () => {
-      expect(resultWidthPx).toBe(350);
+      expect(resultWidthPx).toBe(MAXIMUM_WIDTH_PX);
     });
   });
 
-  Scenario("A saved width inside the band is restored on load", ({ Given, When, Then }) => {
+  Scenario("A saved width inside the band is restored on load", ({ Given, When, Then }: StepView) => {
     let resultWidthPx: number;
 
     Given("a saved localStorage value of 300 pixels for the panel width", () => {
@@ -534,14 +572,14 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       cleanup();
       const { container } = render(
         <ResizablePanel storageKey="steps-restore-in-band" defaultWidth={250} minPct={15} maxPct={35} viewportPx={1000}>
-          content
+          {PANEL_CONTENT}
         </ResizablePanel>,
       );
       resultWidthPx = getPanelWidthPx(container);
     });
 
     Then("the panel width becomes 300 pixels", () => {
-      expect(resultWidthPx).toBe(300);
+      expect(resultWidthPx).toBe(RESTORED_WIDTH_PX);
     });
   });
 });

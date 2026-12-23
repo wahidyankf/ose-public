@@ -1,16 +1,28 @@
 // HTTP helpers for the HTTP boundary adapter. Every call goes through the
 // request context with GET only, and every exchange is recorded on the scenario
 // state for the Then steps to assert. No helper retries a request.
-import { expect, type APIRequestContext } from "@playwright/test";
+import type { APIRequestContext } from "@playwright/test";
+import { expectDefined } from "./assertions";
 import { stateFor } from "./state";
 
-export type FetchOptions = {
-  maxRedirects?: number;
-  headers?: Record<string, string>;
-};
+export const HTTP_STATUS_OK = 200;
+export const HTTP_STATUS_NOT_MODIFIED = 304;
+export const HTTP_STATUS_PERMANENT_REDIRECT = 308;
+export const HTTP_STATUS_BAD_REQUEST = 400;
+export const HTTP_STATUS_NOT_FOUND = 404;
+export const HTTP_STATUS_INTERNAL_SERVER_ERROR = 500;
 
-// fetchText performs one recorded GET and stores the response on the scenario state.
-export async function fetchText(request: APIRequestContext, url: string, options: FetchOptions = {}): Promise<void> {
+export interface FetchOptions {
+  readonly maxRedirects?: number;
+  readonly headers?: Readonly<Record<string, string>>;
+}
+
+// The `fetchText` helper performs one recorded GET and stores the response on the scenario state.
+export async function fetchText(
+  request: Readonly<Pick<APIRequestContext, "fetch">>,
+  url: string,
+  options: FetchOptions = {},
+): Promise<void> {
   const state = stateFor(request);
   state.exchanges.push({ method: "GET", url });
   state.lastUrl = url;
@@ -28,26 +40,26 @@ export async function fetchText(request: APIRequestContext, url: string, options
   state.headers = headers;
 }
 
-// statusOf returns the last recorded response status.
-export function statusOf(request: APIRequestContext): number {
-  const status = stateFor(request).status;
-  expect(status, "no recorded response status").toBeDefined();
-  return status as number;
+// The `statusOf` helper returns the last recorded response status.
+export function statusOf(request: object): number {
+  const { status } = stateFor(request);
+  expectDefined(status, "no recorded response status");
+  return status;
 }
 
-// bodyOf returns the last recorded response body.
-export function bodyOf(request: APIRequestContext): string {
-  const body = stateFor(request).body;
-  expect(body, "no recorded response body").toBeDefined();
-  return body as string;
+// The `bodyOf` helper returns the last recorded response body.
+export function bodyOf(request: object): string {
+  const { body } = stateFor(request);
+  expectDefined(body, "no recorded response body");
+  return body;
 }
 
-// headerOf returns one last recorded response header, case-insensitively.
-export function headerOf(request: APIRequestContext, name: string): string {
+// The `headerOf` helper returns one last recorded response header, case-insensitively.
+export function headerOf(request: object, name: string): string {
   return stateFor(request).headers?.[name.toLowerCase()] ?? "";
 }
 
-// locationOf returns the Location header of the last recorded response.
-export function locationOf(request: APIRequestContext): string {
+// The `locationOf` helper returns the Location header of the last recorded response.
+export function locationOf(request: object): string {
   return headerOf(request, "location");
 }

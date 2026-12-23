@@ -10,7 +10,7 @@ Status: complete. Totals at the end.
 - Build under test: `<home>/ose-projects/ose-public/worktrees/ayokoding-app-web` (branch
   `ayokoding-web-p8-round2`, at batch-2 commit `b68e69a94`), binary built from the worktree with the
   committed `build:assets` esbuild step, run as `ayokoding-web --port 3811 --site-url
-http://<loopback>:3811` from the worktree root (real corpus: content and manifests of
+  http://<loopback>:3811` from the worktree root (real corpus: content and manifests of
   `apps/ayokoding-www`). Port 3811 only; 3812/3813 belong to sibling testers.
 - Sources used for expected results: `specs/apps/ayokoding/web/behaviours/**` (AYB-xxx scenarios),
   `plans/in-progress/ayokoding-app-web` (prd.md, tech-docs 005 decisions D25-D45), the preserved old
@@ -154,7 +154,7 @@ round.
   `data-lessons`, so no phantom seventh key can appear.
 - EWT-03: `cost of living` (en), `kalkulator` and `tolok ukur` (id) all return the matching tool pages.
 - EWT-04: tab links now carry the full shared state (`?tab=min-role&region=europe&country=de&adults=2&
-schoolkids=1&schooltype=private&area=rural`, verified by `curl`).
+  schoolkids=1&schooltype=private&area=rural`, verified by `curl`).
 - EWT-05: dark-theme sweep re-run in a real browser with `theme=dark` stored: Reset 15+:1, Copy
   near-white on slate-800, sort slate-400 on near-black ~7.9:1, "tax-funded" badge ~7.9:1 (was 2.27:1),
   `.calc-negative` light red on near-black, all above WCAG AA 4.5:1. Copy buttons are now styled (no
@@ -177,7 +177,7 @@ schoolkids=1&schooltype=private&area=rural`, verified by `curl`).
 - EWT-13: lesson titles carry the suffix ("Beginner Examples | AyoKoding"); section page "Learning |
   AyoKoding"; id not-found title "Tidak ditemukan | AyoKoding".
 - EWT-15: the completed mark is now `<span class="course-contents-mark">` with `margin-inline-start:
-0.5em`, small semibold muted styling (verified visible "Beginner Examples" row with 6 px separation).
+  0.5em`, small semibold muted styling (verified visible "Beginner Examples" row with 6 px separation).
 - EWT-16: unset gross renders `value=""` (empty state); typing appends normally.
 - EWT-19 (tooltip half): every sidebar link carries `title`; the remaining silent-clip half is R2-05 above.
 - EWT-21: single-locale pages no longer offer a 404 destination: on `/id/tentang-ayokoding` the English

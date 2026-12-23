@@ -12,16 +12,16 @@ FAIL: **Problem**: Code works locally but fails in CI/production.
 ```bash
 # Developer's machine
 node --version  # v24.13.1 (local)
-npm test        # PASS: All pass
+pnpm test        # PASS: All pass
 
 # CI server
 node --version  # v20.x (different)
-npm test        # FAIL: Failures
+pnpm test        # FAIL: Failures
 ```
 
 **Why it's bad**: Different environments = different behaviour. Wastes time debugging environment instead of code.
 
-PASS: **Solution**: Use Volta to pin versions across all environments.
+PASS: **Solution**: Use mise to pin versions across all environments.
 
 ## Floating Dependencies
 
@@ -34,7 +34,7 @@ FAIL: **Problem**: Different dependency versions on each install.
     "express": "^4.0.0"
   }
 }
-// No package-lock.json in git
+// No pnpm-lock.yaml in git
 
 // Monday: npm install gets express@4.18.0
 // Friday: npm install gets express@4.19.0 (patch release)
@@ -43,7 +43,7 @@ FAIL: **Problem**: Different dependency versions on each install.
 
 **Why it's bad**: Non-deterministic. Builds differ. Hard to debug.
 
-PASS: **Solution**: Commit `package-lock.json`. Use `npm ci` in CI.
+PASS: **Solution**: Commit `pnpm-lock.yaml`. Use `pnpm install --frozen-lockfile` in CI.
 
 ## Undocumented System Dependencies
 

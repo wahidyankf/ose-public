@@ -1,7 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { ScrollArea, ScrollBar } from "./scroll-area";
-import { Separator } from "../separator/separator";
+import { ScrollAreaTagRow } from "./scroll-area-tag-row";
+
+const TAGS_LABEL = "Tags";
+const ITEM_LABEL_PREFIX = "Item ";
 
 const meta: Meta<typeof ScrollArea> = {
   title: "Primitives/ScrollArea",
@@ -32,12 +35,9 @@ export const Default: Story = {
   render: () => (
     <ScrollArea className="h-72 w-48 rounded-md border">
       <div className="p-4">
-        <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+        <h4 className="mb-4 text-sm leading-none font-medium">{TAGS_LABEL}</h4>
         {tags.map((tag) => (
-          <div key={tag}>
-            <div className="text-sm">{tag}</div>
-            <Separator className="my-2" />
-          </div>
+          <ScrollAreaTagRow key={tag} tag={tag} />
         ))}
       </div>
     </ScrollArea>
@@ -50,7 +50,8 @@ export const Horizontal: Story = {
       <div className="flex w-max space-x-4 p-4">
         {Array.from({ length: 20 }, (_, i) => (
           <div key={i} className="w-32 shrink-0 rounded-md border p-4 text-sm">
-            Item {i + 1}
+            {ITEM_LABEL_PREFIX}
+            {i + 1}
           </div>
         ))}
       </div>

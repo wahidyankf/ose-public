@@ -1,33 +1,46 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { vi, expect } from "vitest";
 
-import { HuePicker, HUES } from "../../../../src/components/hue-picker/hue-picker";
+import { HuePicker } from "#ui/components/hue-picker";
+import { HUES } from "#ui/index";
+
+const EXPECTED_HUE_COUNT = 6;
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/hue-picker/hue-picker.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/hue-picker/hue-picker.feature"),
 );
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/hue-picker/hue-picker.feature: Renders 6 swatches
-  Scenario("Renders 6 swatches", ({ When, Then }) => {
+  Scenario("Renders 6 swatches", ({ When, Then }: StepView) => {
     let swatches: HTMLElement[];
 
     When('I render a HuePicker with value "teal"', () => {
       cleanup();
-      render(<HuePicker value="teal" onChange={vi.fn()} />);
+      render(<HuePicker value="teal" onChange={vi.fn<NonNullable<Parameters<typeof HuePicker>[0]["onChange"]>>()} />);
       swatches = screen.getAllByRole("button");
     });
 
     Then("the component should have 6 swatch buttons", () => {
-      expect(swatches).toHaveLength(6);
+      expect(swatches).toHaveLength(EXPECTED_HUE_COUNT);
     });
   });
 
   // @scenario specs/libs/web-ui/behaviours/hue-picker/hue-picker.feature: Click calls onChange
-  Scenario("Click calls onChange", ({ Given, When, Then }) => {
-    const onChangeMock = vi.fn();
+  Scenario("Click calls onChange", ({ Given, When, Then }: StepView) => {
+    const onChangeMock = vi.fn<NonNullable<Parameters<typeof HuePicker>[0]["onChange"]>>();
 
     Given('I render a HuePicker with value "teal"', () => {
       cleanup();
@@ -47,13 +60,13 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/hue-picker/hue-picker.feature: aria-pressed reflects selection
-  Scenario("aria-pressed reflects selection", ({ When, Then, And }) => {
+  Scenario("aria-pressed reflects selection", ({ When, Then, And }: StepView) => {
     let teal: HTMLElement;
     let sage: HTMLElement;
 
     When('I render a HuePicker with value "teal"', () => {
       cleanup();
-      render(<HuePicker value="teal" onChange={vi.fn()} />);
+      render(<HuePicker value="teal" onChange={vi.fn<NonNullable<Parameters<typeof HuePicker>[0]["onChange"]>>()} />);
       teal = screen.getByRole("button", { name: "teal" });
       sage = screen.getByRole("button", { name: "sage" });
     });
@@ -68,15 +81,18 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/hue-picker/hue-picker.feature: HUES lists the six hues terracotta, honey, sage, teal, sky, plum in that order
-  Scenario("HUES lists the six hues terracotta, honey, sage, teal, sky, plum in that order", ({ When, Then }) => {
-    let hues: readonly string[] = [];
+  Scenario(
+    "HUES lists the six hues terracotta, honey, sage, teal, sky, plum in that order",
+    ({ When, Then }: StepView) => {
+      let hues: readonly string[] = [];
 
-    When("I read the HUES list", () => {
-      hues = HUES;
-    });
+      When("I read the HUES list", () => {
+        hues = HUES;
+      });
 
-    Then('the list should be "terracotta, honey, sage, teal, sky, plum"', () => {
-      expect([...hues].join(", ")).toBe("terracotta, honey, sage, teal, sky, plum");
-    });
-  });
+      Then('the list should be "terracotta, honey, sage, teal, sky, plum"', () => {
+        expect([...hues].join(", ")).toBe("terracotta, honey, sage, teal, sky, plum");
+      });
+    },
+  );
 });

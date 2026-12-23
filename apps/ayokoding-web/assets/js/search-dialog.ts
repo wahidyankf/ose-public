@@ -3,12 +3,16 @@
 // input and the result links. Escape and the Close control hide it and return focus to the control that opened it. After
 // each results swap, a polite status region states the result count in the page language.
 
-export type StatusMessages = { none: string; one: string; many: string };
+export interface StatusMessages {
+  none: string;
+  one: string;
+  many: string;
+}
 
 const focusableSelector = "input:not([disabled]), button:not([disabled]), a[href]";
 const resultLinkSelector = "[data-search-results-live] a[href]";
 
-// arrowTarget returns the index, in the sequence of the input followed by the result links, that an arrow key moves focus
+// The `arrowTarget` helper returns the index, in the sequence of the input followed by the result links, that an arrow key moves focus
 // to, or null when the key does not move focus. index is -1 when focus is not in the sequence.
 export function arrowTarget(key: string, index: number, count: number): number | null {
   if (index < 0) {
@@ -23,7 +27,7 @@ export function arrowTarget(key: string, index: number, count: number): number |
   return null;
 }
 
-// trapTarget returns the index of the dialog control that Tab or Shift+Tab moves focus to so that it stays inside the
+// The `trapTarget` helper returns the index of the dialog control that Tab or Shift+Tab moves focus to so that it stays inside the
 // dialog, or null when the browser's own order already keeps it there. index is -1 when focus is outside the dialog.
 export function trapTarget(count: number, index: number, shift: boolean): number | null {
   if (count === 0) {
@@ -41,9 +45,12 @@ export function trapTarget(count: number, index: number, shift: boolean): number
   return null;
 }
 
-// statusText returns the line the status region states for a results container: the one or many message for a found
+// The `statusText` helper returns the line the status region states for a results container: the one or many message for a found
 // result count, the none message when a query matched nothing, and "" when the query is blank or invalid.
-export function statusText(results: ParentNode, messages: StatusMessages): string {
+export function statusText(
+  results: Readonly<Pick<ParentNode, "querySelector" | "querySelectorAll">>,
+  messages: Readonly<StatusMessages>,
+): string {
   const query = results.querySelector<HTMLElement>("[data-query]")?.dataset.query ?? "";
   if (query.trim() === "") {
     return "";
@@ -58,10 +65,13 @@ export function statusText(results: ParentNode, messages: StatusMessages): strin
   return results.querySelector("[data-search-empty]") ? messages.none : "";
 }
 
-// enterTarget returns the first result link that Enter opens, or null when the results are not for the query now typed
+// The `enterTarget` helper returns the first result link that Enter opens, or null when the results are not for the query now typed
 // (a stale list, an empty one, or none yet). The results container names the query it answers in data-query, so a list for
 // an earlier query is never opened. The typed query compares without its surrounding spaces, as the server searches it.
-export function enterTarget(results: ParentNode, typed: string): HTMLAnchorElement | null {
+export function enterTarget(
+  results: Readonly<Pick<ParentNode, "querySelector">>,
+  typed: string,
+): HTMLAnchorElement | null {
   const answered = results.querySelector<HTMLElement>("[data-query]")?.dataset.query;
   if (answered === undefined || typed.trim() === "" || answered !== typed.trim()) {
     return null;
@@ -69,51 +79,67 @@ export function enterTarget(results: ParentNode, typed: string): HTMLAnchorEleme
   return results.querySelector<HTMLAnchorElement>("[data-result] a[href]");
 }
 
-// focusItem moves focus to an index the caller has already checked against the list's length.
-function focusItem(items: HTMLElement[], index: number): void {
-  (items[index] as HTMLElement).focus();
+// The `focusItem` helper moves focus to an index the caller has already checked against the list's length.
+function focusItem(items: readonly Readonly<Pick<HTMLElement, "focus">>[], index: number): void {
+  items[index]?.focus();
 }
 
-// messagesOf reads the localised result lines the template renders on the status region.
-function messagesOf(status: HTMLElement): StatusMessages {
-  return {
-    none: status.dataset.searchStatusNone as string,
-    one: status.dataset.searchStatusOne as string,
-    many: status.dataset.searchStatusMany as string,
-  };
+// The `messagesOf` helper reads the localised result lines the template renders on the status region.
+function messagesOf(status: Readonly<{ dataset: Readonly<DOMStringMap> }>): StatusMessages | null {
+  const { searchStatusNone: none, searchStatusOne: one, searchStatusMany: many } = status.dataset;
+  if (none === undefined || one === undefined || many === undefined) {
+    return null;
+  }
+  return { none, one, many };
 }
 
-// initSearchDialog wires the search dialog found in the document and returns a function that removes every listener it
+type SearchDocument = Readonly<Pick<Document, "querySelector" | "addEventListener" | "removeEventListener">> & {
+  readonly activeElement: unknown;
+  readonly body: object;
+};
+type FocusTarget = Readonly<Pick<HTMLElement, "focus">>;
+// The `initSearchDialog` helper wires the search dialog found in the document and returns a function that removes every listener it
 // added. A document without the dialog is left alone.
-export function initSearchDialog(doc: Document): () => void {
-  const found = doc.querySelector<HTMLElement>("[data-search-dialog]");
-  if (!found) {
-    return () => undefined;
+export function initSearchDialog(doc: SearchDocument): () => void {
+  const found = doc.querySelector("[data-search-dialog]");
+  const inputElement = doc.querySelector("[data-search-input]");
+  const resultsElement = doc.querySelector("[data-search-results-live]");
+  const statusElement = doc.querySelector("[data-search-status]");
+  if (
+    !(found instanceof HTMLElement) ||
+    !(inputElement instanceof HTMLInputElement) ||
+    !(resultsElement instanceof HTMLElement) ||
+    !(statusElement instanceof HTMLElement)
+  ) {
+    return () => {
+      // The incomplete dialog has no installed listeners to remove.
+    };
   }
   const dialog: HTMLElement = found;
-  const input = doc.querySelector<HTMLElement>("[data-search-input]") as HTMLElement;
-  const opener = doc.querySelector<HTMLElement>("[data-search-opener]");
-  const results = doc.querySelector<HTMLElement>("[data-search-results-live]") as HTMLElement;
-  const status = doc.querySelector<HTMLElement>("[data-search-status]") as HTMLElement;
-  let lastOpener: HTMLElement | null = null;
+  const input = inputElement;
+  const results = resultsElement;
+  const status = statusElement;
+  const openerElement = doc.querySelector("[data-search-opener]");
+  const opener = openerElement instanceof HTMLElement ? openerElement : null;
+  let lastOpener: FocusTarget | null = null;
 
   const isOpen = (): boolean => !dialog.hasAttribute("hidden");
-  const activeElement = (): HTMLElement => doc.activeElement as HTMLElement;
-  const controls = (): HTMLElement[] => Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector));
-  const inputAndResults = (): HTMLElement[] => [
-    input,
-    ...Array.from(dialog.querySelectorAll<HTMLElement>(resultLinkSelector)),
-  ];
+  const activeIndex = (items: readonly object[]): number => {
+    const active = doc.activeElement;
+    return active instanceof Element ? items.indexOf(active) : -1;
+  };
+  const controls = (): HTMLElement[] => [...dialog.querySelectorAll<HTMLElement>(focusableSelector)];
+  const inputAndResults = (): HTMLElement[] => [input, ...dialog.querySelectorAll<HTMLElement>(resultLinkSelector)];
 
-  // restoreTarget is the control focus returns to when the dialog closes: the one that holds focus when the dialog opens,
+  // The `restoreTarget` helper is the control focus returns to when the dialog closes: the one that holds focus when the dialog opens,
   // or the header opener when the page itself holds focus.
   function restoreTarget(): HTMLElement | null {
-    const active = doc.activeElement as HTMLElement | null;
-    return active && active !== doc.body ? active : opener;
+    const active = doc.activeElement;
+    return active instanceof HTMLElement && active !== doc.body ? active : opener;
   }
 
-  // open shows the dialog and focuses its input. Only an opening from the closed state records where focus returns.
-  function open(restoreTo: HTMLElement | null): void {
+  // The `open` helper shows the dialog and focuses its input. Only an opening from the closed state records where focus returns.
+  function open(restoreTo: FocusTarget | null): void {
     if (!isOpen()) {
       lastOpener = restoreTo;
     }
@@ -121,7 +147,7 @@ export function initSearchDialog(doc: Document): () => void {
     input.focus();
   }
 
-  // close hides the dialog and returns focus to the control that opened it.
+  // The `close` helper hides the dialog and returns focus to the control that opened it.
   function close(): void {
     dialog.setAttribute("hidden", "");
     if (lastOpener) {
@@ -129,8 +155,14 @@ export function initSearchDialog(doc: Document): () => void {
     }
   }
 
-  function onKeydown(event: KeyboardEvent): void {
+  function onKeydown(
+    event: Readonly<Pick<KeyboardEvent, "ctrlKey" | "isComposing" | "key" | "metaKey" | "preventDefault" | "shiftKey">>,
+  ): void {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      // Another open dialog, such as the reset confirmation, keeps the shortcut quiet.
+      if (doc.querySelector("dialog[open]") !== null) {
+        return;
+      }
       event.preventDefault();
       open(restoreTarget());
       return;
@@ -142,7 +174,7 @@ export function initSearchDialog(doc: Document): () => void {
     if (!isOpen()) {
       return;
     }
-    if (event.key === "Enter" && !event.isComposing && activeElement() === input) {
+    if (event.key === "Enter" && !event.isComposing && doc.activeElement === input) {
       const first = enterTarget(results, input.value);
       if (first) {
         event.preventDefault();
@@ -152,7 +184,7 @@ export function initSearchDialog(doc: Document): () => void {
     }
     if (event.key === "Tab") {
       const items = controls();
-      const target = trapTarget(items.length, items.indexOf(activeElement()), event.shiftKey);
+      const target = trapTarget(items.length, activeIndex(items), event.shiftKey);
       if (target !== null) {
         event.preventDefault();
         focusItem(items, target);
@@ -160,7 +192,7 @@ export function initSearchDialog(doc: Document): () => void {
       return;
     }
     const sequence = inputAndResults();
-    const index = sequence.indexOf(activeElement());
+    const index = activeIndex(sequence);
     const next = arrowTarget(event.key, index, sequence.length);
     if (next === null || next === index) {
       return;
@@ -169,7 +201,7 @@ export function initSearchDialog(doc: Document): () => void {
     focusItem(sequence, next);
   }
 
-  function onClick(event: MouseEvent): void {
+  function onClick(event: { readonly target: unknown }): void {
     if (!(event.target instanceof Element)) {
       return;
     }
@@ -184,16 +216,17 @@ export function initSearchDialog(doc: Document): () => void {
   }
 
   // Focus that lands outside the open dialog is pulled back to its input, so the dialog keeps focus while it is open.
-  function onFocusIn(event: FocusEvent): void {
-    if (isOpen() && !dialog.contains(event.target as Node)) {
+  function onFocusIn(event: { readonly target: unknown }): void {
+    if (isOpen() && (!(event.target instanceof Node) || !dialog.contains(event.target))) {
       input.focus();
     }
   }
 
-  // htmx fires htmx:afterSwap on each swapped target; only the results container's swap updates the status region.
-  function onSwap(event: Event): void {
+  // The htmx library fires htmx:afterSwap on each swapped target; only the results container's swap updates the status region.
+  function onSwap(event: { readonly target: unknown }): void {
     if (event.target === results) {
-      status.textContent = statusText(results, messagesOf(status));
+      const messages = messagesOf(status);
+      status.textContent = messages ? statusText(results, messages) : "";
     }
   }
 

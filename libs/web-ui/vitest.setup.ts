@@ -1,24 +1,35 @@
 import { expect } from "vitest";
 
+// The stub observer does nothing: JSDOM has no layout geometry, and the stub keeps no observations or resources.
+const noopObserverMethod = (): void => {
+  /* JSDOM has no layout geometry to observe. */
+};
+
 // ResizeObserver polyfill required by cmdk and other components that use it in jsdom
 if (typeof ResizeObserver === "undefined") {
-  global.ResizeObserver = class ResizeObserver {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
+  globalThis.ResizeObserver = class ResizeObserver {
+    public observe = noopObserverMethod;
+    public unobserve = noopObserverMethod;
+    public disconnect = noopObserverMethod;
   };
 }
 
-// scrollIntoView polyfill required by cmdk in jsdom
-if (!Element.prototype.scrollIntoView) {
-  Element.prototype.scrollIntoView = () => {};
+// The scrollIntoView polyfill is required by cmdk in JSDOM.
+if (typeof globalThis.Element.prototype.scrollIntoView !== "function") {
+  globalThis.Element.prototype.scrollIntoView = () => {
+    /* JSDOM does not provide layout scrolling. */
+  };
 }
 
 // Manually register vitest-axe's toHaveNoViolations matcher
 // because vitest-axe@0.1.0 targets Vi.Assertion (deprecated in vitest 3.x)
 expect.extend({
-  toHaveNoViolations(received: { violations: Array<{ id: string; description: string; nodes: unknown[] }> }) {
-    const violations = received.violations;
+  toHaveNoViolations(
+    received: Readonly<{
+      violations: readonly Readonly<{ id: string; description: string; nodes: readonly unknown[] }>[];
+    }>,
+  ) {
+    const { violations } = received;
     const pass = violations.length === 0;
     return {
       pass,

@@ -3,15 +3,18 @@
 // Every probe must name the IPv4 loopback address.
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import path from "node:path";
 import test from "node:test";
 
-const ROOT = resolve(import.meta.dirname, "..");
+const ROOT = path.resolve(import.meta.dirname, "..");
 const CONTAINER_FILES = ["infra/dev/organiclever-www/docker-compose.yml", "apps/organiclever-www/Dockerfile"];
-const URL_PATTERN = /https?:\/\/[^\s"']+/g;
+const URL_PATTERN = /https?:\/\/[^\s"']+/gu;
 
+/** @param {string} relativePath
+ * @returns {string[]}
+ */
 function probeUrlsIn(relativePath) {
-  return readFileSync(resolve(ROOT, relativePath), "utf8")
+  return readFileSync(path.resolve(ROOT, relativePath), "utf8")
     .split("\n")
     .filter((line) => line.includes("wget"))
     .flatMap((line) => line.match(URL_PATTERN) ?? []);
@@ -29,7 +32,9 @@ test("no healthcheck probe in a container file names localhost", () => {
 test("each container file probes the IPv4 loopback 127.0.0.1", () => {
   const offenders = CONTAINER_FILES.flatMap((file) => {
     const probes = probeUrlsIn(file);
-    if (probes.length === 0) return [`${file}: no healthcheck probe found`];
+    if (probes.length === 0) {
+      return [`${file}: no healthcheck probe found`];
+    }
     return probes.filter((url) => !url.startsWith("http://127.0.0.1:")).map((url) => `${file}: ${url}`);
   });
   assert.deepEqual(offenders, []);

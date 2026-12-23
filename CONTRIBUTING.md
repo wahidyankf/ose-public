@@ -44,33 +44,17 @@ the project or preparing a fork, please:
 
 ### Prerequisites
 
-Install both toolchains before you bootstrap:
-
-- **Volta**, which selects the Node.js and npm versions pinned in `package.json` — so you do not
-  install either separately. Read the versions from that file rather than from a list here, so the
-  two can never drift apart.
-- **Rust and Cargo**. The repository's tool checker is a Rust command-line application that
-  `npm install` runs as a postinstall step. That step discards the checker's exit code, so without
-  Cargo the check runs, prints `cargo: command not found`, and fails — while `npm install` still
-  reports success and your toolchain goes unverified. The Git hooks are not so forgiving: they build
-  the same binary and keep its exit code, so your first `git commit` stops outright. Install Rust
-  with rustup as described in
-  [Set up your development environment](./docs/how-to/setup-development-environment.md).
-
-#### Installing Volta
+Install mise 2026.12.6 from its official release and verify the published checksum. The committed
+`.mise.toml` selects Node.js and pnpm. The repository uses pinned HIPPO and RHINO releases for
+resource admission and toolchain checks. Other runtimes are required for the projects that use them.
+Follow [Set up your development environment](./docs/how-to/setup-development-environment.md) for
+platform-specific installation instructions.
 
 macOS and Ubuntu Linux are the supported platforms. The Linux steps may work in WSL2 (Windows
 Subsystem for Linux 2), but WSL2 is neither supported nor verified by this project. Native Windows
 is not supported.
 
-If you don't have Volta installed, run:
-
-```bash
-curl https://get.volta.sh | bash
-```
-
-Restart your terminal afterwards — the installer edits your shell profile, and the shell you ran it
-from has not read the change yet.
+Activate mise in your shell before bootstrapping the repository.
 
 ### Installation Steps
 
@@ -79,12 +63,14 @@ from has not read the change yet.
    ```bash
    git clone https://github.com/wahidyankf/ose-public.git
    cd ose-public
+   mise trust
+   mise install node pnpm
    ```
 
 2. **Install dependencies**:
 
    ```bash
-   npm install
+   pnpm install --frozen-lockfile
    ```
 
    This installs the dependency tree, runs the toolchain checker, and sets up the Git hooks. Expect
@@ -93,31 +79,23 @@ from has not read the change yet.
 3. **Verify installation**:
 
    ```bash
-   npm run graph
+   pnpm run graph
    ```
 
    This should open the Nx dependency graph in your browser, confirming that the setup is working.
 
 ### Common Setup Issues
 
-**Issue**: your shell cannot find `volta`
-**Solution**: Make sure Volta is installed and your terminal is restarted.
+**Issue**: your shell cannot find `mise` or reports a different Node.js version.
 
-**Issue**: Wrong Node.js version
-**Solution**: Run `volta install node@$(node -p "require('./package.json').volta.node")` so Volta
-installs the version this checkout pins, rather than a version copied from these instructions.
+Install the pinned mise release, activate it in your shell, review and trust `.mise.toml`,
+then run `mise install node pnpm`. Verify with `mise exec -- node --version` and
+`mise exec -- pnpm --version`.
 
-**Issue**: `npm install` prints `cargo: command not found` but reports success
-**Solution**: Install Rust. The postinstall step runs the Rust-built tool checker but discards its
-exit code, so a missing Cargo does not stop the install — it prints that one line and continues,
-and your toolchain goes unchecked. It stops being ignorable at your first `npm run doctor`, and at
-your first `git commit` or `git push`, because the hooks build the same binary and keep its exit
-code. Follow
-[Set up your development environment](./docs/how-to/setup-development-environment.md), reopen the
-terminal, then rerun `npm install`.
+**Issue**: the frozen dependency install fails.
 
-**Issue**: `npm install` fails outright
-**Solution**: Clear npm cache with `npm cache clean --force` and try again.
+Read the first reported error and verify that the committed manifest and lockfile agree.
+Run `pnpm run doctor` to check the environment.
 
 ## Project Structure
 
@@ -190,17 +168,17 @@ that fit your project.
 3. **Run the fast quality gate for affected projects**:
 
    ```bash
-   npm exec nx -- affected -t test:quick
+   pnpm exec nx affected -t test:quick
    ```
 
    Every affected project should report success. When one fails, Nx names the project and the
-   target it failed on — rerun that one alone with `npm exec nx -- run <project>:test:quick` to see
+   target it failed on — rerun that one alone with `pnpm exec nx run <project>:test:quick` to see
    the full output without the other projects' noise.
 
 4. **Run affected build**:
 
    ```bash
-   npm exec nx -- affected -t build
+   pnpm exec nx affected -t build
    ```
 
    Each affected project should build without error, and Nx prints a cached-or-rebuilt line for
@@ -211,13 +189,12 @@ that fit your project.
 5. **Format code** (automatic on commit):
 
    ```bash
-   npx prettier --write .
+   pnpm run format
+   pnpm run format:check
    ```
 
-   This rewrites files in place and prints a line for every file it reads — a file it left alone is
-   tagged `(unchanged)`, and a file it reformatted is not. So a run with no untagged lines means
-   nothing needed reformatting. The pre-commit hook runs the same formatter over your staged files,
-   so skipping this step costs you nothing but a surprise at commit time.
+   The checked-in wrapper invokes pinned Oxfmt over supported files. The pre-commit gate formats
+   staged files and preserves native formatters for other languages.
 
 6. **Run compute under HIPPO admission**:
 
@@ -267,7 +244,7 @@ refactor(utils): simplify date formatting logic
 - Type and description are required
 - Scope is optional but recommended
 
-No hook or CI step checks this format; reviewers do. `commitlint.config.js` lets you check a message
+No hook or CI step checks this format; reviewers do. the `commitlint` key in `package.json` lets you check a message
 on demand, and its header limit is 100 characters, not 50. Treat 50 as the target you write to and
 100 as the hard ceiling. For complete details, see [Commit Message Convention](./repo-governance/development/workflow/commit-messages.md).
 
@@ -295,7 +272,7 @@ git commit -m "feat: add agent, update docs, fix dates"  # Too many changes in o
 
 ### Code Style
 
-- **Prettier**: Code formatting is automatic (runs on commit via Husky)
+- **Oxfmt**: Code formatting is automatic (runs on commit via Husky)
 - **TypeScript**: Use strict mode, avoid `any` types without justification
 - **Naming**: name a thing for what it does, not for what it is — `resolvePort`, not `portUtil`
 - **Comments**: Explain "why", not "what" (code should be self-documenting)
@@ -313,19 +290,19 @@ git commit -m "feat: add agent, update docs, fix dates"  # Too many changes in o
 **Fast quality gate for affected projects** (recommended before pushing; the PR quality gate runs it):
 
 ```bash
-npm exec nx -- affected -t test:quick
+pnpm exec nx affected -t test:quick
 ```
 
 **Specific project quality gate**:
 
 ```bash
-npm exec nx -- run [project-name]:test:quick
+pnpm exec nx run [project-name]:test:quick
 ```
 
 **Isolated unit tests for a specific project**:
 
 ```bash
-npm exec nx -- run [project-name]:test:unit
+pnpm exec nx run [project-name]:test:unit
 ```
 
 **See**: [Nx Target Standards](./repo-governance/development/infra/nx-targets.md) for canonical target names, test composition rules, and the full execution model.
@@ -431,31 +408,31 @@ For urgent matters, contact: <wahidyankf@gmail.com>
 
 ```bash
 # Install dependencies
-npm install
+pnpm install --frozen-lockfile
 
 # Build all projects
-npm run build
+pnpm run build
 
 # Build affected projects
-npm exec nx -- affected -t build
+pnpm exec nx affected -t build
 
 # Run fast quality gate for affected projects (PR gate standard)
-npm exec nx -- affected -t test:quick
+pnpm exec nx affected -t test:quick
 
 # Run unit tests for a specific project
-npm exec nx -- run [project-name]:test:unit
+pnpm exec nx run [project-name]:test:unit
 
 # Lint all projects
-npm run lint
+pnpm run lint
 
 # View dependency graph
-npm run graph
+pnpm run graph
 
 # Build specific project
-npm exec nx -- build [project-name]
+pnpm exec nx build [project-name]
 
 # Start development server for an app
-npm exec nx -- dev [app-name]
+pnpm exec nx dev [app-name]
 ```
 
 **See**: [Nx Target Standards](./repo-governance/development/infra/nx-targets.md) for all canonical target names.

@@ -105,8 +105,8 @@ and turns a single model call into a system that reasons, acts, observes, and it
 - **Loop control** — OpenAI Agents SDK: "If we exceed the `max_turns` passed, we raise a `MaxTurnsExceeded`
   exception." LangGraph: exceeding steps raises `GraphRecursionError`; override via `recursion_limit`
   (default **25** — `[Web-cited: LangGraph GRAPH_RECURSION_LIMIT — "Recursion limit of 25 reached without
-hitting a stop condition"; recursion_limit defaults to 25 —
-https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT ; accessed 2026-07-22]`).
+  hitting a stop condition"; recursion_limit defaults to 25 —
+  https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT ; accessed 2026-07-22]`).
   Anthropic server-tool
   iteration limit returns `stop_reason: "pause_turn"`. Sources: [OpenAI — Running agents](https://openai.github.io/openai-agents-python/running_agents/), [LangGraph — recursion limit](https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT) (fetched, verbatim).
 - **Evaluation** — LangSmith trajectory evaluation examines "the exact sequence of messages, including tool

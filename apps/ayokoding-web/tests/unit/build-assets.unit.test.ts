@@ -1,63 +1,78 @@
-import { spawnSync } from "node:child_process";
-import {
-  chmodSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { spawn } from "node:child_process";
+import { constants, promises } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import path from "node:path";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 // Offline contract test for scripts/build-assets.sh, the one release-build recipe for ayokoding-web. Each run goes
 // against a scratch tree with a stub esbuild that records its arguments and writes its --outfile, so no real bundle is
 // built and the checkout is never written.
-const appDir = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const scriptPath = join(appDir, "scripts", "build-assets.sh");
-const serverPath = join(appDir, "internal", "adapters", "in", "web", "server.go");
-const embedPath = join(appDir, "internal", "adapters", "out", "shareddata", "embed.go");
-const projectPath = join(appDir, "project.json");
+const appDir = path.resolve(import.meta.dirname, "..", "..");
+const scriptPath = path.join(appDir, "scripts", "build-assets.sh");
+const serverPath = path.join(appDir, "internal", "adapters", "in", "web", "server.go");
+const embedPath = path.join(appDir, "internal", "adapters", "out", "shareddata", "embed.go");
+const projectPath = path.join(appDir, "project.json");
 
 const distPrefix = "assets/dist/";
+const EXECUTABLE_MODE = 0o755;
+const SH = "$";
+const EXPECTED_FAILED_BUILD_INVOCATIONS = 2;
 
 // The go:embed directive in server.go that names the bundled browser scripts.
-function embeddedDistFiles(): string[] {
-  const directive = readFileSync(serverPath, "utf8")
-    .split("\n")
-    .find((line) => line.startsWith("//go:embed ") && line.includes(distPrefix));
+async function embeddedDistFiles(): Promise<string[]> {
+  const server = await promises.readFile(serverPath, "utf8");
+  const directive = server.split("\n").find((line) => line.startsWith("//go:embed ") && line.includes(distPrefix));
   if (directive === undefined) {
     throw new Error("server.go has no go:embed directive for assets/dist");
   }
   return directive
-    .split(/\s+/)
+    .split(/\s+/u)
     .filter((token) => token.startsWith(distPrefix))
     .map((token) => token.slice(distPrefix.length));
 }
 
 // The shared datasets embed.go reads by name.
-function embeddedDatasets(): string[] {
-  const names = [...readFileSync(embedPath, "utf8").matchAll(/"data\/([^"]+\.json)"/g)].map((match) => match[1]);
-  return [...new Set(names)].sort();
+async function embeddedDatasets(): Promise<string[]> {
+  const embed = await promises.readFile(embedPath, "utf8");
+  const names = [...embed.matchAll(/"data\/(?<dataset>[^"]+\.json)"/gu)].map((match: readonly string[]) => {
+    const [, dataset] = match;
+    if (dataset === undefined) {
+      throw new TypeError("embedded dataset capture is missing");
+    }
+    return dataset;
+  });
+  return [...new Set(names)].toSorted();
+}
+
+interface ScriptResult {
+  readonly status: number | null;
+  readonly signal: NodeJS.Signals | null;
+  readonly stdout?: string;
+  readonly stderr?: string;
+  readonly error?: Readonly<NodeJS.ErrnoException>;
+}
+
+async function pathExists(file: string): Promise<boolean> {
+  try {
+    await promises.access(file);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 const stubLines = [
   "#!/usr/bin/env bash",
   "# Stub esbuild: records its arguments, writes the --outfile, and fails on the entry named by STUB_FAIL_ON.",
   "set -eu",
-  'printf \'%s\\n\' "$*" >>"$STUB_LOG"',
+  String.raw`printf '%s\n' "$*" >>"$STUB_LOG"`,
   "outfile=",
   'for arg in "$@"; do',
-  '  case "$arg" in --outfile=*) outfile=${arg#--outfile=} ;; esac',
+  `  case "$arg" in --outfile=*) outfile=${SH}{arg#--outfile=} ;; esac`,
   "done",
   'mkdir -p -- "$(dirname -- "$outfile")"',
-  "printf '/* stub */\\n' >\"$outfile\"",
-  'if [ -n "${STUB_FAIL_ON:-}" ] && [ "$1" = "$STUB_FAIL_ON" ]; then',
+  String.raw`printf '/* stub */\n' >"$outfile"`,
+  `if [ -n "${SH}{STUB_FAIL_ON:-}" ] && [ "$1" = "$STUB_FAIL_ON" ]; then`,
   "  exit 7",
   "fi",
 ];
@@ -68,116 +83,235 @@ describe("build-assets.sh release recipe", () => {
   let stub: string;
   let log: string;
 
-  beforeEach(() => {
-    scratch = mkdtempSync(join(tmpdir(), "build-assets-"));
-    appRoot = join(scratch, "apps", "ayokoding-web");
-    mkdirSync(join(appRoot, "scripts"), { recursive: true });
-    writeFileSync(join(appRoot, "scripts", "build-assets.sh"), readFileSync(scriptPath));
-    chmodSync(join(appRoot, "scripts", "build-assets.sh"), 0o755);
+  beforeEach(async () => {
+    scratch = await promises.mkdtemp(path.join(tmpdir(), "build-assets-"));
+    appRoot = path.join(scratch, "apps", "ayokoding-web");
+    await promises.mkdir(path.join(appRoot, "scripts"), { recursive: true });
+    const script = path.join(appRoot, "scripts", "build-assets.sh");
+    await promises.copyFile(scriptPath, script);
+    await promises.chmod(script, EXECUTABLE_MODE);
 
-    const dataDir = join(scratch, "libs", "ayokoding-data", "data");
-    mkdirSync(dataDir, { recursive: true });
-    for (const name of embeddedDatasets()) {
-      writeFileSync(join(dataDir, name), `{"fixture":"${name}"}\n`);
+    const dataDir = path.join(scratch, "libs", "ayokoding-data", "data");
+    await promises.mkdir(dataDir, { recursive: true });
+    const datasets = await embeddedDatasets();
+    const writes = datasets.map(async (name) =>
+      promises.writeFile(path.join(dataDir, name), `{"fixture":"${name}"}\n`),
+    );
+    try {
+      await Promise.all(writes);
+    } finally {
+      // All writes must stop before the test can clean up the owned fixture directory.
+      await Promise.allSettled(writes);
     }
 
-    stub = join(scratch, "stub-esbuild");
-    writeFileSync(stub, stubLines.join("\n") + "\n");
-    chmodSync(stub, 0o755);
-    log = join(scratch, "esbuild.log");
+    stub = path.join(scratch, "stub-esbuild");
+    await promises.writeFile(stub, `${stubLines.join("\n")}\n`);
+    await promises.chmod(stub, EXECUTABLE_MODE);
+    log = path.join(scratch, "esbuild.log");
   });
 
-  afterEach(() => {
-    rmSync(scratch, { recursive: true, force: true });
+  afterEach(async () => {
+    await promises.rm(scratch, { recursive: true, force: true });
   });
 
-  function runScript(env: Record<string, string> = {}, args: string[] = []) {
-    return spawnSync("bash", [join(appRoot, "scripts", "build-assets.sh"), ...args], {
-      // Started from the scratch root, not the app directory: the script must not depend on its caller's directory.
-      cwd: scratch,
-      env: { ...process.env, ESBUILD_BIN: stub, STUB_LOG: log, ...env },
-      encoding: "utf8",
+  async function runScript(
+    env: Readonly<Record<string, string>> = {},
+    args: readonly string[] = [],
+  ): Promise<ScriptResult> {
+    return new Promise((resolve) => {
+      // The env command adds the test variables to the inherited environment, so this file never reads process.env.
+      const overrides = { ESBUILD_BIN: stub, STUB_LOG: log, ...env };
+      const child = spawn(
+        "env",
+        [
+          ...Object.entries(overrides).map(([key, value]: readonly [string, string]) => `${key}=${value}`),
+          "bash",
+          path.join(appRoot, "scripts", "build-assets.sh"),
+          ...args,
+        ],
+        {
+          // Started from the scratch root, not the app directory: the script must not depend on its caller's directory.
+          cwd: scratch,
+          stdio: ["ignore", "pipe", "pipe"],
+        },
+      );
+      let stdout = "";
+      let stderr = "";
+      let failure: Readonly<NodeJS.ErrnoException> | undefined;
+      child.stdout.setEncoding("utf8");
+      child.stderr.setEncoding("utf8");
+      child.stdout.on("data", (chunk: string) => {
+        stdout += chunk;
+      });
+      child.stderr.on("data", (chunk: string) => {
+        stderr += chunk;
+      });
+      child.once("error", (error: Readonly<Error>) => {
+        failure = error;
+      });
+      child.once("close", (status, signal) => {
+        resolve(
+          failure === undefined ? { status, signal, stdout, stderr } : { status: null, signal: null, error: failure },
+        );
+      });
     });
   }
 
-  function calls(): string[] {
-    return existsSync(log) ? readFileSync(log, "utf8").trimEnd().split("\n") : [];
+  async function calls(): Promise<string[]> {
+    if (!(await pathExists(log))) {
+      return [];
+    }
+    const contents = await promises.readFile(log, "utf8");
+    return contents.trimEnd().split("\n");
   }
 
-  it("is committed as an executable script", () => {
-    expect(statSync(scriptPath).mode & 0o111).not.toBe(0);
+  it("is committed as an executable script", async () => {
+    await expect(promises.access(scriptPath, constants.X_OK)).resolves.toBeUndefined();
   });
 
-  it("bundles each embedded browser script as an IIFE into the embedded dist directory", () => {
-    const result = runScript();
+  it("bundles each embedded browser script as an IIFE into the embedded dist directory", async () => {
+    const result = await runScript();
     expect(result.status, result.stderr).toBe(0);
 
-    const embedded = embeddedDistFiles();
+    const embedded = await embeddedDistFiles();
     expect(embedded.length).toBeGreaterThan(0);
 
-    const lines = calls();
+    const lines = await calls();
     expect(lines).toHaveLength(embedded.length);
-    for (const line of lines) {
+    const entries = await Promise.all(
+      lines.map(async (line) => {
+        const [entry = ""] = line.split(" ");
+        return { line, entry, present: await pathExists(path.join(appDir, entry)) };
+      }),
+    );
+    for (const { line, entry, present } of entries) {
       expect(line).toContain("--bundle");
       expect(line).toContain("--minify");
       expect(line).toContain("--format=iife");
-      const entry = line.split(" ")[0];
-      expect(existsSync(join(appDir, entry)), entry).toBe(true);
+      expect(present, entry).toBe(true);
     }
 
     const outNames = lines.map((line) => {
-      const match = line.match(/--outfile=internal\/adapters\/in\/web\/assets\/dist\/(\S+)/);
-      return match ? match[1] : "";
+      const match = /--outfile=internal\/adapters\/in\/web\/assets\/dist\/(?<output>\S+)/u.exec(line);
+      return match?.[1] ?? "";
     });
-    expect([...outNames].sort()).toEqual([...embedded].sort());
+    expect(outNames.toSorted()).toEqual(embedded.toSorted());
 
-    const distDir = join(appRoot, "internal", "adapters", "in", "web", "assets", "dist");
-    for (const name of embedded) {
-      expect(existsSync(join(distDir, name)), name).toBe(true);
+    const distDir = path.join(appRoot, "internal", "adapters", "in", "web", "assets", "dist");
+    const outputs = await Promise.all(
+      embedded.map(async (name) => ({
+        name,
+        present: await pathExists(path.join(distDir, name)),
+      })),
+    );
+    for (const { name, present } of outputs) {
+      expect(present, name).toBe(true);
+    }
+  });
+  it("copies the shared datasets to the directory embed.go reads, and nothing else", async () => {
+    const result = await runScript();
+    expect(result.status, result.stderr).toBe(0);
+    const dataDir = path.join(appRoot, "internal", "adapters", "out", "shareddata", "data");
+    const datasets = await embeddedDatasets();
+    const copiedNames = await promises.readdir(dataDir);
+    expect(copiedNames.toSorted()).toEqual(datasets);
+    const copies = await Promise.all(
+      datasets.map(async (name) => ({
+        name,
+        contents: await promises.readFile(path.join(dataDir, name), "utf8"),
+      })),
+    );
+    for (const { name, contents } of copies) {
+      expect(contents).toBe(`{"fixture":"${name}"}\n`);
     }
   });
 
-  it("copies the shared datasets to the directory embed.go reads, and nothing else", () => {
-    const result = runScript();
+  it("prints one summary line on stderr", async () => {
+    const result = await runScript();
     expect(result.status, result.stderr).toBe(0);
-
-    const dataDir = join(appRoot, "internal", "adapters", "out", "shareddata", "data");
-    expect(readdirSync(dataDir).sort()).toEqual(embeddedDatasets());
-    for (const name of embeddedDatasets()) {
-      expect(readFileSync(join(dataDir, name), "utf8")).toBe(`{"fixture":"${name}"}\n`);
-    }
+    expect(result.stderr?.trim().split("\n")).toHaveLength(1);
   });
 
-  it("prints one summary line on stderr", () => {
-    const result = runScript();
-    expect(result.status, result.stderr).toBe(0);
-    expect(result.stderr.trim().split("\n")).toHaveLength(1);
-  });
-
-  it("stops at the first failing esbuild with a non-zero status", () => {
-    const result = runScript({ STUB_FAIL_ON: "assets/js/copy.ts" });
+  it("stops at the first failing esbuild with a non-zero status", async () => {
+    const result = await runScript({ STUB_FAIL_ON: "assets/js/copy.ts" });
     expect(result.status).not.toBe(0);
 
-    const lines = calls();
-    expect(lines).toHaveLength(2);
-    expect(lines[1].split(" ")[0]).toBe("assets/js/copy.ts");
+    const lines = await calls();
+    expect(lines).toHaveLength(EXPECTED_FAILED_BUILD_INVOCATIONS);
+    expect(lines[1]?.split(" ")[0]).toBe("assets/js/copy.ts");
   });
 
-  it("fails before any build when ESBUILD_BIN is not executable", () => {
-    const result = runScript({ ESBUILD_BIN: join(scratch, "no-such-esbuild") });
+  it("fails before any build when ESBUILD_BIN is not executable", async () => {
+    const result = await runScript({ ESBUILD_BIN: path.join(scratch, "no-such-esbuild") });
     expect(result.status).not.toBe(0);
-    expect(calls()).toHaveLength(0);
+    expect(await calls()).toHaveLength(0);
   });
 
-  it("rejects arguments and builds nothing", () => {
-    const result = runScript({}, ["extra"]);
+  it("rejects arguments and builds nothing", async () => {
+    const result = await runScript({}, ["extra"]);
     expect(result.status).not.toBe(0);
-    expect(calls()).toHaveLength(0);
+    expect(await calls()).toHaveLength(0);
   });
 });
 
+interface BuildAssetsTarget {
+  readonly executor: string;
+  readonly options: { readonly command: string; readonly cwd: string };
+  readonly cache: boolean;
+  readonly outputs: readonly string[];
+  readonly inputs: readonly string[];
+}
+
+function jsonField(value: unknown, key: string): unknown {
+  if (typeof value !== "object" || value === null || !(key in value)) {
+    throw new TypeError(`missing project field: ${key}`);
+  }
+  const field: unknown = Reflect.get(value, key);
+  return field;
+}
+
+function stringField(value: unknown, key: string): string {
+  const field = jsonField(value, key);
+  if (typeof field !== "string") {
+    throw new TypeError(`project field is not a string: ${key}`);
+  }
+  return field;
+}
+
+function isStringList(value: unknown): value is readonly string[] {
+  return Array.isArray(value) && value.every((item: unknown) => typeof item === "string");
+}
+
+function listField(value: unknown, key: string): readonly string[] {
+  const field = jsonField(value, key);
+  if (!isStringList(field)) {
+    throw new TypeError(`project field is not a string list: ${key}`);
+  }
+  return field;
+}
+
+async function readBuildAssetsTarget(): Promise<BuildAssetsTarget> {
+  const project: unknown = JSON.parse(await promises.readFile(projectPath, "utf8"));
+  const target = jsonField(jsonField(project, "targets"), "build:assets");
+  const options = jsonField(target, "options");
+  const cache = jsonField(target, "cache");
+  if (typeof cache !== "boolean") {
+    throw new TypeError("project target cache is not a boolean");
+  }
+  return {
+    executor: stringField(target, "executor"),
+    options: { command: stringField(options, "command"), cwd: stringField(options, "cwd") },
+    cache,
+    outputs: listField(target, "outputs"),
+    inputs: listField(target, "inputs"),
+  };
+}
+
 describe("project.json build:assets target", () => {
-  const target = JSON.parse(readFileSync(projectPath, "utf8")).targets["build:assets"];
+  let target: BuildAssetsTarget;
+  beforeAll(async () => {
+    target = await readBuildAssetsTarget();
+  });
 
   it("runs the shared script from the app directory", () => {
     expect(target.executor).toBe("nx:run-commands");
@@ -193,6 +327,6 @@ describe("project.json build:assets target", () => {
   });
 
   it("no longer carries the inline esbuild chain or the inline data copy", () => {
-    expect(target.options.command).not.toMatch(/esbuild|--outfile|libs\/ayokoding-data/);
+    expect(target.options.command).not.toMatch(/esbuild|--outfile|libs\/ayokoding-data/u);
   });
 });

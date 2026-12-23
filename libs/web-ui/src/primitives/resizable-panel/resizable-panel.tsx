@@ -1,15 +1,23 @@
 "use client";
-
-import * as React from "react";
-
-import { cn } from "../../utils/cn";
+import { useDragWidthRef, useResolvedViewportPx } from "./use-panel-state";
+import type { ComponentProps, JSX, ReactNode } from "react";
+import { cn } from "#ui/utils/cn";
 import { clampWidth, DEFAULT_WIDTH, MIN_PCT, MAX_PCT } from "./width-model";
 import { useResizableWidth } from "./use-resizable-width";
+import { ResizableHandle } from "./resizable-handle";
+
+const PERCENT_SCALE = 100;
 
 /**
  * Applies a pixel delta (from a pointer drag or a keyboard step) to a base width, clamping the
  * result into the `[minPct, maxPct]` band of the viewport. Shared by both the drag and keyboard
  * width-update paths so clamping logic never lives in more than one place.
+ * @param {number} baseWidth - The panel's width in pixels before the change.
+ * @param {number} deltaPx - Signed width change in pixels.
+ * @param {number} viewportPx - The viewport width used to compute the allowed limits.
+ * @param {number} minPct - Minimum panel width as a percentage of the viewport.
+ * @param {number} maxPct - Maximum panel width as a percentage of the viewport.
+ * @returns {number} The adjusted width in pixels, clamped to the permitted range.
  */
 function applyWidth(baseWidth: number, deltaPx: number, viewportPx: number, minPct: number, maxPct: number): number {
   return clampWidth(baseWidth + deltaPx, viewportPx, minPct, maxPct);
@@ -18,32 +26,26 @@ function applyWidth(baseWidth: number, deltaPx: number, viewportPx: number, minP
 /** Default pixel step applied per ArrowLeft/ArrowRight keypress on the handle. */
 const KEYBOARD_STEP = 10;
 
-/** Maps each supported resize key to the sign of the step it applies (-1 shrinks, +1 grows). */
-const KEY_DELTA_SIGN: Record<string, 1 | -1> = {
-  ArrowRight: 1,
-  ArrowLeft: -1,
-};
-
-interface ResizablePanelProps extends Omit<React.ComponentProps<"div">, "children"> {
+type ResizablePanelProps = ComponentProps<"div"> & {
   /** `localStorage` key under which the width is persisted (see `useResizableWidth`). */
-  storageKey: string;
+  readonly storageKey: string;
   /** Width to use when no persisted value exists. Defaults to `DEFAULT_WIDTH`. */
-  defaultWidth?: number;
+  readonly defaultWidth?: number;
   /** Lower band bound, as a percentage of the viewport. Defaults to `MIN_PCT`. */
-  minPct?: number;
+  readonly minPct?: number;
   /** Upper band bound, as a percentage of the viewport. Defaults to `MAX_PCT`. */
-  maxPct?: number;
+  readonly maxPct?: number;
   /** Viewport width in pixels, used to compute the min/max band. Defaults to `window.innerWidth`. */
-  viewportPx?: number;
+  readonly viewportPx?: number;
   /** Pixel step applied per ArrowLeft/ArrowRight keypress on the handle. Defaults to `KEYBOARD_STEP`. */
-  keyboardStep?: number;
+  readonly keyboardStep?: number;
   /**
    * Accessible name for the handle (`aria-label`). Web-ui primitives are locale-agnostic, so
    * consuming apps must supply a localized string; defaults to the English "Resize panel".
    */
-  handleAriaLabel?: string;
-  children: React.ReactNode;
-}
+  readonly handleAriaLabel?: string;
+  readonly children: ReactNode;
+};
 
 function ResizablePanel({
   storageKey,
@@ -56,7 +58,7 @@ function ResizablePanel({
   className,
   children,
   ...props
-}: ResizablePanelProps) {
+}: ResizablePanelProps): JSX.Element {
   const { width, updateWidth, commitWidth } = useResizableWidth({
     storageKey,
     defaultWidth,
@@ -65,16 +67,12 @@ function ResizablePanel({
     viewportPx,
   });
   // Starts at `viewportPx ?? 0` (never reads `window` during render) so the initial client
-  // render matches the server-rendered HTML exactly; the effect below corrects it to the real
-  // viewport width right after mount, avoiding a React hydration-mismatch warning.
-  const [resolvedViewportPx, setResolvedViewportPx] = React.useState(() => viewportPx ?? 0);
+  // render matches the server-rendered HTML exactly. The real viewport width is read from an external
+  // store with `useSyncExternalStore` after hydration, so no effect corrects it.
+  const resolvedViewportPx = useResolvedViewportPx(viewportPx);
 
-  React.useEffect(() => {
-    setResolvedViewportPx(viewportPx ?? window.innerWidth);
-  }, [viewportPx]);
-
-  const minPx = (minPct / 100) * resolvedViewportPx;
-  const maxPx = (maxPct / 100) * resolvedViewportPx;
+  const minPx = (minPct / PERCENT_SCALE) * resolvedViewportPx;
+  const maxPx = (maxPct / PERCENT_SCALE) * resolvedViewportPx;
 
   // Tracks the width reached mid-drag so `handleDragEnd` can commit exactly that value once, at
   // `pointerup`. `handleDragDelta` is bound once at `pointerdown` time (see `ResizableHandle`'s
@@ -84,12 +82,12 @@ function ResizablePanel({
   // but it means `handleDragEnd` cannot read the final width off a `width` closure without going
   // stale. A `ref` is a stable, mutable identity across renders, so writes from the (also stale,
   // but referencing the same ref object) `handleDragDelta` closure are visible to `handleDragEnd`.
-  const dragWidthRef = React.useRef<number | null>(null);
+  const dragWidthRef = useDragWidthRef();
 
   // Called on every pointermove of an in-progress drag: updates the live/visual width only. Does
   // NOT persist to localStorage -- see tech-docs.md's "Resize sequence (drag)" sequence diagram,
   // which gates the `localStorage.setItem` write to the separate, once-per-drag `onResizeEnd`.
-  const handleDragDelta = (deltaPx: number) => {
+  const handleDragDelta = (deltaPx: number): void => {
     const nextWidth = applyWidth(width, deltaPx, resolvedViewportPx, minPct, maxPct);
     dragWidthRef.current = nextWidth;
     updateWidth(nextWidth);
@@ -97,7 +95,7 @@ function ResizablePanel({
 
   // Called once, on pointerup: persists the width the drag settled on. The single commit point
   // for a drag, matching the plan's documented onResizeEnd.
-  const handleDragEnd = () => {
+  const handleDragEnd = (): void => {
     if (dragWidthRef.current !== null) {
       commitWidth(dragWidthRef.current);
       dragWidthRef.current = null;
@@ -107,15 +105,15 @@ function ResizablePanel({
   // Keyboard Arrow-key steps are discrete, single-commit interactions (one keypress = one step),
   // unlike a drag's continuous pointermove stream -- committing (and persisting) immediately here
   // is correct and unaffected by the drag-persist-throttling concern above.
-  const handleKeyDelta = (deltaPx: number) => {
+  const handleKeyDelta = (deltaPx: number): void => {
     commitWidth(applyWidth(width, deltaPx, resolvedViewportPx, minPct, maxPct));
   };
 
-  const handleAbsolute = (px: number) => {
+  const handleAbsolute = (px: number): void => {
     commitWidth(clampWidth(px, resolvedViewportPx, minPct, maxPct));
   };
 
-  const handleReset = () => {
+  const handleReset = (): void => {
     commitWidth(clampWidth(defaultWidth, resolvedViewportPx, minPct, maxPct));
   };
 
@@ -145,104 +143,6 @@ function ResizablePanel({
   );
 }
 
-interface ResizableHandleProps extends Omit<React.ComponentProps<"div">, "onPointerDown"> {
-  /** The panel's current width, in pixels — exposed to assistive tech via `aria-valuenow`. */
-  width: number;
-  /** The band's lower bound in pixels — exposed via `aria-valuemin`. */
-  minPx: number;
-  /** The band's upper bound in pixels — exposed via `aria-valuemax`. */
-  maxPx: number;
-  /** Pixel step applied per ArrowLeft/ArrowRight keypress. */
-  keyboardStep: number;
-  /** Called on every `pointermove` of an in-progress drag — live visual update, no persist. */
-  onDragDelta: (deltaPx: number) => void;
-  /** Called once, on `pointerup` — the single commit/persist point for a drag. */
-  onDragEnd: () => void;
-  /** Called on a keyboard Arrow-key step — a discrete, single-shot commit/persist. */
-  onKeyDelta: (deltaPx: number) => void;
-  /** Jumps directly to an absolute pixel width (clamped), used by the Home/End keys. */
-  onAbsolute: (px: number) => void;
-  /** Resets the panel back to its default width, used by a double-click on the handle. */
-  onReset: () => void;
-}
+export { ResizablePanel };
 
-function ResizableHandle({
-  width,
-  minPx,
-  maxPx,
-  keyboardStep,
-  onDragDelta,
-  onDragEnd,
-  onKeyDelta,
-  onAbsolute,
-  onReset,
-  className,
-  "aria-label": ariaLabel = "Resize panel",
-  ...props
-}: ResizableHandleProps) {
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    const startX = event.clientX;
-
-    const handlePointerMove = (moveEvent: PointerEvent) => {
-      onDragDelta(moveEvent.clientX - startX);
-    };
-
-    const handlePointerUp = () => {
-      onDragEnd();
-      document.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerup", handlePointerUp);
-    };
-
-    document.addEventListener("pointermove", handlePointerMove);
-    document.addEventListener("pointerup", handlePointerUp);
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const sign = KEY_DELTA_SIGN[event.key];
-    if (sign !== undefined) {
-      onKeyDelta(sign * keyboardStep);
-      return;
-    }
-    // WAI-ARIA APG separator convention: Home/End jump to the band's bounds.
-    if (event.key === "Home") {
-      onAbsolute(minPx);
-    } else if (event.key === "End") {
-      onAbsolute(maxPx);
-    }
-  };
-
-  return (
-    // The outer element reserves the same `w-1` of flex layout space the handle always has;
-    // the actual interactive hit target is the absolutely-positioned inner element below,
-    // widened well past the visible line so it meets WCAG 2.5.8's 24x24 CSS px minimum
-    // without shifting layout (see EWT-002 in this plan's rule-15 retest).
-    <div className="group relative w-1 shrink-0">
-      <div
-        data-slot="resizable-panel-handle"
-        role="separator"
-        aria-orientation="vertical"
-        aria-label={ariaLabel}
-        title={ariaLabel}
-        aria-valuemin={minPx}
-        aria-valuemax={maxPx}
-        aria-valuenow={width}
-        tabIndex={0}
-        onPointerDown={handlePointerDown}
-        onKeyDown={handleKeyDown}
-        onDoubleClick={onReset}
-        className={cn(
-          "absolute inset-y-0 -right-2.5 -left-2.5 flex cursor-col-resize touch-none items-stretch justify-center select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-          className,
-        )}
-        {...props}
-      >
-        <span
-          aria-hidden="true"
-          className="w-1 bg-muted-foreground transition-colors group-hover:bg-accent-foreground group-focus-visible:bg-accent-foreground"
-        />
-      </div>
-    </div>
-  );
-}
-
-export { ResizablePanel, ResizableHandle };
+export { ResizableHandle } from "./resizable-handle";

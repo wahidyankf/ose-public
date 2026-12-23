@@ -23,14 +23,11 @@ below follow [Native-First Toolchain](../../workflow/native-first-toolchain.md) 
 ## Gates
 
 - **Type check:** the TypeScript compiler checks JavaScript, emitting nothing: project-wide through `allowJs` and
-  `checkJs`, or per file through `// @ts-check`
+  `checkJs`
   ([JS projects](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html)). The configuration enables `strict`
   and `noUncheckedIndexedAccess`.
-- **Lint:** a linter over a committed flat configuration. Where it runs type-aware rules, the lockfile pins a compiler
-  inside the range that linter supports. Example: ESLint with typescript-eslint.
-- **Format:** one formatter, with overlapping lint rules disabled by a shared configuration rather than running the
-  formatter as a lint rule. Example: Prettier with `eslint-config-prettier`
-  ([integrating with linters](https://prettier.io/docs/integrating-with-linters)).
+- **Lint and format:** follow the strict type-aware oxlint profile and oxfmt rules in the
+  [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md).
 
 Findings fail at the threshold [Lint Strictness](../cross-language-lint-strictness.md) sets.
 

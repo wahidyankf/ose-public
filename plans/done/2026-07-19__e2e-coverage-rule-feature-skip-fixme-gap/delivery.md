@@ -43,7 +43,7 @@ multi-repo pattern used by the originating plan.
       design-decision doc describing the e2e-coverage skip/fixme detection mechanism (see
       `tech-docs.md` DD-2). Acceptance: either a specific target doc path is identified and recorded
       here for Phase 3 to update, or the search confirms none exists (the `## Specs: E2E Coverage Gap
-Detection` section of `apps/rhino-cli/README.md` is a CLI usage/flags doc, not a
+  Detection` section of `apps/rhino-cli/README.md` is a CLI usage/flags doc, not a
       design-decision doc, and does not qualify) — in which case DD-2's fallback applies: this plan's
       own `tech-docs.md` remains the durable record and Phase 3's doc-refresh step is a no-op.
 
@@ -135,7 +135,7 @@ Detection` section of `apps/rhino-cli/README.md` is a CLI usage/flags doc, not a
       unbound" (covering AC-2) — mirroring the existing `Given`/`When`/`Then` style already used in
       that file. Tag the AC-1 and AC-2 Rust tests added in Phase 1 with a matching
       `// @covers specs/apps/rhino/behavior/rhino-cli/gherkin/specs/e2e-coverage.feature:<Scenario
-title>` comment, following the existing convention (e.g.
+  title>` comment, following the existing convention (e.g.
       `apps/rhino-cli/src/application/e2e_coverage/parser.rs:764`). Acceptance:
       `grep -c "^  Scenario:" specs/apps/rhino/behavior/rhino-cli/gherkin/specs/e2e-coverage.feature`
       increases by 2, and both new Rust tests carry a `@covers` comment.

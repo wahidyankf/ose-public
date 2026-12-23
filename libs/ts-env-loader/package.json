@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@open-sharia-enterprise/ts-env-loader",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
+  "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "dependencies": {
@@ -11,6 +11,9 @@
   },
   "devDependencies": {
     "@amiceli/vitest-cucumber": "6.3.0",
-    "vitest": "4.1.0"
+    "@open-sharia-enterprise/ts-env-loader": "workspace:*",
+    "@vitest/coverage-v8": "4.1.12",
+    "vite": "8.1.7",
+    "vitest": "4.1.12"
   }
 }

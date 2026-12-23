@@ -1569,29 +1569,16 @@ export class DonationController {
 
 ## Dependency Security
 
-```typescript
-// package.json scripts
-{
-  "scripts": {
-    "audit": "npm audit",
-    "audit:fix": "npm audit fix",
-    "audit:prod": "npm audit --omit=dev"
-  }
-}
+```bash
+# Audit the complete locked dependency graph at every severity
+pnpm audit --audit-level=low
 
-// Run security audits
-// npm audit
-// npm audit fix
-
-// Use Snyk for continuous monitoring
-// npm install -g snyk
-// snyk auth
-// snyk test
-// snyk monitor
-
-// Renovate or Dependabot for automated updates
-// .github/dependabot.yml
+# Inspect production dependencies separately when diagnosing a finding
+pnpm audit --prod --audit-level=low
 ```
+
+Review the advisory and select an approved, aged patched version before updating the lockfile. The repository's
+scheduled dependency vulnerability audit and pull-request audit gate check the locked graph.
 
 ## Financial Domain Examples
 
@@ -1705,7 +1692,7 @@ export class ZakatController {
 8. **Set security headers** - Use Helmet.js
 9. **Rate limit APIs** - Prevent abuse with express-rate-limit
 10. **Audit sensitive actions** - Log security events
-11. **Keep dependencies updated** - Run `npm audit` and use Snyk
+11. **Keep dependencies updated** - Run `pnpm audit --audit-level=low` and review approved patched versions
 12. **Use TypeScript strict mode** - Enable `strict: true` in tsconfig.json
 
 ## Security Anti-patterns

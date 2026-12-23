@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { graphql, state } from "./helpers";
+import { graphql, requireFields, requireRows, requireSequence, requireText, state } from "./helpers";
 
 // @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: The search endpoint returns a title, slug, excerpt, and href for each match
 // @scenario specs/apps/ose/web/behaviours/backend/search/search.feature: The search endpoint answers an empty list for a blank query
@@ -10,7 +10,16 @@ import { graphql, state } from "./helpers";
 
 const { When, Then } = createBdd();
 
-When("a search query {string} is executed", async ({ request }, query: string) => {
+type StepRegistration = Parameters<typeof When>;
+type StepCallback = Extract<StepRegistration, [unknown, unknown]>[1];
+type StepFixtures = Parameters<StepCallback>[0];
+type Request = StepFixtures["request"];
+
+interface RequestFixtures {
+  readonly request: Readonly<Pick<Request, "get" | "post">>;
+}
+
+When("a search query {string} is executed", async ({ request }: RequestFixtures, query: string) => {
   const data = await graphql(
     request,
     `
@@ -26,58 +35,63 @@ When("a search query {string} is executed", async ({ request }, query: string) =
       q: query,
     },
   );
-  state.searchResults = data["search"];
+  state.searchResults = data.search;
 });
 
-When("a search query {string} is executed with limit {int}", async ({ request }, query: string, limit: number) => {
-  const data = await graphql(
-    request,
-    `
-      query ($q: String!, $limit: Int) {
-        search(query: $q, limit: $limit) {
-          title
-          slug
-          excerpt
+When(
+  "a search query {string} is executed with limit {int}",
+  async ({ request }: RequestFixtures, query: string, limit: number) => {
+    const data = await graphql(
+      request,
+      `
+        query ($q: String!, $limit: Int) {
+          search(query: $q, limit: $limit) {
+            title
+            slug
+            excerpt
+          }
         }
-      }
-    `,
-    { q: query, limit },
-  );
-  state.searchResults = data["search"];
-});
+      `,
+      { q: query, limit },
+    );
+    state.searchResults = data.search;
+  },
+);
 
-Then("the results contain pages matching {string}", async ({}, term: string) => {
-  const results = state.searchResults as Array<{ title: string; slug: string; excerpt: string }>;
+Then("the results contain pages matching {string}", async ({}: object, term: string) => {
+  const results = requireRows(state.searchResults, "search results");
   expect(results.length).toBeGreaterThan(0);
   for (const result of results) {
-    expect(`${result.title} ${result.slug} ${result.excerpt}`.toLowerCase()).toContain(term.toLowerCase());
+    expect(
+      `${requireText(result.title, "result title")} ${requireText(result.slug, "result slug")} ${requireText(result.excerpt, "result excerpt")}`.toLowerCase(),
+    ).toContain(term.toLowerCase());
   }
 });
 
 Then("each result contains a title, slug, and excerpt", async () => {
-  const results = state.searchResults as Record<string, unknown>[];
-  const first = results[0]!;
+  const results = requireSequence(state.searchResults, "search results");
+  const first = requireFields(results[0], "first search result");
   expect(first).toHaveProperty("title");
   expect(first).toHaveProperty("slug");
   expect(first).toHaveProperty("excerpt");
 });
 
 Then("the results are empty", async () => {
-  expect(state.searchResults as unknown[]).toEqual([]);
+  expect(state.searchResults).toEqual([]);
 });
 
-Then("at most {int} results are returned", async ({}, limit: number) => {
-  expect((state.searchResults as unknown[]).length).toBeLessThanOrEqual(limit);
+Then("at most {int} results are returned", async ({}: object, limit: number) => {
+  expect(requireSequence(state.searchResults, "search results").length).toBeLessThanOrEqual(limit);
 });
 
-When("the search endpoint is queried for {string}", async ({ request }, query: string) => {
+When("the search endpoint is queried for {string}", async ({ request }: RequestFixtures, query: string) => {
   const response = await request.get("/api/search", { params: { q: query } });
   expect(response.ok()).toBeTruthy();
   state.searchResults = await response.json();
 });
 
 Then("each result contains a title, slug, excerpt, and href", async () => {
-  const first = (state.searchResults as Record<string, unknown>[])[0]!;
+  const first = requireFields(requireSequence(state.searchResults, "search results")[0], "first search result");
   expect(first).toHaveProperty("title");
   expect(first).toHaveProperty("slug");
   expect(first).toHaveProperty("excerpt");

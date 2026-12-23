@@ -23,6 +23,8 @@ created: 2026-03-09
 
 # F# Build Configuration
 
+> **Not enforced in this repository.** No F# project is tracked here, and no gate runs Fantomas or FSharpLint. The rules below describe the standard for F# code in a repository that enforces them.
+
 ## Prerequisite Knowledge
 
 **REQUIRED**: You MUST understand F# fundamentals from [AyoKoding F# Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/f-sharp/_index.md) before using these standards.
@@ -384,7 +386,7 @@ new F# project, verify against these three constructs, in order of how often thi
 uses them:
 
 1. **`sprintf`/`printfn` crash at runtime** with `System.NotSupportedException:
-MethodInfo.MakeGenericMethod() is not compatible with AOT compilation`. F#'s printf engine parses
+   MethodInfo.MakeGenericMethod() is not compatible with AOT compilation`. F#'s printf engine parses
    format strings via reflection at first use, which trimming/AOT's static analysis cannot resolve.
    **Fix**: use string interpolation (`$"...{expr}..."`) and `Console.WriteLine`/`.ToString()`
    instead — neither goes through `Microsoft.FSharp.Core.PrintfImpl`.
@@ -395,7 +397,7 @@ MethodInfo.MakeGenericMethod() is not compatible with AOT compilation`. F#'s pri
    runtime behaviour) is the safe alternative if a trimmed or AOT publish is required.
 3. **`System.Text.Json`'s default reflection-based serializer is disabled**, crashing with
    `System.InvalidOperationException: Reflection-based serialization has been disabled for this
-application`. **Fix**: a source-generated `JsonSerializerContext` per serialized type (the
+   application`. **Fix**: a source-generated `JsonSerializerContext` per serialized type (the
    standard .NET mitigation) — there is no drop-in library substitute the way there is for Argu.
 
 None of these three is caught by `dotnet build`; they only surface at **publish time** (as
@@ -425,7 +427,7 @@ this note names.
 ## Related Standards
 
 - [Coding Standards](coding-standards.md) - Module structure that drives file ordering
-- [Code Quality Standards](code-quality-standards.md) - Fantomas pinned in `.config/dotnet-tools.json`
+- [Code Quality Standards](code-quality-standards.md) - Fantomas pinned in `.config/dotnet-tools.json` where a repository uses .NET tools; this one pins none
 - [Testing Standards](testing-standards.md) - Test project also follows ordering rules
 
 ## Related Documentation

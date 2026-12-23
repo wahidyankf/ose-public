@@ -1,5 +1,5 @@
 name: "Setup lint tools"
-description: "Install the pinned shellcheck, hadolint, and actionlint release binaries the declared lint gates invoke, plus the ruff and tofu binaries the format gate invokes"
+description: "Install pinned lint and formatter tools for the repository policy gates"
 inputs:
   shellcheck-version:
     description: "shellcheck release used by the shellcheck gate and by actionlint's run-block checks"

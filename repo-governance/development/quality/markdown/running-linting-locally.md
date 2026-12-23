@@ -1,5 +1,5 @@
 ---
-description: "npm commands to check and auto-fix markdown lint/format violations locally."
+description: "pnpm commands to check and auto-fix markdown lint/format violations locally."
 when_to_use: "Use when you need to check or fix markdown violations before committing."
 ---
 
@@ -9,18 +9,18 @@ when_to_use: "Use when you need to check or fix markdown violations before commi
 
 ```bash
 # Lint all markdown files
-npm run lint:md
+pnpm run lint:md
 
 # Auto-fix violations
-npm run lint:md:fix
+pnpm run lint:md:fix
 ```
 
 ## Format markdown files
 
 ```bash
 # Format all markdown files
-npm run format:md
+pnpm run format:md
 
 # Check if files need formatting (no changes)
-npm run format:md:check
+pnpm run format:md:check
 ```

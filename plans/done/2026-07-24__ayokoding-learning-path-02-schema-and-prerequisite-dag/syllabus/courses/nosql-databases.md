@@ -85,7 +85,7 @@ every driver-facing example is type-annotated and `pyright`-clean, not a non-Pyt
     feature.) **API note:** the current generalized hypertable API (v2.13+) is
     `create_hypertable('metrics', by_range('ts'))`; the positional `create_hypertable('metrics', 'ts')` still
     works as the backward-compatible old interface. Continuous aggregates use `CREATE MATERIALIZED VIEW ...
-WITH (timescaledb.continuous)`; retention uses `add_retention_policy(rel, drop_after => INTERVAL '30 days')`.
+    WITH (timescaledb.continuous)`; retention uses `add_retention_policy(rel, drop_after => INTERVAL '30 days')`.
   - **OLAP / columnar (co-32–36, ex-86–91)** — added 2026-07-12, DD-35-verified the same day.
     **OLAP-vs-OLTP** workload split verified against aws.amazon.com/compare. **Columnar win** (read only
     projected columns, dictionary/run-length/delta + ZSTD compression, vectorized/SIMD execution) verified
@@ -94,7 +94,7 @@ WITH (timescaledb.continuous)`; retention uses `add_retention_policy(rel, drop_a
     **DuckDB** = in-process columnar-vectorized OLAP DB, **MIT** (duckdb.org/why_duckdb). **Parquet**
     (columnar on-disk, Apache-2.0, parquet.apache.org) + **Arrow** (columnar in-memory, zero-copy;
     Apache-2.0 — license confirmed `[Web-cited: apache/arrow LICENSE.txt, "Apache License Version 2.0,
-January 2004" — https://github.com/apache/arrow/blob/main/LICENSE.txt ; accessed 2026-07-22]`).
+    January 2004" — https://github.com/apache/arrow/blob/main/LICENSE.txt ; accessed 2026-07-22]`).
     **co-36 distinction** (wide-column Cassandra = row/partition-oriented SSTables vs columnar OLAP =
     column-on-disk) verified against cassandra.apache.org storage-engine docs — keep the two as separate
     concepts, do not conflate.

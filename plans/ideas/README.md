@@ -333,8 +333,8 @@ as a stated open item, which is the right place for it.
   editing either would open the four-repo `apps/rhino-cli` parity-manifest obligation for a comment
   change. Fold into whichever plan next touches those files.
 - **Stale references in `plans/done/**`** to the two renamed and two merged-away idea files, plus the
-five retired backlog folders. All sit in archived plan records, which the `md-links` gate excludes
-(`repo-config.yml` `md-links`→`exclude: [plans/done]`) and which the Plans convention says not to
+  five retired backlog folders. All sit in archived plan records, which the `md-links` gate excludes
+  (`repo-config.yml` `md-links`→`exclude: [plans/done]`) and which the Plans convention says not to
   casually rewrite. Left as history.
 - The 2026-08-19 run's open follow-ups carry forward unchanged: the per-idea R# residency gap, the
   apparent `md links validate` blind spot, the deliberately non-literal Step 9 cross-repo link rule,

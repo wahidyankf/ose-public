@@ -14,7 +14,7 @@ Any binding file that must exist (Tier-2 bridge or an approved Tier-1 thin point
 by the repo's CLI tooling** from `AGENTS.md`. The generator follows the same model as the existing
 agent-sync generator. Hand-maintaining a binding file is not permitted; it guarantees eventual drift.
 
-The generator is invoked via an npm script (mirroring the pattern of the existing agent-sync script)
+The generator is invoked via an pnpm script (mirroring the pattern of the existing agent-sync script)
 and is re-run whenever `AGENTS.md` changes.
 
 ## Rule 5 — Deterministic Parity Guard (AD7)

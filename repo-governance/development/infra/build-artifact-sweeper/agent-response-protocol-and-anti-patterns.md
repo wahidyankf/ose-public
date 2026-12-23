@@ -11,12 +11,12 @@ When a build, test, lint, or tooling command fails because an artifact is absent
 
 1. **Do not** file a finding, open a plan, raise a CI blocker, or report a failure to the user.
 2. **Regenerate, then retry the failed step.** `nx build <project>` for build output, the guarded
-   `npm install` for dependencies, and for a swept toolchain `npm run doctor` followed, only on
+   `pnpm install --frozen-lockfile` for dependencies, and for a swept toolchain `pnpm run doctor` followed, only on
    reported drift, by the transactionally guarded `./rhino toolchain provision --apply`. A first `cargo`-backed command
    after a sweep rebuilds from cold — slow is not broken.
 3. **If regeneration itself fails with a filesystem error inside the artifact directory** — for
    example `No such file or directory` writing a compiled object mid-build, `couldn't create a temp
-dir`, or `failed to write bytecode` — the sweep is still in progress, not finished. Retrying
+   dir`, or `failed to write bytecode` — the sweep is still in progress, not finished. Retrying
    immediately re-races the same window and reliably fails again. Back off with increasing cooldowns
    before the next regeneration attempt: **3 → 5 → 8 → 12 → 17 minutes.** This is a distinct case from
    step 2's plain "artifact absent, rebuild instantly" outcome — only a build that fails _while

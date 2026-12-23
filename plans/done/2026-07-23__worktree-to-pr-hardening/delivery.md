@@ -433,7 +433,7 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
       `repo-governance/workflows/pr/pr-review-quality-gate.md`
       — acceptance: audit report generated in `generated-reports/`; 0 CRITICAL/HIGH findings (the
       substantively meaningful gate for this phase's revised workflow doc, complementing the `nx
-affected` no-op noted in Phase 8)
+  affected` no-op noted in Phase 8)
 - [x] [AI] Commit created: `refactor(workflow): cut over PR review to specialists + synthesizer, retire monolith` and pushed
 
 > **Pause Safety**: cutover is complete and self-consistent — the eight specialists + coordinator are
@@ -649,7 +649,7 @@ affected` no-op noted in Phase 8)
 > — see [tech-docs.md §Repo Scope & Propagation](./tech-docs.md#repo-scope--propagation-three-repo-parity)
 > for the single-folder adaptation rationale. **Re-verify the bare-repo topology at execution time** —
 > `ose-primer` is a BARE repo with worktrees; use the bare-repo git method (`-c core.bare=false
---work-tree=…`, or `GIT_DIR`/`GIT_WORK_TREE` for rhino-cli/bindings). See
+> --work-tree=…`, or `GIT_DIR`/`GIT_WORK_TREE` for rhino-cli/bindings). See
 > [tech-docs.md §Bare-repo topology caveat](./tech-docs.md#bare-repo-topology-caveat-re-verify-at-execution-time).
 
 ### Setup + Port
@@ -875,7 +875,7 @@ affected` no-op noted in Phase 8)
 - [x] [AI] Update any other READMEs referencing this plan
 - [x] [AI] Commit and push the archival directly to `ose-public` `main` (trailing commit, no new PR —
       the substantive change already passed review in Phase 8's PR): `chore(plans): move
-worktree-to-pr-hardening to done`
+  worktree-to-pr-hardening to done`
 
 ### Phase 12 Gate
 

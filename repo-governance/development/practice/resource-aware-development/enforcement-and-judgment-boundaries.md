@@ -43,17 +43,16 @@ run is the worker mapping in
 exports and nothing else does — so bypassing the boundary discards the clamp as well as the
 accounting.
 
-`npm run <script>` is outside the guard by design: those scripts carry their own boundary, and an
+`pnpm run <script>` is outside the guard by design: those scripts carry their own boundary, and an
 outer one makes the inner call wait on its own ancestor's lease. The four Markdown scripts carry
-none, because runs of `prettier` and `markdownlint-cli2` need no admission.
+none, because runs of `oxfmt` and `markdownlint-cli2` need no admission.
 
 `.github/scripts/test-hippo-consumer.sh` covers that exemption: it fails if one of those scripts gains
 a boundary or any other direct leaf loses its single one. Whether an ad hoc run is such a run is
-**unenforced by decision**. The guard and the hook allow exactly two spellings: `npx --no-install <tool>`
-and `npm exec --no -- <tool>` (the `--` optional). `npx --no` is denied because it exits 0 without
-running a missing tool, so a `--check` gate would pass falsely; `npm exec --no-install` is denied
-because npm only warns and installs. Versions, paths, other tools, and lines with another guarded
-segment stay denied.
+**unenforced by decision**. The guard and the hook allow only a confirmed local, already-installed
+oxfmt or markdownlint-cli2 invocation through pnpm, with no dependency acquisition. A missing binary
+must fail, including in check mode. The tests verify both the allowed invocation and the rejection
+of installation, downloading, unrelated tools, and lines with another guarded segment.
 
 Two residual gaps, recorded rather than hidden. A command reached through an intermediary — a shell
 script, a Makefile target, an alias, an interpreter — still passes; text matching cannot close that

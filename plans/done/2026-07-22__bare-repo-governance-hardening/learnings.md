@@ -264,7 +264,7 @@ the secret/sensitivity gate before it is ever written. Entry shape:
   runs (12:24 and 18:17 on 2026-07-21, both **before** this phase's 20:08 merge) failed on
   `Mermaid diagram validation (all .md)` with 3 violations in
   `plans/done/2026-07-03__unify-rhino-cli-sdlc-parity/tech-docs.md`. `git diff --name-only
-53d9081b7 a94539c03 -- plans/done/` is **empty** — this merge touched none of the 20 changed files
+  53d9081b7 a94539c03 -- plans/done/` is **empty** — this merge touched none of the 20 changed files
   under `plans/done/`, so the failure is neither caused nor worsened here. Two compounding reasons it
   went unseen until after the merge: the workflow is scheduled rather than push-triggered (it did not
   run on the merge at all), and the local gate this plan prescribes scopes mermaid validation to
@@ -483,7 +483,7 @@ the secret/sensitivity gate before it is ever written. Entry shape:
   per-run report because a re-run reports green. The failure mode also **escalated mid-phase**: the
   first four were the toolchain manifest download, but later ones failed to fetch `rustup-init`
   itself. The CI log shows that installer fetch already carries `curl --retry 10
---retry-connrefused`, so when even it started failing the fault was clearly sustained rather than
+  --retry-connrefused`, so when even it started failing the fault was clearly sustained rather than
   transient — which is why the last retry was preceded by a deliberate wait rather than an immediate
   re-run.
 - **Correction, made during Phase 6 triage**: an earlier draft of this entry attributed that
@@ -525,12 +525,12 @@ the secret/sensitivity gate before it is ever written. Entry shape:
 - **Context**: PR-review cycle 3 on `ose-infra` PR #16, finding 1 (HIGH, confidence 95).
 - **Observation**: the C5 hunk rewrote `<GATE>`'s precondition (a) to carry the floor→ceiling
   reversal. In the course of that rewrite it also **deleted the `and the review loop did not exit
-\`escalated\``conjunct**, which has nothing to do with the reversal. Six other surfaces in the very
-  same PR kept the conjunct (`<MERGE>` twice, `<PLANS>`,`plan-quality-gate.md`,
-  `development/workflow/README.md`,`AGENTS.md`), and`ose-primer` kept it too — so exactly one copy
-  lost it. That copy is the one `<MERGE>` designates as **normative**, with the explicit instruction
-  "Do not substitute the shorter list that used to live here". `<MERGE>` also spells out the exact
-  failure this enables: _"Without this clause the loop exits `done` and an `[AI]` merge proceeds on
+  \`escalated\``conjunct**, which has nothing to do with the reversal. Six other surfaces in the very
+  same PR kept the conjunct (`<MERGE>`twice,`<PLANS>`,`plan-quality-gate.md`,
+  `development/workflow/README.md`,`AGENTS.md`), and`ose-primer`kept it too — so exactly one copy
+  lost it. That copy is the one`<MERGE>`designates as **normative**, with the explicit instruction
+  "Do not substitute the shorter list that used to live here".`<MERGE>`also spells out the exact
+  failure this enables: _"Without this clause the loop exits`done`and an`[AI]` merge proceeds on
   the strength of one side of an unsettled argument."_
 - **Why it might generalize**: the loss is invisible to every check anyone would think to run. A
   before/after grep for the **new** wording passes; a grep for the **removed** floor wording passes;

@@ -14,7 +14,7 @@ commits=$(git rev-list --no-merges "$COMMIT_RANGE_BASE..$COMMIT_RANGE_HEAD")
 status=0
 while IFS= read -r commit; do
 	[ -n "$commit" ] || continue
-	if ! git log -1 --format=%B "$commit" | npm exec -- commitlint; then
+	if ! git log -1 --format=%B "$commit" | pnpm exec commitlint; then
 		echo "commit $commit has a message that fails Commitlint" >&2
 		status=1
 	fi

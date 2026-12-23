@@ -194,7 +194,7 @@ trial balance, invariant report, and race-test results.
 ## Code and harness
 
 - SQL units use the `psql` toolchain with the `postgres` service (`psql -X -v ON_ERROR_STOP=1 -f
-<file>.sql`); Python units that call the database use the `python` toolchain, the `postgres`
+  <file>.sql`); Python units that call the database use the `python` toolchain, the `postgres`
   service, and the course lockfile pinning `pg8000` through its DB-API 2.0 interface, so the code
   transfers to other DB-API drivers. See
   [tech-docs/003](../../tech-docs/003-code-harness-and-determinism.md#database-units).

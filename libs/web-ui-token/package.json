@@ -7,6 +7,8 @@
   "types": "src/index.ts",
   "devDependencies": {
     "@amiceli/vitest-cucumber": "6.3.0",
-    "vitest": "4.1.0"
+    "@open-sharia-enterprise/web-ui-token": "workspace:*",
+    "@vitest/coverage-v8": "4.1.12",
+    "vitest": "4.1.12"
   }
 }

@@ -64,11 +64,11 @@ Type system enforces completeness.
 ```markdown
 ## Prerequisites
 
-- Node.js 24.13.1 or higher (Volta managed)
-- npm 11.10.1 or higher (Volta managed)
+- Node.js 24.24.0 (mise managed)
+- pnpm 12.29.0 (mise managed)
 - Git 2.40 or higher
 
-These versions are pinned in `package.json` under the `volta` field.
+Node.js is pinned in `.mise.toml` and pnpm in `package.json`.
 ```
 
 Version requirements and their source are explicit.

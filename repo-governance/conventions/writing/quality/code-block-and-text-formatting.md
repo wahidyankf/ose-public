@@ -102,7 +102,7 @@ PASS: **Good Use of Inline Code**:
 
 ```markdown
 Set the `API_KEY` environment variable in your `.env` file. Run the
-`npm install` command to install dependencies.
+`pnpm install --frozen-lockfile` command to install dependencies.
 ```
 
 ### Strikethrough

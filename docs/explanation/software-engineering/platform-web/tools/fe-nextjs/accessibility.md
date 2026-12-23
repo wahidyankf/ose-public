@@ -1349,8 +1349,8 @@ Tools and techniques for testing accessibility.
 ### Automated Testing
 
 ```bash
-# Install axe-core for automated testing
-npm install -D @axe-core/react jest-axe
+# Select approved exact releases for automated testing
+pnpm add -D -E '@axe-core/react@<approved-version>' 'jest-axe@<approved-version>'
 ```
 
 ```typescript
@@ -1388,7 +1388,7 @@ describe('Accessibility', () => {
 
 ```bash
 # Run Lighthouse audit
-npx lighthouse https://your-site.com --only-categories=accessibility --view
+pnpm exec lighthouse https://your-site.com --only-categories=accessibility --view
 ```
 
 ## 🕌 OSE Platform Examples

@@ -15,18 +15,22 @@ export const MAX_PCT = 35;
 /** Default panel width in pixels, used when no persisted value exists. */
 export const DEFAULT_WIDTH = 250;
 
+const PERCENT = 100;
+
 /**
  * Clamps a requested pixel width into a min/max percentage-of-viewport band.
  *
- * @param requestedPx - the width the user is requesting, in pixels
- * @param viewportPx - the current viewport width, in pixels
- * @param minPct - the lower band bound, as a percentage of the viewport
- * @param maxPct - the upper band bound, as a percentage of the viewport
- * @returns the requested width clamped into `[minPct, maxPct]` of the viewport, in pixels
+ * The requested and viewport widths are in pixels; the bounds are percentages
+ * of the viewport. The result is a pixel width within those bounds.
+ * @param {number} requestedPx - Requested width in pixels.
+ * @param {number} viewportPx - Viewport width in pixels.
+ * @param {number} minPct - Minimum percentage of viewport width.
+ * @param {number} maxPct - Maximum percentage of viewport width.
+ * @returns {number} The clamped width in pixels.
  */
 export function clampWidth(requestedPx: number, viewportPx: number, minPct: number, maxPct: number): number {
-  const minPx = (minPct / 100) * viewportPx;
-  const maxPx = (maxPct / 100) * viewportPx;
+  const minPx = (minPct / PERCENT) * viewportPx;
+  const maxPx = (maxPct / PERCENT) * viewportPx;
 
   return Math.min(Math.max(requestedPx, minPx), maxPx);
 }
@@ -34,8 +38,10 @@ export function clampWidth(requestedPx: number, viewportPx: number, minPct: numb
 /**
  * Parses a raw string (e.g. read from `localStorage`) into a persisted width.
  *
- * @param raw - the raw stored value, or `null` if nothing was persisted
- * @returns the parsed width in pixels, or `undefined` if `raw` is unparseable
+ * Returns the parsed pixel width, or `undefined` if the value is missing or
+ * cannot be parsed.
+ * @param {string | null} raw - Persisted value, if present.
+ * @returns {number | undefined} Parsed width in pixels, if valid.
  */
 export function parsePersistedWidth(raw: string | null): number | undefined {
   if (raw === null) {

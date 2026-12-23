@@ -6,21 +6,21 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx tsc --noEmit",
+        "command": "pnpm exec tsc --noEmit",
         "cwd": "libs/web-ui"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx oxlint --jsx-a11y-plugin --deny-warnings .",
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "libs/web-ui"
       }
     },
     "test:unit": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\\b(it|test|describe)\\.(skip|only|todo)\\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && npx vitest run --coverage --coverage.thresholds.lines=99",
+        "command": "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\\b(it|test|describe)\\.(skip|only|todo)\\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
         "cwd": "libs/web-ui"
       },
       "cache": true,
@@ -32,19 +32,19 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run web-ui:typecheck",
+            "command": "pnpm exec nx run web-ui:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run web-ui:lint",
+            "command": "pnpm exec nx run web-ui:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run web-ui:test:unit",
+            "command": "pnpm exec nx run web-ui:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run web-ui:test:behaviour:coverage",
+            "command": "pnpm exec nx run web-ui:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -54,7 +54,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/specs/libs/web-ui/behaviours/**/*.feature",
         "{workspaceRoot}/libs/web-ui/tests/unit/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/libs/web-ui/vitest.config.ts",
@@ -73,7 +73,7 @@
     "storybook": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx storybook dev -p 6006 --no-open",
+        "command": "pnpm exec storybook dev -p 6006 --no-open",
         "cwd": "libs/web-ui"
       }
     },
@@ -81,7 +81,7 @@
       "executor": "nx:run-commands",
       "cache": true,
       "options": {
-        "command": "npx storybook build -o storybook-static",
+        "command": "pnpm exec storybook build -o storybook-static",
         "cwd": "libs/web-ui"
       },
       "outputs": ["{projectRoot}/storybook-static"]
@@ -89,14 +89,14 @@
     "deps:audit": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npm audit"
+        "command": "pnpm audit --audit-level=low"
       },
       "cache": false
     },
     "test:e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx bddgen --config tests/e2e/playwright.config.ts && npx playwright test --config tests/e2e/playwright.config.ts",
+        "command": "pnpm exec bddgen --config tests/e2e/playwright.config.ts && pnpm exec playwright test --config tests/e2e/playwright.config.ts",
         "cwd": "libs/web-ui"
       },
       "cache": true,

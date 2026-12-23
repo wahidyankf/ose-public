@@ -184,7 +184,7 @@ Two channels, both exercised correctly with one exception now corrected:
 
 1. **Phase 5's own Automatic Rule-Impact Coverage** (naming/tag/port facts) — ran as designed, its
    own inventory/classification/manifest at `local-tmp/rules-propagation/
-ose-id-init-01-manifest.md`, `final-status: partial` pending the Phase 5 Gate re-run, which
+   ose-id-init-01-manifest.md`, `final-status: partial` pending the Phase 5 Gate re-run, which
    completed clean (§9).
 2. **The dedicated `repo-governance/workflows/rules/rules-propagation.md` workflow**, for durable
    rule _prose_ — correctly NOT invoked ad hoc from inside this plan (per `repo-propagating-rules`'

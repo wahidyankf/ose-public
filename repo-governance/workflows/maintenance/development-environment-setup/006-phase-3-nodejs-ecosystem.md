@@ -1,41 +1,29 @@
 ---
-description: "Phase 3: install Volta, then Node.js and npm at the versions pinned in package.json."
-when_to_use: "Use when setting up or repairing the Node.js/npm toolchain via Volta."
+description: Install the pinned mise release, Node.js, and pnpm, then verify the versions.
+when_to_use: Use when setting up or repairing the JavaScript toolchain.
 ---
 
 # Phase 3: Node.js Ecosystem (Sequential)
 
-## 3.1 Install Volta
+## 3.1 Install mise
+
+Install mise 2026.12.6 from the official release for the current platform. Verify the release artifact
+before installation using the published checksum. Activate mise in the shell or use `mise exec --`.
+
+**Success criteria**: `mise --version` reports 2026.12.6.
+
+## 3.2 Install Node.js and pnpm
+
+From the repository root, review and trust the committed `.mise.toml`, then install its tool versions.
 
 ```bash
-# Install Volta (manages Node.js and npm versions)
-curl https://get.volta.sh | bash
-
-# Restart shell or source profile
-source ~/.zshrc  # or ~/.bashrc
+mise trust
+mise install
+mise exec -- node --version
+mise exec -- pnpm --version
 ```
 
-**Success criteria**: `volta --version` returns a version string.
+**Success criteria**: Node.js reports v24.24.0 and pnpm reports 12.29.0.
 
-**On failure**: Ensure `~/.volta/bin` is in your PATH. Check `~/.zshrc` or `~/.bashrc` for
-the Volta PATH entry.
-
-## 3.2 Install Node.js and npm via Volta
-
-Volta auto-installs the correct versions when you enter the repo directory, because
-`package.json` pins them via `volta.node` and `volta.npm`. Just run:
-
-```bash
-cd /path/to/open-sharia-enterprise
-node --version   # Should show v24.13.1
-npm --version    # Should show 11.10.1
-```
-
-If versions don't match, force install:
-
-```bash
-volta install node@24.13.1
-volta install npm@11.10.1
-```
-
-**Success criteria**: `node --version` shows `v24.13.1` and `npm --version` shows `11.10.1`.
+Use the repository's [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md)
+for the runtime and package-manager obligations. Phase 11 installs the locked workspace dependencies.

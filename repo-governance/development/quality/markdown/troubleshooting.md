@@ -9,10 +9,10 @@ when_to_use: "Use when a markdown quality gate blocks you and you need a diagnos
 
 ```bash
 # See violations
-npm run lint:md
+pnpm run lint:md
 
 # Auto-fix most violations
-npm run lint:md:fix
+pnpm run lint:md:fix
 
 # Manually fix remaining violations
 # Then try pushing again
@@ -29,7 +29,7 @@ npm run lint:md:fix
 
 Configuration has been tuned to disable overly strict rules. If you still see many violations:
 
-1. Review the violations: `npm run lint:md`
-2. Run auto-fix: `npm run lint:md:fix`
+1. Review the violations: `pnpm run lint:md`
+2. Run auto-fix: `pnpm run lint:md:fix`
 3. Most violations should be automatically fixed
 4. Remaining violations are usually intentional patterns

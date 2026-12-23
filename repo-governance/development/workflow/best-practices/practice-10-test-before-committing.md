@@ -14,8 +14,8 @@ when_to_use: Use immediately before committing, to confirm tests and lint were r
 # ... edit files ...
 
 # Test before committing
-npm test
-npm run lint
+pnpm test
+pnpm run lint
 
 # All green - commit
 git commit -m "feat(api): add validation"

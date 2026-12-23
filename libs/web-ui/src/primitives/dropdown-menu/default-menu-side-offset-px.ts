@@ -1,0 +1,1 @@
+export const DEFAULT_MENU_SIDE_OFFSET_PX = 4;

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { expect, type APIRequestContext } from "@playwright/test";
-import { createBdd } from "playwright-bdd";
+import type { APIRequestContext } from "@playwright/test";
+import { createBdd, test } from "playwright-bdd";
 
 // Shared HTTP contract steps: each visit records the status, headers, and body
 // of one public request, and the assertions read that record.
@@ -36,11 +36,16 @@ import { createBdd } from "playwright-bdd";
 // @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed is served as application/xml like the reference feed
 // @scenario specs/apps/ose/web/behaviours/backend/rss-feed/rss-feed.feature: The feed response is cacheable
 
-type Recorded = { status: number; headers: Record<string, string>; body: string };
+interface Recorded {
+  status: number;
+  headers: Record<string, string>;
+  body: string;
+}
 
 let last: Recorded | undefined;
 
-const { Given, When, Then } = createBdd();
+const { Given: given, When: when, Then: then } = createBdd();
+const { expect } = test;
 
 async function visit(request: APIRequestContext, target: string, maxRedirects?: number): Promise<void> {
   const response = await request.get(target, maxRedirects === undefined ? undefined : { maxRedirects });
@@ -49,7 +54,10 @@ async function visit(request: APIRequestContext, target: string, maxRedirects?: 
 
 function recorded(): Recorded {
   expect(last, "a request must be made first").toBeDefined();
-  return last as Recorded;
+  if (last === undefined) {
+    throw new TypeError("a request must be made first");
+  }
+  return last;
 }
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -60,115 +68,179 @@ const SECURITY_HEADERS: Record<string, string> = {
   "x-xss-protection": "1; mode=block",
 };
 
-Given("the updates directory contains a section index file named {string}", async ({}, name: string) => {
-  const dir = process.env["OSE_WEB_CONTENT_DIR"];
-  expect(dir).toBeTruthy();
-  expect(existsSync(path.join(dir as string, "updates", name))).toBe(true);
-});
+given(
+  "the updates directory contains a section index file named {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, name: string) => {
+    const dir = process.env.OSE_WEB_CONTENT_DIR;
+    expect(dir).toBeTruthy();
+    if (dir === undefined || dir.length === 0) {
+      throw new TypeError("OSE_WEB_CONTENT_DIR must be set");
+    }
+    expect(existsSync(path.join(dir, "updates", name))).toBe(true);
+  },
+);
 
-When("a visitor requests the path {string}", async ({ request }, target: string) => {
-  await visit(request, target);
-});
+when(
+  "a visitor requests the path {string}",
+  async ({ request }: { readonly request: APIRequestContext }, target: string) => {
+    await visit(request, target);
+  },
+);
 
-When("a visitor requests the path {string} without following redirects", async ({ request }, target: string) => {
-  await visit(request, target, 0);
-});
+when(
+  "a visitor requests the path {string} without following redirects",
+  async ({ request }: { readonly request: APIRequestContext }, target: string) => {
+    await visit(request, target, 0);
+  },
+);
 
-Then("no update title {string} is listed", async ({ request }, title: string) => {
-  await visit(request, "/updates");
-  expect(recorded().body).not.toContain(title);
-});
+then(
+  "no update title {string} is listed",
+  async ({ request }: { readonly request: APIRequestContext }, title: string) => {
+    await visit(request, "/updates");
+    expect(recorded().body).not.toContain(title);
+  },
+);
 
-Then("the path response status is {int}", async ({}, status: number) => {
-  expect(recorded().status).toBe(status);
-});
+then(
+  "the path response status is {int}",
+  ({ request: _request }: { readonly request: APIRequestContext }, status: number) => {
+    expect(recorded().status).toBe(status);
+  },
+);
 
-Then("the path response content type starts with {string}", async ({}, prefix: string) => {
-  expect(recorded().headers["content-type"] ?? "").toMatch(
-    new RegExp(`^${prefix.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&")}`),
+then(
+  "the path response content type starts with {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, prefix: string) => {
+    expect(recorded().headers["content-type"] ?? "").toMatch(
+      new RegExp(`^${prefix.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`)}`, "u"),
+    );
+  },
+);
+
+then(
+  "the path response has a max-age of at least {int} seconds",
+  ({ request: _request }: { readonly request: APIRequestContext }, seconds: number) => {
+    const match = /max-age=(?<seconds>\d+)/u.exec(recorded().headers["cache-control"] ?? "");
+    expect(match).not.toBeNull();
+    expect(Number(match?.groups?.seconds)).toBeGreaterThanOrEqual(seconds);
+  },
+);
+
+then(
+  "the path response carries the security headers",
+  ({ request: _request }: { readonly request: APIRequestContext }) => {
+    const { headers } = recorded();
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      expect(headers[name], name).toBe(value);
+    }
+    expect(headers["content-security-policy"] ?? "").toContain("script-src 'self'");
+  },
+);
+
+then(
+  "the path response header {string} is {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, name: string, value: string) => {
+    expect(recorded().headers[name.toLowerCase()]).toBe(value);
+  },
+);
+
+then(
+  "the path response body contains the canonical link {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, href: string) => {
+    expect(recorded().body).toContain(`<link rel="canonical" href="${href}"`);
+  },
+);
+
+then(
+  "the path response body contains the site navigation",
+  ({ request: _request }: { readonly request: APIRequestContext }) => {
+    expect(recorded().body).toContain('<nav aria-label="Main navigation">');
+  },
+);
+
+then(
+  "the path response body contains {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, text: string) => {
+    expect(recorded().body).toContain(text);
+  },
+);
+
+then(
+  "the heading {string} appears once in the page",
+  async ({ request }: { readonly request: APIRequestContext }, text: string) => {
+    await visit(request, "/about");
+    const occurrences = recorded().body.split(`>${text}</h`).length - 1;
+    expect(occurrences).toBe(1);
+  },
+);
+
+then(
+  "the heading {string} has the anchor id {string}",
+  async ({ request }: { readonly request: APIRequestContext }, text: string, id: string) => {
+    await visit(request, "/about");
+    expect(recorded().body).toMatch(new RegExp(`<h[1-6] id="${id}">${text}</h[1-6]>`, "u"));
+  },
+);
+
+then(
+  "the sitemap contains a URL for the updates page",
+  async ({ request }: { readonly request: APIRequestContext }) => {
+    await visit(request, "/sitemap.xml");
+    expect(recorded().body).toMatch(/<loc>[^<]*\/updates<\/loc>/u);
+  },
+);
+
+then(
+  "each sitemap update entry has a last-modified date",
+  async ({ request }: { readonly request: APIRequestContext }) => {
+    await visit(request, "/sitemap.xml");
+    const entries = [
+      ...recorded().body.matchAll(/<url><loc>(?<location>[^<]*\/updates\/[^<]+)<\/loc>(?<body>.*?)<\/url>/gu),
+    ];
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      expect(entry.groups?.body, entry.groups?.location).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/u);
+    }
+  },
+);
+
+then("no sitemap URL ends with a slash", async ({ request }: { readonly request: APIRequestContext }) => {
+  await visit(request, "/sitemap.xml");
+  const locs = [...recorded().body.matchAll(/<loc>(?<location>[^<]*)<\/loc>/gu)].map(
+    ({ groups }: { readonly groups?: Readonly<Record<string, string>> | undefined }) => groups?.location ?? "",
   );
-});
-
-Then("the path response has a max-age of at least {int} seconds", async ({}, seconds: number) => {
-  const match = /max-age=(\d+)/.exec(recorded().headers["cache-control"] ?? "");
-  expect(match).not.toBeNull();
-  expect(Number(match?.[1])).toBeGreaterThanOrEqual(seconds);
-});
-
-Then("the path response carries the security headers", async ({}) => {
-  const headers = recorded().headers;
-  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-    expect(headers[name], name).toBe(value);
-  }
-  expect(headers["content-security-policy"] ?? "").toContain("script-src 'self'");
-});
-
-Then("the path response header {string} is {string}", async ({}, name: string, value: string) => {
-  expect(recorded().headers[name.toLowerCase()]).toBe(value);
-});
-
-Then("the path response body contains the canonical link {string}", async ({}, href: string) => {
-  expect(recorded().body).toContain(`<link rel="canonical" href="${href}"`);
-});
-
-Then("the path response body contains the site navigation", async ({}) => {
-  expect(recorded().body).toContain('<nav aria-label="Main navigation">');
-});
-
-Then("the path response body contains {string}", async ({}, text: string) => {
-  expect(recorded().body).toContain(text);
-});
-
-Then("the heading {string} appears once in the page", async ({ request }, text: string) => {
-  await visit(request, "/about");
-  const occurrences = recorded().body.split(`>${text}</h`).length - 1;
-  expect(occurrences).toBe(1);
-});
-
-Then("the heading {string} has the anchor id {string}", async ({ request }, text: string, id: string) => {
-  await visit(request, "/about");
-  expect(recorded().body).toMatch(new RegExp(`<h[1-6] id="${id}">${text}</h[1-6]>`));
-});
-
-Then("the sitemap contains a URL for the updates page", async ({ request }) => {
-  await visit(request, "/sitemap.xml");
-  expect(recorded().body).toMatch(/<loc>[^<]*\/updates<\/loc>/);
-});
-
-Then("each sitemap update entry has a last-modified date", async ({ request }) => {
-  await visit(request, "/sitemap.xml");
-  const entries = [...recorded().body.matchAll(/<url><loc>([^<]*\/updates\/[^<]+)<\/loc>(.*?)<\/url>/g)];
-  expect(entries.length).toBeGreaterThan(0);
-  for (const entry of entries) {
-    expect(entry[2], entry[1]).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
-  }
-});
-
-Then("no sitemap URL ends with a slash", async ({ request }) => {
-  await visit(request, "/sitemap.xml");
-  const locs = [...recorded().body.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1] as string);
   expect(locs.length).toBeGreaterThan(0);
   for (const loc of locs) {
     expect(loc.endsWith("/"), loc).toBe(false);
   }
 });
 
-Then("every feed item link and guid is an update URL with a trailing slash", async ({ request }) => {
-  await visit(request, "/feed.xml");
-  const urls = [...recorded().body.matchAll(/<(link|guid)>([^<]+)<\/\1>/g)]
-    .map((match) => match[2] as string)
-    .filter((url) => url.includes("/updates/") && url !== "https://www.oseplatform.com/updates/");
-  expect(urls.length).toBeGreaterThan(0);
-  for (const url of urls) {
-    expect(url.endsWith("/"), url).toBe(true);
-  }
-});
+then(
+  "every feed item link and guid is an update URL with a trailing slash",
+  async ({ request }: { readonly request: APIRequestContext }) => {
+    await visit(request, "/feed.xml");
+    const urls = [...recorded().body.matchAll(/<(?<tag>link|guid)>(?<url>[^<]+)<\/\k<tag>>/gu)]
+      .map(({ groups }: { readonly groups?: Readonly<Record<string, string>> | undefined }) => groups?.url ?? "")
+      .filter((url) => url.includes("/updates/") && url !== "https://www.oseplatform.com/updates/");
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) {
+      expect(url.endsWith("/"), url).toBe(true);
+    }
+  },
+);
 
-Then("the path response has the title {string}", async ({}, title: string) => {
-  expect(recorded().body).toContain(`<title>${title}</title>`);
-});
+then(
+  "the path response has the title {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, title: string) => {
+    expect(recorded().body).toContain(`<title>${title}</title>`);
+  },
+);
 
-Then("the path response has the meta description {string}", async ({}, description: string) => {
-  const match = /<meta name="description" content="([^"]*)"/.exec(recorded().body);
-  expect(match?.[1]).toBe(description);
-});
+then(
+  "the path response has the meta description {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, description: string) => {
+    const match = /<meta name="description" content="(?<description>[^"]*)"/u.exec(recorded().body);
+    expect(match?.groups?.description).toBe(description);
+  },
+);

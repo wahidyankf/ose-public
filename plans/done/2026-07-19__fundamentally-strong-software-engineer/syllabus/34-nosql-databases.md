@@ -84,7 +84,7 @@ every driver-facing example is type-annotated and `pyright`-clean, not a non-Pyt
     feature.) **API note:** the current generalized hypertable API (v2.13+) is
     `create_hypertable('metrics', by_range('ts'))`; the positional `create_hypertable('metrics', 'ts')` still
     works as the backward-compatible old interface. Continuous aggregates use `CREATE MATERIALIZED VIEW ...
-WITH (timescaledb.continuous)`; retention uses `add_retention_policy(rel, drop_after => INTERVAL '30 days')`.
+    WITH (timescaledb.continuous)`; retention uses `add_retention_policy(rel, drop_after => INTERVAL '30 days')`.
   - **OLAP / columnar (co-32–36, ex-86–91)** — added 2026-07-12, DD-35-verified the same day.
     **OLAP-vs-OLTP** workload split verified against aws.amazon.com/compare. **Columnar win** (read only
     projected columns, dictionary/run-length/delta + ZSTD compression, vectorized/SIMD execution) verified

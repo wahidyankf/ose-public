@@ -22,6 +22,8 @@ created: 2026-03-09
 
 # F# Coding Standards
 
+> **Not enforced in this repository.** No F# project is tracked here, and no gate runs Fantomas or FSharpLint. The rules below describe the standard for F# code in a repository that enforces them.
+
 ## Prerequisite Knowledge
 
 **REQUIRED**: You MUST understand F# fundamentals from [AyoKoding F# Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/f-sharp/_index.md) before using these standards.
@@ -416,7 +418,7 @@ let calculateFitrZakat = calculateZakat 0.028m         // Simplified Zakat al-Fi
 
 These standards are enforced through:
 
-- **Fantomas** - Auto-formats all F# code (MANDATORY; fails CI if code is not formatted)
+- **Fantomas** - Auto-formats all F# code (MANDATORY where enforced; fails CI there if code is not formatted)
 - **FSharpLint** - Flags naming convention violations
 - **F# compiler** - Exhaustive pattern match warnings (treated as errors)
 - **Code reviews** - Human verification of module organization and pipeline usage

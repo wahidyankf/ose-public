@@ -47,8 +47,8 @@ natural cut, but the manifests do not divide that way. Three cross-manifest chec
 across the **three `software-engineer`-role manifests** — never the AI-engineer manifest:
 
 - **"No forked body" check.** `Given a course appears in all three of the interview-ready,
-immediately-effective/software-engineer, and fundamentally-strong/software-engineer manifests ...
-Then exactly one canonical path-neutral body exists` — first satisfiable only once all three
+  immediately-effective/software-engineer, and fundamentally-strong/software-engineer manifests ...
+  Then exactly one canonical path-neutral body exists` — first satisfiable only once all three
   software-engineer manifests exist, which happens entirely inside this plan.
 - **Band-9 growth.** The five interview-technique course IDs land in **two** of the three
   software-engineer manifests only (`interview-ready` and `fundamentally-strong`;

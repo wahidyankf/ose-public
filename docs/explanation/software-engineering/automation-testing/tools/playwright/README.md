@@ -88,7 +88,7 @@ Playwright usage in this platform follows the software engineering principles fr
 
 1. **[Automation Over Manual](../../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - Playwright automates through codegen, trace viewer, auto-waiting, visual regression testing
 2. **[Explicit Over Implicit](../../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Playwright enforces through explicit locators, test.describe blocks, clear assertions, typed page objects
-3. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Playwright enables through version pinning (package-lock.json), test retries, trace artifacts, CI/CD integration
+3. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Playwright supports pinned versions in `pnpm-lock.yaml`, trace artifacts and CI/CD integration.
 
 ## Quick Reference
 
@@ -369,15 +369,11 @@ test.describe("Login", () => {
 **Install Playwright in existing project:**
 
 ```bash
-npm install -D @playwright/test
-npx playwright install
+pnpm add -D @playwright/test
+pnpm exec playwright install
 ```
 
-**Initialize configuration:**
-
-```bash
-npx playwright init
-```
+Create `playwright.config.ts` in the project. The next section shows a configuration example.
 
 ### Configuration
 
@@ -413,7 +409,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev",
+    command: "pnpm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },
@@ -424,22 +420,22 @@ export default defineConfig({
 
 ```bash
 # Run all tests
-npx playwright test
+pnpm exec playwright test
 
 # Run specific file
-npx playwright test login.spec.ts
+pnpm exec playwright test login.spec.ts
 
 # Run in headed mode
-npx playwright test --headed
+pnpm exec playwright test --headed
 
 # Run in debug mode
-npx playwright test --debug
+pnpm exec playwright test --debug
 
 # Run with UI mode
-npx playwright test --ui
+pnpm exec playwright test --ui
 
 # Generate test code
-npx playwright codegen http://localhost:3000
+pnpm exec playwright codegen http://localhost:3000
 ```
 
 ### Debugging
@@ -448,14 +444,14 @@ npx playwright codegen http://localhost:3000
 
 ```bash
 # Show trace for failed tests
-npx playwright show-trace trace.zip
+pnpm exec playwright show-trace trace.zip
 ```
 
 **Inspector:**
 
 ```bash
 # Step through tests interactively
-npx playwright test --debug
+pnpm exec playwright test --debug
 ```
 
 ## Learning Path

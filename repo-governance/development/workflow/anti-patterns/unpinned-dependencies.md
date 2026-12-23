@@ -18,7 +18,7 @@ when_to_use: Use when adding a dependency or configuring version pinning and loc
 }
 
 // .gitignore
-package-lock.json  # NOT COMMITTED - WRONG!
+pnpm-lock.yaml  # NOT COMMITTED - WRONG!
 ```
 
 **Solution:**
@@ -26,17 +26,14 @@ package-lock.json  # NOT COMMITTED - WRONG!
 ```json
 // package.json
 {
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  },
+  "packageManager": "pnpm@12.29.0",
   "dependencies": {
     "react": "18.2.0"  // Exact version
   }
 }
 
-// Commit package-lock.json
-git add package-lock.json
+// Commit pnpm-lock.yaml
+git add pnpm-lock.yaml
 ```
 
 **Rationale:**

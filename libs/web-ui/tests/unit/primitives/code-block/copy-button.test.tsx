@@ -3,24 +3,31 @@ import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { describe, it, expect, afterEach, vi } from "vitest";
 
-import { CopyButton } from "../../../../src/primitives/code-block/copy-button";
+import { CopyButton } from "#ui/primitives/code-block/copy-button";
 
-/** Installs a mock `navigator.clipboard.writeText` (jsdom lacks it). Returns the spy. */
+const EXPECTED_COPY_RESET_MS = 2000;
+const MINIMUM_BUTTON_SIZE_PX = 24;
+
+/**
+ * Installs a mock `navigator.clipboard.writeText` (jsdom lacks it). Returns the spy.
+ * @param {boolean} resolves - Whether writeText succeeds or rejects with a denied error.
+ * @returns {ReturnType<typeof vi.fn>} The installed mock used to assert that the clipboard received the copied value.
+ */
 function stubClipboard(resolves: boolean): ReturnType<typeof vi.fn> {
-  const writeText = vi.fn(() => (resolves ? Promise.resolve() : Promise.reject(new Error("denied"))));
+  const writeText = vi.fn(async () => (resolves ? Promise.resolve() : Promise.reject(new Error("denied"))));
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
   return writeText;
 }
 
 function getButton(): HTMLButtonElement {
-  return screen.getByRole("button") as HTMLButtonElement;
+  return screen.getByRole("button");
 }
 
-function hasCheckIcon(button: HTMLElement): boolean {
+function hasCheckIcon(button: Readonly<Pick<Element, "querySelector">>): boolean {
   return button.querySelector(".lucide-check") !== null;
 }
 
-function hasCopyIcon(button: HTMLElement): boolean {
+function hasCopyIcon(button: Readonly<Pick<Element, "querySelector">>): boolean {
   return button.querySelector(".lucide-copy") !== null;
 }
 
@@ -37,7 +44,9 @@ describe("CopyButton", () => {
 
     fireEvent.click(getButton());
 
-    await waitFor(() => expect(hasCheckIcon(getButton())).toBe(true));
+    await waitFor(() => {
+      expect(hasCheckIcon(getButton())).toBe(true);
+    });
     expect(getButton().getAttribute("aria-label")).toBe("Copied");
     expect(screen.getByRole("status").textContent).toBe("Copied");
   });
@@ -56,7 +65,7 @@ describe("CopyButton", () => {
     expect(screen.getByRole("status").textContent).toBe("Copied");
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(2000);
+      await vi.advanceTimersByTimeAsync(EXPECTED_COPY_RESET_MS);
     });
     expect(hasCopyIcon(getButton())).toBe(true);
     expect(screen.getByRole("status").textContent).toBe("");
@@ -72,7 +81,7 @@ describe("CopyButton", () => {
     render(<CopyButton value="npm install" copiedLabel="Copied" />);
 
     fireEvent.click(getButton());
-    // allow the rejected promise microtask to settle
+    // Allow the rejected promise microtask to settle
     await act(async () => {
       await Promise.resolve();
     });
@@ -89,7 +98,9 @@ describe("CopyButton", () => {
     render(<CopyButton value="npm install" errorLabel="Copy failed" />);
 
     fireEvent.click(getButton());
-    await waitFor(() => expect(getButton().querySelector(".lucide-x")).not.toBeNull());
+    await waitFor(() => {
+      expect(getButton().querySelector(".lucide-x")).not.toBeNull();
+    });
 
     expect(getButton().getAttribute("aria-label")).toBe("Copy failed");
     expect(getButton().getAttribute("title")).toBe("Copy failed");
@@ -141,13 +152,14 @@ describe("CopyButton", () => {
     render(<CopyButton value="npm install" />);
     const button = getButton();
 
-    // jsdom performs no layout (offsetWidth is 0), so the target size is asserted through the
+    // The jsdom environment performs no layout (offsetWidth is 0), so the target size is asserted through the
     // size class the Button primitive applies: `size-8` = 2rem = 32 CSS px, clearing WCAG 2.5.8's
     // 24x24 minimum.
-    expect(button.getAttribute("data-size")).toBe("icon-sm");
+    expect(button.dataset.size ?? null).toBe("icon-sm");
     expect(button.className).toContain("size-8");
-    const sizePx = 32; // size-8
-    expect(sizePx).toBeGreaterThanOrEqual(24);
+    // Tailwind `size-8` is 32 pixels.
+    const sizePx = 32;
+    expect(sizePx).toBeGreaterThanOrEqual(MINIMUM_BUTTON_SIZE_PX);
   });
 
   it("merges a passthrough className onto the button", () => {

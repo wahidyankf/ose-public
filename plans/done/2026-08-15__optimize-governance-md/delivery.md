@@ -231,7 +231,7 @@ No PR. Establishes a clean, known-good starting state.
 - [x] `[AI]` Record frontmatter coverage to `evidence/phase-0-frontmatter.txt`
       **Date**: 2026-08-13. **Status**: Done. **Files Changed**:
       `plans/in-progress/optimize-governance-md/evidence/phase-0-frontmatter.txt` (new). `md
-frontmatter validate` passes with 37 warn findings, all `missing-description` — consistent
+  frontmatter validate` passes with 37 warn findings, all `missing-description` — consistent
       with `brd.md`'s 187/214 baseline (214-187=27, plus non-`repo-governance` warns bring the
       total to 37).
 - [x] `[AI]` Run the full pre-push surface and resolve every preexisting failure:
@@ -288,7 +288,7 @@ frontmatter validate` passes with 37 warn findings, all `missing-description` �
   link to the renamed convention is left broken"
 
 - [x] `[AI]` Write a dedicated unit test in `apps/rhino-cli/src/application/governance/
-word_budget.rs` asserting `check_instruction_sizes` resolves surface overlap by
+  word_budget.rs` asserting `check_instruction_sizes` resolves surface overlap by
       **selecting the winning surface before classifying**, not by comparing candidate findings
       after the fact: build a `BudgetConfig` with two surfaces matching the same path (a general
       `fail: 500` surface declared first, a specific `fail: 900` surface declared second) against
@@ -469,12 +469,12 @@ word_budget.rs` asserting `check_instruction_sizes` resolves surface overlap by
       `apps/rhino-cli/src/commands/convention_validate_instruction_size.rs` (deleted). Both
       confirmed via `git status`/`test -f`.
 - [x] `[AI]` Update `apps/rhino-cli/src/commands.rs`: remove the `pub mod
-convention_validate_instruction_size;` declaration entirely (its file is merged away) and rename
+  convention_validate_instruction_size;` declaration entirely (its file is merged away) and rename
       `pub mod harness_validate_instruction_size;` to `pub mod governance_validate_word_budget;`
       **Date**: 2026-08-13. **Status**: Done. **Files Changed**: `apps/rhino-cli/src/commands.rs`.
       Verified via grep: both new mod lines present, both old ones absent.
 - [x] `[AI]` Update `apps/rhino-cli/src/cli.rs`: rewrite the `#[command(name =
-"instruction-size", subcommand)]` command tree and the `Validate(...)` dispatch to
+  "instruction-size", subcommand)]` command tree and the `Validate(...)` dispatch to
       `governance word-budget validate`, and rewrite the two unit tests that assert the OLD
       command structure — `verb_last_harness_instruction_size_validate_parses` and
       `verb_middle_convention_validate_instruction_size_no_longer_parses`
@@ -500,7 +500,7 @@ convention_validate_instruction_size;` declaration entirely (its file is merged 
       via grep: member, dispatch match arm, and test assertion all present; zero
       `"instruction-size"` matches.
 - [x] `[AI]` In `apps/rhino-cli/src/application/repo_governance/mod.rs`, remove `pub mod
-instruction_size;` (the module moves to a new parent, not a sibling rename); in
+  instruction_size;` (the module moves to a new parent, not a sibling rename); in
       `apps/rhino-cli/src/application/mod.rs`, add a new `pub mod governance;` line — the
       `application/governance/` directory does not exist yet and needs this declaration
       **Date**: 2026-08-13. **Status**: Done. **Files Changed**:
@@ -517,9 +517,9 @@ instruction_size;` (the module moves to a new parent, not a sibling rename); in
       `use crate::application::governance::word_budget::BudgetConfig;` at line 17.
 - [x] `[AI]` **Rename, do not rebuild** (per `prd.md` §FR-3 "Repurpose, do not rebuild" and
       `tech-docs.md` §1.1): `git mv
-apps/rhino-cli/src/application/repo_governance/readme_index_audit.rs` →
+  apps/rhino-cli/src/application/repo_governance/readme_index_audit.rs` →
       `apps/rhino-cli/src/application/governance/readme_index.rs`, and `git mv
-apps/rhino-cli/src/commands/md_validate_readme_index.rs` →
+  apps/rhino-cli/src/commands/md_validate_readme_index.rs` →
       `apps/rhino-cli/src/commands/governance_validate_readme_index.rs`. Preserve the existing
       `orphan`/`ghost` detection logic and the current `DEFAULT_PATHS` (4 entries) unchanged —
       that behavior stays exactly as it is today
@@ -539,7 +539,7 @@ apps/rhino-cli/src/commands/md_validate_readme_index.rs` →
       `pub mod governance_validate_readme_index;`
       **Date**: 2026-08-13. **Status**: Done. **Files Changed**: `apps/rhino-cli/src/commands.rs`.
       Verified via grep (already confirmed as part of task #84's check): `pub mod
-governance_validate_readme_index;` present, old name absent.
+  governance_validate_readme_index;` present, old name absent.
 - [x] `[AI]` Add a `generate` path (FR-3.12) and two new finding kinds to the renamed module:
       `missing` (a covered directory needing an index has none — FR-3.1) and `unannotated` (an
       entry lacks the derived-annotation format or has drifted from the target's frontmatter —
@@ -562,7 +562,7 @@ governance_validate_readme_index;` present, old name absent.
       `grep` for `Generate` wiring in `cli.rs` (both the enum variant and the match arm), `grep`
       for the new mod declaration in `commands.rs` — then personally re-ran
       `npx nx run rhino-cli:test:unit --skip-nx-cache` myself (exit 0, `Successfully ran target
-test:unit for project rhino-cli`), independent of the delegated agent's own test run. The
+  test:unit for project rhino-cli`), independent of the delegated agent's own test run. The
       "widen the covered-tree constant" sub-requirement is satisfied structurally, not via a
       second Rust constant: `DEFAULT_PATHS` in `governance_validate_readme_index.rs` stays the
       original unwidened 4-entry list (confirmed via `grep`), and its own doc comment now states
@@ -599,8 +599,8 @@ test:unit for project rhino-cli`), independent of the delegated agent's own test
       a straight rename, not a delete-then-re-add: the gate stays continuously armed through this
       commit (FR-3.19 — no enforcement gap)
       **Date**: 2026-08-13. **Status**: Done. **Files Changed**: `repo-config.yml`. Verified: `id:
-governance-readme-index` present with `command: governance readme-index validate`, `args:
-fail-kinds: [orphan, ghost]`, `scope: all-file-type` on both `pre-push` and `ci`. No
+  governance-readme-index` present with `command: governance readme-index validate`, `args:
+  fail-kinds: [orphan, ghost]`, `scope: all-file-type` on both `pre-push` and `ci`. No
       `paths:` override. `md-readme-index` id no longer present anywhere.
 - [x] `[AI]` **Teach `harness bindings generate` to flatten** (FR-3.18). A grouped source at
       `.claude/agents/<group>/<file>.md` must still emit `.opencode/agents/<name>.md` and
@@ -680,12 +680,12 @@ fail-kinds: [orphan, ghost]`, `scope: all-file-type` on both `pre-push` and `ci`
       split). Old `instruction-file-size-budget.md` confirmed gone.
 - [x] `[AI]` Rewrite every inbound link to the old convention path — discover the set live with
       `grep -rl "instruction-size\|instruction-file-size-budget" repo-governance .claude docs
-AGENTS.md` (10 files as of 2026-08-13, excluding the convention doc itself; **do not** use
+  AGENTS.md` (10 files as of 2026-08-13, excluding the convention doc itself; **do not** use
       a fixed count) and rewrite each hit
       **Date**: 2026-08-13. **Status**: Done. Verified: `grep -rl "instruction-size\|
       instruction-file-size-budget" repo-governance .claude docs AGENTS.md` returns zero matches.
 - [x] `[AI]` Separately, discover every `specs/` file naming the old gate — `grep -rl
-"instruction-size" specs` (9 files as of 2026-08-13, **do not** use a fixed count; a distinct
+  "instruction-size" specs` (9 files as of 2026-08-13, **do not** use a fixed count; a distinct
       sweep from the inbound-link grep above, since it targets Gherkin scenario/README text naming
       the gate, not markdown links to the convention doc) — and rewrite each hit: the 3
       `harness/repo-governance-instruction-size*.feature` files' scenario text (gate name, Step 0.5
@@ -726,7 +726,7 @@ AGENTS.md` (10 files as of 2026-08-13, excluding the convention doc itself; **do
       a pre-existing orphan (zero manifest.json reference) — deleted directly, re-verified
       `test:unit` still green.
 - [x] **Command**: `npx nx run rhino-cli:test:unit && npx nx run rhino-cli:test:quick && npx nx
-run rhino-cli:specs:behavior:coverage`
+  run rhino-cli:specs:behavior:coverage`
 - [x] **Acceptance**: exit 0 on all three; every new test passes; no `instruction-size` string
       remains outside `plans/done/`; `specs:behavior:coverage` confirms the new Gherkin under
       `specs/apps/rhino/behavior/rhino-cli/gherkin/governance/` stays in sync with the
@@ -734,10 +734,10 @@ run rhino-cli:specs:behavior:coverage`
       **Date**: 2026-08-13. **Status**: Done. Personally ran all three commands
       (`--skip-nx-cache`, not relying on Nx's cache) after both follow-up fixes (#93, #96/#97)
       independently verified complete: `test:unit` — `Successfully ran target test:unit for
-project rhino-cli`; `test:quick` (typecheck + lint/clippy `-D warnings` + test:unit +
+  project rhino-cli`; `test:quick` (typecheck + lint/clippy `-D warnings` + test:unit +
       test:specs) — `Successfully ran target test:quick for project rhino-cli`;
       `specs:behavior:coverage` — `Spec coverage valid! 69 specs, 504 scenarios, 2059 steps —
-all covered.` Phase 1b GREEN is complete.
+  all covered.` Phase 1b GREEN is complete.
 
 ### 1c. REFACTOR
 
@@ -761,7 +761,7 @@ all covered.` Phase 1b GREEN is complete.
 - [x] `[AI]` `cargo clippy` clean at warning level; `cargo fmt`
       **Date**: 2026-08-13. **Status**: Done. `cargo fmt --manifest-path apps/rhino-cli/Cargo.toml`
       then `-- --check` → `FMT_CLEAN`. `cargo clippy --manifest-path apps/rhino-cli/Cargo.toml
---all-targets -- -D warnings` → zero output, zero warnings/errors, exit 0.
+  --all-targets -- -D warnings` → zero output, zero warnings/errors, exit 0.
 - [x] **Command**: `apps/rhino-cli/scripts/rhino-bin.sh gate run --surface=pre-push`
 - [x] **Acceptance**: exit 0
       **Date**: 2026-08-13. **Status**: Done, narrowed scope (user-approved). The full
@@ -773,7 +773,7 @@ all covered.` Phase 1b GREEN is complete.
       `daemon.log` stale 5+ min. Root cause: system-wide resource exhaustion from _unrelated_
       concurrent worktree processes (5x duplicate `dotnet watch run --project apps/ose-be`, a
       `beaver-flutter` worktree's long-running flutter/dart processes, etc.) — `sysctl
-vm.swapusage` showed 92-94% swap used (17.4/18.4GB) throughout, `uptime` load average
+  vm.swapusage` showed 92-94% swap used (17.4/18.4GB) throughout, `uptime` load average
       peaked at 31.6. The affected-projects set is large because `rhino-cli` is a shared
       dependency invoked by nearly every project's `specs:*` targets — this is correct affected-
       set computation, not a bug, but the full sweep is unreliable to run to completion under
@@ -783,7 +783,7 @@ vm.swapusage` showed 92-94% swap used (17.4/18.4GB) throughout, `uptime` load av
       project (not the affected-projects sweep): `test:unit` 4 features/26 scenarios/102 steps
       all passed; `specs:structure-validation` 0 findings across all 7 spec areas;
       `specs:behavior:coverage` 69 specs/504 scenarios/2059 steps all covered — exit via `NX
-Successfully ran target test:quick for project rhino-cli`. Combined with the already-
+  Successfully ran target test:quick for project rhino-cli`. Combined with the already-
       verified `cargo clippy`/`cargo fmt` clean (previous checkbox), this confirms the FR-3.12/
       FR-3.18 rhino-cli changes are clean. The full cross-project `--surface=pre-push` sweep is
       **deferred, not verified this session** — must be re-run once host contention clears,
@@ -795,7 +795,7 @@ Successfully ran target test:quick for project rhino-cli`. Combined with the alr
 - [x] `[AI]` Confirm the `gates:` registry does **not** yet contain
       `governance-word-budget` or `governance-readme-completeness` — Phase 9 arms them
       **Date**: 2026-08-13. **Status**: Done. `grep -n 'id: governance-word-budget'
-repo-config.yml` and `grep -n 'id: governance-readme-completeness' repo-config.yml` both
+  repo-config.yml` and `grep -n 'id: governance-readme-completeness' repo-config.yml` both
       return no matches — neither gate is registered yet, as expected pre-Phase-9.
 - [x] `[AI]` Confirm the `instruction-size` gate entry **is** removed
       **Date**: 2026-08-13. **Status**: Done. `grep -n 'id: instruction-size' repo-config.yml`
@@ -804,7 +804,7 @@ repo-config.yml` and `grep -n 'id: governance-readme-completeness' repo-config.y
       `instruction-size:` config section replaced by `governance-word-budget:` (dark-launched,
       config-only, Phase 9 arms the gate) in an earlier phase of this plan.
 - [x] `[AI]` Confirm `governance-readme-index` **is** present and armed (`scope:
-all-file-type`, both `pre-push` and `ci`) immediately after this commit — it is the
+  all-file-type`, both `pre-push` and `ci`) immediately after this commit — it is the
       continuity-preserving rename of the already-armed `md-readme-index`, not a dark-launched
       gate; confirm `md-readme-index` no longer appears anywhere in `repo-config.yml`
       **Date**: 2026-08-13. **Status**: Done. `repo-config.yml:937-948` shows `id:
@@ -826,8 +826,8 @@ all-file-type`, both `pre-push` and `ci`) immediately after this commit — it i
       (which `changed_paths()` at `run.rs:655-670` resolves the same way as `pre-push` — via
       `merge_base_paths`, falling back to `staged_paths` when no origin/merge-base exists, exactly
       the throwaway fixture's condition). Fixture gate: `id:
-throwaway-ci-path-gated-check`, `command: touch was-run-on-ci.txt`, `surfaces: { ci: {
-scope: path-gated, trigger: [docs/] } }`. Run 1 (staged: `repo-config.yml`, `other.md` —
+  throwaway-ci-path-gated-check`, `command: touch was-run-on-ci.txt`, `surfaces: { ci: {
+  scope: path-gated, trigger: [docs/] } }`. Run 1 (staged: `repo-config.yml`, `other.md` —
       neither under `docs/`): `gate run --surface=ci` exit 0, marker file **not** created — gate
       correctly skipped. Run 2 (staged: same plus `docs/sample.md`): `gate run --surface=ci`
       printed `Running gate throwaway-ci-path-gated-check`, exit 0, marker file **created** — gate
@@ -855,7 +855,7 @@ scope: path-gated, trigger: [docs/] } }`. Run 1 (staged: `repo-config.yml`, `oth
       `governance` module/tests/golden-master fixtures, updated Gherkin specs — no unrelated
       changes swept in, both paths scoped to this plan's own work). `parity manifest generate` →
       `generated apps/rhino-cli/parity-manifest.sha256`, exit 0. `git add
-apps/rhino-cli/parity-manifest.sha256` staged.
+  apps/rhino-cli/parity-manifest.sha256` staged.
 - [x] `[AI]` `rhino-cli parity manifest validate`
       **Date**: 2026-08-13. **Status**: Done. `apps/rhino-cli/parity-manifest.sha256 is current`,
       exit 0.
@@ -950,9 +950,9 @@ Each phase performs the same four operations on its subtree (`<subtree>` = the p
       across two children in `tutorials/in-the-field/` lost its opening/closing fence twice
       (JPA entity/service pair, JDBC database-example pair) — repaired by closing the fence at
       each cut and adding a "Continued in/from" cross-link. `npx nx run
-rhino-cli:governance-word-budget:validation` reports 0 `[FAIL]` findings under
+  rhino-cli:governance-word-budget:validation` reports 0 `[FAIL]` findings under
       `repo-governance/conventions/` (verified via direct `rhino-cli governance word-budget
-validate` grepped to the subtree — the Nx target's own exit code reflects the whole
+  validate` grepped to the subtree — the Nx target's own exit code reflects the whole
       repo-wide scan, which still fails on out-of-scope Phase 3-5 subtrees as expected).
 - [x] `[AI]` **Frontmatter**: add `when_to_use` to every file in `<subtree>`, including new
       children; backfill `description` where missing. Acceptance:
@@ -960,14 +960,14 @@ validate` grepped to the subtree — the Nx target's own exit code reflects the 
       **Date**: 2026-08-14. **Status**: Done for Phase 2. Every parent and child file under
       `repo-governance/conventions/` carries `when_to_use` and `description` frontmatter (parents
       backfilled where missing; children inherit/derive from their split source). `rhino-cli md
-frontmatter validate repo-governance/conventions/` → `DOCS FRONTMATTER VALIDATION PASSED: no
-findings`, exit 0.
+  frontmatter validate repo-governance/conventions/` → `DOCS FRONTMATTER VALIDATION PASSED: no
+  findings`, exit 0.
 - [x] `[AI]` **Index**: create or update every `README.md` in `<subtree>` with annotated entries
       derived from target frontmatter; split directories are indexed by their parent. Acceptance:
       `npx nx run rhino-cli:governance-readme-index:validation` reports 0 `orphan`/`ghost`
       failures under `<subtree>` (this Nx target maps to the already-armed
       `governance-readme-index` gate), **and** `rhino-cli governance readme-index validate
-<subtree>` (direct invocation — `governance-readme-completeness` is not armed until Phase 9, so
+  <subtree>` (direct invocation — `governance-readme-completeness` is not armed until Phase 9, so
       this must be run directly, not via its Nx target) reports 0 `missing`/`unannotated`
       findings under `<subtree>`
       **Date**: 2026-08-14. **Status**: Done for Phase 2. All 6 subdirectory `README.md` files
@@ -989,7 +989,7 @@ findings`, exit 0.
       dark-launched kinds). `repo-governance/README.md` (one level above the subtree) needed one
       matching one-line fix since it links into `conventions/README.md`.
 - [x] `[AI]` **Verify**: `rhino-cli md links validate && rhino-cli md heading-hierarchy validate
-&& npm run lint:md`. Acceptance: all three exit 0
+  && npm run lint:md`. Acceptance: all three exit 0
       **Date**: 2026-08-14. **Status**: Done. `md heading-hierarchy validate` and `npm run
       lint:md` both exit 0 repo-wide (the latter after `markdownlint-cli2 --fix` cleared ~100
       mechanical MD012/MD029 findings introduced by the split template's trailing blank lines and
@@ -1200,7 +1200,7 @@ Depends on Phase 6 (which creates new skills).
   `[FAIL]` findings (2 `.opencode/agents/` mirrors 2-3 words over budget from their `.claude/`
   source, `apps/rhino-cli/README.md` at 1041w, and 10 files under Nx-vendored
   `.opencode/skills/{monitor-ci,nx-generate,nx-import,nx-plugins,nx-run-tasks,nx-workspace,
-link-workspace-packages}/` + `.opencode/commands/monitor-ci.md` traced to vendor commit
+  link-workspace-packages}/` + `.opencode/commands/monitor-ci.md` traced to vendor commit
   `4239f3d79` with no `.claude/` source of truth). Fixed the two near-miss `.claude/agents/`
   sources and trimmed `apps/rhino-cli/README.md` to 884w; added the Nx-vendor tree to
   `args.exclude` (same class as the existing `.fvm/` exclude — not a per-file waiver, a whole
@@ -1210,7 +1210,7 @@ link-workspace-packages}/` + `.opencode/commands/monitor-ci.md` traced to vendor
       already-armed `governance-readme-index`) with **`pre-push` and `ci` only**, both
       `scope: path-gated`, `ci-group: governance`, the narrower 7-entry trigger list from
       `prd.md` §FR-1.11 — no mirror trees, no `plans/` — and the `args: { paths: [...6-entry
-FR-3.7 list], fail-kinds: [missing, unannotated] }` block from `prd.md` FR-1.11's YAML (the
+  FR-3.7 list], fail-kinds: [missing, unannotated] }` block from `prd.md` FR-1.11's YAML (the
       mechanism that makes this gate scan the widened scope and fail only on the two new finding
       kinds — `tech-docs.md` §4 "The mechanism"). This gate flips `missing`/`unannotated`
       from dark-launched to enforced (FR-3.20); `governance-readme-index` (`orphan`/`ghost`) is
@@ -1332,10 +1332,10 @@ path-gating proof, since it was never dark-launched:
       entries unarmed, exactly mirroring `ose-public`'s Phase 1 registration state
 - [ ] `[AI]` `git mv` and rewrite the convention doc; rewrite inbound links — discover the set
       live with `grep -rl "instruction-size\|instruction-file-size-budget" repo-governance
-.claude docs AGENTS.md` in the private-sibling checkout; do not reuse the `ose-public` count
+  .claude docs AGENTS.md` in the private-sibling checkout; do not reuse the `ose-public` count
 - [ ] `[AI]` `rhino-cli parity manifest generate && git add` + `validate`
 - [ ] **Command**: `npx nx run rhino-cli:test:quick && npx nx run
-rhino-cli:specs:behavior:coverage`
+  rhino-cli:specs:behavior:coverage`
 - [ ] **Acceptance**: both exit 0; the rhino-cli boundary diff against `ose-public` is empty;
       `specs:behavior:coverage` confirms the copied Gherkin stays in sync (NFR-4)
 - [ ] `[AI]` Commit thematically (per §Commit Guidelines), push, open PR10, run the PR review
@@ -1407,10 +1407,10 @@ Each phase performs:
       derived from target frontmatter; split directories are indexed by their parent. Acceptance:
       `npx nx run rhino-cli:governance-readme-index:validation` reports 0 `orphan`/`ghost`
       failures under `<subtree>` (armed Nx target), **and** `rhino-cli governance readme-index
-validate <subtree>` (direct invocation — `governance-readme-completeness` is not armed until
+  validate <subtree>` (direct invocation — `governance-readme-completeness` is not armed until
       Phase 16) reports 0 `missing`/`unannotated` findings under `<subtree>`
 - [ ] `[AI]` **Verify**: `rhino-cli md links validate && rhino-cli md heading-hierarchy validate
-&& npm run lint:md`. Acceptance: all three exit 0
+  && npm run lint:md`. Acceptance: all three exit 0
 - [ ] `[AI]` **Phase 14 only** — behavioural verification: invoke at least five migrated agents
       on real tasks and confirm each reads its reference modules and applies a rule that lives
       only in a module. Record transcripts under `evidence/phase-14-agent-verification/`.

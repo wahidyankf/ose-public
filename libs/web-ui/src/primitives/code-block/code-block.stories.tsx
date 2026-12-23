@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { JSX } from "react/jsx-runtime";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { CodeBlock } from "./code-block";
 
@@ -16,8 +17,9 @@ const SAMPLE_CODE = [
 /**
  * A stand-in for the app's already-highlighted `rehype-pretty-code` figure, styled to resemble the
  * real `github-light` / `github-dark` code ground so the overlaid button's contrast is visible.
+ * @returns {JSX.Element} A themed figure containing the story's code sample in a preformatted element.
  */
-function HighlightedFigure() {
+function HighlightedFigure(): JSX.Element {
   return (
     <figure className="m-0 overflow-x-auto rounded-md bg-[#f6f8fa] p-4 dark:bg-[#24292e]">
       <pre className="m-0 font-mono text-sm text-[#24292e] dark:text-[#e1e4e8]">
@@ -48,8 +50,8 @@ const meta: Meta<typeof CodeBlock> = {
       </div>
     ),
   ],
-  render: (args) => (
-    <CodeBlock {...args}>
+  render: ({ code, copyLabel, copiedLabel }) => (
+    <CodeBlock code={code} copyLabel={copyLabel} copiedLabel={copiedLabel}>
       <HighlightedFigure />
     </CodeBlock>
   ),

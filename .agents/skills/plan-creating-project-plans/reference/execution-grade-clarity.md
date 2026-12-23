@@ -10,7 +10,7 @@ with no professional work experience and no repository or stack context.**
 
 - **Explicit file path(s)** when the action touches a known file. When the path cannot be determined at authoring time, give the maximum-possible-detail target: parent directory + naming pattern + sibling reference (e.g., "new file under `apps/organiclever-www/src/lib/` following the pattern of sibling `auth.ts`").
 - **Explicit shell command(s)** verbatim when applicable (e.g.,
-  `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web:test:quick`), not
+  `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:test:quick`), not
   "run the lint".
 - **Prerequisites, expected failure/pass state, failure handling, and evidence destination** for
   each action; never assume professional experience supplies a missing step.
@@ -47,7 +47,7 @@ Do not duplicate that exception here.
 - [ ] Edit `apps/organiclever-www/src/server/trpc.ts`: wrap the public router with
       `unstable_cache(..., { revalidate: 300 })`. Verify the named caching cases with the focused
       runner command; phase/pre-PR full regression proof runs
-      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ose-web:test:quick` — all tests pass.
+      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:test:quick` — all tests pass.
 ```
 
 **Bad**:
@@ -75,7 +75,7 @@ case selection follows [Focused Runs and Regression Gates](../../../../repo-gove
 **Good**:
 
 ```markdown
-- [ ] Run `rtk npm run affected:lint` — the existing guarded root alias exits 0 with no errors reported.
+- [ ] Run `rtk pnpm run affected:lint` — the existing guarded root alias exits 0 with no errors reported.
 ```
 
 See [Plans Organization Convention §Execution-Grade Clarity](../../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md#execution-grade-clarity-hard-rule) for the authoritative rule.

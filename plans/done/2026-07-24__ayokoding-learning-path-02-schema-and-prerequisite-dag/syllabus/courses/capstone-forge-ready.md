@@ -76,7 +76,7 @@ editing fluency + Lua + a real extended config.
 - **Ordered steps**:
   1. `capstone-forge-ready/code/nvim-config/` — a self-contained config repo (init.lua + `lua/` tree +
      pinned plugin lockfile). Verify a clean `XDG_CONFIG_HOME=$(mktemp -d) nvim --headless "+checkhealth"
-"+qa"` bootstraps and reports healthy.
+     "+qa"` bootstraps and reports healthy.
   2. `capstone-forge-ready/code/sample-project/` — a small Python project. Open it in the forge; verify
      LSP diagnostics + Treesitter highlighting appear.
   3. Drive a scripted, mouse-free refactor across the sample project using motions + macros + quickfix

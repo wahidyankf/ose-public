@@ -39,4 +39,4 @@ topic (e.g., `#authentication`, `#api`, `#setup`, `#configuration`).
    explanations, and complete rule lists belong in convention docs instead.
 5. **Size awareness**: `AGENTS.md` is held to the Governance Word-Budget Convention, whose thresholds live in
    `repo-config.yml` and are checked by the `word-budget` gate on pull requests (`./rhino governance word-budget
-validate`). Every addition must remain minimal and essential — when in doubt, link rather than duplicate.
+   validate`). Every addition must remain minimal and essential — when in doubt, link rather than duplicate.

@@ -1,4 +1,5 @@
 import React from "react";
+import { highlightText } from "./highlight-text-parts";
 
 interface HighlightTextProps {
   text: string;
@@ -6,24 +7,6 @@ interface HighlightTextProps {
   highlightClassName?: string;
 }
 
-export const highlightText = (
-  text: string,
-  searchTerm: string,
-  highlightClassName = "bg-yellow-300 text-gray-900",
-): React.ReactNode => {
-  if (!searchTerm) return text;
-  const regex = new RegExp(`(${searchTerm})`, "gi");
-  return text.split(regex).map((part, index) =>
-    regex.test(part) ? (
-      <mark key={index} className={highlightClassName}>
-        {part}
-      </mark>
-    ) : (
-      part
-    ),
-  );
-};
-
-export const HighlightText: React.FC<HighlightTextProps> = ({ text, searchTerm, highlightClassName }) => {
+export function HighlightText({ text, searchTerm, highlightClassName }: Readonly<HighlightTextProps>): React.ReactNode {
   return <>{highlightText(text, searchTerm, highlightClassName)}</>;
-};
+}

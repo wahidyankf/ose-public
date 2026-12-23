@@ -19,7 +19,6 @@ its reason. Stack IDs per project live in the inventory in `repo-config.yml`.
 - [organiclever-www](../../../../../apps/organiclever-www/README.md)
 - [organiclever-www-fe-e2e](../../../../../apps/organiclever-www-fe-e2e/README.md)
 - [ayokoding-data](../../../../../libs/ayokoding-data/README.md)
-- [fsharp-env-loader](../../../../../libs/fsharp-env-loader/README.md)
 - [ts-env-loader](../../../../../libs/ts-env-loader/README.md)
 - [web-ui](../../../../../libs/web-ui/README.md)
 - [web-ui-token](../../../../../libs/web-ui-token/README.md)
@@ -29,7 +28,7 @@ its reason. Stack IDs per project live in the inventory in `repo-config.yml`.
 
 ## Projects Without a README
 
-- `ci-scripts` (`.github/scripts`, `shell`) — Bash scripts that CI workflows and `npm run doctor` call. The `shellcheck`
+- `ci-scripts` (`.github/scripts`, `shell`) — Bash scripts that CI workflows and `pnpm run doctor` call. The `shellcheck`
   gate checks them; they have no Nx project and no Unit target.
 - `agent-hooks` (`.claude/hooks`, `shell`) — The primary coding agent's hook scripts. Each tested hook has a sibling `*.test.sh` run
   with `bash`; the `shellcheck` gate checks every script.
@@ -42,10 +41,7 @@ its reason. Stack IDs per project live in the inventory in `repo-config.yml`.
 
 ## Version Sources
 
-- `typescript`, `javascript`, `react`, `nextjs`: each project's `package.json`; Node in the root `package.json` `volta`
-  block
+- `typescript`, `javascript`, `react`, `nextjs`: each project's `package.json`; Node in the root `.mise.toml` and pnpm in the root `package.json` `packageManager` field
 - `nx`: the root `package.json`
-- `fsharp`, `aspnet-core`, `giraffe`: each project's `.fsproj` (target framework and package references), and its
-  `global.json` (SDK version) where present
 - `golang`: `apps/ayokoding-web/go.mod` (`go` directive and `toolchain` line)
 - `shell`: the host Bash; no tracked file pins it

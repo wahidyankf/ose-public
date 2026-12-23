@@ -22,6 +22,7 @@
     },
     "typecheck": {
       "executor": "nx:run-commands",
+      "dependsOn": ["typecheck:js"],
       "options": {
         "command": "mix compile --warnings-as-errors && MIX_ENV=test mix dialyzer",
         "cwd": "apps/ose-web"
@@ -34,10 +35,18 @@
         "{projectRoot}/mix.lock"
       ]
     },
+    "typecheck:js": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec tsc --noEmit",
+        "cwd": "apps/ose-web"
+      },
+      "cache": false
+    },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && mix hex.audit && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7 && ../../node_modules/.bin/oxlint -c .oxlintrc.json --deny-warnings --report-unused-disable-directives priv/static/js",
+        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && mix hex.audit && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7 && pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives priv/static/js tests/unit",
         "cwd": "apps/ose-web"
       },
       "cache": true,
@@ -49,8 +58,9 @@
         "{projectRoot}/.credo.exs",
         "{projectRoot}/mix.exs",
         "{projectRoot}/mix.lock",
-        "{projectRoot}/.oxlintrc.json",
+        "{workspaceRoot}/.oxlintrc.json",
         "{projectRoot}/priv/static/js/**/*.js",
+        "{projectRoot}/tests/unit/**/*.ts",
         "{projectRoot}/test/support/**/*.ex"
       ]
     },
@@ -64,8 +74,27 @@
       "inputs": ["{projectRoot}/lib/**/*.ex", "{projectRoot}/mix.exs", "{projectRoot}/mix.lock"],
       "outputs": ["{projectRoot}/_build"]
     },
+    "test:unit:js": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "if grep -rn -E --include='*.ts' '\\b(it|test|describe)\\.(skip|only|todo)\\(' tests/unit; then echo 'ERROR: skipped tests found in browser unit tests'; exit 1; fi && pnpm exec vitest run --environment jsdom --coverage --coverage.include=priv/static/js/mermaid-init.js --coverage.include=priv/static/js/search.js --coverage.include=priv/static/js/theme.js --coverage.thresholds.lines=99 --coverage.reportsDirectory=coverage/browser tests/unit",
+        "cwd": "apps/ose-web"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/priv/static/js/mermaid-init.js",
+        "{projectRoot}/priv/static/js/search.js",
+        "{projectRoot}/priv/static/js/theme.js",
+        "{projectRoot}/tests/unit/**/*.ts",
+        "{projectRoot}/tsconfig.json",
+        "{workspaceRoot}/package.json",
+        "{workspaceRoot}/pnpm-lock.yaml"
+      ],
+      "outputs": ["{projectRoot}/coverage/browser"]
+    },
     "test:unit": {
       "executor": "nx:run-commands",
+      "dependsOn": ["test:unit:js"],
       "options": {
         "command": "if grep -rn -E --include='*.exs' --exclude-dir=_build --exclude-dir=deps --exclude-dir=cover '\\\\b(ExUnit\\\\.configure|@tag :skip|@tag skip)' test; then echo 'ERROR: skipped tests found in test files above - remove before merging'; exit 1; fi && MIX_ENV=test mix test --warnings-as-errors --cover test/unit",
         "cwd": "apps/ose-web"
@@ -127,7 +156,8 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ose-web/test/**/*.exs"
+        "{workspaceRoot}/apps/ose-web/test/**/*.exs",
+        "{workspaceRoot}/apps/ose-web/tests/unit/**/*.ts"
       ]
     },
     "test:quick": {
@@ -135,23 +165,23 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run ose-web:typecheck",
+            "command": "pnpm exec nx run ose-web:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ose-web:lint",
+            "command": "pnpm exec nx run ose-web:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ose-web:test:unit",
+            "command": "pnpm exec nx run ose-web:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ose-web:test:architecture",
+            "command": "pnpm exec nx run ose-web:test:architecture",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ose-web:test:behaviour:coverage",
+            "command": "pnpm exec nx run ose-web:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -161,11 +191,12 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ose-web/test/**/*.exs"
+        "{workspaceRoot}/apps/ose-web/test/**/*.exs",
+        "{workspaceRoot}/apps/ose-web/tests/unit/**/*.ts"
       ]
     },
     "release": {

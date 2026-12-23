@@ -15,7 +15,7 @@ Next.js 16 App Router app using feature contexts, PGlite local-first storage, Ef
 
 ## Feature-context Architecture
 
-Every feature lives inside one feature context under `src/contexts/<bc>/` with strict `domain`/`application`/`infrastructure`/`presentation` layer rules (ESLint `boundaries`, error severity). See [Feature-context Architecture](./reference/bounded-context-architecture.md) for layer rules, the feature-adding workflow, and XState placement.
+Every feature lives inside one feature context under `src/contexts/<bc>/` with strict `domain`/`application`/`infrastructure`/`presentation` layer rules (Oxlint `boundaries`, error severity). See [Feature-context Architecture](./reference/bounded-context-architecture.md) for layer rules, the feature-adding workflow, and XState placement.
 
 ## Design System
 

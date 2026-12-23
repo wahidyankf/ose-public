@@ -3,11 +3,22 @@
 // supported compose file or Dockerfile pulls must therefore name its registry. A `FROM` that names an earlier build
 // stage pulls nothing and is exempt, and `scratch` is the empty base.
 import { strict as assert } from "node:assert";
-import { readdirSync, readFileSync } from "node:fs";
-import { basename, join, relative, resolve, sep } from "node:path";
+import { execFileSync } from "node:child_process";
+import {
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import test from "node:test";
 
-const ROOT = resolve(import.meta.dirname, "..");
+const ROOT = path.resolve(import.meta.dirname, "..");
 const SCANNED_ROOTS = ["apps", "infra", "libs", "scripts"];
 const SKIPPED_DIRS = new Set([
   ".git",
@@ -22,54 +33,143 @@ const SKIPPED_DIRS = new Set([
   "obj",
   "worktrees",
 ]);
-const COMPOSE_NAME = /^(?:docker-)?compose(?:\.[\w-]+)*\.ya?ml$/;
-const DOCKERFILE_NAME = /^Dockerfile(?:\.[\w-]+)*$/;
+const COMPOSE_NAME = /^(?:docker-)?compose(?:\.[\w-]+)*\.ya?ml$/u;
+const DOCKERFILE_NAME = /^Dockerfile(?:\.[\w-]+)*$/u;
+const CONTAINER_PATHS = SCANNED_ROOTS.flatMap((root) =>
+  ["Dockerfile*", "compose*.yml", "compose*.yaml", "docker-compose*.yml", "docker-compose*.yaml"].map(
+    (name) => `:(glob)${root}/**/${name}`,
+  ),
+);
 
-function filesUnder(dir) {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return SKIPPED_DIRS.has(entry.name) ? [] : filesUnder(path);
-    return [path];
+/**
+ * @param {string} file - Repository-relative file path.
+ * @returns {boolean}
+ */
+const isComposeFile = (file) => COMPOSE_NAME.test(path.basename(file));
+/**
+ * @param {string} file - Repository-relative file path.
+ * @returns {boolean}
+ */
+const isDockerfile = (file) => DOCKERFILE_NAME.test(path.basename(file));
+
+/**
+ * @param {string} root - Repository root.
+ * @returns {string[]}
+ */
+function discoverContainerFiles(root) {
+  const checkout = realpathSync(root);
+  const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd: checkout, encoding: "utf8" }).trim();
+  if (realpathSync(gitRoot) !== checkout) {
+    throw new Error("Container inventory requires its own repository root");
+  }
+  const inventory = execFileSync(
+    "git",
+    ["ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", ...CONTAINER_PATHS],
+    { cwd: checkout, encoding: "utf8" },
+  );
+  return (
+    [...new Set(inventory.split("\0").filter(Boolean))]
+      // Keep the established project and teaching-content boundaries.
+      .filter(
+        (file) =>
+          !file
+            .split("/")
+            .slice(0, -1)
+            .some((directory) => SKIPPED_DIRS.has(directory)),
+      )
+      .filter((file) => isComposeFile(file) || isDockerfile(file))
+      .filter((file) => {
+        const candidate = path.resolve(checkout, file);
+        const metadata = lstatSync(candidate, { throwIfNoEntry: false });
+        if (metadata === undefined) {
+          return false;
+        }
+        if (!metadata.isFile() || realpathSync(candidate) !== candidate) {
+          throw new Error(`Container file is not a regular checkout file: ${file}`);
+        }
+        return true;
+      })
+      .toSorted()
+  );
+}
+
+const containerFiles = discoverContainerFiles(ROOT);
+
+/**
+ * @param {string} text - Compose file contents.
+ * @returns {string[]}
+ */
+function composeImages(text) {
+  return [...text.matchAll(/^\s*image:[ \t]*["']?(?<image>[^\s"'#]+)/gmu)].map((match) => {
+    const image = match.groups?.image;
+    if (image === undefined) {
+      throw new Error("Expected a captured image reference");
+    }
+    return image;
   });
 }
 
-const isComposeFile = (file) => COMPOSE_NAME.test(basename(file));
-const isDockerfile = (file) => DOCKERFILE_NAME.test(basename(file));
-
-const containerFiles = SCANNED_ROOTS.flatMap((root) => filesUnder(resolve(ROOT, root)))
-  .map((path) => relative(ROOT, path).split(sep).join("/"))
-  .filter((file) => isComposeFile(file) || isDockerfile(file))
-  .sort();
-
-function composeImages(text) {
-  return [...text.matchAll(/^\s*image:[ \t]*["']?([^\s"'#]+)/gm)].map((match) => match[1]);
-}
-
-// Returns the base images a Dockerfile pulls: every FROM whose image is neither `scratch` nor an earlier stage.
+/**
+ * Returns the base images a Dockerfile pulls: every FROM whose image is neither scratch nor an earlier stage.
+ * @param {string} text - Dockerfile contents.
+ * @returns {string[]}
+ */
 function pulledBaseImages(text) {
   const stages = new Set(["scratch"]);
+  /** @type {string[]} */
   const pulled = [];
   for (const line of text.split("\n")) {
     const trimmed = line.trim();
-    if (!/^FROM\s/i.test(trimmed)) continue;
+    if (!/^FROM\s/iu.test(trimmed)) {
+      continue;
+    }
     const [image, keyword, stage] = trimmed
-      .split(/\s+/)
+      .split(/\s+/u)
       .slice(1)
       .filter((token) => !token.startsWith("--"));
-    if (!stages.has(image.toLowerCase())) pulled.push(image);
-    if (keyword?.toUpperCase() === "AS" && stage) stages.add(stage.toLowerCase());
+    if (image === undefined) {
+      throw new Error("A FROM directive must name a base image");
+    }
+    if (!stages.has(image.toLowerCase())) {
+      pulled.push(image);
+    }
+    if (keyword?.toUpperCase() === "AS" && stage) {
+      stages.add(stage.toLowerCase());
+    }
   }
   return pulled;
 }
 
-// A reference names its registry when it has a path and the first segment is a host (a dot, a port, or localhost).
-// A bare `node:24-alpine` has no path, so its first segment is the image name, not a host.
+/**
+ * A registry reference has a path and a host (a dot, a port, or localhost) in its first segment.
+ * @param {string} reference - Pulled image reference.
+ * @returns {boolean}
+ */
 function namesRegistry(reference) {
-  const [host, ...path] = reference.split("/");
-  return path.length > 0 && (host === "localhost" || /[.:]/.test(host));
+  const [host = "", ...imagePath] = reference.split("/");
+  return imagePath.length > 0 && (host === "localhost" || /[.:]/u.test(host));
 }
 
-const readRepo = (file) => readFileSync(resolve(ROOT, file), "utf8");
+/**
+ * @param {string} file - Repository-relative file path.
+ * @returns {string}
+ */
+const readRepo = (file) => readFileSync(path.resolve(ROOT, file), "utf8");
+
+/**
+ * @param {string} root - Repository root.
+ * @param {string[]} files - Discovered candidate container files.
+ * @returns {string[]}
+ */
+function findDockerfileOffenders(root, files) {
+  return files
+    .filter((file) => isDockerfile(file))
+    .flatMap((file) =>
+      pulledBaseImages(readFileSync(path.resolve(root, file), "utf8"))
+        .filter((image) => !namesRegistry(image))
+        .map((image) => `${file}: FROM ${image}`),
+    );
+}
 
 test("the scan reaches the known supported compose files and Dockerfiles", () => {
   for (const expected of ["infra/dev/organiclever-www/docker-compose.yml", "apps/organiclever-www/Dockerfile"]) {
@@ -78,21 +178,52 @@ test("the scan reaches the known supported compose files and Dockerfiles", () =>
 });
 
 test("every image a supported compose file declares names its registry", () => {
-  const offenders = containerFiles.filter(isComposeFile).flatMap((file) =>
-    composeImages(readRepo(file))
-      .filter((image) => !namesRegistry(image))
-      .map((image) => `${file}: image: ${image}`),
-  );
+  const offenders = containerFiles
+    .filter((file) => isComposeFile(file))
+    .flatMap((file) =>
+      composeImages(readRepo(file))
+        .filter((image) => !namesRegistry(image))
+        .map((image) => `${file}: image: ${image}`),
+    );
   assert.deepEqual(offenders, []);
 });
 
 test("every base image a supported Dockerfile pulls names its registry", () => {
-  const offenders = containerFiles.filter(isDockerfile).flatMap((file) =>
-    pulledBaseImages(readRepo(file))
-      .filter((image) => !namesRegistry(image))
-      .map((image) => `${file}: FROM ${image}`),
-  );
+  const offenders = findDockerfileOffenders(ROOT, containerFiles);
   assert.deepEqual(offenders, []);
+});
+
+test("container inventory excludes ignored generated templates but still checks an operational candidate", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "ose-container-inventory-"));
+  try {
+    const env = {
+      PATH: "/usr/bin:/bin",
+      GIT_CONFIG_NOSYSTEM: "1",
+      GIT_CONFIG_GLOBAL: "/dev/null",
+      GIT_CEILING_DIRECTORIES: tmpdir(),
+    };
+    execFileSync("git", ["init", "-q", "--template=", root], { cwd: root, env });
+    for (const directory of SCANNED_ROOTS) {
+      mkdirSync(path.join(root, directory));
+    }
+    const ignoredDirectory = path.join(root, "apps/service/deps/phoenix/priv/templates");
+    mkdirSync(ignoredDirectory, { recursive: true });
+    writeFileSync(path.join(root, ".gitignore"), "/apps/service/deps/\n");
+    const placeholder = `FROM \${BUILDER_IMAGE}\n`;
+    writeFileSync(path.join(ignoredDirectory, "Dockerfile.eex"), placeholder);
+    writeFileSync(path.join(root, "apps/service/Dockerfile.candidate"), placeholder);
+    writeFileSync(path.join(root, "infra/compose.yml"), "services: {}\n");
+
+    const files = discoverContainerFiles(root);
+    assert.deepEqual(files, ["apps/service/Dockerfile.candidate", "infra/compose.yml"]);
+    assert.deepEqual(findDockerfileOffenders(root, files), [
+      `apps/service/Dockerfile.candidate: FROM \${BUILDER_IMAGE}`,
+    ]);
+    symlinkSync(path.join(ignoredDirectory, "Dockerfile.eex"), path.join(root, "apps/service/Dockerfile.link"));
+    assert.throws(() => discoverContainerFiles(root), /Container file is not a regular checkout file/u);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("a FROM naming an earlier stage is exempt, a later stage is not, and a bare Docker Hub name is flagged", () => {

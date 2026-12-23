@@ -105,12 +105,12 @@ PASS: **Reproducible (Required)**:
 ```markdown
 ## Environment Setup
 
-1. Install Volta: `curl https://get.volta.sh | bash`
+1. Install the pinned mise release following the setup workflow
 2. Clone repository: `git clone https://github.com/org/repo.git`
-3. Enter directory: `cd repo` (Volta auto-activates correct Node.js/npm)
-4. Install dependencies: `npm ci`
+3. Enter directory: `cd repo` (mise auto-activates correct Node.js/pnpm)
+4. Install dependencies: `pnpm install --frozen-lockfile`
 5. Copy environment: `cp .env.example .env`
-6. Start development: `npm run dev`
+6. Start development: `pnpm run dev`
 
 Expected result: Application running at http://localhost:3000
 ```

@@ -16,7 +16,7 @@ Instead:
 - Fold each spec-gap (`SG-###`) into that same section as its own unchecked checkbox tied to the
   host plan's `specs/**` coverage steps.
 - Write cited screenshots into the **host plan's** `evidence/` subfolder.
-- Run `npm run lint:md` over the edited `delivery.md`, and return the same severity-count summary to
+- Run `pnpm run lint:md` over the edited `delivery.md`, and return the same severity-count summary to
   the orchestrator.
 
 ## Mode `local-tmp` — a throwaway findings file for direct fixing

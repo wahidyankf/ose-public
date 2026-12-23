@@ -167,9 +167,9 @@ own "last updated" date, and the benchmark version each score belongs to.
 
    ```bash
    ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
-     npm exec nx -- run ayokoding-web:test:quick
+     pnpm exec nx run ayokoding-web:test:quick
    ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
-     npm exec nx -- run ayokoding-web:test:integration
+     pnpm exec nx run ayokoding-web:test:integration
    ```
 
    Follow the [benchmark refresh verification workflow][verify] for the source spot-check, front-end

@@ -285,7 +285,7 @@ Colocated under `just-enough-python/learning/code/`; each is a complete file run
 - **ex-61 · argparse-cli** — build an `argparse` CLI with one positional `name` argument — verify
   `python3 cli.py Ada` prints `Hello, Ada`. (co-20)
 - **ex-62 · argparse-optional-flag** — add a `--upper` store-true flag — verify `python3 cli.py Ada
---upper` prints `HELLO, ADA`. (co-20)
+  --upper` prints `HELLO, ADA`. (co-20)
 - **ex-63 · argparse-help** — verify `python3 cli.py -h` prints a usage block and exits 0. (co-20)
 - **ex-64 · multi-module-package** — a package with `app/__main__.py` importing `app/util.py` — verify
   `python3 -m app` prints the util function's result. (co-20)

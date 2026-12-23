@@ -9,29 +9,31 @@
     "start": "next start --port 3200"
   },
   "dependencies": {
-    "@open-sharia-enterprise/ts-env-loader": "*",
-    "@open-sharia-enterprise/web-ui": "*",
-    "@open-sharia-enterprise/web-ui-token": "*",
+    "@open-sharia-enterprise/ts-env-loader": "workspace:*",
+    "@open-sharia-enterprise/web-ui": "workspace:*",
+    "@open-sharia-enterprise/web-ui-token": "workspace:*",
     "@t3-oss/env-nextjs": "0.13.11",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "zod": "4.3.6"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@amiceli/vitest-cucumber": "6.3.0",
-    "@tailwindcss/postcss": "4.2.1",
+    "@tailwindcss/postcss": "4.3.5",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.2",
     "@types/node": "22.19.15",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "^5.1.4",
-    "@vitest/coverage-v8": "4.1.0",
+    "@vitest/coverage-v8": "4.1.12",
     "jsdom": "29.0.0",
-    "tailwindcss": "4.2.1",
-    "typescript": "5.8.3",
-    "vite-tsconfig-paths": "6.1.1",
-    "vitest": "4.1.0"
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

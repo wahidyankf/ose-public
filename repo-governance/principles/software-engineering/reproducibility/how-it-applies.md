@@ -1,13 +1,13 @@
 ---
-description: Shows reproducible patterns for Volta-based version pinning, lockfile-based dependency installs, and explicit dependency version ranges.
+description: Shows reproducible patterns for mise-based version pinning, lockfile-based dependency installs, and explicit dependency version ranges.
 when_to_use: Use when pinning a runtime version or dependency and needing a concrete reproducible-versus-floating example.
 ---
 
 # How It Applies
 
-## Version Pinning with Volta
+## Version Pinning with mise
 
-**Context**: Ensuring consistent Node.js and npm versions.
+**Context**: Ensuring consistent Node.js and pnpm versions.
 
 PASS: **Reproducible (Our Approach)**:
 
@@ -15,17 +15,16 @@ PASS: **Reproducible (Our Approach)**:
 // package.json
 {
   "name": "open-sharia-enterprise",
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
+  "packageManager": "pnpm@12.29.0"
 }
 ```
 
+The committed .mise.toml pins Node.js 24.24.0 and pnpm 12.29.0.
+
 **Why this works**:
 
-- Volta automatically uses specified versions when entering directory
-- All developers get Node.js 24.13.1 and npm 11.10.1
+- mise automatically uses specified versions when entering directory
+- All developers get Node.js 24.24.0 and pnpm 12.29.0
 - CI/CD uses same versions
 - No manual version management needed
 
@@ -50,28 +49,28 @@ PASS: **Reproducible (Required)**:
 
 ```bash
 # Install from lockfile - exact versions
-npm ci
+pnpm install --frozen-lockfile
 
 # Lockfile in git - committed
-git add package-lock.json
+git add pnpm-lock.yaml
 git commit -m "chore: update dependencies"
 ```
 
-**Why this works**: `package-lock.json` locks exact versions of all dependencies and sub-dependencies. `npm ci` installs exactly what's in lockfile.
+**Why this works**: `pnpm-lock.yaml` locks exact versions of all dependencies and sub-dependencies. `pnpm install --frozen-lockfile` installs exactly what's in lockfile.
 
 FAIL: **Non-reproducible (Avoid)**:
 
 ```bash
 # FAIL: Install from package.json - floating versions
-npm install  # Gets latest within semver range
+pnpm install --no-frozen-lockfile  # May resolve an unreviewed version
 
 # FAIL: Lockfile gitignored
-echo "package-lock.json" >> .gitignore
+echo "pnpm-lock.yaml" >> .gitignore
 ```
 
 **Why this fails**:
 
-- `npm install` may install different versions on different machines
+- An unfrozen install may resolve different versions on different machines
 - Without lockfile in git, each developer gets different dependency tree
 - "Works on my machine" because you have different versions
 
@@ -89,7 +88,7 @@ PASS: **Reproducible (Recommended)**:
     "react-dom": "18.2.0"
   },
   "devDependencies": {
-    "prettier": "3.1.0",
+    "oxfmt": "0.82.0",
     "husky": "8.0.3"
   }
 }
@@ -97,17 +96,9 @@ PASS: **Reproducible (Recommended)**:
 
 **Why this works**: Exact versions mean lockfile is more stable. Upgrades are deliberate, not accidental.
 
-**Acceptable with lockfile**:
-
-```json
-{
-  "dependencies": {
-    "react": "^18.2.0"
-  }
-}
-```
-
-**Why this is acceptable**: With `package-lock.json` committed, everyone gets same version. `^` allows patch updates when you run `npm update`.
+The repository requires exact versions in its manifests under the
+[Dependency Bump Stability Policy](../../../development/workflow/dependency-bump-policy.md).
+A lockfile alone does not authorize ranges.
 
 FAIL: **Non-reproducible (Avoid)**:
 

@@ -30,10 +30,10 @@ cities dataset recomposes from cost-of-living.json + fx.json
 ## Artifacts (all new, all under `libs/ayokoding-data/`)
 
 - `data/ai-benchmark.json` — `{ dataset, benchmarks, operators,
-priceSources }`; 93 models, `lastUpdated` 2026-10-14; model without price
+  priceSources }`; 93 models, `lastUpdated` 2026-10-14; model without price
   (e.g. `gemini-4-argon`) carries no `price` key.
 - `data/cost-of-living.json` — `{ snapshotDate, countries, cities,
-roleMatrix: { snapshotDate, ladder, salaries } }`; 28 countries,
+  roleMatrix: { snapshotDate, ladder, salaries } }`; 28 countries,
   31 cities, 15 ladder rungs, 28 salary countries; both snapshot dates
   `2026-07-30`.
 - `data/fx.json` — `{ fxSnapshotDate: 2026-07-29, ratesUsdPerUnit }`;

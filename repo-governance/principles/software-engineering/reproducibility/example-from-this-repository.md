@@ -1,5 +1,5 @@
 ---
-description: Demonstrates this repository's own Volta pinning, committed lockfile, documented setup, and automated git hooks as evidence of reproducibility.
+description: Demonstrates this repository's own mise pinning, committed lockfile, documented setup, and automated git hooks as evidence of reproducibility.
 when_to_use: Use when pointing to a concrete, working example of reproducibility already applied in this repository.
 ---
 
@@ -7,40 +7,37 @@ when_to_use: Use when pointing to a concrete, working example of reproducibility
 
 **Evidence of Reproducibility First**:
 
-## 1. Volta Configuration
+## 1. mise Configuration
 
 ```json
 // package.json
 {
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
+  "packageManager": "pnpm@12.29.0"
 }
 ```
 
-**Result**: All developers and CI use identical Node.js and npm versions.
+**Result**: All developers and CI use identical Node.js and pnpm versions.
 
 ## 2. Lockfile Committed
 
 ```bash
 git ls-files | grep lock
-package-lock.json
+pnpm-lock.yaml
 ```
 
-**Result**: Deterministic dependency installation with `npm ci`.
+**Result**: Deterministic dependency installation with `pnpm install --frozen-lockfile`.
 
 ## 3. Documented Setup
 
 ```markdown
 ## Environment Setup (from AGENTS.md)
 
-The project uses **Volta** for Node.js and npm version management:
+The project uses **mise** for Node.js and pnpm version management:
 
-- Node.js: 24.13.1 (LTS)
-- npm: 11.10.1
+- Node.js: 24.24.0 (LTS)
+- pnpm: 12.29.0
 
-These versions are pinned in package.json under the volta field.
+Node.js is pinned in .mise.toml and pnpm in package.json.
 ```
 
 **Result**: Clear instructions for new contributors.
@@ -49,8 +46,8 @@ These versions are pinned in package.json under the volta field.
 
 ```bash
 # Husky hooks install automatically
-npm install
+pnpm install --frozen-lockfile
 # Hooks configured consistently for all developers
 ```
 
-**Result**: Same git hooks for everyone after `npm install`.
+**Result**: Same git hooks for everyone after `pnpm install --frozen-lockfile`.

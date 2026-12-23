@@ -45,16 +45,16 @@ Next.js automatically configures TypeScript when it detects a `tsconfig.json` fi
 
 ```bash
 # Create a new Next.js project with TypeScript
-npx create-next-app@latest --typescript
+pnpm dlx 'create-next-app@<approved-version>' --typescript --use-pnpm
 
 # Or add TypeScript to existing project
-npm install --save-dev typescript @types/react @types/node
+pnpm add -D -E typescript@7.0.2 '@types/react@<approved-version>' @types/node@24.19.2
 
 # Create tsconfig.json
 touch tsconfig.json
 
 # Start dev server - Next.js configures TypeScript automatically
-npm run dev
+pnpm run dev
 ```
 
 ### tsconfig.json Configuration

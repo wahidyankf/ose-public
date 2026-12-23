@@ -148,7 +148,7 @@ export default defineConfig({
 - `defineBddConfig()` returns the `testDir` value and registers BDD wiring
 - Feature files live in `specs/` at the monorepo root (path relative to project root)
 - No `projects` array required for API tests — the default single project suffices
-- Always run `npx bddgen` before `npx playwright test` to regenerate `.features-gen/`
+- Always run `pnpm exec bddgen` before `pnpm exec playwright test` to regenerate `.features-gen/`
 
 **See**: [BDD Integration](bdd.md) for full playwright-bdd standards.
 

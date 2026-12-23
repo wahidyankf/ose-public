@@ -15,12 +15,12 @@ The `./rhino toolchain` commands map directly to familiar IaC concepts:
 
 | Command                                                           | IaC Equivalent    | Purpose                         |
 | ----------------------------------------------------------------- | ----------------- | ------------------------------- |
-| `npm run doctor` (runs `./rhino toolchain validate`)              | `terraform plan`  | Detect drift from desired state |
+| `pnpm run doctor` (runs `./rhino toolchain validate`)             | `terraform plan`  | Detect drift from desired state |
 | `./rhino toolchain provision --apply` (transactional HIPPO guard) | `terraform apply` | Provision the declared state    |
 
 Config files serve as the desired state declarations:
 
-- `package.json` (volta field) declares Node.js and npm versions
+- ``.mise.toml`and`package.json` declares Node.js and pnpm versions
 - `Cargo.toml` declares Rust edition and crate dependencies
 - `global.json` declares .NET SDK version
 
@@ -30,7 +30,7 @@ Config files serve as the desired state declarations:
 
 - Use `./rhino toolchain validate` for toolchain verification, and `./rhino toolchain provision --apply`
   only after it reports drift
-- Use version managers (Volta, rustup, dotnet-install) for language version pinning
+- Use version managers (mise, rustup, dotnet-install) for language version pinning
 - Use `Brewfile` for declarative Homebrew dependencies
 - Use Podman for networked E2E stacks and CI pipelines; keep Integration on local resources it
   owns, with no external network reach

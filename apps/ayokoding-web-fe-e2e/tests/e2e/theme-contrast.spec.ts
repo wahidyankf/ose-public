@@ -14,30 +14,51 @@
 // are skipped and counted, and the count is reported as a test annotation.
 //
 // Colours pass through a canvas, so the browser's computed value reads the same whether it is rgb, hex, or oklch.
-import { expect, test, type Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { auditContrast, contrastFailures, settleStyles } from "./support/contrast";
 import { setStoredValue, THEME_KEY } from "./support/storage";
 import { fenceLanguages, learningPageWhere, servedPageInLocaleWhere } from "./support/witness";
+
+const noopCallback = (): void => undefined;
+
+const EXPECTED_PRIMARY_NAV_ALPHA = 0.8;
+const ALPHA_DECIMAL_PRECISION = 2;
+const EXPECTED_TOKEN_TEXT_CONTRAST = 4.5;
+
+type ContrastPage = Readonly<
+  Pick<Page, "evaluate" | "goto" | "locator" | "reload" | "route" | "setViewportSize" | "waitForLoadState">
+>;
+interface ContrastPageFixtures {
+  readonly page: ContrastPage;
+}
 
 type Theme = "light" | "dark";
 
 // The routes the design owner's evidence names: a lesson with code, the learn home, the savings tab at gross 4000, the
 // calculator default, and a search. Each entry lists the controls that must be visible on it, so the check cannot pass
 // on a page that has lost the control it is meant to test.
-function sampledRoutes(): Array<{ name: string; route: string; required: string[] }> {
-  const enLesson = learningPageWhere((text) => fenceLanguages(text).includes("go"), "a Go fence").route;
-  // The real corpus has no published Indonesian page with a fenced block (its one Indonesian fence is a draft fixture),
-  // so the Indonesian sample is the first published Indonesian page with no code block: an article route kind, which
-  // carries the header controls the contrast audit checks.
-  const idArticle = servedPageInLocaleWhere(
+async function englishLessonRoute(): Promise<string> {
+  const lesson = await learningPageWhere((text) => fenceLanguages(text).includes("go"), "a Go fence");
+  return lesson.route;
+}
+
+// The real corpus has no published Indonesian page with a fenced block. Resolve the
+// first published Indonesian article without code during the test, with the same rule.
+async function indonesianArticleRoute(): Promise<string> {
+  const article = await servedPageInLocaleWhere(
     "id",
     (text) => fenceLanguages(text).length === 0,
     "a published page without a fence",
-  ).route;
+  );
+  return article.route;
+}
+
+function sampledRoutes(): { name: string; route: string | (() => Promise<string>); required: string[] }[] {
   const sortControls = "[data-sort-toggle], .calc-sort-mobile";
   return [
-    { name: "en lesson with code", route: enLesson, required: ["[data-copy]"] },
-    { name: "id article", route: idArticle, required: ["[data-search-opener]"] },
+    { name: "en lesson with code", route: englishLessonRoute, required: ["[data-copy]"] },
+    { name: "id article", route: indonesianArticleRoute, required: ["[data-search-opener]"] },
     { name: "en learn", route: "/en/learn", required: ["#reset-control"] },
     { name: "id learn", route: "/id/learn", required: ["#reset-control"] },
     {
@@ -81,35 +102,38 @@ const controlSelectors = [
   "textarea",
 ];
 
-async function openInTheme(page: Page, route: string, theme: Theme): Promise<void> {
+async function openInTheme(page: ContrastPage, route: string, theme: Theme): Promise<void> {
   await page.goto(route);
   await setStoredValue(page, THEME_KEY, theme);
   await page.reload();
-  if (theme === "dark") {
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  } else {
-    await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
-  }
+  await (theme === "dark"
+    ? expect(page.locator("html")).toHaveAttribute("data-theme", "dark")
+    : expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark"));
 }
 
 const themes: Theme[] = ["light", "dark"];
 
 for (const theme of themes) {
   for (const sample of sampledRoutes()) {
-    test(`${sample.name} keeps text at 4.5:1 and controls at 3:1 in the ${theme} theme`, async ({ page }) => {
+    test(`${sample.name} keeps text at 4.5:1 and controls at 3:1 in the ${theme} theme`, async ({
+      page,
+    }: ContrastPageFixtures) => {
+      const route = typeof sample.route === "string" ? sample.route : await sample.route();
       await page.setViewportSize({ width: 1280, height: 800 });
-      await openInTheme(page, sample.route, theme);
-      for (const selector of sample.required) {
-        expect(
-          await page.locator(selector).filter({ visible: true }).count(),
-          `${selector} is visible`,
-        ).toBeGreaterThan(0);
-      }
+      await openInTheme(page, route, theme);
+      await Promise.all(
+        sample.required.map(async (selector): Promise<void> => {
+          expect(
+            await page.locator(selector).filter({ visible: true }).count(),
+            `${selector} is visible`,
+          ).toBeGreaterThan(0);
+        }),
+      );
       const audit = await auditContrast(page, controlSelectors);
       test
         .info()
         .annotations.push({ type: "contrast-skipped", description: `${audit.skipped} under a background image` });
-      expect(contrastFailures(audit.findings), `contrast failures on ${sample.route}`).toEqual([]);
+      expect(contrastFailures(audit.findings), `contrast failures on ${route}`).toEqual([]);
     });
   }
 }
@@ -118,56 +142,68 @@ for (const theme of themes) {
 // the header links, from the browser's default link blue. The audit must read the resting colour (80 percent foreground,
 // no transition still running), so it waits for the page to settle. The held stylesheet reproduces the reload scenario's
 // commit-only reload, where the page can be styled before its stylesheet has applied.
-test("the header links are read at rest when their stylesheet arrives after the first style", async ({ page }) => {
+test("the header links are read at rest when their stylesheet arrives after the first style", async ({
+  page,
+}: ContrastPageFixtures) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en");
   await setStoredValue(page, THEME_KEY, "dark");
-  let release: () => void = () => {};
+  let release: () => void = noopCallback;
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/assets/css/site.css*", async (route) => {
+  await page.route("**/assets/css/site.css*", async (route: Readonly<Pick<Route, "continue">>) => {
     await held;
     await route.continue();
   });
   await page.reload({ waitUntil: "commit" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  const home = page.locator('[data-shell="header"] nav[aria-label="Primary"] a', { hasText: /^Home$/ });
-  await home.evaluate((element) => getComputedStyle(element).color);
+  const home = page.locator('[data-shell="header"] nav[aria-label="Primary"] a', { hasText: /^Home$/u });
+  await home.evaluate((element: Element) => globalThis.getComputedStyle(element).color);
   release();
   await settleStyles(page);
-  const alpha = await home.evaluate((element) => {
-    const canvas = document.createElement("canvas");
+  const alpha = await home.evaluate((element: Element) => {
+    const COLOR_CHANNEL_MAX = 255;
+
+    const canvas = globalThis.document.createElement("canvas");
     canvas.width = 1;
     canvas.height = 1;
     const context = canvas.getContext("2d", { willReadFrequently: true });
-    if (context === null) throw new Error("no 2d canvas for colour conversion");
-    context.fillStyle = getComputedStyle(element).color;
+    if (context === null) {
+      throw new Error("no 2d canvas for colour conversion");
+    }
+    context.fillStyle = globalThis.getComputedStyle(element).color;
     context.fillRect(0, 0, 1, 1);
-    return (context.getImageData(0, 0, 1, 1).data[3] ?? 0) / 255;
+    return (context.getImageData(0, 0, 1, 1).data[3] ?? 0) / COLOR_CHANNEL_MAX;
   });
-  expect(alpha, "the resting primary-nav colour is 80 percent foreground").toBeCloseTo(0.8, 2);
-  expect(await home.evaluate((element) => element.getAnimations().length), "no transition runs on the link").toBe(0);
+  expect(alpha, "the resting primary-nav colour is 80 percent foreground").toBeCloseTo(
+    EXPECTED_PRIMARY_NAV_ALPHA,
+    ALPHA_DECIMAL_PRECISION,
+  );
+  expect(
+    await home.evaluate((element: Readonly<Pick<Element, "getAnimations">>) => element.getAnimations().length),
+    "no transition runs on the link",
+  ).toBe(0);
 });
 
 // AYB-088: the token colours of a highlighted block clear 4.5:1 on the code surface in both themes.
 for (const theme of themes) {
-  test(`the highlighted tokens of a code block keep 4.5:1 in the ${theme} theme`, async ({ page }) => {
+  test(`the highlighted tokens of a code block keep 4.5:1 in the ${theme} theme`, async ({
+    page,
+  }: ContrastPageFixtures) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    const route = learningPageWhere((text) => fenceLanguages(text).includes("go"), "a Go fence").route;
+    const { route } = await learningPageWhere((text) => fenceLanguages(text).includes("go"), "a Go fence");
     await openInTheme(page, route, theme);
     const { findings: tokens } = await auditContrast(page, ["pre span[class^='tok-']"]);
     expect(tokens.length, "the Go block has token spans").toBeGreaterThan(0);
     expect(
-      tokens.filter((finding) => finding.ratio < 4.5),
+      tokens.filter((finding) => finding.ratio < EXPECTED_TOKEN_TEXT_CONTRAST),
       "token colours below 4.5:1",
     ).toEqual([]);
     const weight = await page
       .locator("[data-code-block] pre code")
       .first()
-      .evaluate((code) => {
-        return getComputedStyle(code).fontWeight;
-      });
+      .evaluate((code: Element) => globalThis.getComputedStyle(code).fontWeight);
     expect(weight, "code block text weight").toBe("400");
   });
 }

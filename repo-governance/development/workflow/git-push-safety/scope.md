@@ -13,7 +13,7 @@ procedure remains unchanged.
 This rule applies to:
 
 - All AI agents defined in `agents/` and routed through `.claude/agents/`, `.codex/agents/`, and `.opencode/agents/`.
-- All automation scripts, npm scripts, Makefile targets, and shell helpers in the repository.
+- All automation scripts, pnpm scripts, Makefile targets, and shell helpers in the repository.
 - CI workflow steps, unless the workflow file is reviewed through the normal pull-request process and the force-push is explicitly documented in the workflow file itself.
 - Every delivery mode's push target: PR branches under `worktree-to-pr`/`main-to-pr`, and `origin main` under `worktree-to-origin-main`/`main-to-origin-main`.
 

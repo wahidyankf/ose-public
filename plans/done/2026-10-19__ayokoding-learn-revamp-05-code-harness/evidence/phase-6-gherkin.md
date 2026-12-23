@@ -57,17 +57,17 @@ scenarios (one failure per scenario, all on its first step), and all 53
 pre-existing scenarios pass:
 
 - selection (4): `Only opted-in courses with changed files are
-selected`, `A toolchain catalog change selects every opted-in
-course`, `Shards split the selection by slug without overlap`, `A run
-without a selection is a usage error`
+  selected`, `A toolchain catalog change selects every opted-in
+  course`, `Shards split the selection by slug without overlap`, `A run
+  without a selection is a usage error`
 - coverage-report (4): `A course is covered when every unit is covered
-and no finding remains`, `Courses without code are listed as not
-applicable`, `Coverage below the minimum exits 1`, `Illustration
-blocks and static units are counted per course`
+  and no finding remains`, `Courses without code are listed as not
+  applicable`, `Coverage below the minimum exits 1`, `Illustration
+  blocks and static units are counted per course`
 - inert-courses (3): `A content tree with no opted-in course runs
-nothing and passes`, `A changed course without a run spec is reported
-as inert`, `An explicitly named course is previewed before it opts
-in`
+  nothing and passes`, `A changed course without a run spec is reported
+  as inert`, `An explicitly named course is previewed before it opts
+  in`
 
 No other failure. Ready for the `swe-developer` GREEN steps (AC-6.1 to
 AC-6.3 bind these 11 scenarios).

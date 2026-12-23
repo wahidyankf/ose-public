@@ -10,7 +10,7 @@ src/contexts/<bc>/
 └── presentation/     # React hooks + components — depends on domain + application
 ```
 
-**Layer rules** (ESLint `boundaries` at **error** severity since Phase 8):
+**Layer rules** (Oxlint `boundaries` at **error** severity since Phase 8):
 
 - `domain` ← no project imports
 - `application` ← `domain` only
@@ -27,7 +27,7 @@ src/contexts/<bc>/
 3. Implement: Red (failing step) → Green (minimal code) → Refactor.
 4. Keep all new code inside the correct context layer. If it touches IO, it goes in `infrastructure/`. If it is a use-case, it goes in `application/`. Never break the layer rules.
 5. Run
-   `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:lint`
+   `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:lint`
    to confirm 0 boundary errors before committing.
 
 ## XState Machine Placement Rule

@@ -28,8 +28,8 @@ Programming language style guides in `docs/explanation/` MUST align with the sof
 
 Style guides document automated tooling:
 
-- Linters (Clippy for Rust, ESLint for TypeScript)
-- Formatters (`cargo fmt`, Prettier, `dotnet format`)
+- Linters (Clippy for Rust, Oxlint for TypeScript)
+- Formatters (`cargo fmt`, oxfmt, `dotnet format`)
 - Code generators (OpenAPI contract codegen)
 - CI/CD pipelines enforcing standards
 
@@ -63,7 +63,7 @@ Style guides promote pure functions:
 Style guides enable reproducible builds:
 
 - Dependency version pinning (`Cargo.toml`, `package.json`, `*.fsproj`)
-- Lockfiles (`Cargo.lock`, `package-lock.json`)
+- Lockfiles (`Cargo.lock`, `pnpm-lock.yaml`)
 - Docker build reproducibility
 
 **Example alignment** (Rust):

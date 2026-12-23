@@ -1,30 +1,16 @@
 ---
-description: "Version, config file, ignore patterns, and triggers for Prettier and markdownlint-cli2."
+description: "Version, config file, ignore patterns, and triggers for oxfmt and markdownlint-cli2."
 when_to_use: "Use when checking which config or script controls markdown formatting or linting."
 ---
 
 # Tools
 
-## Prettier (v3.6.2)
+## oxfmt
 
-**Purpose**: Code formatter for consistent styling
-
-**Configuration**: `.prettierrc.json`
-
-```json
-{
-  "printWidth": 120,
-  "proseWrap": "preserve"
-}
-```
-
-**Ignore patterns**: `.prettierignore` (matches `.markdownlintignore`)
-
-**When it runs**:
-
-- Pre-commit hook (the `format-staged` registry gate, on staged files)
-- coding agent hook (PostToolUse)
-- Manual: `npm run format:md`
+The [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md) owns the
+Markdown formatter. Its configuration sets the required print width and the preserved teaching and
+generated paths. The staged formatting gate applies oxfmt to supported changed Markdown paths.
+The pull-request format check verifies without writing files.
 
 ## markdownlint-cli2 (v0.20.0)
 
@@ -38,4 +24,4 @@ when_to_use: "Use when checking which config or script controls markdown formatt
 
 - PR quality gate (the `markdownlint` registry gate blocks on violations); pre-commit formats staged files and runs no Markdown check
 - coding agent hook (PostToolUse)
-- Manual: `npm run lint:md`
+- Manual: `pnpm run lint:md`

@@ -14,7 +14,7 @@ Domain-specialized agents hallucinate less than generic orchestration because th
 ```markdown
 - [ ] Edit `apps/ayokoding-web/internal/domain/search/search.go`: clamp an out-of-range `limit`
       in `Search` to the valid range. Verify by running
-      `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:unit`
+      `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web:test:unit`
       — new test `TestSearchLimitBoundaries` passes.
   - _Suggested executor: `swe-developer`_
 ```
@@ -30,7 +30,7 @@ Domain-specialized agents hallucinate less than generic orchestration because th
 **When to skip annotation** (default plan-execution Agent Selection suffices):
 
 - Single-line edits to a governance doc (orchestrator can edit directly).
-- Mechanical operations (`mv`, `git mv`, `npm install`).
+- Mechanical operations (`mv`, `git mv`, `pnpm install --frozen-lockfile`).
 - Shell commands without code edits.
 
 `plan-checker` validates that any annotated executor agent name resolves to a real agent file via

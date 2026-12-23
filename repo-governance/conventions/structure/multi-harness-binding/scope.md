@@ -16,7 +16,7 @@ What this convention covers and what it deliberately leaves to other documents. 
 - The no-shadowing rule for harness-specific files ranked above `AGENTS.md`.
 - The mechanical-generation requirement for binding files that must exist.
 - The deterministic parity guard and how it differs from the periodic compatibility-audit workflow.
-- The harness-neutral npm script naming pattern for scripts that produce or validate binding artifacts.
+- The harness-neutral pnpm script naming pattern for scripts that produce or validate binding artifacts.
 - The catalog requirement for every committed binding directory.
 
 ## What This Convention Does NOT Cover

@@ -185,7 +185,7 @@ interface CourseCategoryGroupsProps {
 
 - Groups the nodes with `groupByCourseCategory(nodes, (n) => n.category)`.
 - Each group is an `<li>` with a disclosure button and a wrapper `<div id="sidebar-group-<id>"
-hidden={!open}>` that always exists, so `aria-controls` always points at a real element. The
+  hidden={!open}>` that always exists, so `aria-controls` always points at a real element. The
   wrapper holds `<SidebarTree nodes={group.items} depth={depth + 1}>` only while the group is open:
 
 ```tsx

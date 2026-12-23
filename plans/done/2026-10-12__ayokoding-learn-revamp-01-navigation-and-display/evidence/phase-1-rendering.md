@@ -31,7 +31,7 @@
 - **Unit**: exit 0 — 55/55 passed, including the three RED failures and the strict
   `expect(container?.className).toBe(MARKDOWN_PROSE_CLASS)` assertion.
 - **Targeted e2e** (`--grep "Section headings render as headings|Inline code renders without
-literal"`): 6 passed — both scenarios in chromium, firefox, and webkit. First attempt failed on
+  literal"`): 6 passed — both scenarios in chromium, firefox, and webkit. First attempt failed on
   a stale `.next` build; the target's own build step was run before the passing rerun.
 - **Gate E2E** (full suite, `playwright test --workers=3 --retries=2`, the repo's own CI retry
   posture): **exit 0 — 1003 passed, 1 flaky, 0 failed, 7.9m.** The one flaky entry is the webkit

@@ -92,7 +92,7 @@ this topic's own `pyrightconfig.json`) and `ruff format --check` both run clean 
   and nested savepoints, connection pooling (sizing, exhaustion, `pool_pre_ping`), the full Alembic
   workflow (init, hand-written migrations, upgrade/downgrade, autogenerate and its blind spots,
   reversible vs. explicitly-irreversible data migrations), and ORM cascade vs. database `ON DELETE
-CASCADE`.
+  CASCADE`.
 - **[Advanced](./advanced.md)** (Examples 57-78) -- set-oriented bulk insert/update measured against a
   per-object ORM loop, the async ORM (`create_async_engine` + `AsyncSession`, why lazy loading is
   forbidden there, `asyncio.gather` over independent sessions), the ORM-vs-raw-SQL and

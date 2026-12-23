@@ -11,8 +11,7 @@ exists.
 1. **Baseline (always available)** — `WebFetch` the target(s) for rendered HTML, meta, and link
    discovery; `Bash curl -sS -D - -o /dev/null` for headers/redirects/TLS/status; `curl` each
    discovered link for status codes; fetch `robots.txt`/`sitemap.xml`.
-2. **Interactive / visual / responsive (when the goal needs it)** — write a Playwright script to
-   `local-tmp/` and run it via `npx playwright` to navigate, click, fill, resize to each breakpoint,
+2. **Interactive / visual / responsive (when the goal needs it)** — drive the browser with the Playwright MCP tools to navigate, click, fill, resize to each breakpoint,
    capture screenshots (compare to mockups), read console errors, and capture network failures.
    Iterate the navigate/screenshot pass over EVERY supported locale × EVERY breakpoint. Save
    screenshots that a finding cites under the resolved evidence root (named
@@ -20,7 +19,7 @@ exists.
    [Evidence Capture Convention](../../../../repo-governance/development/quality/evidence-capture.md)):
    local findings evidence by default, host-plan evidence in `delivery` mode, or new-plan evidence
    only in explicitly authorized `plan` mode. Run
-   `npx lighthouse <url> --output=json` for Core Web Vitals where available (save reports to
+   `lighthouse <url> --output=json` where a Lighthouse CLI is installed for Core Web Vitals where available (save reports to
    `evidence/`). Treat tooling absence gracefully — fall back to the baseline and record the
    limitation under "areas not covered".
 3. **Ground-truth comparison** — `Read`/`Glob`/`Grep` the plan `assets/`, `specs/**`, source, and

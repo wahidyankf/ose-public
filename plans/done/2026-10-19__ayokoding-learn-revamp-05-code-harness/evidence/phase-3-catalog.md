@@ -92,9 +92,9 @@ New packages (all owned paths):
   (`ContainerCLI`, default `docker`; `CacheDir` for
   `AYOKODING_BUILDX_CACHE`), `Invocation{Binary, Args}` (the name the
   exhaustruct pattern expects), `Build{Tag, Invoke, Files,
-ContextDir}`, `Derived` (exact `buildx build --load` argv plus
+  ContextDir}`, `Derived` (exact `buildx build --load` argv plus
   `--cache-from type=local,src=<dir>` and `--cache-to
-type=local,dest=<dir>-new,mode=max` when the cache dir is set),
+  type=local,dest=<dir>-new,mode=max` when the cache dir is set),
   `Environment`/`EnvironmentDockerfile` (lockfile to `/deps/lock/`,
   install argv as JSON `RUN`, sorted `ENV`), `EnvironmentTag`
   (`ayokoding-env/<toolchain>:<hash>`), `Inspect` (`image inspect`).
@@ -176,7 +176,7 @@ Fixes at the Dockerfile, never by loosening a pin:
   is `Main.kt`, silent with exit 0 (verified in the built image).
 - kubeconform needs `{{ .ResourceKind }}{{ .KindSuffix }}.json`
   (read from its registry source), an explicit `-kubernetes-version
-1.34.12`, and both `-standalone` trees; verified exit 0 offline.
+  1.34.12`, and both `-standalone` trees; verified exit 0 offline.
 
 ## AC-3.4 — Toolchain smoke fixtures
 

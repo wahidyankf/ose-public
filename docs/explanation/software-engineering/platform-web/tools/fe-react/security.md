@@ -1450,7 +1450,7 @@ export const SecureWaqfDonationForm: React.FC = () => {
 ### Development Phase
 
 - [ ] Enable TypeScript strict mode
-- [ ] Configure ESLint security plugin
+- [ ] Run the project's strict type-aware Oxlint and dependency audit gates
 - [ ] Never use `dangerouslySetInnerHTML` without sanitization
 - [ ] Validate all user inputs on client and server
 - [ ] Use HTTPS for all API communication

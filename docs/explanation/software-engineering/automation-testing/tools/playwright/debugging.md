@@ -44,10 +44,10 @@ This document defines **debugging strategies** for Playwright tests in the OSE P
 
 ```bash
 # Run with trace
-npx playwright test --trace on
+pnpm exec playwright test --trace on
 
 # View trace
-npx playwright show-trace trace.zip
+pnpm exec playwright show-trace trace.zip
 ```
 
 **Configuration**:
@@ -65,7 +65,7 @@ export default defineConfig({
 **Step through tests** interactively.
 
 ```bash
-npx playwright test --debug
+pnpm exec playwright test --debug
 ```
 
 ### 3. Headed Mode
@@ -73,7 +73,7 @@ npx playwright test --debug
 **Run with visible browser**:
 
 ```bash
-npx playwright test --headed
+pnpm exec playwright test --headed
 ```
 
 ### 4. Screenshot on Failure
@@ -113,13 +113,13 @@ test("debug flow", async ({ page }) => {
 ### Isolate Failing Test
 
 ```bash
-npx playwright test login.spec.ts --debug
+pnpm exec playwright test login.spec.ts --debug
 ```
 
 ### Use --headed for Visual Debugging
 
 ```bash
-npx playwright test --headed --workers=1
+pnpm exec playwright test --headed --workers=1
 ```
 
 ### Check Network Activity

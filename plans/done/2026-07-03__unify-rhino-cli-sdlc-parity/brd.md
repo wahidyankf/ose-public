@@ -65,7 +65,7 @@ AI agent) who learns any surface in one repo applies that knowledge unchanged in
   against the byte-identical canonical schema — run at each repo's **pre-commit** (fast path, fires
   only when `repo-config.yml` is staged) and pre-push/PR (defense-in-depth), so the byte-identical
   source cannot break at runtime on a missing or misspelled key. Observable check: `rhino-cli
-repo-config validate` exits 0 in all three repos, and rejects a deliberately corrupted
+  repo-config validate` exits 0 in all three repos, and rejects a deliberately corrupted
   `repo-config.yml` at commit time. [Repo-grounded]
 - **SDLC mechanism parity (zero `⚠️`)**: every gate is invoked through the identical mechanism in all
   three repos — no repo using `npx nx run rhino-cli:*` where another uses direct `cargo run`, no

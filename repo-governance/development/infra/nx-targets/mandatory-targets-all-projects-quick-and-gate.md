@@ -14,7 +14,7 @@ An owner project's sequential `test:quick` runs:
 
 Composite testing targets use `nx:run-commands` with object-form commands, an explicit
 `"forwardAllArgs": false` on every command and on the options object, and `"parallel": false`.
-Invoke sibling targets as `npm exec -- nx run <project>:<target>`. Keep cache and input declarations
+Invoke sibling targets as `pnpm exec nx run <project>:<target>`. Keep cache and input declarations
 explicit and use `cwd` only when the underlying command is project-relative. This selector is the
 Nx 22-compatible equivalent of BeaverNest's Nx 23 `run -p <project> -t <target>` form.
 

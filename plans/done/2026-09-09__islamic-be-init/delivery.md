@@ -415,8 +415,8 @@ Delivery boundary. Lands every gate a Go project needs, before any Go project ex
   > checkbox specified `command: golangci-lint run` behind `scope: affected-file-type, glob: "*.go"`.
   > Probing 2.11.3 against a two-package throwaway module showed that shape cannot work:
   > `golangci-lint run pkg/a/a.go pkg/b/b.go` exits **7** with `named files must all be in one
-directory`, and running it from a directory with no `go.mod` exits **5** with `no go files to
-analyze`. The gate hands its command a flat repository-relative file list from the repository
+  > directory`, and running it from a directory with no `go.mod` exits **5** with `no go files to
+  > analyze`. The gate hands its command a flat repository-relative file list from the repository
   > root, so both failure modes were guaranteed the first time a commit touched two Go packages.
   >
   > **Deviation**: added `scripts/lint-golangci.sh` `[N]`, which maps each path to its owning module
@@ -439,7 +439,7 @@ analyze`. The gate hands its command a flat repository-relative file list from t
   > exist**: `rhino-cli:repo-config:validation` is absent from `apps/rhino-cli/project.json`. The
   > real entrypoint is `apps/rhino-cli/scripts/rhino-bin.sh repo-config validate`, which
   > `package.json`'s lint-staged block already invokes; it reports `repo-config.yml matches the
-canonical schema (key set + enums OK)`. Corrected wherever the plan repeats the phantom target.
+  > canonical schema (key set + enums OK)`. Corrected wherever the plan repeats the phantom target.
 
 **Doctor registration**
 
@@ -450,8 +450,8 @@ canonical schema (key set + enums OK)`. Corrected wherever the plan repeats the 
   > `go v1.26.1 (required: ≥1.26)` and `golangci-lint v2.11.3 (required: ≥2.11)`.
   >
   > **Deviation, forced by the gate above**: `lint-golangci` declares `doctor-tools:
-[golangci-lint]`, and `repo-config validate` rejected it with `unknown Doctor tool
-"golangci-lint"` until the tool was declared in `extra-tools`. Declaring it is also what D-9's
+  > [golangci-lint]`, and `repo-config validate` rejected it with `unknown Doctor tool
+  > "golangci-lint"` until the tool was declared in `extra-tools`. Declaring it is also what D-9's
   > own reasoning demands — its rejected alternative "no doctor entry at all" was rejected because a
   > contributor without the toolchain gets an opaque hook failure instead of a doctor row, and that
   > argument applies verbatim to the linter. This **widens D-9's dividend**: the config-driven
@@ -667,7 +667,7 @@ canonical schema (key set + enums OK)`. Corrected wherever the plan repeats the 
   > **CI then failed on the first head, and the fix is recorded here rather than amended away.** The
   > new `lint` gate group went red at `Provision registry-declared tools` with
   > `golangci-lint not found (not found in PATH)` and `Skip: golangci-lint — no install steps for
-platform linux`. Root cause: the `gate` matrix job provisions the **union** of a group's
+  > platform linux`. Root cause: the `gate` matrix job provisions the **union** of a group's
   > `doctor-tools:` unconditionally, before any gate runs and regardless of whether the gate's
   > file scope matches — so declaring `doctor-tools: [golangci-lint]` made the linter a hard
   > requirement of every `lint`-group CI run, while its `install:` named `brew` only. The omission
@@ -879,7 +879,7 @@ Delivery boundary. Requires DU1 and DU2 merged.
   > **Implementation note (2026-09-09).** Satisfied, but **not** with a `tools.go` file. The first
   > shape — a `//go:build tools`-tagged blank import at the module root — passed locally and failed
   > in CI's `lint` group with `typechecking error: build constraints exclude all Go files in
-apps/islamic-be`. The local `nx run islamic-be:lint` runs `golangci-lint run` over `./...`,
+  > apps/islamic-be`. The local `nx run islamic-be:lint` runs `golangci-lint run` over `./...`,
   > which silently skips a directory whose files are all build-excluded; the CI gate instead passes
   > an explicit per-directory list derived from the changed files, so the excluded directory reaches
   > golangci-lint by name and becomes a hard typecheck failure. Two different invocation shapes,
@@ -991,7 +991,7 @@ apps/islamic-be`. The local `nx run islamic-be:lint` runs `golangci-lint run` ov
   > adapter in DU3; the Phase 3 Gate requires `islamic-be:test:quick` to exit zero in DU3; and the
   > Pause Safety note below admits `test:coverage:e2e` reports unbound scenarios until Phase 4.
   > Declaring the adapter fails the gate concretely — `E2E driver does not exist:
-apps/islamic-be-e2e/playwright.config.ts` — because DU4 creates that project.
+  > apps/islamic-be-e2e/playwright.config.ts` — because DU4 creates that project.
   >
   > Resolved by the principle this plan already applies to the reciprocal links: **the declaration
   > belongs to the DU that makes it real.** It also matches the sibling precedent —
@@ -1020,7 +1020,7 @@ apps/islamic-be-e2e/playwright.config.ts` — because DU4 creates that project.
   > **Second plan defect.** `unitLineCoverageThreshold` in `scripts/behaviour-coverage.mjs`
   > recognises coverage floors for vitest, Coverlet, the XPlat collector, and JaCoCo — there is no
   > Go arm, so this real floor was invisible and `test:coverage:unit` failed with `owner test:unit
-must enforce at least 99% line coverage`. DU1 taught the extractor to read Go _bindings_ but not
+  > must enforce at least 99% line coverage`. DU1 taught the extractor to read Go _bindings_ but not
   > to recognise a Go _floor_. Fixed by TDD (3 RED tests, then the arm, then 59/59 green with no
   > regression to the other four arms), mirroring the JaCoCo shape: a script marker
   > (`coverage-gate.sh`) plus a threshold flag (`COVERAGE_MINIMUM=99`). Requiring both keeps the
@@ -1107,7 +1107,7 @@ must enforce at least 99% line coverage`. DU1 taught the extractor to read Go _b
 - [x] [AI] `npm exec nx -- run islamic-be:test:quick` — exits zero, including the 99% coverage floor and both static coverage validators
 
   > **Implementation note (2026-09-09).** Exits zero with `coverage-gate: PASS - 100.0% meets the
-99% floor`, re-run under `--skip-nx-cache` after deleting every generated artefact so the pass
+  > 99% floor`, re-run under `--skip-nx-cache` after deleting every generated artefact so the pass
   > proves the tracked sources, not a warm cache. Captured to `evidence/du3-quick.txt`.
 
 - [x] [AI] `npm exec nx -- run islamic-be:lint` — `golangci-lint` reports no findings
@@ -1213,7 +1213,7 @@ Delivery boundary. Requires DU3 merged.
   >
   > **Proven, not asserted.** Deleting one `@e2e-exempt` tag makes
   > `nx run islamic-be:test:coverage:e2e` fail with `The default port applies when nothing is set /
-the service resolves its listener port: undefined E2E binding`. The tag restored, it passes. The
+  > the service resolves its listener port: undefined E2E binding`. The tag restored, it passes. The
   > exemptions are load-bearing.
 
 - [x] [AI] Write `apps/islamic-be-e2e/README.md` — acceptance: it explains what the suite covers and how to run it

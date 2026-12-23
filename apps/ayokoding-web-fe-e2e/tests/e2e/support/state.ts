@@ -2,19 +2,17 @@
 // every test a fresh page, so keying state by the page object keeps scenarios
 // isolated without fixtures or globals. All steps take `{ page }` and share
 // this bag, mirroring the godog World's single per-scenario record.
-import type { Page } from "@playwright/test";
-
-export type RecordedExchange = {
+export interface RecordedExchange {
   method: string;
   url: string;
-};
+}
 
-export type OwnedServer = {
-  port: number;
-  close: () => Promise<void>;
-};
+export interface OwnedServer {
+  readonly port: number;
+  readonly close: () => Promise<void>;
+}
 
-export type ScenarioState = {
+export interface ScenarioState {
   status?: number;
   body?: string;
   headers?: Record<string, string>;
@@ -57,20 +55,22 @@ export type ScenarioState = {
   fragments?: { target: string; status: number; body: string }[];
   exchanges: RecordedExchange[];
   owned: OwnedServer[];
-};
+}
 
-const states = new WeakMap<Page, ScenarioState>();
+const states = new WeakMap<object, ScenarioState>();
 
-// stateFor returns the scenario state for a page, creating it on first use.
-export function stateFor(page: Page): ScenarioState {
+// The `stateFor` helper returns the scenario state for a page, creating it on first use.
+export function stateFor(page: object): ScenarioState {
   const existing = states.get(page);
-  if (existing !== undefined) return existing;
+  if (existing !== undefined) {
+    return existing;
+  }
   const created: ScenarioState = { exchanges: [], owned: [] };
   states.set(page, created);
   return created;
 }
 
-// trackOwned registers a scenario-owned server for After-hook cleanup.
-export function trackOwned(page: Page, server: OwnedServer): void {
+// The `trackOwned` helper registers a scenario-owned server for After-hook cleanup.
+export function trackOwned(page: object, server: OwnedServer): void {
   stateFor(page).owned.push(server);
 }

@@ -137,7 +137,7 @@ Scenario: The baseline lists a scenario that is no longer unbound
 - Diff-against-baseline validation for a single project (positional/flag-driven project path).
 - `--update-baseline` snapshot mode (AC-6).
 - Text, JSON, and Markdown output via the existing `--output` global flag `[Repo-grounded: cli.rs
-OutputFormat]`.
+  OutputFormat]`.
 - Per-project baseline manifests colocated in each playwright-bdd e2e project.
 - `specs:e2e:coverage` Nx target per playwright-bdd e2e project, aggregated into `test:specs`.
 

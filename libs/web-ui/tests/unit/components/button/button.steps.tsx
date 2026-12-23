@@ -1,26 +1,44 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, cleanup } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { expect } from "vitest";
 
-import { Button } from "../../../../src/components/button/button";
+import { Button } from "#ui/components/button";
+import { BUTTON_VARIANTS, BUTTON_SIZES, requireFixtureChoice } from "#ui/utils/fixture-choice";
+
+const PRIMARY_BUTTON_LABEL = "Click me";
+const ICON_BUTTON_TEXT = "X";
+const DISABLED_BUTTON_LABEL = "Disabled";
+const LINK_BUTTON_LABEL = "Link Button";
+const ACCESSIBLE_BUTTON_LABEL = "Accessible Button";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/button/button.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/button/button.feature"),
 );
 
-type ButtonVariant = NonNullable<Parameters<typeof Button>[0]["variant"]>;
-type ButtonSize = NonNullable<Parameters<typeof Button>[0]["size"]>;
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+  ScenarioOutline: (
+    description: string,
+    callback: Parameters<FeatureContext["ScenarioOutline"]>[1],
+  ) => ReturnType<FeatureContext["ScenarioOutline"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
 
-describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
+describeFeature(feature, ({ Scenario, ScenarioOutline }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/button/button.feature: Renders with default variant and size
-  Scenario("Renders with default variant and size", ({ When, Then, And }) => {
+  Scenario("Renders with default variant and size", ({ When, Then, And }: StepView) => {
     let button: HTMLElement;
 
     When('the Button is rendered with label "Click me"', () => {
       cleanup();
-      render(<Button>Click me</Button>);
+      render(<Button>{PRIMARY_BUTTON_LABEL}</Button>);
       button = screen.getByRole("button", { name: "Click me" });
     });
 
@@ -29,57 +47,63 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
 
     And('the button should have data-variant "default"', () => {
-      expect(button.getAttribute("data-variant")).toBe("default");
+      expect(button.dataset.variant ?? null).toBe("default");
     });
 
     And('the button should have data-size "default"', () => {
-      expect(button.getAttribute("data-size")).toBe("default");
+      expect(button.dataset.size ?? null).toBe("default");
     });
   });
 
   // @scenario specs/libs/web-ui/behaviours/button/button.feature: Each button variant is marked with its name
-  ScenarioOutline("Each button variant is marked with its name", ({ When, Then }, examples) => {
-    const variant = String(examples["variant"] ?? "") as ButtonVariant;
-    let button: HTMLElement;
+  ScenarioOutline(
+    "Each button variant is marked with its name",
+    ({ When, Then }: StepView, examples: Readonly<Record<string, string | null | undefined>>) => {
+      const variant = requireFixtureChoice(BUTTON_VARIANTS, examples.variant, "button variant");
+      let button: HTMLElement;
 
-    When('I render a Button with variant "<variant>"', () => {
-      cleanup();
-      render(<Button variant={variant}>{variant}</Button>);
-      button = screen.getByRole("button", { name: variant });
-    });
+      When('I render a Button with variant "<variant>"', () => {
+        cleanup();
+        render(<Button variant={variant}>{variant}</Button>);
+        button = screen.getByRole("button", { name: variant });
+      });
 
-    Then('the button should have data-variant "<variant>"', () => {
-      expect(button.getAttribute("data-variant")).toBe(variant);
-    });
-  });
+      Then('the button should have data-variant "<variant>"', () => {
+        expect(button.dataset.variant ?? null).toBe(variant);
+      });
+    },
+  );
 
   // @scenario specs/libs/web-ui/behaviours/button/button.feature: Each button size is marked with its name
-  ScenarioOutline("Each button size is marked with its name", ({ When, Then }, examples) => {
-    const size = String(examples["size"] ?? "") as ButtonSize;
-    let button: HTMLElement;
+  ScenarioOutline(
+    "Each button size is marked with its name",
+    ({ When, Then }: StepView, examples: Readonly<Record<string, string | null | undefined>>) => {
+      const size = requireFixtureChoice(BUTTON_SIZES, examples.size, "button size");
+      let button: HTMLElement;
 
-    When('I render a Button with size "<size>"', () => {
-      cleanup();
-      render(
-        <Button size={size} aria-label={`button-${size}`}>
-          X
-        </Button>,
-      );
-      button = screen.getByRole("button", { name: `button-${size}` });
-    });
+      When('I render a Button with size "<size>"', () => {
+        cleanup();
+        render(
+          <Button size={size} aria-label={`button-${size}`}>
+            {ICON_BUTTON_TEXT}
+          </Button>,
+        );
+        button = screen.getByRole("button", { name: `button-${size}` });
+      });
 
-    Then('the button should have data-size "<size>"', () => {
-      expect(button.getAttribute("data-size")).toBe(size);
-    });
-  });
+      Then('the button should have data-size "<size>"', () => {
+        expect(button.dataset.size ?? null).toBe(size);
+      });
+    },
+  );
 
   // @scenario specs/libs/web-ui/behaviours/button/button.feature: Supports disabled state
-  Scenario("Supports disabled state", ({ When, Then }) => {
+  Scenario("Supports disabled state", ({ When, Then }: StepView) => {
     let button: HTMLElement;
 
     When('the Button is rendered as disabled with label "Disabled"', () => {
       cleanup();
-      render(<Button disabled>Disabled</Button>);
+      render(<Button disabled>{DISABLED_BUTTON_LABEL}</Button>);
       button = screen.getByRole("button", { name: "Disabled" });
     });
 
@@ -89,35 +113,38 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/button/button.feature: Renders as child element when asChild is true
-  Scenario("Renders as child element when asChild is true", ({ When, Then, And }) => {
+  Scenario("Renders as child element when asChild is true", ({ When, Then, And }: StepView) => {
     let link: HTMLElement;
 
-    When('the Button is rendered with asChild wrapping an anchor to "/test" with label "Link Button"', () => {
-      cleanup();
-      render(
-        <Button asChild>
-          <a href="/test">Link Button</a>
-        </Button>,
-      );
-      link = screen.getByRole("link", { name: "Link Button" });
-    });
+    When(
+      'the Button is rendered with asChild wrapping an anchor to "https://example.com/test" with label "Link Button"',
+      () => {
+        cleanup();
+        render(
+          <Button asChild>
+            <a href="https://example.com/test">{LINK_BUTTON_LABEL}</a>
+          </Button>,
+        );
+        link = screen.getByRole("link", { name: "Link Button" });
+      },
+    );
 
     Then('a link element with label "Link Button" should be present', () => {
       expect(link.textContent).toBe("Link Button");
     });
 
-    And('the link should have href "/test"', () => {
-      expect(link.getAttribute("href")).toBe("/test");
+    And('the link should have href "https://example.com/test"', () => {
+      expect(link.getAttribute("href")).toBe("https://example.com/test");
     });
   });
 
   // @scenario specs/libs/web-ui/behaviours/button/button.feature: Has no accessibility violations
-  Scenario("Has no accessibility violations", ({ When, Then }) => {
+  Scenario("Has no accessibility violations", ({ When, Then }: StepView) => {
     let container: HTMLElement;
 
     When('the Button is rendered with label "Accessible Button"', () => {
       cleanup();
-      container = render(<Button>Accessible Button</Button>).container;
+      ({ container } = render(<Button>{ACCESSIBLE_BUTTON_LABEL}</Button>));
     });
 
     Then("the button should have no accessibility violations", async () => {

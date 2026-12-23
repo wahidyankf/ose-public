@@ -99,7 +99,7 @@ this course's pages is a real captured run, never a fabricated transcript.
   Redis caching strategies whitepaper; the write-behind wording was not independently confirmed.
 - Resilience patterns -- circuit breaker (closed/open/half-open, popularized by
   Nygard's _Release It!_; Fowler's CircuitBreaker bliki); **Full Jitter** `sleep = random(0, min(cap,
-base*2^attempt))` from AWS "Exponential Backoff and Jitter" (Marc Brooker, 2015). Bulkhead attribution
+  base*2^attempt))` from AWS "Exponential Backoff and Jitter" (Marc Brooker, 2015). Bulkhead attribution
   to Nygard _Release It!_ (2007). Connection-pooling concept was not independently confirmed against a
   single primary source.
 

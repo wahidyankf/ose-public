@@ -9,8 +9,8 @@ when_to_use: "Use when auditing which files or directories implement markdown qu
 
 - `.markdownlint-cli2.jsonc` - Linting rules
 - `.markdownlintignore` - Files to ignore (deprecated, use `ignores` in config)
-- `.prettierignore` - Files to ignore for formatting
-- `package.json` - Added npm scripts
+- `.oxfmtrc.json` ignorePatterns - Files to ignore for formatting
+- `package.json` - Added pnpm scripts
 - `.claude/settings.json` - PostToolUse hook configuration
 - `.claude/hooks/format-lint-markdown.sh` - Hook execution script
 

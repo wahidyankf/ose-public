@@ -206,7 +206,7 @@ the branch-and-commit part and stops there.
   > **Date**: 2026-07-31 **Status**: Done
   > **Files changed**: `apps/ayokoding-www-fe-e2e/playwright.config.ts`,
   > `apps/ayokoding-www-fe-e2e/src/steps/{content-namespace,cost-of-living-calculator,
-course-rehome-redirects,ia-navigation-revamp,learn-three-bucket}.steps.ts`,
+  > course-rehome-redirects,ia-navigation-revamp,learn-three-bucket}.steps.ts`,
   > `apps/ayokoding-www-fe-e2e/src/support/resilient-request.ts` (new)
   > **Notes**: root cause was shared-machine contention against this e2e project's single
   > production webServer instance under `fullyParallel` load (load average 14-37 observed on a
@@ -372,7 +372,7 @@ behavior (cycle 1.1); no new behavior scenario to bind.
   > **Notes**: the file already had an OUTDATED describe block asserting the OPPOSITE (that the
   > class WAS present) — a leftover from PR #122. That old assertion failed the moment the Phase 1
   > GREEN change landed (`expected 'relative w-full overflow-x-auto' to contain
-'lg:overflow-visible'`), which is the both-ways proof this new test needs: the class IS present
+  > 'lg:overflow-visible'`), which is the both-ways proof this new test needs: the class IS present
   > before the fix and IS ABSENT after it. Replaced the outdated block with the new
   > not-`toContain` assertion rather than running a separate revert, since the converse case was
   > already directly observed.
@@ -387,14 +387,14 @@ behavior (cycle 1.1); no new behavior scenario to bind.
   > section below).
 
 - [x] [AI] **REFACTOR**: co-locate the new test under a `describe("R5 — desktop horizontal overflow
-regression")` block with a comment linking to `tech-docs.md §DD-27`
+  regression")` block with a comment linking to `tech-docs.md §DD-27`
       — command: `npx nx run ayokoding-www:test:unit`
       — acceptance: all tests still pass
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**:
   > `apps/ayokoding-www/src/features/ai-benchmark/shell/model-table.test.tsx`
   > **Notes**: co-located under `describe("ModelTable — R5 desktop horizontal overflow
-regression")` with a comment citing `tech-docs.md §DD-27`; full unit suite still green.
+  > regression")` with a comment citing `tech-docs.md §DD-27`; full unit suite still green.
 
 ### Specs & Gherkin Delivery (Phase 1)
 
@@ -451,7 +451,7 @@ regression")` with a comment citing `tech-docs.md §DD-27`; full unit suite stil
   > masked a real nx failure exit code with `tail`'s own exit 0 — caught by re-running without a
   > pipe. The genuine failure: "Household composition changes the minimum qualifying role" flaked
   > under contention (a bare single-sample `.isVisible()` in `a more senior role becomes the marked
-minimum`, same root-cause class Phase 0 fixed elsewhere in this file) — fixed with the same
+  > minimum`, same root-cause class Phase 0 fixed elsewhere in this file) — fixed with the same
   > `expect.poll` pattern. A third confirmation run then failed on the SIBLING assertion (the
   > already-Phase-0-fixed `expect.poll` at line ~1000) exceeding its 30s timeout under measured load
   > average 61.9 on this 12-core box (5.2x over capacity, worse than Phase 0's observed 14-37) —
@@ -472,14 +472,14 @@ minimum`, same root-cause class Phase 0 fixed elsewhere in this file) — fixed 
       — acceptance: `git log --oneline -2` shows two conventional-format subjects
 
   > **Date**: 2026-07-31 **Status**: Done **Notes**: `6f48c13e1 fix(ayokoding-www): contain
-ai-benchmark table overflow at lg (R5)` and `f092cf7e8 test(ayokoding-www): add
-horizontal-overflow regression coverage`, both conventional-format.
+  > ai-benchmark table overflow at lg (R5)` and `f092cf7e8 test(ayokoding-www): add
+  > horizontal-overflow regression coverage`, both conventional-format.
 
 - [x] [AI] Any preexisting fix gets its own separate commit — acceptance: no unrelated change is
       bundled into either commit above
 
   > **Date**: 2026-07-31 **Status**: Done **Notes**: `899978ee4
-fix(ayokoding-www-fe-e2e): harden e2e steps against shared-machine contention` — the Phase 0
+  > fix(ayokoding-www-fe-e2e): harden e2e steps against shared-machine contention` — the Phase 0
   > flakiness fix plus the Phase 1-discovered cost-of-living-calculator flakiness fix, both bundled
   > into this one separate preexisting-fix commit (same root-cause class), not into the fix/test
   > commits above.
@@ -884,7 +884,7 @@ a key renamed ahead of its consumer makes `t()` return the raw key and fails AC-
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**:
   > `apps/ayokoding-www/src/features/i18n/core/translations.ts` **Notes**: `npx nx run
-ayokoding-www:test:unit` exited 0; `grep -c 'aiBenchBandHaiku: "Haiku"'` printed `2`, matching
+  > ayokoding-www:test:unit` exited 0; `grep -c 'aiBenchBandHaiku: "Haiku"'` printed `2`, matching
   > the expected one-per-locale-block count.
 
 - [x] [AI] **REFACTOR**: record beside the two changed lines, as a comment in
@@ -898,7 +898,7 @@ ayokoding-www:test:unit` exited 0; `grep -c 'aiBenchBandHaiku: "Haiku"'` printed
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**:
   > `apps/ayokoding-www/src/features/i18n/core/translations.ts` **Notes**: `npx nx run
-ayokoding-www:test:quick` exited 0; `grep -c 'Ringan'` printed `0`. The comment text was
+  > ayokoding-www:test:quick` exited 0; `grep -c 'Ringan'` printed `0`. The comment text was
   > rewritten once to avoid the literal word "Ringan" itself (the first draft used it in the
   > explanatory prose, which broke this same acceptance clause before the final wording landed).
 
@@ -935,7 +935,7 @@ ayokoding-www:test:quick` exited 0; `grep -c 'Ringan'` printed `0`. The comment 
   > `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx`,
   > `apps/ayokoding-www/src/features/ai-benchmark/core/url-state.unit.test.ts` **Notes**: Added the
   > AC-67 scenario verbatim, its `@covers` binding, and the round-trip test rows. `npx nx run
-ayokoding-www:test:unit` FAILED on the `sortHaiku` round-trip as required, confirming
+  > ayokoding-www:test:unit` FAILED on the `sortHaiku` round-trip as required, confirming
   > `SORT_PARAM_KEYS.haiku` still held `"sortLight"` before GREEN.
 
 - [x] [AI] **GREEN**: in
@@ -951,7 +951,7 @@ ayokoding-www:test:unit` FAILED on the `sortHaiku` round-trip as required, confi
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**:
   > `apps/ayokoding-www/src/features/ai-benchmark/core/url-state.ts` **Notes**: `npx nx run
-ayokoding-www:test:unit` exited 0. **Deviation disclosed**: the `sortLight` sweep does NOT print
+  > ayokoding-www:test:unit` exited 0. **Deviation disclosed**: the `sortLight` sweep does NOT print
   > `0` — it prints `3`. This is not a missed rename: all three residual hits are the AC-67
   > scenario's own mandated verbatim text (the feature file's `"sortLight" decodes to the default…"`
   > clause, its matching `@covers`-bound step-text string in `fe-steps.tsx`, and the actual
@@ -969,7 +969,7 @@ ayokoding-www:test:unit` exited 0. **Deviation disclosed**: the `sortLight` swee
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**:
   > `apps/ayokoding-www/src/features/ai-benchmark/core/url-state.ts` **Notes**: `npx nx run
-ayokoding-www:test:quick` exited 0. The docstring's worked example names `sortHaiku`; the
+  > ayokoding-www:test:quick` exited 0. The docstring's worked example names `sortHaiku`; the
   > "no legacy alias" sentence deliberately avoids the literal string `sortLight` in its own prose
   > (unlike the mandatory verbatim Gherkin/step text above) so it does not add a further avoidable
   > hit to the sweep disclosed in the GREEN step's note.
@@ -1103,7 +1103,7 @@ path list — do NOT add it, and do NOT "fix" hits found there.
   > `specs gherkin-cardinality validate` (this delivery.md's own command text is stale relative to
   > the current CLI). Ran the equivalent current command —
   > `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- specs
-gherkin-cardinality validate specs/apps/ayokoding/behavior/ayokoding-www/gherkin/tools/ai-benchmark.feature`
+  > gherkin-cardinality validate specs/apps/ayokoding/behavior/ayokoding-www/gherkin/tools/ai-benchmark.feature`
   > — which exited 0: "GHERKIN KEYWORD CARDINALITY AUDIT PASSED: every scenario uses each primary
   > keyword at most once."
 
@@ -1316,8 +1316,8 @@ pure-core exception to one-scenario-per-cycle: it is a data/calculation test, no
   > **Date**: 2026-07-31 **Status**: Done **Files changed**:
   > `apps/ayokoding-www/src/features/ai-benchmark/shell/chart-primitives.tsx` **Notes**: Extended
   > `scaleLinear`'s docstring with a paragraph naming DD-25 and the `scaleLinear(COMPOSITE_INDEX_MAX,
-100)` worked example. `npx nx run ayokoding-www:test:unit` exited 0 (3252 passed); `grep -cF
-'DD-25'` prints `1`.
+  > 100)` worked example. `npx nx run ayokoding-www:test:unit` exited 0 (3252 passed); `grep -cF
+  > 'DD-25'` prints `1`.
 
 ### TDD cycle 4.2 — DOM band class maps
 
@@ -1335,7 +1335,7 @@ user-observable behavior of its own; consumed by cycle 5.1's behavior-bound `Bar
   > `apps/ayokoding-www/src/features/ai-benchmark/shell/chart-primitives.test.tsx` **Notes**: Added
   > `describe("bandBarBgClass")` and `describe("bandInkTextClass")` blocks iterating all four
   > bands. `npx nx run ayokoding-www:test:unit` FAILED exactly as required: `TypeError: bandBarBgClass
-is not a function` (and the same for `bandInkTextClass`), 2 failed / 3250 passed.
+  > is not a function` (and the same for `bandInkTextClass`), 2 failed / 3250 passed.
 
 - [x] [AI] **GREEN**: add both helpers to `chart-primitives.tsx` as `Record<ChartBand, string>` maps
       with complete, literal, unbroken class strings (Tailwind's scanner reads literals — the
@@ -1348,7 +1348,7 @@ is not a function` (and the same for `bandInkTextClass`), 2 failed / 3250 passed
   > `apps/ayokoding-www/src/features/ai-benchmark/shell/chart-primitives.tsx` **Notes**: Added
   > `BAND_BAR_BG_CLASS`/`BAND_INK_TEXT_CLASS` `Record<ChartBand, string>` maps (complete, literal,
   > unbroken class strings) and the `bandBarBgClass`/`bandInkTextClass` accessor functions. `npx nx
-run ayokoding-www:test:unit` exited 0 — the new tests and every existing test in the file
+  > run ayokoding-www:test:unit` exited 0 — the new tests and every existing test in the file
   > passed (3252 passed, 0 failed).
 
 - [x] [AI] **REFACTOR**: place the new maps directly beside the existing `BAR_FILL_CLASS` /
@@ -1570,7 +1570,7 @@ run ayokoding-www:test:unit` exited 0 — the new tests and every existing test 
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**: none beyond the GREEN step **Notes**:
   > `const bandTitleId = \`${titleId}-${bandLayout.band}\``is already the single computation
-both the heading's`id`and the wrapper's`aria-labelledby` read from (one local, not two
+  > both the heading's`id`and the wrapper's`aria-labelledby` read from (one local, not two
   > independently-typed strings), so there is no further hoist needed — drift is already
   > structurally impossible. Exits 0.
 
@@ -1644,7 +1644,7 @@ SVG-geometry tests (DD-31), not a new behavior scenario.
   > temporarily nested the low-coverage marker as a `BarRow` child — `getByTestId` for the marker
   > then threw (the marker never rendered), a genuine failure; (b) temporarily nested the row loop
   > inside the band header's own `<h3>` — the sibling assertion failed with `expected true to be
-false`. Both reverted; `diff` against a pre-check backup confirmed byte-identical restoration.
+  > false`. Both reverted; `diff` against a pre-check backup confirmed byte-identical restoration.
 
 - [x] [AI] **GREEN**: adjust the markup so both hold
       — command: `npx nx run ayokoding-www:test:unit`
@@ -1656,7 +1656,7 @@ false`. Both reverted; `diff` against a pre-check backup confirmed byte-identica
   > without further edits.
 
 - [x] [AI] **REFACTOR**: group both under a `describe("DD-31 — replacements for the retired
-SVG-geometry guards")` block with a comment linking to `tech-docs.md §DD-31`
+  SVG-geometry guards")` block with a comment linking to `tech-docs.md §DD-31`
       — command: `npx nx run ayokoding-www:test:unit`
       — acceptance: exits 0
 
@@ -1726,9 +1726,9 @@ SVG-geometry guards")` block with a comment linking to `tech-docs.md §DD-31`
 
   > **Date**: 2026-07-31 **Status**: Done **Files changed**: none (git-only step) **Notes**:
   > `git log --oneline -4` → `332c6fe45 refactor(ayokoding-www): delete unconsumed SVG chart
-primitives (DD-32)`, `cd455f129 test(ayokoding-www): reword AC-36/AC-46/AC-47 for the DOM
-chart rewrite`, `167bd0299 feat(ayokoding-www): rewrite BenchmarkChart to render DOM bars,
-drop SVG`, `8ba291f68 feat(ayokoding-www): add DOM proportional-fill BarRow component` — four
+  > primitives (DD-32)`, `cd455f129 test(ayokoding-www): reword AC-36/AC-46/AC-47 for the DOM
+  > chart rewrite`, `167bd0299 feat(ayokoding-www): rewrite BenchmarkChart to render DOM bars,
+  > drop SVG`, `8ba291f68 feat(ayokoding-www): add DOM proportional-fill BarRow component` — four
   > distinct conventional-format subjects, none bundling unrelated concerns.
 
 ### Phase 5 Gate
@@ -1808,7 +1808,7 @@ drop SVG`, `8ba291f68 feat(ayokoding-www): add DOM proportional-fill BarRow comp
   > was never re-run standalone afterward. Fixed by updating the step text to match; re-verified
   > `specs:e2e:coverage` → `E2E COVERAGE GAP DETECTOR PASSED: 0 new unbound scenario(s)`, re-ran the
   > scenario standalone via `npx playwright test -g "The merged chart exposes an accessible name"
---project=chromium` → 1 passed, and re-ran the full `ayokoding-www:test:quick` chain in isolation
+  > --project=chromium` → 1 passed, and re-ran the full `ayokoding-www:test:quick` chain in isolation
   > (after clearing a stale `coverage/.tmp` dir from an earlier concurrent run) → exits 0. This gap
   > means the earlier "Done" status recorded above for this checkbox was written before this
   > binding-drift bug was caught — the underlying DOM rewrite and its own tests were never wrong, but
@@ -2115,7 +2115,7 @@ drop SVG`, `8ba291f68 feat(ayokoding-www): add DOM proportional-fill BarRow comp
   > `model-figures.tsx` (the shared figure helper, as literally instructed) and imported into
   > `model-detail-disclosure.tsx`, the single consumer. `npx nx run ayokoding-www:test:unit`: 147
   > files passed, 3287 tests passed, 6 skipped, exit 0. `grep -cF 'font-medium
-text-muted-foreground' model-card.tsx` prints `0`.
+  > text-muted-foreground' model-card.tsx` prints `0`.
 
 ### TDD cycle 6.5 — value and evidence badge flow on one row (AC-62)
 
@@ -2244,7 +2244,7 @@ text-muted-foreground' model-card.tsx` prints `0`.
       is unaffected (the rule governs markdown, not JSX — the `<h3>`→`<h4>` nesting is asserted by
       AC-63's second `And` step instead)
   - _Suggested executor: `swe-ui-maker`_ > **Atomic Sync Ritual**: deviation — the two-`<section>` split landed once in > `model-detail-disclosure.tsx` (both `model-card.tsx` and `model-table.tsx`'s detail region > already route through it), driven by a new `groups: FigureGroup[]` prop replacing the old flat > `figures` prop. A pre-existing test broke and was fixed in the same pass (Root Cause > Orientation): `model-table.test.tsx`'s mobile `<dl>`-count assertion expected one `<dl>` per > model; it now correctly expects two (one per group section). `test:quick` exits 0 (typecheck, > lint, test:unit, test:coverage, test:specs, specs:structure-validation, > specs:behavior:coverage — 42 specs/354 scenarios/1276 steps all covered). `md
-heading-hierarchy validate` ran anyway (not skipped on the "unaffected" claim): PASSED, 0 > violations.
+    heading-hierarchy validate` ran anyway (not skipped on the "unaffected" claim): PASSED, 0 > violations.
 - [x] [AI] **REFACTOR**: express the group→field mapping as one composition over the shared figure
       helper (vendor + harnesses in one group; `BENCHMARK_COLUMNS` + coverage in the other) so the
       card and the detail region read from a single source, and record in a docstring why coverage
@@ -2255,9 +2255,9 @@ heading-hierarchy validate` ran anyway (not skipped on the "unaffected" claim): 
       prints `0` (FCIS — the ids come from `core/data/benchmarks.ts`). Falsifiable both ways:
       hardcoding a benchmark id to build the grouping prints `1` and fails.
   > **Atomic Sync Ritual**: pre-satisfied within the same GREEN edit — `buildDetailGroups(modelMeta,
-scoreFigures, locale)` in `model-figures.tsx` is the one composition both `model-card.tsx` and
+  > scoreFigures, locale)` in `model-figures.tsx` is the one composition both `model-card.tsx` and
   > `model-table.tsx` call; its docstring states the coverage-groups-with-scores reasoning. `grep
--cF 'swe-bench' model-card.tsx` prints `0`; `test:unit` already confirmed exit 0 above (via
+  > -cF 'swe-bench' model-card.tsx` prints `0`; `test:unit` already confirmed exit 0 above (via
   > `test:quick`'s own `test:unit` step).
 
 ### TDD cycle 6.7 — unpublished figures share one value (AC-64)
@@ -2803,7 +2803,7 @@ scoreFigures, locale)` in `model-figures.tsx` is the one composition both `model
   > `apps/ayokoding-www/src/features/ai-benchmark/shell/bar-row.tsx` (`chart-bar-row-label`:
   > `text-[10px]` → `text-xs`), `benchmark-chart.tsx` (`chart-bar-label`: `text-[10px]` → `text-xs`;
   > also `chart-low-coverage-marker` `text-[9px]`, `chart-subscription-label`/`chart-not-reported-
-label`/`chart-axis-max` `text-[10px]` — all bumped to `text-xs` too, since DD-34's own tech-docs.md
+  > label`/`chart-axis-max` `text-[10px]` — all bumped to `text-xs` too, since DD-34's own tech-docs.md
   > note already asserts "no text on the page drops below [12px]" as a page-wide invariant post-
   > Phase-8; leaving these scattered sub-12px siblings would have been a half-fix of the same defect
   > class this cycle exists to close). `benchmark-chart.test.tsx` (the pre-existing unit assertion
@@ -2842,7 +2842,7 @@ label`/`chart-axis-max` `text-[10px]` — all bumped to `text-xs` too, since DD-
 
   > **Atomic Sync Ritual** — Date: 2026-07-31. Status: DONE. Files changed: same feature/step-binding
   > files as cycle 8.1's RED. This scenario reuses the pre-existing literal `Given("the AI benchmark
-page is loaded at a 1440 px viewport", …)` bound for AC-59 — no new Given binding needed. Passed
+  > page is loaded at a 1440 px viewport", …)` bound for AC-59 — no new Given binding needed. Passed
   > cleanly once the GREEN fix from cycle 8.2 was in place (12px chart label vs 16px body,
   > 12 ≤ 16); before that fix it would ALSO have failed (10 ≤ 16 is still true, so this specific
   > scenario would not have caught cycle 8.2's defect — only AC-49 does, confirming the two scenarios
@@ -2986,7 +2986,7 @@ page is loaded at a 1440 px viewport", …)` bound for AC-59 — no new Given bi
 
   > **Atomic Sync Ritual** — Date: 2026-07-31. Status: DONE. Files changed: none beyond cycle 8.1's
   > additions — `Given("the AI benchmark page is loaded in the {string} locale at a 390 px
-viewport", …)` calls `navigateAtViewport(page, 390, locale)` directly (the same shared helper),
+  > viewport", …)` calls `navigateAtViewport(page, 390, locale)` directly (the same shared helper),
   > not a re-implemented navigation path. `npx nx run ayokoding-www-fe-e2e:typecheck` exits 0.
 
 ### Phase 8 Gate
@@ -2996,7 +2996,7 @@ viewport", …)` calls `navigateAtViewport(page, 390, locale)` directly (the sam
 - [x] [AI] `npx nx run ayokoding-www:test:quick` exits 0
 
   > **Atomic Sync Ritual** — Date: 2026-07-31. Status: DONE. Confirmed via the `NX Successfully ran
-target test:quick for project ayokoding-www` banner (typecheck, lint, test:unit, test:coverage,
+  > target test:quick for project ayokoding-www` banner (typecheck, lint, test:unit, test:coverage,
   > test:specs, specs:structure-validation, specs:behavior:coverage sub-targets all green; coverage
   > report showed the vast majority of files at 100%/97%+ line coverage, consistent with prior
   > phases' baseline).
@@ -3004,7 +3004,7 @@ target test:quick for project ayokoding-www` banner (typecheck, lint, test:unit,
 - [x] [AI] `npx nx run ayokoding-www:build && npx nx run ayokoding-www-fe-e2e:test:e2e` exits 0
 
   > **Atomic Sync Ritual** — Date: 2026-07-31. Status: DONE. Build: `NX Successfully ran target build
-for project ayokoding-www`. E2E (all 3 browsers, run via the official nx target with its own
+  > for project ayokoding-www`. E2E (all 3 browsers, run via the official nx target with its own
   > managed `webServer`, not the manual persistent server used for iterative cycle work): 725 passed,
   > 331 skipped (pre-existing e2e coverage gaps, unrelated to this phase), 0 failed —
   > `NX Successfully ran target test:e2e for project ayokoding-www-fe-e2e`.

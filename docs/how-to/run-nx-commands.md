@@ -14,7 +14,7 @@ created: 2025-11-29
 
 This guide covers common Nx workflows and commands for working with the monorepo. Run local
 compute from the repository root through the checksum-pinned `./hippo` consumer. Each independent
-command gets one outer HIPPO boundary; do not wrap a root npm script that already provides one.
+command gets one outer HIPPO boundary; root pnpm scripts already provide one.
 
 Use `ephemeral` for restartable builds, tests, checks, and read-only reports whose complete target
 DAG writes only ignored/cache output; `service` for long-running or interactive processes; and
@@ -34,41 +34,41 @@ for the governing class, retry, and serialization rules.
 
 ```bash
 # Build a specific project
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build [project-name]
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build [project-name]
 
 # Run the fast quality gate (the PR quality gate runs it too)
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run [project-name]:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run [project-name]:test:quick
 
 # Run isolated unit tests
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run [project-name]:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run [project-name]:test:unit
 
 # Lint a specific project
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- lint [project-name]
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx lint [project-name]
 
 # Start a development server for an app
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev [app-name]
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev [app-name]
 
 # Start production server mode for an app
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- start [app-name]
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx start [app-name]
 ```
 
 **Examples**:
 
 ```bash
-# Build the library
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader
+# Type-check the library
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:typecheck
 
 # Run its fast quality gate
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:test:quick
 
 # Run its isolated unit tests
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:test:unit
 
 # Start the application development server
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www
 
 # Build the application
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 ```
 
 ### Run Multiple Projects
@@ -77,16 +77,16 @@ Use the guarded root scripts when they exactly match the requested all-project o
 
 ```bash
 # Build all projects
-npm run build
+pnpm run build
 
 # Run the fast quality gate across all projects
-npm test
+pnpm run test
 
 # Lint all projects
-npm run lint
+pnpm run lint
 
 # Run every build and lint target through one transactional boundary
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- run-many -t build lint
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run-many -t build lint
 ```
 
 The three transactional root scripts above already invoke `./hippo` because their complete project
@@ -96,11 +96,11 @@ adding another wrapper is redundant and nonconforming with OSE's one-outer-bound
 ### Run Specific Projects
 
 ```bash
-# Build specific projects
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run-many -t build -p fsharp-env-loader organiclever-www
+# Run quick checks for specific projects
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run-many -t test:quick -p ts-env-loader organiclever-www
 
-# Run test:quick for specific projects
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run-many -t test:quick -p fsharp-env-loader organiclever-www
+# Run lint for specific projects
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run-many -t lint -p ts-env-loader organiclever-www
 ```
 
 ## Affected Commands
@@ -113,17 +113,17 @@ set may include a tracked-output generator.
 
 ```bash
 # Build affected projects using the configured default base
-npm run affected:build
+pnpm run affected:build
 
 # Run the fast quality gate for affected projects
-npm run affected:test
+pnpm run affected:test
 
 # Lint affected projects
-npm run affected:lint
+pnpm run affected:lint
 
 # Specify a different base when the root alias does not express it
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t build --base=abc123
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t test:quick --base=origin/main
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t build --base=abc123
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t test:quick --base=origin/main
 ```
 
 ### Affected Graph
@@ -132,10 +132,10 @@ Graph commands are interactive services unless they write a file:
 
 ```bash
 # View the affected-project graph
-npm run graph -- --affected
+pnpm run graph --affected
 
 # View the affected-project graph using a custom base
-npm run graph -- --affected --base=origin/main
+pnpm run graph --affected --base=origin/main
 ```
 
 ### Affected Detection in Hosted CI
@@ -145,9 +145,9 @@ with the repository's local HIPPO consumer:
 
 ```bash
 # Hosted CI runner-owned execution
-npm exec nx -- affected -t build --base=origin/main --head=HEAD
-npm exec nx -- affected -t test:quick --base=origin/main --head=HEAD
-npm exec nx -- affected -t lint --base=origin/main --head=HEAD
+pnpm exec nx affected -t build --base=origin/main --head=HEAD
+pnpm exec nx affected -t test:quick --base=origin/main --head=HEAD
+pnpm exec nx affected -t lint --base=origin/main --head=HEAD
 ```
 
 ## Dependency Graph
@@ -156,7 +156,7 @@ npm exec nx -- affected -t lint --base=origin/main --head=HEAD
 
 ```bash
 # Open the dependency graph in a browser through the guarded service script
-npm run graph
+pnpm run graph
 ```
 
 This opens an interactive visualization showing:
@@ -169,10 +169,10 @@ This opens an interactive visualization showing:
 
 ```bash
 # Show dependencies of a specific project
-npm run graph -- --focus=fsharp-env-loader
+pnpm run graph --focus=ts-env-loader
 
 # Show what depends on a project
-npm run graph -- --focus=fsharp-env-loader --groupByFolder
+pnpm run graph --focus=ts-env-loader --groupByFolder
 ```
 
 ### Export Graph
@@ -181,10 +181,10 @@ Writing an exported graph is transactional even though inspecting the graph is r
 
 ```bash
 # Export the graph as HTML
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- graph --file=dependency-graph.html
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx graph --file=dependency-graph.html
 
 # Export the graph as JSON
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- graph --file=dependency-graph.json
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx graph --file=dependency-graph.json
 ```
 
 ## Caching
@@ -194,12 +194,11 @@ Nx caches task outputs to speed up subsequent runs.
 ### Cache Behaviour
 
 ```bash
-# First build executes the task
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader
-# Output: Compiled successfully
+# First type check executes the task
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:typecheck
 
-# Second build may use the cache
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader
+# Second type check may use the cache
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:typecheck
 # Output: [existing outputs match the cache, left as is]
 ```
 
@@ -208,17 +207,17 @@ Nx caches task outputs to speed up subsequent runs.
 Resetting Nx mutates workspace cache and daemon state, so use the guarded transactional Nx script:
 
 ```bash
-npm run nx -- reset
+pnpm run nx reset
 ```
 
 ### Disable Cache During Development
 
 ```bash
-# Skip cache for a single build
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader --skip-nx-cache
+# Skip cache for a single type check
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:typecheck --skip-nx-cache
 
 # Skip cache for affected builds while protecting possible tracked generators
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t build --skip-nx-cache
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t build --skip-nx-cache
 ```
 
 ## Workspace Commands
@@ -229,33 +228,33 @@ The `nx:show` root script is an ephemeral, already-guarded read-only entrypoint:
 
 ```bash
 # List all projects in the workspace
-npm run nx:show -- projects
+pnpm run nx:show projects
 
 # List only apps
-npm run nx:show -- projects --type=app
+pnpm run nx:show projects --type=app
 
 # List only libraries
-npm run nx:show -- projects --type=lib
+pnpm run nx:show projects --type=lib
 ```
 
 ### Show Project Details
 
 ```bash
 # Show project configuration
-npm run nx:show -- project fsharp-env-loader
+pnpm run nx:show project ts-env-loader
 
 # Show the project graph interactively
-npm run graph -- --focus=fsharp-env-loader
+pnpm run graph --focus=ts-env-loader
 ```
 
 ### Workspace Information
 
 ```bash
 # Show the repository-pinned Nx version
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- --version
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx --version
 
 # Show workspace information
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- report
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx report
 ```
 
 ## Common Workflows
@@ -269,50 +268,49 @@ npm run graph -- --focus=fsharp-env-loader
 git pull origin main
 
 # 2. Start the development server in a dedicated terminal
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www
 ```
 
 After making changes, use another terminal for restartable checks:
 
 ```bash
 # 3. Test and build the changed surfaces
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:quick
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 
 # 4. Inspect the affected graph interactively
-npm run graph -- --affected
+pnpm run graph --affected
 ```
 
 ### Testing Workflow
 
 ```bash
 # 1. Run the fast quality gate for changed projects
-npm run affected:test
+pnpm run affected:test
 
 # 2. Run test:quick for a specific project
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:test:quick
 
 # 3. Run isolated unit tests for a specific project
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run fsharp-env-loader:test:unit
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:test:unit
 
 # 4. Run every test:quick target
-npm test
+pnpm run test
 ```
 
 ### Build Workflow
 
 ```bash
 # 1. Build affected projects
-npm run affected:build
+pnpm run affected:build
 
 # 2. Build a specific project; Nx honors dependencies within this DAG
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 
 # 3. Build all projects
-npm run build
+pnpm run build
 
 # 4. Verify build outputs; these reads do not need HIPPO admission
-ls libs/fsharp-env-loader/bin
 ls apps/organiclever-www/.next
 ```
 
@@ -320,12 +318,12 @@ ls apps/organiclever-www/.next
 
 ```bash
 # 1. Inspect the affected graph interactively
-npm run graph -- --affected
+pnpm run graph --affected
 
 # 2. Build, test, and lint affected projects
-npm run affected:build
-npm run affected:test
-npm run affected:lint
+pnpm run affected:build
+pnpm run affected:test
+pnpm run affected:lint
 
 # 3. If all checks pass, stage and commit the intended paths
 git add [paths]
@@ -352,26 +350,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0 # Fetch all history for affected detection
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: "24.13.1"
-
-      - name: Install dependencies
-        run: npm ci
+      - name: Setup pinned Node.js and pnpm
+        uses: ./.github/actions/setup-node
 
       - name: Build affected
-        run: npm exec nx -- affected -t build --base=origin/main --head=HEAD
+        run: pnpm exec nx affected -t build --base=origin/main --head=HEAD
 
       - name: Quick Tests (required status check before PR merge)
-        run: npm exec nx -- affected -t test:quick --base=origin/main --head=HEAD
+        run: pnpm exec nx affected -t test:quick --base=origin/main --head=HEAD
 
       - name: Lint affected
-        run: npm exec nx -- affected -t lint --base=origin/main --head=HEAD
+        run: pnpm exec nx affected -t lint --base=origin/main --head=HEAD
 ```
 
 > **Note**: `test:quick` is the required GitHub Actions status check before PR merge. Run impacted
@@ -389,7 +382,7 @@ This cache is also owned by the hosted runner:
   uses: actions/cache@v3
   with:
     path: .nx/cache
-    key: nx-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+    key: nx-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
     restore-keys: |
       nx-${{ runner.os }}-
 ```
@@ -402,17 +395,17 @@ Avoid rebuilding everything on the runner:
 
 ```bash
 # Slow: build everything on the hosted runner
-npm exec nx -- run-many -t build
+pnpm exec nx run-many -t build
 
 # Faster: build only affected projects on the hosted runner
-npm exec nx -- affected -t build
+pnpm exec nx affected -t build
 
 # Fast quality gate on the hosted runner
-npm exec nx -- affected -t test:quick
+pnpm exec nx affected -t test:quick
 ```
 
 These examples remain native because hosted CI owns their capacity. Local equivalents use the
-guarded `affected:*` npm scripts.
+guarded `affected:*` pnpm scripts.
 
 ### Use Allocation-Driven Parallel Execution Locally
 
@@ -420,7 +413,7 @@ Nx automatically runs independent tasks in parallel when possible:
 
 ```bash
 # The root script provides one transactional HIPPO boundary for the complete build DAG
-npm run build
+pnpm run build
 ```
 
 Do not hard-code a repository-wide worker count. HIPPO supplies the admitted CPU allocation through
@@ -432,7 +425,7 @@ shared-output or correctness serialization.
 
 ```bash
 # Watch mode is a long-running service
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader --watch
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www
 ```
 
 ## Troubleshooting
@@ -445,10 +438,10 @@ shared-output or correctness serialization.
 
 ```bash
 # Reset cache and daemon state transactionally
-npm run nx -- reset
+pnpm run nx reset
 
 # Rebuild from scratch with a restartable ephemeral command
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader --skip-nx-cache
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:typecheck --skip-nx-cache
 ```
 
 ### Dependency Issues
@@ -459,15 +452,14 @@ npm run nx -- reset
 
 ```bash
 # Check whether the dependency exists in the interactive graph
-npm run graph -- --focus=organiclever-www
+pnpm run graph --focus=organiclever-www
 
 # If manual builds are required, wait for the producer before starting the consumer
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build fsharp-env-loader
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-env-loader:typecheck
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 ```
 
-The two builds above deliberately remain sequential because the application consumes the library
-output. Prefer one Nx DAG command when the project graph already represents that edge.
+The commands above run sequentially. Prefer one Nx DAG command when the project graph represents the dependency.
 
 ### Affected Detection Issues
 
@@ -481,10 +473,10 @@ git status
 git add [paths]
 
 # Use a specific base for affected detection
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- affected -t build --base=origin/main
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t build --base=origin/main
 
 # View the affected graph to debug interactively
-npm run graph -- --affected --base=origin/main
+pnpm run graph --affected --base=origin/main
 ```
 
 ## Advanced Commands
@@ -495,10 +487,10 @@ Set caller environment variables before the HIPPO boundary:
 
 ```bash
 # Set one environment variable for the command
-NODE_ENV=production ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+NODE_ENV=production ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 
 # Set multiple environment variables
-NODE_ENV=production DEBUG=true ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- build organiclever-www
+NODE_ENV=production DEBUG=true ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx build organiclever-www
 ```
 
 Do not manually raise `NX_PARALLEL`; the wrapper supplies or clamps it to the admitted allocation.
@@ -509,20 +501,20 @@ Classify a custom target by what it does rather than by its name:
 
 ```bash
 # A restartable read-only custom check is ephemeral
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:custom-check
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:custom-check
 
 # A generator writes tracked output, so use the transactional root Nx script
-npm run nx -- generate [plugin]:[generator] [name]
+pnpm run nx generate [plugin]:[generator] [name]
 ```
 
 If a custom target writes tracked files, shared cache state, or an indivisible output, run it through
-the transactional `npm run nx -- ...` entrypoint. Keep dependent or same-output targets serialized.
+the transactional `pnpm run nx ...` entrypoint. Keep dependent or same-output targets serialized.
 
 ### Generate a Dependency Report
 
 ```bash
 # Exporting the graph writes a report and is transactional
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm exec nx -- graph --file=graph.json
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx graph --file=graph.json
 
 # Analyze the completed report without another HIPPO admission
 jq '.dependencies' graph.json

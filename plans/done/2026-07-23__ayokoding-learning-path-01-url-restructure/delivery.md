@@ -1401,7 +1401,7 @@ above).
       render); the deep legacy page
       `/en/learn/legacy/software-engineering/programming-languages/python/by-example/advanced`
       breadcrumb reads `Home / Browse / Learn / Legacy / Software engineering / Programming languages /
-Python / By example` with every crumb linking to its **bare legacy** content URL (DD-48);
+  Python / By example` with every crumb linking to its **bare legacy** content URL (DD-48);
       `browser_console_messages` returned 0 errors / 0 warnings at both 1280 px and 375 px. The
       relocation/redirect/breadcrumb behavior is viewport-independent and is additionally covered
       across chromium/firefox/webkit by the passing e2e triad; the full 768 px tablet screenshot pass
@@ -1471,7 +1471,7 @@ Python / By example` with every crumb linking to its **bare legacy** content URL
 - [x] [AI] `find apps/ayokoding-www/content/en/learn/legacy -name '*.md' | wc -l` returns **1148**, and
       the relocation diff shows pure renames with no content-modifying hunk under `<LEGACY>` (DD-41).
       **Amended at execution time**: the raw command now returns **1150**, not 1148 — `find
-apps/ayokoding-www/content/en/learn/legacy -mindepth 2 -name '*.md' | wc -l` (scoped to the six
+  apps/ayokoding-www/content/en/learn/legacy -mindepth 2 -name '*.md' | wc -l` (scoped to the six
       relocated domain subdirectories, excluding the bucket-root itself) returns the original **1148**,
       confirming the relocated-content count is unchanged; the +2 are `legacy/_index.md` and
       `legacy/overview.md`, both new files this phase explicitly authors (§3.2's own steps), not
@@ -1677,7 +1677,7 @@ apps/ayokoding-www/content/en/learn/legacy -mindepth 2 -name '*.md' | wc -l` (sc
       assertion sets still hold. **Done 2026-07-23**: `ls en/learn` = the 5 expected entries; legacy
       relocated-content (mindepth 2) = **1148** (raw 1150 incl. 2 authored hub files); `id/belajar` = 53,
       no `legacy/` dir; `next.config.ts` order = `contentNamespace → learnReorg → courseRehome →
-learnThreeBucket`; test:unit green incl. all negative assertions.
+  learnThreeBucket`; test:unit green incl. all negative assertions.
 - [x] [AI] `courses/` holds 37 course directories + `_index.md`, all named in `REHOMED_COURSE_SLUGS`.
       **Done 2026-07-23**: `ls courses | wc -l` = 38; 37 dirs ↔ 37 `REHOMED_COURSE_SLUGS` two-way match.
 - [x] [AI] **UI Quality Gate (R9)** — run
@@ -1736,7 +1736,7 @@ learnThreeBucket`; test:unit green incl. all negative assertions.
       session, and dev-mode Turbopack cold-compiled the `[...slug]` content route in **4.6 min** per
       first hit (unworkable for a multi-URL × 3-breakpoint walk). Switched to a **production serve**
       of this worktree's own tree: `npx nx run ayokoding-www:build` (exit 0) + `npx next start --port
-3199` (a free port, isolated from the concurrent session) — every page then served in ~45 ms.
+  3199` (a free port, isolated from the concurrent session) — every page then served in ~45 ms.
       The redirect rules in `next.config.ts` are honored identically by `next start`, so the walk is
       valid.
 - [x] [AI] **Three-bucket learn-section walk** — at 375 / 768 / 1280 px via Playwright MCP, open
@@ -1763,7 +1763,7 @@ learnThreeBucket`; test:unit green incl. all negative assertions.
       (`/en/learn/legacy/software-engineering/overview`) the breadcrumb
       `Home / Browse / Learn / Legacy / Software engineering` (5 items) **wraps to 2 rows at 375 px**
       (measured: items 1-4 at `top≈97`, "Software engineering" at `top≈121`; the nav is `overflow-x:
-visible` and not horizontally scrollable). At 768 px and 1280 px it is a single row. This is the
+  visible` and not horizontally scrollable). At 768 px and 1280 px it is a single row. This is the
       one clause of this box that does **not** hold as written ("does not wrap … at 375 px"); the extra
       `Legacy` segment this plan's IA adds is what pushes the 5th item to a second line. Non-blocking
       cosmetic at the narrowest width, console-clean, content fully readable — logged for the DWT

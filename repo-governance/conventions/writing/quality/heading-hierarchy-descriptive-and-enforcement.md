@@ -12,7 +12,7 @@ when_to_use: "Read this when naming a heading, or to check whether a given file 
 PASS: **Good (Descriptive)**:
 
 ```markdown
-## Installing Dependencies with npm
+## Installing Dependencies with pnpm
 
 ## Configuring Authentication Settings
 

@@ -13,7 +13,7 @@ when_to_use: Use when starting a plan branch, to confirm it will integrate withi
 # Default: short-lived plan branch in a disposable worktree
 git worktree add worktrees/add-email-validation -b add-email-validation
 # ... edit files ...
-npm test
+pnpm test
 git commit -m "feat(auth): add email validation"
 git push origin add-email-validation
 gh pr create --draft --base main

@@ -63,7 +63,7 @@ mismatch for evals, not a substitute for this course.
   agreement coefficients and significance tests are all real, distinct techniques with the following
   publication years — **Scott's pi 1955, Cohen's kappa 1960, Fleiss's kappa 1971, Krippendorff's alpha
   ~1970, McNemar's test 1947** `[Web-cited: Wikipedia "Fleiss' kappa" / "McNemar's test" / "Krippendorff's
-alpha" — https://en.wikipedia.org/wiki/Fleiss%27_kappa ; accessed 2026-07-22]`. The Wilson and
+  alpha" — https://en.wikipedia.org/wiki/Fleiss%27_kappa ; accessed 2026-07-22]`. The Wilson and
   Clopper–Pearson binomial intervals and the bootstrap percentile interval likewise predate LLMs, but their
   exact years were not re-verified this pass — treat those as `[Unverified]` until a primary is read. Still
   verify each exact formula against a primary statistical reference before authoring, and cite the reference

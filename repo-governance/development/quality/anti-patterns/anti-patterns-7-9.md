@@ -44,10 +44,10 @@ fix_p2_normal()        # MEDIUM + HIGH confidence
 ```yaml
 # .github/workflows/ci.yml
 - name: Lint
-  run: npm run lint || true # Always passes!
+  run: pnpm run lint || true # Always passes!
 
 - name: Test
-  run: npm test || echo "Tests failed, but continuing..."
+  run: pnpm test || echo "Tests failed, but continuing..."
 ```
 
 **Solution:**

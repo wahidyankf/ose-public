@@ -47,4 +47,4 @@ test "$graphql_status" = "404" || {
 }
 
 cd "$repo_dir"
-OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL="http://localhost:$port" npm exec nx -- run ose-web-be-e2e:test:e2e
+OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL="http://localhost:$port" pnpm exec nx run ose-web-be-e2e:test:e2e

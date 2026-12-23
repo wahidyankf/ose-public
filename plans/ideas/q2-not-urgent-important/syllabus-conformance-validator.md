@@ -48,7 +48,7 @@ build is a deliberate trigger rather than a rediscovery.
   precedent: a `./rhino md` validator whose green result is trusted for a property it does not test.
   A syllabus validator must actually parse the section shape, not merely count files.
 - The existing `./rhino md` family (`links validate`, `readme-index validate`, `heading-hierarchy
-validate`) — the established pattern a `md syllabus validate` subcommand would join, including its
+  validate`) — the established pattern a `md syllabus validate` subcommand would join, including its
   pre-commit / pre-push / CI wiring.
 
 ## Proposed direction (sketch)

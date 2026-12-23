@@ -1,7 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Input } from "../input/input";
+import { Input } from "#ui/components/input";
 import { Label } from "./label";
+
+const EMAIL_ADDRESS_LABEL = "Email address";
+const DISABLED_FIELD_LABEL = "Disabled field";
+const REQUIRED_NAME_LABEL_PREFIX = "Full name ";
+const REQUIRED_FIELD_MARK = "*";
+const INVALID_EMAIL_MESSAGE = "Please enter a valid email address.";
+const NAME_LABEL = "Name";
+const EMAIL_LABEL = "Email";
+const PASSWORD_LABEL = "Password";
 
 const meta: Meta<typeof Label> = {
   title: "Forms/Label",
@@ -33,7 +42,7 @@ export const PairedWithInput: Story = {
   name: "Paired With Input",
   render: () => (
     <div className="grid w-80 gap-1.5">
-      <Label htmlFor="email">Email address</Label>
+      <Label htmlFor="email">{EMAIL_ADDRESS_LABEL}</Label>
       <Input id="email" type="email" placeholder="you@example.com" />
     </div>
   ),
@@ -43,7 +52,7 @@ export const PairedWithDisabledInput: Story = {
   name: "Paired With Disabled Input (peer-disabled)",
   render: () => (
     <div className="grid w-80 gap-1.5">
-      <Label htmlFor="disabled-input">Disabled field</Label>
+      <Label htmlFor="disabled-input">{DISABLED_FIELD_LABEL}</Label>
       <Input id="disabled-input" disabled placeholder="Cannot edit this field" />
     </div>
   ),
@@ -54,7 +63,8 @@ export const Required: Story = {
   render: () => (
     <div className="grid w-80 gap-1.5">
       <Label htmlFor="required-input">
-        Full name <span className="text-destructive">*</span>
+        {REQUIRED_NAME_LABEL_PREFIX}
+        <span className="text-destructive">{REQUIRED_FIELD_MARK}</span>
       </Label>
       <Input id="required-input" placeholder="John Doe" required />
     </div>
@@ -65,9 +75,9 @@ export const InvalidField: Story = {
   name: "Invalid Field",
   render: () => (
     <div className="grid w-80 gap-1.5">
-      <Label htmlFor="invalid-input">Email</Label>
-      <Input id="invalid-input" type="email" aria-invalid={true} defaultValue="not-an-email" />
-      <p className="text-xs text-destructive">Please enter a valid email address.</p>
+      <Label htmlFor="invalid-input">{EMAIL_LABEL}</Label>
+      <Input id="invalid-input" type="email" aria-invalid defaultValue="not-an-email" />
+      <p className="text-xs text-destructive">{INVALID_EMAIL_MESSAGE}</p>
     </div>
   ),
 };
@@ -77,15 +87,15 @@ export const FormGroup: Story = {
   render: () => (
     <div className="grid w-80 gap-4">
       <div className="grid gap-1.5">
-        <Label htmlFor="form-name">Name</Label>
+        <Label htmlFor="form-name">{NAME_LABEL}</Label>
         <Input id="form-name" placeholder="John Doe" />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="form-email">Email</Label>
+        <Label htmlFor="form-email">{EMAIL_LABEL}</Label>
         <Input id="form-email" type="email" placeholder="you@example.com" />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="form-password">Password</Label>
+        <Label htmlFor="form-password">{PASSWORD_LABEL}</Label>
         <Input id="form-password" type="password" placeholder="••••••••" />
       </div>
     </div>

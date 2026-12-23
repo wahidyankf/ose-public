@@ -6,14 +6,14 @@ Before implementing any changes, ensure the development environment is ready. Th
 
 ```bash
 # Verify every declared toolchain (read-only; accepts no arguments)
-rtk npm run doctor
+rtk pnpm run doctor
 
 # Only if doctor reports a missing or drifted toolchain: provision, then verify again
 rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply
-rtk npm run doctor
+rtk pnpm run doctor
 ```
 
-`npm run doctor` already carries its own HIPPO guard; never wrap it again. It rejects every
+`pnpm run doctor` already carries its own HIPPO guard; never wrap it again. It rejects every
 argument with exit 2, so the retired `--fix`, `--dry-run`, and `--scope` forms no longer work.
 
 ## Environment File Management (Rhino)
@@ -34,8 +34,8 @@ rtk ./rhino env restore --dir local-tmp/env-backup --apply --force
 ## When to Run Environment Setup
 
 - **Immediately after creating a git worktree** — from that new worktree's root, run BOTH
-  `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install` (dependencies plus Husky hook
-  activation) AND `rtk npm run doctor`, in order, provisioning only on reported drift. Another
+  `rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile` (dependencies plus Husky hook
+  activation) AND `rtk pnpm run doctor`, in order, provisioning only on reported drift. Another
   checkout's setup and
   `postinstall`'s tolerant `doctor || true` are not substitutes. See
   [Worktree Toolchain Initialization](../../../../repo-governance/development/workflow/worktree-setup.md)
@@ -44,7 +44,7 @@ rtk ./rhino env restore --dir local-tmp/env-backup --apply --force
 - **Before starting any implementation work** — verify tools and env files are ready
 - **After pulling changes** that modify `package.json`, `go.mod`, `.tool-versions`, or other version config
 - **After switching between projects** that use different toolchains
-- **When any build/test/lint command fails with a "not found" or version error** — run `rtk npm run doctor` first
+- **When any build/test/lint command fails with a "not found" or version error** — run `rtk pnpm run doctor` first
 
 ## Full Setup Guide
 

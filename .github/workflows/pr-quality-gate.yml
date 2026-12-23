@@ -21,7 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       has-ts: ${{ steps.detect.outputs.has-ts }}
-      has-dotnet-projects: ${{ steps.detect.outputs.has-dotnet-projects }}
       has-dart: ${{ steps.detect.outputs.has-dart }}
       has-go: ${{ steps.detect.outputs.has-go }}
       has-elixir: ${{ steps.detect.outputs.has-elixir }}
@@ -38,7 +37,6 @@ jobs:
           set -euo pipefail
           {
             echo "has-ts=false"
-            echo "has-dotnet-projects=false"
             echo "has-dart=false"
             echo "has-go=false"
             echo "has-elixir=false"
@@ -50,13 +48,12 @@ jobs:
           # must still run. set -e keeps the step failing, so every other language behaves as before.
           trap 'echo "has-python=true" >> "$GITHUB_OUTPUT"' ERR
 
-          affected=$(./hippo run --class ephemeral --resource-tier light --disk-path . -- npx nx show projects --affected)
+          affected=$(./hippo run --class ephemeral --resource-tier light --disk-path . -- pnpm exec nx show projects --affected)
           for project in $affected; do
-            tags=$(./hippo run --class ephemeral --resource-tier light --disk-path . -- npx nx show project "$project" --json | jq -r '.tags[]?')
+            tags=$(./hippo run --class ephemeral --resource-tier light --disk-path . -- pnpm exec nx show project "$project" --json | jq -r '.tags[]?')
             for tag in $tags; do
               case "$tag" in
                 lang:ts) echo "has-ts=true" >> "$GITHUB_OUTPUT" ;;
-                lang:fsharp) echo "has-dotnet-projects=true" >> "$GITHUB_OUTPUT" ;;
                 lang:dart) echo "has-dart=true" >> "$GITHUB_OUTPUT" ;;
                 lang:go) echo "has-go=true" >> "$GITHUB_OUTPUT" ;;
                 lang:elixir) echo "has-elixir=true" >> "$GITHUB_OUTPUT" ;;
@@ -79,7 +76,6 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node
-      - uses: ./.github/actions/setup-dotnet
       - uses: ./.github/actions/setup-rust
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -93,7 +89,7 @@ jobs:
       # format gate calls ruff the same way, and a missing gate binary fails rather than skips,
       # so the pinned releases are installed before the surface.
       - uses: ./.github/actions/setup-lint-tools
-      # prettier is installed into node_modules rather than onto PATH, so the pull-request surface that
+      # oxfmt is installed into node_modules rather than onto PATH, so the pull-request surface that
       # formats every changed path prepends its bin directory before it runs.
       - name: Verify the declared lifecycle surface
         env:
@@ -121,35 +117,9 @@ jobs:
       - if: needs.detect.outputs.has-ts == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t typecheck,lint,test:quick,compat:min-version
-          --exclude='tag:lang:python,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t typecheck,lint,test:quick,compat:min-version
+          --exclude='tag:lang:python,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=2
-
-  dotnet:
-    name: .NET quality gate
-    needs: detect
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        if: needs.detect.outputs.has-dotnet-projects == 'true'
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-        if: needs.detect.outputs.has-dotnet-projects == 'true'
-      - uses: ./.github/actions/setup-dotnet
-        if: needs.detect.outputs.has-dotnet-projects == 'true'
-      - if: needs.detect.outputs.has-dotnet-projects == 'true'
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx affected -t install
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:dart,tag:lang:go,tag:lang:elixir'
-          --parallel=1
-      - if: needs.detect.outputs.has-dotnet-projects == 'true'
-        run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t typecheck,lint,test:quick,compat:min-version
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:dart,tag:lang:go,tag:lang:elixir'
-          --parallel=1
 
   flutter:
     name: Flutter quality gate
@@ -177,8 +147,8 @@ jobs:
       - if: needs.detect.outputs.has-dart == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t typecheck,lint,test:quick
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t typecheck,lint,test:quick
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:go,tag:lang:elixir'
           --parallel=1
 
   go:
@@ -197,8 +167,8 @@ jobs:
       - if: needs.detect.outputs.has-go == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t typecheck,lint,test:quick,compat:min-version
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:elixir'
+          pnpm exec nx affected -t typecheck,lint,test:quick,compat:min-version
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:elixir'
           --parallel=1
 
   elixir:
@@ -217,15 +187,15 @@ jobs:
       - if: needs.detect.outputs.has-elixir == 'true'
         run: >-
           ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx affected -t install
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
+          pnpm exec nx affected -t install
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go'
           --parallel=1
       # No compat:min-version here: no Elixir project declares that target yet.
       - if: needs.detect.outputs.has-elixir == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t typecheck,lint,test:quick
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
+          pnpm exec nx affected -t typecheck,lint,test:quick
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go'
           --parallel=1
 
   python:
@@ -250,14 +220,14 @@ jobs:
         if: ${{ needs.detect.result != 'success' || needs.detect.outputs.has-python == 'true' }}
         run: >-
           ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx affected -t install
-          --exclude='tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t install
+          --exclude='tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
       - if: ${{ needs.detect.result != 'success' || needs.detect.outputs.has-python == 'true' }}
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t typecheck lint test:quick
-          --exclude='tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t typecheck lint test:quick
+          --exclude='tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
 
   typescript-integration:
@@ -272,7 +242,7 @@ jobs:
       - uses: ./.github/actions/setup-node
         if: needs.detect.outputs.has-ts == 'true'
       # The browser integration targets (ayokoding-web-fe-e2e, ose-web-*-e2e, and the other *-e2e
-      # homes) run a local server or binary. ayokoding-web and the be-e2e homes build with Go, .NET, or Podman,
+      # homes) run a local server or binary. ayokoding-web and the be-e2e homes build with Go or Podman,
       # the ose-web e2e homes boot Phoenix, so each toolchain is installed here, and Playwright installs the
       # browsers its suites drive.
       # Elixir is installed when apps/ose-web is affected (has-elixir) or when an ose-web e2e home is affected
@@ -283,8 +253,6 @@ jobs:
         if: needs.detect.outputs.has-ts == 'true'
       - uses: ./.github/actions/setup-elixir
         if: needs.detect.outputs.has-ts == 'true' && (needs.detect.outputs.has-elixir == 'true' || needs.detect.outputs.has-elixir-e2e == 'true')
-      - uses: ./.github/actions/setup-dotnet
-        if: needs.detect.outputs.has-ts == 'true'
       - uses: ./.github/actions/setup-podman
         if: needs.detect.outputs.has-ts == 'true'
       - uses: ./.github/actions/setup-playwright
@@ -294,34 +262,8 @@ jobs:
       - if: needs.detect.outputs.has-ts == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t test:integration
-          --exclude='tag:lang:python,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
-          --parallel=1
-
-  dotnet-integration:
-    name: .NET integration
-    needs: detect
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        if: needs.detect.outputs.has-dotnet-projects == 'true'
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-node
-        if: needs.detect.outputs.has-dotnet-projects == 'true'
-      - uses: ./.github/actions/setup-dotnet
-        if: needs.detect.outputs.has-dotnet-projects == 'true'
-      - if: needs.detect.outputs.has-dotnet-projects == 'true'
-        run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx affected -t install
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:dart,tag:lang:go,tag:lang:elixir'
-          --parallel=1
-      - if: needs.detect.outputs.has-dotnet-projects == 'true'
-        run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t test:integration
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:dart,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t test:integration
+          --exclude='tag:lang:python,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
 
   go-integration:
@@ -340,8 +282,8 @@ jobs:
       - if: needs.detect.outputs.has-go == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t test:integration
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:elixir'
+          pnpm exec nx affected -t test:integration
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:elixir'
           --parallel=1
 
   elixir-integration:
@@ -360,14 +302,14 @@ jobs:
       - if: needs.detect.outputs.has-elixir == 'true'
         run: >-
           ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx affected -t install
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
+          pnpm exec nx affected -t install
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go'
           --parallel=1
       - if: needs.detect.outputs.has-elixir == 'true'
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t test:integration
-          --exclude='tag:lang:python,tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go'
+          pnpm exec nx affected -t test:integration
+          --exclude='tag:lang:python,tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go'
           --parallel=1
 
   python-integration:
@@ -390,15 +332,43 @@ jobs:
         if: ${{ needs.detect.result != 'success' || needs.detect.outputs.has-python == 'true' }}
         run: >-
           ./hippo run --class transactional --resource-tier standard --disk-path . --
-          npx nx affected -t install
-          --exclude='tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t install
+          --exclude='tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
       - if: ${{ needs.detect.result != 'success' || needs.detect.outputs.has-python == 'true' }}
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
-          npx nx affected -t test:integration
-          --exclude='tag:lang:ts,tag:lang:fsharp,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
+          pnpm exec nx affected -t test:integration
+          --exclude='tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
+
+  organiclever-image-amd64:
+    name: OrganicLever AMD64 image
+    # GitHub currently serves 26.04 x64 for ubuntu-latest. Setup checks the exact runner tuple.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect changes to image inputs
+        id: image-inputs
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: ./scripts/verify-organiclever-image.sh --affected
+      - uses: ./.github/actions/setup-podman
+        if: steps.image-inputs.outputs.affected == 'true'
+      - name: Build, smoke, and scan the native image
+        if: steps.image-inputs.outputs.affected == 'true'
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . --
+          ./scripts/verify-organiclever-image.sh --verify
 
   quality-gate:
     name: Quality gate
@@ -408,8 +378,6 @@ jobs:
         repository-policy,
         typescript,
         typescript-integration,
-        dotnet,
-        dotnet-integration,
         flutter,
         go,
         go-integration,
@@ -417,6 +385,7 @@ jobs:
         elixir-integration,
         python,
         python-integration,
+        organiclever-image-amd64,
       ]
     # always() lets this job read every result, including a skipped or failed one. It passes only when each
     # needed job finished success: skipped, cancelled, and failure all fail it (contract C8).
@@ -429,8 +398,6 @@ jobs:
           NEEDS_REPOSITORY_POLICY: ${{ needs.repository-policy.result }}
           NEEDS_TYPESCRIPT: ${{ needs.typescript.result }}
           NEEDS_TYPESCRIPT_INTEGRATION: ${{ needs.typescript-integration.result }}
-          NEEDS_DOTNET: ${{ needs.dotnet.result }}
-          NEEDS_DOTNET_INTEGRATION: ${{ needs.dotnet-integration.result }}
           NEEDS_FLUTTER: ${{ needs.flutter.result }}
           NEEDS_GO: ${{ needs.go.result }}
           NEEDS_GO_INTEGRATION: ${{ needs.go-integration.result }}
@@ -438,6 +405,7 @@ jobs:
           NEEDS_ELIXIR_INTEGRATION: ${{ needs.elixir-integration.result }}
           NEEDS_PYTHON: ${{ needs.python.result }}
           NEEDS_PYTHON_INTEGRATION: ${{ needs.python-integration.result }}
+          NEEDS_ORGANICLEVER_IMAGE_AMD64: ${{ needs.organiclever-image-amd64.result }}
         shell: bash
         run: |
           set -uo pipefail
@@ -454,8 +422,6 @@ jobs:
           require_success repository-policy "$NEEDS_REPOSITORY_POLICY"
           require_success typescript "$NEEDS_TYPESCRIPT"
           require_success typescript-integration "$NEEDS_TYPESCRIPT_INTEGRATION"
-          require_success dotnet "$NEEDS_DOTNET"
-          require_success dotnet-integration "$NEEDS_DOTNET_INTEGRATION"
           require_success flutter "$NEEDS_FLUTTER"
           require_success go "$NEEDS_GO"
           require_success go-integration "$NEEDS_GO_INTEGRATION"
@@ -463,6 +429,7 @@ jobs:
           require_success elixir-integration "$NEEDS_ELIXIR_INTEGRATION"
           require_success python "$NEEDS_PYTHON"
           require_success python-integration "$NEEDS_PYTHON_INTEGRATION"
+          require_success organiclever-image-amd64 "$NEEDS_ORGANICLEVER_IMAGE_AMD64"
           if [ "$status" -ne 0 ]; then
             echo "One or more quality gate jobs did not finish success" >&2
             exit 1

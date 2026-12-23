@@ -2,12 +2,14 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "module": "CommonJS",
-    "moduleResolution": "node",
-    "lib": ["ES2022", "DOM"],
+    "noEmit": true,
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "types": ["node"],
+    "lib": ["ES2023", "DOM"],
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["tests/**/*.ts", "playwright.real-corpus.config.ts"],
+  "include": ["tests/**/*.ts", "playwright.real-corpus.config.ts", "playwright.fixture.config.ts", "browser-fonts.ts"],
   "exclude": ["node_modules", "dist", "test-results", "playwright-report", ".features-gen"]
 }

@@ -22,6 +22,8 @@ created: 2026-03-09
 
 # F# Code Quality Standards
 
+> **Not enforced in this repository.** No F# project is tracked here, and no gate runs Fantomas or FSharpLint. The rules below describe the standard for F# code in a repository that enforces them.
+
 ## Prerequisite Knowledge
 
 **REQUIRED**: You MUST understand F# fundamentals from [AyoKoding F# Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/f-sharp/_index.md) before using these standards.
@@ -44,8 +46,8 @@ This document defines **authoritative code quality standards** for F# developmen
 
 **How F# Quality Tools Implement**:
 
-- Fantomas runs automatically in pre-commit hooks — zero manual formatting
-- FSharpLint runs in CI — naming violations caught before review
+- Fantomas runs in pre-commit hooks where a repository enforces it, so formatting needs no manual decision
+- FSharpLint runs in CI where a repository enforces it, so naming violations are caught before review
 - `TreatWarningsAsErrors=true` in `.fsproj` — compiler enforces quality at build time
 - `dotnet format` invokes Fantomas via the SDK integration
 
@@ -300,8 +302,8 @@ indent_size = 2
 
 ## Enforcement
 
-- **Fantomas** - CI runs `dotnet fantomas --check .`; fails build if files are not formatted
-- **FSharpLint** - CI runs linter; naming violations block merge
+- **Fantomas** - a repository that enforces it runs `dotnet fantomas --check .` in CI and fails the build if files are not formatted
+- **FSharpLint** - a repository that enforces it runs the linter in CI; naming violations block merge
 - **Compiler** - `TreatWarningsAsErrors=true` fails build on any warning
 - **Code reviews** - Pattern match completeness and suppression-free code verified by reviewer
 

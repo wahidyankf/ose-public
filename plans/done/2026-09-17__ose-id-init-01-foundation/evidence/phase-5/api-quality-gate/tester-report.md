@@ -51,7 +51,7 @@ deeper edge/auth-context/security passes, per the mandatory sweeps).
   ordinary framework 404 (no capability_disabled code) for any other method on those same paths."
   All three sources agree: **404**.
 - **Actual result**: `405 Method Not Allowed`, `Content-Length: 0`, `Allow: <the one registered
-method>`, e.g.:
+  method>`, e.g.:
 
   ```text
   HTTP/1.1 405 Method Not Allowed
@@ -69,7 +69,7 @@ method>`, e.g.:
 - **Cross-reference to existing plan evidence**: the plan's own prior manual-verification capture at
   `evidence/phase-5/manual-http-matrix.txt` (lines `oidc-method-error`, `token-method-error`,
   `google-method-error`, `scim-method-error`, `platform-admin-method-error`) recorded `status=404
-body=ordinary-route-not-found` for exactly this condition against this same stack lineage. This
+  body=ordinary-route-not-found` for exactly this condition against this same stack lineage. This
   discovery pass's live observation disagrees with that recorded evidence. This is worth the
   implementer's attention as a possible **regression** introduced after that evidence was captured —
   or, if the dispatcher never actually produced `404` for a wrong method, a gap in how that earlier
@@ -118,7 +118,7 @@ body=ordinary-route-not-found` for exactly this condition against this same stac
 - **Severity**: Trivial. **Priority (proposed)**: Low.
 - **Operation/Component**: all responses, all 7 operations and the framework fallback paths.
 - **Steps to reproduce**: `curl -sS -D - -o /dev/null http://127.0.0.1:8501/health/live | grep -i
-server` → `Server: Kestrel`.
+  server` → `Server: Kestrel`.
 - **Expected result**: OWASP passive-security dimension (this Skill's Test Dimensions Checklist,
   "Safe security surface"): "no version/stack over-disclosure (`Server`, `X-Powered-By`)." No
   contract clause explicitly forbids the `Server` header either way — this is a dimension check, not

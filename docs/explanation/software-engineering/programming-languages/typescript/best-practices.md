@@ -1,14 +1,12 @@
 ---
 title: "TypeScript Best Practices"
-description: Modern TypeScript coding standards and proven approaches (TypeScript 5.0+)
+description: Modern TypeScript coding standards and proven approaches
 category: explanation
 subcategory: prog-lang
 tags:
   - typescript
   - best-practices
   - coding-standards
-  - typescript-5.0
-  - typescript-5.9
   - clean-code
   - type-safety
 related:
@@ -62,8 +60,8 @@ TypeScript development follows the software engineering principles from `repo-go
 
 **How TypeScript Implements**:
 
-- ESLint + TypeScript-ESLint for automated code quality checks
-- Prettier for consistent code formatting
+- type-aware Oxlint for automated code quality checks
+- Oxfmt for consistent code formatting
 - tsc (TypeScript compiler) for type checking
 - Vitest/Jest for automated testing
 - Husky pre-commit hooks for validation
@@ -116,9 +114,9 @@ describe("ZakatCalculator", () => {
 
 // .husky/pre-commit - Pre-commit automation
 #!/bin/bash
-npm run type-check
-npm run lint
-npm run test
+pnpm exec nx run-many -t typecheck
+pnpm run lint
+pnpm run test
 ```
 
 **FAIL Example** (Manual Testing):
@@ -409,102 +407,47 @@ class ZakatCalculator {
 
 ### 5. Reproducibility First
 
-**Principle**: Ensure builds, tests, and deployments are reproducible across environments and time.
+**Principle**: Ensure builds, tests, and deployments use reviewed versions across environments and time.
 
 **How TypeScript Implements**:
 
-- `package.json` + `package-lock.json` for exact dependencies
-- Volta for Node.js/npm version pinning
-- Lockfile commitment to version control
-- Docker containers for environment consistency
-- Deterministic builds with exact versions
+- `package.json` and `pnpm-lock.yaml` record the exact tool and dependency versions.
+- mise pins Node.js and pnpm in `.mise.toml`.
+- CI uses a frozen lockfile. Reviewed container builds use the same exact Node.js version.
 
 **PASS Example** (Reproducible Environment):
 
-```json
-// package.json - Volta pins exact Node.js and npm versions
-{
-  "name": "ose-zakat-service",
-  "version": "1.0.0",
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  },
-  "dependencies": {
-    "typescript": "5.9.3",
-    "decimal.js": "10.4.3"
-  },
-  "devDependencies": {
-    "@types/node": "24.13.1",
-    "vitest": "4.0.18"
-  }
-}
+The repository's `.mise.toml` contains these declarations.
 
-// package-lock.json - Exact dependency versions (committed to git)
-{
-  "name": "ose-zakat-service",
-  "lockfileVersion": 3,
-  "requires": true,
-  "packages": {
-    "": {
-      "dependencies": {
-        "decimal.js": "10.4.3",
-        "typescript": "5.9.3"
-      }
-    },
-    "node_modules/decimal.js": {
-      "version": "10.4.3",
-      "resolved": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.4.3.tgz",
-      "integrity": "sha512-VBBaLc1MgL5XpzgIP7ny5Z6Nx3UrRkIViUkPUdtl9aya5amy3De1gsUUSB1g3+3sExYNjCAsAznmukyxCb1GRA=="
-    }
-  }
-}
-
-// Dockerfile - Reproducible build environment
-FROM node:24.13.1-alpine
-
-WORKDIR /app
-
-# Install exact versions from lockfile
-COPY package.json package-lock.json ./
-RUN npm ci
-
-COPY . .
-RUN npm run build
-
-CMD ["npm", "start"]
+```toml
+[tools]
+node = "24.24.0"
+pnpm = "12.29.0"
 ```
+
+The root manifest declares `"packageManager": "pnpm@12.29.0"` and exact tool versions in
+`devDependencies`, including TypeScript 7.0.2.
+
+```bash
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
+```
+
+A frozen install refuses incompatible changes to the manifest rather than silently resolving a new dependency graph.
 
 **FAIL Example** (Non-Reproducible):
 
-```json
-// package.json - Loose version ranges
-{
-  "name": "ose-zakat-service",
-  "dependencies": {
-    "typescript": "^5.0.0", // Could install 5.0.2 or 5.9.3 - different builds!
-    "decimal.js": "~10.4.0" // Could install 10.4.0 or 10.4.9 - different results!
-  }
-}
+Running with a floating Node version and installing dependencies without the reviewed lockfile can change the
+compiler, dependency graph and runtime between builds. Financial calculations depend on reproducible build inputs
+when comparing audited results over time.
 
-// No package-lock.json committed
-// No Volta configuration
-// No Docker container
+See the [Reproducibility Principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
+and [JavaScript Toolchain Convention](../../../../../repo-governance/conventions/structure/javascript-toolchain.md).
 
-// Result: Different developers get different dependency versions
-// CI/CD produces different builds at different times
-// Behaviour changes unpredictably
-```
+Best practices are proven approaches that improve code quality, reduce bugs, and enhance team productivity. For the
+OSE platform, which handles sensitive financial operations like Zakat calculations, Murabaha contracts, and Donation
+management, adherence to these practices is crucial for building trustworthy, reliable systems.
 
-**Islamic Finance Application**: Reproducible Murabaha markup calculations ensure that profit-sharing ratios remain consistent across all deployment environments. When Islamic scholars audit the system in 2026, they must see the same calculations that ran in 2024 - reproducibility ensures Shariah compliance across time. Every build produces identical binaries with identical behaviour.
-
-**See Also**: [Reproducibility Principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
-
----
-
-Best practices are proven approaches that improve code quality, reduce bugs, and enhance team productivity. For the OSE platform, which handles sensitive financial operations like Zakat calculations, Murabaha contracts, and Donation management, adherence to these practices is crucial for building trustworthy, reliable systems.
-
-**Companion Document**: Before reading this document, familiarize yourself with common [TypeScript Anti-Patterns](anti-patterns.md) to understand what practices to avoid.
+**Companion Document**: [TypeScript Anti-Patterns](anti-patterns.md).
 
 ## Core Principles
 
@@ -514,10 +457,10 @@ Best practices are proven approaches that improve code quality, reduce bugs, and
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 graph TD
     accTitle: Code Quality Pyramid
-    accDescr: Type Safety TypeScript strict mode leads to Tests Unit, Integration; Tests Unit, Integration leads to Linting ESLint, Prettier; Linting ESLint, Prettier leads to Documentation Comments, README; and 1 more links.
+    accDescr: Type Safety TypeScript strict mode leads to Tests Unit, Integration; Tests Unit, Integration leads to Linting Oxlint, Oxfmt; Linting Oxlint, Oxfmt leads to Documentation Comments, README; and 1 more links.
     Types["Type Safety<br/>TypeScript strict<br/>mode"]:::blue
     Tests["Tests<br/>Unit, Integration"]:::orange
-    Linting["Linting<br/>ESLint, Prettier"]:::teal
+    Linting["Linting<br/>Oxlint, Oxfmt"]:::teal
     Docs["Documentation<br/>Comments, README"]:::purple
     Code["Clean Code<br/>Readable,<br/>Maintainable"]:::brown
 
@@ -831,91 +774,31 @@ TypeScript development should leverage automation to reduce manual, error-prone 
 
 ### Build Automation
 
-Automate TypeScript compilation, bundling, and deployment.
+The root manifest declares build, test, lint and format scripts; Nx projects declare typecheck targets. Use the existing scripts because
+their HIPPO boundaries account for the work and their commands share the same repository configuration.
 
-```json
-{
-  "scripts": {
-    "build": "tsc && vite build",
-    "dev": "vite",
-    "test": "vitest",
-    "lint": "eslint . --ext .ts,.tsx",
-    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
-    "type-check": "tsc --noEmit"
-  }
-}
+```bash
+pnpm run build
+pnpm run test
+pnpm run lint
+pnpm exec nx run-many -t typecheck
+pnpm run format:check
 ```
 
-**Tools**:
-
-- **tsc**: TypeScript compiler
-- **Vite**: Fast build tool
-- **esbuild**: Ultra-fast JavaScript bundler
-- **swc**: Rust-based compiler (faster than tsc)
+Use `pnpm run format` to apply formatting when the entire working tree is in scope. The staged formatter limits
+formatting to staged files at commit time.
 
 ### Type Checking Automation
 
-Automate type checking in development and CI/CD.
-
-```json
-{
-  "compilerOptions": {
-    "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "strictBindCallApply": true,
-    "strictPropertyInitialization": true,
-    "noImplicitThis": true,
-    "alwaysStrict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true
-  }
-}
-```
-
-**Pre-commit Hook**:
-
-```bash
-#!/bin/bash
-# .husky/pre-commit
-npm run type-check
-npm run lint
-npm run format
-```
+The root `tsconfig.scripts.json` enables strict type checking, including JavaScript using `allowJs` and `checkJs`.
+Project configurations cover their own source files.
 
 ### Static Analysis Automation
 
-Automate code quality checks with ESLint and TypeScript-ESLint.
-
-```javascript
-// eslint.config.js (ESLint 9+ flat config)
-import tseslint from "@typescript-eslint/eslint-plugin";
-import parser from "@typescript-eslint/parser";
-
-export default [
-  {
-    files: ["**/*.ts", "**/*.tsx"],
-    languageOptions: {
-      parser: parser,
-      parserOptions: {
-        project: "./tsconfig.json",
-      },
-    },
-    plugins: {
-      "@typescript-eslint": tseslint,
-    },
-    rules: {
-      "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/no-unused-vars": "error",
-      "@typescript-eslint/explicit-function-return-type": "warn",
-      "@typescript-eslint/no-floating-promises": "error",
-    },
-  },
-];
-```
+The root `.oxlintrc.json` enables type-aware oxlint and all seven rule categories at error. The
+[TypeScript Linting and Formatting](linting-and-formatting.md) explanation describes how the lint, formatting and
+typecheck gates complement one another. Use the canonical configuration instead of introducing project-specific
+linter profiles.
 
 ### Testing Automation
 
@@ -933,10 +816,10 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "json", "html"],
       thresholds: {
-        lines: 99,
-        functions: 99,
-        branches: 99,
-        statements: 99,
+        lines: 80,
+        functions: 80,
+        branches: 80,
+        statements: 80,
       },
     },
   },
@@ -945,196 +828,74 @@ export default defineConfig({
 
 **CI/CD Integration**:
 
-```yaml
-# .github/workflows/ci.yml
-name: CI
-on: [push, pull_request]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - run: npm ci
-      - run: npm run type-check
-      - run: npm run lint
-      - run: npm run test
-      - run: npm run build
-```
+The [shared setup action](../../../../../.github/actions/setup-node/action.yml) provisions Node.js and pnpm using
+mise and installs dependencies from the frozen lockfile when needed. The
+[pull-request workflow](../../../../../.github/workflows/pr-quality-gate.yml) runs the repository's declared checks.
+Nx project targets provide project-specific builds and tests.
 
 ## Reproducibility First
 
-TypeScript development should ensure reproducible builds across environments. This aligns with the [Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md) principle.
+TypeScript development should ensure reproducible builds across environments. Use the
+[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md) principle.
 
 ### Version Pinning
 
-Pin Node.js and npm versions using Volta.
-
-```json
-{
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
-}
-```
-
-**Alternative**: Use `.nvmrc` for nvm users:
-
-```
-24.13.1
-```
+The root `.mise.toml` pins Node.js 24.24.0 and pnpm 12.29.0. CI provisions the same versions with mise 2026.12.6.
+The root manifest pins TypeScript 7.0.2, oxlint 1.97.0, oxlint-tsgolint 7.0.2009 and oxfmt 0.82.0.
 
 ### Dependency Version Management
 
-Lock dependencies with `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), or `bun.lockb` (bun).
-
-```json
-{
-  "dependencies": {
-    "typescript": "5.9.3",
-    "express": "5.2.1"
-  },
-  "devDependencies": {
-    "@types/node": "24.13.1",
-    "vitest": "4.0.18"
-  }
-}
-```
-
-**Never commit without lockfile**:
-
-```bash
-# Good: Install exact versions
-npm ci
-
-# Bad: Install latest matching semver
-npm install
-```
+Commit `pnpm-lock.yaml` together with its reviewed manifest changes. The workspace release-age floor and the
+[Dependency Bump Stability Policy](../../../../../repo-governance/development/workflow/dependency-bump-policy.md)
+govern dependency changes.
 
 ### Documented Setup
 
-Provide clear setup instructions and automated scripts.
+From the repository root, activate the declared mise version and install the pinned tools and dependencies.
 
 ```bash
-#!/bin/bash
-# setup.sh
-
-set -e
-
-echo "Installing dependencies..."
-npm ci
-
-echo "Type checking..."
-npm run type-check
-
-echo "Building..."
-npm run build
-
-echo "Running tests..."
-npm test
-
-echo "Setup complete!"
+mise install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
+pnpm exec nx run-many -t typecheck
+pnpm run lint
+pnpm run format:check
 ```
 
 ## Prerequisites
 
-Before following these best practices, ensure you have:
-
-- Node.js 24.13.1+ (LTS)
-- npm 11.10.1+ or pnpm 10.28.1+ or bun 1.3.6+
-- TypeScript 5.0+ (5.9.3 recommended)
-- ESLint 9.39.2+ (10.0.0 in beta/rc)
-- Prettier 3.8.1+
-- VS Code with TypeScript extension (or WebStorm/Neovim with tsserver)
+- mise 2026.12.6, with Node.js 24.24.0 and pnpm 12.29.0 from `.mise.toml`
+- TypeScript 7.0.2, oxlint 1.97.0, oxlint-tsgolint 7.0.2009 and oxfmt 0.82.0 from the locked dependencies
+- An editor with TypeScript language support
 
 ## Setup
 
-### 1. Initialize TypeScript Project
+### 1. Start From the Workspace
 
-```bash
-npm init -y
-npm install -D typescript @types/node
-npx tsc --init
-```
+Use the existing Nx project structure and the root package manager declaration. New projects share the root
+lockfile. See [Add a new app](../../../../../docs/how-to/add-new-app.md).
 
 ### 2. Configure Strict Mode
+
+The following is an excerpt of the root compiler options for repository tooling. Project compiler configurations
+cover their specific source files.
 
 ```json
 {
   "compilerOptions": {
-    "target": "ES2023",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ES2023"],
-    "outDir": "./dist",
-    "rootDir": "./src",
+    "allowJs": true,
+    "checkJs": true,
     "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true
+  }
 }
 ```
 
-### 3. Install Development Tools
+### 3. Use the Pinned Development Tools
 
-```bash
-npm install -D \
-  eslint \
-  @typescript-eslint/eslint-plugin \
-  @typescript-eslint/parser \
-  prettier \
-  vitest \
-  @vitest/coverage-v8
-```
-
-### 4. Configure ESLint
-
-```javascript
-// eslint.config.js
-import tseslint from "@typescript-eslint/eslint-plugin";
-import parser from "@typescript-eslint/parser";
-
-export default [
-  {
-    files: ["**/*.ts"],
-    languageOptions: {
-      parser: parser,
-      parserOptions: {
-        project: "./tsconfig.json",
-      },
-    },
-    plugins: {
-      "@typescript-eslint": tseslint,
-    },
-    rules: {
-      "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/explicit-function-return-type": "warn",
-    },
-  },
-];
-```
-
-### 5. Configure Prettier
-
-```json
-{
-  "semi": true,
-  "singleQuote": false,
-  "trailingComma": "es5",
-  "printWidth": 100,
-  "tabWidth": 2
-}
-```
+Install the root lockfile with the frozen install command above. Use `pnpm run lint`, `pnpm exec nx run-many -t typecheck` and
+`pnpm run format:check` to run the shared checks. The root `.oxlintrc.json` and `.oxfmtrc.json` define the lint
+profile and formatting settings.
 
 ## Code Organization
 
@@ -1255,34 +1016,15 @@ src/
 
 ### 4. Keep Dependencies Current
 
-Regularly update dependencies to get security fixes and performance improvements.
-
-```bash
-# Check for outdated dependencies
-npm outdated
-
-# Update to latest compatible versions
-npm update
-
-# Update to latest major versions (carefully)
-npx npm-check-updates -u
-npm install
-```
+Review outdated dependencies and apply approved exact-version bumps under the
+[Dependency Bump Stability Policy](../../../../../repo-governance/development/workflow/dependency-bump-policy.md).
+The workspace enforces the seven-day minimum release age. Review the resulting manifest and lockfile and run the
+affected checks.
 
 ### 5. Scan for Vulnerable Dependencies
 
-Use automated tools to detect security vulnerabilities.
-
-```bash
-# npm audit
-npm audit
-
-# Fix automatically when possible
-npm audit fix
-
-# Snyk for advanced scanning
-npx snyk test
-```
+The pull-request audit gate runs `pnpm audit --audit-level=low` and fails on a reported vulnerability. Resolve the
+affected dependency to an approved version and verify the complete lockfile before merging.
 
 ### 6. Use Type Guards for Runtime Type Safety
 
@@ -2323,8 +2065,8 @@ class DonationDistributionService {
 - [ ] Configuration separated from code
 - [ ] Environment variables validated at startup
 - [ ] Dependencies injected, not hard-coded
-- [ ] Version pinning with package-lock.json
-- [ ] Volta configuration in package.json
+- [ ] Version pinning with pnpm-lock.yaml
+- [ ] Exact Node.js and pnpm pins in .mise.toml
 
 ### Finance Domain Specific
 
@@ -2355,7 +2097,7 @@ class DonationDistributionService {
 
 ---
 
-**TypeScript Version**: 5.0+ (baseline), 5.4+ (milestone), 5.6+ (stable), 5.9.3+ (latest stable)
+**TypeScript Version**: 7.0.2 (repository pin)
 **Maintainers**: OSE Documentation Team
 
 ## TypeScript Code Organization

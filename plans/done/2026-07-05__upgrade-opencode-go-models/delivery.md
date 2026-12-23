@@ -113,7 +113,7 @@ See [Worktree Path Convention](../../../repo-governance/conventions/structure/wo
       scenario documents the execution tier — `sonnet`/omitted). Add a NEW scenario immediately
       after it explicitly naming the `opus` alias (thinking tier), per Decision 2 (`tech-docs.md`):
       `Given a Claude Code agent with model "opus" / When rhino-cli's Claude-to-OpenCode sync runs /
-Then the corresponding .opencode/ agent uses the "opencode-go/glm-5.2" model identifier` — with
+  Then the corresponding .opencode/ agent uses the "opencode-go/glm-5.2" model identifier` — with
       a comment or scenario description noting this is the thinking tier, collapsed onto the
       execution tier's target per Decision 1 (no roster model clears Opus 4.8 separately). Then
       update `apps/rhino-cli/tests/agents.rs`'s matching scenario-text-quoting assertion at line 267
@@ -158,8 +158,8 @@ Then the corresponding .opencode/ agent uses the "opencode-go/glm-5.2" model ide
   - _Suggested executor: `swe-rust-dev`_
 - [x] [AI] **GREEN**: edit `apps/rhino-cli/src/application/agents/converter.rs`'s `convert_model()`
       function per `tech-docs.md` Decision 1 — restructure from the two-branch `if m == "haiku" {
-... } else { ... }` to an explicit three-branch `if m == "haiku" { ... } else if m == "opus" {
-... } else { ... }`, with the `haiku` branch returning `"opencode-go/minimax-m3"`, the `opus`
+  ... } else { ... }` to an explicit three-branch `if m == "haiku" { ... } else if m == "opus" {
+  ... } else { ... }`, with the `haiku` branch returning `"opencode-go/minimax-m3"`, the `opus`
       branch returning `"opencode-go/glm-5.2"`, and the `else` branch (sonnet/omitted/inherit)
       returning `"opencode-go/glm-5.2"` — update the doc comment per Decision 1's full text
       (explaining the collapse and why it's intentional). Command: `nx run rhino-cli:test:quick`.
@@ -483,7 +483,7 @@ Then the corresponding .opencode/ agent uses the "opencode-go/glm-5.2" model ide
       `AGENTS.md` re-confirmed genuinely clean of both patterns. `npm run lint:md:fix`: 0 errors (660
       files). `npx nx affected -t lint --base=origin/main`: exits 0 ("Successfully ran target lint
       for 5 projects"); surfaced 2 pre-existing `cargo clippy` warnings (`unused import:
-crate::models`) in `apps/coralpolyp-be/generated-contracts` — openapi-generator.tech-emitted
+  crate::models`) in `apps/coralpolyp-be/generated-contracts` — openapi-generator.tech-emitted
       vendor code, unrelated to this plan's scope, not hand-patched (hand-fixing generated output
       would only diverge it from the next regeneration). Stale-ID grep: zero hits (all matches were
       the new correct `opencode-go/glm-5.2` references, confirmed individually per the `\b`
@@ -535,8 +535,8 @@ crate::models`) in `apps/coralpolyp-be/generated-contracts` — openapi-generato
       exits 0 in all 3 repos.
       Done 2026-07-05: all 3 repos exit 0 ("Successfully ran targets typecheck, lint, test:quick,
       specs:behavior:coverage"). ose-primer's first run flagged 1 failure in `elixir-cabbage:
-test:quick` — a timing-sensitive test (`Scenarios can provide custom timeout... can execute
-longer than default limit`) that raced against a wall-clock timeout under the load of 3
+  test:quick` — a timing-sensitive test (`Scenarios can provide custom timeout... can execute
+  longer than default limit`) that raced against a wall-clock timeout under the load of 3
       simultaneous monorepo-wide gates running concurrently across all 3 repos. Confirmed flaky, not
       a regression: (1) `elixir-cabbage` is untouched by this plan entirely; (2) an isolated re-run
       (`nx run elixir-cabbage:test:quick --skip-nx-cache`) passed clean (0 failures); (3) a full

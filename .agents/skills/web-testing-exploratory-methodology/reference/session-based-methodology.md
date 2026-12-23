@@ -16,9 +16,9 @@ To discover <information / risk class / quality attribute>
 Derive charters from the goal. Example for "verify the salary calculator":
 
 - `Explore the calculator's city/role filters with each filter level independently to discover
-scope-handling defects.`
+  scope-handling defects.`
 - `Explore the calculator at 320/375/768/1024/1280 px in en + id to discover responsive and design
-parity defects against the assets/ mockups.`
+  parity defects against the assets/ mockups.`
 
 ## 2. Apply tours to vary the angle of attack
 

@@ -1,25 +1,25 @@
 "use client";
 
-import * as React from "react";
+import type { ComponentProps, JSX } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "#ui/utils/cn";
 import { CopyButton } from "./copy-button";
 
-export interface CodeBlockProps extends React.ComponentProps<"div"> {
+export type CodeBlockProps = ComponentProps<"div"> & {
   /**
    * Raw, verbatim source text handed to the clipboard (forwarded to `CopyButton`'s `value`). Passed
    * through untouched — no trimming/normalizing — so every annotation and newline survives the copy.
    */
-  code: string;
+  readonly code: string;
   /** Forwarded to `CopyButton`'s `copyLabel` (localized by consuming apps). */
-  copyLabel?: string;
+  readonly copyLabel?: string;
   /** Forwarded to `CopyButton`'s `copiedLabel` (localized by consuming apps). */
-  copiedLabel?: string;
+  readonly copiedLabel?: string;
   /** Forwarded to `CopyButton`'s `errorLabel` (localized by consuming apps). */
-  errorLabel?: string;
+  readonly errorLabel?: string;
   /** Forwarded to `CopyButton`'s `resetMs` — how long the success state persists. Defaults to 2000ms. */
-  resetMs?: number;
-}
+  readonly resetMs?: number;
+};
 
 /**
  * Layout composer for the code-block use case. Wraps the app's already-highlighted `<pre>`/figure
@@ -30,6 +30,15 @@ export interface CodeBlockProps extends React.ComponentProps<"div"> {
  * on `focus-visible`/`focus-within`, and always visible where the pointer can't hover
  * (`@media (hover: none)`), so it's never stranded from touch, keyboard, or AT. `scroll-mt-16` keeps
  * the top-right control clear of a sticky site header when a block is scrolled/anchored to the top.
+ * @param {CodeBlockProps} props - The code, copy configuration and wrapper div attributes.
+ * @param {(CodeBlockProps)["code"]} props.code - Plain text to copy, independent of the highlighted markup.
+ * @param {(CodeBlockProps)["copyLabel"]} props.copyLabel - Optional initial accessible label for the copy control.
+ * @param {(CodeBlockProps)["copiedLabel"]} props.copiedLabel - Optional accessible label after copying succeeds.
+ * @param {(CodeBlockProps)["errorLabel"]} props.errorLabel - Optional accessible label after copying fails.
+ * @param {(CodeBlockProps)["resetMs"]} props.resetMs - Optional feedback duration in milliseconds.
+ * @param {(CodeBlockProps)["className"]} props.className - Classes merged with the wrapper's positioning styles.
+ * @param {(CodeBlockProps)["children"]} props.children - The visible, already-rendered code markup.
+ * @returns {JSX.Element} A positioned code wrapper containing that markup and the copy control.
  */
 function CodeBlock({
   code,
@@ -40,7 +49,7 @@ function CodeBlock({
   className,
   children,
   ...props
-}: CodeBlockProps) {
+}: CodeBlockProps): JSX.Element {
   return (
     <div data-slot="code-block" className={cn("group relative scroll-mt-16", className)} {...props}>
       {children}

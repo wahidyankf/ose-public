@@ -38,7 +38,7 @@ describe("validateEmail", () => {
 **Step 2: Run test (expect failure)**
 
 ```bash
-$ npm test
+$ pnpm test
 FAIL: validateEmail is not defined
 ```
 
@@ -53,7 +53,7 @@ function validateEmail(email: string): boolean {
 **Step 4: Run test again (expect success)**
 
 ```bash
-$ npm test
+$ pnpm test
 PASS: All tests passed
 ```
 
@@ -65,7 +65,7 @@ function validateEmail(email: string): boolean {
 }
 
 // Verify tests still pass
-$ npm test
+$ pnpm test
 PASS: All tests passed
 ```
 

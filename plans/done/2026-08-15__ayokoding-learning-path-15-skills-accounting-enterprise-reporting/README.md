@@ -8,8 +8,8 @@ merge, and deploy. No earlier stage or delivery boundary opens a PR.
 
 > **This plan is the second of a three-plan sequential chain** that replaces the retired
 > the superseded accounting-programme draft/`design with three smaller plans:
-**`ayokoding-learning-path-14-skills-accounting-foundations`(courses #1–#11) → this plan
-(courses #12–#19) →`ayokoding-learning-path-16-skills-accounting-sharia-extension` (courses
+> **`ayokoding-learning-path-14-skills-accounting-foundations`(courses #1–#11) → this plan
+> (courses #12–#19) →`ayokoding-learning-path-16-skills-accounting-sharia-extension` (courses
 > #20–#24)\*\*. This plan is repository baseline context plan 14 and hard-blocks plan 16. It shares the retired
 > plan's business/product context — personas, the silent-failure constraint (DD-609), the
 > licensing posture (A8) — verbatim with its two siblings; the A10/A11 two-path rationale is stated

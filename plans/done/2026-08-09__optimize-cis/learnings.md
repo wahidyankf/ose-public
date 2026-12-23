@@ -123,7 +123,7 @@
 - **Context**: Phase 4's MSRV bump set `rust-version = "1.95.0"` in all four `ose-public` manifests,
   matching the already-installed `1.95.0-aarch64-apple-darwin` `rustup` toolchain exactly. The
   `compat:min-version` Nx target (`cargo hack --manifest-path apps/rhino-cli/Cargo.toml check
---rust-version`) was expected to need no new toolchain as a result.
+  --rust-version`) was expected to need no new toolchain as a result.
 - **Observation**: it installed one anyway — a **new**, separate `1.95-aarch64-apple-darwin`
   toolchain (1.3 GB), distinct from the already-present `1.95.0-aarch64-apple-darwin`. `cargo-hack`
   appears to resolve/invoke the major.minor form of the pinned `rust-version` rather than the exact
@@ -165,7 +165,7 @@
 
 - **Context**: Phase 6's fetch-depth reduction item reasoned that `build-rhino`, `enumerate`, and
   `gate` could all safely drop `fetch-depth: 0` because none of their `run:` steps invoke `nx
-affected` or `git diff` directly in the workflow YAML.
+  affected` or `git diff` directly in the workflow YAML.
 - **Observation**: that reasoning was correct for `build-rhino` and `enumerate`, but wrong for `gate`
   — its single `run:` step dispatches `rhino-cli gate run --surface=ci --group=<id>`, which internally
   fans out to several affected-file-type and Nx-scoped gates (`format-verify-*`,

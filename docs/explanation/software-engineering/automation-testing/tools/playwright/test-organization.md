@@ -181,7 +181,7 @@ test.describe("Murabaha Contract Creation", () => {
 
 **How Playwright Test Organization Implements**:
 
-- `package-lock.json` with exact Playwright version
+- `pnpm-lock.yaml` with exact Playwright version
 - `playwright.config.ts` with explicit configuration
 - Test fixtures for reproducible test data
 - Test isolation via browser contexts

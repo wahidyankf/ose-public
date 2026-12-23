@@ -1,6 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import ThemeToggle from "./theme-toggle";
+import { ThemeToggle } from "./theme-toggle";
+
+const MY_APP_LABEL = "My App";
 
 const meta: Meta<typeof ThemeToggle> = {
   title: "Composites/ThemeToggle",
@@ -28,7 +30,7 @@ export const InHeader: Story = {
   name: "In Header Context",
   render: () => (
     <header className="flex items-center justify-between border-b px-4 py-2">
-      <span className="font-semibold">My App</span>
+      <span className="font-semibold">{MY_APP_LABEL}</span>
       <ThemeToggle />
     </header>
   ),

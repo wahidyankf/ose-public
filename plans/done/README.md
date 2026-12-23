@@ -435,7 +435,7 @@ Archived plans and completed project planning documents.
   explicit `AskUserQuestion` dispositions where the obvious full fix would have reopened an
   already-reviewed design decision. One CI incident — a stuck self-hosted-runner `setup-node` step —
   diagnosed via step-level timestamp comparison and remediated via `gh run cancel` + `gh run rerun
---failed`; the diagnostic routed inline to the
+  --failed`; the diagnostic routed inline to the
   [CI Monitoring Convention](../../repo-governance/development/workflow/ci-monitoring.md). Delivery
   Mode: `worktree-to-pr`. Completed 2026-07-30.
 - [2026-07-30: ayokoding-www-tools-ai-benchmark](./2026-07-30__ayokoding-www-tools-ai-benchmark/README.md) —

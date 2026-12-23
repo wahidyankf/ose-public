@@ -551,7 +551,7 @@ Scenario: sharia-erp landing renders with its full terminal course count and sta
 ```
 
 - [x] [AI] **RED** — add the `sharia-erp landing renders with its full terminal course count and
-states it covers the basics` scenario above to
+  states it covers the basics` scenario above to
       `specs/apps/ayokoding/behavior/ayokoding-www/gherkin/course-paths/skills-erp-paths.feature`,
       then extend `apps/ayokoding-www-fe-e2e/src/steps/skills-erp-paths.steps.ts` to assert the
       Dangerous 4 boundary and the terminal "ENDS HERE" / "covers all the basics" statement on

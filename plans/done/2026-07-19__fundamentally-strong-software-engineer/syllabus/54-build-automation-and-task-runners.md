@@ -365,7 +365,7 @@ Colocated under `build-automation-and-task-runners/learning/`; each is a real `M
      targets. Verify `just build` produces the same artifacts and `make clean` removes them.
 - **Acceptance criteria**: `make` builds all artifacts; a no-change rerun does no work; a single-file edit
   rebuilds only the affected chain; `-j` parallelizes independent targets; the `just` alias and `npm run
-build` produce identical outputs to the Make path.
+  build` produce identical outputs to the Make path.
 - **Done bar**: runnable end-to-end from the CLI + web-verified.
 
 ## Read more

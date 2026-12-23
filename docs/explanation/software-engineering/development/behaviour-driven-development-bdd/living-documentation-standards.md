@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Unit scenarios and static BDD coverage
-        run: npm exec nx -- affected -t test:quick --parallel=1
+        run: pnpm exec nx affected -t test:quick --parallel=1
 ```
 
 Run the repository's

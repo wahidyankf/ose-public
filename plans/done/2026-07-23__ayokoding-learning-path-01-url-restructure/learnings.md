@@ -93,7 +93,7 @@ Entry shape:
 - **Phase 2 — two delivery.md wording gaps for future plan-maker runs.** (1) The pure-rename proof step
   wrote `git diff --cached --summary -M -- <destination path>`, but git cannot pair a rename when the
   source side is excluded by a destination-only pathspec — the commit-level unscoped `git show --summary -M
-<sha>` is the form that actually proves renames. (2) The §2.5 "legacy section-index browse still resolves"
+  <sha>` is the form that actually proves renames. (2) The §2.5 "legacy section-index browse still resolves"
   Gherkin assumed a standing legacy `_index.md` tree, but wholesale `git mv` of every child bundle + the
   Q-E root deletions leave no such tree; the acceptance text and the implementation reality diverged and had
   to be reconciled at execution time.

@@ -44,8 +44,6 @@ default: an operator who asked for a specific port must not get a different one 
 treated `PORT` as framework-reserved for webs. A single exported `PORT` used to retarget every app
 at once; the prefixed name is what lets one shell hold every app port. The frameworks are bridged,
 not fought: `scripts/next-with-port.mjs` resolves the port and then sets `process.env.PORT` itself
-before starting Next, and `libs/fsharp-env-loader`'s `PortResolver` shapes the `UseUrls` value for
-an F# listener. A bare `PORT` is **not** an override source for either. `HOSTNAME` is unaffected.
+before starting Next. A bare `PORT` is **not** an override source. `HOSTNAME` is unaffected.
 
-A valid port is plain decimal digits in 1-65535. The TypeScript and F# resolvers are deliberate
-mirrors with scenarios paired one-for-one, so both accept and reject exactly the same values.
+A valid port is plain decimal digits in 1-65535.

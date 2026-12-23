@@ -42,6 +42,6 @@ defmodule OseWebWeb.ThemeAssetsTest do
     assert script =~ ~s(event.key === "ArrowDown")
     assert script =~ ~s(event.key === "ArrowUp")
     assert script =~ ~s(event.key === "Enter")
-    assert script =~ "window.location.assign(all[0].href)"
+    assert script =~ "globalThis.location.assign(first.href)"
   end
 end

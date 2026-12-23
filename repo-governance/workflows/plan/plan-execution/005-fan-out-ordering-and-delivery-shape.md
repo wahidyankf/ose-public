@@ -28,10 +28,10 @@ dependency order.
 
 **How to call HIPPO (worktree root, that worktree's `./hippo`)**: one outer boundary per
 compute-bearing node — `rtk ./hippo run --class <transactional|ephemeral> --resource-tier
-<light|standard|heavy> --disk-path . -- <command>`. `transactional` for writers (`npm install`,
+<light|standard|heavy> --disk-path . -- <command>`. `transactional` for writers (`pnpm install --frozen-lockfile`,
 provision), `ephemeral` for checks, tests, builds; choose the tier per the link below.
-`npm run <script>` is already guarded — never re-wrap it; `npm install`/`npm exec` do take the
-boundary; `rtk npm run doctor` guards itself.
+`pnpm run <script>` is already guarded — never re-wrap it; `pnpm install --frozen-lockfile`/`pnpm exec` do take the
+boundary; `rtk pnpm run doctor` guards itself.
 
 **Read pressure from HIPPO; never guess.** Before heavy work, read `./hippo status`
 (`state`/`reason`, memory, CPU, owners, waiters); on deferral, `./hippo history`. **If HIPPO is

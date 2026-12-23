@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Input } from "./input";
 
@@ -107,7 +107,7 @@ export const AllStates: Story = {
       <Input defaultValue="With value" />
       <Input disabled placeholder="Disabled" />
       <Input disabled defaultValue="Disabled with value" />
-      <Input aria-invalid={true} defaultValue="Invalid state" />
+      <Input aria-invalid defaultValue="Invalid state" />
     </div>
   ),
 };

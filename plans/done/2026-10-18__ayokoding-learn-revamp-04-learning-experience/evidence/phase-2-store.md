@@ -38,7 +38,7 @@ Modified: `src/features/i18n/core/translations.ts` (the 11 `status*`/`progress*`
 - `QUICK` (prescribed command, `--maxWorkers=1`): **exit 0**, `Test Files 215 passed (215)`,
   `Tests 3822 passed (3822)`, `All files | 98.45 | 90.72 | 99.16 | 99.49` — lines 99.49% ≥ 99%.
 - Hydration test: `use-learning-progress.test.tsx > renders the placeholder on the server and hydrates
-to the stored progress with no hydration error` — `1 passed`; the test asserts the `console.error`
+  to the stored progress with no hydration error` — `1 passed`; the test asserts the `console.error`
   spy never sees a message matching `/hydrat|did not match/i`, so **zero hydration errors**.
 - `rtk git grep -n "localStorage" -- apps/ayokoding-www/src/features/learning-progress` shows only a
   doc comment in `core/progress-schema.ts` (Phase 1) and `shell/progress-storage.ts` itself; the only

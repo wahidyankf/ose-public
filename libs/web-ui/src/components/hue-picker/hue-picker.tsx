@@ -1,23 +1,26 @@
 "use client";
 
-import { cn } from "../../utils/cn";
+import type { ReactElement } from "react";
 
-export const HUES = ["terracotta", "honey", "sage", "teal", "sky", "plum"] as const;
-export type HueName = (typeof HUES)[number];
+import { cn } from "#ui/utils/cn";
+import { HUES } from "./hues";
+import type { HueName } from "./hues";
 
 export interface HuePickerProps {
   value: HueName;
   onChange: (hue: HueName) => void;
 }
 
-export function HuePicker({ value, onChange }: HuePickerProps) {
+export function HuePicker({ value, onChange }: Readonly<HuePickerProps>): ReactElement {
   return (
     <div className="flex gap-2">
       {HUES.map((hue) => (
         <button
           key={hue}
           type="button"
-          onClick={() => onChange(hue)}
+          onClick={() => {
+            onChange(hue);
+          }}
           aria-label={hue}
           aria-pressed={value === hue}
           style={{ backgroundColor: `var(--hue-${hue})` }}

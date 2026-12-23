@@ -46,7 +46,7 @@ Not covered here: under `CI` the existing config selects Chromium only with two 
 - `apps/ose-be/scripts/run-e2e.sh` (the organiclever one is the same shape) runs, in order: the unconditional-skip
   guard, `export PODMAN_COMPOSE_PROVIDER=podman-compose`, `"${ROOT}/scripts/container-runtime-check" --compose`,
   `trap cleanup EXIT`, `podman compose -p <project> -f <file> down`, `podman compose ... up --detach --wait
---wait-timeout 60`, the backend build, then `npx bddgen && npx playwright test`. The trap runs
+  --wait-timeout 60`, the backend build, then `npx bddgen && npx playwright test`. The trap runs
   `podman compose ... down` without `-v`.
 - `scripts/caller-runtime-contract.test.mjs` proves that order with fake commands: preflight once and before the first
   Compose call, provider exported, `down` after the E2E command on success, failure, SIGTERM and SIGINT, no destructive
@@ -54,7 +54,7 @@ Not covered here: under `CI` the existing config selects Chromium only with two 
 - Real runs: matrix row 76 (`ose-be-e2e:test:e2e`, 5 cases) and row 88 (`organiclever-be-e2e:test:e2e`, 12 cases)
   passed with no pre-started stack. Before each run `podman ps -a` was empty and no project resource existed, and after
   cleanup the snapshot was identical (`evidence/P3/manual/backends.md`). At the start of the commands above `podman ps
--a` also listed 0 containers. The two backend E2E targets were not re-run for this record.
+  -a` also listed 0 containers. The two backend E2E targets were not re-run for this record.
 
 ## Ayo order
 

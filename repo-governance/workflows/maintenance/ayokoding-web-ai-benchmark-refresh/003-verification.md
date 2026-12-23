@@ -27,9 +27,9 @@ as [Check-Fix Required Steps](../../../development/workflow/quality-gate-contrac
 Run in this order from the worktree root:
 
 ```bash
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:quick
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web:test:integration
-./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web:test:quick
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web:test:integration
+./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web-fe-e2e:test:quick
 ```
 
 The schema check runs in `ayokoding-web:test:integration`: `TestLoadDatasetPreservesOrderDatesAndProvenance` (in
@@ -52,7 +52,7 @@ scenarios through the `heavy` tier, because this Playwright project starts the b
 describes:
 
 ```bash
-./hippo run --class ephemeral --resource-tier heavy --disk-path . -- npm exec nx -- run ayokoding-web-fe-e2e:test:e2e
+./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ayokoding-web-fe-e2e:test:e2e
 ```
 
 ### d. Manual real-browser check

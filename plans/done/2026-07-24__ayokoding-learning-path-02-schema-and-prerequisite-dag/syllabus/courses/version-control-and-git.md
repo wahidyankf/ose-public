@@ -148,7 +148,7 @@ lives at [`90-build-your-own-git`](./build-your-own-git.md).
 - **co-25 · tagging** — `git tag` marks a commit with a lightweight or annotated (object-backed) name,
   typically for releases.
 - **co-26 · gitignore** — `.gitignore` patterns keep generated/secret files untracked, while `git add
--f` can override an ignore rule.
+  -f` can override an ignore rule.
 - **co-27 · commit-hooks** — executable scripts in `.git/hooks/` (e.g. `pre-commit`) run at lifecycle
   points and can block a commit that fails a check.
 - **co-28 · pull-request-trunk-flow** — short-lived branches are integrated to trunk through review
@@ -188,7 +188,7 @@ from the `git` CLI (DD-20/DD-30), and each cites the `co-NN` it exercises. Conti
 ### Beginner
 
 - **ex-01 · init-repository** — run `git init` in an empty directory — verify `.git/` exists and `git
-status` reports "No commits yet". (co-01)
+  status` reports "No commits yet". (co-01)
 - **ex-02 · check-status-clean** — run `git status` in a fresh repo — verify it names the current branch
   and reports "nothing to commit". (co-05)
 - **ex-03 · create-untracked-file** — create `file.txt`, run `git status` — verify the file appears
@@ -233,21 +233,21 @@ status` reports "No commits yet". (co-01)
 - **ex-23 · create-and-switch** — run `git switch -c hotfix` — verify a new branch is created and
   checked out in one step. (co-11)
 - **ex-24 · head-tracks-branch** — after switching, compare `git rev-parse HEAD` and `git rev-parse
-hotfix` — verify the two hashes are identical. (co-04)
+  hotfix` — verify the two hashes are identical. (co-04)
 - **ex-25 · list-refs** — run `git show-ref` (or `git branch -v`) — verify each branch name maps to a
   commit hash. (co-04)
 - **ex-26 · delete-merged-branch** — run `git branch -d feature` after merging — verify `git branch` no
   longer lists it. (co-11)
 - **ex-27 · rename-branch** — run `git branch -m old new` — verify `git branch` shows the new name. (co-11)
 - **ex-28 · tag-lightweight** — run `git tag v1` on HEAD — verify `git tag` lists `v1` and `git rev-parse
-v1` matches HEAD. (co-25)
+  v1` matches HEAD. (co-25)
 
 ### Intermediate
 
 - **ex-29 · stage-hunks-interactively** — run `git add -p` and accept one hunk — verify only that hunk
   is staged and the rest stays unstaged in `git diff`. (co-06)
 - **ex-30 · split-a-hunk** — in `git add -p` press `s` to split, stage one part — verify `git diff
---staged` contains only the chosen sub-hunk. (co-06)
+  --staged` contains only the chosen sub-hunk. (co-06)
 - **ex-31 · commit-with-body** — create a commit with a subject + body — verify `git log --format=%B -1`
   prints both. (co-07)
 - **ex-32 · diff-two-commits** — run `git diff HEAD~2 HEAD` — verify the combined change across the last
@@ -275,7 +275,7 @@ v1` matches HEAD. (co-25)
 - **ex-43 · rebase-onto-main** — on `feature` run `git rebase main` — verify the commits replay atop
   main with new hashes and a linear `git log`. (co-15)
 - **ex-44 · rebase-conflict-continue** — hit a rebase conflict, resolve, `git add`, `git rebase
---continue` — verify the rebase finishes. (co-15, co-14)
+  --continue` — verify the rebase finishes. (co-15, co-14)
 - **ex-45 · rebase-abort** — during a rebase conflict run `git rebase --abort` — verify the branch
   returns to its pre-rebase tip. (co-15)
 - **ex-46 · interactive-rebase-squash** — run `git rebase -i HEAD~3`, mark two commits `squash` — verify
@@ -303,7 +303,7 @@ v1` matches HEAD. (co-25)
 - **ex-57 · restore-file-from-commit** — run `git restore --source=HEAD~2 file.txt` — verify the file's
   content matches that older commit. (co-20)
 - **ex-58 · stash-changes** — with a dirty tree run `git stash` — verify `git status` is clean and `git
-stash list` shows one entry. (co-21)
+  stash list` shows one entry. (co-21)
 - **ex-59 · stash-pop** — run `git stash pop` — verify the changes return and the stash entry is
   removed. (co-21)
 - **ex-60 · stash-named-and-list** — run `git stash push -m "wip"` then `git stash list` — verify the
@@ -316,13 +316,13 @@ stash list` shows one entry. (co-21)
 - **ex-62 · recover-after-hard-reset** — do `git reset --hard HEAD~2`, then `git reset --hard HEAD@{1}`
   from the reflog — verify the "lost" commits are restored in `git log`. (co-22, co-18)
 - **ex-63 · recover-deleted-branch** — delete a branch, find its tip in `git reflog`, run `git branch
-recovered <hash>` — verify the branch and its commits reappear. (co-22, co-11)
+  recovered <hash>` — verify the branch and its commits reappear. (co-22, co-11)
 - **ex-64 · add-remote** — run `git remote add origin <path>` — verify `git remote -v` lists origin's
   fetch/push URLs. (co-23)
 - **ex-65 · clone-repository** — run `git clone <src> dest` — verify `dest/.git` exists and `git -C dest
-log` shows the source history. (co-01, co-23)
+  log` shows the source history. (co-01, co-23)
 - **ex-66 · push-to-remote** — run `git push origin main` to a bare remote — verify `git -C remote.git
-log` shows the pushed commit. (co-23)
+  log` shows the pushed commit. (co-23)
 - **ex-67 · set-upstream-tracking** — run `git push -u origin feature` — verify `git branch -vv` shows
   the `origin/feature` tracking ref. (co-24)
 - **ex-68 · fetch-updates** — after remote changes run `git fetch` — verify `git log origin/main`
@@ -338,7 +338,7 @@ log` shows the pushed commit. (co-23)
 - **ex-73 · annotated-tag** — run `git tag -a v1.0 -m "release"` — verify `git cat-file -t v1.0` prints
   "tag" and `git show v1.0` shows the tagger. (co-25)
 - **ex-74 · push-tags** — run `git push origin --tags` — verify the tag appears in the remote (`git -C
-remote.git tag`). (co-25, co-23)
+  remote.git tag`). (co-25, co-23)
 - **ex-75 · cherry-pick-commit** — run `git cherry-pick <hash>` onto another branch — verify the single
   commit's change is applied with a new hash. (co-29)
 - **ex-76 · cherry-pick-conflict** — resolve a cherry-pick conflict, run `git cherry-pick --continue` —
@@ -348,13 +348,13 @@ remote.git tag`). (co-25, co-23)
 - **ex-78 · hook-allows-clean-commit** — commit clean content with the same hook installed — verify the
   commit succeeds. (co-27)
 - **ex-79 · pr-branch-flow** — create a feature branch, push it, and land it to trunk with `git merge
---no-ff` — verify trunk contains the change and shows a merge commit. (co-28, co-13)
+  --no-ff` — verify trunk contains the change and shows a merge commit. (co-28, co-13)
 - **ex-80 · trunk-based-short-branch** — commit a small change on a short-lived branch, fast-forward it
   to `main`, delete the branch — verify `main` advanced and the branch is gone. (co-28, co-12, co-11)
 - **ex-81 · revert-a-merge** — run `git revert -m 1 <merge-hash>` — verify the merge's changes are
   undone by a new commit while history stays intact. (co-19, co-13)
 - **ex-82 · verify-history-intact-after-recovery** — after a reset+reflog recovery, run `git log --graph
---all` and `git fsck --lost-found` — verify no intended commits are dangling or lost. (co-22)
+  --all` and `git fsck --lost-found` — verify no intended commits are dangling or lost. (co-22)
 
 ## Capstone spec — intra-topic (subject → full runnable)
 

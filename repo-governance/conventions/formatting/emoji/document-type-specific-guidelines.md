@@ -34,7 +34,7 @@ By the end of this tutorial, you will:
 ## Prerequisites
 
 - Node.js 18+
-- npm 9+
+- pnpm 12.29.0
 
 ## Quick Start
 
@@ -212,8 +212,8 @@ An enterprise platform...
 ## Quick Start
 
 \`\`\`bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 \`\`\`
 
 ## Documentation

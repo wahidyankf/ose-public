@@ -15,7 +15,7 @@ function visibleDate(): string {
   if (!time) {
     throw new Error("last-updated element missing");
   }
-  return time.textContent ?? "";
+  return time.textContent;
 }
 
 describe("last-updated date in the reader's time zone", () => {
@@ -71,7 +71,9 @@ describe("last-updated date in the reader's time zone", () => {
 
   it("does nothing on a page with no last-updated element", () => {
     document.body.innerHTML = "<p>No date here.</p>";
-    expect(() => rewriteLastUpdated(document, "Asia/Jakarta")).not.toThrow();
+    expect(() => {
+      rewriteLastUpdated(document, "Asia/Jakarta");
+    }).not.toThrow();
     expect(document.body.textContent).toBe("No date here.");
   });
 });

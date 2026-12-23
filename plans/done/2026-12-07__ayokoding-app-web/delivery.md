@@ -368,7 +368,7 @@ runtime with isolated local/test configuration. **Proof:** launcher unit tests, 
 disconnected mounts, real browser shell, and simultaneous existing-app server.
 
 - [x] [AI] Scaffold `apps/ayokoding-web` as a Go module (`go mod init
-github.com/wahidyankf/ose-public/apps/ayokoding-web`), pin godog/goldmark/bluemonday/yaml
+  github.com/wahidyankf/ose-public/apps/ayokoding-web`), pin godog/goldmark/bluemonday/yaml
       dependencies, and record actual resolved versions and a working `go build ./...` before
       behavior REDs. Do not generate a second nested repository or overwrite root instructions.
       Evidence: `go build ./...` green 2026-10-30; pins recorded in `go.mod`.
@@ -391,7 +391,7 @@ github.com/wahidyankf/ose-public/apps/ayokoding-web`), pin godog/goldmark/bluemo
       fixture mode outside test builds. Rerun launcher/helper unit files and integration cases;
       no listener reuse or automatic source mutation is permitted.
       Evidence: REFACTOR green in `P2-Shell/integration-coordinator-quick*.log`; full `go test
-./...` green 2026-10-30.
+  ./...` green 2026-10-30.
 
 ### P2-Content — AC-03/04/05/10: Content, routes, search, discovery
 
@@ -468,7 +468,7 @@ expected vectors pass in both runtimes, plus handler and browser behavior.
       shared-vector unit proof in both runtimes, then full-page and real-browser fragment scenarios.
       Evidence: stale legacy-codec expectations updated to the 004 current codec with figures from
       the shared datasets (`server_test.go`, `steps_tools.go`, fixtures); `go test -count=1
-./internal/web/ ./tests/bdd/ ./tests/bdd-integration/` all pass uncached 2026-10-30.
+  ./internal/web/ ./tests/bdd/ ./tests/bdd-integration/` all pass uncached 2026-10-30.
 - [x] [AI] **REFACTOR:** Consolidate validation/encoding per tool, preserve list order/source
       dates and provenance, and prevent logs/persistence of input records. Rerun the same vectors
       and browser back/forward/deep-link cases; no data refresh or expectation rewrite is accepted.
@@ -1108,7 +1108,7 @@ Gate inputs, in the DAG order: `P4-Tree`, `P4-Redirects`, `P4-Search`.
       fail 4). The four fails are `/en/browse`, `/en/tools`, `/id/browse`, `/id/tools` (P5-Surfaces). The one redirect
       row is the root `/` 308, which was already in the P4-Tree report; it carries no cause.
 - [x] [AI] Confirm the old app's code is unchanged (`git diff --stat <phase-3-merge-sha> HEAD -- apps/ayokoding-www
-':(exclude)apps/ayokoding-www/content'` is empty). Content-only changes under `apps/ayokoding-www/content` are allowed
+  ':(exclude)apps/ayokoding-www/content'` is empty). Content-only changes under `apps/ayokoding-www/content` are allowed
       and are reported separately. Note: the stat is empty (`evidence/Phase-4-Gate/old-app-diff-stat.txt`, base
       `de721fcdc`); the content-only diff is empty too.
 - [x] [AI] Confirm both apps run together. Note: both were running at the same time: the old app's dev target (port
@@ -2135,12 +2135,12 @@ packet and retain the accepted evidence after repair.
     localized through data attributes) states the result count after each swap ("N results" or "Tidak ada hasil"); the visible
     results markup and `/htmx/search` fragment are unchanged. Escape still closes the phone navigation and the locale menu from
     the inline script. Scenarios in `search.feature`: `Tab stays inside the open search dialog`, `ArrowDown from the search input
-moves to the first result`, and the outline `Search results are announced politely in the reader's language`; the fe steps
+    moves to the first result`, and the outline `Search results are announced politely in the reader's language`; the fe steps
     for the shortcut and Escape no longer fake the app behaviour (they press the real keys). Consequence found by the browser
     run: the reset status step used a bare `[role='status']` that now matched two elements; it is scoped to the reset
     control's own status (`fc7f183b2`). Ctrl or Cmd+K now restores focus to the header opener when the page body held focus.
 - [x] [AI] P8-F3 (LOW, defect, i18n; source `evidence/P8-Manual/browser/progress-network-notes.txt`, line `[id 375] reset
-dialog`): in the Indonesian locale the reset confirmation ("Reset all learning progress in this browser?") and the status
+  dialog`): in the Indonesian locale the reset confirmation ("Reset all learning progress in this browser?") and the status
       text ("Progress reset.") are hard-coded English in `assets/js/progress.ts`, while the button and blocked-storage notice are
       localized; the old app localizes them (`resetDialogTitle: "Atur ulang semua progres?"`). Fix: pass the localized strings
       through data attributes. Owner: progress island and Learn home template.
@@ -2149,7 +2149,7 @@ dialog`): in the Indonesian locale the reset confirmation ("Reset all learning p
     (the English strings stay the defaults) and `wireResetControl` receives them as dependencies. Indonesian wording is copied from
     the old app's `translations.ts` (`resetDialogTitle`, `resetDialogBody`, `resetDone`): the confirmation reads the title and
     body together and the status reads "Progres diatur ulang.". Scenario `The reset confirmation and status are in the Indonesian
-locale` (AYB-044) in `browser-progress.feature`, bound in the godog unit adapter and the fe steps; the integration driver
+    locale` (AYB-044) in `browser-progress.feature`, bound in the godog unit adapter and the fe steps; the integration driver
     excludes non-real-corpus scenarios of this feature. RED: vitest received the English string, and the Go template test failed
     for both locales.
 - [x] [AI] P8-F4 (LOW, old home, flaky start; source `evidence/P8-Manual/trpc/old-fe-e2e.raw.txt`): in a full run of
@@ -2179,7 +2179,7 @@ locale` (AYB-044) in `browser-progress.feature`, bound in the godog unit adapter
   - Note: `breadcrumb_markup_test.go` parses five rendered pages (deep lesson, browse, `?path=` lesson, and both locales) with the
     `golang.org/x/net/html` tokenizer, already in `go.mod`, and checks tag balance, that only `<li>` is a direct child of `<ol>`, the
     `<li>` start and end counts, and the crumb labels. RED: `unmatched end tag </li> in the breadcrumb nav` and `7 <li> start tags
-and 9 </li> end tags`. The template opens and closes one `<li>` per crumb; the rendered `<li>` and `<li data-crumb-middle>`
+    and 9 </li> end tags`. The template opens and closes one `<li>` per crumb; the rendered `<li>` and `<li data-crumb-middle>`
     bytes are unchanged, and `prettier --check` on the template passes. No spec applies: markup validity only, behaviour
     unchanged.
 - [x] [AI] P8-S1 (suggestion, spec gap; triage separately): the benchmark and calculator filter forms have no submit control,

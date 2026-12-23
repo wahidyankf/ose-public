@@ -7,14 +7,14 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx tsc --noEmit",
+        "command": "pnpm exec tsc --noEmit",
         "cwd": "apps/ayokoding-web-fe-e2e"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx oxlint .",
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "apps/ayokoding-web-fe-e2e"
       }
     },
@@ -23,15 +23,15 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run ayokoding-web-fe-e2e:typecheck",
+            "command": "pnpm exec nx run ayokoding-web-fe-e2e:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-web-fe-e2e:lint",
+            "command": "pnpm exec nx run ayokoding-web-fe-e2e:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-web-fe-e2e:test:behaviour:coverage",
+            "command": "pnpm exec nx run ayokoding-web-fe-e2e:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -41,7 +41,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/specs/apps/ayokoding/web/behaviours/**/*.feature",
         "{workspaceRoot}/apps/ayokoding-web-fe-e2e/tests/e2e/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts",
@@ -59,7 +59,7 @@
     "test:e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --config=playwright.real-corpus.config.ts && npx bddgen --config=playwright.fixture.config.ts && npx playwright test --config=playwright.fixture.config.ts",
+        "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report 'test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && pnpm exec bddgen --config=playwright.real-corpus.config.ts && pnpm exec playwright test --config=playwright.real-corpus.config.ts && pnpm exec bddgen --config=playwright.fixture.config.ts && pnpm exec playwright test --config=playwright.fixture.config.ts",
         "cwd": "apps/ayokoding-web-fe-e2e"
       },
       "dependsOn": [{ "target": "build", "projects": "ayokoding-web" }]
@@ -67,21 +67,21 @@
     "test:e2e:ui": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx bddgen --config=playwright.real-corpus.config.ts && npx playwright test --ui --config=playwright.real-corpus.config.ts",
+        "command": "pnpm exec bddgen --config=playwright.real-corpus.config.ts && pnpm exec playwright test --ui --config=playwright.real-corpus.config.ts",
         "cwd": "apps/ayokoding-web-fe-e2e"
       }
     },
     "test:e2e:report": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx playwright show-report",
+        "command": "pnpm exec playwright show-report",
         "cwd": "apps/ayokoding-web-fe-e2e"
       }
     },
     "deps:audit": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npm audit"
+        "command": "pnpm audit --audit-level=low"
       },
       "cache": false
     },

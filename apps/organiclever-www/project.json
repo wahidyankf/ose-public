@@ -29,17 +29,17 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsc --noEmit",
+        "command": "pnpm exec tsc --noEmit",
         "cwd": "{projectRoot}"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx oxlint -c oxlint.json --jsx-a11y-plugin --deny-warnings .",
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "{projectRoot}"
       },
-      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/oxlint.json", "{projectRoot}/tsconfig.json"]
+      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/tsconfig.json"]
     },
     "test:unit": {
       "executor": "nx:run-commands",
@@ -51,7 +51,7 @@
         "{projectRoot}/tests/unit/**/*"
       ],
       "options": {
-        "command": "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\\b(it|test|describe)\\.(skip|only|todo)\\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && npx vitest run --coverage --coverage.thresholds.lines=99",
+        "command": "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\\b(it|test|describe)\\.(skip|only|todo)\\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
         "cwd": "apps/organiclever-www"
       },
       "outputs": ["{projectRoot}/coverage"]
@@ -61,19 +61,19 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run organiclever-www:typecheck",
+            "command": "pnpm exec nx run organiclever-www:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run organiclever-www:lint",
+            "command": "pnpm exec nx run organiclever-www:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run organiclever-www:test:unit",
+            "command": "pnpm exec nx run organiclever-www:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run organiclever-www:test:behaviour:coverage",
+            "command": "pnpm exec nx run organiclever-www:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -83,7 +83,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/specs/apps/organiclever/www/behaviours/**/*.feature",
         "{workspaceRoot}/apps/organiclever-www/tests/unit/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/apps/organiclever-www/vitest.config.ts",
@@ -102,7 +102,7 @@
     "deps:audit": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npm audit"
+        "command": "pnpm audit --audit-level=low"
       },
       "cache": false
     },

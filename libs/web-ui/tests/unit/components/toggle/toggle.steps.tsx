@@ -1,34 +1,56 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi, expect } from "vitest";
 
-import { Toggle } from "../../../../src/components/toggle/toggle";
+import { Toggle } from "#ui/components/toggle";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/toggle/toggle.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/toggle/toggle.feature"),
 );
 
-describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+  ScenarioOutline: (
+    description: string,
+    callback: Parameters<FeatureContext["ScenarioOutline"]>[1],
+  ) => ReturnType<FeatureContext["ScenarioOutline"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario, ScenarioOutline }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/toggle/toggle.feature: A toggle reports its on or off state
-  ScenarioOutline("A toggle reports its on or off state", ({ When, Then }, examples) => {
-    let toggle: HTMLElement;
+  ScenarioOutline(
+    "A toggle reports its on or off state",
+    ({ When, Then }: StepView, examples: Readonly<Record<string, string | null | undefined>>) => {
+      let toggle: HTMLElement;
 
-    When("I render a Toggle with value <value>", () => {
-      cleanup();
-      render(<Toggle value={examples["value"] === "true"} onChange={vi.fn()} />);
-      toggle = screen.getByRole("switch");
-    });
+      When("I render a Toggle with value <value>", () => {
+        cleanup();
+        render(
+          <Toggle
+            value={examples.value === "true"}
+            onChange={vi.fn<NonNullable<Parameters<typeof Toggle>[0]["onChange"]>>()}
+          />,
+        );
+        toggle = screen.getByRole("switch");
+      });
 
-    Then('the toggle switch should have aria-checked "<checked>"', () => {
-      expect(toggle.getAttribute("aria-checked")).toBe(String(examples["checked"]));
-    });
-  });
+      Then('the toggle switch should have aria-checked "<checked>"', () => {
+        expect(toggle.getAttribute("aria-checked")).toBe(String(examples.checked));
+      });
+    },
+  );
 
   // @scenario specs/libs/web-ui/behaviours/toggle/toggle.feature: Click triggers onChange
-  Scenario("Click triggers onChange", ({ Given, When, Then }) => {
-    const onChangeMock = vi.fn();
+  Scenario("Click triggers onChange", ({ Given, When, Then }: StepView) => {
+    const onChangeMock = vi.fn<NonNullable<Parameters<typeof Toggle>[0]["onChange"]>>();
 
     Given("I render a Toggle with value false", () => {
       cleanup();
@@ -48,8 +70,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/toggle/toggle.feature: Disabled toggle does not trigger onChange
-  Scenario("Disabled toggle does not trigger onChange", ({ Given, When, Then }) => {
-    const onChangeMock = vi.fn();
+  Scenario("Disabled toggle does not trigger onChange", ({ Given, When, Then }: StepView) => {
+    const onChangeMock = vi.fn<NonNullable<Parameters<typeof Toggle>[0]["onChange"]>>();
 
     Given("I render a Toggle with value false and disabled", () => {
       cleanup();
@@ -69,12 +91,18 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/toggle/toggle.feature: Renders with label
-  Scenario("Renders with label", ({ When, Then }) => {
+  Scenario("Renders with label", ({ When, Then }: StepView) => {
     let label: HTMLElement;
 
     When('I render a Toggle with value false and label "Enable notifications"', () => {
       cleanup();
-      render(<Toggle value={false} onChange={vi.fn()} label="Enable notifications" />);
+      render(
+        <Toggle
+          value={false}
+          onChange={vi.fn<NonNullable<Parameters<typeof Toggle>[0]["onChange"]>>()}
+          label="Enable notifications"
+        />,
+      );
       label = screen.getByText("Enable notifications");
     });
 
@@ -84,12 +112,12 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/toggle/toggle.feature: A toggle is operable with the Space key
-  Scenario("A toggle is operable with the Space key", ({ Given, When, Then }) => {
-    let onChangeMock: ReturnType<typeof vi.fn>;
+  Scenario("A toggle is operable with the Space key", ({ Given, When, Then }: StepView) => {
+    let onChangeMock: ReturnType<typeof vi.fn<(value: boolean) => void>>;
 
     Given("I render a Toggle with value false", () => {
       cleanup();
-      onChangeMock = vi.fn();
+      onChangeMock = vi.fn<(value: boolean) => void>();
     });
 
     // The DOM is cleaned between steps, so the toggle is rendered, focused, and pressed in this step.

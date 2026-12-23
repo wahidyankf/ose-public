@@ -14,7 +14,7 @@ when_to_use: Use for Layer 3's scope and governance relationships.
 **Scope**:
 
 - **Source code** (TypeScript, Rust, F#, and the other languages this repo ships)
-- **Build systems** (Nx, npm, Volta)
+- **Build systems** (Nx, pnpm, mise)
 - **AI agents** (canonical `agents/` directory)
 - **Git workflows** (commits, branches, hooks)
 

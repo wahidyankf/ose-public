@@ -35,7 +35,7 @@ defmodule OseWebWeb.Layouts do
           <link rel="canonical" href={Canonical.url(OseWeb.SiteMeta.site_url(), assigns[:canonical_path])} />
         <% end %>
         <script defer src="/js/mermaid.min.js"></script>
-        <script defer src="/js/mermaid-init.js"></script>
+        <script type="module" src="/js/mermaid-init.js"></script>
         <script defer src="/js/search.js"></script>
       </head>
       <body>

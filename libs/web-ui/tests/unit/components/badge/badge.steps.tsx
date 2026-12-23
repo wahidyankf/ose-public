@@ -1,22 +1,39 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, cleanup } from "@testing-library/react";
 import { expect } from "vitest";
 
-import { Badge } from "../../../../src/components/badge/badge";
+import { Badge } from "#ui/components/badge";
+
+const DEFAULT_BADGE_TEXT = "workout";
+const OUTLINE_BADGE_TEXT = "chip";
+const SECONDARY_BADGE_TEXT = "sec";
+const DESTRUCTIVE_BADGE_TEXT = "err";
+const MEDIUM_BADGE_TEXT = "md";
+const SMALL_BADGE_TEXT = "sm";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/badge/badge.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/badge/badge.feature"),
 );
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/badge/badge.feature: A default badge shows its text on the solid hue colour
-  Scenario("A default badge shows its text on the solid hue colour", ({ When, Then, And }) => {
+  Scenario("A default badge shows its text on the solid hue colour", ({ When, Then, And }: StepView) => {
     let badge: HTMLElement;
 
     When('I render a Badge with text "workout"', () => {
       cleanup();
-      render(<Badge>workout</Badge>);
+      render(<Badge>{DEFAULT_BADGE_TEXT}</Badge>);
       badge = screen.getByText("workout");
     });
 
@@ -30,14 +47,14 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/badge/badge.feature: An outline badge shows the honey wash and honey border
-  Scenario("An outline badge shows the honey wash and honey border", ({ When, Then, And }) => {
+  Scenario("An outline badge shows the honey wash and honey border", ({ When, Then, And }: StepView) => {
     let badge: HTMLElement;
 
     When('I render a Badge variant "outline" hue "honey"', () => {
       cleanup();
       render(
         <Badge variant="outline" hue="honey">
-          chip
+          {OUTLINE_BADGE_TEXT}
         </Badge>,
       );
       badge = screen.getByText("chip");
@@ -53,12 +70,12 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/badge/badge.feature: A secondary badge uses the secondary colour
-  Scenario("A secondary badge uses the secondary colour", ({ When, Then }) => {
+  Scenario("A secondary badge uses the secondary colour", ({ When, Then }: StepView) => {
     let badge: HTMLElement;
 
     When('I render a Badge variant "secondary"', () => {
       cleanup();
-      render(<Badge variant="secondary">sec</Badge>);
+      render(<Badge variant="secondary">{SECONDARY_BADGE_TEXT}</Badge>);
       badge = screen.getByText("sec");
     });
 
@@ -68,12 +85,12 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/badge/badge.feature: A destructive badge uses the destructive colour
-  Scenario("A destructive badge uses the destructive colour", ({ When, Then }) => {
+  Scenario("A destructive badge uses the destructive colour", ({ When, Then }: StepView) => {
     let badge: HTMLElement;
 
     When('I render a Badge variant "destructive"', () => {
       cleanup();
-      render(<Badge variant="destructive">err</Badge>);
+      render(<Badge variant="destructive">{DESTRUCTIVE_BADGE_TEXT}</Badge>);
       badge = screen.getByText("err");
     });
 
@@ -83,12 +100,12 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/badge/badge.feature: An md badge has 13px text and wider padding than sm
-  Scenario("An md badge has 13px text and wider padding than sm", ({ When, Then, And }) => {
+  Scenario("An md badge has 13px text and wider padding than sm", ({ When, Then, And }: StepView) => {
     let badge: HTMLElement;
 
     When('I render a Badge with size "md"', () => {
       cleanup();
-      render(<Badge size="md">md</Badge>);
+      render(<Badge size="md">{MEDIUM_BADGE_TEXT}</Badge>);
       badge = screen.getByText("md");
     });
 
@@ -97,7 +114,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
 
     And("the badge has wider padding than an sm badge", () => {
-      const { container } = render(<Badge size="sm">sm</Badge>);
+      const { container } = render(<Badge size="sm">{SMALL_BADGE_TEXT}</Badge>);
       const small = container.firstElementChild;
       expect(badge.className).toContain("px-2.5");
       expect(small?.className ?? "").toContain("px-2 ");

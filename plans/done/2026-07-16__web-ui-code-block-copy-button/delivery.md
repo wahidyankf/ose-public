@@ -153,7 +153,7 @@ Phase 0 note).
       — acceptance: `web-ui:test:unit` fails on the new copy-button test
 
 - [x] [AI] GREEN: implement `copy-button.tsx` _New_ composing `Button` (`variant="ghost"
-size="icon-sm"`), the `Copy`→`Check` swap, `aria-label`, and the
+  size="icon-sm"`), the `Copy`→`Check` swap, `aria-label`, and the
       `<span role="status" aria-live="polite" className="sr-only">` — acceptance: the test passes
 - [x] [AI] REFACTOR: confirm `data-slot="code-block-copy"`; JSDoc density — acceptance: green
 

@@ -58,14 +58,14 @@ This guide covers Next.js 16+ deployment patterns for enterprise applications.
 ### Zero-Config Deployment
 
 ```bash
-# Install Vercel CLI
-npm install -g vercel
+# Install an approved exact Vercel CLI release as a development dependency
+pnpm add -D -E 'vercel@<approved-version>'
 
 # Deploy to preview
-vercel
+pnpm exec vercel
 
 # Deploy to production
-vercel --prod
+pnpm exec vercel --prod
 ```
 
 ### Git Integration
@@ -82,9 +82,9 @@ vercel --prod
 ```json
 // vercel.json
 {
-  "buildCommand": "npm run build",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
+  "buildCommand": "pnpm run build",
+  "devCommand": "pnpm run dev",
+  "installCommand": "pnpm install --frozen-lockfile",
   "framework": "nextjs",
   "regions": ["iad1", "sfo1"],
   "crons": [
@@ -117,7 +117,7 @@ GOLD_API_KEY=...
 ```json
 // vercel.json
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "pnpm run build",
   "framework": "nextjs",
   "regions": ["iad1", "sfo1", "sin1"],
   "headers": [
@@ -165,7 +165,7 @@ export default nextConfig;
 
 ```bash
 # Build for production
-npm run build
+pnpm run build
 
 # Output structure
 .next/
@@ -286,25 +286,26 @@ server {
 
 ### Dockerfile
 
+Use a verified Alpine-compatible toolchain image identified by digest, with Node `24.24.0`, pnpm `12.29.0` and
+the required system libraries already installed. Pass that approved image as `TOOLCHAIN_IMAGE`.
+
 ```dockerfile
 # syntax=docker/dockerfile:1
 
 # Base image
-FROM docker.io/library/node:24-alpine AS base
-RUN apk add --no-cache libc6-compat
+ARG TOOLCHAIN_IMAGE
+FROM ${TOOLCHAIN_IMAGE} AS base
 WORKDIR /app
 
 # Dependencies
 FROM base AS deps
-COPY package.json package-lock.json ./
-RUN npm ci --only=production
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 # Builder
-FROM base AS builder
-COPY package.json package-lock.json ./
-RUN npm ci
+FROM deps AS builder
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 # Runner
 FROM base AS runner
@@ -493,16 +494,16 @@ const dbUrl = env.DATABASE_URL;
 
 ```bash
 # Build for production
-npm run build
+pnpm run build
 
 # Analyze bundle
-npm run build -- --profile
+pnpm run build -- --profile
 
 # Check build output
 ls -lh .next
 
 # Test production build locally
-npm start
+pnpm run start
 ```
 
 ### next.config.ts Optimization
@@ -551,23 +552,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install Node.js and pnpm through mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          node-version: "24"
-          cache: "npm"
+          version: 2026.12.6
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Run tests
-        run: npm test
+        run: pnpm test
 
       - name: Run linter
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
   deploy:
     needs: test
@@ -603,9 +603,9 @@ test:
     paths:
       - node_modules/
   script:
-    - npm ci
-    - npm test
-    - npm run lint
+    - pnpm install --frozen-lockfile
+    - pnpm run test
+    - pnpm run lint
 
 build:
   stage: build
@@ -614,8 +614,8 @@ build:
     paths:
       - node_modules/
   script:
-    - npm ci
-    - npm run build
+    - pnpm install --frozen-lockfile
+    - pnpm run build
   artifacts:
     paths:
       - .next/
@@ -661,7 +661,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ### Error Tracking with Sentry
 
 ```bash
-npm install @sentry/nextjs
+pnpm add -E '@sentry/nextjs@<approved-version>'
 ```
 
 ```typescript
@@ -850,20 +850,20 @@ graph TD
 ```bash
 # Clear cache and rebuild
 rm -rf .next
-npm run build
+pnpm run build
 
 # Check for TypeScript errors
-npm run type-check
+pnpm exec tsc --noEmit
 
 # Check for linting errors
-npm run lint
+pnpm run lint
 ```
 
 ### Memory Issues
 
 ```bash
 # Increase Node.js memory
-NODE_OPTIONS=--max_old_space_size=4096 npm run build
+NODE_OPTIONS=--max_old_space_size=4096 pnpm run build
 ```
 
 ### Deployment Rollback

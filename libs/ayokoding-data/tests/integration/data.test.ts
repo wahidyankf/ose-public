@@ -1,9 +1,17 @@
-// ayokoding-data unit tests: the shared JSON is structurally sound, matches its
+// Ayokoding-data unit tests: the shared JSON is structurally sound, matches its
 // provenance record, and stays consistent with the checked-in test vectors.
 // In-memory only: JSON is parsed, never executed, and no product service runs.
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import {
+  parseDetailedBenchmark,
+  parseDetailedLiving,
+  parseFxDataset,
+  parseBenchmarkVector,
+  parseCalculatorVector,
+  parseDetailedUrlState,
+} from "@ayokoding-test/dataset-shapes";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const dataDir = path.join(ROOT, "data");
@@ -13,28 +21,20 @@ const provenancePath = path.join(ROOT, "provenance.md");
 function json(name: string): unknown {
   const file = path.join(dataDir, name);
   expect(existsSync(file), `missing data file: ${file}`).toBe(true);
-  return JSON.parse(readFileSync(file, "utf8")) as unknown;
+  return JSON.parse(readFileSync(file, "utf8"));
 }
 
 function vectors(name: string): unknown {
   const file = path.join(vectorsDir, name);
   expect(existsSync(file), `missing vector file: ${file}`).toBe(true);
-  return JSON.parse(readFileSync(file, "utf8")) as unknown;
+  return JSON.parse(readFileSync(file, "utf8"));
 }
 
-type Model = {
-  id: string;
-  vendor: string;
-  access: string;
-  harnesses: string[];
-  figures: { benchmark: string; version: string; operator: string; value: number; source: string }[];
-  price?: { input: number; output: number; source: string; listedBy: string };
-  costPerTask?: { usd: number; operator: string };
-  note?: string;
-  releaseDate?: string;
-};
-
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/u;
+const MAX_BENCHMARK_SCORE = 100;
+const MIN_ANCHOR_FIGURES = 2;
+const TIER_COUNT = 3;
+const ROLE_COUNT = 15;
 const HARNESS_IDS = new Set([
   "claude-code",
   "codex-cli",
@@ -46,29 +46,17 @@ const HARNESS_IDS = new Set([
   "opencode-zen",
 ]);
 
-const benchmark = () =>
-  json("ai-benchmark.json") as {
-    dataset: { lastUpdated: string; models: Model[] };
-    benchmarks: {
-      specs: { id: string; version: string; operatorOrder: string[] }[];
-      tierAnchors: Record<string, string>;
-      benchmarkTierAnchors: Record<string, Record<string, string>>;
-      defaultSubstituteHarness: string;
-      substituteHarnesses: string[];
-      rosterCatalogHarnesses: string[];
-      harnessDisplayNames: Record<string, string>;
-    };
-    operators: { id: string; checkedOn: string; sourceUpdated?: string }[];
-    priceSources: { checkedOn: string }[];
-  };
+function benchmark(): ReturnType<typeof parseDetailedBenchmark> {
+  return parseDetailedBenchmark(json("ai-benchmark.json"));
+}
 
 describe("provenance record", () => {
   it("exists and names every dataset, date, and consumer contract", () => {
     expect(existsSync(provenancePath), `missing ${provenancePath}`).toBe(true);
     const provenance = readFileSync(provenancePath, "utf8");
     const data = benchmark();
-    const living = json("cost-of-living.json") as { snapshotDate: string };
-    const fx = json("fx.json") as { fxSnapshotDate: string };
+    const living = parseDetailedLiving(json("cost-of-living.json"));
+    const fx = parseFxDataset(json("fx.json"));
     for (const token of [
       "data/ai-benchmark.json",
       "data/cost-of-living.json",
@@ -125,7 +113,9 @@ describe("ai-benchmark.json", () => {
     const { models } = benchmark().dataset;
     expect(new Set(models.map((m) => m.id)).size).toBe(models.length);
     for (const m of models) {
-      for (const h of m.harnesses) expect(HARNESS_IDS, m.id).toContain(h);
+      for (const h of m.harnesses) {
+        expect(HARNESS_IDS, m.id).toContain(h);
+      }
     }
   });
 
@@ -139,13 +129,17 @@ describe("ai-benchmark.json", () => {
         expect(spec, `${m.id}: unknown benchmark`).toBeDefined();
         expect(f.version, `${m.id}: unpinned figure`).toBe(spec?.version);
         expect(f.value).toBeGreaterThanOrEqual(0);
-        expect(f.value).toBeLessThanOrEqual(100);
+        expect(f.value).toBeLessThanOrEqual(MAX_BENCHMARK_SCORE);
         expect(spec?.operatorOrder, `${m.id}: unknown operator`).toContain(f.operator);
         expect(seen.has(f.benchmark), `${m.id}: duplicate figure`).toBe(false);
         seen.add(f.benchmark);
       }
-      if (m.access === "limited") expect(m.note, m.id).toBeTruthy();
-      if (m.price === undefined) expect(m.note, m.id).toBeTruthy();
+      if (m.access === "limited") {
+        expect(m.note, m.id).toBeTruthy();
+      }
+      if (m.price === undefined) {
+        expect(m.note, m.id).toBeTruthy();
+      }
       if (m.costPerTask !== undefined) {
         expect(
           m.figures.some((f) => f.operator === m.costPerTask?.operator),
@@ -161,7 +155,7 @@ describe("ai-benchmark.json", () => {
       const anchor = data.dataset.models.find((m) => m.id === anchorId);
       expect(anchor, `missing anchor ${anchorId}`).toBeDefined();
       expect(anchor?.access).toBe("general");
-      expect(anchor?.figures.length).toBeGreaterThanOrEqual(2);
+      expect(anchor?.figures.length).toBeGreaterThanOrEqual(MIN_ANCHOR_FIGURES);
     }
   });
 
@@ -174,7 +168,7 @@ describe("ai-benchmark.json", () => {
     for (const [benchmarkId, tiers] of Object.entries(data.benchmarks.benchmarkTierAnchors)) {
       const spec = specById.get(benchmarkId);
       expect(Object.keys(tiers).toSorted()).toEqual(["execution", "planning", "ultra"]);
-      expect(new Set(Object.values(tiers)).size, `${benchmarkId}: anchors must differ`).toBe(3);
+      expect(new Set(Object.values(tiers)).size, `${benchmarkId}: anchors must differ`).toBe(TIER_COUNT);
       const floors: number[] = [];
       for (const tier of ["ultra", "planning", "execution"]) {
         const anchor = data.dataset.models.find((m) => m.id === tiers[tier]);
@@ -184,13 +178,20 @@ describe("ai-benchmark.json", () => {
         expect(figure, `${benchmarkId}/${tier}: anchor needs a scored figure there`).toBeDefined();
         expect(figure?.version, `${benchmarkId}/${tier}`).toBe(spec?.version);
         const newer = data.dataset.models.filter(
-          (m) => m.vendor === anchor?.vendor && (m.releaseDate ?? "") > (anchor?.releaseDate ?? "9999"),
+          (m) => m.vendor === anchor?.vendor && (m.releaseDate ?? "") > (anchor.releaseDate ?? "9999"),
         );
         expect(newer.length, `${benchmarkId}/${tier}: anchor needs a newer same-vendor model`).toBeGreaterThan(0);
-        floors.push(figure!.value);
+        if (figure === undefined) {
+          throw new Error(`${benchmarkId}/${tier}: anchor needs a scored figure`);
+        }
+        floors.push(figure.value);
       }
-      expect(floors[0], `${benchmarkId}: ultra floor above planning`).toBeGreaterThan(floors[1]!);
-      expect(floors[1], `${benchmarkId}: planning floor above execution`).toBeGreaterThan(floors[2]!);
+      const [ultra, planning, execution] = floors;
+      if (ultra === undefined || planning === undefined || execution === undefined) {
+        throw new Error(`${benchmarkId}: all three floors are required`);
+      }
+      expect(ultra, `${benchmarkId}: ultra floor above planning`).toBeGreaterThan(planning);
+      expect(planning, `${benchmarkId}: planning floor above execution`).toBeGreaterThan(execution);
     }
   });
 
@@ -207,25 +208,22 @@ describe("ai-benchmark.json", () => {
 
 describe("cost-of-living.json and fx.json", () => {
   it("keeps two independent ISO snapshot dates and one fx home", () => {
-    const living = json("cost-of-living.json") as Record<string, unknown>;
-    const fx = json("fx.json") as { fxSnapshotDate: string; ratesUsdPerUnit: Record<string, number> };
-    expect(living["snapshotDate"]).toMatch(ISO_DATE);
+    const living = parseDetailedLiving(json("cost-of-living.json"));
+    const fx = parseFxDataset(json("fx.json"));
+    expect(living.snapshotDate).toMatch(ISO_DATE);
     expect(fx.fxSnapshotDate).toMatch(ISO_DATE);
-    expect(fx.fxSnapshotDate).not.toBe(living["snapshotDate"]);
+    expect(fx.fxSnapshotDate).not.toBe(living.snapshotDate);
     expect(living, "fx must live only in fx.json").not.toHaveProperty("fx");
     expect(living, "fx must live only in fx.json").not.toHaveProperty("ratesUsdPerUnit");
-    expect(fx.ratesUsdPerUnit["USD"]).toBe(1);
+    expect(fx.ratesUsdPerUnit.USD).toBe(1);
     for (const [code, rate] of Object.entries(fx.ratesUsdPerUnit)) {
       expect(rate, code).toBeGreaterThan(0);
     }
   });
 
   it("resolves every city through the shared fx table", () => {
-    const living = json("cost-of-living.json") as {
-      countries: { id: string; effectiveRate: Record<string, { amount: number }> }[];
-      cities: { id: string; countryId: string; currency: string; region: string; subNational?: unknown }[];
-    };
-    const fx = json("fx.json") as { ratesUsdPerUnit: Record<string, number> };
+    const living = parseDetailedLiving(json("cost-of-living.json"));
+    const fx = parseFxDataset(json("fx.json"));
     const countryIds = new Set(living.countries.map((c) => c.id));
     for (const city of living.cities) {
       expect(countryIds.has(city.countryId), city.id).toBe(true);
@@ -237,41 +235,21 @@ describe("cost-of-living.json and fx.json", () => {
       }
     }
     for (const country of living.countries) {
-      const { low, mid, high } = country.effectiveRate as unknown as Record<string, never> as Record<
-        "low" | "mid" | "high",
-        { amount: number }
-      >;
+      const { low, mid, high } = country.effectiveRate;
       expect(mid.amount).toBeGreaterThanOrEqual(low.amount);
       expect(high.amount).toBeGreaterThanOrEqual(mid.amount);
     }
   });
 
   it("keeps a 15-rung ladder and a full role matrix", () => {
-    const living = json("cost-of-living.json") as {
-      roleMatrix: {
-        snapshotDate: string;
-        ladder: { role: string; rank: number }[];
-        salaries: Record<
-          string,
-          Record<
-            string,
-            {
-              p25: { monthlyGrossLocal: number };
-              median: { monthlyGrossLocal: number };
-              p75: { monthlyGrossLocal: number };
-            }
-          >
-        >;
-      };
-      snapshotDate: string;
-    };
+    const living = parseDetailedLiving(json("cost-of-living.json"));
     expect(living.roleMatrix.snapshotDate).toBe(living.snapshotDate);
-    expect(living.roleMatrix.ladder).toHaveLength(15);
+    expect(living.roleMatrix.ladder).toHaveLength(ROLE_COUNT);
     expect(living.roleMatrix.ladder.map((r) => r.rank)).toEqual(living.roleMatrix.ladder.map((_, i) => i + 1));
     const countryIds = Object.keys(living.roleMatrix.salaries);
     expect(countryIds.length).toBeGreaterThan(0);
     for (const [countryId, roles] of Object.entries(living.roleMatrix.salaries)) {
-      expect(Object.keys(roles)).toHaveLength(15);
+      expect(Object.keys(roles)).toHaveLength(ROLE_COUNT);
       for (const [role, dist] of Object.entries(roles)) {
         expect(dist.p25.monthlyGrossLocal, `${countryId}/${role}`).toBeGreaterThan(0);
         expect(dist.median.monthlyGrossLocal, `${countryId}/${role}`).toBeGreaterThanOrEqual(
@@ -289,26 +267,23 @@ describe("test-vectors consistency", () => {
   it("references only dataset models, cities, and url keys", () => {
     const data = benchmark();
     const modelIds = new Set(data.dataset.models.map((m) => m.id));
-    const b = vectors("benchmark.json") as {
-      compositeIndex: Record<string, number | null>;
-      substitutes: { target: string; options: { id: string }[] };
-    };
-    for (const id of Object.keys(b.compositeIndex)) expect(modelIds.has(id), id).toBe(true);
+    const b = parseBenchmarkVector(vectors("benchmark.json"));
+    for (const id of Object.keys(b.compositeIndex)) {
+      expect(modelIds.has(id), id).toBe(true);
+    }
     expect(modelIds.has(b.substitutes.target)).toBe(true);
-    for (const o of b.substitutes.options) expect(modelIds.has(o.id), o.id).toBe(true);
+    for (const o of b.substitutes.options) {
+      expect(modelIds.has(o.id), o.id).toBe(true);
+    }
 
-    const living = json("cost-of-living.json") as { cities: { id: string }[] };
+    const living = parseDetailedLiving(json("cost-of-living.json"));
     const cityIds = new Set(living.cities.map((c) => c.id));
-    const c = vectors("calculator.json") as {
-      savingsRow: { city: string }[];
-      minimumRole: { baselineUsd: number; role: string | null }[];
-    };
-    for (const row of c.savingsRow) expect(cityIds.has(row.city), row.city).toBe(true);
+    const c = parseCalculatorVector(vectors("calculator.json"));
+    for (const row of c.savingsRow) {
+      expect(cityIds.has(row.city), row.city).toBe(true);
+    }
 
-    const u = vectors("url-state.json") as {
-      benchmark: { query: string; state: Record<string, unknown> }[];
-      calculator: { query: string; state: Record<string, unknown> }[];
-    };
+    const u = parseDetailedUrlState(vectors("url-state.json"));
     for (const { state } of u.benchmark) {
       expect(Object.keys(state).toSorted()).toEqual(
         Object.keys(state)

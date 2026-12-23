@@ -33,7 +33,7 @@ read them once here:
 - **Tax `effectiveRate`**: a decimal fraction, not a percent — `0.10` means 10%. One value per income
   band: `low`, `mid`, `high`.
 - **FX direction**: `ratesUsdPerUnit[CCY]` = the USD value of **1 unit** of `CCY` (so `IDR ≈
-0.000056`, `GBP ≈ 1.34`). A city never stores its own rate — it is derived from `city.currency`.
+  0.000056`, `GBP ≈ 1.34`). A city never stores its own rate — it is derived from `city.currency`.
 - **Confidence flag** on every figure: `"high"` (direct, current local source), `"moderate"` (older,
   ranged, or thin-market source), or `"proxy"` (derived from a published multiplier vs a baseline —
   never fabricated).
@@ -47,13 +47,13 @@ read them once here:
 ## Current coverage (match this unless extending)
 
 - **28 countries / 31 cities** (Japan has Tokyo + Osaka): `singapore, bangkok, jakarta,
-kuala-lumpur, ho-chi-minh-city, manila, tokyo, osaka, london, berlin, amsterdam, lisbon, zurich,
-warsaw, prague, paris, stockholm, copenhagen, oslo, helsinki, san-francisco, new-york, austin,
-toronto, sao-paulo, mexico-city, dubai, bengaluru, seoul, sydney, nairobi`.
+  kuala-lumpur, ho-chi-minh-city, manila, tokyo, osaka, london, berlin, amsterdam, lisbon, zurich,
+  warsaw, prague, paris, stockholm, copenhagen, oslo, helsinki, san-francisco, new-york, austin,
+  toronto, sao-paulo, mexico-city, dubai, bengaluru, seoul, sydney, nairobi`.
 - **15-role ladder** (fixed — do **not** re-source the ladder; only source per-country salaries):
   `SWE I, SWE II, Senior SWE, Engineering Manager, Staff SWE, Senior Engineering Manager, Senior
-Staff SWE, Director of Engineering, Principal SWE, Senior Director of Engineering, Distinguished
-Engineer, VP Engineering, Fellow, SVP Engineering, CTO`.
+  Staff SWE, Director of Engineering, Principal SWE, Senior Director of Engineering, Distinguished
+  Engineer, VP Engineering, Fellow, SVP Engineering, CTO`.
 
 ---
 
@@ -148,9 +148,9 @@ Output one JSON object keyed by level, each = { p25, median, p75, nonSalaryComp 
 1. Translate the tool's JSON into the existing shapes of `fx.json` and `cost-of-living.json` (`cities`, `countries`, and
    `roleMatrix` keep the field shapes already there).
 2. Update `fxSnapshotDate` in `fx.json`, and `snapshotDate` at the top level and in `roleMatrix` of `cost-of-living.json`.
-3. Run the dataset's own guards: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run ayokoding-data:test:unit`
-   (the structural invariants of the JSON files), then `... -- npm exec nx -- run ayokoding-web:test:unit` and
-   `... -- npm exec nx -- run ayokoding-web:typecheck` (the Go calculator tests and build checks).
+3. Run the dataset's own guards: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx -- run ayokoding-data:test:unit`
+   (the structural invariants of the JSON files), then `... -- pnpm exec nx -- run ayokoding-web:test:unit` and
+   `... -- pnpm exec nx -- run ayokoding-web:typecheck` (the Go calculator tests and build checks).
 4. Spot-check a few cities in the running calculator before committing.
 
 ## See also

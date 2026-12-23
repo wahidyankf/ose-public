@@ -15,7 +15,7 @@ Plans drift from reality in predictable ways. Each category maps to a verificati
 | **Nx target**         | `nx run organiclever-www:test:quick`                      | Read `apps/organiclever-www/project.json` or `nx show project`                                                           |
 | **Package version**   | `next@16.0.0`, `tRPC v11`                                 | Grep `package.json` (or `go.mod`, `Cargo.toml`, `*.csproj`, etc.)                                                        |
 | **API signature**     | `unstable_cache(fn, keyParts, { revalidate })`            | `web-researcher` against authoritative docs                                                                              |
-| **Command flag**      | `npx nx affected -t typecheck --parallel=cores-1`         | `<cmd> --help` or repo's documented usage in `package.json` scripts                                                      |
+| **Command flag**      | `pnpm exec nx affected -t typecheck --parallel=cores-1`   | `<cmd> --help` or repo's documented usage in `package.json` scripts                                                      |
 | **Test name**         | `RateLimit_RejectsExceedingRequests`                      | If pre-existing, `Grep` test files; if NEW, mark `_New test_`                                                            |
 | **Agent name**        | `swe-developer`, `web-researcher`                         | `test -f agents/<name>.md` and confirm (flat canonical directory)                                                        |
 | **Skill name**        | `plan-creating-project-plans`                             | List `.agents/skills/` and confirm                                                                                       |

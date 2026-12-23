@@ -1,7 +1,29 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from "../button/button";
+import { Button } from "#ui/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card";
+import { CardStoryEmailField } from "./card-story-email-field";
+import { CardStoryNameField } from "./card-story-name-field";
+
+const CARD_TITLE_LABEL = "Card title";
+const CARD_DESCRIPTION = "Card description providing additional context.";
+const CARD_BODY_TEXT = "Card body content goes here.";
+const ACTION_LABEL = "Action";
+const HEADER_ONLY_CARD_LABEL = "Header only card";
+const HEADER_ONLY_DESCRIPTION = "A card showing just the header section.";
+const CONTENT_ONLY_TEXT = "A card with only content and no header or footer.";
+const NO_FOOTER_CARD_LABEL = "No footer card";
+const NO_FOOTER_DESCRIPTION = "This card does not have a footer section.";
+const NO_FOOTER_TEXT = "Content without an action footer.";
+const MULTIPLE_ACTIONS_LABEL = "Multiple actions";
+const MULTIPLE_ACTIONS_DESCRIPTION = "Card with primary and secondary actions in the footer.";
+const REVIEW_TEXT = "Review the details before proceeding.";
+const CANCEL_LABEL = "Cancel";
+const CONFIRM_LABEL = "Confirm";
+const CREATE_ACCOUNT_DESCRIPTION = "Enter your information to create a new account.";
+const CREATE_ACCOUNT_LABEL = "Create account";
+const TITLE_ONLY_LABEL = "Title without description";
+const TITLE_ONLY_CONTENT = "Card content when there is no description.";
 
 const meta: Meta<typeof Card> = {
   title: "Layout/Card",
@@ -27,15 +49,15 @@ export const Default: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>Card title</CardTitle>
-        <CardDescription>Card description providing additional context.</CardDescription>
+        <CardTitle>{CARD_TITLE_LABEL}</CardTitle>
+        <CardDescription>{CARD_DESCRIPTION}</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">Card body content goes here.</p>
+        <p className="text-sm text-muted-foreground">{CARD_BODY_TEXT}</p>
       </CardContent>
       <CardFooter>
         <Button variant="outline" className="w-full">
-          Action
+          {ACTION_LABEL}
         </Button>
       </CardFooter>
     </Card>
@@ -47,8 +69,8 @@ export const HeaderOnly: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>Header only card</CardTitle>
-        <CardDescription>A card showing just the header section.</CardDescription>
+        <CardTitle>{HEADER_ONLY_CARD_LABEL}</CardTitle>
+        <CardDescription>{HEADER_ONLY_DESCRIPTION}</CardDescription>
       </CardHeader>
     </Card>
   ),
@@ -59,7 +81,7 @@ export const ContentOnly: Story = {
   render: () => (
     <Card>
       <CardContent className="pt-6">
-        <p className="text-sm text-muted-foreground">A card with only content and no header or footer.</p>
+        <p className="text-sm text-muted-foreground">{CONTENT_ONLY_TEXT}</p>
       </CardContent>
     </Card>
   ),
@@ -70,11 +92,11 @@ export const WithoutFooter: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>No footer card</CardTitle>
-        <CardDescription>This card does not have a footer section.</CardDescription>
+        <CardTitle>{NO_FOOTER_CARD_LABEL}</CardTitle>
+        <CardDescription>{NO_FOOTER_DESCRIPTION}</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">Content without an action footer.</p>
+        <p className="text-sm text-muted-foreground">{NO_FOOTER_TEXT}</p>
       </CardContent>
     </Card>
   ),
@@ -85,17 +107,17 @@ export const WithMultipleActions: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>Multiple actions</CardTitle>
-        <CardDescription>Card with primary and secondary actions in the footer.</CardDescription>
+        <CardTitle>{MULTIPLE_ACTIONS_LABEL}</CardTitle>
+        <CardDescription>{MULTIPLE_ACTIONS_DESCRIPTION}</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">Review the details before proceeding.</p>
+        <p className="text-sm text-muted-foreground">{REVIEW_TEXT}</p>
       </CardContent>
       <CardFooter className="gap-2">
         <Button variant="outline" className="flex-1">
-          Cancel
+          {CANCEL_LABEL}
         </Button>
-        <Button className="flex-1">Confirm</Button>
+        <Button className="flex-1">{CONFIRM_LABEL}</Button>
       </CardFooter>
     </Card>
   ),
@@ -106,34 +128,15 @@ export const AsFormCard: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>Create account</CardTitle>
-        <CardDescription>Enter your information to create a new account.</CardDescription>
+        <CardTitle>{CREATE_ACCOUNT_LABEL}</CardTitle>
+        <CardDescription>{CREATE_ACCOUNT_DESCRIPTION}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
-        <div className="grid gap-1.5">
-          <label htmlFor="card-name" className="text-sm font-medium">
-            Name
-          </label>
-          <input
-            id="card-name"
-            placeholder="John Doe"
-            className="h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm outline-none placeholder:text-muted-foreground"
-          />
-        </div>
-        <div className="grid gap-1.5">
-          <label htmlFor="card-email" className="text-sm font-medium">
-            Email
-          </label>
-          <input
-            id="card-email"
-            type="email"
-            placeholder="john@example.com"
-            className="h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm outline-none placeholder:text-muted-foreground"
-          />
-        </div>
+        <CardStoryNameField />
+        <CardStoryEmailField />
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Create account</Button>
+        <Button className="w-full">{CREATE_ACCOUNT_LABEL}</Button>
       </CardFooter>
     </Card>
   ),
@@ -144,10 +147,10 @@ export const TitleOnly: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <CardTitle>Title without description</CardTitle>
+        <CardTitle>{TITLE_ONLY_LABEL}</CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">Card content when there is no description.</p>
+        <p className="text-sm text-muted-foreground">{TITLE_ONLY_CONTENT}</p>
       </CardContent>
     </Card>
   ),

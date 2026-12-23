@@ -1,27 +1,39 @@
 // Browse and tools index steps over HTTP for the HTTP boundary adapter. Expected sections are read from the real
 // corpus on disk, so the page is checked against the content it serves, not against a copy of it.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { inSequence } from "#support/sequence";
+import { promises } from "node:fs";
 import path from "node:path";
 import { createBdd } from "playwright-bdd";
-import { expect, type APIRequestContext } from "@playwright/test";
-import { bodyOf, fetchText, statusOf } from "../support/http";
-import { corpusRoot } from "../support/tree";
+import { expect } from "@playwright/test";
+import { expectDefined } from "#support/assertions";
+import { HTTP_STATUS_OK, bodyOf, fetchText, statusOf } from "#support/http";
+import { corpusRoot } from "#support/tree";
+
+const EXPECTED_ENGLISH_SECTION_COUNT = 2;
+const EXPECTED_INDONESIAN_SECTION_COUNT = 3;
 
 const { Given, When, Then } = createBdd();
+
+interface RequestFixtures {
+  readonly request: Parameters<typeof fetchText>[0];
+}
 
 // Behaviour corpus binding (contract C13). The HTTP home runs the whole entry-pages-http feature.
 // @scenario specs/apps/ayokoding/web/behaviours/navigation/entry-pages-http.feature: *
 
-type Reply = { status: number; body: string };
+interface Reply {
+  status: number;
+  body: string;
+}
 
-// replies keeps the page each locale answered in the current scenario, keyed by the request context.
-const replies = new WeakMap<APIRequestContext, Map<string, Reply>>();
+// The `replies` constant keeps the page each locale answered in the current scenario, keyed by the request context.
+const replies = new WeakMap<object, Map<string, Reply>>();
 
 const locales = ["en", "id"] as const;
 type Locale = (typeof locales)[number];
 const otherLocale: Record<Locale, Locale> = { en: "id", id: "en" };
 
-// tools is the tools index copy the previous site's translations define for each locale.
+// The `tools` constant is the tools index copy the previous site's translations define for each locale.
 const tools: Record<Locale, { slug: string; link: string; desc: string }[]> = {
   en: [
     {
@@ -49,69 +61,104 @@ const tools: Record<Locale, { slug: string; link: string; desc: string }[]> = {
   ],
 };
 
-type Section = { slug: string; title: string; weight: number };
+interface Section {
+  readonly slug: string;
+  readonly title: string;
+  readonly weight: number;
+}
 
-// corpusSections lists a locale's top-level sections from the corpus on disk, in tree order (weight, then title).
+// The `corpusSections` helper lists a locale's top-level sections from the corpus on disk, in tree order (weight, then title).
 // A section is a directory whose _index.md is published; a draft section is left out.
-function corpusSections(locale: string): Section[] {
-  const localeRoot = path.join(corpusRoot, locale);
-  const sections: Section[] = [];
-  for (const entry of readdirSync(localeRoot, { withFileTypes: true })) {
-    const index = path.join(localeRoot, entry.name, "_index.md");
-    if (!entry.isDirectory() || !existsSync(index)) continue;
-    const front = readFileSync(index, "utf8").split(/^---$/m)[1] ?? "";
-    if (/^draft:\s*true\s*$/m.test(front)) continue;
-    const title = /^title:\s*"?([^"\n]+?)"?\s*$/m.exec(front)?.[1] ?? entry.name;
-    const weight = Number(/^weight:\s*(\d+)\s*$/m.exec(front)?.[1] ?? 0);
-    sections.push({ slug: entry.name, title, weight });
+async function readSection(localeRoot: string, name: string): Promise<Section | undefined> {
+  const index = path.join(localeRoot, name, "_index.md");
+  try {
+    await promises.access(index);
+  } catch {
+    return undefined;
   }
-  return sections.sort((a, b) => a.weight - b.weight || a.title.localeCompare(b.title));
+  const text = await promises.readFile(index, "utf8");
+  const front = text.split(/^---$/mu)[1] ?? "";
+  if (/^draft:\s*true\s*$/mu.test(front)) {
+    return undefined;
+  }
+  const title = /^title:\s*"?(?<title>[^"\n]+?)"?\s*$/mu.exec(front)?.[1] ?? name;
+  const weight = Number(/^weight:\s*(?<weight>\d+)\s*$/mu.exec(front)?.[1] ?? 0);
+  return { slug: name, title, weight };
 }
 
-function pagesFor(request: APIRequestContext): Map<string, Reply> {
+async function corpusSections(locale: string): Promise<Section[]> {
+  const localeRoot = path.join(corpusRoot, locale);
+  const entries = await promises.readdir(localeRoot, { withFileTypes: true });
+  const sections = await Promise.all(
+    entries
+      .filter((entry: Readonly<{ isDirectory: () => boolean }>) => entry.isDirectory())
+      .map(async (entry: Readonly<{ name: string }>): Promise<Section | undefined> =>
+        readSection(localeRoot, entry.name),
+      ),
+  );
+  return sections
+    .filter((section) => section !== undefined)
+    .toSorted(
+      (a: Readonly<Pick<Section, "title" | "weight">>, b: Readonly<Pick<Section, "title" | "weight">>) =>
+        a.weight - b.weight || a.title.localeCompare(b.title),
+    );
+}
+
+function pagesFor(request: object): Map<string, Reply> {
   const pages = replies.get(request);
-  expect(pages, "no index page was requested").toBeDefined();
-  return pages as Map<string, Reply>;
+  expectDefined(pages, "no index page was requested");
+  return pages;
 }
 
-When("a reader requests the browse page of each locale", async ({ request }) => {
+When("a reader requests the browse page of each locale", async ({ request }: RequestFixtures) => {
   const pages = new Map<string, Reply>();
-  for (const locale of locales) {
+  await inSequence(locales, async (locale) => {
     await fetchText(request, `/${locale}/browse`);
     pages.set(locale, { status: statusOf(request), body: bodyOf(request) });
-  }
+  });
   replies.set(request, pages);
 });
 
-Then("each page lists exactly its locale's sections with links in that locale", async ({ request }) => {
-  const pages = pagesFor(request);
-  for (const locale of locales) {
-    const page = pages.get(locale) as Reply;
-    expect(page.status, `${locale} browse status`).toBe(200);
-    const sections = corpusSections(locale);
-    const listed = [...page.body.matchAll(/data-browse-section="([^"]*)"/g)].map((match) => match[1]);
-    expect(listed, `${locale} browse sections`).toEqual(sections.map((section) => section.slug));
-    for (const section of sections) {
-      expect(page.body).toContain(`href="/${locale}/${section.slug}"`);
-    }
-    expect(page.body).not.toContain(`href="/${otherLocale[locale]}/`);
-  }
-});
+Then(
+  "each page lists exactly its locale's sections with links in that locale",
+  async ({ request }: RequestFixtures) => {
+    const pages = pagesFor(request);
+    await Promise.all(
+      locales.map(async (locale): Promise<void> => {
+        const page = pages.get(locale);
+        expectDefined(page, `${locale} response was recorded`);
+        expect(page.status, `${locale} browse status`).toBe(HTTP_STATUS_OK);
+        const sections = await corpusSections(locale);
+        const listed = [...page.body.matchAll(/data-browse-section="(?<section>[^"]*)"/gu)].map(
+          (match: readonly string[]) => match[1],
+        );
+        expect(listed, `${locale} browse sections`).toEqual(
+          sections.map((section: Readonly<Pick<Section, "slug">>) => section.slug),
+        );
+        for (const section of sections) {
+          expect(page.body).toContain(`href="/${locale}/${section.slug}"`);
+        }
+        expect(page.body).not.toContain(`href="/${otherLocale[locale]}/`);
+      }),
+    );
+  },
+);
 
-When("a reader requests the tools index in a locale", async ({ request }) => {
+When("a reader requests the tools index in a locale", async ({ request }: RequestFixtures) => {
   const pages = new Map<string, Reply>();
-  for (const locale of locales) {
+  await inSequence(locales, async (locale) => {
     await fetchText(request, `/${locale}/tools`);
     pages.set(locale, { status: statusOf(request), body: bodyOf(request) });
-  }
+  });
   replies.set(request, pages);
 });
 
-Then("both tools appear with that locale's link text and description", async ({ request }) => {
+Then("both tools appear with that locale's link text and description", async ({ request }: RequestFixtures) => {
   const pages = pagesFor(request);
   for (const locale of locales) {
-    const page = pages.get(locale) as Reply;
-    expect(page.status, `${locale} tools status`).toBe(200);
+    const page = pages.get(locale);
+    expectDefined(page, `${locale} response was recorded`);
+    expect(page.status, `${locale} tools status`).toBe(HTTP_STATUS_OK);
     for (const tool of tools[locale]) {
       expect(page.body).toContain(tool.link);
       expect(page.body).toContain(tool.desc);
@@ -123,22 +170,27 @@ Then("both tools appear with that locale's link text and description", async ({ 
   }
 });
 
-Then("each link opens its tool page", async ({ request }) => {
+Then("each link opens its tool page", async ({ request }: RequestFixtures) => {
   const pages = pagesFor(request);
-  for (const locale of locales) {
-    const page = pages.get(locale) as Reply;
-    const captured = [...page.body.matchAll(/href="(\/(?:en|id)\/tools\/[^"]+)"/g)].map((m) => m[1]);
+  await inSequence(locales, async (locale) => {
+    const page = pages.get(locale);
+    expectDefined(page, `${locale} response was recorded`);
+    const captured = [...page.body.matchAll(/href="(?<path>\/(?:en|id)\/tools\/[^"]+)"/gu)].map(
+      (m: readonly string[]) => m[1],
+    );
     const links = [...new Set(captured.filter((link): link is string => link !== undefined))];
     expect(links.length, `${locale} tool links`).toBe(tools[locale].length);
-    for (const link of links) {
+    await inSequence(links, async (link) => {
       await fetchText(request, link);
-      expect(statusOf(request), link).toBe(200);
-    }
-  }
+      expect(statusOf(request), link).toBe(HTTP_STATUS_OK);
+    });
+  });
 });
 
 // The Background step of the feature is the shared "the app is running" step in common.steps.ts.
 Given("the English tree has two top-level sections and the Indonesian tree has three", async () => {
-  expect(corpusSections("en").length).toBe(2);
-  expect(corpusSections("id").length).toBe(3);
+  const english = await corpusSections("en");
+  expect(english.length).toBe(EXPECTED_ENGLISH_SECTION_COUNT);
+  const indonesian = await corpusSections("id");
+  expect(indonesian.length).toBe(EXPECTED_INDONESIAN_SECTION_COUNT);
 });

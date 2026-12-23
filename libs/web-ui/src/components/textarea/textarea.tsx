@@ -1,8 +1,8 @@
-import * as React from "react";
+import type { ComponentProps, JSX } from "react";
 
-import { cn } from "../../utils/cn";
+import { cn } from "#ui/utils/cn";
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+function Textarea({ className, ...props }: ComponentProps<"textarea">): JSX.Element {
   return (
     <textarea
       data-slot="textarea"

@@ -2,13 +2,15 @@ import { render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { describe, it, expect } from "vitest";
 
-import { Input } from "../../../../src/components/input/input";
+import { Input } from "#ui/components/input";
+
+const EMAIL_LABEL = "Email";
 
 describe("Input", () => {
   it("renders with data-slot", () => {
     render(<Input aria-label="test input" />);
     const input = screen.getByRole("textbox");
-    expect(input.getAttribute("data-slot")).toBe("input");
+    expect(input.dataset.slot ?? null).toBe("input");
   });
 
   it("forwards className", () => {
@@ -34,7 +36,7 @@ describe("Input", () => {
   it("has no accessibility violations with label", async () => {
     const { container } = render(
       <div>
-        <label htmlFor="test-input">Email</label>
+        <label htmlFor="test-input">{EMAIL_LABEL}</label>
         <Input id="test-input" type="email" />
       </div>,
     );

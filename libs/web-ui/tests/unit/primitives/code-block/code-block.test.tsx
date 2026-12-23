@@ -2,18 +2,24 @@ import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { describe, it, expect, afterEach, vi } from "vitest";
 
-import { CodeBlock } from "../../../../src/primitives/code-block/code-block";
+import { CodeBlock } from "#ui/primitives/code-block";
+
+const HIGHLIGHTED_PRINT_SAMPLE = "print('hi')";
+const HIGHLIGHTED_DISPLAY_TEXT = "highlighted";
+const SHORT_CODE_SAMPLE = "x";
 
 function stubClipboard(): ReturnType<typeof vi.fn> {
-  const writeText = vi.fn(() => Promise.resolve());
+  const writeText = vi.fn(async () => {
+    /* The mock completes the write without accessing the host clipboard. */
+  });
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
   return writeText;
 }
 
-function getWrapper(container: HTMLElement): HTMLElement {
+function getWrapper(container: Readonly<Pick<Element, "querySelector">>): HTMLElement {
   const wrapper = container.querySelector('[data-slot="code-block"]');
   if (!(wrapper instanceof HTMLElement)) {
-    throw new Error("code-block wrapper not found");
+    throw new TypeError("code-block wrapper not found");
   }
   return wrapper;
 }
@@ -29,7 +35,7 @@ describe("CodeBlock", () => {
     stubClipboard();
     const { container } = render(
       <CodeBlock code="print('hi')">
-        <pre data-testid="highlighted">print('hi')</pre>
+        <pre data-testid="highlighted">{HIGHLIGHTED_PRINT_SAMPLE}</pre>
       </CodeBlock>,
     );
 
@@ -51,12 +57,15 @@ describe("CodeBlock", () => {
 
     const { container } = render(
       <CodeBlock code={code}>
-        <pre>highlighted</pre>
+        <pre>{HIGHLIGHTED_DISPLAY_TEXT}</pre>
       </CodeBlock>,
     );
 
     const button = getWrapper(container).querySelector('[data-slot="code-block-copy"]');
-    fireEvent.click(button as HTMLElement);
+    expect(button).toBeInstanceOf(HTMLElement);
+    if (button instanceof HTMLElement) {
+      fireEvent.click(button);
+    }
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText).toHaveBeenCalledWith(code);
@@ -67,12 +76,12 @@ describe("CodeBlock", () => {
     stubClipboard();
     const { container } = render(
       <CodeBlock code="x">
-        <pre>x</pre>
+        <pre>{SHORT_CODE_SAMPLE}</pre>
       </CodeBlock>,
     );
 
     const wrapper = getWrapper(container);
-    expect(wrapper.getAttribute("data-slot")).toBe("code-block");
+    expect(wrapper.dataset.slot ?? null).toBe("code-block");
     expect(wrapper.className).toContain("relative");
   });
 
@@ -80,7 +89,7 @@ describe("CodeBlock", () => {
     stubClipboard();
     const { container } = render(
       <CodeBlock code="x" className="my-wrapper-class">
-        <pre>x</pre>
+        <pre>{SHORT_CODE_SAMPLE}</pre>
       </CodeBlock>,
     );
     expect(getWrapper(container).className).toContain("my-wrapper-class");
@@ -90,7 +99,7 @@ describe("CodeBlock", () => {
     stubClipboard();
     render(
       <CodeBlock code="x" copyLabel="Salin" copiedLabel="Tersalin">
-        <pre>x</pre>
+        <pre>{SHORT_CODE_SAMPLE}</pre>
       </CodeBlock>,
     );
     expect(screen.getByRole("button", { name: "Salin" })).toBeTruthy();
@@ -100,7 +109,7 @@ describe("CodeBlock", () => {
     stubClipboard();
     const { container } = render(
       <CodeBlock code="x">
-        <pre>x</pre>
+        <pre>{SHORT_CODE_SAMPLE}</pre>
       </CodeBlock>,
     );
     const results = await axe(container);

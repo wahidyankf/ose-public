@@ -196,20 +196,25 @@ export default defineConfig({
 
 ### Multi-Stage Dockerfile
 
+The build image must contain Node `24.24.0` and pnpm `12.29.0` and be identified by a verified, approved digest.
+Supply it and the separately approved runtime image as `TOOLCHAIN_IMAGE` and `RUNTIME_IMAGE`.
+
 ```dockerfile
+ARG TOOLCHAIN_IMAGE
+ARG RUNTIME_IMAGE
 # Build stage
-FROM docker.io/library/node:24-alpine AS build
+FROM ${TOOLCHAIN_IMAGE} AS build
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 # Production stage
-FROM docker.io/library/nginx:alpine
+FROM ${RUNTIME_IMAGE}
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
@@ -267,9 +272,6 @@ on:
   pull_request:
     branches: [main]
 
-env:
-  NODE_VERSION: "24"
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -277,23 +279,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install Node.js and pnpm through mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: "npm"
+          version: 2026.12.6
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Run linter
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Run tests
-        run: npm run test:ci
+        run: pnpm run test:ci
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
   deploy:
     needs: test
@@ -303,17 +304,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install Node.js and pnpm through mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: "npm"
+          version: 2026.12.6
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
           VITE_APP_TITLE: "OSE Platform"
@@ -336,8 +336,7 @@ stages:
   - build
   - deploy
 
-variables:
-  NODE_VERSION: "24"
+# TOOLCHAIN_IMAGE is a CI variable containing the approved image digest.
 
 cache:
   paths:
@@ -345,11 +344,11 @@ cache:
 
 test:
   stage: test
-  image: docker.io/library/node:${NODE_VERSION}-alpine
+  image: $TOOLCHAIN_IMAGE
   script:
-    - npm ci
-    - npm run lint
-    - npm run test:ci
+    - pnpm install --frozen-lockfile
+    - pnpm run lint
+    - pnpm run test:ci
   artifacts:
     reports:
       coverage: coverage/
@@ -357,10 +356,10 @@ test:
 
 build:
   stage: build
-  image: docker.io/library/node:${NODE_VERSION}-alpine
+  image: $TOOLCHAIN_IMAGE
   script:
-    - npm ci
-    - npm run build
+    - pnpm install --frozen-lockfile
+    - pnpm run build
   artifacts:
     paths:
       - dist/
@@ -368,14 +367,14 @@ build:
 
 deploy-production:
   stage: deploy
-  image: docker.io/library/node:${NODE_VERSION}-alpine
+  image: $TOOLCHAIN_IMAGE
   script:
-    - npm ci
-    - npm run build
-    - npm run deploy
+    - pnpm install --frozen-lockfile
+    - pnpm run build
+    - pnpm run deploy
   environment:
     name: production
-    url: https://oseplatform.com
+    url: https://example.com
   only:
     - main
 ```
@@ -443,35 +442,35 @@ deploy-production:
 ```toml
 # netlify.toml
 [build]
-  command = "npm run build"
-  publish = "dist"
+command = "pnpm run build"
+publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "24"
+NODE_VERSION = "24"
 
 [[redirects]]
-  from = "/api/*"
-  to = "https://api.oseplatform.com/:splat"
-  status = 200
-  force = true
+from = "/api/*"
+to = "https://api.oseplatform.com/:splat"
+status = 200
+force = true
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+from = "/*"
+to = "/index.html"
+status = 200
 
 [[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+X-XSS-Protection = "1; mode=block"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
-  for = "/static/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+for = "/static/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
 ```
 
 ### AWS S3 + CloudFront
@@ -481,7 +480,7 @@ deploy-production:
 # deploy-aws.sh
 
 # Build application
-npm run build
+pnpm run build
 
 # Upload to S3
 aws s3 sync dist/ s3://organiclever-www \

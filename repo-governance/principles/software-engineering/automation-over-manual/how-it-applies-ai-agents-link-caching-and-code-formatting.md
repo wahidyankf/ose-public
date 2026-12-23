@@ -1,5 +1,5 @@
 ---
-description: AI agent validation, cached link verification, and Prettier formatting examples.
+description: AI agent validation, cached link verification, and oxfmt formatting examples.
 when_to_use: Use when implementing an AI validation agent, link cache, or code formatter.
 ---
 
@@ -62,14 +62,14 @@ Continues [How It Applies](./how-it-applies.md).
 
 **Context**: Consistent code style.
 
-**Automation**: Prettier via the `format-staged` registry gate
+**Automation**: oxfmt via the `format-staged` registry gate
 
 **Configuration** (`scripts/format-staged`, called by the `format-staged` gate):
 
 ```bash
 case "$path" in
   *.md | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.json | *.yml | *.yaml)
-    prettier_paths+=("$path")
+    oxfmt_paths+=("$path")
     ;;
 esac
 ```

@@ -9,70 +9,110 @@ const MOBILE_NAV = "#mobile-nav";
 const TAB_STOPS =
   "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex='-1'])";
 
-// inertSiblings are the page elements the open sheet made inert, so it can restore exactly those.
-let inertSiblings: Element[] = [];
+type InertElement = Readonly<Pick<Element, "hasAttribute" | "setAttribute" | "removeAttribute">>;
+type ShellDocument = Readonly<
+  Pick<Document, "querySelector" | "querySelectorAll" | "addEventListener" | "removeEventListener">
+> & {
+  readonly activeElement: unknown;
+  readonly body: Readonly<{ children: Readonly<Iterable<InertElement>> }>;
+};
+// The `inertSiblings` constant are the page elements the open sheet made inert, so it can restore exactly those.
+let inertSiblings: InertElement[] = [];
 
-// isRendered reports whether a control inside the panel is shown: no element from the control up to the panel is hidden,
+// The `isRendered` helper reports whether a control inside the panel is shown: no element from the control up to the panel is hidden,
 // and a control inside a closed disclosure is shown only when it is that disclosure's summary.
-function isRendered(control: HTMLElement, panel: HTMLElement): boolean {
+function isRendered(control: HTMLElement, panel: object): boolean {
   for (let node: Element | null = control; node !== null && node !== panel; node = node.parentElement) {
-    if (node.hasAttribute("hidden")) return false;
+    if (node.hasAttribute("hidden")) {
+      return false;
+    }
     if (node.tagName === "DETAILS" && !node.hasAttribute("open")) {
       const summary = node.querySelector(":scope > summary");
-      if (summary === null || !summary.contains(control)) return false;
+      if (summary === null || !summary.contains(control)) {
+        return false;
+      }
     }
   }
   return true;
 }
 
-/** tabStops lists the controls in the panel a reader can Tab to, in page order. */
-export function tabStops(panel: HTMLElement): HTMLElement[] {
-  return Array.from(panel.querySelectorAll<HTMLElement>(TAB_STOPS)).filter((control) => isRendered(control, panel));
+/**
+ * The `tabStops` helper lists the controls in the panel a reader can Tab to, in page order.
+ * @param {Readonly<Pick<HTMLElement, "querySelectorAll">>} panel - The sheet whose descendants are searched for tab stops.
+ * @returns {HTMLElement[]} Visible controls, excluding hidden elements and the contents of collapsed disclosures.
+ */
+export function tabStops(panel: Readonly<Pick<HTMLElement, "querySelectorAll">>): HTMLElement[] {
+  return [...panel.querySelectorAll<HTMLElement>(TAB_STOPS)].filter((control) => isRendered(control, panel));
 }
 
-// setPageInert makes the page's own top-level elements inert while the sheet is open, and gives them back when it closes.
+// The `setPageInert` helper makes the page's own top-level elements inert while the sheet is open, and gives them back when it closes.
 // An element the page already made inert stays as it is.
-function setPageInert(doc: Document, panel: HTMLElement, overlay: HTMLElement | null, on: boolean): void {
+function setPageInert(doc: ShellDocument, panel: object, overlay: object | null, on: boolean): void {
   if (!on) {
-    for (const element of inertSiblings) element.removeAttribute("inert");
+    for (const element of inertSiblings) {
+      element.removeAttribute("inert");
+    }
     inertSiblings = [];
     return;
   }
-  for (const child of Array.from(doc.body.children)) {
-    if (child === panel || child === overlay || child.hasAttribute("inert")) continue;
+  for (const child of doc.body.children) {
+    if (child === panel || child === overlay || child.hasAttribute("inert")) {
+      continue;
+    }
     child.setAttribute("inert", "");
     inertSiblings.push(child);
   }
 }
 
 /**
- * setMobileNav opens or closes the phone sheet and its overlay, and keeps the opener's aria-expanded in step. Opening the
+ * The `setMobileNav` helper opens or closes the phone sheet and its overlay, and keeps the opener's aria-expanded in step. Opening the
  * sheet makes the page behind it inert and moves focus to the first control in the sheet; closing gives the page back
  * its focus, and the caller returns focus to the opener.
+ * @param {ShellDocument} doc - The document containing the navigation sheet, overlay and opener.
+ * @param {boolean} open - Whether to expose the sheet and make its background inert.
  */
-export function setMobileNav(doc: Document, open: boolean): void {
+export function setMobileNav(doc: ShellDocument, open: boolean): void {
   const panel = doc.querySelector<HTMLElement>(MOBILE_NAV);
   const dim = doc.querySelector<HTMLElement>("[data-nav-overlay]");
   const opener = doc.querySelector<HTMLElement>("[data-nav-opener]");
   if (panel) {
-    if (open) panel.removeAttribute("hidden");
-    else panel.setAttribute("hidden", "");
+    if (open) {
+      panel.removeAttribute("hidden");
+    } else {
+      panel.setAttribute("hidden", "");
+    }
   }
   if (dim) {
-    if (open) dim.removeAttribute("hidden");
-    else dim.setAttribute("hidden", "");
+    if (open) {
+      dim.removeAttribute("hidden");
+    } else {
+      dim.setAttribute("hidden", "");
+    }
   }
-  if (opener) opener.setAttribute("aria-expanded", open ? "true" : "false");
+  if (opener) {
+    opener.setAttribute("aria-expanded", open ? "true" : "false");
+  }
   if (panel) {
     setPageInert(doc, panel, dim, open);
-    if (open) (tabStops(panel).at(0) ?? panel).focus();
+    if (open) {
+      (tabStops(panel).at(0) ?? panel).focus();
+    }
   }
 }
 
-/** holdSheetTab keeps Tab and Shift+Tab inside the open sheet: past its last control, or before its first, focus wraps. */
-function holdSheetTab(doc: Document, event: KeyboardEvent): void {
+/**
+ * The `holdSheetTab` helper keeps Tab and Shift+Tab inside the open sheet: past its last control, or before its first, focus wraps.
+ * @param {ShellDocument} doc - The document containing the sheet and its active element.
+ * @param {Readonly<Pick<KeyboardEvent, "key" | "preventDefault" | "shiftKey">>} event - The keyboard event used to detect Tab direction and prevent focus from escaping.
+ */
+function holdSheetTab(
+  doc: ShellDocument,
+  event: Readonly<Pick<KeyboardEvent, "key" | "preventDefault" | "shiftKey">>,
+): void {
   const panel = doc.querySelector<HTMLElement>(MOBILE_NAV);
-  if (!panel || event.key !== "Tab" || panel.hasAttribute("hidden")) return;
+  if (!panel || event.key !== "Tab" || panel.hasAttribute("hidden")) {
+    return;
+  }
   const stops = tabStops(panel);
   const first = stops.at(0);
   const last = stops.at(-1);
@@ -94,70 +134,106 @@ function holdSheetTab(doc: Document, event: KeyboardEvent): void {
   }
 }
 
-/** preserveLocaleSwitchHrefs points each locale switch at the same page in the other locale, keeping the query string. */
-export function preserveLocaleSwitchHrefs(doc: Document, location: Location): void {
+/**
+ * The `preserveLocaleSwitchHrefs` helper points each locale switch at the same page in the other locale, keeping the query string.
+ * @param {Readonly<Pick<Document, "querySelectorAll">>} doc - The document containing the locale switch links.
+ * @param {Readonly<Pick<Location, "pathname" | "search">>} location - The current pathname and query string used for the target addresses.
+ */
+export function preserveLocaleSwitchHrefs(
+  doc: Readonly<Pick<Document, "querySelectorAll">>,
+  location: Readonly<Pick<Location, "pathname" | "search">>,
+): void {
   const segments = (location.pathname || "/").split("/").filter(Boolean);
   const rest = segments.slice(1).join("/");
   for (const link of doc.querySelectorAll<HTMLAnchorElement>("[data-locale-switch]")) {
     const target = link.getAttribute("hreflang") ?? "";
-    if (target === "") continue;
-    link.setAttribute("href", "/" + target + (rest ? "/" + rest : "") + location.search);
+    if (target === "") {
+      continue;
+    }
+    link.setAttribute("href", `/${target}${rest ? `/${rest}` : ""}${location.search}`);
   }
 }
 
-/** setCopyrightYear writes the current year into each footer year slot. */
-export function setCopyrightYear(doc: Document, year: number): void {
+/**
+ * The `setCopyrightYear` helper writes the current year into each footer year slot.
+ * @param {Readonly<Pick<Document, "querySelectorAll">>} doc - The document containing footer year slots.
+ * @param {number} year - The year to display in those slots.
+ */
+export function setCopyrightYear(doc: Readonly<Pick<Document, "querySelectorAll">>, year: number): void {
   for (const slot of doc.querySelectorAll<HTMLElement>("[data-year]")) {
     slot.textContent = String(year);
   }
 }
 
 /**
- * setupLocaleMenu wires the language menu. The trigger opens it, and the current language takes focus; ArrowDown on the
+ * The `setupLocaleMenu` helper wires the language menu. The trigger opens it, and the current language takes focus; ArrowDown on the
  * trigger opens it too. Inside the menu, ArrowDown and ArrowUp move with wrap, Home and End jump, and Enter or Space
  * activates the focused language. Escape closes it and returns focus to the trigger; Tab closes it and lets the page order
  * continue after the trigger; a press outside it closes it. The menu is a floating layer, so its right edge follows the
  * trigger's. Returns the function that removes its document listeners.
+ * @param {ShellDocument} doc - The document receiving menu clicks and keyboard events.
+ * @returns {() => void} A teardown that removes the document listeners, or a no-op when controls are absent.
  */
-function setupLocaleMenu(doc: Document): () => void {
+function setupLocaleMenu(doc: ShellDocument): () => void {
   const trigger = doc.querySelector<HTMLElement>("[data-locale-trigger]");
   const menu = doc.querySelector<HTMLElement>("[data-locale-menu]");
-  if (!trigger || !menu) return () => {};
-  const items = (): HTMLElement[] => Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+  if (!trigger || !menu) {
+    return () => {
+      /* No listeners were attached because the locale controls are absent. */
+    };
+  }
+  const items = (): HTMLElement[] => [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')];
   const placeMenu = (): void => {
-    const wrapper = menu.offsetParent as HTMLElement | null;
-    if (!wrapper) return;
+    const wrapper = menu.offsetParent;
+    if (!wrapper) {
+      return;
+    }
     menu.style.right = "auto";
     menu.style.left = "0px";
     const left = Math.round(trigger.getBoundingClientRect().right - menu.offsetWidth);
-    menu.style.left = left - wrapper.getBoundingClientRect().left + "px";
+    menu.style.left = `${left - wrapper.getBoundingClientRect().left}px`;
   };
   const setOpen = (open: boolean): void => {
     menu.hidden = !open;
     trigger.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) placeMenu();
+    if (open) {
+      placeMenu();
+    }
   };
   const openAndFocus = (): void => {
     setOpen(true);
     (menu.querySelector<HTMLElement>("[data-locale-current]") ?? items().at(0) ?? trigger).focus();
   };
   trigger.addEventListener("click", () => {
-    if (menu.hidden) openAndFocus();
-    else setOpen(false);
+    if (menu.hidden === false) {
+      setOpen(false);
+    } else {
+      openAndFocus();
+    }
   });
-  trigger.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowDown") return;
+  trigger.addEventListener("keydown", (event: Readonly<Pick<KeyboardEvent, "key" | "preventDefault">>) => {
+    if (event.key !== "ArrowDown") {
+      return;
+    }
     event.preventDefault();
     openAndFocus();
   });
-  const onDocumentClick = (event: Event): void => {
-    if (menu.hidden) return;
-    const target = event.target as Node;
-    if (!menu.contains(target) && !trigger.contains(target)) setOpen(false);
+  const onDocumentClick = (event: { readonly target: unknown }): void => {
+    if (menu.hidden !== false) {
+      return;
+    }
+    const target = event.target instanceof Node ? event.target : null;
+    if (!menu.contains(target) && !trigger.contains(target)) {
+      setOpen(false);
+    }
   };
-  const onDocumentKeydown = (event: KeyboardEvent): void => {
+  const onDocumentKeydown = (
+    event: Readonly<Pick<KeyboardEvent, "defaultPrevented" | "key" | "preventDefault">>,
+  ): void => {
     // The trigger has already answered this key (ArrowDown opens the menu), so the document does not answer it again.
-    if (event.defaultPrevented || menu.hidden) return;
+    if (event.defaultPrevented || menu.hidden !== false) {
+      return;
+    }
     if (event.key === "Escape") {
       setOpen(false);
       trigger.focus();
@@ -165,37 +241,45 @@ function setupLocaleMenu(doc: Document): () => void {
     }
     const active = doc.activeElement;
     if (event.key === "Tab") {
-      if (active === trigger || menu.contains(active)) {
+      if (active === trigger || (active instanceof Node && menu.contains(active))) {
         setOpen(false);
         trigger.focus();
       }
       return;
     }
     const list = items();
-    const index = list.indexOf(active as HTMLElement);
-    if (index < 0) return;
+    const index = active instanceof HTMLElement ? list.indexOf(active) : -1;
+    if (index < 0) {
+      return;
+    }
     const last = list.length - 1;
     let target: number;
     switch (event.key) {
       case "Enter":
-      case " ":
+      case " ": {
         event.preventDefault();
         list[index]?.click();
         return;
-      case "ArrowDown":
+      }
+      case "ArrowDown": {
         target = index === last ? 0 : index + 1;
         break;
-      case "ArrowUp":
+      }
+      case "ArrowUp": {
         target = index === 0 ? last : index - 1;
         break;
-      case "Home":
+      }
+      case "Home": {
         target = 0;
         break;
-      case "End":
+      }
+      case "End": {
         target = last;
         break;
-      default:
+      }
+      default: {
         return;
+      }
     }
     event.preventDefault();
     list[target]?.focus();
@@ -208,19 +292,23 @@ function setupLocaleMenu(doc: Document): () => void {
   };
 }
 
-/** initShell wires the shell into the document and returns a function that removes the listeners it added. */
-export function initShell(doc: Document): () => void {
-  const onClick = (event: Event): void => {
+/**
+ * The `initShell` helper wires the shell into the document and returns a function that removes the listeners it added.
+ * @param {ShellDocument} doc - The document whose shell controls and locale links are initialized.
+ * @returns {() => void} A teardown for the document-level shell and locale-menu listeners.
+ */
+export function initShell(doc: ShellDocument): () => void {
+  const onClick = (event: Readonly<Pick<Event, "preventDefault">> & { readonly target: unknown }): void => {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest(".skip-link")) {
       // A bare href="#main" only scrolls. Focus moves to the article when the page has one (the sidebar tree sits before
       // it in the page), else to the main content; both carry tabindex="-1", so the next Tab continues from there.
-      const focusTarget = doc.getElementById("content") ?? doc.getElementById("main");
+      const focusTarget = doc.querySelector<HTMLElement>("#content") ?? doc.querySelector<HTMLElement>("#main");
       if (focusTarget) {
         event.preventDefault();
         focusTarget.focus();
         try {
-          window.history.replaceState(null, "", "#main");
+          globalThis.history.replaceState(null, "", "#main");
         } catch {
           // A blocked history leaves the hash as it was; focus has already moved.
         }
@@ -236,7 +324,7 @@ export function initShell(doc: Document): () => void {
       doc.querySelector<HTMLElement>("[data-nav-opener]")?.focus();
     }
   };
-  const onKeydown = (event: KeyboardEvent): void => {
+  const onKeydown = (event: Readonly<Pick<KeyboardEvent, "key" | "preventDefault" | "shiftKey">>): void => {
     if (event.key === "Escape") {
       const panel = doc.querySelector<HTMLElement>(MOBILE_NAV);
       if (panel && !panel.hasAttribute("hidden")) {
@@ -249,7 +337,7 @@ export function initShell(doc: Document): () => void {
   };
   doc.addEventListener("click", onClick);
   doc.addEventListener("keydown", onKeydown);
-  preserveLocaleSwitchHrefs(doc, window.location);
+  preserveLocaleSwitchHrefs(doc, globalThis.location);
   setCopyrightYear(doc, new Date().getFullYear());
   const disposeMenu = setupLocaleMenu(doc);
   return () => {
@@ -259,9 +347,15 @@ export function initShell(doc: Document): () => void {
   };
 }
 
-/** bootShell wires the shell on a page that renders it; any other document is left alone. */
-export function bootShell(doc: Document): (() => void) | null {
-  if (doc.querySelector('header[data-shell="header"]') === null) return null;
+/**
+ * The `bootShell` helper wires the shell on a page that renders it; any other document is left alone.
+ * @param {ShellDocument} doc - The document checked for the shell header.
+ * @returns {(() => void) | null} The shell teardown when initialized, or null for a document without shell markup.
+ */
+export function bootShell(doc: ShellDocument): (() => void) | null {
+  if (doc.querySelector('header[data-shell="header"]') === null) {
+    return null;
+  }
   return initShell(doc);
 }
 

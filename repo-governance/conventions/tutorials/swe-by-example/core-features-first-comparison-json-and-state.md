@@ -49,7 +49,7 @@ Builds on `useState` (Example 12) by adding global state capability.
 ### Example 58: Redux for Complex State (Advanced)
 
 When state logic becomes complex with many actions and async flows, Redux provides...
-Note: Requires `npm install redux react-redux`
+Note: Requires `pnpm add --save-exact redux@<approved-version> react-redux@<approved-version>`
 Compare Redux overhead vs Context API (Example 35) - Redux justified when >10 state slices.
 ```
 

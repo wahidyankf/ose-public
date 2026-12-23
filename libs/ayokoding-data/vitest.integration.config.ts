@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   test: {
@@ -9,7 +9,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@open-sharia-enterprise/ayokoding-data": path.resolve(__dirname, "src"),
+      "@open-sharia-enterprise/ayokoding-data": fileURLToPath(new URL("src", import.meta.url)),
+      "@ayokoding-test": fileURLToPath(new URL("tests/unit", import.meta.url)),
     },
   },
 });

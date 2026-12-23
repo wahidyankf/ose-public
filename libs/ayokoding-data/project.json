@@ -7,14 +7,14 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx tsc --noEmit",
+        "command": "pnpm exec tsc --noEmit",
         "cwd": "libs/ayokoding-data"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx oxlint --deny-warnings .",
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "libs/ayokoding-data"
       }
     },
@@ -23,7 +23,7 @@
       "options": {
         "commands": [
           {
-            "command": "npx vitest run --coverage --coverage.thresholds.lines=99",
+            "command": "pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
             "forwardAllArgs": false
           },
           {
@@ -42,7 +42,7 @@
     "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --config vitest.integration.config.ts",
+        "command": "pnpm exec vitest run --config vitest.integration.config.ts",
         "cwd": "libs/ayokoding-data"
       },
       "cache": true,
@@ -62,19 +62,19 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run ayokoding-data:typecheck",
+            "command": "pnpm exec nx run ayokoding-data:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-data:lint",
+            "command": "pnpm exec nx run ayokoding-data:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-data:test:unit",
+            "command": "pnpm exec nx run ayokoding-data:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run ayokoding-data:test:behaviour:coverage",
+            "command": "pnpm exec nx run ayokoding-data:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -84,7 +84,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/specs/libs/ayokoding-data/behaviours/**/*.feature",
         "{workspaceRoot}/libs/ayokoding-data/data/**/*.{json,md}",
         "{workspaceRoot}/libs/ayokoding-data/provenance.md",

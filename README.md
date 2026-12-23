@@ -25,7 +25,7 @@ the eight versions and releases on its own schedule; the name is navigation, not
 The [repository comparison](./docs/reference/related-repositories.md) says which repository answers
 which question.
 
-External contributions are currently closed while the project stabilizes its product and engineering
+External contributions are closed while the project stabilizes its product and engineering
 patterns.
 
 Choose the path that fits what you need:
@@ -85,9 +85,7 @@ supported.
 Before installing dependencies, have these tools available:
 
 - Git to clone the repository.
-- [Volta](https://volta.sh/) to install the Node.js and npm versions pinned in
-  [`package.json`](./package.json).
-- The .NET SDK used by the repository's F# projects.
+- mise 2026.12.6 to install Node.js and pnpm from [`.mise.toml`](./.mise.toml).
 - Rust (`rustfmt`) only when you edit Rust course content; no workspace project is written in Rust.
 - Rootless Podman and `jq` only for container-based or broader local-tooling work. Neither is needed for
   the first `organiclever-www` website run.
@@ -100,21 +98,23 @@ macOS or Ubuntu installation commands and recovery steps for a missing tool.
 ```bash
 git clone https://github.com/wahidyankf/ose-public.git
 cd ose-public
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+mise trust
+mise install node pnpm
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
-`./hippo` verifies the pinned upstream release before `npm install` installs dependencies, Git
+`./hippo` verifies the pinned upstream release before `pnpm install --frozen-lockfile` installs dependencies, Git
 hooks, tooling, and [agent adapters](./docs/how-to/setup-development-environment.md#coding-agent-adapters-and-local-files). Follow the onboarding tutorial's focused check; install optional
-tools only when your chosen work needs them. `npm run doctor` is a read-only check of every
+tools only when your chosen work needs them. `pnpm run doctor` is a read-only check of every
 declared toolchain and accepts no arguments. Only when it reports a missing or drifted toolchain,
 provision the declared toolchains under a transactional reservation, then check again:
 
 ```bash
 ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply
-npm run doctor
+pnpm run doctor
 ```
 
-When the focused check is green, run the public website. If Cargo, Volta, or another tool it names
+When the focused check is green, run the public website. If mise or another tool it names
 is still missing, see the
 [setup guide](./docs/how-to/setup-development-environment.md) rather than bypassing the check.
 
@@ -123,13 +123,13 @@ is still missing, see the
 List the projects that Nx can run:
 
 ```bash
-npm run nx:show -- projects
+pnpm run nx:show projects
 ```
 
 The list it prints includes `organiclever-www`, a public website. Start that one:
 
 ```bash
-./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
+./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www
 ```
 
 Open <http://localhost:3200> when the development server reports that it is ready.
@@ -137,7 +137,7 @@ Open <http://localhost:3200> when the development server reports that it is read
 Already using port 3200? Point the site somewhere else instead of guessing which process to stop:
 
 ```bash
-ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- npm exec nx -- dev organiclever-www
+ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev organiclever-www
 ```
 
 Then open <http://localhost:4000> instead.

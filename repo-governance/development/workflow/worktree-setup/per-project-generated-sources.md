@@ -16,7 +16,7 @@ only once that project's `codegen` target runs:
 
 ```bash
 # Run once per project whose generated sources are absent, e.g. ayokoding-web
-rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run <project>:codegen
+rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run <project>:codegen
 ```
 
 The rule: run a project's `codegen` target once in a freshly provisioned worktree before running
@@ -51,6 +51,6 @@ without regenerating it first.
 
 ## Related Documents
 
-- [Per-Project Dependency Restoration](./per-project-dependency-restoration.md) — the F#/.NET sibling gap.
+- [Per-Project Dependency Restoration](./per-project-dependency-restoration.md) — the sibling gap for ecosystems that need an explicit install step.
 - [Codegen Dependency Chain](../../infra/nx-targets/codegen-dependency-chain.md) — the `dependsOn` wiring that makes Nx invocations immune.
 - [OpenAPI Contract-First](../../pattern/openapi-contract-first.md) — the pattern that owns codegen.

@@ -28,8 +28,8 @@ git push
 # ... edit files ...
 
 # Test locally FIRST
-npm test
-npm run lint
+pnpm test
+pnpm run lint
 
 # All green - commit
 git commit -m "feat: add feature"

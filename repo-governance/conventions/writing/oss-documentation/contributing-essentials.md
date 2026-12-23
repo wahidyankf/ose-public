@@ -20,7 +20,7 @@ All CONTRIBUTING.md files must include:
    - Improves navigation
 
 3. **Development Environment Setup**
-   - Prerequisites (Node.js, Volta, etc.)
+   - Prerequisites (Node.js, mise, etc.)
    - Installation steps
    - Running locally
    - Common troubleshooting

@@ -67,7 +67,7 @@ tools: Read, Glob, Grep
 
 **Practice**: [Code Quality Convention](../development/quality/code.md)
 
-- Automated formatting via Prettier
+- Automated formatting via oxfmt
 - Automated validation via git hooks
 - Automated commit message screening for public-safety shapes
 

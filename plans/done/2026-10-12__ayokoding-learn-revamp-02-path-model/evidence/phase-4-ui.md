@@ -61,7 +61,7 @@ direct runs are the documented fallback. NEVER loosened/skipped/deleted a test.
   → "A focused core for your goal, then optional depth". Rerun: 25 passed (3 files).
 - REFACTOR: `git grep -n FIRST_PHASE_PREVIEW_COUNT -- apps/ayokoding-www` → nothing (exit 1);
   `git diff --stat origin/main -- .../category-landing.tsx .../ramp-milestone-strip.tsx
-.../path-card.tsx content/en/learn/paths/skills` → empty. `tsc` clean (one stale
+  .../path-card.tsx content/en/learn/paths/skills` → empty. `tsc` clean (one stale
   `SyllabusPreview` usage in `path-position-numbers.steps.tsx` updated). Production wiring done
   here too: `page.tsx` passes `outlineCourseIds` + content-map-resolved `assumedCourseTitles`;
   `SidebarHost`/`MobileNav` pass `outlineCourseIds` to `PathRail`.

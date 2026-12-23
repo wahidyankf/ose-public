@@ -24,8 +24,8 @@ Thank you for considering contributing to Open Sharia Enterprise! We appreciate 
 
 ## Prerequisites
 
-- Node.js 24.13.1 (managed by Volta)
-- npm 11.10.1 (managed by Volta)
+- Node.js 24.24.0 (managed by mise)
+- pnpm 12.29.0 (managed by mise)
 
 ## Installation
 
@@ -37,12 +37,12 @@ Thank you for considering contributing to Open Sharia Enterprise! We appreciate 
 
 2. Install dependencies:
    \```bash
-   npm install
+   pnpm install --frozen-lockfile
    \```
 
 3. Run tests to verify setup:
    \```bash
-   npm test
+   pnpm test
    \```
 
 ## Making Changes
@@ -50,8 +50,8 @@ Thank you for considering contributing to Open Sharia Enterprise! We appreciate 
 1. Create a branch (or work on main for small changes - see [Trunk Based Development](../../development/workflow/trunk-based-development.md))
 2. Make your changes
 3. Add tests for new functionality
-4. Ensure all tests pass: `npm test`
-5. Format code: `npm run format` (runs automatically on commit)
+4. Ensure all tests pass: `pnpm test`
+5. Format code: `pnpm run format` (runs automatically on commit)
 
 ## Submitting a Pull Request
 
@@ -67,7 +67,7 @@ Thank you for considering contributing to Open Sharia Enterprise! We appreciate 
 ## Code Conventions
 
 - **Commit Messages:** Follow [Conventional Commits](../../development/workflow/commit-messages.md)
-- **Code Style:** Enforced by Prettier (runs on commit)
+- **Code Style:** Enforced by oxfmt (runs on commit)
 - **TypeScript:** Use strict mode, no `any` types without justification
 - **Tests:** Required for all new features and bug fixes
 

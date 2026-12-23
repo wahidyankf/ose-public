@@ -25,6 +25,8 @@ created: 2026-03-09
 
 # F Sharp
 
+> **Not enforced in this repository.** No F# project is tracked here, and no gate runs Fantomas or FSharpLint. The rules below describe the standard for F# code in a repository that enforces them.
+
 **This is THE authoritative reference** for F# coding standards in OSE Platform.
 
 All F# code written for the OSE Platform MUST comply with the standards documented here. These standards are mandatory, not optional. Non-compliance blocks code review and merge approval.
@@ -296,7 +298,7 @@ graph LR
 - MUST use `dotnet build`, `dotnet test`, `dotnet publish` as primary build commands
 - SHOULD use FAKE build scripts for complex multi-step pipelines
 - MUST integrate Nx project targets for monorepo cross-project dependency tracking
-- SHOULD use pre-commit hooks for Fantomas formatting (this repository's `format-staged` registry gate)
+- SHOULD use pre-commit hooks for Fantomas formatting (this repository's `format-staged` gate does not format F#)
 
 **See**: [Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md), [Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
 

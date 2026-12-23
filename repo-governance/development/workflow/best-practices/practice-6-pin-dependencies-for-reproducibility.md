@@ -1,24 +1,21 @@
 ---
-description: Lock versions using package-lock.json and Volta.
+description: Use the exact runtime and dependency pins and commit pnpm-lock.yaml.
 when_to_use: Use when adding a dependency or configuring runtime/tool version pinning.
 ---
 
 # Practice 6: Pin Dependencies for Reproducibility
 
-**Principle**: Lock versions using package-lock.json and Volta.
+**Principle**: Use the exact runtime and dependency pins and commit pnpm-lock.yaml.
 
 **Good Example:**
 
 ```json
 // package.json
 {
-  "volta": {
-    "node": "24.13.1",
-    "npm": "11.10.1"
-  }
+  "packageManager": "pnpm@12.29.0"
 }
 
-// Committed: package-lock.json (exact versions)
+// Committed: pnpm-lock.yaml (exact versions)
 ```
 
 **Bad Example:**
@@ -32,7 +29,7 @@ when_to_use: Use when adding a dependency or configuring runtime/tool version pi
 }
 
 // .gitignore
-package-lock.json  # NOT COMMITTED - WRONG!
+pnpm-lock.yaml  # NOT COMMITTED - WRONG!
 ```
 
 **Rationale:**

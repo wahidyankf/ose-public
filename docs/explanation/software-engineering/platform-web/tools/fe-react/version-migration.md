@@ -27,7 +27,7 @@ principles:
 
 ## Overview
 
-React version migrations require understanding breaking changes and new features. This guide covers upgrading from React 16 to 19 and migrating class components to functional components.
+React version migrations require understanding breaking changes and new features. This guide covers upgrading from React 16 to 19 and migrating class components to functional components. The version-specific examples describe historical migrations. Select exact compatible and approved releases before running dependency or codemod commands.
 
 **Target Audience**: Developers maintaining React applications and planning version upgrades.
 
@@ -840,7 +840,7 @@ const MurabahaContractList: React.FC = () => {
 3. **Set up testing infrastructure**:
 
    ```bash
-   npm install --save-dev @testing-library/react@latest
+   pnpm add -D -E '@testing-library/react@<approved-version>'
    ```
 
 **Phase 2: Root API Update (1 day)**
@@ -951,7 +951,7 @@ export const ZakatCalculatorWrapper: React.FC<{ userId: string }> = (props) => {
 
 ```bash
 # Install react-codemod
-npx react-codemod
+pnpm dlx 'react-codemod@<approved-version>'
 
 # Available transforms:
 # - class-to-function: Convert class components to functional
@@ -960,7 +960,7 @@ npx react-codemod
 # - rename-unsafe-lifecycles: Rename deprecated lifecycle methods
 
 # Example: Convert class to functional component
-npx react-codemod class-to-function src/components/ZakatCalculator.tsx
+pnpm dlx 'react-codemod@<approved-version>' class-to-function src/components/ZakatCalculator.tsx
 ```
 
 ### Custom Codemods with jscodeshift
@@ -989,7 +989,7 @@ export default function transformer(file: FileInfo, api: API) {
 }
 
 // Run codemod
-// npx jscodeshift -t codemod-class-to-hooks.ts src/
+// pnpm exec jscodeshift -t codemod-class-to-hooks.ts src/
 ```
 
 ## Common Pitfalls

@@ -4,6 +4,10 @@
     "outDir": "../../dist/out-tsc",
     "declaration": true,
     "resolveJsonModule": true,
+    "paths": {
+      "@open-sharia-enterprise/ayokoding-data/*": ["./src/*"],
+      "@ayokoding-test/*": ["./tests/unit/*"]
+    },
     "lib": ["ES2023"],
     "types": ["node"]
   },

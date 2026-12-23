@@ -86,9 +86,9 @@ agent whose definition links a renamed path.
    `rhino gate run --surface=pre-push` in both repositories. Baseline: it fails on `role-suffix` in
    both.
 9. **Observable fact** — deleting one `.opencode/agents/*.md` file makes `rhino harness bindings
-validate` (already declared as `harness-bindings` in `repo-config.yml`) exit non-zero in both
+   validate` (already declared as `harness-bindings` in `repo-config.yml`) exit non-zero in both
    repositories, confirming mirror-drift coverage survives the withdrawal of `harness naming
-validate` without a new gate. Baseline: true today — `harness-bindings` already exercises this
+   validate` without a new gate. Baseline: true today — `harness-bindings` already exercises this
    check, independent of `harness naming validate`.
 10. **Observable fact** — `grep -F 'plans/' repo-governance/conventions/structure/governance-word-budget.md`
     returns at least one match, and a 1200-word plan README produces no word-budget finding.

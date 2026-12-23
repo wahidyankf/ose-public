@@ -1167,7 +1167,7 @@ not "push directly."
       — **Date**: 2026-08-10 · **Status**: Done · **Files Changed**: none (filesystem-only op, no
       repo file touched) · Notes: the local clone was clean (`git status --porcelain` empty) and had
       no linked worktree at decision time; maintainer confirmed out-of-band, `rm -rf
-~/ose-projects/beaver-nest` executed and verified via `ls | grep beaver-nest` (exit 1).
+  ~/ose-projects/beaver-nest` executed and verified via `ls | grep beaver-nest` (exit 1).
 
 ### Phase 10 Gate
 

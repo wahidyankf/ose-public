@@ -11,7 +11,7 @@ scoped to affected projects are an explicit exception and must be justified.
 
 | Check                   | Gate / Command                                                        | Why whole-repo                                                                                      |
 | ----------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Markdown linting        | Gate `markdownlint` (`npm run lint:md` runs the same scan)            | One shared lint configuration governs every file, so a rule change can newly fail an untouched file |
+| Markdown linting        | Gate `markdownlint` (`pnpm run lint:md` runs the same scan)           | One shared lint configuration governs every file, so a rule change can newly fail an untouched file |
 | Mermaid validation      | Gate `md-mermaid-repository` (`./rhino md mermaid validate`)          | A diagram that drifts outside the palette in an untouched file still fails                          |
 | Link validation         | Gate `md-internal-link` (`./rhino md internal-link validate`)         | Adding, deleting, or renaming any `.md` file can break links in untouched files                     |
 | README indexes          | Gate `md-readme-index` (`./rhino md readme-index validate`)           | Adding or removing a directory changes an index file the change never touches                       |

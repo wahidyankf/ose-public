@@ -1,37 +1,30 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import type { CSSProperties, ComponentProps, JSX } from "react";
+import type { VariantProps } from "class-variance-authority";
 
-import { type HueName } from "../hue-picker/hue-picker";
-import { cn } from "../../utils/cn";
+import type { HueName } from "#ui/components/hue-picker/hues";
+import { cn } from "#ui/utils/cn";
+import { badgeVariants } from "./badge-variants";
 
-const badgeVariants = cva("inline-flex items-center font-bold uppercase tracking-wide rounded-full", {
-  variants: {
-    variant: {
-      default: "bg-[var(--hue-color)] text-white",
-      outline: "border border-[var(--hue-border)] bg-[var(--hue-wash)] text-[var(--hue-ink)]",
-      secondary: "bg-secondary text-secondary-foreground",
-      destructive: "bg-destructive text-white",
-    },
-    size: {
-      sm: "text-[11px] px-2 py-0.5 gap-1",
-      md: "text-[13px] px-2.5 py-1 gap-1.5",
-    },
-  },
-  defaultVariants: { variant: "default", size: "sm" },
-});
+type BadgeProps = ComponentProps<"span"> &
+  Readonly<VariantProps<typeof badgeVariants>> & {
+    readonly hue?: HueName;
+  };
 
-interface BadgeProps extends React.ComponentProps<"span">, VariantProps<typeof badgeVariants> {
-  hue?: HueName;
+interface BadgeHueStyle extends CSSProperties {
+  readonly "--hue-color"?: string;
+  readonly "--hue-border"?: string;
+  readonly "--hue-wash"?: string;
+  readonly "--hue-ink"?: string;
 }
 
-function Badge({ hue, variant, size, className, style, ...props }: BadgeProps) {
-  const hueStyle = hue
-    ? ({
+function Badge({ hue, variant, size, className, style, ...props }: BadgeProps): JSX.Element {
+  const hueStyle: BadgeHueStyle = hue
+    ? {
         "--hue-color": `var(--hue-${hue})`,
         "--hue-border": `var(--hue-${hue})`,
         "--hue-wash": `var(--hue-${hue}-wash)`,
         "--hue-ink": `var(--hue-${hue}-ink)`,
-      } as React.CSSProperties)
+      }
     : {};
 
   return (
@@ -44,5 +37,5 @@ function Badge({ hue, variant, size, className, style, ...props }: BadgeProps) {
   );
 }
 
-export { Badge, badgeVariants };
+export { Badge };
 export type { BadgeProps };

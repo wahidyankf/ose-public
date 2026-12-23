@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { CopyButton } from "./copy-button";
 
@@ -8,7 +8,10 @@ import { CopyButton } from "./copy-button";
  */
 const NO_REVERT_MS = 3_600_000;
 
-/** Clicks the rendered button so the story renders in its copied (success) state. */
+/**
+ * Clicks the rendered button so the story renders in its copied (success) state.
+ * @param {HTMLElement} canvasElement - The story canvas containing the rendered copy button.
+ */
 async function clickToCopy(canvasElement: HTMLElement): Promise<void> {
   const button = canvasElement.querySelector("button");
   button?.click();

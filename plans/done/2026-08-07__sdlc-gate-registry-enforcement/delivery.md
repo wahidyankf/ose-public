@@ -329,7 +329,7 @@ Markdown, or baseline command. A failure blocks push, review, merge readiness, a
       produces no output and `git merge-base --is-ancestor origin/main HEAD` succeeds; this permits
       only the plan-owned committed execution evidence to be ahead of trunk. In the other three,
       `git status --porcelain` produces no output and `git rev-list --left-right --count
-HEAD...origin/main` reports `0 0` — acceptance: every checkout is clean outside plan-owned
+  HEAD...origin/main` reports `0 0` — acceptance: every checkout is clean outside plan-owned
       evidence and based on current trunk. If another path is dirty, the uncommitted work belongs to
       another actor: leave it untouched and record it here rather than staging it.
   - Date: 2026-08-04
@@ -416,9 +416,9 @@ unchanged; no repository-settings change is expected.
 - [x] [AI] **P0-DOTNET-FANTOMAS-REPAIR** (`blocks: P1`) — diagnose and repair the public worktree's
       Fantomas runtime discovery, then rerun the affected F# lint targets and the all-project quick
       gate — acceptance: `dotnet tool restore && dotnet tool run fantomas --check
-libs/fsharp-crane-core/src`, `dotnet tool restore && dotnet tool run fantomas --check
-apps/ose-be/src`, `dotnet tool restore && dotnet tool run fantomas --check
-apps/organiclever-be/src`, and
+  libs/fsharp-crane-core/src`, `dotnet tool restore && dotnet tool run fantomas --check
+  apps/ose-be/src`, `dotnet tool restore && dotnet tool run fantomas --check
+  apps/organiclever-be/src`, and
       `npx nx run-many --all -t test:quick` each exit 0 without suppressing a linter failure.
   - Date: 2026-08-04
   - Status: complete
@@ -4116,7 +4116,7 @@ with those nodes; it does not close the all-four target by itself.
 - [x] [AI] **P3-CONFIG-COPY** — append only the reconciled authored `gates:` section from
       `repo-config-ose-primer.yml` to the current primer registry, preserving its verified current
       prefix and excluding the artifact's audit banner — acceptance: `cargo run --release --quiet
---manifest-path apps/rhino-cli/Cargo.toml -- repo-config validate` exits 0. The documented Nx
+  --manifest-path apps/rhino-cli/Cargo.toml -- repo-config validate` exits 0. The documented Nx
       `repo-config-validation` target does not exist; full `gate validate` remains deferred to
       `P3-READY` after every dependent package, hook, and workflow surface is installed. The copied
       CLI requires `--surface` for any `gate list` assertion.
@@ -4488,7 +4488,7 @@ all-four closure still depends on Phase 5.
   - Execution note: Audited the prepared schema body: it preserves private configuration, corrects stale harness metadata, declares Doctor plus a 40-entry registry including private-only IaC lint entries and only applicable formatter families. The pre-install Terraform selector inverse returns false. CLI source confirms positive validators load only installed `repo-config.yml`, so their evidence is correctly moved to `P4-CONFIG-COPY`.
 - [ ] [AI] Migrate the inline IaC formatting out of `.husky/pre-commit`. This repo currently formats
       `.tf` files by invoking the HashiCorp `terraform` binary (`terraform fmt -check -recursive
-infra/on-premise/terraform/`) through a hand-written hook block rather than `lint-staged`, so
+  infra/on-premise/terraform/`) through a hand-written hook block rather than `lint-staged`, so
       `gate emit` reading the per-file registry would not reproduce it and the completeness claim
       would be false here on day one. This step deliberately standardizes on `tofu fmt` instead,
       matching `ose-public`'s existing choice. `[Web-cited]` OpenTofu's official
@@ -5534,7 +5534,7 @@ cancelled — see the 2026-08-07 Scope Amendment).
   Acceptance: validation is non-zero and the log names the scratch gate or missing CI composition.
   - Date: 2026-08-07 — Status: complete. `gate validate` exited non-zero with
     `Gate Composition Rule violation: gate "p6-composition-inverse" declares a local hook surface but
-is missing ci`, confirming the composition rule fires correctly.
+    is missing ci`, confirming the composition rule fires correctly.
 
 - [x] [AI] **P6-COMPOSITION-CLEANUP** (`blockedBy: P6-COMPOSITION-ASSERT`; `blocks: P6-BYTE-IDENTITY`) —
       restore only the scratch target and revalidate the clean state — commands:
@@ -5647,7 +5647,7 @@ is missing ci`, confirming the composition rule fires correctly.
 
   Acceptance: the file is clean and validation exits 0.
   - Date: 2026-08-07 — Status: complete. `LICENSE` restored, scratch log removed, `parity manifest
-validate` reports `apps/rhino-cli/parity-manifest.sha256 is current` (exit 0).
+    validate` reports `apps/rhino-cli/parity-manifest.sha256 is current` (exit 0).
 
 - [x] [AI] **P6-AUDIT-DISPATCH** (`blockedBy: P6-PARITY-CLEANUP`; `blocks: P6-AUDIT-ASSERT`) — dispatch
       the exact converged workflow in the two enforced repositories — commands:
@@ -5882,7 +5882,7 @@ validate` reports `apps/rhino-cli/parity-manifest.sha256 is current` (exit 0).
       and `plans/in-progress/README.md` no longer lists it.
   - Date: 2026-08-07 — Status: complete. `git mv` ran with `ARCHIVE_DATE=2026-08-07`; folder now
     at `plans/done/2026-08-07__sdlc-gate-registry-enforcement/`; verified `grep -c
-"sdlc-gate-registry-enforcement" plans/in-progress/README.md` returns `0`.
+    "sdlc-gate-registry-enforcement" plans/in-progress/README.md` returns `0`.
 - [x] [AI] Update `plans/done/README.md` and `plans/in-progress/README.md` in `ose-public` —
       acceptance: `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- md links validate --exclude plans/done`
       exits 0.
@@ -5904,7 +5904,7 @@ validate` reports `apps/rhino-cli/parity-manifest.sha256 is current` (exit 0).
     from `plans/ideas/README.md`'s Q1 list; repointed its two remaining inbound links
     (`cross-repo-port-registry.md`, `private-sibling-opencode-ci-monitor-orphan.md`) to the archived
     plan that fulfilled it. `test -f ...` exits non-zero (confirmed); `md links validate --exclude
-plans/done` exits 0.
+    plans/done` exits 0.
 
 ### Phase 6 Execution-Ready Gate
 
@@ -5930,7 +5930,7 @@ checkbox remains the separately authorized integration action after its precedin
   - Date: 2026-08-07 — Status: complete. Actual scope was wider than the literal command (also
     `docs/`, `apps/rhino-cli/` propagated fixes + regenerated manifest, `.github/workflows/`,
     `specs/`) — staged explicitly by path (85 files total), not via the literal two-directory `git
-add`. Commit `48a8e97d6`. Pre-commit hooks (lint-staged, harness-bindings-generate/sync,
+    add`. Commit `48a8e97d6`. Pre-commit hooks (lint-staged, harness-bindings-generate/sync,
     commitlint, license/vendor audits) all passed; `harness-bindings validate`: 208/208 checks
     passed.
 - [x] [AI] Push Phase 6 — command: `git push -u origin sdlc-gate-registry-enforcement-knowledge` — acceptance: exits 0 and matches the declared branch.
@@ -6000,7 +6000,7 @@ is not applicable. The authoritative plan is archived in `ose-public` inside PR 
   - Status: complete — clean worktree, removed without `--force`.
 - [ ] [AI] **CLEAN-PUBLIC-6** (`blockedBy: HUMAN-CLEANUP-CONFIRM`) — command: `git -C ~/ose-projects/ose-public worktree remove worktrees/sdlc-gate-registry-enforcement-knowledge` — acceptance: exits 0; unrelated worktrees remain.
   - Not yet applicable: this worktree is created later, in §6.1 (`P6: create Phase 6 ose-public
-knowledge worktree`), which has not run yet — nothing exists to remove.
+    knowledge worktree`), which has not run yet — nothing exists to remove.
 - [x] [AI] **CLEAN-PRIMER** (`blockedBy: HUMAN-CLEANUP-CONFIRM`) — command: `git -C ~/ose-projects/ose-primer worktree remove worktrees/sdlc-gate-registry-enforcement` — acceptance: exits 0; unrelated worktrees remain (Phase 3 already merged; this removes the now-idle delivery worktree).
   - Date: 2026-08-07
   - Status: complete — before removal, found a real tested F# invariant-culture decimal-locale fix
@@ -6020,7 +6020,7 @@ knowledge worktree`), which has not run yet — nothing exists to remove.
   - Status: complete — clean worktree, removed without `--force`.
 - [ ] [AI] **CLEAN-PRIVATE-VERIFY** (`blockedBy: HUMAN-CLEANUP-CONFIRM`) — command: `git -C ~/ose-projects/<sibling> worktree remove worktrees/gate-final-verification` — acceptance: exits 0; unrelated worktrees remain.
   - Not yet applicable: this worktree is created later, in §6.1 (`P6: attach detached
-final-verification worktree to the private sibling`), which has not run yet — nothing exists to remove.
+    final-verification worktree to the private sibling`), which has not run yet — nothing exists to remove.
 - [x] [AI] **CLEAN-BEAVER-ABANDON** (`blockedBy: HUMAN-CLEANUP-CONFIRM`) — discard the cancelled
       Phase 5 attempt (real local commits `ce9aeb58a`/`ed4543aa`, never pushed) and remove its
       worktree and local branch — commands: `git -C ~/ose-projects/beaver-nest worktree remove --force worktrees/sdlc-gate-registry-enforcement` and `git -C ~/ose-projects/beaver-nest branch -D sdlc-gate-registry-enforcement` — acceptance: both exit 0; nothing from Phase 5 is pushed.

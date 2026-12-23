@@ -1,17 +1,27 @@
-import path from "path";
+import path from "node:path";
 import { loadFeature, describeFeature } from "@amiceli/vitest-cucumber";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { expect } from "vitest";
 
-import { InfoTip } from "../../../../src/components/info-tip/info-tip";
+import { InfoTip } from "#ui/components/info-tip";
 
 const feature = await loadFeature(
-  path.resolve(__dirname, "../../../../../../specs/libs/web-ui/behaviours/info-tip/info-tip.feature"),
+  path.resolve(import.meta.dirname, "../../../../../../specs/libs/web-ui/behaviours/info-tip/info-tip.feature"),
 );
 
-describeFeature(feature, ({ Scenario }) => {
+type FeatureContext = Parameters<Parameters<typeof describeFeature>[1]>[0];
+type FeatureView = Readonly<{
+  Scenario: (
+    description: string,
+    callback: Parameters<FeatureContext["Scenario"]>[1],
+  ) => ReturnType<FeatureContext["Scenario"]>;
+}>;
+type ScenarioContext = Parameters<Parameters<FeatureContext["Scenario"]>[1]>[0];
+type StepView = Readonly<Pick<ScenarioContext, "Given" | "When" | "Then" | "And" | "But">>;
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/web-ui/behaviours/info-tip/info-tip.feature: Trigger button renders
-  Scenario("Trigger button renders", ({ When, Then }) => {
+  Scenario("Trigger button renders", ({ When, Then }: StepView) => {
     let trigger: HTMLElement;
 
     When('I render an InfoTip with title "Volume" and text "Adjust the volume"', () => {
@@ -26,7 +36,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/info-tip/info-tip.feature: Click trigger opens Sheet
-  Scenario("Click trigger opens Sheet", ({ Given, When, Then }) => {
+  Scenario("Click trigger opens Sheet", ({ Given, When, Then }: StepView) => {
     let sheetDescription: HTMLElement;
 
     Given('I render an InfoTip with title "Volume" and text "Adjust the volume"', () => {
@@ -48,7 +58,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   // @scenario specs/libs/web-ui/behaviours/info-tip/info-tip.feature: Sheet close button closes Sheet
-  Scenario("Sheet close button closes Sheet", ({ Given, When, Then, And }) => {
+  Scenario("Sheet close button closes Sheet", ({ Given, When, Then, And }: StepView) => {
     let sheetClosed = false;
 
     Given('I render an InfoTip with title "Volume" and text "Adjust the volume"', () => {
@@ -68,7 +78,7 @@ describeFeature(feature, ({ Scenario }) => {
       cleanup();
       render(<InfoTip title="Volume" text="Adjust the volume" />);
       fireEvent.click(screen.getByRole("button", { name: "Volume" }));
-      fireEvent.click(screen.getByRole("button", { name: /got it/i }));
+      fireEvent.click(screen.getByRole("button", { name: /got it/iu }));
       sheetClosed = screen.queryByText("Adjust the volume") === null;
     });
 

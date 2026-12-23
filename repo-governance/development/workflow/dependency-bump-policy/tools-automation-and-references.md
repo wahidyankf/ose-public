@@ -8,7 +8,7 @@ when_to_use: Use when looking up which tool enforces a specific part of this pol
 ## Tools and Automation
 
 - **rules-checker** — validates that any plan introducing dependency bumps includes a Security Clearance Status section and applies the three-path decision tree
-- `npm audit --audit-level=moderate` — mandatory post-update security scan for npm packages
+- `pnpm audit --audit-level=low` — mandatory post-update security scan for registry packages
 - `govulncheck ./...` — mandatory post-update security scan for Go modules
 - `grep -E '"\^|"~'` — pin verification after any `package.json` edit
 - Renovate / Dependabot — if configured, surface bump PRs but require human application of the three-path classification before merge
@@ -39,7 +39,7 @@ when_to_use: Use when looking up which tool enforces a specific part of this pol
 - [GitHub Security Advisories](https://github.com/advisories) — GitHub advisory database
 - [Snyk DB](https://security.snyk.io) — Snyk vulnerability database
 - [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck) — Go vulnerability scanner
-- [npm audit](https://docs.npmjs.com/cli/v10/commands/npm-audit) — npm vulnerability scanner
+- [pnpm audit](https://pnpm.io/cli/audit) — npm vulnerability scanner
 - [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities) — Authoritative list of CVEs with confirmed active exploitation; JSON feed updated daily
 - [CISA KEV JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) — Machine-readable daily feed; use for automated cross-referencing
 - [FIRST.org EPSS](https://www.first.org/epss) — Exploit Prediction Scoring System; ML-predicted exploitation probability within 30 days

@@ -24,7 +24,7 @@ Case commands and separate full gates follow
       excerpt: "unstable_cache allows caching results of expensive operations").
       Verify the named caching cases with the focused runner command; phase/pre-PR full regression
       proof runs
-      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- npm exec nx -- run organiclever-www:test:quick`
+      `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run organiclever-www:test:quick`
       — all tests pass.
 ```
 

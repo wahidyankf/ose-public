@@ -83,7 +83,7 @@ concrete examples that recur throughout this topic:
 - A **BLUF** is verifiable: the decision and the ask appear in the literal first sentence -- read it,
   check.
 - An **ADR's status field** is verifiable: does the record say `Proposed`, `Accepted`, or `Superseded
-by ADR-000X`, and if superseded, does the newer record link back? Read the field, follow the link.
+  by ADR-000X`, and if superseded, does the newer record link back? Read the field, follow the link.
 - An **RFC's Open Questions section** is verifiable: is every item there phrased as genuinely
   undecided, with nothing that is actually a decision misfiled as a question? Read the section,
   check each line.

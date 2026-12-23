@@ -6,14 +6,14 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx tsc --noEmit",
+        "command": "pnpm exec tsc --noEmit",
         "cwd": "libs/web-ui-token"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx oxlint --deny-warnings .",
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "libs/web-ui-token"
       }
     },
@@ -22,7 +22,7 @@
       "options": {
         "commands": [
           {
-            "command": "npx vitest run --coverage --coverage.thresholds.lines=99",
+            "command": "pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
             "forwardAllArgs": false
           },
           {
@@ -41,7 +41,7 @@
     "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --config vitest.integration.config.ts",
+        "command": "pnpm exec vitest run --config vitest.integration.config.ts",
         "cwd": "libs/web-ui-token"
       },
       "cache": true,
@@ -52,19 +52,19 @@
       "options": {
         "commands": [
           {
-            "command": "npm exec -- nx run web-ui-token:typecheck",
+            "command": "pnpm exec nx run web-ui-token:typecheck",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run web-ui-token:lint",
+            "command": "pnpm exec nx run web-ui-token:lint",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run web-ui-token:test:unit",
+            "command": "pnpm exec nx run web-ui-token:test:unit",
             "forwardAllArgs": false
           },
           {
-            "command": "npm exec -- nx run web-ui-token:test:behaviour:coverage",
+            "command": "pnpm exec nx run web-ui-token:test:behaviour:coverage",
             "forwardAllArgs": false
           }
         ],
@@ -74,7 +74,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/specs/libs/web-ui-token/behaviours/**/*.feature",
         "{workspaceRoot}/libs/web-ui-token/tests/unit/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/libs/web-ui-token/vitest.config.ts",
@@ -91,7 +91,7 @@
     "deps:audit": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npm audit"
+        "command": "pnpm audit --audit-level=low"
       },
       "cache": false
     },

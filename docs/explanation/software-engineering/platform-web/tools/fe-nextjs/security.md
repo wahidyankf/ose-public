@@ -263,7 +263,7 @@ export function SafeMarkdown({ markdown }: { markdown: string }) {
 ### HTML Sanitization Library
 
 ```bash
-npm install isomorphic-dompurify
+pnpm add -E 'isomorphic-dompurify@<approved-version>'
 ```
 
 ```typescript
@@ -316,7 +316,7 @@ export function middleware() {
 ### Validation with Zod
 
 ```bash
-npm install zod
+pnpm add -E 'zod@<approved-version>'
 ```
 
 ```typescript
@@ -482,7 +482,7 @@ Secure authentication patterns for Next.js.
 ### JWT Authentication
 
 ```bash
-npm install jose
+pnpm add -E 'jose@<approved-version>'
 ```
 
 ```typescript
@@ -570,8 +570,8 @@ export async function POST(request: NextRequest) {
 ### Password Hashing
 
 ```bash
-npm install bcrypt
-npm install -D @types/bcrypt
+pnpm add -E 'bcrypt@<approved-version>'
+pnpm add -D -E '@types/bcrypt@<approved-version>'
 ```
 
 ```typescript
@@ -962,7 +962,7 @@ export async function middleware(request: NextRequest) {
 ### Redis Rate Limiter
 
 ```bash
-npm install ioredis
+pnpm add -E 'ioredis@<approved-version>'
 ```
 
 ```typescript
@@ -1408,13 +1408,10 @@ const config: NextConfig = {
 
 ```bash
 # Regular security audits
-npm audit
-
-# Fix vulnerabilities
-npm audit fix
+pnpm audit --audit-level=low
 
 # Check for outdated dependencies
-npm outdated
+pnpm outdated
 
 # Use Dependabot or Renovate for automated updates
 ```
@@ -1457,7 +1454,7 @@ export async function checkLoginAttempts(userId: string): Promise<boolean> {
 // DEFENSE: Verify integrity, use SRI, code signing
 
 // Verify package integrity with lock files
-// package-lock.json ensures same versions
+// pnpm-lock.yaml records the exact resolved versions
 
 // Subresource Integrity for CDN resources
 export default function Page() {
@@ -1775,7 +1772,7 @@ Production deployment security checklist:
 - [ ] **Security Headers**: All security headers configured
 - [ ] **CSP**: Content Security Policy configured
 - [ ] **Logging**: Security events logged with audit trail
-- [ ] **Dependencies**: Regular `npm audit` and updates
+- [ ] **Dependencies**: Regular `pnpm audit --audit-level=low` and approved patched versions
 - [ ] **File Uploads**: Type and size validation, magic number checks
 - [ ] **Error Handling**: No sensitive data in error messages
 - [ ] **CORS**: Configured with specific origins (not `*`)

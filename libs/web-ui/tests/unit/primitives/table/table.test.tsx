@@ -1,113 +1,81 @@
+import type { JSX } from "react/jsx-runtime";
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-  TableCaption,
-} from "../../../../src/primitives/table/table";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "#ui/primitives/table";
+import { TableTestCustomBodySection } from "./table-test-custom-body-section";
+import { TableTestCustomHeadingSection } from "./table-test-custom-heading-section";
+
+const COLUMN_HEADING = "Col";
+const CITY_COLUMN_HEADING = "City";
+const CITY_CELL_VALUE = "Singapore";
+const TABLE_CAPTION = "Software-engineering roles";
+
+const FIXTURE_DATA_TEXT = "data";
+
+function tableBodyFixture(value: string): JSX.Element {
+  const row = (
+    <TableRow>
+      <TableCell>{value}</TableCell>
+    </TableRow>
+  );
+  return <TableBody>{row}</TableBody>;
+}
+
+function tableHeaderFixture(value: string): JSX.Element {
+  const row = (
+    <TableRow>
+      <TableHead>{value}</TableHead>
+    </TableRow>
+  );
+  return <TableHeader>{row}</TableHeader>;
+}
 
 describe("Table primitive", () => {
   it("renders a <table> element with role table", () => {
-    render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>,
-    );
+    render(<Table>{tableBodyFixture(FIXTURE_DATA_TEXT)}</Table>);
     expect(screen.getByRole("table")).toBeTruthy();
   });
 
   it("renders TableHeader as <thead>", () => {
     const { container } = render(
       <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Col</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
+        {tableHeaderFixture(COLUMN_HEADING)}
+        {tableBodyFixture(FIXTURE_DATA_TEXT)}
       </Table>,
     );
     expect(container.querySelector("thead")).toBeTruthy();
   });
 
   it("renders TableBody as <tbody>", () => {
-    const { container } = render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>,
-    );
+    const { container } = render(<Table>{tableBodyFixture(FIXTURE_DATA_TEXT)}</Table>);
     expect(container.querySelector("tbody")).toBeTruthy();
   });
 
   it("renders TableRow as <tr>", () => {
-    const { container } = render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>,
-    );
+    const { container } = render(<Table>{tableBodyFixture(FIXTURE_DATA_TEXT)}</Table>);
     expect(container.querySelector("tr")).toBeTruthy();
   });
 
   it("renders TableHead as <th> with columnheader role", () => {
     render(
       <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>City</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
+        {tableHeaderFixture(CITY_COLUMN_HEADING)}
+        {tableBodyFixture(FIXTURE_DATA_TEXT)}
       </Table>,
     );
     expect(screen.getByRole("columnheader", { name: "City" })).toBeTruthy();
   });
 
   it("renders TableCell as <td> with cell role", () => {
-    render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell>Singapore</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>,
-    );
+    render(<Table>{tableBodyFixture(CITY_CELL_VALUE)}</Table>);
     expect(screen.getByRole("cell", { name: "Singapore" })).toBeTruthy();
   });
 
   it("renders TableCaption as <caption>", () => {
     render(
       <Table>
-        <TableCaption>Software-engineering roles</TableCaption>
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
+        <TableCaption>{TABLE_CAPTION}</TableCaption>
+        {tableBodyFixture(FIXTURE_DATA_TEXT)}
       </Table>,
     );
     expect(screen.getByText("Software-engineering roles")).toBeTruthy();
@@ -116,16 +84,8 @@ describe("Table primitive", () => {
   it("accepts className overrides on each sub-component", () => {
     const { container } = render(
       <Table className="custom-table">
-        <TableHeader className="custom-header">
-          <TableRow className="custom-row">
-            <TableHead className="custom-head">H</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody className="custom-body">
-          <TableRow>
-            <TableCell className="custom-cell">D</TableCell>
-          </TableRow>
-        </TableBody>
+        <TableTestCustomHeadingSection />
+        <TableTestCustomBodySection />
       </Table>,
     );
     expect(container.querySelector(".custom-table")).toBeTruthy();
@@ -143,11 +103,7 @@ describe("Table primitive", () => {
   it("merges wrapperClassName onto the table-wrapper div, not the <table> element", () => {
     const { container } = render(
       <Table wrapperClassName="lg:overflow-visible" className="custom-table">
-        <TableBody>
-          <TableRow>
-            <TableCell>data</TableCell>
-          </TableRow>
-        </TableBody>
+        {tableBodyFixture(FIXTURE_DATA_TEXT)}
       </Table>,
     );
     const wrapper = container.querySelector('[data-slot="table-wrapper"]');

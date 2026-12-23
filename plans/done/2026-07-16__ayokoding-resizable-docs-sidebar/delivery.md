@@ -67,7 +67,7 @@ while its predecessor's gate is red. `Archival` is the `[AI]`-executed Plan Arch
 - [x] [AI] Provision/enter the worktree: `git worktree add worktrees/ayokoding-resizable-docs-sidebar origin/main`
       (skip if plan-execution Step 0 already entered it) — acceptance: `worktrees/ayokoding-resizable-docs-sidebar/` exists on a branch off `origin/main` - **Date**: 2026-07-15. **Status**: Done. **Files**: none (git operation only).
       Worktree provisioned via `git worktree add -b ayokoding-resizable-docs-sidebar
-worktrees/ayokoding-resizable-docs-sidebar origin/main`, entered via `EnterWorktree`,
+  worktrees/ayokoding-resizable-docs-sidebar origin/main`, entered via `EnterWorktree`,
       synced to latest `origin/main` (`eeeac509d`) via `git merge --ff-only origin/main`.
 - [x] [AI] Install dependencies in the root worktree: `npm install`
       — acceptance: exits 0, `node_modules/` synchronized - **Date**: 2026-07-15. **Status**: Done. **Files**: none (dependency install only).
@@ -652,7 +652,7 @@ worktrees/ayokoding-resizable-docs-sidebar origin/main`, entered via `EnterWorkt
     from a stale "(3 scenarios)" (already wrong before this fix — a preexisting doc-drift bug,
     fixed alongside) to the correct "(5 scenarios)".
     After the fix: verified live in-browser — `id` locale shows `aria-label="Ubah ukuran
-panel"`, `en` shows `"Resize panel"`. `html[lang]` correctly reflects the active locale in
+    panel"`, `en` shows `"Resize panel"`. `html[lang]` correctly reflects the active locale in
     both. `role="separator"` confirmed at every breakpoint. All web-ui (425 tests) and
     ayokoding-www (2563 tests) unit tests pass; both projects' `typecheck` and
     `specs:behavior:coverage` targets pass with zero findings after these fixes.
@@ -782,17 +782,17 @@ panel"`, `en` shows `"Resize panel"`. `html[lang]` correctly reflects the active
 
 - [x] [AI] Run affected typecheck: `npx nx affected -t typecheck` — acceptance: exits 0
   - **Date**: 2026-07-15. **Status**: Done. `Successfully ran target typecheck for 26 projects and
-6 tasks they depend on`.
+    6 tasks they depend on`.
 - [x] [AI] Run affected linting: `npx nx affected -t lint` — acceptance: exits 0
   - **Date**: 2026-07-15. **Status**: Done. `Successfully ran target lint for 26 projects and 8
-tasks they depend on`. Only pre-existing `no-empty-pattern` warnings in unrelated `.steps.ts`
+    tasks they depend on`. Only pre-existing `no-empty-pattern` warnings in unrelated `.steps.ts`
     files across several apps (a repo-wide `({}, ...)` fixture-destructuring idiom) — 0 errors.
 - [x] [AI] Run affected quick tests: `npx nx affected -t test:quick` — acceptance: exits 0
   - **Date**: 2026-07-15. **Status**: Done. `Successfully ran target test:quick for 26 projects and
-11 tasks they depend on`. `ayokoding-www`: 2563/2563 tests, 94.97% line coverage.
+    11 tasks they depend on`. `ayokoding-www`: 2563/2563 tests, 94.97% line coverage.
 - [x] [AI] Run affected spec coverage: `npx nx affected -t specs:behavior:coverage` — acceptance: exits 0
   - **Date**: 2026-07-15. **Status**: Done. `Successfully ran target specs:behavior:coverage for 26
-projects`. `ayokoding-www`: 230 scenarios/852 steps all covered; `web-ui`: 91 scenarios/221
+    projects`. `ayokoding-www`: 230 scenarios/852 steps all covered; `web-ui`: 91 scenarios/221
     steps all covered.
 - [x] [AI] **Zero-new-dependency gate** (enforces prd.md "Zero new dependencies" / US-8, DD-2):
       run `git diff origin/main -- package.json libs/web-ui/package.json apps/ayokoding-www/package.json | grep -E '^\+' | grep -vE '^\+\+\+' | grep -E '"[^"]+":\s*"[^"]+"'`
@@ -942,7 +942,7 @@ cross-engine drag/keyboard mechanics.
     `style="width:999999px"` — completely breaking the page layout (screenshot below). The mobile
     drawer (`SheetContent`) exhibits the identical unclamped `999999`px render. A second
     reproduction with a **negative** value (`localStorage.setItem("ayokoding-sidebar-width",
-"-500")`) sets `aria-valuenow="-500"` on the separator handle — exposed to assistive technology
+    "-500")`) sets `aria-valuenow="-500"` on the separator handle — exposed to assistive technology
     outside the handle's own declared `aria-valuemin="192"`/`aria-valuemax="448"` range, an
     ARIA-validity defect (WCAG 4.1.2) layered on top of the same root cause.
   - **Root cause**: `useResizableWidth` (`libs/web-ui/src/primitives/resizable-panel/use-resizable-width.ts`
@@ -1161,7 +1161,7 @@ affordance gaps reproduce identically at both 768px and 1280px (checked both, no
   - **Suggested clarification** (hypothesis): add a persistent low-contrast grip icon (e.g. a vertical
     dot pattern, matching the VS Code sash / `react-resizable-panels` handle convention already cited in
     this plan's own `prd.md §R7 prior-art citation`) or a `title="Drag to resize, or use arrow keys when
-focused"` attribute so the affordance is visible at rest, not only on precise hover.
+    focused"` attribute so the affordance is visible at rest, not only on precise hover.
   - **Fix**: bundled with DWT-002's token fix — the handle's rest-state `<span>` now uses
     `bg-muted-foreground` (computed ≈6.35:1 contrast, well above the 3:1 affordance threshold) instead
     of the near-invisible `bg-border`, and the wrapping `<div>` carries a `title={ariaLabel}` tooltip
@@ -1219,7 +1219,7 @@ focused"` attribute so the affordance is visible at rest, not only on precise ho
     axis) so expandability stays visible regardless of horizontal scroll offset.
   - **Fix**: `sidebar-tree.tsx` now wraps the nav list in a `ScrollableTree` component that tracks
     `scrollWidth > clientWidth` via a `ResizeObserver` (jsdom-safe via a `typeof ResizeObserver ===
-"undefined"` guard) and, only while actually overflowing, applies a trailing `mask-image`
+    "undefined"` guard) and, only while actually overflowing, applies a trailing `mask-image`
     fade-gradient so clipped content visibly signals more-off-screen instead of hard-cutting. The
     expand/collapse chevron button is now `sticky right-0` with a `bg-background` backing, so it never
     scrolls out of view regardless of horizontal scroll offset. Live-verified at the 192px minimum band

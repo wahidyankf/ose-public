@@ -248,7 +248,7 @@
   `##[error]Process completed with exit code 1.` — no vitest summary, no coverage table, no failing
   test named.
 - **What happened**: three separate log sources were tried — the per-job logs endpoint, `gh run view
---job … --log`, and the run's full log archive — and all three end at the same content point. The
+  --job … --log`, and the run's full log archive — and all three end at the same content point. The
   decisive check was reading a **passing** run of the same job: its log ends the same abrupt way,
   just without the error line. So the truncation is how this step is always captured, not a symptom
   of the failure. The suite is large (165 files, 3,523 tests, v8 coverage, jsdom) and
@@ -331,7 +331,7 @@
 
 - **What happened**: the DU4 push was rejected seven times. Two of those rejections exited 75, and
   the surrounding output read as a test failure — `NX Running target test:unit for project
-ayokoding-www failed`, then `Failed tasks: - ayokoding-www:test:unit`. It was not a test failure.
+  ayokoding-www failed`, then `Failed tasks: - ayokoding-www:test:unit`. It was not a test failure.
   The pre-push surface is re-executed through an outer `./hippo run --class ephemeral` guard
   declared in `repo-config.yml`, and HIPPO "admits, supervises, and **sheds**" work from host
   resource evidence. Sampling `hippo status` every five seconds through a run caught the moment:

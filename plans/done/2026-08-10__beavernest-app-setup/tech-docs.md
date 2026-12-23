@@ -155,8 +155,8 @@ Consequences:
   `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, a
   `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and
   `Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors
-'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src
-'self'` to HTML, assets, successful API responses, JSON errors, and SPA fallback responses.
+  'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src
+  'self'` to HTML, assets, successful API responses, JSON errors, and SPA fallback responses.
   Existing Kestrel fingerprint suppression (`AddServerHeader <- false`) remains binding, so no
   response emits `Server`. Automated tests cover every response class and that negative invariant.
 

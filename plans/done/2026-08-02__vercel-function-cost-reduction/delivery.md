@@ -440,12 +440,12 @@ Phase 0 opens **no PR** (hard rule); its evidence rides Unit 1's PR.
   - **Second-order cost, previously unquantified**: those 3.8 minutes of static generation are spent
     on every deploy for zero benefit. Phase 1 converts the same 3.8 minutes into 2,103 cached pages.
   - **Build-time warning to carry into Phase 3**: `The "middleware" file convention is deprecated.
-Please use "proxy" instead.` Phase 3 deletes `src/middleware.ts` outright, so this resolves
+    Please use "proxy" instead.` Phase 3 deletes `src/middleware.ts` outright, so this resolves
     itself — do **not** spend a step migrating `middleware.ts` → `proxy.ts` for a file about to be
     removed.
   - **Pre-existing, out of scope, recorded so it is not mistaken for a regression**: eight KaTeX
     `strict: 'warn'` diagnostics (`Unrecognized Unicode character "–"/"—"`, `\\ does nothing in
-display mode`) and a handful of `took more than 60 seconds … Retrying` messages on
+    display mode`) and a handful of `took more than 60 seconds … Retrying` messages on
     `/en/learn/legacy/software-engineering/software-architecture/*`. All retries succeeded — the
     build exited clean. Slow pages under `learn/legacy/` are a content-side signal, not a blocker.
 - [x] `[AI]` Build `apps/wahidyankf-www` and record its route table.
@@ -898,7 +898,7 @@ resolution" — see [prd.md](./prd.md).
 - [x] `[AI]` Content catch-all is `●`/`○` in the route table, not `ƒ`.
   - **Date**: 2026-08-01. **Status**: done.
   - **Result**: the verified clean Turbopack build generated 2,103 routes and printed `●
-/[locale]/[...slug]`; its prerender manifest had 2,103 entries and emitted `lang="en"` and
+    /[locale]/[...slug]`; its prerender manifest had 2,103 entries and emitted `lang="en"` and
     `lang="id"`. Later local reruns were stopped only after Turbopack generated artifacts exceeded
     available workspace disk; route-source changes did not regress the verified static boundary.
   - Acceptance: the prerender manifest has `>= 2000` routes, proving both Cause A and Cause B are
@@ -1052,7 +1052,7 @@ only hot-path work is dead.
       Vercel but **is required by this app's Dockerfile** — do not delete it blindly.
   - **Date**: 2026-08-02. **Status**: retained and verified.
   - **Command**: `docker build --progress=plain --tag ose-public-ayokoding-standalone:plan-verify
---file apps/ayokoding-www/Dockerfile .`.
+    --file apps/ayokoding-www/Dockerfile .`.
   - **Result**: the Dockerfile completed its production build, generated all 2,103 static pages,
     assembled the standalone runner, and exported image
     `sha256:56e48460e52756405c2c372d21869ea20589639696c1bcaa000c17288833c506`.
@@ -1106,7 +1106,7 @@ only hot-path work is dead.
 - [x] `[AI]` tRPC tracing is scoped to the runtime assets it actually reads.
   - **Date**: 2026-08-02. **Status**: corrected after review.
   - **Command**: `jq '[.files[] | select(test("(^|/)content/"))] | length'
-apps/ayokoding-www/.next/server/app/api/trpc/\[trpc\]/route.js.nft.json`.
+    apps/ayokoding-www/.next/server/app/api/trpc/\[trpc\]/route.js.nft.json`.
   - **Result**: a fresh standalone build traces **8,300** content entries, plus the generated index
     and course-path manifest. The former claimed count of zero was an invalid `startswith("content/")`
     check against trace paths prefixed by `../../`; it also would have broken the runtime tRPC
@@ -1148,7 +1148,7 @@ apps/ayokoding-www/.next/server/app/api/trpc/\[trpc\]/route.js.nft.json`.
   - **Result**: `curl --head https://www.ayokoding.com/en/learn/overview` changed from
     `x-vercel-cache: PRERENDER` to `x-vercel-cache: HIT` on repeat. The deployment-bound
     `VERCEL_CDN_VERIFY=true BASE_URL=https://www.ayokoding.com npx playwright test --grep
-'A repeat request to a deployed content page is served from the CDN'` passed 3/3 browser
+    'A repeat request to a deployed content page is served from the CDN'` passed 3/3 browser
     projects. Live `/` and `/EN/learn` checks returned `308` to `/en` and `/en/learn`; live
     `robots.txt` contains `Sitemap: https://www.ayokoding.com/sitemap.xml`.
   - Run the deployment-bound Gherkin verifier with `VERCEL_CDN_VERIFY=true` and `BASE_URL` set to
@@ -1161,8 +1161,8 @@ apps/ayokoding-www/.next/server/app/api/trpc/\[trpc\]/route.js.nft.json`.
     Phase 0.5 decision.
   - **Evidence**: Phase 0.5 deliberately disabled Observability Plus and expressly says not to
     plan later aggregate re-queries. The authenticated `vercel metrics
-vercel.function_invocation.count --project ayokoding-www --prod --since 1h --granularity 1h
---json` command returned `payment_required` because that product is disabled. The base
+    vercel.function_invocation.count --project ayokoding-www --prod --since 1h --granularity 1h
+    --json` command returned `payment_required` because that product is disabled. The base
     deployment runtime-log endpoint streams live logs only and cannot reconstruct a 24-hour
     source/route/status aggregate. This session does not expose the formerly used Vercel MCP
     `get_runtime_logs` tool.

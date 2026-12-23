@@ -3,6 +3,7 @@ package web_test
 import (
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -157,5 +158,70 @@ func TestLearnHomeKeepsTheContentSidebar(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Errorf("Learn home is missing the sidebar marker %q", want)
 		}
+	}
+}
+
+// resetDialogButtonPattern matches one button in the reset dialog and captures its attributes and its label.
+var resetDialogButtonPattern = regexp.MustCompile(`(?s)<button([^>]*)>\s*([^<]*?)\s*</button>`)
+
+// resetDialogAutofocusPattern matches the autofocus boolean attribute inside a button's attributes.
+var resetDialogAutofocusPattern = regexp.MustCompile(`\sautofocus(?:\s|$)`)
+
+// learnHomeResetDialog serves the Learn home page and returns the markup of its reset dialog.
+func learnHomeResetDialog(t *testing.T) string {
+	t.Helper()
+	handler := web.NewServer(web.Config{Port: web.DefaultPort}, learnHomeDeps()).Handler()
+	recorder := httptest.NewRecorder()
+	handler.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/learn", nil))
+	body := recorder.Body.String()
+	start := strings.Index(body, "<dialog data-progress-reset-dialog")
+	if start < 0 {
+		t.Fatal("Learn home has no reset dialog")
+	}
+	end := strings.Index(body[start:], "</dialog>")
+	if end < 0 {
+		t.Fatal("Learn home reset dialog is not closed")
+	}
+	return body[start : start+end]
+}
+
+// resetDialogButtons returns the attributes of each button in the reset dialog, keyed by the button's label.
+func resetDialogButtons(dialog string) map[string]string {
+	buttons := make(map[string]string)
+	for _, match := range resetDialogButtonPattern.FindAllStringSubmatch(dialog, -1) {
+		buttons[match[2]] = match[1]
+	}
+	return buttons
+}
+
+// requireResetDialogButton returns the attributes of the button with the label, and fails the test when there is none.
+func requireResetDialogButton(t *testing.T, buttons map[string]string, label string) string {
+	t.Helper()
+	attributes, found := buttons[label]
+	if !found {
+		t.Fatalf("Learn home reset dialog has no %s button", label)
+	}
+	return attributes
+}
+
+// TestLearnHomeResetDialogFocusesCancel proves the reset dialog opens on Cancel, so an Enter press never clears progress by accident.
+func TestLearnHomeResetDialogFocusesCancel(t *testing.T) {
+	t.Parallel()
+	buttons := resetDialogButtons(learnHomeResetDialog(t))
+
+	cancel := requireResetDialogButton(t, buttons, "Cancel")
+	if !strings.Contains(cancel, `type="submit"`) || !strings.Contains(cancel, `value="cancel"`) {
+		t.Errorf("Cancel button attributes %q must submit the cancel value", cancel)
+	}
+	if !resetDialogAutofocusPattern.MatchString(cancel) {
+		t.Errorf("Cancel button attributes %q must carry autofocus", cancel)
+	}
+
+	confirm := requireResetDialogButton(t, buttons, "Reset")
+	if !strings.Contains(confirm, `type="submit"`) || !strings.Contains(confirm, `value="confirm"`) {
+		t.Errorf("Reset button attributes %q must submit the confirm value", confirm)
+	}
+	if resetDialogAutofocusPattern.MatchString(confirm) {
+		t.Errorf("Reset button attributes %q must not take focus from Cancel", confirm)
 	}
 }

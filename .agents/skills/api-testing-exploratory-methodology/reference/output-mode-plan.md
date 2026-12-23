@@ -50,4 +50,4 @@ mapped `tech-docs/` form:
   Omit the folder only when the run captured no file-based evidence.
 
 After writing, add a one-line entry to `plans/backlog/README.md` if that index lists plans, and run
-the plan quality gate, including `rtk npm run lint:md`, over the new files.
+the plan quality gate, including `rtk pnpm run lint:md`, over the new files.

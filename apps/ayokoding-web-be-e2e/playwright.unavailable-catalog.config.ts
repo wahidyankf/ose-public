@@ -28,16 +28,29 @@ const testDir = defineBddConfig({
   tags: "@fixture-unavailable",
 });
 
-export default defineConfig({
+const isCI = Boolean(process.env.CI);
+
+const {
+  testDir: configuredTestDir,
+  timeout,
+  fullyParallel,
+  workers,
+  forbidOnly,
+  retries,
+  reporter,
+  use,
+  webServer,
+  projects,
+} = defineConfig({
   testDir,
   // Measured basis: the longest test took 1.6 s in the be run (evidence/P3-E2E/be-e2e-1.raw.txt). 15 s bounds a hang.
-  timeout: 15000,
+  timeout: 15_000,
   fullyParallel: false,
   workers: 1,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: isCI,
   // Zero retries everywhere: a failure is evidence, never flake to absorb.
   retries: 0,
-  reporter: process.env.CI ? [["list"], ["html"]] : "list",
+  reporter: isCI ? [["list"], ["html"]] : "list",
   use: {
     baseURL: "http://localhost:3191",
     trace: "retain-on-failure",
@@ -47,7 +60,7 @@ export default defineConfig({
     // Readiness is the listening port, not a 200: the unavailable catalog answers 500 at /en by design (AYB-009).
     port: 3191,
     reuseExistingServer: false,
-    timeout: 10000,
+    timeout: 10_000,
     cwd: workspaceRoot,
     env: {
       AYOKODING_WEB_PORT: "3191",
@@ -60,3 +73,15 @@ export default defineConfig({
     },
   ],
 });
+export {
+  configuredTestDir as testDir,
+  timeout,
+  fullyParallel,
+  workers,
+  forbidOnly,
+  retries,
+  reporter,
+  use,
+  webServer,
+  projects,
+};

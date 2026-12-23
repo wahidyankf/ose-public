@@ -281,7 +281,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
       its own (see [Worktree](#worktree)):
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-1-design-and-tokens origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-1-design-and-tokens
-rev-parse --show-toplevel` prints the worktree path
+  rev-parse --show-toplevel` prints the worktree path
   - **Date**: 2026-07-28
   - **Status**: done
   - **Files Changed**: new worktree `worktrees/ayokoding-www-tools-ai-benchmark-phase-1-design-and-tokens/` on branch `ayokoding-www-tools-ai-benchmark/phase-1-design-and-tokens` provisioned from `origin/main` (HEAD `20e925c5d`)
@@ -452,12 +452,12 @@ rev-parse --show-toplevel` prints the worktree path
       (`#CC78BC`/`#029E73`/`#DE8F05`/`#808080`) with the four resolved hex approximations T-4 records
       under `### Resolved hex approximations` in `<EV>phase-1-band-contrast.md`, then
       re-render: `rsvg-convert -w 1600 <ASSETS>ai-benchmark-option-a-banded-panels.svg -o
-<ASSETS>ai-benchmark-option-a-banded-panels.png` so the mockup and the shipped page cannot drift
+  <ASSETS>ai-benchmark-option-a-banded-panels.png` so the mockup and the shipped page cannot drift
       — acceptance: `grep -c "#CC78BC\|#029E73\|#DE8F05\|#808080"
-<ASSETS>ai-benchmark-option-a-banded-panels.svg` prints `0` (none of the four placeholder hex
+  <ASSETS>ai-benchmark-option-a-banded-panels.svg` prints `0` (none of the four placeholder hex
       literals remain) **and**
       `comm -12 <(grep -oE "#[0-9A-Fa-f]{6}" <EV>phase-1-band-contrast.md | sort -u) <(grep -oE
-"#[0-9A-Fa-f]{6}" <ASSETS>ai-benchmark-option-a-banded-panels.svg | sort -u) | wc -l` prints `4`
+  "#[0-9A-Fa-f]{6}" <ASSETS>ai-benchmark-option-a-banded-panels.svg | sort -u) | wc -l` prints `4`
       (all four of T-4's resolved hex values now appear in the SVG). Falsifiable both ways: before
       this step runs, the placeholder-count check prints a number ≥ `1` (not `0`) and the `comm`
       intersection prints `0` (the real hexes are absent from the still-placeholder SVG) — both fail
@@ -472,9 +472,9 @@ rev-parse --show-toplevel` prints the worktree path
       embedded artifact) already exist; reconcile the SVG's band colours with the same four resolved
       hex approximations D-1 consumes from `<EV>phase-1-band-contrast.md` (T-4) and re-render the PNG
       the same way as D-1 — acceptance: `grep -c "#CC78BC\|#029E73\|#DE8F05\|#808080"
-<ASSETS>ai-benchmark-option-c-side-by-side.svg` prints `0` **and**
+  <ASSETS>ai-benchmark-option-c-side-by-side.svg` prints `0` **and**
       `comm -12 <(grep -oE "#[0-9A-Fa-f]{6}" <EV>phase-1-band-contrast.md | sort -u) <(grep -oE
-"#[0-9A-Fa-f]{6}" <ASSETS>ai-benchmark-option-c-side-by-side.svg | sort -u) | wc -l` prints `4`.
+  "#[0-9A-Fa-f]{6}" <ASSETS>ai-benchmark-option-c-side-by-side.svg | sort -u) | wc -l` prints `4`.
       Falsifiable both ways, identical to D-1: a no-op leaves the placeholder count ≥ `1` and the
       intersection at `0`; a correct edit flips both to `0` and `4` respectively.
   - **Date**: 2026-07-28
@@ -485,8 +485,8 @@ rev-parse --show-toplevel` prints the worktree path
       `.png` image (the convention's approved plain-`.png`-screenshot fallback format) rendered from
       its hand-authored `.svg` source, and that neither is an `.excalidraw.svg`, inline HTML+CSS,
       MDX, or a Mermaid diagram — acceptance: `file <ASSETS>ai-benchmark-option-a-banded-panels.png
-<ASSETS>ai-benchmark-option-c-side-by-side.png` reports `PNG image data` for both, and `/bin/ls
-<ASSETS>` lists exactly two `.svg` files (the editable sources) and two `.png` files (the embedded
+  <ASSETS>ai-benchmark-option-c-side-by-side.png` reports `PNG image data` for both, and `/bin/ls
+  <ASSETS>` lists exactly two `.svg` files (the editable sources) and two `.png` files (the embedded
       artifacts), with no `.excalidraw.svg` and no `.excalidraw.png`
   - **Date**: 2026-07-28
   - **Status**: done
@@ -558,8 +558,8 @@ rev-parse --show-toplevel` prints the worktree path
 - [x] [AI] Provision this unit's worktree from the latest `origin/main` — this phase is both the
       unit's first phase and its boundary, so the worktree must exist before this phase's own work
       begins: `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-2-dataset
-origin/main` — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-2-dataset
-rev-parse --show-toplevel` prints the worktree path
+  origin/main` — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-2-dataset
+  rev-parse --show-toplevel` prints the worktree path
   - **Date**: 2026-07-28
   - **Status**: done
   - **Files Changed**: new worktree `worktrees/ayokoding-www-tools-ai-benchmark-phase-2-dataset/` on branch `ayokoding-www-tools-ai-benchmark/phase-2-dataset` provisioned from `origin/main` (HEAD `075981dc4`); `node_modules/` populated via `npm install`
@@ -739,8 +739,8 @@ rev-parse --show-toplevel` prints the worktree path
       unit's first phase and its boundary, so the worktree must exist before this phase's own work
       begins:
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-3-reference-derivation
-origin/main` — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-3-reference-derivation
-rev-parse --show-toplevel` prints the worktree path
+  origin/main` — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-3-reference-derivation
+  rev-parse --show-toplevel` prints the worktree path
   - **Date**: 2026-07-28
   - **Status**: done
   - **Notes**: Worktree provisioned from `origin/main` (HEAD `a81ec0071`, includes Phase 2). `models.ts` confirmed present. `npm install` complete.
@@ -874,7 +874,7 @@ rev-parse --show-toplevel` prints the worktree path
       unit's first phase and its boundary, so the worktree must exist before this phase's own work
       begins: `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-4-core origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-4-core rev-parse
---show-toplevel` prints the worktree path
+  --show-toplevel` prints the worktree path
   - **Date**: 2026-07-28
   - **Status**: done
   - **Notes**: Worktree provisioned from `origin/main` (HEAD `8ab3b1703`, includes Phases 2+3). `npm install` running.
@@ -1307,7 +1307,7 @@ rev-parse --show-toplevel` prints the worktree path
       begins:
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-5-page-and-table origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-5-page-and-table
-rev-parse --show-toplevel` prints the worktree path
+  rev-parse --show-toplevel` prints the worktree path
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: Worktree provisioned from `origin/main` (HEAD `290b94b63`, includes Phases 2–4). `npm install` complete.
@@ -1757,13 +1757,13 @@ rev-parse --show-toplevel` prints the worktree path
       first phase, before its boundary at Phase 7:
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-6-7-charts origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-6-7-charts rev-parse
---show-toplevel` prints the worktree path
+  --show-toplevel` prints the worktree path
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: worktree was already provisioned before this session started (branch
     `ayokoding-www-tools-ai-benchmark/phase-6-7-charts`, clean working tree, `HEAD` at
     `5cd5fbd5c`). `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-6-7-charts rev-parse
---show-toplevel` prints the worktree path.
+    --show-toplevel` prints the worktree path.
 - [x] [AI] **A-0**: append AC-12, AC-13, AC-14, AC-36 (in full — the scenario covers both charts in
       one `Scenario:` block, so it is authored here exactly once and not repeated at Phase 7's `Y-0`)
       and AC-37 to `<SPECS>ai-benchmark.feature` — acceptance:
@@ -1774,7 +1774,7 @@ rev-parse --show-toplevel` prints the worktree path
     `specs/apps/ayokoding/behavior/ayokoding-www/gherkin/tools/ai-benchmark.feature`. Fresh run →
     `0 finding(s)` for every namespace.
 - [x] [AI] **A-1 RED**: create `<SHELL>chart-primitives.test.tsx` asserting `scaleLinear(domainMax,
-pixelWidth)` maps `0 → 0`, `domainMax → pixelWidth`, and is monotonic in between
+  pixelWidth)` maps `0 → 0`, `domainMax → pixelWidth`, and is monotonic in between
       — command: `npx nx run ayokoding-www:test:unit` — acceptance: fails
   - _Gherkin (underpins) → AC-13._
   - **Date**: 2026-07-29
@@ -1794,7 +1794,7 @@ pixelWidth)` maps `0 → 0`, `domainMax → pixelWidth`, and is monotonic in bet
     `npx vitest run --project unit-fe chart-primitives.test.tsx` confirmed `scaleLinear`'s 5 tests
     green. The full `npx nx run ayokoding-www:test:unit` run at this point still failed — but with a
     NEW, different failure (`ScenarioNotCalledError: Scenario: A low-coverage model is marked as low
-coverage was not called`) rather than the A-1 module-resolution error, confirming
+    coverage was not called`) rather than the A-1 module-resolution error, confirming
     `chart-primitives.tsx` itself resolved correctly and the next blocker was the not-yet-bound
     cucumber scenarios A-3/5/7/9/11 target. **Correction (recorded during PR review, cycle 1)**: the
     "every colour-bearing primitive routes through" phrasing was inaccurate — `BAR_FILL_CLASS`,
@@ -1914,18 +1914,18 @@ coverage was not called`) rather than the A-1 module-resolution error, confirmin
     `capability-chart-label-desktop-*`, `capability-chart-ticks`) that did not exist in any prior
     revision of `capability-chart.tsx`. GREEN verified with three real command runs after the
     combined implementation: `npx vitest run --project unit-fe
-test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (122) FAIL (0)`; `npx vitest run --project
-unit-fe src/features/ai-benchmark` → `PASS (11) FAIL (0)` (covers both `chart-primitives.test.tsx`
+    test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (122) FAIL (0)`; `npx vitest run --project
+    unit-fe src/features/ai-benchmark` → `PASS (11) FAIL (0)` (covers both `chart-primitives.test.tsx`
     and `capability-chart.test.tsx`, including the unrated-group and responsive-parity assertions);
     full `npx nx run ayokoding-www:test:unit` → `139 passed (139)` test files, `2988 passed | 6
-skipped (2994)` tests, exit 0 (the 6 skips are the same preexisting non-`.skip()` skips present
+    skipped (2994)` tests, exit 0 (the 6 skips are the same preexisting non-`.skip()` skips present
     in the Phase-5 baseline run, unrelated to this change). The price half of AC-36's "And" step is
     coded as a vacuous, genuinely-falsifiable assertion (`expect(screen.queryByTestId("price-chart-svg")).toBeNull()`)
     — the price chart does not exist until Phase 7's Y-2, so there is nothing yet that could carry
     an inaccessible name; Phase 7's Y-7 replaces this step body with a real accessible-name
     assertion (genuinely red at that point, since the price SVG exists but lacks `role="img"`), and
     Y-8 makes it pass for real. `npx nx run ayokoding-www:typecheck` and `npx nx run
-ayokoding-www:lint` both exited 0 (lint's one new warning, `jsx-a11y(prefer-tag-over-role)` on
+    ayokoding-www:lint` both exited 0 (lint's one new warning, `jsx-a11y(prefer-tag-over-role)` on
     `role="img"` on an `<svg>`, is the same warning class already present un-fixed on 2 preexisting
     files in this project, so it is non-blocking, matching repo convention).
 
@@ -1945,13 +1945,13 @@ ayokoding-www:lint` both exited 0 (lint's one new warning, `jsx-a11y(prefer-tag-
     times across `computeLayout`'s band label, the legend items, and the unrated heading — into one
     `bandLabel(band, locale)` helper in `capability-chart.tsx`, so the fallback guard cannot drift
     between call sites. `grep -rn "hue-plum\|hue-teal\|hue-honey\|#[0-9a-fA-F]\{6\}"
-apps/ayokoding-www/src/features/ai-benchmark/shell/` printed nothing (exit 1, no matches).
+    apps/ayokoding-www/src/features/ai-benchmark/shell/` printed nothing (exit 1, no matches).
     `grep -rn '\[var(\${' apps/ayokoding-www/src/features/ai-benchmark/shell/` and `grep -rn
-'style={{' capability-chart.tsx chart-primitives.tsx` also printed nothing, confirming no
+    'style={{' capability-chart.tsx chart-primitives.tsx` also printed nothing, confirming no
     dynamically-constructed Tailwind class string and no inline `style` prop anywhere in the new
     files. Re-ran the targeted suites after the refactor: `npx vitest run --project unit-fe
-test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (122) FAIL (0)`; `npx vitest run --project
-unit-fe src/features/ai-benchmark` → `PASS (11) FAIL (0)`; `npx nx run ayokoding-www:typecheck`
+    test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (122) FAIL (0)`; `npx vitest run --project
+    unit-fe src/features/ai-benchmark` → `PASS (11) FAIL (0)`; `npx nx run ayokoding-www:typecheck`
     → exit 0.
 
 ### Phase 6 Gate
@@ -1963,7 +1963,7 @@ unit-fe src/features/ai-benchmark` → `PASS (11) FAIL (0)`; `npx nx run ayokodi
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: fresh (`--skip-nx-cache`) run → `Test Files 139 passed (139)`, `Tests 2988 passed | 6
-skipped (2994)`, exit 0. The 6 skips match the Phase-5-baseline skip count exactly (verified by
+    skipped (2994)`, exit 0. The 6 skips match the Phase-5-baseline skip count exactly (verified by
     running the identical command before any Phase 6 change was made) and are not `.skip()`/`.only()`/
     `.todo()` calls (the target's own pre-check greps for and blocks those).
 - [x] [AI] `npx nx run ayokoding-www:specs:behavior:coverage` exits 0
@@ -1975,7 +1975,7 @@ skipped (2994)`, exit 0. The 6 skips match the Phase-5-baseline skip count exact
   - **Status**: done
   - **Notes**: `npx nx affected -t typecheck lint --base=origin/main` (this branch's only commit is
     `origin/main`'s own tip, so `origin/main` is the correct diff base) → `Successfully ran targets
-typecheck, lint for 25 projects and 6 tasks they depend on`. All reported findings are warnings
+    typecheck, lint for 25 projects and 6 tasks they depend on`. All reported findings are warnings
     on files this plan never touched (`no-empty-pattern` in unrelated `*-e2e` step files,
     `no-unused-vars` in `content/en/learn/...` course example code, `jsx-a11y(prefer-tag-over-role)`
     on a preexisting `role="dialog"` in `search-dialog.test.tsx` and a preexisting `role="radio"` in
@@ -1988,7 +1988,7 @@ typecheck, lint for 25 projects and 6 tasks they depend on`. All reported findin
   - **Status**: done
   - **Notes**: two thematic commits on `ayokoding-www-tools-ai-benchmark/phase-6-7-charts`, no
     push: `d2b91aaa0` — `feat(ayokoding-www): phase 6 — shared chart primitives and capability
-chart` (the 9 app/spec files: `chart-primitives.tsx`/`.test.tsx`, `capability-chart.tsx`/
+    chart` (the 9 app/spec files: `chart-primitives.tsx`/`.test.tsx`, `capability-chart.tsx`/
     `.test.tsx`, the `score.ts` `COMPOSITE_INDEX_MAX` constant, `benchmark-content.tsx` wiring,
     `translations.ts` keys, `ai-benchmark.steps.tsx` Gherkin bindings, and the `.feature` scenario
     text); `275421ffb` — `docs(plans): tick phase 6 delivery checklist with verification evidence`
@@ -2017,8 +2017,8 @@ chart` (the 9 app/spec files: `chart-primitives.tsx`/`.test.tsx`, `capability-ch
   - **Status**: done
   - **Notes**: appended the AC-15/AC-16/AC-17 `Scenario:` blocks to `ai-benchmark.feature` right
     before the existing AC-36 scenario (matching PRD order). `npx nx run
-ayokoding-www:specs:structure-validation` → `specs structure validate: 0 finding(s) for
-"ayokoding"`, exit 0.
+    ayokoding-www:specs:structure-validation` → `specs structure validate: 0 finding(s) for
+    "ayokoding"`, exit 0.
 - [x] [AI] **Y-1 RED**: bind AC-15 — command: `npx nx run ayokoding-www:test:unit` — acceptance: fails
   - _Gherkin (binds) → AC-15 "A metered model shows separate labelled input and output bars"_
 
@@ -2034,8 +2034,8 @@ ayokoding-www:specs:structure-validation` → `specs structure validate: 0 findi
   - **Status**: done
   - **Notes**: bound the AC-15 `Scenario` in `<USTEPS>ai-benchmark.steps.tsx`, importing the
     not-yet-created `PriceChart` from `@/features/ai-benchmark/shell/price-chart`. `npx nx run
-ayokoding-www:test:unit` failed as expected: `Failed to resolve import
-"@/features/ai-benchmark/shell/price-chart"` — 1 failed test file (`ai-benchmark.steps.tsx`),
+    ayokoding-www:test:unit` failed as expected: `Failed to resolve import
+    "@/features/ai-benchmark/shell/price-chart"` — 1 failed test file (`ai-benchmark.steps.tsx`),
     138 preexisting files stayed green (`138 passed (139)`). The same run failure covers Y-3 and
     Y-5's RED too (`@amiceli/vitest-cucumber` fails the WHOLE steps file the moment any bound
     scenario's target module is missing — same structural class documented at Phase 6's A-2 note —
@@ -2072,7 +2072,7 @@ ayokoding-www:test:unit` failed as expected: `Failed to resolve import
   - **Status**: done
   - **Notes**: bound in the same edit as Y-1/Y-5 (see Y-1's note) — red for the identical
     `price-chart` module-resolution reason, confirmed by the same `npx nx run
-ayokoding-www:test:unit` run.
+    ayokoding-www:test:unit` run.
 
 - [x] [AI] **Y-4 GREEN**: render the subscription group as a labelled text list naming the plan cost
       and its caps — command: `npx nx run ayokoding-www:test:unit` — acceptance: AC-16 passes; a
@@ -2098,7 +2098,7 @@ ayokoding-www:test:unit` run.
   - **Status**: done
   - **Notes**: bound in the same edit as Y-1/Y-3 (see Y-1's note) — red for the identical
     `price-chart` module-resolution reason, confirmed by the same `npx nx run
-ayokoding-www:test:unit` run.
+    ayokoding-www:test:unit` run.
 
 - [x] [AI] **Y-6 GREEN**: consume `lowestRate` from `<CORE>price.ts` and render the "lowest available
       harness rate" statement as a localized chart subtitle
@@ -2122,10 +2122,10 @@ ayokoding-www:test:unit` run.
     renders in neither place (matches `model-table.tsx`'s existing "not reported" treatment,
     already covered by AC-21/AC-30's per-cell checks). The chart states its lowest-rate policy via
     a localized `price-chart-subtitle` (AC-17). Verification: `npx vitest run --project unit-fe
-src/features/ai-benchmark/shell/price-chart.test.tsx` → `PASS (2) FAIL (2)` at this point (the
+    src/features/ai-benchmark/shell/price-chart.test.tsx` → `PASS (2) FAIL (2)` at this point (the
     2 failures are the Y-9-target responsive-placement tests, deliberately written into
     `price-chart.test.tsx` now and confirmed still red — see Y-9's own note); `npx vitest run
---project unit-fe test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (137) FAIL (0)`, confirming
+    --project unit-fe test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (137) FAIL (0)`, confirming
     AC-15/AC-16/AC-17 all pass (the AC-36 price-half scenario in this same file still passes at this
     point too, because it is still the Phase-6 vacuous stub — Y-7 replaces it next). Added three
     translation keys (`aiBenchPriceChartTitle`, `aiBenchPriceLowestSubtitle`,
@@ -2155,9 +2155,9 @@ src/features/ai-benchmark/shell/price-chart.test.tsx` → `PASS (2) FAIL (2)` at
     red (the bundled Y-2/Y-4/Y-6 implementation had already added `role="img"`/`<title>` to the
     price SVG, mirroring `capability-chart.tsx`), temporarily removed both from `price-chart.tsx`
     before running the check. `npx vitest run --project unit-fe
-test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (136) FAIL (1)`, the one failure being
+    test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (136) FAIL (1)`, the one failure being
     exactly this new assertion (`Unable to find an accessible element with the role "img" and name
-"Price by model"` at line 1130, the price-half `And` step) — every other scenario, including
+    "Price by model"` at line 1130, the price-half `And` step) — every other scenario, including
     the AC-36 capability half, stayed green.
 
 - [x] [AI] **Y-8 GREEN**: give the price SVG `role="img"` and a localized `<title>`
@@ -2165,8 +2165,8 @@ test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (136) FAIL (1)`, the one fa
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: restored `role="img"`, `aria-labelledby={titleId}`, and `<title
-id={titleId}>{t(locale, "aiBenchPriceChartTitle")}</title>` on the price SVG. `npx vitest run
---project unit-fe test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (137) FAIL (0)` — AC-36
+    id={titleId}>{t(locale, "aiBenchPriceChartTitle")}</title>` on the price SVG. `npx vitest run
+    --project unit-fe test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (137) FAIL (0)` — AC-36
     now passes in full for both charts.
 - [x] [AI] **Y-9 RED**: extend `<SHELL>price-chart.test.tsx` asserting both the mobile variant
       (a two-line `in` / `out` block per model below `md`) and the `md`/`lg` variant (two bars
@@ -2182,9 +2182,9 @@ id={titleId}>{t(locale, "aiBenchPriceChartTitle")}</title>` on the price SVG. `n
     the ALREADY-EXISTING `price-chart-label-in-*`/`-out-*` desktop labels (AC-15's Y-2 target,
     reused here as the "desktop" variant rather than renamed, so the AC-15/AC-17 Gherkin bindings
     need no change), plus a NEW `price-chart-ticks` lg-only axis row. `npx vitest run --project
-unit-fe src/features/ai-benchmark/shell/price-chart.test.tsx` → `PASS (2) FAIL (2)`: the 2
+    unit-fe src/features/ai-benchmark/shell/price-chart.test.tsx` → `PASS (2) FAIL (2)`: the 2
     failures are exactly these two responsive-placement tests (`Unable to find an element by:
-[data-testid="price-chart-mobile-in-responsive-model"]` and the `price-chart-ticks` lookup) —
+    [data-testid="price-chart-mobile-in-responsive-model"]` and the `price-chart-ticks` lookup) —
     the 2 subscription-group tests (Y-4's target) stayed green.
 - [x] [AI] **Y-10 GREEN**: implement the responsive price-chart strategy — a two-line `in` / `out`
       block per model below `md`, two bars sharing a row at `md`, wider plot area with axis ticks at
@@ -2198,7 +2198,7 @@ unit-fe src/features/ai-benchmark/shell/price-chart.test.tsx` → `PASS (2) FAIL
     tick row (a new local `tickValues(max, count)` helper — 5 evenly spaced values from 0 to the
     data-driven axis max, since price has no fixed domain constant the way the capability index
     does). `npx vitest run --project unit-fe src/features/ai-benchmark/shell/price-chart.test.tsx
-test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (141) FAIL (0)` — both previously-red
+    test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (141) FAIL (0)` — both previously-red
     responsive tests now pass, and every other price/capability scenario stayed green.
 - [x] [AI] **Y-11 REFACTOR**: hoist anything both charts now duplicate into
       `<SHELL>chart-primitives.tsx` — this is the step that proves the primitive abstraction, which is
@@ -2217,7 +2217,7 @@ test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (141) FAIL (0)` — both pr
     both into `chart-primitives.tsx`: `bandLabel(band, locale)` (exported function) and
     `evenTicks(max, count)` + `<TickRow testId tickTestId values x y format>` (exported pure
     function + component) — `evenTicks(100, 5)` reproduces capability's original `[0, 20, 40, 60,
-80, 100]` tick values exactly, so no chart's rendered tick VALUES changed, only where the
+    80, 100]` tick values exactly, so no chart's rendered tick VALUES changed, only where the
     generator lives. Both `capability-chart.tsx` and `price-chart.tsx` now import `bandLabel`,
     `evenTicks`, and `TickRow` from `chart-primitives.tsx` instead of carrying their own copies;
     neither file defines a local `bandLabel`/`tickValues` function anymore
@@ -2229,10 +2229,10 @@ test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (141) FAIL (0)` — both pr
     subscriptions to a separate list; the axis domain is a fixed constant for capability vs
     data-driven for price), so forcing them into one shared function would be premature
     abstraction, not deduplication. Verification: `npx vitest run --project unit-fe
-src/features/ai-benchmark test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (158) FAIL (0)`
+    src/features/ai-benchmark test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (158) FAIL (0)`
     (up from 151 before this step's new primitive tests — no regression, 7 net-new tests: 6 for the
     hoisted primitives + the `bandLabel` locale-distinctness fix). `grep -rn
-"hue-plum\|hue-teal\|hue-honey\|#[0-9a-fA-F]\{6\}" apps/ayokoding-www/src/features/ai-benchmark/shell/`
+    "hue-plum\|hue-teal\|hue-honey\|#[0-9a-fA-F]\{6\}" apps/ayokoding-www/src/features/ai-benchmark/shell/`
     printed nothing (exit 1, no matches) — the color-token discipline established at Phase 6's A-17
     still holds after the refactor.
 
@@ -2245,7 +2245,7 @@ src/features/ai-benchmark test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: fresh (`--skip-nx-cache`) run → `Test Files 141 passed (141)`, `Tests 3014 passed |
-6 skipped (3020)`, exit 0. The 6 skips match the Phase-5/6-baseline skip count exactly (same
+    6 skipped (3020)`, exit 0. The 6 skips match the Phase-5/6-baseline skip count exactly (same
     figure recorded at Phase 6 Gate's own check) and are not `.skip()`/`.only()`/`.todo()` calls.
 - [x] [AI] `npx nx run ayokoding-www:specs:behavior:coverage` exits 0
   - **Date**: 2026-07-29
@@ -2257,7 +2257,7 @@ src/features/ai-benchmark test/unit/fe-steps/ai-benchmark.steps.tsx` → `PASS (
   - **Notes**: this is the first e2e run against this Phase 6-7 unit's changes. The webServer needed
     a fresh `npx nx run ayokoding-www:build` first (no prior standalone build existed in this
     worktree) — confirmed `/[locale]/tools/ai-benchmark` compiled into the route list. Then `npx nx
-run ayokoding-www-fe-e2e:test:e2e` → `629 passed`, `253 skipped` (the `skip-scenario` `-`
+    run ayokoding-www-fe-e2e:test:e2e` → `629 passed`, `253 skipped` (the `skip-scenario` `-`
     markers for plain-`@unit` scenarios per DD-22, including every `@unit`-only AI-benchmark
     scenario — AC-15/AC-16/AC-17 and the capability-scoring rules are unit-only by design), exit 0.
     Zero failures — no transient-contention flake observed, so no re-run was needed. Every
@@ -2276,13 +2276,13 @@ run ayokoding-www-fe-e2e:test:e2e` → `629 passed`, `253 skipped` (the `skip-sc
     in the predictable "light" band), reads each chart's `[data-testid^="…-row-"]` order within
     `…-band-light`, and asserts both orderings equal `["order-a", "order-b", "order-c"]` (the
     descending-composite-index canonical order). `npx vitest run --project unit-fe
-src/features/ai-benchmark/shell/chart-order-parity.test.tsx` → `PASS (1) FAIL (0)`.
+    src/features/ai-benchmark/shell/chart-order-parity.test.tsx` → `PASS (1) FAIL (0)`.
 - [x] [AI] The page is still unlinked — acceptance: `grep -c "tools/ai-benchmark" <TOOLSIDX> <FOOTER>`
       prints `0` for both files
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: `grep -c "tools/ai-benchmark" apps/ayokoding-www/src/app/\[locale\]/tools/page.tsx
-apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` → `...page.tsx:0` and
+    apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` → `...page.tsx:0` and
     `...footer.tsx:0` — the price chart's page-wiring at Y-7 only touched
     `benchmark-content.tsx` (the AI-benchmark route's own client component), not either
     navigation-surface file.
@@ -2290,7 +2290,7 @@ apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` → `...page.tsx:0` 
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: `npx nx affected -t typecheck lint --base=origin/main` → `Successfully ran targets
-typecheck, lint for 25 projects and 6 tasks they depend on` (52 of 56 tasks served from cache).
+    typecheck, lint for 25 projects and 6 tasks they depend on` (52 of 56 tasks served from cache).
     The only new warning in this plan's own files is `jsx-a11y(prefer-tag-over-role)` on
     `price-chart.tsx`'s `role="img"` — the SAME warning class already recorded and justified for
     `capability-chart.tsx` at Phase 6's A-3..A-16 note (same pattern, same non-blocking
@@ -2316,7 +2316,7 @@ typecheck, lint for 25 projects and 6 tasks they depend on` (52 of 56 tasks serv
     `e40087390c9a1c8c92f091a9377c1939f992399f` concluded `success`: `validate-env` (run
     `30436687723`), `publish-images` (run `30436687654`), `pr-quality-gate` (run `30436687640`,
     the TypeScript/.NET/Rust/Markdown quality gates). `gh run list --branch main --limit 5
---json databaseId,status,conclusion,headSha` confirms all three `"status":"completed"`,
+    --json databaseId,status,conclusion,headSha` confirms all three `"status":"completed"`,
     `"conclusion":"success"`.
 
 > **Pause Safety**: both requested diagrams render, banded, on the still-unlinked page, backed by the
@@ -2334,13 +2334,13 @@ typecheck, lint for 25 projects and 6 tasks they depend on` (52 of 56 tasks serv
       gate, so this worktree must exist before this phase's own work begins:
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters rev-parse
---show-toplevel` prints the worktree path
+  --show-toplevel` prints the worktree path
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: reconciled retroactively during the PR #118 cycle-3 review fix pass (this checklist
     was never updated when the phase actually ran) — verified against the real repo state at head
     `fd7d5ec73` rather than asserted. `git -C
-worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters rev-parse --show-toplevel` prints
+    worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters rev-parse --show-toplevel` prints
     `~/ose-projects/ose-public/worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters`,
     and the worktree's branch is `ayokoding-www-tools-ai-benchmark/phase-8-filters`, tracking
     `origin/ayokoding-www-tools-ai-benchmark/phase-8-filters` — the worktree this phase's three
@@ -2357,7 +2357,7 @@ worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters rev-parse --show-topl
     `grep -n "AC-18\|AC-22\|AC-23\|AC-24\|AC-25\|AC-26\|AC-27\|AC-28" <that file>` finds every one).
     `npx nx run ayokoding-www:specs:behavior:coverage` (the coverage target that supersedes the
     structure-validation acceptance cited here) → `Spec coverage valid! 42 specs, 327 scenarios,
-1177 steps — all covered.`, exit 0.
+    1177 steps — all covered.`, exit 0.
 - [x] [AI] **N-1 RED**: bind AC-22 in both the unit and e2e step files
       — command: `npx nx run ayokoding-www:test:unit` — acceptance: fails
   - _Gherkin (binds) → AC-22 "The page with no query parameters shows the whole roster" — same
@@ -2374,7 +2374,7 @@ worktrees/ayokoding-www-tools-ai-benchmark-phase-8-filters rev-parse --show-topl
   - **Status**: done
   - **Notes**: reconciled retroactively (see the worktree-provisioning note above). AC-22 is bound
     at `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1232` (`@covers … "The page
-with no query parameters shows the whole roster"`) and its e2e counterpart. Verified currently
+    with no query parameters shows the whole roster"`) and its e2e counterpart. Verified currently
     passing as part of the full green unit suite (see N-2's note for the run).
 
 - [x] [AI] **N-2 GREEN**: wire `decodeState(useSearchParams())` in `<ROUTE>benchmark-content.tsx` and
@@ -2404,7 +2404,7 @@ with no query parameters shows the whole roster"`) and its e2e counterpart. Veri
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1253` (`@covers … "A harness
-parameter narrows both charts and the table"`). Verified currently passing as part of the same
+    parameter narrows both charts and the table"`). Verified currently passing as part of the same
     full green unit run cited at N-2.
 
 - [x] [AI] **N-4 GREEN**: create `<SHELL>benchmark-filters.tsx` with the harness selector, pushing
@@ -2435,7 +2435,7 @@ parameter narrows both charts and the table"`). Verified currently passing as pa
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1285` (`@covers … "A class
-parameter narrows both charts and the table"`). Verified currently passing as part of the same
+    parameter narrows both charts and the table"`). Verified currently passing as part of the same
     full green unit run cited at N-2.
 
 - [x] [AI] **N-6 GREEN**: add the class selector — command: `npx nx run ayokoding-www:test:unit`
@@ -2460,7 +2460,7 @@ parameter narrows both charts and the table"`). Verified currently passing as pa
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1313` (`@covers … "Harness and
-class parameters intersect"`). Verified currently passing as part of the same full green unit
+    class parameters intersect"`). Verified currently passing as part of the same full green unit
     run cited at N-2.
 
 - [x] [AI] **N-8 GREEN**: intersect both filters over one filtered dataset for membership/display,
@@ -2494,7 +2494,7 @@ class parameters intersect"`). Verified currently passing as part of the same fu
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1349` (`@covers … "A harness
-filter switches the price chart to that harness's rate"`) plus its e2e counterpart in
+    filter switches the price chart to that harness's rate"`) plus its e2e counterpart in
     `apps/ayokoding-www-fe-e2e/src/steps/ai-benchmark.steps.ts`. Verified currently passing as part
     of the same full green unit run cited at N-2.
 
@@ -2528,7 +2528,7 @@ filter switches the price chart to that harness's rate"`) plus its e2e counterpa
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1371` (`@covers … "An
-unrecognized filter value falls back to the unfiltered view"`). Verified currently passing as
+    unrecognized filter value falls back to the unfiltered view"`). Verified currently passing as
     part of the same full green unit run cited at N-2.
 
 - [x] [AI] **N-12 GREEN**: confirm the sanitizer path surfaces no error to the reader
@@ -2538,7 +2538,7 @@ unrecognized filter value falls back to the unfiltered view"`). Verified current
   - **Notes**: reconciled retroactively. `core/url-state.ts`'s `sanitizeState`/`decodeState` drop
     any harness/class value that is not in `HARNESS_IDS`/`BANDS` and resolve it to `undefined`
     (unfiltered) rather than throwing — `url-state.unit.test.ts` covers this directly (`an unknown
-harness value decodes to undefined`, `sanitizeState drops unknown values without throwing`).
+    harness value decodes to undefined`, `sanitizeState drops unknown values without throwing`).
     AC-26 passes as part of the N-2 test run.
 - [x] [AI] **N-13 RED**: bind AC-28 — command: `npx nx run ayokoding-www:test:unit` — acceptance: fails
   - _Gherkin (binds) → AC-28 "A filter combination matching no model renders an explicit empty state"_
@@ -2555,7 +2555,7 @@ harness value decodes to undefined`, `sanitizeState drops unknown values without
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www/test/unit/fe-steps/ai-benchmark.steps.tsx:1397` (`@covers … "A filter
-combination matching no model renders an explicit empty state"`). Verified currently passing as
+    combination matching no model renders an explicit empty state"`). Verified currently passing as
     part of the same full green unit run cited at N-2.
 
 - [x] [AI] **N-14 GREEN**: render a localized empty state and suppress both chart plot areas when the
@@ -2583,7 +2583,7 @@ combination matching no model renders an explicit empty state"`). Verified curre
   - **Status**: done
   - **Notes**: reconciled retroactively. Bound at
     `apps/ayokoding-www-fe-e2e/src/steps/ai-benchmark.steps.ts:118-131` (`@covers … "A reloaded
-filtered URL reproduces the same view"`) — navigates to
+    filtered URL reproduces the same view"`) — navigates to
     `/en/tools/ai-benchmark?harness=cursor&class=opus`, reloads via `page.reload()`, and compares
     row ids before/after. Verified currently passing (see N-16's note for the e2e run).
 
@@ -2609,7 +2609,7 @@ filtered URL reproduces the same view"`) — navigates to
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: reconciled retroactively. `benchmark-filters.test.tsx`'s `describe("BenchmarkFilters
-— responsive layout")` block asserts both variants render simultaneously (`renders a collapsed
+    — responsive layout")` block asserts both variants render simultaneously (`renders a collapsed
     <details> disclosure (mobile) and an inline bar (desktop) at once`) and expose the same
     accessible control names (`both variants expose the same accessible control names for the
     harness and class selectors`). Verified currently passing as part of the same full green unit
@@ -2652,7 +2652,7 @@ filtered URL reproduces the same view"`) — navigates to
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: reconciled retroactively. `Spec coverage valid! 42 specs, 327 scenarios, 1177
-steps — all covered.`, exit 0.
+    steps — all covered.`, exit 0.
 - [ ] [AI] `npx nx run ayokoding-www-fe-e2e:test:e2e` exits 0
   - **Date**: 2026-07-29
   - **Status**: NOT done — left unticked deliberately, do not bulk-tick
@@ -2665,7 +2665,7 @@ steps — all covered.`, exit 0.
     language switching, `ia-navigation-revamp`, `learn-three-bucket`, `learn-reorg-redirects`, or
     (once) `app-shell/accessibility` — none of which is a file this PR's 16-file diff touches (confirmed:
     `git diff --stat e40087390..fd7d5ec73 -- apps/ayokoding-www apps/ayokoding-www-fe-e2e
-specs/apps/ayokoding` lists only `ai-benchmark`-scoped paths plus `i18n/core/translations.ts`, which
+    specs/apps/ayokoding` lists only `ai-benchmark`-scoped paths plus `i18n/core/translations.ts`, which
     the failing i18n scenario does not exercise). Every one of the six `ai-benchmark` e2e scenarios
     this phase and the prior Phase 5-7 units added (the two locale-heading scenarios, "Each chart
     exposes an accessible name", "The page with no query parameters shows the whole roster", "A
@@ -2684,7 +2684,7 @@ specs/apps/ayokoding` lists only `ai-benchmark`-scoped paths plus `i18n/core/tra
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: reconciled retroactively. `grep -c "tools/ai-benchmark"
-apps/ayokoding-www/src/app/\[locale\]/tools/page.tsx
+    apps/ayokoding-www/src/app/\[locale\]/tools/page.tsx
     apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` → `...page.tsx:0` and
     `...footer.tsx:0` — Phase 8's wiring only touched `benchmark-content.tsx` and
     `benchmark-filters.tsx`, neither of which is either navigation-surface file.
@@ -2710,7 +2710,7 @@ apps/ayokoding-www/src/app/\[locale\]/tools/page.tsx
     `"state":"MERGED"`, `"mergedAt":"2026-07-29T13:35:30Z"`, merge commit
     `075702c6c521879cfc342c306ba1c2ba671e9a4a`. Fast-forwarded local `main` to `origin/main` at
     that commit and removed the worktree: `git worktree list | grep -c
-ayokoding-www-tools-ai-benchmark-phase-8-filters` → `0`.
+    ayokoding-www-tools-ai-benchmark-phase-8-filters` → `0`.
 - [x] [AI] Run [Post-Push CI Verification](#post-push-ci-verification)
   - **Date**: 2026-07-29
   - **Status**: done
@@ -2718,7 +2718,7 @@ ayokoding-www-tools-ai-benchmark-phase-8-filters` → `0`.
     `075702c6c521879cfc342c306ba1c2ba671e9a4a` concluded `success`: `validate-env` (run
     `30456713982`), `publish-images` (run `30456714008`), `pr-quality-gate` (run `30456714296`,
     covering TypeScript/.NET/Rust/Markdown quality gates). `gh run view 30456714296 --json
-status,conclusion` → `"status":"completed"`, `"conclusion":"success"`.
+    status,conclusion` → `"status":"completed"`, `"conclusion":"success"`.
 
 > **Pause Safety**: the page is functionally complete and still unlinked — every behaviour the plan
 > promised works at a direct URL. Safe to stop. To resume: `npx nx run ayokoding-www:test:quick`.
@@ -2737,7 +2737,7 @@ status,conclusion` → `"status":"completed"`, `"conclusion":"success"`.
       unit's first phase, before its boundary at Phase 10:
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-9-10-verify-reveal-retest origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-9-10-verify-reveal-retest
-rev-parse --show-toplevel` prints the worktree path
+  rev-parse --show-toplevel` prints the worktree path
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: worktree created on branch `ayokoding-www-tools-ai-benchmark/phase-9-10-verify-reveal-retest`
@@ -2858,7 +2858,7 @@ rev-parse --show-toplevel` prints the worktree path
   - **Status**: done
   - **Notes**: scenario appended to `<SPECS>ai-benchmark.feature` tagged `@e2e @no-unit-binding` (the
     second tag keeps `test/unit/fe-steps/ai-benchmark.steps.tsx`'s `describeFeature({ excludeTags:
-["no-unit-binding"] })` from also excluding the file's many `@unit @e2e` dual-tagged scenarios —
+    ["no-unit-binding"] })` from also excluding the file's many `@unit @e2e` dual-tagged scenarios —
     jsdom cannot resolve `oklch()` through a cascade, so this scenario is e2e-only by design, never
     unit-bound). Bound in `<ESTEPS>ai-benchmark.steps.ts` via a `<canvas>` 2D context that rasterizes
     each token's resolved colour to concrete sRGB bytes, then the standard WCAG relative-luminance +
@@ -2980,7 +2980,7 @@ rev-parse --show-toplevel` prints the worktree path
     not run `test:e2e` at all (confirmed at Phase 8), so this is a pre-existing environmental gap, not
     a regression. Scoped verification specific to this phase's own changes —
     `npx playwright test --grep "AI model benchmark|Tools index|Band colours" --project=chromium
---project=firefox --project=webkit --workers=2` — ran clean except 5 sporadic `page.goto` timeout
+    --project=firefox --project=webkit --workers=2` — ran clean except 5 sporadic `page.goto` timeout
     failures under concurrency (same flake signature); every one of those 5, plus every AC-38/AC-3
     scenario, was independently re-run at `--workers=1` and passed 100% (confirmed via
     `test-results/junit.xml`: 6/6 "Band colours meet contrast in both themes" instances pass across
@@ -3042,7 +3042,7 @@ rev-parse --show-toplevel` prints the worktree path
     second `Scenario(...)` block (each scenario in this file owns its own local `Given`/`When`/`Then`
     closures, so the calculator scenario's binding could not simply be reused) and in
     `<ESTEPS>tools-index.steps.ts` as two new step registrations (`Given("I am on the tools index
-page", ...)` was already registered by the calculator scenario and is shared by step-text match).
+    page", ...)` was already registered by the calculator scenario and is shared by step-text match).
     At the point these bindings were written, `<TOOLSIDX>` had no AI-benchmark `<li>` yet, so the
     scenario genuinely failed (`getByRole("link", { name: /ai (model )?benchmark/i })` found nothing).
 
@@ -3054,7 +3054,7 @@ page", ...)` was already registered by the calculator scenario and is shared by 
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: `<TOOLSIDX>` gained a second `<li>` mirroring the calculator entry exactly (`<Link
-href="./tools/ai-benchmark">{t(locale, "toolsPageAiBenchLink")}</Link>` +
+    href="./tools/ai-benchmark">{t(locale, "toolsPageAiBenchLink")}</Link>` +
     `<p data-testid="tool-desc-ai-benchmark">{t(locale, "toolsPageAiBenchDesc")}</p>`).
     `toolsPageAiBenchLink`/`toolsPageAiBenchDesc` added to both locales in `<I18N>` ("AI Model
     Benchmark" / "Compare coding-agent models by capability, class, and per-token price, every figure
@@ -3079,7 +3079,7 @@ href="./tools/ai-benchmark">{t(locale, "toolsPageAiBenchLink")}</Link>` +
   - **Date**: 2026-07-29
   - **Status**: done
   - **Notes**: `grep -c "tools/ai-benchmark" apps/ayokoding-www/src/app/\[locale\]/tools/page.tsx
-apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` →
+    apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` →
     `.../page.tsx:1` and `.../footer.tsx:1` — both non-zero, exactly inverting the Phase 8 Gate's
     `grep -c ... → 0` for both files.
 - [x] [AI] **R-5 REFACTOR**: confirm no other tool-listing surface was missed — acceptance:
@@ -3219,7 +3219,7 @@ apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` →
   - **Area/Component**: `<FEAT>shell/evidence-badge.tsx` (`dotClass`, lines 50–64);
     `<FEAT>shell/model-table.tsx` (lines 124, 197).
   - **Repo-grounded evidence**: `grep -rn "bg-emerald-\|bg-amber-\|bg-sky-\|bg-rose-\|text-amber-"
-apps/ayokoding-www/src/features/ai-benchmark --include="*.tsx"` returns 6 hits, all inside this
+    apps/ayokoding-www/src/features/ai-benchmark --include="*.tsx"` returns 6 hits, all inside this
     feature; the identical grep with `--include="*.tsx"` across the rest of
     `apps/ayokoding-www/src` (excluding `ai-benchmark`) returns zero hits — confirming this raw-palette
     pattern is net-new to this feature, not a pre-existing site-wide convention.
@@ -3256,7 +3256,7 @@ apps/ayokoding-www/src/features/ai-benchmark --include="*.tsx"` returns 6 hits, 
     `bg-[var(--evidence-*)]`/`text-[var(--evidence-*)]` Tailwind v4 arbitrary-value classes,
     dropping every `bg-emerald-*`/`bg-amber-*`/`bg-sky-*`/`bg-rose-*`/`text-amber-*` literal.
     Verified: `grep -rn "bg-emerald-\|bg-amber-\|bg-sky-\|bg-rose-\|text-amber-"
-apps/ayokoding-www/src/features/ai-benchmark --include="*.tsx"` now returns a single hit — an
+    apps/ayokoding-www/src/features/ai-benchmark --include="*.tsx"` now returns a single hit — an
     explanatory code comment at `model-table.tsx:126` describing the removed pattern — and no live
     violation.
 
@@ -3273,7 +3273,7 @@ apps/ayokoding-www/src/features/ai-benchmark --include="*.tsx"` now returns a si
     `hover:bg-muted/50` and cell padding `p-2`.
     `apps/ayokoding-www/src/features/cost-of-living-calculator/shell/min-role.tsx` imports and uses
     exactly these primitives (`import { Table, TableBody, TableCaption, TableCell, TableHead,
-TableHeader, TableRow } from "@open-sharia-enterprise/web-ui"`). `model-table.tsx` instead hand-
+    TableHeader, TableRow } from "@open-sharia-enterprise/web-ui"`). `model-table.tsx` instead hand-
     rolls a raw `<table>`/`<thead>`/`<tbody>`/`<tr>`/`<th>`/`<td>` with row hover `hover:bg-muted/40`
     and cell padding `px-3 py-2` — subtly different from the primitive's own values. The Phase 1
     D-0 survey step (`prd.md` §R5 grounding note) already identified `Table` as available and
@@ -3356,7 +3356,7 @@ TableHeader, TableRow } from "@open-sharia-enterprise/web-ui"`). `model-table.ts
     `<main id="main-content">` is the sole landmark; page components render a non-landmark wrapper
     (e.g. `<div>`).
   - **Actual Result**: `main` count is `2` on both pages — `<main id="main-content"
-class="flex-1 outline-none">` (from `layout.tsx`) containing a second, nested
+    class="flex-1 outline-none">` (from `layout.tsx`) containing a second, nested
     `<main class="mx-auto max-w-6xl space-y-4 px-4 py-6">` (Tools index) /
     `<main data-testid="ai-bench-page" class="mx-auto max-w-6xl space-y-6 px-4 py-6">`
     (AI Benchmark).
@@ -3414,7 +3414,7 @@ class="flex-1 outline-none">` (from `layout.tsx`) containing a second, nested
     `router.push`. _Hypothesis: this is a shared, site-wide component, so the fix likely benefits
     every query-string-bearing page (e.g. the cost-of-living calculator), not only this tool._
   - **Resolution (2026-07-29)**: extracted a pure `buildLocaleSwitchHref(pathname, searchParams,
-newLocale)` function in `language-switcher.tsx` that rewrites the first path segment to the new
+    newLocale)` function in `language-switcher.tsx` that rewrites the first path segment to the new
     locale and reappends `searchParams.toString()` when non-empty; `switchLocale` now calls
     `router.push(buildLocaleSwitchHref(pathname, searchParams, newLocale))`. Since this is the shared,
     site-wide language switcher, the fix benefits every query-string-bearing page, not only this
@@ -3450,7 +3450,7 @@ newLocale)` function in `language-switcher.tsx` that rewrites the first path seg
   - **Evidence**: raw Playwright output (scratch scripts, not committed) across 4 repeats:
     `Repeat 1/2/3 URL: http://localhost:3101/en/tools/ai-benchmark?class=opus` (harness dropped every
     time) and `Reverse order (class then harness, no wait) URL:
-http://localhost:3101/en/tools/ai-benchmark?harness=claude-code` (class dropped). No screenshot —
+    http://localhost:3101/en/tools/ai-benchmark?harness=claude-code` (class dropped). No screenshot —
     the defect is a URL/state race, not a visual difference.
   - **Reproducibility**: Always (4/4).
   - **Defect type**: Functional.
@@ -3492,7 +3492,7 @@ http://localhost:3101/en/tools/ai-benchmark?harness=claude-code` (class dropped)
     empty-state `<p data-testid="ai-bench-empty-state">` in `<ROUTE>benchmark-content.tsx`.
   - **Environment**: read via `grep` against both source files, 2026-07-29.
   - **Steps to Reproduce**: (1) `grep -n "aria-live\|role=\"status\"" <FEAT>shell/benchmark-filters.tsx
-<ROUTE>benchmark-content.tsx`; (2) observe no match in either file.
+    <ROUTE>benchmark-content.tsx`; (2) observe no match in either file.
   - **Expected Result**: per WCAG 2.2 SC 4.1.3 (Status Messages), a status update that is not itself a
     focus change should be programmatically determinable via `role="status"`/`aria-live` so assistive
     technology announces it without requiring focus to move — the result-count text and the
@@ -3540,7 +3540,7 @@ http://localhost:3101/en/tools/ai-benchmark?harness=claude-code` (class dropped)
     `<USTEPS>ai-benchmark.steps.tsx` — asserts the desktop harness `<select>` resolves to
     `claude-code` (the first value) and the table narrows to exactly the claude-code-harness models.
     Verified: `npx nx run ayokoding-www:test:unit` passes; `npx nx run
-ayokoding-www:specs:behavior:coverage` exits 0 with the new scenario covered.
+    ayokoding-www:specs:behavior:coverage` exits 0 with the new scenario covered.
 
 > `web-usability-tester` ran a `standard`-depth, spec-blind pass (`output-mode: delivery`) against
 > `http://localhost:3101`, entering exclusively via `/en` and `/id` → the top-nav "Tools"/"Alat" link
@@ -3831,7 +3831,7 @@ spec-aware reviewer MUST confirm these are not already covered before adding the
     rendered `value` includes the title. Verified: full e2e suite scenario
     "Global search surfaces the Tools pages" passes
     (`npx playwright test -g "Global search surfaces the Tools pages"`); `npx nx run
-ayokoding-www:test:unit` passes (including the new regression test).
+    ayokoding-www:test:unit` passes (including the new regression test).
 
 - [x] [AI] **USS-002**: paired with **UWT-002** and **UWT-003** — the page should provide a visible,
       always-available legend defining the four capability classes (Opus/Sonnet/Light/Unrated) and
@@ -3899,7 +3899,7 @@ ayokoding-www:test:unit` passes (including the new regression test).
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: `grep -n "tools/ai-benchmark" apps/ayokoding-www/src/app/[locale]/tools/page.tsx
-apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` returns 2 hits (one per file) —
+    apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` returns 2 hits (one per file) —
     confirmed at R-4 and reconfirmed here.
 - [x] [AI] Every rule-15 EWT/UWT/DWT defect finding under **Rule-15 retest follow-ups** is ticked, or
       the section records the explicit no-findings line
@@ -3911,8 +3911,8 @@ apps/ayokoding-www/src/features/app-shell/shell/footer.tsx` returns 2 hits (one 
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: `npx nx affected -t typecheck lint test:quick specs:behavior:coverage --base=origin/main
---parallel=3` → `Successfully ran targets typecheck, lint, test:quick, specs:behavior:coverage
-for 27 projects and 6 tasks they depend on` (70/114 tasks served from cache, rest ran fresh).
+    --parallel=3` → `Successfully ran targets typecheck, lint, test:quick, specs:behavior:coverage
+    for 27 projects and 6 tasks they depend on` (70/114 tasks served from cache, rest ran fresh).
 - [x] [AI] Run the [Delivery-Boundary Integration Protocol](#delivery-boundary-integration-protocol)
       for branch `ayokoding-www-tools-ai-benchmark/phase-9-10-verify-reveal-retest` in worktree
       `worktrees/ayokoding-www-tools-ai-benchmark-phase-9-10-verify-reveal-retest/`
@@ -3960,7 +3960,7 @@ for 27 projects and 6 tasks they depend on` (70/114 tasks served from cache, res
     `b705280b6ea3bb9ec8f44206ded1ab836a7c6c0d`. Fast-forwarded local `main` to `origin/main` at that
     commit (`git rev-parse main origin/main` → both `b705280b6ea3bb9ec8f44206ded1ab836a7c6c0d`) and
     removed the worktree: `git worktree list | grep -c
-ayokoding-www-tools-ai-benchmark-phase-9-10-verify-reveal-retest` → `0`.
+    ayokoding-www-tools-ai-benchmark-phase-9-10-verify-reveal-retest` → `0`.
 
 - [x] [AI] Run [Post-Push CI Verification](#post-push-ci-verification)
   - **Date**: 2026-07-29
@@ -3988,14 +3988,14 @@ ayokoding-www-tools-ai-benchmark-phase-9-10-verify-reveal-retest` → `0`.
       unit's first phase, before its boundary at Phase 12:
       `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-11-12-capture-archival origin/main`
       — acceptance: `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-11-12-capture-archival
-rev-parse --show-toplevel` prints the worktree path
+  rev-parse --show-toplevel` prints the worktree path
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: `git worktree add worktrees/ayokoding-www-tools-ai-benchmark-phase-11-12-capture-archival
-origin/main -b ayokoding-www-tools-ai-benchmark/phase-11-12-capture-archival` → created at
+    origin/main -b ayokoding-www-tools-ai-benchmark/phase-11-12-capture-archival` → created at
     `b705280b6ea3bb9ec8f44206ded1ab836a7c6c0d` (origin/main HEAD at provisioning time).
     `git -C worktrees/ayokoding-www-tools-ai-benchmark-phase-11-12-capture-archival rev-parse
---show-toplevel` → prints the worktree path.
+    --show-toplevel` → prints the worktree path.
 - [x] [AI] Apply the litmus test to every `<PLAN>learnings.md` entry — keep only if a durable surface
       would catch this automatically next time; discard the rest with a one-line reason
       — acceptance: every entry has either a route or a discard reason
@@ -4012,7 +4012,7 @@ origin/main -b ayokoding-www-tools-ai-benchmark/phase-11-12-capture-archival` �
   - **Status**: done
   - **Notes**: re-verified all 4 entries — no secret, credential, token, or hostname of any kind
     appears (port numbers 3101/3200 and public URLs are not secrets); `grep -niE
-"password|api[_-]?key|secret|token|-----BEGIN"
+    "password|api[_-]?key|secret|token|-----BEGIN"
     plans/in-progress/ayokoding-www-tools-ai-benchmark/learnings.md` → no match.
 - [x] [AI] Apply the **repo-relevance gate** to every surviving entry — infra-private content
       (Terraform, k3s, Proxmox, real hostnames or inventories) stays in the private sibling only and is NEVER
@@ -4087,7 +4087,7 @@ origin/main -b ayokoding-www-tools-ai-benchmark/phase-11-12-capture-archival` �
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: committed as `docs(ayokoding-www-tools-ai-benchmark): triage Knowledge Capture
-learnings for Phase 11` — see commit hash recorded in the worktree's local git log; not pushed,
+    learnings for Phase 11` — see commit hash recorded in the worktree's local git log; not pushed,
     no PR opened yet per this phase's non-boundary rule.
 
 > **Pause Safety**: `learnings.md` is fully triaged (or explicitly recorded as empty); no future
@@ -4110,7 +4110,7 @@ learnings for Phase 11` — see commit hash recorded in the worktree's local git
     file being complete — now ticked with cited content. (2) Phase 9-10's Delivery-Boundary
     Integration Protocol and Post-Push CI Verification checkboxes were found already ticked on this
     branch — **not by this pass**: `git show 3b5ea260e` (`docs(plans): tick
-async-python-and-fastapi-services in lp-04 delivery checklist`) shows an out-of-band commit,
+    async-python-and-fastapi-services in lp-04 delivery checklist`) shows an out-of-band commit,
     pushed directly to `main` and later merged into this branch, silently flipped both checkboxes
     while reconciling an unrelated plan (`lp-04`). This pass **verified** the underlying facts
     (merge commit `b705280b6ea3bb9ec8f44206ded1ab836a7c6c0d`, PR #122 merged, CI green) rather than
@@ -4135,9 +4135,9 @@ async-python-and-fastapi-services in lp-04 delivery checklist`) shows an out-of-
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: `npx nx affected -t typecheck lint test:quick specs:behavior:coverage
---base=origin/main --parallel=3` → `NX   No tasks were run` (exit 0; this unit's diff so far is
+    --base=origin/main --parallel=3` → `NX   No tasks were run` (exit 0; this unit's diff so far is
     docs/plans-only, touching no `apps/`/`libs/` project). Latest `main` CI (`gh run list --branch
-main --limit 3`) for head `3b5ea260ef8d856632173a0b39b314bbdfa8fb48` shows `publish-images`,
+    main --limit 3`) for head `3b5ea260ef8d856632173a0b39b314bbdfa8fb48` shows `publish-images`,
     `validate-env`, `pr-quality-gate` all `success`.
 - [x] [AI] Verify ALL manual assertions pass with committed evidence in `<EV>` — six locale ×
       breakpoint screenshots plus two dark-theme screenshots, all referenced from this file
@@ -4180,9 +4180,9 @@ main --limit 3`) for head `3b5ea260ef8d856632173a0b39b314bbdfa8fb48` shows `publ
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: `git mv plans/in-progress/ayokoding-www-tools-ai-benchmark
-plans/done/2026-07-30__ayokoding-www-tools-ai-benchmark` — folder now exists under `plans/done/`
+    plans/done/2026-07-30__ayokoding-www-tools-ai-benchmark` — folder now exists under `plans/done/`
     with `evidence/` (36 files) and `assets/` (4 files) moved with it, confirmed via `git status
---short` showing every file as an `R` (rename) entry.
+    --short` showing every file as an `R` (rename) entry.
 - [x] [AI] Update `plans/in-progress/README.md` — remove the plan entry
   - **Date**: 2026-07-30
   - **Status**: done
@@ -4203,13 +4203,13 @@ plans/done/2026-07-30__ayokoding-www-tools-ai-benchmark` — folder now exists u
   - **Date**: 2026-07-30
   - **Status**: done (with a documented pre-existing exception)
   - **Notes**: `md readme-index validate` → `README INDEX AUDIT PASSED: no orphan or ghost
-references found`, exit 0. `md links validate` found and fixed 6 link occurrences across 3
+    references found`, exit 0. `md links validate` found and fixed 6 link occurrences across 3
     files this move broke — 3 in `apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md`,
     2 in `plans/backlog/ayokoding-www-cost-reduction/README.md`, and 1 in
     `plans/backlog/ayokoding-www-cost-reduction/brd.md` — all repointed from
     `plans/in-progress/ayokoding-www-tools-ai-benchmark/` to
     `plans/done/2026-07-30__ayokoding-www-tools-ai-benchmark/`. After those fixes, `md links
-validate` still reports `found 144 broken links`, but a `grep -n "ai-benchmark"` on its full
+    validate` still reports `found 144 broken links`, but a `grep -n "ai-benchmark"` on its full
     report is empty — zero of the 144 relate to this plan. Confirmed via the SAME command run
     against `origin/main` HEAD (before any of this unit's changes): also `found 144 broken links`,
     identical count — this is pre-existing, unrelated, repo-wide link debt in long-archived plans
@@ -4249,7 +4249,7 @@ validate` still reports `found 144 broken links`, but a `grep -n "ai-benchmark"`
   - **Date**: 2026-07-30
   - **Status**: done
   - **Notes**: on `main` post-merge → `README INDEX AUDIT PASSED: no orphan or ghost references
-found`, exit 0.
+    found`, exit 0.
 - [x] [AI] `npx nx affected -t typecheck lint test:quick specs:behavior:coverage` exits 0
   - **Date**: 2026-07-30
   - **Status**: done (scoped verification — see notes)
@@ -4263,7 +4263,7 @@ found`, exit 0.
     checks confirm the plan's own surface is clean: `nx run ayokoding-www:typecheck` → success
     (cache hit); `nx run ayokoding-www:lint` → success, only pre-existing unrelated
     `content/en/learn/**` example-file warnings, no errors; `npx vitest run --project unit --project
-unit-fe src/features/ai-benchmark/core` → `6 passed (6)` files, `389 passed (389)` tests, 0
+    unit-fe src/features/ai-benchmark/core` → `6 passed (6)` files, `389 passed (389)` tests, 0
     failures.
 - [x] [AI] Run the [Delivery-Boundary Integration Protocol](#delivery-boundary-integration-protocol)
       for branch `ayokoding-www-tools-ai-benchmark/phase-11-12-capture-archival` in worktree
@@ -4301,7 +4301,7 @@ unit-fe src/features/ai-benchmark/core` → `6 passed (6)` files, `389 passed (3
     Fast-forwarded local `main` in the base repo to `origin/main` at that commit
     (`git rev-parse main origin/main` → both `a9bbb12234f21796921dc804e80049683988bdd4`) and removed
     the worktree: `git worktree list | grep -c
-ayokoding-www-tools-ai-benchmark-phase-11-12-capture-archival` → `0`.
+    ayokoding-www-tools-ai-benchmark-phase-11-12-capture-archival` → `0`.
 - [x] [AI] Run [Post-Push CI Verification](#post-push-ci-verification)
   - **Date**: 2026-07-30
   - **Status**: done

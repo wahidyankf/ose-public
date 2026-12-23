@@ -13,7 +13,7 @@ This practice implements/respects the following core principles:
 
 - **[Explicit Over Implicit](../../../principles/software-engineering/explicit-over-implicit.md)**: Every version is stated explicitly in manifests. Path classification (LTS / 60-day / waiver) is documented in writing. Cutoff dates are computed and recorded. No version is ever implicitly "latest".
 
-- **[Automation Over Manual](../../../principles/software-engineering/automation-over-manual.md)**: Verification commands (`grep`, `npm audit`, `govulncheck`, lockfile update commands) are prescribed steps in the application workflow so that correctness checks run mechanically rather than relying on reviewer memory.
+- **[Automation Over Manual](../../../principles/software-engineering/automation-over-manual.md)**: Verification commands (`grep`, `pnpm audit`, `govulncheck`, lockfile update commands) are prescribed steps in the application workflow so that correctness checks run mechanically rather than relying on reviewer memory.
 
 - **[Root Cause Orientation](../../../principles/general/root-cause-orientation.md)**: When a package has a CVE, the fix is to upgrade to the patched version (root cause resolved) rather than suppressing the audit warning or adding an exception comment.
 
@@ -23,6 +23,6 @@ This practice implements/respects the following core principles:
 
 This practice respects the following conventions:
 
-- **[Reproducible Environments Convention](../reproducible-environments.md)**: Exact version pinning in `package.json`, Volta block, `go.mod`, `global.json`, `rust-toolchain.toml`, `.tool-versions`, and Dockerfiles directly implements the reproducibility standards established there.
+- **[Reproducible Environments Convention](../reproducible-environments.md)**: Exact version pinning in `package.json`, mise block, `go.mod`, `global.json`, `rust-toolchain.toml`, `.tool-versions`, and Dockerfiles directly implements the reproducibility standards established there.
 
 - **[Commit Message Convention](../commit-messages.md)**: Dependency bump commits use `chore(deps): bump <package> to <version>` or `fix(deps): patch CVE-YYYY-NNNNN in <package>` per Conventional Commits format.

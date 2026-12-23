@@ -2969,8 +2969,8 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
       pre-existing `2d1197e39` commit for `repo-config/`, `repo-config-validate/`, `env/**`,
       `env-contract/**`; this PR's rebase onto PR#323 (#323) added the merge-conflict-resolved
       `specs/env-staged-guard.feature` file-scoped entry to both). `npx nx run
-rhino-cli-fsharp:specs:behavior:coverage` exits 0, reporting `11 specs, 73 scenarios, 331
-steps — all covered`. Temporarily renaming
+  rhino-cli-fsharp:specs:behavior:coverage` exits 0, reporting `11 specs, 73 scenarios, 331
+  steps — all covered`. Temporarily renaming
       `EnvStagedGuardSteps.fs`'s `a real .env file is staged for commit` step turned the check
       red with `Missing steps (1)` naming the exact scenario/step, restored afterwards with a clean
       `git diff`.
@@ -3003,7 +3003,7 @@ steps — all covered`. Temporarily renaming
       `HOME=<scratch-dir> apps/rhino-cli/scripts/shadow-diff.sh repo-config env` again reports
       `30 invocation(s) compared, 0 difference(s)`. Additionally exercised the shim itself (not just
       shadow-diff's own direct binary comparison): `bash -x apps/rhino-cli/scripts/rhino-bin.sh env
-validate` shows `exec .../src-fsharp/dist/rhino-cli-fsharp env validate`, confirming
+  validate` shows `exec .../src-fsharp/dist/rhino-cli-fsharp env validate`, confirming
       `repo-config`/`env` now route to the published F# binary end-to-end.
 - [x] [AI] Re-measure 50-invocation startup of the F# binary now that it carries the namespaces
       flipped so far — acceptance: the figure is appended to `benchmark.md` as a running row labelled
@@ -3035,7 +3035,7 @@ validate` shows `exec .../src-fsharp/dist/rhino-cli-fsharp env validate`, confir
       identical to its post-flip state). With `FSHARP_NAMESPACES=("convention" "parity")` (entries
       removed), `apps/rhino-cli/scripts/shadow-diff.sh repo-config env` reports
       `30 invocation(s) compared, 0 difference(s)` — routed to Rust. `gate list --surface=ci
---format=json --by-group` against the removed-entries shim differs from
+  --format=json --by-group` against the removed-entries shim differs from
       `evidence/gate-before-ose-public.json` only in JSON array line-wrapping (the tracked file was
       prettier-formatted after capture); a Python `json.load` structural comparison of the two
       confirms `SEMANTICALLY EQUAL`. With `FSHARP_NAMESPACES` restored to
@@ -3056,10 +3056,10 @@ validate` shows `exec .../src-fsharp/dist/rhino-cli-fsharp env validate`, confir
       **Date**: 2026-08-27. **Status**: done. **Files Changed**: none (verification only).
       `grep -n "dotnet run\|dotnet build" .github/workflows/*.yml` returns exactly one hit: a code
       comment inside the unrelated `.NET quality gate` (`dotnet`) job explaining a `dotnet build
---no-restore` prerequisite for that job's own `typecheck` target — not an invocation, and not
+  --no-restore` prerequisite for that job's own `typecheck` target — not an invocation, and not
       in a job that executes a flipped namespace. Every job that shells to `rhino-bin.sh` for a gate
       command (`gate`, `format`) sets `RHINO_CLI_FSHARP_BIN:
-${{ github.workspace }}/apps/rhino-cli/src-fsharp/dist/rhino-cli-fsharp`, and all such jobs
+  ${{ github.workspace }}/apps/rhino-cli/src-fsharp/dist/rhino-cli-fsharp`, and all such jobs
       `needs: build-rhino` (directly or transitively via `enumerate`), so the binary those jobs run
       is always `build-rhino`'s uploaded artifact, never a from-source rebuild.
 - [x] [AI] Land every Wave B change in the private-sibling worktree, authored there rather than
@@ -3109,7 +3109,7 @@ ${{ github.workspace }}/apps/rhino-cli/src-fsharp/dist/rhino-cli-fsharp`, and al
       **Date**: 2026-08-27. **Status**: done (`ose-public` only; `benchmark.md` is per-repo and this
       PR does not touch the private sibling). **Files Changed**:
       `plans/in-progress/rewrite-rhino-cli-to-fsharp/benchmark.md`. `grep -c 'after wave B'
-benchmark.md` returns `1`; that one section contains both the B5 (startup) and B6
+  benchmark.md` returns `1`; that one section contains both the B5 (startup) and B6
       (pre-commit) rows.
 
 > **Pause Safety**: the namespaces flipped so far run on F#, the rest still run on Rust, and both
@@ -4468,8 +4468,8 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
       **Date**: 2026-08-27. **Status**: done. **Files Changed**:
       `apps/rhino-cli/src-fsharp/project.json`, `repo-config.yml` (both widened from the six
       file-scoped Wave C entries to `system/**`/`test-coverage/**`). `npx nx run
-rhino-cli-fsharp:specs:behavior:coverage` exits 0, reporting `17 specs, 126 scenarios, 541
-steps — all covered`. Temporarily removing a `DoctorToolCheckSteps.fs` step definition turned
+  rhino-cli-fsharp:specs:behavior:coverage` exits 0, reporting `17 specs, 126 scenarios, 541
+  steps — all covered`. Temporarily removing a `DoctorToolCheckSteps.fs` step definition turned
       the check red with a `Missing steps` count naming the exact scenario/step, restored afterwards
       with a clean `git diff`.
 - [x] [AI] Run `apps/rhino-cli/scripts/shadow-diff.sh doctor test-coverage` — acceptance: zero byte
@@ -4482,10 +4482,10 @@ steps — all covered`. Temporarily removing a `DoctorToolCheckSteps.fs` step de
       `apps/rhino-cli/src-fsharp/RhinoCli.Infrastructure/src/GitRoot.fs` (new `findCommonDir`),
       `apps/rhino-cli/src-fsharp/RhinoCli.Cli/src/Dispatch.fs` (new `doctor`/`test-coverage validate`
       routing — see Wave C implementation cycles above). `apps/rhino-cli/scripts/shadow-diff.sh
-doctor test-coverage` → `shadow-diff: 10 invocation(s) compared, 0 difference(s)`. Four genuine
+  doctor test-coverage` → `shadow-diff: 10 invocation(s) compared, 0 difference(s)`. Four genuine
       mismatches were found and fixed first (all against the real Rust binary, not assumed): the F#
       `dotnet` tool check ignored `repo-config.yml`'s `doctor.dotnet-global-json` override; `doctor
--o json`'s `"scope"` field was conditionally omitted where Rust's `Scope::code()` never
+  -o json`'s `"scope"` field was conditionally omitted where Rust's `Scope::code()` never
       returns an empty string so the field is always present; `System.Text.Json`'s default encoder
       escaped non-ASCII characters (`→`, `≥`) that `serde_json` emits raw; and `doctor -o json` was
       missing its trailing newline (`println!` in Rust vs. this port's initial uniform `printf`).
@@ -4500,8 +4500,8 @@ doctor test-coverage` → `shadow-diff: 10 invocation(s) compared, 0 difference(
       (`FSHARP_NAMESPACES=("convention" "parity" "repo-config" "env" "doctor" "test-coverage")`).
       Post-flip `apps/rhino-cli/scripts/shadow-diff.sh doctor test-coverage` again reports
       `10 invocation(s) compared, 0 difference(s)`. `bash -x apps/rhino-cli/scripts/rhino-bin.sh
-doctor --scope minimal --tools git` shows `exec .../src-fsharp/dist/rhino-cli-fsharp doctor
---scope minimal --tools git`, confirming `doctor`/`test-coverage` now route to the published
+  doctor --scope minimal --tools git` shows `exec .../src-fsharp/dist/rhino-cli-fsharp doctor
+  --scope minimal --tools git`, confirming `doctor`/`test-coverage` now route to the published
       F# binary end-to-end.
 - [x] [AI] Re-measure 50-invocation startup of the F# binary now that it carries the namespaces
       flipped so far — acceptance: the figure is appended to `benchmark.md` as a running row labelled
@@ -4532,12 +4532,12 @@ doctor --scope minimal --tools git` shows `exec .../src-fsharp/dist/rhino-cli-fs
       **Date**: 2026-08-27. **Status**: done. **Files Changed**: none (proof only; the edit to
       `apps/rhino-cli/scripts/rhino-bin.sh` was made then reverted in place, leaving the file
       identical to its post-flip state). With `FSHARP_NAMESPACES=("convention" "parity"
-"repo-config" "env")` (Wave C entries removed), `apps/rhino-cli/scripts/shadow-diff.sh doctor
-test-coverage` still reports `10 invocation(s) compared, 0 difference(s)` — shadow-diff always
+  "repo-config" "env")` (Wave C entries removed), `apps/rhino-cli/scripts/shadow-diff.sh doctor
+  test-coverage` still reports `10 invocation(s) compared, 0 difference(s)` — shadow-diff always
       compares the two binaries directly regardless of the shim's routing state, and separately `bash
--x apps/rhino-cli/scripts/rhino-bin.sh doctor --scope minimal --tools git` confirmed the shim
+  -x apps/rhino-cli/scripts/rhino-bin.sh doctor --scope minimal --tools git` confirmed the shim
       itself now `exec`s the Rust `target/gate/rhino-cli` binary instead. `gate list --surface=ci
---format=json --by-group` against the removed-entries shim differs from
+  --format=json --by-group` against the removed-entries shim differs from
       `evidence/gate-before-ose-public.json` only in JSON array line-wrapping (the tracked file was
       prettier-formatted after capture); a Python `json.load` structural comparison of the two
       confirms the content is semantically identical. With `FSHARP_NAMESPACES` restored to include
@@ -4549,7 +4549,7 @@ test-coverage` still reports `10 invocation(s) compared, 0 difference(s)` — sh
       `plans/in-progress/rewrite-rhino-cli-to-fsharp/benchmark.md` (same "after wave C" section as
       the row above). Staged a single throwaway `apps/rhino-cli/bench-probe.md` (one heading, one
       paragraph, the same pinned-staged-set protocol as Phase 0/Wave A/Wave B), ran `/usr/bin/time
--p .husky/pre-commit`: exit 0, `real 3.70`. Removed the probe file and `git reset --` it
+  -p .husky/pre-commit`: exit 0, `real 3.70`. Removed the probe file and `git reset --` it
       afterward; `git status --porcelain` returned to its exact pre-step state, confirming no
       residue.
 - [x] [AI] Verify no CI job builds F# from source: every job executing a flipped namespace has
@@ -4560,8 +4560,8 @@ test-coverage` still reports `10 invocation(s) compared, 0 difference(s)` — sh
       code comment inside the unrelated `.NET quality gate` job Wave B's equivalent check already
       found — not an invocation, and not in a job that executes a flipped namespace. Every job that
       shells to `rhino-bin.sh` for a gate command sets `RHINO_CLI_FSHARP_BIN:
-${{ github.workspace }}/apps/rhino-cli/src-fsharp/dist/rhino-cli-fsharp` and `needs:
-build-rhino` (directly or transitively), so `doctor`/`test-coverage` invocations in CI always
+  ${{ github.workspace }}/apps/rhino-cli/src-fsharp/dist/rhino-cli-fsharp` and `needs:
+  build-rhino` (directly or transitively), so `doctor`/`test-coverage` invocations in CI always
       run `build-rhino`'s uploaded artifact, never a from-source rebuild.
 - [x] [AI] Land every Wave C change in the private-sibling worktree, authored there rather than
       copied — acceptance: `shadow-diff.sh` reports zero differences there, **and**, in that
@@ -4575,8 +4575,8 @@ build-rhino` (directly or transitively), so `doctor`/`test-coverage` invocations
       clause had not yet been re-verified there until now). In the private-sibling worktree, on a
       fresh branch checked out off `origin/main` at `c550300115`:
       `apps/rhino-cli/scripts/shadow-diff.sh doctor test-coverage` → `shadow-diff: 10 invocation(s)
-compared, 0 difference(s)`, exit 0. `apps/rhino-cli/scripts/rhino-bin.sh gate list
---surface=ci --format=json --by-group`, run against the shim exactly as shipped (no temporary
+  compared, 0 difference(s)`, exit 0. `apps/rhino-cli/scripts/rhino-bin.sh gate list
+  --surface=ci --format=json --by-group`, run against the shim exactly as shipped (no temporary
       `FSHARP_NAMESPACES` edit), differs from `apps/rhino-cli/evidence/gate-before-private-sibling.json`
       only in JSON array line-wrapping — the same class of difference the `ose-public` Pause-Safety
       falsification above (`delivery.md:2901-2917`) found against its own baseline, because the
@@ -4600,9 +4600,9 @@ compared, 0 difference(s)`, exit 0. `apps/rhino-cli/scripts/rhino-bin.sh gate li
       (53) against the `[<Fact>]` count in `DoctorSteps.fs` (18) + `DoctorToolCheckSteps.fs` (17) +
       `FsharpToolInvocationSteps.fs` (1) + `TestCoverageSteps.fs` (17) = 53. Full suite:
       `dotnet test apps/rhino-cli/src-fsharp/tests/unit/RhinoCli.UnitTests.fsproj` — `Passed! -
-Failed: 0, Passed: 625, Skipped: 0, Total: 625`. The private sibling (fresh branch off `origin/main`
+  Failed: 0, Passed: 625, Skipped: 0, Total: 625`. The private sibling (fresh branch off `origin/main`
       at `c550300115`): identical full-suite result — `Passed! - Failed: 0, Passed: 625, Skipped: 0,
-Total: 625`. Re-running the `[<Fact>]` cross-reference in the private sibling today (its four
+  Total: 625`. Re-running the `[<Fact>]` cross-reference in the private sibling today (its four
       `Steps/*.fs` files are byte-identical to `ose-public`'s, confirmed via `diff`) actually counts
       `DoctorSteps.fs` (19) + `DoctorToolCheckSteps.fs` (17) + `FsharpToolInvocationSteps.fs` (1) +
       `TestCoverageSteps.fs` (18) = 55 in **both** repos today, not the 53 this annotation
@@ -4618,7 +4618,7 @@ Total: 625`. Re-running the `[<Fact>]` cross-reference in the private sibling to
       **Date**: 2026-08-27. **Status**: done (verification only, both repos). **Files Changed**:
       none. `shadow-diff: 10 invocation(s) compared, 0 difference(s)`, exit code 0. The private sibling
       (fresh branch off `origin/main` at `c550300115`): identical result — `shadow-diff: 10
-invocation(s) compared, 0 difference(s)`, exit code 0.
+  invocation(s) compared, 0 difference(s)`, exit code 0.
 - [x] [AI] `rtk nx run rhino-cli:test:quick`, `rtk nx run rhino-cli-fsharp:test:quick`, and a full
       `.husky/pre-commit` run all exit 0 in both repos.
       **Date**: 2026-08-27. **Status**: done (verification only, both repos). **Files Changed**:
@@ -4630,7 +4630,7 @@ invocation(s) compared, 0 difference(s)`, exit code 0.
       this PR carries). The private sibling (fresh branch off `origin/main` at `c550300115`, cold Nx
       cache): `rhino-cli:test:quick` exit 0 (same 72 specs, 531 scenarios, 2165 steps);
       `rhino-cli-fsharp:test:quick` exit 0 (same 17 specs, 126 scenarios, 541 steps); `.husky/
-pre-commit` exit 0 with nothing staged (`env-staged-guard` and `harness-bindings-generate`
+  pre-commit` exit 0 with nothing staged (`env-staged-guard` and `harness-bindings-generate`
       ran — the latter reported `Sync Complete`, 55 agents converted — every lint-staged-gated step
       reported `Skipping gate ...`), and `git status --short` showed no resulting diff to any
       tracked file afterward.
@@ -4640,7 +4640,7 @@ pre-commit` exit 0 with nothing staged (`env-staged-guard` and `harness-bindings
       `apps/rhino-cli/parity-manifest.sha256` (regenerated as its own commit). Exit code `0`, output
       `apps/rhino-cli/parity-manifest.sha256 is current`. The private sibling (fresh branch off
       `origin/main` at `c550300115`): exit code `0`, output `apps/rhino-cli/parity-manifest.sha256
-is current` — already current, no regeneration needed there.
+  is current` — already current, no regeneration needed there.
 - [x] [AI] No file under `specs/apps/rhino/` was modified — acceptance:
       `git diff --name-only origin/main -- specs/apps/rhino | wc -l` returns 0.
       **Date**: 2026-08-27. **Status**: done (verification only, both repos). **Files Changed**:
@@ -14918,7 +14918,7 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
       ose-public's reviewed Wave F diff (`apps/rhino-cli` + `repo-config.yml`, excluding
       `delivery.md`/`benchmark.md`, which are not carried there), rebuilt, ran the full
       1210-test suite (0 failures), widened coverage (`70 specs, 525 scenarios, 2140 steps —
-all covered`), flipped `gate` into `FSHARP_NAMESPACES`, and regenerated the parity
+  all covered`), flipped `gate` into `FSHARP_NAMESPACES`, and regenerated the parity
       manifest — `shadow-diff.sh gate` reported `20 invocation(s) compared, 0 difference(s)`
       both before and after the flip, and `gate list --surface=ci --format=json --by-group`
       is `SEMANTICALLY EQUAL` to `gate-before-private-sibling.json` (Python `json.load` structural
@@ -15065,7 +15065,7 @@ all covered`), flipped `gate` into `FSHARP_NAMESPACES`, and regenerated the pari
       is the exact condition 9c depends on; restore the file immediately afterwards. If it fails,
       9c must not open.
       Done: deleted uncommitted in ose-public, ran `npx nx run rhino-cli-fsharp:build --rid="-r
-linux-x64"` (the job's now-sole build step) — succeeded; restored via `git checkout --`
+  linux-x64"` (the job's now-sole build step) — succeeded; restored via `git checkout --`
       immediately after.
 - [x] [AI] Land 9b in the sibling repository in the same window — acceptance:
       `rhino-cli-parity-audit.yml` is green in both repos, which it can be here because 9b touches
@@ -15183,7 +15183,7 @@ linux-x64"` (the job's now-sole build step) — succeeded; restored via `git che
       Done: `git rev-parse HEAD` recorded (`754b1ef5`); temporarily added a `Newtonsoft.Json 12.0.1`
       `PackageReference` to `RhinoCli.Program.fsproj`, uncommitted; `deps:audit` exited **1**;
       reference removed; re-run exited **0**; `git diff --exit-code` on the fsproj clean; `git
-rev-parse HEAD` still `754b1ef5`. Full sequence in `learnings.md`.
+  rev-parse HEAD` still `754b1ef5`. Full sequence in `learnings.md`.
 - [x] [AI] Restore the two dropped controls on the NuGet side, or record their absence as an
       accepted regression — acceptance: **either** `apps/rhino-cli/src-fsharp/` carries a
       `nuget.config` pinning `packageSources` to nuget.org with `<clear />` first (closing the
@@ -15280,7 +15280,7 @@ rev-parse HEAD` still `754b1ef5`. Full sequence in `learnings.md`.
       `apps/rhino-cli/scripts/rhino-bin.sh parity manifest validate` exits 0 in both.
       Done in `ose-public`: `Parity.fs`'s `boundaryPaths` trimmed to the 4 surviving paths
       (`src`, `project.json`, `LICENSE`, the specs dir); regenerated via `rhino-bin.sh parity manifest
-generate`; `validate` exits 0. The private sibling side pending — recorded as this sub-phase's
+  generate`; `validate` exits 0. The private sibling side pending — recorded as this sub-phase's
       cross-repo item, not skipped.
 - [x] [AI] Simplify `apps/rhino-cli/scripts/rhino-bin.sh`: `FSHARP_NAMESPACES` and the Rust
       resolution tiers are both dead once every namespace is F# — acceptance: the script has one
@@ -15561,7 +15561,7 @@ generate`; `validate` exits 0. The private sibling side pending — recorded as 
 - [x] [AI] `apps/rhino-cli/scripts/rhino-bin.sh parity manifest validate` exits 0 in both repos.
 
 > **Final Validation Checklist verification (2026-08-30)**: `rtk proxy npx nx run-many -t
-typecheck,lint,test:quick,specs:behavior:coverage -p rhino-cli` exits 0 in both repos
+> typecheck,lint,test:quick,specs:behavior:coverage -p rhino-cli` exits 0 in both repos
 > (Nx cache-verified against the same already-green commit; the `affected` form of the command
 > reports "no tasks" when run directly on `origin/main` with nothing changed, so `run-many` against
 > the project was used to get a live signal). `rhino-bin.sh parity manifest validate` reports
@@ -15590,7 +15590,7 @@ typecheck,lint,test:quick,specs:behavior:coverage -p rhino-cli` exits 0 in both 
 > `#125` private), not four/five separate ones, with only 9e (`#368`/`#126`) as a genuinely
 > separate PR. Every one of those PRs, plus the gate-audit follow-ups (`#369`, `#370` public;
 > `#127` private), merged with a green `pr-quality-gate.yml` — verified via `gh pr list --state
-merged` — so the gate's real intent (nothing Phase-9-related merged red) holds; the PR-count
+> merged` — so the gate's real intent (nothing Phase-9-related merged red) holds; the PR-count
 > premise does not.
 
 - [x] [AI] `learnings.md` — single-sourced under `ose-public`; the private sibling carries no copy — carries
@@ -15853,7 +15853,7 @@ merged` — so the gate's real intent (nothing Phase-9-related merged red) holds
 > `origin/main` at plan close in `ose-public` — `typecheck` (0 errors), `lint` (0 warnings),
 > `test:quick` (exit 0, Nx cache-verified against the same commit CI already passed), and
 > `specs:behavior:coverage` (`Spec coverage valid! 69 specs, 519 scenarios, 2115 steps — all
-covered`). `specs:behavior:coverage` is not itself a registered `pre-push`/`ci` gate in
+> covered`). `specs:behavior:coverage` is not itself a registered `pre-push`/`ci` gate in
 > `repo-config.yml` for this repo (only `test-quick`, whose Nx `dependsOn` chain already runs
 > `typecheck`→`lint` on every push, is); it was instead run explicitly at multiple phases
 > throughout the plan (e.g. 9c-4's scope-widening, the Phase 9a retirement's scenario-count
@@ -15904,7 +15904,7 @@ covered`). `specs:behavior:coverage` is not itself a registered `pre-push`/`ci` 
 >
 > - **Scenario count**: this line's "524" is stale. A live `specs:behavior:coverage` run in both
 >   repos at plan close reports `Spec coverage valid! 69 specs, 519 scenarios, 2115 steps — all
-covered` — matching the count `learnings.md`'s Phase 9a entry already documents (525 → 518
+>   covered` — matching the count `learnings.md`'s Phase 9a entry already documents (525 → 518
 >   after retirement, → 519 after a later fix), not the number this line was never updated to
 >   match. All 519 pass in both repos; the AC-3/AC-8 substance (every remaining scenario has a
 >   passing F# step definition; retirement was deliberate and recorded) holds regardless of which

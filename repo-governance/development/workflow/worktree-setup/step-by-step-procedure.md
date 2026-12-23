@@ -19,13 +19,13 @@ when_to_use: Use as a walkthrough when creating a worktree and running its toolc
 
    ```bash
    # Set the active worktree root as the command workdir.
-   rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- npm install
+   rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
    ```
 
 4. Validate the toolchain from the same directory:
 
    ```bash
-   rtk npm run doctor
+   rtk pnpm run doctor
    ```
 
    The package script runs the read-only `./rhino toolchain validate` under its own HIPPO guard, so
@@ -34,7 +34,7 @@ when_to_use: Use as a walkthrough when creating a worktree and running its toolc
 
    ```bash
    rtk ./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply
-   rtk npm run doctor
+   rtk pnpm run doctor
    ```
 
 5. Confirm both steps completed without errors before Git commits or Nx commands in the worktree.

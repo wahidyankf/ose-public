@@ -4,21 +4,28 @@
 // podman login/build/push argv. Triggers, permissions, GHCR image names, tags and caller image inputs are compared with
 // the constants below, not with git, so the test needs no origin/main in the checkout.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import nodePath from "node:path";
 import test from "node:test";
 
-const REPO = resolve(import.meta.dirname, "..");
+const REPO = nodePath.resolve(import.meta.dirname, "..");
 const ACTION = ".github/actions/setup-podman/action.yml";
 const REUSABLE = ".github/workflows/_reusable-be-build-deploy.yml";
-const PODMAN_FILES = [ACTION, REUSABLE];
-const PUBLISH_FILES = [REUSABLE];
+const WORKFLOWS = readdirSync(nodePath.join(REPO, ".github/workflows"))
+  .filter((name) => name.endsWith(".yml"))
+  .map((name) => `.github/workflows/${name}`);
+const PODMAN_FILES = [ACTION, ...WORKFLOWS];
+// A new image-publishing route must restore reviewed trigger, tag and credential contracts below.
+const PUBLISH_ROUTE =
+  /(?:^|[\s;&|(`$])(?:podman|docker|buildah)\s+(?:login|build|push)\b|\bghcr\.io\b|uses:\s*docker\/(?:build-push-action|login-action)/mu;
+const TAGS_PER_BUILD = 2;
 const NON_PRODUCT = ".github/workflows/non-product-full-quality.yml";
 const PODMAN_STEP = "      - uses: ./.github/actions/setup-podman";
 const ASSERT_STEP = "Assert the rootless engine and the explicit provider";
 const CAPABILITY_STEP = "Assert cgroup v2, netavark DNS and overlay storage before consumer workloads run";
 
 // Pins the pre-migration externally visible contract (names, tags, triggers, permissions), captured once from origin/main.
+/** @type {Record<string, string>} */
 const PINNED_ON = {
   [REUSABLE]: `on:
   workflow_call:
@@ -37,68 +44,110 @@ const PINNED_ON = {
 const PINNED_PERMISSIONS = `permissions:
   contents: read
   packages: write`;
+/** @type {Record<string, readonly string[]>} */
 const PINNED_TAGS = {
-  [REUSABLE]: ["${{ inputs.image-name }}:latest", "${{ inputs.image-name }}:${{ github.sha }}"],
+  [REUSABLE]: [`\${{ inputs.image-name }}:latest`, `\${{ inputs.image-name }}:\${{ github.sha }}`],
 };
 
 const LOGIN_LINE =
-  /^[ \t]*printf '%s' "\$REGISTRY_TOKEN" \| podman login ghcr\.io --username "\$REGISTRY_ACTOR" --password-stdin --authfile "\$auth_file"$/;
-const BUILD_LINE = /^[ \t]*podman build --layers --format docker -f apps\/.+\/Dockerfile \\$/;
-const CLEANUP = /if: always\(\)\n[ \t]+run: rm -f "\$\{RUNNER_TEMP\}\/ghcr-auth\.json"/g;
-const IMAGE_TAG = /(ghcr\.io\/[\w./-]+|\$\{\{ inputs\.image-name \}\}):(latest|\$\{\{ github\.sha \}\})/g;
-const DOCKER_COMMAND = /(^|[\s;&|(`$])docker(\s|$)/;
+  /^[ \t]*printf '%s' "\$REGISTRY_TOKEN" \| podman login ghcr\.io --username "\$REGISTRY_ACTOR" --password-stdin --authfile "\$auth_file"$/u;
+const BUILD_LINE = /^[ \t]*podman build --layers --format docker -f apps\/.+\/Dockerfile \\$/u;
+const CLEANUP = /if: always\(\)\n[ \t]+run: rm -f "\$\{RUNNER_TEMP\}\/ghcr-auth\.json"/gu;
+const IMAGE_TAG = /(?:ghcr\.io\/[\w./-]+|\$\{\{ inputs\.image-name \}\}):(?:latest|\$\{\{ github\.sha \}\})/gu;
+const DOCKER_COMMAND = /(?:^|[\s;&|(`$])docker(?:\s|$)/u;
 
+/**
+ * @param {string} path
+ * @returns {string}
+ */
 function read(path) {
-  return readFileSync(join(REPO, path), "utf8");
+  return readFileSync(nodePath.join(REPO, path), "utf8");
 }
 
+const PUBLISH_FILES = WORKFLOWS.filter((path) => PUBLISH_ROUTE.test(read(path)));
+
 // The top-level block for `key`: its header line plus every following indented or blank line.
+/**
+ * @param {string} text
+ * @param {string} key
+ * @returns {string}
+ */
 function topLevelBlock(text, key) {
   const lines = text.split("\n");
   const start = lines.findIndex((line) => line === `${key}:` || line.startsWith(`${key}: `));
   assert.notEqual(start, -1, `no top-level ${key}: block`);
-  const block = [lines[start]];
+  const header = lines[start];
+  assert.ok(header !== undefined, `no top-level ${key}: block`);
+  const block = [header];
   for (const line of lines.slice(start + 1)) {
-    if (line !== "" && !/^\s/.test(line)) break;
+    if (line !== "" && !/^\s/u.test(line)) {
+      break;
+    }
     block.push(line);
   }
   return block.join("\n").trimEnd();
 }
 
+/**
+ * @param {string} text
+ * @returns {string[]}
+ */
 function commandLines(text) {
-  return text.split("\n").filter((line) => !/^\s*#/.test(line));
+  return text.split("\n").filter((line) => !/^\s*#/u.test(line));
 }
 
+/**
+ * @param {string} text
+ * @returns {string[]}
+ */
 function dockerCommands(text) {
   return commandLines(text)
-    .map((line) => line.replace(/--format\s+docker\b/g, ""))
+    .map((line) => line.replaceAll(/--format\s+docker\b/gu, ""))
     .filter((line) => DOCKER_COMMAND.test(line));
 }
 
+/**
+ * @param {string} text
+ * @returns {string[]}
+ */
 function imageTags(text) {
-  return [...text.matchAll(IMAGE_TAG)].map((match) => match[0]).sort();
+  return [...text.matchAll(IMAGE_TAG)].map((match) => match[0]).toSorted();
 }
 
 // The lines of one job under the top-level jobs: map: its header line plus every following line up to the next job.
+/**
+ * @param {string} text
+ * @param {string} job
+ * @returns {string[]}
+ */
 function jobLines(text, job) {
   const lines = text.split("\n");
   const start = lines.indexOf(`  ${job}:`);
   assert.notEqual(start, -1, `no job ${job}`);
   const block = [];
   for (const line of lines.slice(start + 1)) {
-    if (/^  \S/.test(line) || (line !== "" && !/^\s/.test(line))) break;
+    if (/^ {2}\S/u.test(line) || (line !== "" && !/^\s/u.test(line))) {
+      break;
+    }
     block.push(line);
   }
   return block;
 }
 
 // The steps of the composite action: each `    - name:` line opens one step, which runs to the next such line.
+/**
+ * @param {string} text
+ * @returns {{name: string, body: string}[]}
+ */
 function actionSteps(text) {
   const lines = text.split("\n");
-  const starts = lines.flatMap((line, index) => (/^    - name: /.test(line) ? [index] : []));
+  const prefix = "    - name: ";
+  const starts = lines.flatMap((line, index) =>
+    line.startsWith(prefix) ? [{ index, name: line.slice(prefix.length) }] : [],
+  );
   return starts.map((start, index) => ({
-    name: lines[start].slice("    - name: ".length),
-    body: lines.slice(start, starts[index + 1] ?? lines.length).join("\n"),
+    name: start.name,
+    body: lines.slice(start.index, starts[index + 1]?.index ?? lines.length).join("\n"),
   }));
 }
 
@@ -108,11 +157,21 @@ function capabilityStepBody() {
   return step.body;
 }
 
+/**
+ * @param {RegExpMatchArray} match
+ * @returns {string}
+ */
+function readTag(match) {
+  const tag = match.groups?.tag;
+  assert.ok(tag !== undefined, "the publication regex must capture a tag");
+  return tag;
+}
+
 test("setup-podman pins one reviewed Podman row for ubuntu/resolute/amd64 and refuses every other tuple", () => {
   const action = read(ACTION);
-  assert.match(action, /ubuntu\/resolute\/amd64\)\n(?:[ \t]*#[^\n]*\n)*[ \t]+podman_pin="[^"]+"/);
-  assert.equal(action.match(/podman_pin="/g)?.length ?? 0, 1, "exactly one reviewed pin row");
-  assert.match(action, /\*\)\n\s+echo "::error::No reviewed Podman pin for runner tuple/);
+  assert.match(action, /ubuntu\/resolute\/amd64\)\n(?:[ \t]*#[^\n]*\n)*[ \t]+podman_pin="[^"]+"/u);
+  assert.equal(action.match(/podman_pin="/gu)?.length ?? 0, 1, "exactly one reviewed pin row");
+  assert.match(action, /\*\)\n\s+echo "::error::No reviewed Podman pin for runner tuple/u);
 });
 
 test("setup-podman asserts a rootless engine and the explicit podman-compose 1.6.0 provider", () => {
@@ -132,10 +191,38 @@ test("setup-podman checks the Ubuntu candidate, its archive origin and the insta
   const action = read(ACTION);
   for (const needle of [
     'if [ "$candidate" != "$PODMAN_PIN" ]',
-    'grep -Eq "${VERSION_CODENAME}/universe ${arch}(v[0-9])? Packages" <<< "$origins"',
+    `grep -Eq "\${VERSION_CODENAME}/universe \${arch}(v[0-9])? Packages" <<< "$origins"`,
     'if [ "$installed" != "$PODMAN_PIN" ]',
   ]) {
     assert.ok(action.includes(needle), `setup-podman lacks: ${needle}`);
+  }
+});
+
+test("the publication guard detects direct commands, registry references and publishing actions", () => {
+  for (const route of [
+    "podman login ghcr.io",
+    "podman build -t example .",
+    "podman push example",
+    ["docker", "push example"].join(" "),
+    "buildah build .",
+    "echo ghcr.io/example",
+    "uses: docker/build-push-action@v1",
+    "uses: docker/login-action@v1",
+  ]) {
+    assert.match(route, PUBLISH_ROUTE, route);
+  }
+  assert.doesNotMatch("pnpm exec nx run web-ui:build-storybook", PUBLISH_ROUTE);
+});
+
+test("retired backend image publishing stays absent until a new route is reviewed", () => {
+  assert.equal(existsSync(nodePath.join(REPO, REUSABLE)), false);
+  assert.deepEqual(
+    PUBLISH_FILES,
+    [],
+    "a new image-publishing route needs reviewed trigger, tag and credential contracts",
+  );
+  for (const path of WORKFLOWS) {
+    assert.doesNotMatch(read(path), /_reusable-be-build-deploy\.yml|publish-images\.yml/u, path);
   }
 });
 
@@ -143,13 +230,13 @@ for (const path of PODMAN_FILES) {
   test(`${path} uses no Docker action, no docker command and no Buildx`, () => {
     const text = read(path);
     assert.deepEqual(
-      text.split("\n").filter((line) => /uses:\s*docker\//.test(line)),
+      text.split("\n").filter((line) => /uses:\s*docker\//u.test(line)),
       [],
       "Docker actions must not be used",
     );
     assert.deepEqual(dockerCommands(text), [], "docker command lines must not remain");
     assert.deepEqual(
-      commandLines(text).filter((line) => /buildx/i.test(line)),
+      commandLines(text).filter((line) => /buildx/iu.test(line)),
       [],
       "Buildx must not be used",
     );
@@ -159,21 +246,21 @@ for (const path of PODMAN_FILES) {
 for (const path of PUBLISH_FILES) {
   test(`${path} logs in only with --password-stdin and an ephemeral auth file, and removes that file`, () => {
     const text = read(path);
-    const logins = commandLines(text).filter((line) => /podman login/.test(line));
+    const logins = commandLines(text).filter((line) => line.includes("podman login"));
     assert.ok(logins.length > 0, "at least one podman login step");
     assert.equal(
       logins.filter((line) => LOGIN_LINE.test(line)).length,
       logins.length,
       "every login must pipe the token to --password-stdin with --authfile",
     );
-    assert.doesNotMatch(text, /podman login[^\n]*--password(?!-stdin)/, "no login may pass the password as argv");
+    assert.doesNotMatch(text, /podman login[^\n]*--password(?!-stdin)/u, "no login may pass the password as argv");
     assert.equal(
       text.match(CLEANUP)?.length ?? 0,
       logins.length,
       "each login job removes its auth file under if: always()",
     );
     assert.equal(
-      text.match(/uses: \.\/\.github\/actions\/setup-podman$/gm)?.length ?? 0,
+      text.match(/uses: \.\/\.github\/actions\/setup-podman$/gmu)?.length ?? 0,
       logins.length,
       "each publishing job installs Podman through the setup action",
     );
@@ -181,7 +268,7 @@ for (const path of PUBLISH_FILES) {
 
   test(`${path} builds with podman build --layers --format docker and pushes every tag it builds`, () => {
     const text = read(path);
-    const builds = commandLines(text).filter((line) => /podman build/.test(line));
+    const builds = commandLines(text).filter((line) => line.includes("podman build"));
     assert.equal(
       builds.filter((line) => BUILD_LINE.test(line)).length,
       builds.length,
@@ -189,14 +276,14 @@ for (const path of PUBLISH_FILES) {
     );
     assert.equal(
       builds.length,
-      commandLines(text).filter((line) => /podman login/.test(line)).length,
+      commandLines(text).filter((line) => line.includes("podman login")).length,
       "each login has one build",
     );
-    const tags = [...text.matchAll(/^[ \t]*-t (.+?) \\$/gm)].map((match) => match[1]).sort();
-    const pushes = [...text.matchAll(/^[ \t]*podman push --authfile "\$auth_file" (.+?)[ \t]*$/gm)]
-      .map((match) => match[1])
-      .sort();
-    assert.equal(tags.length, 2 * builds.length, "each build tags :latest and :<sha>");
+    const tags = [...text.matchAll(/^[ \t]*-t (?<tag>.+?) \\$/gmu)].map((match) => readTag(match)).toSorted();
+    const pushes = [...text.matchAll(/^[ \t]*podman push --authfile "\$auth_file" (?<tag>.+?)[ \t]*$/gmu)]
+      .map((match) => readTag(match))
+      .toSorted();
+    assert.equal(tags.length, TAGS_PER_BUILD * builds.length, "each build tags :latest and :<sha>");
     assert.deepEqual(pushes, tags, "each built tag is pushed once with the auth file");
   });
 }
@@ -209,7 +296,9 @@ for (const path of PUBLISH_FILES) {
   });
 
   test(`${path} keeps the pinned GHCR image names and tags`, () => {
-    assert.deepEqual([...new Set(imageTags(read(path)))], [...PINNED_TAGS[path]].sort());
+    const tags = PINNED_TAGS[path];
+    assert.ok(tags, `no reviewed tags for ${path}`);
+    assert.deepEqual([...new Set(imageTags(read(path)))], tags.toSorted());
   });
 }
 
@@ -221,7 +310,7 @@ test(`${NON_PRODUCT} installs Podman once in the e2e job before the test:e2e run
     1,
     "the e2e job must install Podman through the setup action exactly once, so the e2e container adapters find podman-compose",
   );
-  const run = e2e.findIndex((line) => /nx run-many -t test:e2e\b/.test(line));
+  const run = e2e.findIndex((line) => /nx run-many -t test:e2e\b/u.test(line));
   assert.notEqual(run, -1, "the e2e job must run nx run-many -t test:e2e");
   assert.ok(
     e2e.indexOf(PODMAN_STEP) < run,
@@ -272,6 +361,6 @@ test("the setup-podman capability step requires overlay storage", () => {
 
 test("the setup-podman capability step fails with an ::error:: message and pulls nothing from the network", () => {
   const body = capabilityStepBody();
-  assert.match(body, /echo "::error::[^\n]*" >&2\n\s+exit 1/, "each failed check must emit ::error:: and exit 1");
-  assert.doesNotMatch(body, /podman (pull|run)|\bcurl\b|\bwget\b|apt-get|\bdocker\b/);
+  assert.match(body, /echo "::error::[^\n]*" >&2\n\s+exit 1/u, "each failed check must emit ::error:: and exit 1");
+  assert.doesNotMatch(body, /podman (?:pull|run)|\bcurl\b|\bwget\b|apt-get|\bdocker\b/u);
 });

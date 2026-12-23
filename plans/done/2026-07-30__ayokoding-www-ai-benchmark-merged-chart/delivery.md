@@ -80,7 +80,7 @@ archival first, merge last).
       and `git worktree list` shows it
   - **Date**: 2026-07-30. **Status**: Done. **Files Changed**: none (git operation only). **Notes**:
     provisioned via `git fetch origin && git worktree add -b ayokoding-www-ai-benchmark-merged-chart
-worktrees/ayokoding-www-ai-benchmark-merged-chart origin/main`; `git worktree list` confirms the
+    worktrees/ayokoding-www-ai-benchmark-merged-chart origin/main`; `git worktree list` confirms the
     path is registered on branch `ayokoding-www-ai-benchmark-merged-chart` at `f733654f5` (origin/main
     HEAD at provisioning time).
 - [x] [AI] Inside the new worktree, initialize its toolchain: `npm install && npm run doctor -- --fix` —
@@ -217,7 +217,7 @@ worktrees/ayokoding-www-ai-benchmark-merged-chart origin/main`; `git worktree li
     assertions updated for the grown return shape — unavoidable, return shape genuinely grew).
     **Notes**: `encodeState`'s signature widened to accept `Partial<SortState>` so existing bare
     `{harness: "cursor"}` call sites don't emit `sortOpus=undefined` etc. `npx nx run
-ayokoding-www:test:unit -- url-state.unit` → `67 passed (67)`, zero regressions.
+    ayokoding-www:test:unit -- url-state.unit` → `67 passed (67)`, zero regressions.
 - [x] [AI] **RED**: write a failing test in `url-state.unit.test.ts` asserting an unrecognized
       `sortSonnet` value in the URL sanitizes to `"capability"` (the default), never throwing —
       command: `npx nx run ayokoding-www:test:unit -- url-state.unit` — acceptance:
@@ -250,7 +250,7 @@ ayokoding-www:test:unit -- url-state.unit` → `67 passed (67)`, zero regression
       returns `1`
   - **Date**: 2026-07-30. **Status**: Done. **Notes**: PR #125 opened
     (https://github.com/wahidyankf/ose-public/pull/125); `gh pr list --head
-ayokoding-www-ai-benchmark-merged-chart --json number --jq 'length'` → `1`.
+    ayokoding-www-ai-benchmark-merged-chart --json number --jq 'length'` → `1`.
 
 ### Phase 1 Gate
 
@@ -689,7 +689,7 @@ ayokoding-www-ai-benchmark-merged-chart --json number --jq 'length'` → `1`.
   > **Date**: 2026-07-30. **Status**: DONE. All three Phase 3 Gate checks green.
   > **Files-Changed**: none beyond what the phase's own items already record.
   > **Notes**: `test:unit -- ai-benchmark`: 15/15 files, 646/646 tests. `nx affected -t typecheck
-lint --base=main`: both exit 0 for `ayokoding-www` and `ayokoding-www-fe-e2e` (warnings only,
+  > lint --base=main`: both exit 0 for `ayokoding-www` and `ayokoding-www-fe-e2e` (warnings only,
   > pre-existing style patterns e.g. `jsx-a11y/prefer-tag-over-role` on the `role="img"` svg — same
   > pattern the retired charts already used). `grep -rl "CapabilityChart\|PriceChart" ...`: no
   > output.
@@ -713,7 +713,7 @@ lint --base=main`: both exit 0 for `ayokoding-www` and `ayokoding-www-fe-e2e` (w
       retired components — AC-12/13/14/15/16/17/36/37 (single-chart logic scenarios) and AC-23/AC-24
       (harness/class narrowing, which separately assert against "the capability chart" AND "the price
       chart" as two distinct components) all use `When the capability chart is rendered` / `When the
-price chart is rendered` / `the capability chart` / `the price chart` as their subject — reword
+  price chart is rendered` / `the capability chart` / `the price chart` as their subject — reword
       each to reference "the merged chart" (or generalize the wording), merging or splitting scenarios
       where the underlying assertion is now redundant across the two former components, per
       `brd.md`'s own success metric that none be left describing removed UI — acceptance: the
@@ -857,7 +857,7 @@ price chart is rendered` / `the capability chart` / `the price chart` as their s
   > **Date**: 2026-07-30. **Status**: DONE. Both Phase 5 Gate checks green.
   > **Files-Changed**: none.
   > **Notes**: `test:unit -- ai-benchmark`: 15/15 files, 690/690 tests. `grep -c "aiBenchSortLabel"
-translations.ts` → `2`.
+  > translations.ts` → `2`.
 
 > **Pause Safety**: every new UI string is translated in both `en` and `id`. Safe to stop. To
 > resume: `npx nx run ayokoding-www:test:unit -- ai-benchmark`.
@@ -999,8 +999,8 @@ translations.ts` → `2`.
   > **Notes**: `ls evidence/` confirms all 6 PNGs present (`{en,id}-{375,768,1280}px`, 765KB-1.8MB
   > each). `browser_console_messages` (level warning, includes errors) returned 0/0 across all 6
   > navigations plus the sort-change and URL-reload checks. `npx nx affected -t typecheck lint
-test:quick test:specs --base=main`: `Successfully ran targets typecheck, lint, test:quick,
-test:specs for 25 projects and 6 tasks they depend on` — 0 failures.
+  > test:quick test:specs --base=main`: `Successfully ran targets typecheck, lint, test:quick,
+  > test:specs for 25 projects and 6 tasks they depend on` — 0 failures.
 
 > **Pause Safety**: the merged chart is manually verified across both locales and all three
 > breakpoints, with committed evidence. Safe to stop. To resume: re-run
@@ -1140,7 +1140,7 @@ below for the plan owner to fix now or explicitly defer, since it predates this 
       `benchmark-filters.tsx`'s `hidden md:flex` desktop block — below the `md` (768px) breakpoint,
       where the filter UI collapses into the `<details data-testid="benchmark-filters-mobile">`
       disclosure, no equivalent element exists at all (`grep -n "resultCount"
-apps/ayokoding-www/src/features/ai-benchmark/shell/benchmark-filters.tsx` shows the span
+  apps/ayokoding-www/src/features/ai-benchmark/shell/benchmark-filters.tsx` shows the span
       declared exactly once, only in the desktop branch). A mobile or screen-reader user who applies
       a harness/class filter below 768px gets no visible or announced indication of how many models
       now match — a behavioral inconsistency for the SAME feature (the result-count announcement)
@@ -1231,7 +1231,7 @@ apps/ayokoding-www/src/features/ai-benchmark/shell/benchmark-filters.tsx` shows 
   > text. Unrated rows with a metered per-token rate now show inline input/output price text
   > (`{name} — Input price: $X, Output price: $Y`) instead of a bare name; no bars, no sort control
   > added. RED: new test `"states the input and output price for an unrated model priced by a
-metered per-token rate"` in the DD-1 `describe` block, confirmed failing pre-fix. GREEN: fix
+  > metered per-token rate"` in the DD-1 `describe` block, confirmed failing pre-fix. GREEN: fix
   > applied, `nx run ayokoding-www:test:unit` green, `typecheck`/`lint`/`specs:behavior:coverage`
   > green.
 

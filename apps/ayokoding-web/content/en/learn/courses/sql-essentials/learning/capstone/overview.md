@@ -511,7 +511,7 @@ against a database that already has real data in it.
 - `migrate_add_column.sql` runs cleanly against the already-seeded database from Step 1, and every
   pre-existing row -- including the one with a `NULL` `publisher_id` -- still reads back valid.
 - `pyright --pythonversion 3.10 dal.py` (run from inside `learning/capstone/code/`) reports `0 errors,
-0 warnings, 0 informations`.
+  0 warnings, 0 informations`.
 - Every listing on this page (`schema.sql`, `seed.sql`, `dal.py`, `tests/__init__.py`,
   `tests/test_dal.py`, `demo_bulk_update.py`, `migrate_add_column.sql`) shows a complete runnable
   program; the colocated files are the source of truth when formatting differs.

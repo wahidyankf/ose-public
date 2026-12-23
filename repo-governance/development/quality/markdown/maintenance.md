@@ -1,5 +1,5 @@
 ---
-description: "How to update markdownlint rules and the Prettier/markdownlint-cli2 dependencies."
+description: "How to update markdownlint rules and the oxfmt and markdownlint-cli2 dependencies."
 when_to_use: "Use when changing a rule or bumping a markdown-tooling dependency."
 ---
 
@@ -10,16 +10,12 @@ when_to_use: "Use when changing a rule or bumping a markdown-tooling dependency.
 To modify linting rules:
 
 1. Edit `.markdownlint-cli2.jsonc`
-2. Test changes: `npm run lint:md`
-3. Verify zero violations: `npm run lint:md:fix && npm run lint:md`
+2. Test changes: `pnpm run lint:md`
+3. Verify zero violations: `pnpm run lint:md:fix && pnpm run lint:md`
 4. Commit configuration changes
 
 ## Updating Dependencies
 
-```bash
-# Update markdownlint-cli2
-npm update markdownlint-cli2
-
-# Update Prettier
-npm update prettier
-```
+Use the [Dependency Bump Stability Policy](../../workflow/dependency-bump-policy.md) to update
+markdownlint-cli2 and the [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md)
+for the toolchain-specific oxfmt age and advisory rule. Commit the exact pin and lockfile together.

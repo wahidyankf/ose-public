@@ -1,15 +1,18 @@
 import { render } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { ScrollArea, ScrollBar } from "../../../../src/primitives/scroll-area/scroll-area";
+import { ScrollArea, ScrollBar } from "#ui/primitives/scroll-area";
+
+const SCROLLABLE_CONTENT = "Scrollable content";
+const SIZED_SCROLL_CONTENT = "content";
 
 describe("ScrollArea primitive", () => {
   it("mounts in the DOM", () => {
-    const { container } = render(<ScrollArea>Scrollable content</ScrollArea>);
+    const { container } = render(<ScrollArea>{SCROLLABLE_CONTENT}</ScrollArea>);
     expect(container.querySelector("[data-slot='scroll-area']")).toBeTruthy();
   });
 
   it("renders a horizontal-orientation ScrollBar", () => {
-    // jsdom never reports overflow, so Radix's default `type="hover"` visibility heuristic keeps a
+    // The jsdom environment never reports overflow, so Radix's default `type="hover"` visibility heuristic keeps a
     // real scrollbar unmounted regardless of `forceMount` (a nested, un-forwarded `Presence` gate).
     // `type="always"` (forwarded through `ScrollArea`'s `{...props}`) selects Radix's unconditional
     // `ScrollAreaScrollbarVisible` variant instead, so the `orientation === "horizontal"` class
@@ -17,7 +20,7 @@ describe("ScrollArea primitive", () => {
     const { container } = render(
       <ScrollArea type="always">
         <ScrollBar orientation="horizontal" />
-        content
+        {SIZED_SCROLL_CONTENT}
       </ScrollArea>,
     );
     const scrollbar = container.querySelector("[data-slot='scroll-area-scrollbar'][data-orientation='horizontal']");

@@ -51,9 +51,9 @@ Feature: Button component
 
   # Behaviour: WUI-002
   Scenario: Renders as child element when asChild is true
-    When the Button is rendered with asChild wrapping an anchor to "/test" with label "Link Button"
+    When the Button is rendered with asChild wrapping an anchor to "https://example.com/test" with label "Link Button"
     Then a link element with label "Link Button" should be present
-    And the link should have href "/test"
+    And the link should have href "https://example.com/test"
 
   # Behaviour: WUI-002
   Scenario: Has no accessibility violations

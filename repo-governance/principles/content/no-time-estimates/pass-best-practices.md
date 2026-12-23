@@ -20,7 +20,7 @@ FAIL: Phase 3 starts in week 2.
 **Describe how the executor knows the phase is done**:
 
 ```markdown
-PASS: Phase 1 Gate: `npm run test:quick` passes and the migration rolls back cleanly.
+PASS: Phase 1 Gate: `pnpm run test:quick` passes and the migration rolls back cleanly.
 
 FAIL: Phase 1 should be finished by Wednesday.
 ```

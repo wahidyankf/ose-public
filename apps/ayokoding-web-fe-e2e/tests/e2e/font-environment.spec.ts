@@ -11,22 +11,31 @@
 // scenarios measure, so it reads the font the page actually uses in each browser.
 import { expect, test } from "@playwright/test";
 
+type TestBody = Parameters<typeof test> extends [unknown, unknown, infer Body] ? Body : never;
+type TestFixtures = Parameters<TestBody>[0];
+type FontPage = Readonly<Pick<TestFixtures["page"], "evaluate" | "goto">>;
+interface FontPageFixtures {
+  readonly page: FontPage;
+}
+
 const PINNED_FAMILY = "WenQuanYi Zen Hei";
 const MEASURED_TEXT = "Build Automation and Task Runners";
 
-test("the page's sans stack resolves to the pinned test font in this browser", async ({ page }) => {
+test("the page's sans stack resolves to the pinned test font in this browser", async ({ page }: FontPageFixtures) => {
   await page.goto("/en");
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => globalThis.document.fonts.ready);
   const widths = await page.evaluate(
-    ({ family, text }) => {
+    ({ family, text }: Readonly<{ family: string; text: string }>) => {
       const measure = (fontFamily: string | null): number => {
-        const probe = document.createElement("span");
+        const probe = globalThis.document.createElement("span");
         probe.textContent = text;
         probe.style.cssText =
           "position:absolute;visibility:hidden;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:-0.4px";
-        if (fontFamily !== null) probe.style.fontFamily = fontFamily;
-        document.body.append(probe);
-        const width = probe.getBoundingClientRect().width;
+        if (fontFamily !== null) {
+          probe.style.fontFamily = fontFamily;
+        }
+        globalThis.document.body.append(probe);
+        const { width } = probe.getBoundingClientRect();
         probe.remove();
         return width;
       };

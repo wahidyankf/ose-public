@@ -1,79 +1,28 @@
 ---
-description: Lockfile discipline — guarded npm ci, hosted-CI freshness checks, and lockfile PR review practices.
-when_to_use: Use when installing dependencies, wiring CI lockfile checks, or reviewing a PR that changes package-lock.json.
+description: Lockfile discipline, guarded frozen installs, hosted CI freshness checks, and lockfile review.
+when_to_use: Use when installing dependencies, wiring CI lockfile checks, or reviewing a PR that changes pnpm-lock.yaml.
 ---
 
 # Dependency Locking
 
-## Package Lockfiles
+The [JavaScript Toolchain Convention](../../../conventions/structure/javascript-toolchain.md) owns the
+package manager, lockfile, publication age, and audit obligations. The committed `pnpm-lock.yaml` records
+the exact resolved dependency graph.
 
-**package-lock.json ensures deterministic installs**:
+## Install from the lockfile
 
-- Locks exact versions of all dependencies
-- Locks exact versions of sub-dependencies
-- Ensures identical dependency tree across machines
-- Must be committed to git
-
-## Using npm ci
-
-**Prefer npm ci over npm install**:
+From the worktree root, run:
 
 ```bash
-# PASS: Development: Install from lockfile
-./hippo run --class transactional --resource-tier standard --disk-path . -- npm ci
-
-# FAIL: Do not substitute npm install; it may update the lockfile.
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile
 ```
 
-**Why npm ci**:
+The frozen install fails when the manifest and lockfile disagree. CI runs the same install command
+natively under its own runner capacity. A successful frozen install proves lockfile freshness.
 
-- Installs exactly what's in package-lock.json
-- Deletes node_modules before install (clean slate)
-- Fails if package.json and lockfile don't match
-- Faster than npm install
-- Deterministic (same result every time)
+## Review lockfile changes
 
-## CI/CD Configuration
-
-**Enforce lockfile freshness**:
-
-These commands run natively inside the hosted workflow because the CI runner owns its capacity.
-
-```yaml
-# .github/workflows/ci.yml
-- name: Install dependencies
-  run: npm ci
-
-- name: Check lockfile is up-to-date
-  run: |
-    npm install --package-lock-only
-    git diff --exit-code package-lock.json
-```
-
-**What this does**:
-
-- npm ci installs from lockfile
-- npm install --package-lock-only regenerates lockfile
-- git diff fails if lockfile changed (package.json and lockfile out of sync)
-
-## Lockfile Best Practices
-
-**Always commit lockfiles**:
-
-```bash
-git add package-lock.json
-git commit -m "chore: update dependencies"
-```
-
-**Never gitignore lockfiles**:
-
-```bash
-# FAIL: DO NOT add to .gitignore
-# package-lock.json
-```
-
-**Review lockfile changes in PRs**:
-
-- Large lockfile changes may indicate major dependency updates
-- Check for unexpected version bumps
-- Verify sub-dependency changes don't introduce vulnerabilities
+- Commit the lockfile with intentional dependency changes.
+- Review direct and transitive version changes and verify the minimum publication age.
+- Verify the pull-request audit gate and investigate all advisory findings before merge.
+- Follow the [Dependency Bump Stability Policy](../dependency-bump-policy.md) for exact pins and the applicable soak.

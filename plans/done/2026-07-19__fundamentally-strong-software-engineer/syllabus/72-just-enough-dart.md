@@ -73,7 +73,7 @@ built with the `dart` toolchain.
   `{ return expr; }`"; functions are first-class ("assigned to variables, passed as arguments, and returned
   from other functions"). `[Verified]`
 - **Classes & constructors** — dart.dev/language/constructors: generative constructors ("`Point(this.x,
-this.y);`" initializing formals); named constructors ("`Point.origin() : x = xOrigin, y = yOrigin;`");
+  this.y);`" initializing formals); named constructors ("`Point.origin() : x = xOrigin, y = yOrigin;`");
   factory constructors (used when "the constructor doesn't always create a new instance" or needs
   "non-trivial work prior to constructing"); initializer lists (comma-separated `: x = json['x']!`);
   getters/setters via `get`/`set` (dart.dev/language/methods). `[Verified]`

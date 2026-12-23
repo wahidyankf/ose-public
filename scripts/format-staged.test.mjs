@@ -1,493 +1,396 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import {
+  cpSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, isAbsolute, join, resolve } from "node:path";
+import path from "node:path";
+import { env as inheritedEnvironment } from "node:process";
 import test from "node:test";
 
-// The mutator is invoked by Rhino with an index snapshot: it may rewrite the paths it is given and
-// nothing else, because the gate compares the worktree with the paths it selected. A formatter that
-// writes a cache beside the files it reads fails that comparison, so each case also asserts the
-// workspace gained no directory of its own.
-const formatStaged = resolve(import.meta.dirname, "format-staged");
-const snapshotConfigScript = resolve(import.meta.dirname, "prettier-snapshot-config.mjs");
-const repositoryRoot = resolve(import.meta.dirname, "..");
-const repositoryNodeModules = join(repositoryRoot, "node_modules");
-const repositoryBin = join(repositoryNodeModules, ".bin");
-
-const unformatted = 'value = {  "a":1,\n  "b":   2 }\n';
-const formatted = 'value = {"a": 1, "b": 2}\n';
-
-const unformattedJava = [
-  "public class Greeter{",
-  "  private final String name;",
-  "",
-  "    public Greeter(String name){this.name=name;}",
-  "  public String greet(){",
-  '      return "Hello, "+name+"!";',
-  "  }",
-  "}",
-  "",
-].join("\n");
-const formattedJava = [
-  "public class Greeter {",
-  "",
-  "  private final String name;",
-  "",
-  "  public Greeter(String name) {",
-  "    this.name = name;",
-  "  }",
-  "",
-  "  public String greet() {",
-  '    return "Hello, " + name + "!";',
-  "  }",
-  "}",
-  "",
-].join("\n");
-
-const markdownWithJavaFence = [
-  "# Notes",
-  "",
-  "```java",
-  "public class A{",
-  "    void f(){int x=1;}",
-  "}",
-  "```",
-  "",
-].join("\n");
-
-const unformattedJson = '{"a":1}\n';
-const formattedJson = '{ "a": 1 }\n';
-const unformattedSql = "select  *   from t where a=1;\n";
-const formattedSql = "select\n  *\nfrom\n  t\nwhere\n  a = 1;\n";
-
-// The repository's own shape: the SQL and Tailwind plugins apply everywhere, and the Java plugin is
-// scoped to `*.java` so that Prettier's Markdown embed never formats a ```java fence with it. An
-// override's plugin list replaces the top-level one for its files, so it restates the others to keep
-// the top-level `tailwindStylesheet` option known to a plugin that is loaded.
-const scopedJavaConfig = {
-  printWidth: 120,
-  proseWrap: "preserve",
-  plugins: ["prettier-plugin-sql", "prettier-plugin-tailwindcss"],
-  tailwindStylesheet: "./apps/organiclever-www/src/app/globals.css",
-  overrides: [
-    {
-      files: "*.java",
-      options: { plugins: ["prettier-plugin-java", "prettier-plugin-sql", "prettier-plugin-tailwindcss"] },
-    },
-  ],
+const repository = path.resolve(import.meta.dirname, "..");
+const staged = path.join(repository, "scripts/format-staged");
+const env = {
+  ...inheritedEnvironment,
+  PATH: `${path.join(repository, "node_modules/.bin")}${path.delimiter}${inheritedEnvironment.PATH}`,
 };
 
-function workspace() {
-  const root = mkdtempSync(join(tmpdir(), "ose-format-staged-"));
-  const project = join(root, "apps", "project");
-  mkdirSync(project, { recursive: true });
-  writeFileSync(join(project, "pyproject.toml"), "[tool.ruff]\nline-length = 120\n");
-  return { root, project };
-}
-
-// The Prettier arm reads `.prettierrc.json` and runs `scripts/prettier-snapshot-config.mjs` from the
-// snapshot root, and it finds the repository's node_modules from the `prettier` binary on PATH, so a
-// Java case needs both files in the workspace and the repository's bin directory on PATH. The
-// config is the thing under test, so a case passes its own, or the repository's, as text.
-function javaWorkspace(config = `${JSON.stringify(scopedJavaConfig)}\n`) {
-  const { root, project } = workspace();
-  writeFileSync(join(root, ".prettierrc.json"), config);
-  mkdirSync(join(root, "scripts"));
-  copyFileSync(snapshotConfigScript, join(root, "scripts", "prettier-snapshot-config.mjs"));
-  return { root, project };
-}
-
-const javaEnvironment = { ...process.env, PATH: `${repositoryBin}${delimiter}${process.env.PATH}` };
-
-test("formats a selected Python path without leaving a cache directory in the workspace", () => {
-  const { root, project } = workspace();
-  try {
-    writeFileSync(join(project, "module.py"), unformatted);
-
-    execFileSync(formatStaged, ["apps/project/module.py"], { cwd: root, stdio: "pipe" });
-
-    assert.equal(readFileSync(join(project, "module.py"), "utf8"), formatted);
-    assert.deepEqual(readdirSync(root), ["apps"]);
-    assert.deepEqual(readdirSync(project).sort(), ["module.py", "pyproject.toml"]);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
+/** @param {string} prefix
+ * @returns {string}
+ */
+function fixture(prefix) {
+  const root = mkdtempSync(prefix);
+  mkdirSync(path.join(root, "scripts"));
+  for (const file of [
+    "format-oxfmt.mjs",
+    "oxfmt-safe-main.mjs",
+    "oxfmt-safe-config.mjs",
+    "oxfmt-safe-css.mjs",
+    "oxfmt-safe-mirror.mjs",
+    "oxfmt-safe-toolchain.mjs",
+    "oxfmt-safe-apply.mjs",
+    "oxfmt-safe-exchange.py",
+  ]) {
+    cpSync(path.join(repository, "scripts", file), path.join(root, "scripts", file));
   }
-});
-
-test("leaves an unselected Python path untouched", () => {
-  const { root, project } = workspace();
-  try {
-    writeFileSync(join(project, "selected.py"), unformatted);
-    writeFileSync(join(project, "unselected.py"), unformatted);
-
-    execFileSync(formatStaged, ["apps/project/selected.py"], { cwd: root, stdio: "pipe" });
-
-    assert.equal(readFileSync(join(project, "selected.py"), "utf8"), formatted);
-    assert.equal(readFileSync(join(project, "unselected.py"), "utf8"), unformatted);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("ignores a selected path that the snapshot deleted", () => {
-  const { root, project } = workspace();
-  try {
-    writeFileSync(join(project, "module.py"), unformatted);
-
-    execFileSync(formatStaged, ["apps/project/deleted.py", "apps/project/module.py"], { cwd: root, stdio: "pipe" });
-
-    assert.equal(readFileSync(join(project, "module.py"), "utf8"), formatted);
-    assert.deepEqual(readdirSync(root), ["apps"]);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("formats a selected Java path with Prettier without leaving files in the workspace", () => {
-  const { root, project } = javaWorkspace();
-  try {
-    writeFileSync(join(project, "Greeter.java"), unformattedJava);
-
-    execFileSync(formatStaged, ["apps/project/Greeter.java"], { cwd: root, stdio: "pipe", env: javaEnvironment });
-
-    assert.equal(readFileSync(join(project, "Greeter.java"), "utf8"), formattedJava);
-    assert.deepEqual(readdirSync(root).sort(), [".prettierrc.json", "apps", "scripts"]);
-    assert.deepEqual(readdirSync(join(root, "scripts")), ["prettier-snapshot-config.mjs"]);
-    assert.deepEqual(readdirSync(project).sort(), ["Greeter.java", "pyproject.toml"]);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("leaves an unselected Java path untouched", () => {
-  const { root, project } = javaWorkspace();
-  try {
-    writeFileSync(join(project, "Selected.java"), unformattedJava);
-    writeFileSync(join(project, "Unselected.java"), unformattedJava);
-
-    execFileSync(formatStaged, ["apps/project/Selected.java"], { cwd: root, stdio: "pipe", env: javaEnvironment });
-
-    assert.equal(readFileSync(join(project, "Selected.java"), "utf8"), formattedJava);
-    assert.equal(readFileSync(join(project, "Unselected.java"), "utf8"), unformattedJava);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("does not route Java through the Spotless wrapper", () => {
-  const source = readFileSync(formatStaged, "utf8");
-
-  assert.doesNotMatch(source, /format-java\.sh/);
-  assert.doesNotMatch(source, /java_paths/);
-});
-
-function formatMixedWorkspace(config) {
-  const { root, project } = javaWorkspace(config);
-  writeFileSync(join(project, "Greeter.java"), unformattedJava);
-  writeFileSync(join(project, "notes.md"), markdownWithJavaFence);
-  writeFileSync(join(project, "data.json"), unformattedJson);
-  writeFileSync(join(project, "query.sql"), unformattedSql);
-
-  const run = spawnSync(
-    formatStaged,
-    ["apps/project/Greeter.java", "apps/project/notes.md", "apps/project/data.json", "apps/project/query.sql"],
-    { cwd: root, encoding: "utf8", env: javaEnvironment },
-  );
-  // A warning is noise the pre-commit hook would repeat on every Java commit, and it means a loaded
-  // option lost its plugin: a plugin list in an override replaces the top-level one for its files.
-  assert.equal(run.status, 0, run.stderr);
-  assert.equal(run.stderr, "");
-  return { root, project };
-}
-
-function assertJavaFormattedAndMarkdownFenceUntouched({ root, project }) {
-  assert.equal(readFileSync(join(project, "Greeter.java"), "utf8"), formattedJava);
-  assert.equal(readFileSync(join(project, "notes.md"), "utf8"), markdownWithJavaFence);
-  assert.equal(readFileSync(join(project, "data.json"), "utf8"), formattedJson);
-  assert.equal(readFileSync(join(project, "query.sql"), "utf8"), formattedSql);
-  assert.deepEqual(readdirSync(root).sort(), [".prettierrc.json", "apps", "scripts"]);
-}
-
-test("formats Java but leaves a java fence in a selected Markdown path byte-for-byte untouched", () => {
-  const workspaceFiles = formatMixedWorkspace(`${JSON.stringify(scopedJavaConfig)}\n`);
-  try {
-    assertJavaFormattedAndMarkdownFenceUntouched(workspaceFiles);
-  } finally {
-    rmSync(workspaceFiles.root, { recursive: true, force: true });
-  }
-});
-
-test("the repository's own Prettier config scopes the Java plugin away from Markdown fences", () => {
-  const workspaceFiles = formatMixedWorkspace(readFileSync(join(repositoryRoot, ".prettierrc.json"), "utf8"));
-  try {
-    assertJavaFormattedAndMarkdownFenceUntouched(workspaceFiles);
-  } finally {
-    rmSync(workspaceFiles.root, { recursive: true, force: true });
-  }
-});
-
-// The snapshot formatter turns the plugin names in a staged `.prettierrc.json` into absolute paths
-// inside the repository's node_modules, so a snapshot can never name code it carries itself. An
-// override's plugin list is loaded by Prettier exactly like the top-level one, so it gets the same
-// resolution and the same refusals.
-function snapshotConfig(config, nodeModulesDirectory = repositoryNodeModules) {
-  const root = mkdtempSync(join(tmpdir(), "ose-snapshot-config-"));
-  try {
-    const configPath = join(root, ".prettierrc.json");
-    const outputPath = join(root, "resolved.json");
-    writeFileSync(configPath, JSON.stringify(config));
-    execFileSync(
-      process.execPath,
-      [snapshotConfigScript, configPath, repositoryRoot, nodeModulesDirectory, root, outputPath],
-      { stdio: "pipe" },
-    );
-    return JSON.parse(readFileSync(outputPath, "utf8"));
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-}
-
-const resolvePlugin = createRequire(join(repositoryRoot, "package.json")).resolve;
-
-function refuses(message) {
-  return (error) => {
-    assert.match(String(error.stderr), message);
-    return true;
-  };
-}
-
-test("the snapshot formatter resolves override plugin names to absolute paths inside node_modules", () => {
-  const resolved = snapshotConfig({
-    plugins: ["prettier-plugin-sql"],
-    overrides: [
-      { files: "*.java", options: { plugins: ["prettier-plugin-java"], printWidth: 100 } },
-      { files: "*.md", options: { proseWrap: "always" } },
-    ],
-  });
-
-  const java = resolvePlugin("prettier-plugin-java");
-  assert.ok(isAbsolute(java) && java.startsWith(`${repositoryNodeModules}/`));
-  assert.deepEqual(resolved.plugins, [resolvePlugin("prettier-plugin-sql")]);
-  assert.deepEqual(resolved.overrides, [
-    { files: "*.java", options: { plugins: [java], printWidth: 100 } },
-    { files: "*.md", options: { proseWrap: "always" } },
-  ]);
-});
-
-for (const [place, withPlugins] of [
-  ["a top-level", (plugins) => ({ plugins })],
-  ["an override", (plugins) => ({ overrides: [{ files: "*.java", options: { plugins } }] })],
-]) {
-  test(`the snapshot formatter refuses an absolute plugin path in ${place} list`, () => {
-    assert.throws(
-      () => snapshotConfig(withPlugins([join(repositoryNodeModules, "prettier-plugin-java", "dist", "index.cjs")])),
-      refuses(/the Prettier plugin list must not contain path-shaped entries/),
-    );
-  });
-
-  test(`the snapshot formatter refuses a plugin path that climbs with .. in ${place} list`, () => {
-    assert.throws(
-      () => snapshotConfig(withPlugins(["prettier-plugin-java/../prettier-plugin-sql"])),
-      refuses(/the Prettier plugin list must not contain path-shaped entries/),
-    );
-  });
-
-  test(`the snapshot formatter refuses ${place} plugin list that is not package names`, () => {
-    assert.throws(
-      () => snapshotConfig(withPlugins([42])),
-      refuses(/the Prettier plugin list must contain only package names/),
-    );
-    assert.throws(
-      () => snapshotConfig(withPlugins("prettier-plugin-java")),
-      refuses(/the Prettier plugin list must contain only package names/),
-    );
-  });
-
-  test(`the snapshot formatter refuses ${place} plugin that resolves outside node_modules`, () => {
-    assert.throws(
-      () => snapshotConfig(withPlugins(["prettier-plugin-java"]), join(repositoryRoot, "scripts")),
-      refuses(/the Prettier plugin resolves outside node_modules: prettier-plugin-java/),
-    );
-  });
-}
-
-test("the snapshot formatter refuses an overrides value that is not a list", () => {
-  assert.throws(
-    () => snapshotConfig({ overrides: { files: "*.java", options: { plugins: ["prettier-plugin-java"] } } }),
-    refuses(/the Prettier overrides must be a list/),
-  );
-});
-
-// Lesson fences mirror their course files byte for byte: sync copies file bytes into fences, so the
-// commit hook must never reformat code inside lesson fences, while Markdown elsewhere keeps embedded
-// formatting.
-const lessonMarkdownWithTsFence = [
-  "# Lesson",
-  "",
-  "```ts",
-  'const greeting="hello";',
-  "console.log( greeting );",
-  "```",
-  "",
-].join("\n");
-
-function lessonWorkspace() {
-  const root = mkdtempSync(join(tmpdir(), "ose-format-staged-sync-"));
-  writeFileSync(join(root, ".prettierrc.json"), "{}\n");
-  mkdirSync(join(root, "scripts"), { recursive: true });
-  copyFileSync(snapshotConfigScript, join(root, "scripts", "prettier-snapshot-config.mjs"));
   return root;
 }
 
-test("leaves a ts fence in a lesson under apps/ayokoding-web/content byte-for-byte untouched", () => {
-  const root = lessonWorkspace();
-  const lesson = join(
-    "apps",
-    "ayokoding-web",
-    "content",
-    "en",
-    "learn",
-    "courses",
-    "green-python",
-    "learning",
-    "lesson.md",
-  );
+test("formats selected JSON and SQL while leaving Java, course content and unselected files unchanged", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-oxc-"));
+  const course = "apps/ayokoding-web/content/en/learn/courses/example/code/lesson.md";
   try {
-    mkdirSync(join(root, "apps", "ayokoding-web", "content", "en", "learn", "courses", "green-python", "learning"), {
-      recursive: true,
+    mkdirSync(path.join(root, "apps/project"), { recursive: true });
+    mkdirSync(path.join(root, course, ".."), { recursive: true });
+    writeFileSync(path.join(root, ".oxfmtrc.json"), JSON.stringify({ printWidth: 120 }));
+    writeFileSync(path.join(root, "apps/project/a.json"), '{"a":1}\n');
+    writeFileSync(path.join(root, "apps/project/other.json"), '{"b":2}\n');
+    writeFileSync(path.join(root, "apps/project/A.java"), "class A{int x=1;}\n");
+    writeFileSync(path.join(root, "apps/project/Unselected.java"), "class B{int x=1;}\n");
+    writeFileSync(path.join(root, "apps/project/a.sql"), "select  * from t;\n");
+    const lesson = "# Lesson\n\n```ts\nconst x=  1;\n```\n";
+    writeFileSync(path.join(root, course), lesson);
+    execFileSync(staged, ["apps/project/a.json", "apps/project/A.java", "apps/project/a.sql", course], {
+      cwd: root,
+      env,
+      stdio: "pipe",
     });
-    writeFileSync(join(root, lesson), lessonMarkdownWithTsFence);
-
-    execFileSync(formatStaged, [lesson], { cwd: root, stdio: "pipe", env: javaEnvironment });
-
-    assert.equal(readFileSync(join(root, lesson), "utf8"), lessonMarkdownWithTsFence);
+    assert.equal(readFileSync(path.join(root, course), "utf8"), lesson);
+    assert.equal(readFileSync(path.join(root, "apps/project/other.json"), "utf8"), '{"b":2}\n');
+    assert.equal(readFileSync(path.join(root, "apps/project/a.json"), "utf8"), '{ "a": 1 }\n');
+    assert.equal(readFileSync(path.join(root, "apps/project/A.java"), "utf8"), "class A{int x=1;}\n");
+    assert.equal(readFileSync(path.join(root, "apps/project/Unselected.java"), "utf8"), "class B{int x=1;}\n");
+    assert.equal(readFileSync(path.join(root, "apps/project/a.sql"), "utf8"), "select\n  *\nfrom\n  t;\n");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("still formats a ts fence in Markdown outside apps/ayokoding-web/content", () => {
-  const root = lessonWorkspace();
+test("sorts Tailwind classes using the snapshot stylesheet", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-tailwind-"));
   try {
-    mkdirSync(join(root, "docs"), { recursive: true });
-    writeFileSync(join(root, "docs", "notes.md"), lessonMarkdownWithTsFence);
-
-    execFileSync(formatStaged, ["docs/notes.md"], { cwd: root, stdio: "pipe", env: javaEnvironment });
-
-    assert.notEqual(readFileSync(join(root, "docs", "notes.md"), "utf8"), lessonMarkdownWithTsFence);
-    assert.match(readFileSync(join(root, "docs", "notes.md"), "utf8"), /const greeting = "hello";/);
+    writeFileSync(path.join(root, "input.css"), '@import "tailwindcss";\n');
+    writeFileSync(path.join(root, ".oxfmtrc.json"), JSON.stringify({ sortTailwindcss: { stylesheet: "./input.css" } }));
+    writeFileSync(path.join(root, "input.tsx"), 'export const x = <div className="p-2 flex block" />;\n');
+    execFileSync(staged, ["input.tsx"], { cwd: root, env, stdio: "pipe" });
+    assert.match(readFileSync(path.join(root, "input.tsx"), "utf8"), /className="block flex p-2"/u);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-// Two legacy lessons carry trailing spaces inside their fences, which prettier would strip, and the corpus
-// move must keep their bytes. Each is exempt by its exact path, so the same text at any other path under
-// the content tree is still formatted, including a sibling in the same directory.
-const legacyByExample = join(
-  "apps",
-  "ayokoding-web",
-  "content",
-  "en",
-  "learn",
-  "legacy",
-  "software-engineering",
-  "platforms",
-  "web",
-  "tools",
-  "ai-powered-apps",
-  "by-example",
-);
-const legacyFenceWithTrailingSpaces = [
-  "# Lesson",
-  "",
-  "```ts",
-  'const greeting = "hello";   ',
-  "console.log(greeting);",
-  "```",
-  "",
-].join("\n");
-const legacyFenceFormatted = [
-  "# Lesson",
-  "",
-  "```ts",
-  'const greeting = "hello";',
-  "console.log(greeting);",
-  "```",
-  "",
-].join("\n");
+test("formats selected Python without touching another file or leaving cache", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-python-"));
+  try {
+    writeFileSync(path.join(root, "selected.py"), 'value = {"a":1}\n');
+    writeFileSync(path.join(root, "other.py"), 'value = {"b":2}\n');
+    execFileSync(staged, ["selected.py", "deleted.py"], { cwd: root, env, stdio: "pipe" });
+    assert.equal(readFileSync(path.join(root, "selected.py"), "utf8"), 'value = {"a": 1}\n');
+    assert.equal(readFileSync(path.join(root, "other.py"), "utf8"), 'value = {"b":2}\n');
+    assert.deepEqual(readdirSync(root).toSorted(), ["other.py", "scripts", "selected.py"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
-for (const name of ["advanced.md", "intermediate.md"]) {
-  test(`leaves the trailing spaces in the fence of legacy lesson ${name} byte-for-byte untouched`, () => {
-    const root = lessonWorkspace();
-    const lesson = join(legacyByExample, name);
-    try {
-      mkdirSync(join(root, legacyByExample), { recursive: true });
-      writeFileSync(join(root, lesson), legacyFenceWithTrailingSpaces);
+test("rejects a malformed staged configuration without altering the selected file", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-invalid-"));
+  try {
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{invalid\n");
+    writeFileSync(path.join(root, "file.json"), '{"a":1}\n');
+    const result = spawnSync(staged, ["file.json"], { cwd: root, env, encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.equal(readFileSync(path.join(root, "file.json"), "utf8"), '{"a":1}\n');
+    assert.deepEqual(readdirSync(root).toSorted(), [".oxfmtrc.json", "file.json", "scripts"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
-      execFileSync(formatStaged, [lesson], { cwd: root, stdio: "pipe", env: javaEnvironment });
+test("fails when a selected formatter is absent without downloading anything", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-missing-"));
+  try {
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(path.join(root, "file.json"), '{"a":1}\n');
+    const result = spawnSync(staged, ["file.json"], {
+      cwd: root,
+      env: { ...env, PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin` },
+      encoding: "utf8",
+    });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /oxfmt/u);
+    assert.equal(readFileSync(path.join(root, "file.json"), "utf8"), '{"a":1}\n');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
-      assert.equal(readFileSync(join(root, lesson), "utf8"), legacyFenceWithTrailingSpaces);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
+test("preserves each selected course source byte-for-byte and formats an operational path with spaces", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-course-"));
+  const course = "apps/ayokoding-web/content/en/learn/courses/example/code";
+  const samples = {
+    "a.java": "class A{int x=1;}\n",
+    "a.sql": "select  * from t;\n",
+    "a.json": '{"a":1}\n',
+    "a.ts": "const x=  1;\n",
+    "a.sh": "if true;then echo hi;fi\n",
+    "lesson.md": "# Lesson\n\n```ts\nconst x=  1;\n```\n",
+  };
+  try {
+    mkdirSync(path.join(root, course), { recursive: true });
+    mkdirSync(path.join(root, "a space"));
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    for (const [name, contents] of Object.entries(samples)) {
+      writeFileSync(path.join(root, course, name), contents);
+      writeFileSync(path.join(root, "a space", name), contents);
     }
-  });
+    writeFileSync(path.join(root, "a space", "data.json"), '{"a":1}\n');
+    execFileSync(
+      staged,
+      [
+        ...Object.keys(samples).flatMap((name) => [path.join(course, name), path.join("a space", name)]),
+        "a space/data.json",
+      ],
+      {
+        cwd: root,
+        env,
+        stdio: "pipe",
+      },
+    );
+    for (const [name, contents] of Object.entries(samples)) {
+      assert.equal(readFileSync(path.join(root, course, name), "utf8"), contents, name);
+    }
+    assert.equal(readFileSync(path.join(root, "a space", "data.json"), "utf8"), '{ "a": 1 }\n');
+    assert.equal(readFileSync(path.join(root, "a space", "a.java"), "utf8"), "class A{int x=1;}\n");
+    assert.equal(readFileSync(path.join(root, "a space", "a.sql"), "utf8"), "select\n  *\nfrom\n  t;\n");
+    assert.equal(readFileSync(path.join(root, "a space", "a.json"), "utf8"), '{ "a": 1 }\n');
+    assert.equal(readFileSync(path.join(root, "a space", "a.ts"), "utf8"), "const x = 1;\n");
+    assert.notEqual(readFileSync(path.join(root, "a space", "a.sh"), "utf8"), samples["a.sh"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("keeps course content outside code as authored, formatting only its Markdown", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-content-"));
+  const drill = "apps/ayokoding-web/content/en/learn/courses/example/drilling/kata-01/before";
+  const samples = {
+    "drill.py": "def f( x ):\n  return x\n",
+    "drill.json": '{"a":1}\n',
+    "capstone.toml": "a =   1\n",
+  };
+  const lesson = "apps/ayokoding-web/content/en/learn/courses/example/lesson.md";
+  const lessonText = "# Lesson\n\n```ts\nconst x=  1;\n```\n";
+  try {
+    mkdirSync(path.join(root, drill), { recursive: true });
+    mkdirSync(path.dirname(path.join(root, lesson)), { recursive: true });
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    for (const [name, contents] of Object.entries(samples)) {
+      writeFileSync(path.join(root, drill, name), contents);
+    }
+    writeFileSync(path.join(root, lesson), lessonText);
+    execFileSync(staged, [...Object.keys(samples).map((name) => path.join(drill, name)), lesson], {
+      cwd: root,
+      env,
+      stdio: "pipe",
+    });
+    for (const [name, contents] of Object.entries(samples)) {
+      assert.equal(readFileSync(path.join(root, drill, name), "utf8"), contents, name);
+    }
+    const formatted = readFileSync(path.join(root, lesson), "utf8");
+    assert.notEqual(formatted, lessonText);
+    assert.match(formatted, /const x = 1;/u);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+/**
+ * @param {unknown} value - JSON object candidate.
+ * @returns {value is Record<string, unknown>}
+ */
+function isObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-test("still formats the trailing spaces in a fence of a Markdown file beside the legacy lessons", () => {
-  const root = lessonWorkspace();
-  const sibling = join(legacyByExample, "beginner.md");
+/**
+ * @param {unknown} value - JSON object candidate.
+ * @returns {Record<string, unknown>}
+ */
+function requireObject(value) {
+  if (!isObject(value)) {
+    throw new TypeError("Expected a JSON object");
+  }
+  return value;
+}
+
+test("formats course lesson Markdown with the repository Oxfmt rules and leaves course data alone", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-lesson-"));
+  const directory = "apps/ayokoding-web/content/en/learn/courses/example";
+  const lesson = `${directory}/lesson.md`;
+  const data = `${directory}/data.json`;
+  const table = "# Lesson\n\n| Name | Value |\n| - | - |\n| a | 1 |\n";
+  const json = '{"a":1}\n';
   try {
-    mkdirSync(join(root, legacyByExample), { recursive: true });
-    writeFileSync(join(root, sibling), legacyFenceWithTrailingSpaces);
-
-    execFileSync(formatStaged, [sibling], { cwd: root, stdio: "pipe", env: javaEnvironment });
-
-    assert.equal(readFileSync(join(root, sibling), "utf8"), legacyFenceFormatted);
+    mkdirSync(path.join(root, directory), { recursive: true });
+    const config = requireObject(JSON.parse(readFileSync(path.join(repository, ".oxfmtrc.json"), "utf8")));
+    delete config.sortTailwindcss;
+    writeFileSync(path.join(root, ".oxfmtrc.json"), JSON.stringify(config));
+    writeFileSync(path.join(root, lesson), table);
+    writeFileSync(path.join(root, data), json);
+    execFileSync(staged, [lesson, data], { cwd: root, env, stdio: "pipe" });
+    assert.match(readFileSync(path.join(root, lesson), "utf8"), /\| a {4}\| 1 {5}\|/u);
+    assert.equal(readFileSync(path.join(root, data), "utf8"), json);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-// Course example sources are the programs the lessons mirror byte for byte, so the corpus keeps every
-// non-Markdown file under the content tree as authored: no formatter may ever touch one of them.
-const unformattedShell = "if true;then echo hi;fi\n";
-const formattedShell = "if true; then echo hi; fi\n";
-const unformattedTs = 'const greeting="hello";\n';
-const formattedTs = 'const greeting = "hello";\n';
-const courseFileCases = [
-  { name: "Greeter.java", unformatted: unformattedJava, formatted: formattedJava },
-  { name: "run.sh", unformatted: unformattedShell, formatted: formattedShell },
-  { name: "data.json", unformatted: unformattedJson, formatted: formattedJson },
-  { name: "query.sql", unformatted: unformattedSql, formatted: formattedSql },
-  { name: "greeter.ts", unformatted: unformattedTs, formatted: formattedTs },
-];
-
-test("leaves every non-Markdown file under apps/ayokoding-web/content byte-for-byte untouched", () => {
-  const { root, project } = javaWorkspace();
-  const course = join("apps", "ayokoding-web", "content", "en", "learn", "courses", "green-python", "learning", "code");
+test("formats a TypeScript fence in ordinary Markdown", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-markdown-"));
   try {
-    mkdirSync(join(root, course), { recursive: true });
-    const selected = [];
-    for (const { name, unformatted } of courseFileCases) {
-      writeFileSync(join(root, course, name), unformatted);
-      writeFileSync(join(project, name), unformatted);
-      selected.push(join(course, name), join("apps", "project", name));
-    }
-
-    execFileSync(formatStaged, selected, { cwd: root, stdio: "pipe", env: javaEnvironment });
-
-    for (const { name, unformatted, formatted } of courseFileCases) {
-      assert.equal(readFileSync(join(root, course, name), "utf8"), unformatted, `course ${name} was reformatted`);
-      assert.equal(
-        readFileSync(join(project, name), "utf8"),
-        formatted,
-        `${name} outside the course was not formatted`,
-      );
-    }
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(path.join(root, "notes.md"), "# Notes\n\n```ts\nconst x=  1;\n```\n");
+    execFileSync(staged, ["notes.md"], { cwd: root, env, stdio: "pipe" });
+    assert.match(readFileSync(path.join(root, "notes.md"), "utf8"), /const x = 1;/u);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("does not execute a JavaScript plugin named by an untrusted staged config", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-plugin-"));
+  try {
+    writeFileSync(path.join(root, "plugin.cjs"), 'require("node:fs").writeFileSync("marker", "ran");\n');
+    writeFileSync(path.join(root, ".oxfmtrc.json"), JSON.stringify({ plugins: ["./plugin.cjs"] }));
+    writeFileSync(path.join(root, "file.json"), '{"a":1}\n');
+    const result = spawnSync(staged, ["file.json"], { cwd: root, env, encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.equal(readFileSync(path.join(root, "file.json"), "utf8"), '{"a":1}\n');
+    assert.deepEqual(readdirSync(root).toSorted(), [".oxfmtrc.json", "file.json", "plugin.cjs", "scripts"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("keeps a Java fence in ordinary Markdown intact", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-java-fence-"));
+  const markdown = "# Notes\n\n```java\nclass A{int x=1;}\n```\n";
+  try {
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(path.join(root, "notes.md"), markdown);
+    writeFileSync(path.join(root, "A.java"), "class A{int x=1;}\n");
+    execFileSync(staged, ["notes.md", "A.java"], { cwd: root, env, stdio: "pipe" });
+    assert.equal(readFileSync(path.join(root, "notes.md"), "utf8"), markdown);
+    assert.equal(readFileSync(path.join(root, "A.java"), "utf8"), "class A{int x=1;}\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("keeps a Java fence intact with the repository formatter configuration", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-real-config-"));
+  const markdown = "# Notes\n\n```java\nclass A{int x=1;}\n```\n";
+  try {
+    cpSync(path.join(repository, ".oxfmtrc.json"), path.join(root, ".oxfmtrc.json"));
+    mkdirSync(path.join(root, "apps/organiclever-www/src/app"), { recursive: true });
+    cpSync(
+      path.join(repository, "apps/organiclever-www/src/app/globals.css"),
+      path.join(root, "apps/organiclever-www/src/app/globals.css"),
+    );
+    mkdirSync(path.join(root, "libs/web-ui-token/src"), { recursive: true });
+    for (const file of ["package.json", "src/tokens.css", "src/organiclever.css"]) {
+      cpSync(path.join(repository, "libs/web-ui-token", file), path.join(root, "libs/web-ui-token", file));
+    }
+    mkdirSync(path.join(root, "node_modules/@open-sharia-enterprise"), { recursive: true });
+    symlinkSync(
+      realpathSync(path.join(repository, "node_modules/tailwindcss")),
+      path.join(root, "node_modules/tailwindcss"),
+    );
+    symlinkSync(
+      path.join(root, "libs/web-ui-token"),
+      path.join(root, "node_modules/@open-sharia-enterprise/web-ui-token"),
+    );
+    writeFileSync(path.join(root, "notes.md"), markdown);
+    writeFileSync(path.join(root, "A.java"), "class A{int x=1;}\n");
+    execFileSync(staged, ["notes.md", "A.java"], { cwd: root, env, stdio: "pipe" });
+    assert.equal(readFileSync(path.join(root, "notes.md"), "utf8"), markdown);
+    assert.equal(readFileSync(path.join(root, "A.java"), "utf8"), "class A{int x=1;}\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("formats names beginning with a dash without interpreting them as options", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-dash-"));
+  try {
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(path.join(root, "--sample.json"), '{"a":1}\n');
+    writeFileSync(path.join(root, "--sample.sql"), "select  * from t;\n");
+    writeFileSync(path.join(root, "--sample.java"), "class A{int x=1;}\n");
+    execFileSync(staged, ["--sample.json", "--sample.sql", "--sample.java"], { cwd: root, env, stdio: "pipe" });
+    assert.equal(readFileSync(path.join(root, "--sample.json"), "utf8"), '{ "a": 1 }\n');
+    assert.notEqual(readFileSync(path.join(root, "--sample.sql"), "utf8"), "select  * from t;\n");
+    assert.equal(readFileSync(path.join(root, "--sample.java"), "utf8"), "class A{int x=1;}\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("formats TypeScript module and TOML paths selected in the snapshot", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-extensions-"));
+  try {
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(path.join(root, "sample.mts"), "export const value=1;\n");
+    writeFileSync(path.join(root, "config.toml"), "a=1\n");
+    execFileSync(staged, ["sample.mts", "config.toml"], { cwd: root, env, stdio: "pipe" });
+    assert.equal(readFileSync(path.join(root, "sample.mts"), "utf8"), "export const value = 1;\n");
+    assert.equal(readFileSync(path.join(root, "config.toml"), "utf8"), "a = 1\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("formats staged files when mise refuses the snapshot's own untrusted config", () => {
+  const root = fixture(path.join(tmpdir(), "ose-staged-mise-"));
+  const shims = mkdtempSync(path.join(tmpdir(), "ose-staged-shim-"));
+  try {
+    writeFileSync(path.join(root, ".mise.toml"), '[tools]\nnode = "24.24.0"\n');
+    writeFileSync(path.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(path.join(root, "file.json"), '{"a":1}\n');
+    // A stand-in for the mise node shim: like mise, it refuses a directory whose .mise.toml is not trusted.
+    writeFileSync(
+      path.join(shims, "node"),
+      `#!/bin/sh
+dir=$(pwd -P)
+if [ -f "$dir/.mise.toml" ]; then
+  case ":\${MISE_TRUSTED_CONFIG_PATHS:-}:" in
+    *":$dir:"*) ;;
+    *) echo "mise ERROR Config files in $dir/.mise.toml are not trusted." >&2; exit 1 ;;
+  esac
+fi
+exec "\${MISE_REAL_NODE}" "$@"
+`,
+      { mode: 0o755 },
+    );
+    const shimEnv = {
+      ...env,
+      MISE_REAL_NODE: process.execPath,
+      MISE_TRUSTED_CONFIG_PATHS: "",
+      PATH: `${shims}${path.delimiter}${env.PATH}`,
+    };
+    execFileSync(staged, ["file.json"], { cwd: root, env: shimEnv, stdio: "pipe" });
+    assert.equal(readFileSync(path.join(root, "file.json"), "utf8"), '{ "a": 1 }\n');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(shims, { recursive: true, force: true });
   }
 });

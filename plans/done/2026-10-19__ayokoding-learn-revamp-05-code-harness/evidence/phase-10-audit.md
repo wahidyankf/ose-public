@@ -134,7 +134,7 @@ with full command/exit/output records.
   (`ADAPTERS-GEN`/`ADAPTERS-VALIDATE` exit 0; catalog+provenance digests in
   `.claude`/`.codex`/`.commandcode`).
 - Knowledge capture: `learnings.md` carries the explicit none-escape (`No
-generalizable learnings — …`) with terminal-state section; triage evidence
+  generalizable learnings — …`) with terminal-state section; triage evidence
   `phase-9-learnings.md`; cross-plan handoffs (M1–M11, 1,124 mismatches,
   plan-13 100% end, plan-14 commands, D18) reported to parent, merge commit
   pending.

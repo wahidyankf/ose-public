@@ -1,18 +1,18 @@
-import type { Preview } from "@storybook/nextjs-vite";
+import type { Preview } from "@storybook/react-vite";
 import { withThemeByClassName } from "@storybook/addon-themes";
 
-import "@open-sharia-enterprise/web-ui-token/src/tokens.css";
-import "@open-sharia-enterprise/web-ui-token/src/organiclever.css";
-import "@open-sharia-enterprise/web-ui-token/src/ose.css";
-import "@open-sharia-enterprise/web-ui-token/src/ayokoding.css";
-import "./storybook.css";
+await import("@open-sharia-enterprise/web-ui-token/src/tokens.css");
+await import("@open-sharia-enterprise/web-ui-token/src/organiclever.css");
+await import("@open-sharia-enterprise/web-ui-token/src/ose.css");
+await import("@open-sharia-enterprise/web-ui-token/src/ayokoding.css");
+await import("./storybook.css");
 
 const preview: Preview = {
   parameters: {
     controls: {
       matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
+        color: /(?<cap17>background|color)$/iu,
+        date: /Date$/iu,
       },
     },
     viewport: {
@@ -38,4 +38,6 @@ const preview: Preview = {
   ],
 };
 
-export default preview;
+const parameters: Preview["parameters"] = preview.parameters;
+const decorators: Preview["decorators"] = preview.decorators;
+export { parameters, decorators };

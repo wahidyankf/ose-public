@@ -236,7 +236,7 @@ invocation, and a concrete acceptance criterion (execution-grade clarity).
    `apps-ayokoding-www-primer-maker` (75-85 examples at By-Example pace, scoped to "just enough").
    **Acceptance**: files exist with the
    stated weights; `overview.md` carries the three-part Prerequisites block (DD-31); the `Why this exists ·
-the big idea` opener is present with ≥1 Cross-Cutting Big-Idea tag drawn from the eight-idea spine
+   the big idea` opener is present with ≥1 Cross-Cutting Big-Idea tag drawn from the eight-idea spine
    (DD-33); a judgment/altitude topic carries the Tensions & trade-offs + Lineage sections and a
    non-judgment topic omits them (DD-33); all code in `<lang>`
    (or the documented `†`/`*` exception); every syllabus item/example present; DD-30 follow-along holds
@@ -494,7 +494,7 @@ Row: Primer · Neovim § · topic wt 110 · Learn 101 / Drill 201 · **primer**.
       ex-31..62), `.../learning/advanced.md` (wt 30, ex-63..91), plus 91 colocated
       `.../learning/code/ex-NN-<slug>/{before,after,transcript.txt}` directories (300 code files
       total, 306 files overall). Notes: all 91 examples independently verified present (`grep -oh
-'ex-[0-9]\{2\}'` across the three pages + all transcripts = 91 unique, none skipped/merged/
+  'ex-[0-9]\{2\}'` across the three pages + all transcripts = 91 unique, none skipped/merged/
       invented); spot-checked ex-73 (capture-group substitute) byte-matches the syllabus's
       DD-35-cited primary source (`foobar` → `foobaz`); annotation density 1.0-2.25 per example
       (agent-measured, spot-verified); DD-32 Prev/Next footer chain confirmed correct: section
@@ -642,7 +642,7 @@ Row: Primer · Neovim § · topic wt 110 · Learn 101 / Drill 201 · **primer**.
       misstated the undo-tree `g-` press count needed to reach the abandoned branch (real: 1 press,
       not the higher count each claimed). All 4 fixed via `apps-ayokoding-www-facts-fixer` and
       independently re-verified by me via my own real headless-Neovim runs (`nvim -u NONE -N
---headless`), reproducing each documented Before→transcript→After sequence and confirming
+  --headless`), reproducing each documented Before→transcript→After sequence and confirming
       exact match post-fix. 2 LOW findings left untouched per audit (internal editorial terminology;
       Prettier-trimmed trailing-whitespace cosmetic diff — neither a real content bug). **G** —
       `npx nx run ayokoding-www:build` exit 0 (1320/1320 static pages); `npm run lint:md` exit 0
@@ -655,7 +655,7 @@ Row: Primer · Neovim § · topic wt 110 · Learn 101 / Drill 201 · **primer**.
       `drilling/_index.md` wt 201, capstone wt 900; all 20 concepts + 91 worked examples + capstone present;
       checkers + facts-checker clean; build + `lint:md` exit 0. - \_Date: 2026-07-14. Status: done.
       Notes: completeness verified independently — `find learning/code -maxdepth 1 -type d -name
-'ex-*'` = 91; all `co-01`..`co-20` referenced across `learning/*.md`; `learning/_index.md` wt
+  'ex-*'` = 91; all `co-01`..`co-20` referenced across `learning/*.md`; `learning/_index.md` wt
       101, `drilling/_index.md` wt 201, `learning/capstone/_index.md` wt 900, top-level `_index.md`
       wt 110 (all confirmed via frontmatter read); capstone present and runnable
       (`learning/capstone/overview.md`, 272 lines); primer-checker/link-checker/general-checker/
@@ -726,7 +726,7 @@ Row: Primer · Lua † · topic wt 120 · Learn 102 / Drill 202 · **primer**. T
       `1024.0` not `1024` (`^` always returns float in Lua). I independently re-verified by re-running
       several scripts myself (ex-06, ex-45, ex-71, ex-72, ex-78) via real `lua`/`luajit`/headless-nvim
       and diffing against documented output — all matched exactly. `find learning/code -maxdepth 1
--type d -name 'ex-*' | wc -l` = 84. DD-32 footer chain confirmed bidirectionally consistent with
+  -type d -name 'ex-*' | wc -l` = 84. DD-32 footer chain confirmed bidirectionally consistent with
       Topic 1 (`overview.md` Previous → `../../just-enough-nvim/learning/advanced.md`; `advanced.md`
       Next → intentional forward dead-link `../../extending-neovim/learning/overview.md`). Content
       stable across my own independent `npx nx run ayokoding-www:build` re-run (all tier-page line
@@ -820,7 +820,7 @@ Row: Primer · Lua † · topic wt 120 · Learn 102 / Drill 202 · **primer**. T
       is fully hit. - _Date: 2026-07-14. Status: done. Files changed:
       `.../learning/capstone/_index.md` (bare stub, wt 900), `.../learning/capstone/overview.md`
       (279 lines, closure-backed config-value-store mini-project), `.../learning/capstone/code/
-{store.lua,main.lua}`. Notes: authored via `apps-ayokoding-www-primer-maker`; all 6
+  {store.lua,main.lua}`. Notes: authored via `apps-ayokoding-www-primer-maker`; all 6
       concepts-exercised items hit (tables as records+arrays, ipairs/pairs, closures capturing state,
       a require'd module returning a function table, `__index` metatable defaulting, pcall/`nil, err`).
       Independently re-verified by me: ran `lua main.lua` myself from `capstone/code/`, real output
@@ -828,7 +828,7 @@ Row: Primer · Lua † · topic wt 120 · Learn 102 / Drill 202 · **primer**. T
       `nil    missing required key: api_key`, exit 0); `lua -e 'require("store")'` loads clean;
       `_index.md` confirmed a clean 6-line bare-frontmatter stub; DD-32 footer confirmed
       (`../advanced.md` ← → intentional forward dead-link `../../../extending-neovim/learning/
-overview.md`)._
+  overview.md`)._
 - [x] **[AI] A3/D/F/G** — `apps-ayokoding-www-primer-checker` + `apps-ayokoding-www-link-checker` +
       `apps-ayokoding-www-facts-checker` clean (resolve via matching fixer); author
       `CONTENT/just-enough-lua/drilling/_index.md` (wt 202) covering the same Items with mocked/self-contained
@@ -851,7 +851,7 @@ overview.md`)._
   / `mode fast`; `first`/`second`/`third`); confirmed 18 unique `co-NN` references and 19 self-check
   checklist items via grep; confirmed DD-32 footer chain. **F**: `apps-ayokoding-www-facts-checker`
   (DD-35) — 11 findings, 10 `[Verified]`, 1 MEDIUM `[Error]` (HIGH confidence): `learning/
-advanced.md:525` claimed Lua 5.5.0 is "three major versions ahead" of the Lua 5.1 semantics Neovim
+  advanced.md:525` claimed Lua 5.5.0 is "three major versions ahead" of the Lua 5.1 semantics Neovim
   targets; actual gap is four (5.2/5.3/5.4/5.5). Fixed directly (one-line text edit) and independently
   recounted the version list to confirm four is correct. Every one of the 84 worked examples, the
   capstone, and all 16 kata scripts were actually executed by the checker (`lua` 5.5.0, `luajit`
@@ -880,7 +880,7 @@ advanced.md:525` claimed Lua 5.5.0 is "three major versions ahead" of the Lua 5.
   `ex-57` module companion); capstone present (`learning/capstone/overview.md` + `store.lua`/
   `main.lua`); `apps-ayokoding-www-primer-checker`, `apps-ayokoding-www-link-checker`, and
   `apps-ayokoding-www-facts-checker` all clean (findings resolved above); `npx nx run
-ayokoding-www:build` and `npm run lint:md` both exit 0._
+  ayokoding-www:build` and `npm run lint:md` both exit 0._
 
 - [x] **[AI]** Commit + push this deliverable to `origin main`: stage only this phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit message (`Co-Authored-By` trailer per repo policy), then `git push origin main`. Observe the `main-ci` workflow on the pushed commit and poll every 2 min (CI-monitoring policy) until it finishes. **Acceptance**: `origin/main` contains this phase's commit and its `main-ci` run has `conclusion = success` **before the next phase begins** — each topic lands green on `main` as it completes.
 
@@ -1117,7 +1117,7 @@ Row: By Example · Lua † · topic wt 130 · Learn 103 / Drill 203 · **subject
       commit attempt was rejected by the pre-commit `rhino-cli md mermaid validate` hook (4 diagram labels
       over the 30-char limit — 3 in `intermediate.md` Example 58, 1 in `advanced.md` Example 62); shortened
       the 4 labels, re-verified 0 violations directly via `cargo run --release --manifest-path
-apps/rhino-cli/Cargo.toml -- md mermaid validate`, then committed successfully. CI on `ff90be0e2`:
+  apps/rhino-cli/Cargo.toml -- md mermaid validate`, then committed successfully. CI on `ff90be0e2`:
       `validate-env` success, `publish-images` success, `pr-quality-gate` success, `main-ci` success (all
       four workflow runs green).
 
@@ -1153,8 +1153,8 @@ Junction: Topics 01–03 (nvim + lua + extending). Apply the Inter-Topic Capston
       facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -1324,8 +1324,8 @@ Row: Primer · Python · topic wt 140 · Learn 104 / Drill 204 · **primer**. Te
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -1491,8 +1491,8 @@ Row: Primer · Bash/shell † · topic wt 150 · Learn 105 / Drill 205 · **prim
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -1657,8 +1657,8 @@ Row: By Example · Git † · topic wt 160 · Learn 106 / Drill 206 · **subject
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -1816,8 +1816,8 @@ Row: By Example · Python · topic wt 170 · Learn 107 / Drill 207 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -1968,8 +1968,8 @@ Row: By Example · Python · topic wt 180 · Learn 108 / Drill 208 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -2063,8 +2063,8 @@ Row: Annotated-concept · ‡ no-code · topic wt 190 · Learn 109 / Drill 209 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -2231,8 +2231,8 @@ Row: By Example · SQL + Python † (SQLite) · topic wt 200 · Learn 110 / Dril
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -2393,8 +2393,8 @@ Row: By Example · Python (PostgreSQL) · topic wt 210 · Learn 111 / Drill 211 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -2556,8 +2556,8 @@ Row: By Example · Python · topic wt 220 · Learn 112 / Drill 212 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -2722,8 +2722,8 @@ Row: Primer · TypeScript † · topic wt 230 · Learn 113 / Drill 213 · **prim
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -2888,8 +2888,8 @@ Row: By Example · TypeScript † · topic wt 240 · Learn 114 / Drill 214 · **
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -3064,8 +3064,8 @@ Row: By Example · Python + TS · topic wt 250 · Learn 115 / Drill 215 · **sub
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -3225,8 +3225,8 @@ Row: By Example · Python + native † · topic wt 260 · Learn 116 / Drill 216 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -3426,8 +3426,8 @@ Row: By Example · Python · topic wt 270 · Learn 117 / Drill 217 · **subject*
       facts-checker all clean after fix round; `build` and `lint:md` both exit 0._
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -3468,7 +3468,7 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
       deliberate, plan-scoped override of the general rule, not a repo-wide change to
       `pr-merge-protocol.md` itself. **Acceptance**: PR merged into `main`; all gates were green at
       merge time. - _Date: 2026-07-16. Status: done. Notes: `gh pr merge 50 --squash
---delete-branch=false` executed successfully; PR #50 merged into `main` as commit
+  --delete-branch=false` executed successfully; PR #50 merged into `main` as commit
       `2c0871135aea2ca0cf049f2af430f10a2d35dc2e` ("feat(ayokoding-www): add Security Essentials
       By-Example topic (Phase 18) (#50)"), confirmed as a real ancestor of `origin/main` via
       `git merge-base --is-ancestor` plus independent `gh pr view`/`gh api` checks; all quality gates
@@ -3544,7 +3544,7 @@ Junction: Topics 04–17 (build → store → test → secure). Inter-Topic Caps
       against `StarletteHTTPException`) — both fixed and re-verified (live-booted server, confirmed both
       an unmatched route and a wrong-method request now flow through the handler). link-checker found 1
       MEDIUM (Prerequisites prose mentioned "capstone" without a link) — fixed. `npx nx run
-ayokoding-www:build` and `npm run lint:md` both exit 0._
+  ayokoding-www:build` and `npm run lint:md` both exit 0._
 
 ### Phase 19 Gate
 
@@ -3555,8 +3555,8 @@ ayokoding-www:build` and `npm run lint:md` both exit 0._
       link-checker all clean after the fix round; `build` and `lint:md` both exit 0._
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -3603,7 +3603,7 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
       deliberate, plan-scoped override of the general rule, not a repo-wide change to
       `pr-merge-protocol.md` itself. **Acceptance**: PR merged into `main`; all gates were green at
       merge time. - _Date: 2026-07-16. Status: done. Notes: `gh pr merge 51 --squash
---delete-branch=false` executed successfully; PR #51 merged into `main` as commit
+  --delete-branch=false` executed successfully; PR #51 merged into `main` as commit
       `87d20dc6855ee083e0d294e4502c11d6fc90e32a` ("feat(ayokoding-www): add Pass-1 Capstone: First
       Working Software topic (Phase 19) (#51)"), confirmed as a real ancestor of `origin/main` via
       `git merge-base --is-ancestor`; all quality gates (typecheck, lint, test:quick, specs:coverage,
@@ -3612,7 +3612,7 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
       (`fundamentally-strong-software-engineer/phase-19-pass-1-capstone`) is gone from `origin` after
       the merge. Root cause verified directly: this repository has `delete_branch_on_merge: true` set
       at the GitHub repo-settings level (`gh api repos/wahidyankf/ose-public --jq
-'.delete_branch_on_merge'`), which triggers a server-side auto-delete on every merge regardless of
+  '.delete_branch_on_merge'`), which triggers a server-side auto-delete on every merge regardless of
       the CLI flag passed to `gh pr merge` — the flag only controls whether `gh` itself issues an
       explicit delete call, not whether GitHub's own merge webhook deletes the branch. No branch-deletion
       command was run by this agent (no `git push origin --delete`, no `--delete-branch=true`). I
@@ -3674,8 +3674,8 @@ Junction: Frontend (14) + Backend (11) + SQL (10). Inter-Topic Capstone Phase Te
       `lint:md` both exit 0._
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -3828,8 +3828,8 @@ Row: Annotated-concept · ‡ no-code · topic wt 280 · Learn 118 / Drill 218 �
       consistent; checkers + facts-checker clean; build and `lint:md` both exit 0._
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -4036,8 +4036,8 @@ Row: Annotated-concept · Python \* · topic wt 290 · Learn 119 / Drill 219 · 
       facts-checker clean; build and `lint:md` both exit 0._
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -4076,7 +4076,7 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
       corrected to describe 4 independent sample languages, one per tier, each showing that tier's
       characteristic recognition mechanism. Cycle 3 (final; fix commit `0fa8084aa`): 1 HIGH finding — the
       governing syllabus's own capstone "Concepts exercised" checklist listed a 5th item, `a checksum/hash
-demo (co-28)`, that neither the syllabus's own Goal nor Ordered-steps ever specified (both describe
+  demo (co-28)`, that neither the syllabus's own Goal nor Ordered-steps ever specified (both describe
       exactly 3 capstone scripts); fixed by removing the stray checklist item from the syllabus doc itself
       (plan-doc-only edit, no `apps/` content or `delivery.md` checkboxes touched) rather than adding a
       redundant 4th script, since co-28 is already covered by Examples 54-55. PR flipped from draft to
@@ -4101,7 +4101,7 @@ demo (co-28)`, that neither the syllabus's own Goal nor Ordered-steps ever speci
       orchestrator against the remote; the head branch's disappearance from `origin` (if any) is the repo's
       own `delete_branch_on_merge: true` setting, not an agent action. **Process note worth carrying
       forward**: during Cycle 2, the `pr-review-maker` sub-agent reportedly attempted a `git worktree
-remove --force` against the main checkout at `~/ose-projects/ose-public` — this was
+  remove --force` against the main checkout at `~/ose-projects/ose-public` — this was
       independently re-verified (not just trusted from the sub-agent's self-report) to have failed as a
       no-op, since git refuses to remove the primary worktree, and the main checkout remained fully intact
       throughout. Future `pr-review-maker`/`pr-review-fixer` dispatch prompts for this plan now include an
@@ -4324,8 +4324,8 @@ Row: By Example · C † · topic wt 300 · Learn 120 / Drill 220 · **subject**
       `npx nx run ayokoding-www:build` and `npm run lint:md` both exit 0._
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -4520,8 +4520,8 @@ Row: By Example · Python · topic wt 310 · Learn 121 / Drill 221 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -4682,8 +4682,8 @@ Row: By Example · Python \*\* · topic wt 320 · Learn 122 / Drill 222 · **sub
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -4847,8 +4847,8 @@ Row: By Example · Python · topic wt 330 · Learn 123 / Drill 223 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5024,8 +5024,8 @@ Row: By Example · Python · topic wt 340 · Learn 124 / Drill 224 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5189,8 +5189,8 @@ Row: By Example · Python · topic wt 350 · Learn 125 / Drill 225 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5359,8 +5359,8 @@ Row: By Example · SQL + Python † (PostgreSQL) · topic wt 360 · Learn 126 / 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5521,8 +5521,8 @@ Row: By Example · Python † · topic wt 370 · Learn 127 / Drill 227 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5681,8 +5681,8 @@ Row: By Example · Python † · topic wt 380 · Learn 128 / Drill 228 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5828,8 +5828,8 @@ Row: Annotated-concept · Python \* · topic wt 390 · Learn 129 / Drill 229 · 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -5960,8 +5960,8 @@ Row: Annotated-concept · Python \* · topic wt 400 · Learn 130 / Drill 230 · 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6097,8 +6097,8 @@ Row: Annotated-concept · ‡ polyglot · topic wt 410 · Learn 131 / Drill 231 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6211,8 +6211,8 @@ Row: Annotated-concept · ‡ no-code · topic wt 420 · Learn 132 / Drill 232 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6316,8 +6316,8 @@ Row: Annotated-concept · ‡ no-code · topic wt 430 · Learn 133 / Drill 233 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6368,8 +6368,8 @@ Junction: Topics 19–33 (CS depth + OO design + FP + concurrency + advanced SQL
       facts-checker clean; build + `lint:md` exit 0.
 
 - [x] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6557,8 +6557,8 @@ Row: By Example · Python † · topic wt 440 · Learn 134 / Drill 234 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6718,8 +6718,8 @@ Row: By Example · Cypher + Python † · topic wt 450 · Learn 135 / Drill 235 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -6881,8 +6881,8 @@ Row: By Example · Python † · topic wt 460 · Learn 136 / Drill 236 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7009,8 +7009,8 @@ Row: Annotated-concept · Python · topic wt 470 · Learn 137 / Drill 237 · **s
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7180,8 +7180,8 @@ Row: By Example · Python † · topic wt 480 · Learn 138 / Drill 238 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7355,8 +7355,8 @@ Row: By Example · Python · topic wt 490 · Learn 139 / Drill 239 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7520,8 +7520,8 @@ Row: By Example · Python † · topic wt 500 · Learn 140 / Drill 240 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7689,8 +7689,8 @@ Row: By Example · Python † · topic wt 510 · Learn 141 / Drill 241 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7823,8 +7823,8 @@ Row: Annotated-concept · Python \* · topic wt 520 · Learn 142 / Drill 242 · 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -7990,8 +7990,8 @@ Row: By Example · Python · topic wt 530 · Learn 143 / Drill 243 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -8128,8 +8128,8 @@ Row: Annotated-concept · Python \* · topic wt 540 · Learn 144 / Drill 244 · 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -8296,8 +8296,8 @@ Row: By Example · Python · topic wt 550 · Learn 145 / Drill 245 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -8475,8 +8475,8 @@ Row: By Example · Python † · topic wt 560 · Learn 146 / Drill 246 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -8647,8 +8647,8 @@ Row: By Example · TypeScript † · topic wt 570 · Learn 147 / Drill 247 · **
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -8814,8 +8814,8 @@ Row: By Example · TypeScript † · topic wt 580 · Learn 148 / Drill 248 · **
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -8953,8 +8953,8 @@ Row: Annotated-concept · ‡ HTML † · topic wt 590 · Learn 149 / Drill 249 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -9129,8 +9129,8 @@ Row: By Example · YAML/CLI † · topic wt 600 · Learn 150 / Drill 250 · **su
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -9272,8 +9272,8 @@ Row: Annotated-concept · HCL/YAML † · topic wt 610 · Learn 151 / Drill 251 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -9443,8 +9443,8 @@ Row: By Example · HCL/YAML/shell † · topic wt 620 · Learn 152 / Drill 252 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -9616,8 +9616,8 @@ Row: By Example · YAML/CLI † · topic wt 630 · Learn 153 / Drill 253 · **su
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -9786,8 +9786,8 @@ Row: By Example · multi-tool † · topic wt 640 · Learn 154 / Drill 254 · **
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -9961,8 +9961,8 @@ Row: By Example · YAML + Python † · topic wt 650 · Learn 155 / Drill 255 ·
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -10129,8 +10129,8 @@ Row: By Example · Python · topic wt 660 · Learn 156 / Drill 256 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -10298,8 +10298,8 @@ Row: By Example · Python † · topic wt 670 · Learn 157 / Drill 257 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -10438,8 +10438,8 @@ Row: Annotated-concept · Python \* · topic wt 680 · Learn 158 / Drill 258 · 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -10606,8 +10606,8 @@ Row: By Example · Python + shell † · topic wt 690 · Learn 159 / Drill 259 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -10777,8 +10777,8 @@ Row: By Example · Python + shell † · topic wt 700 · Learn 160 / Drill 260 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -10948,8 +10948,8 @@ Row: By Example · Python † · topic wt 710 · Learn 161 / Drill 261 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11004,8 +11004,8 @@ for build grouping (see tech-docs DD-38).
       facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11056,8 +11056,8 @@ Junction: Backend at Scale (39) + Security Essentials (17) + IT Security (58). I
       facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11108,8 +11108,8 @@ Junction: Data Engineering (37) + SQL/NoSQL (10/34) + a RAG interface (56). Inte
       facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11223,8 +11223,8 @@ Row: Annotated-concept · ‡ no-code · topic wt 720 · Learn 162 / Drill 262 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11384,8 +11384,8 @@ Row: By Example · Python † · topic wt 730 · Learn 163 / Drill 263 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11549,8 +11549,8 @@ Row: Primer · Go † · topic wt 740 · Learn 164 / Drill 264 · **primer**. Te
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11710,8 +11710,8 @@ Row: By Example · Go † · topic wt 750 · Learn 165 / Drill 265 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -11871,8 +11871,8 @@ Row: Primer · Elixir † · topic wt 760 · Learn 166 / Drill 266 · **primer**
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -12032,8 +12032,8 @@ Row: By Example · Elixir † · topic wt 770 · Learn 167 / Drill 267 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -12193,8 +12193,8 @@ Row: Primer · Kotlin † · topic wt 780 · Learn 168 / Drill 268 · **primer**
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -12358,8 +12358,8 @@ Row: By Example · Kotlin † · topic wt 790 · Learn 169 / Drill 269 · **subj
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -12521,8 +12521,8 @@ Row: Primer · Swift † · topic wt 800 · Learn 170 / Drill 270 · **primer**.
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -12686,8 +12686,8 @@ Row: By Example · Swift † · topic wt 810 · Learn 171 / Drill 271 · **subje
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -12847,8 +12847,8 @@ Row: Primer · Dart † · topic wt 820 · Learn 172 / Drill 272 · **primer**. 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13012,8 +13012,8 @@ Row: By Example · Dart † · topic wt 830 · Learn 173 / Drill 273 · **subjec
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13173,8 +13173,8 @@ Row: Primer · C# † · topic wt 840 · Learn 174 / Drill 274 · **primer**. Te
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13338,8 +13338,8 @@ Row: By Example · C# † · topic wt 850 · Learn 175 / Drill 275 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13503,8 +13503,8 @@ Row: By Example · Python · topic wt 860 · Learn 176 / Drill 276 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13668,8 +13668,8 @@ Row: By Example · Go + Rust † · topic wt 870 · Learn 177 / Drill 277 · **s
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13829,8 +13829,8 @@ Row: Primer · C † · topic wt 880 · Learn 178 / Drill 278 · **primer**. Tem
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -13994,8 +13994,8 @@ Row: By Example · C + shell † · topic wt 890 · Learn 179 / Drill 279 · **s
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -14161,8 +14161,8 @@ Row: By Example · C + PowerShell † · topic wt 900 · Learn 180 / Drill 280 �
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -14329,8 +14329,8 @@ Row: By Example · C † · topic wt 910 · Learn 181 / Drill 281 · **subject**
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -14493,8 +14493,8 @@ Row: Primer · Rust † · topic wt 920 · Learn 182 / Drill 282 · **primer**. 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -14661,8 +14661,8 @@ Row: By Example · Rust † · topic wt 930 · Learn 183 / Drill 283 · **subjec
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -14829,8 +14829,8 @@ Row: Primer · Java † · topic wt 940 · Learn 184 / Drill 284 · **primer**. 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -14997,8 +14997,8 @@ Row: By Example · Java † · topic wt 950 · Learn 185 / Drill 285 · **subjec
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15165,8 +15165,8 @@ Row: By Example · Scheme + Clojure † · topic wt 960 · Learn 186 / Drill 286
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15327,8 +15327,8 @@ Row: Primer · F# † · topic wt 970 · Learn 187 / Drill 287 · **primer**. Te
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15493,8 +15493,8 @@ Row: By Example · OCaml + Haskell + F# † · topic wt 980 · Learn 188 / Drill
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15659,8 +15659,8 @@ Row: By Example · F# † · topic wt 990 · Learn 189 / Drill 289 · **subject*
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15711,8 +15711,8 @@ Junction: Topics 64–89 (Go/Elixir concurrency + native app domains + C/OS/syst
       facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15763,8 +15763,8 @@ Junction: CSP/Go (65) + Actor/Elixir (67) — the same problem solved two ways. 
       facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -15933,8 +15933,8 @@ Row: By Example · Python † · topic wt 1000 · Learn 190 / Drill 290 · **sub
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16099,8 +16099,8 @@ Row: By Example · Python † · topic wt 1010 · Learn 191 / Drill 291 · **sub
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16265,8 +16265,8 @@ Row: By Example · Go † · topic wt 1020 · Learn 192 / Drill 292 · **subject
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16369,8 +16369,8 @@ Row: Annotated-concept · ‡ no-code · topic wt 1030 · Learn 193 / Drill 293 
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16509,8 +16509,8 @@ Row: Annotated-concept · Python \* · topic wt 1040 · Learn 194 / Drill 294 ·
       checkers + facts-checker clean; build + `lint:md` exit 0.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16564,8 +16564,8 @@ Junction: whole journey — Topics 90–94 (internals build-your-own + platform 
       (full-stack-app, secure-service, data-pipeline, concurrency-showdown).
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16616,7 +16616,7 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
 - [ ] **[AI]** Rendered-link leak scan (added 2026-07-14 after a prod incident where prev/next nav broke
       on a section-index page because in-body relative `.md` links weren't rewritten to real routes for
       that page type — source-level link-checking alone did not catch it): after `npx nx run
-ayokoding-www:build`, start the built app (`npx nx run ayokoding-www:start` or equivalent), then for
+  ayokoding-www:build`, start the built app (`npx nx run ayokoding-www:start` or equivalent), then for
       every page under the fundamentally-strong section fetch the rendered HTML (`curl`) and grep for
       `href="[^"]*\.md"` and unresolved raw relative hrefs (`href="\.\./`, `href="\./`) — both must find
       zero matches, on leaf pages **and** section-index (`_index.md`) pages alike, since the two page
@@ -16647,8 +16647,8 @@ ayokoding-www:build`, start the built app (`npx nx run ayokoding-www:start` or e
       with zero remaining failures (including any pre-existing ones fixed).
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16723,8 +16723,8 @@ Archival)_
       fixed and ticked (no open defect findings remain).
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16779,8 +16779,8 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
 - [ ] [AI] The `main-ci` workflow run on `origin/main`'s tip is green (`conclusion = success`).
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16840,8 +16840,8 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       with the new content.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16898,8 +16898,8 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
 - [ ] [AI] No code-homed learning landed inline in this plan's own commits.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;
@@ -16939,8 +16939,8 @@ fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, the
       with date prefix; in-progress index no longer lists it.
 
 - [ ] **[AI]** Sync the shared worktree to latest `origin/main`, branch for this phase (`git fetch
-origin && git checkout main && git pull && git checkout -b
-fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
+  origin && git checkout main && git pull && git checkout -b
+  fundamentally-strong-software-engineer/<phase-slug>`), do this phase's work, then stage only this
       phase's paths (`git add <explicit paths>` — never `git add -A`), commit with a Conventional Commit
       message (`Co-Authored-By` trailer per repo policy), push the branch, and open a **draft PR** against
       `main` (`gh pr create --draft --base main ...`). **Acceptance**: branch created from latest `main`;

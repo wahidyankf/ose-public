@@ -1,21 +1,32 @@
+import type { JSX } from "react/jsx-runtime";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import {
-  Command,
-  CommandInput,
-  CommandList,
-  CommandEmpty,
-  CommandItem,
-} from "../../../../src/primitives/command/command";
+import { Command, CommandInput, CommandList, CommandEmpty, CommandItem } from "#ui/primitives/command";
 
-function Palette({ onChoose = () => {} }: { onChoose?: (item: string) => void }) {
+const EMPTY_COMMAND_MESSAGE = "No matching commands";
+
+const noopChoose = (): void => {
+  /* Filtering scenarios need no command action. */
+};
+
+function Palette({
+  onChoose = noopChoose,
+}: Readonly<{
+  onChoose?: (item: string) => void;
+}>): JSX.Element {
   return (
     <Command>
       <CommandInput placeholder="Type a command..." />
       <CommandList>
-        <CommandEmpty>No matching commands</CommandEmpty>
+        <CommandEmpty>{EMPTY_COMMAND_MESSAGE}</CommandEmpty>
         {["Home", "Settings", "Sign out"].map((item) => (
-          <CommandItem key={item} value={item} onSelect={() => onChoose(item)}>
+          <CommandItem
+            key={item}
+            value={item}
+            onSelect={() => {
+              onChoose(item);
+            }}
+          >
             {item}
           </CommandItem>
         ))}
@@ -28,7 +39,13 @@ describe("Command palette scenarios", () => {
   // @scenario specs/libs/web-ui/behaviours/command/command.feature: A command palette filters items as the user types and runs the chosen item
   it("filters items as the user types and runs the chosen item", () => {
     const chosen: string[] = [];
-    render(<Palette onChoose={(item) => chosen.push(item)} />);
+    render(
+      <Palette
+        onChoose={(item) => {
+          chosen.push(item);
+        }}
+      />,
+    );
 
     fireEvent.change(screen.getByPlaceholderText("Type a command..."), { target: { value: "set" } });
 

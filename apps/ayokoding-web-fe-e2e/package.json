@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "imports": {
+    "#browser-fonts": "./browser-fonts.ts",
     "#config/real-corpus": "./playwright.real-corpus.config.ts",
     "#fixtures/progress-records.json": "./tests/e2e/fixtures/progress-records.json",
     "#support/assertions": "./tests/e2e/support/assertions.ts",

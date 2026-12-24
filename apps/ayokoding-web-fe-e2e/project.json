@@ -31,6 +31,10 @@
             "forwardAllArgs": false
           },
           {
+            "command": "node --test apps/ayokoding-web-fe-e2e/browser-fonts.test.mjs",
+            "forwardAllArgs": false
+          },
+          {
             "command": "pnpm exec nx run ayokoding-web-fe-e2e:test:behaviour:coverage",
             "forwardAllArgs": false
           }

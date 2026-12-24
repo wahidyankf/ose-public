@@ -109,13 +109,19 @@ const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, web
     {
       name: `bdd-${browser.name}`,
       testDir,
-      use: { ...devices[browser.deviceName], launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv()) } },
+      use: {
+        ...devices[browser.deviceName],
+        launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv(), __dirname) },
+      },
     },
     {
       name: `specs-${browser.name}`,
       testDir: "tests/e2e",
       testMatch: specFiles,
-      use: { ...devices[browser.deviceName], launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv()) } },
+      use: {
+        ...devices[browser.deviceName],
+        launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv(), __dirname) },
+      },
     },
   ]),
 });

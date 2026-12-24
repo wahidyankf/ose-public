@@ -50,6 +50,7 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-go
       - uses: ./.github/actions/setup-elixir
+      - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/setup-python
       - name: Install the ose-web dependencies
         run: >-

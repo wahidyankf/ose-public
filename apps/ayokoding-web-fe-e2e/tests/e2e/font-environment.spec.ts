@@ -10,6 +10,7 @@
 // reports the symptom as a wrong line count. It compares the page's own stack with the pinned family at the one text the
 // scenarios measure, so it reads the font the page actually uses in each browser.
 import { expect, test } from "@playwright/test";
+import { readBrowserFontConfig } from "#support/witness";
 
 type TestBody = Parameters<typeof test> extends [unknown, unknown, infer Body] ? Body : never;
 type TestFixtures = Parameters<TestBody>[0];
@@ -20,6 +21,20 @@ interface FontPageFixtures {
 
 const PINNED_FAMILY = "WenQuanYi Zen Hei";
 const MEASURED_TEXT = "Build Automation and Task Runners";
+
+// Fontconfig reports a file that is not well-formed XML only on stderr, and the browser then starts without the pin.
+// Two hyphens in a row inside a comment, as in a command-line flag, are enough. The pin test below shows that only on a
+// host that carries another sans family, so this one parses the file itself on every host.
+test("the pinned font configuration is well-formed XML", async ({ page }: FontPageFixtures) => {
+  const source = await readBrowserFontConfig();
+  const parseError = await page.evaluate(
+    (xml: string): string | null =>
+      new globalThis.DOMParser().parseFromString(xml, "application/xml").querySelector("parsererror")?.textContent ??
+      null,
+    source,
+  );
+  expect(parseError).toBeNull();
+});
 
 test("the page's sans stack resolves to the pinned test font in this browser", async ({ page }: FontPageFixtures) => {
   await page.goto("/en");

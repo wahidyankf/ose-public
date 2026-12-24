@@ -17,6 +17,11 @@ const contentRoot = path.join(appRoot, "content");
 const coursesRoot = path.join(contentRoot, "en/learn/courses");
 const manifestRoot = path.join(appRoot, "manifests");
 
+// The font configuration the browsers launch with on Linux (browser-fonts.ts), read as the test input it is.
+export async function readBrowserFontConfig(): Promise<string> {
+  return promises.readFile(path.join(repoRoot, "apps/ayokoding-web-fe-e2e/fonts/browser-fonts.conf"), "utf8");
+}
+
 export interface CourseIndex {
   readonly slug: string;
   readonly route: string;

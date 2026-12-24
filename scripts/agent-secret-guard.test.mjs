@@ -29,6 +29,15 @@ const repoPolicy = {
   protected_paths: ["**/.env.prod", "**/.env.stag", "**/secrets/**", "**/credentials/**"],
 };
 
+/**
+ * A fixture policy that protects the example file, so the allow rule is what lets it through. Under repoPolicy the
+ * example is not protected, and a case expecting it allowed would pass even with the allow rule removed.
+ */
+const exemptionPolicy = {
+  allowed_paths: ["**/.env.example"],
+  protected_paths: ["**/.env*", "**/secrets/**", "**/credentials/**"],
+};
+
 const fixture = mkdtempSync(path.join(tmpdir(), "secret-guard-test."));
 const root = path.join(fixture, "checkout");
 mkdirSync(path.join(root, "secrets"), { recursive: true });
@@ -164,7 +173,6 @@ const allowed = [
   ["dollar sign inside single quotes", "echo '$HOME is not expanded'"],
   ["tilde inside a word", "git diff HEAD~1"],
   ["plain file read", "cat README.md"],
-  ["allowed example file", "cat .env.example"],
 ];
 
 for (const [title, command = ""] of allowed) {
@@ -172,6 +180,15 @@ for (const [title, command = ""] of allowed) {
     assert.equal(decide(bash(command), repoPolicy, root), undefined, command);
   });
 }
+
+check("allows: the example file once the allow rule exempts it", () => {
+  assert.equal(decide(bash("cat .env.example"), exemptionPolicy, root), undefined);
+});
+check("refuses: the example file when no allow rule exempts it", () => {
+  const withoutAllow = { allowed_paths: [], protected_paths: exemptionPolicy.protected_paths };
+  assert.ok(denied(decide(bash("cat .env.example"), withoutAllow, root)));
+  assert.ok(denied(decide({ tool_input: { file_path: ".env.example" }, tool_name: "Read" }, withoutAllow, root)));
+});
 
 await test("refuses a payload whose shell command is not a string", () => {
   assert.ok(denied(decide({ tool_input: { command: 5 }, tool_name: "Bash" }, repoPolicy, root)));
@@ -271,7 +288,7 @@ for (const name of [
   `a${LINE_PARAGRAPH}b/.env.example`,
 ]) {
   check(`an allowed example beneath a line terminator stays exempt: ${JSON.stringify(name)}`, () => {
-    assert.equal(decide(read(name), repoPolicy, root), undefined, name);
+    assert.equal(decide(read(name), exemptionPolicy, root), undefined, name);
   });
 }
 check("the inline repository policy matches the live policy file", () => {

@@ -474,8 +474,8 @@ When("the reader opens the rewrite at port 3102", async ({ page }: ProgressFixtu
 });
 
 Then("the rewrite does not claim to have imported the other origin's progress", async ({ page }: ProgressFixtures) => {
-  const record = await readRecord(page);
-  expect(record.completed).not.toContain("legacy/page");
+  // This origin had no record before the visit. Importing nothing means it still has none.
+  expect(await readRaw(page)).toBeNull();
   expect(statusOf(page)).toBe(HTTP_STATUS_OK);
 });
 

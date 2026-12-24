@@ -15,8 +15,12 @@ const INSTALL_STEP = [
   "",
 ].join("\n");
 
-/** Whether one shell command can run an ose-web target. It fails closed: an nx command reaches ose-web unless it runs
- * one named project outside ose-web, or names a project list with no ose-web and no glob pattern. */
+/**
+ * Whether one shell command can run an ose-web target. It fails closed: an nx command reaches ose-web unless it runs
+ * one named project outside ose-web, or names a project list with no ose-web and no glob pattern.
+ * @param {string} command - one shell command from a run step
+ * @returns {boolean} true when the command can run an ose-web target
+ */
 function reachesOseWeb(command) {
   if (INSTALL.test(command) || !/(?:^|\s)nx\s/u.test(command)) {
     return false;
@@ -27,14 +31,18 @@ function reachesOseWeb(command) {
   if (/\bnx\s+run\s+[^\s:]+:/u.test(command)) {
     return false;
   }
-  const projects = /--projects(?:=|\s+)(\S+)/u.exec(command);
-  if (projects === null) {
+  const list = /--projects(?:=|\s+)(?<list>\S+)/u.exec(command)?.groups?.list;
+  if (list === undefined) {
     return true;
   }
-  return /[*?[\]{}!]/u.test(projects[1]);
+  return /[*?[\]{}!]/u.test(list);
 }
 
-/** The jobs that can reach ose-web, and a problem for each whose install is missing, late, or outside ./hippo run. */
+/**
+ * The jobs that can reach ose-web, and a problem for each whose install is missing, late, or outside ./hippo run.
+ * @param {string} text - the workflow text to review
+ * @returns {{ checked: string[], problems: string[] }} the jobs that reach ose-web, and the problems found
+ */
 export function reviewOseWebJobs(text) {
   const checked = [];
   const problems = [];
@@ -46,24 +54,28 @@ export function reviewOseWebJobs(text) {
     }
     checked.push(id);
     const install = commands.findIndex((command) => INSTALL.test(command));
+    const installCommand = commands[install] ?? "";
     if (install === -1 || install > reaching) {
       problems.push(`${id}: ose-web:install does not run before its first ose-web command`);
-    } else if (!commands[install].includes("./hippo run")) {
+    } else if (!installCommand.includes("./hippo run")) {
       problems.push(`${id}: ose-web:install runs outside ./hippo run`);
     }
   }
   return { checked, problems };
 }
 
-/** A one-job workflow whose single run step is `run`, with the install step before or after it, or absent. */
-function probe(
-  run,
-  {
+/**
+ * A one-job workflow whose single run step is `run`, with the install step before or after it, or absent.
+ * @param {string} run - the nx command the run step runs
+ * @param {{ install?: boolean, installAfter?: boolean, installCommand?: string }} [options] - the shape of the install step
+ * @returns {string} the workflow text
+ */
+function probe(run, options = {}) {
+  const {
     install = true,
     installAfter = false,
     installCommand = "./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install",
-  } = {},
-) {
+  } = options;
   const installStep = `      - name: Install\n        run: ${installCommand}\n`;
   const runStep = `      - name: Run\n        run: ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec ${run}\n`;
   let steps = runStep;
@@ -108,7 +120,7 @@ test("a command that names only projects outside ose-web needs no install", () =
 test("the install must run before the first ose-web command and inside ./hippo run", () => {
   const late = reviewOseWebJobs(probe("nx run ose-web:test:quick", { installAfter: true }));
   assert.equal(late.problems.length, 1);
-  assert.match(late.problems[0], /does not run before/u);
+  assert.match(late.problems.join("\n"), /does not run before/u);
   const outside = reviewOseWebJobs(
     probe("nx run ose-web:test:quick", { installCommand: "pnpm exec nx run ose-web:install" }),
   );
@@ -131,17 +143,22 @@ test("the checker flags mutants of the real workflow", () => {
 
 // The Playwright browsers must be installed before a job runs a browser project's integration or e2e target.
 const PLAYWRIGHT_SETUP = /^\s*-\s+uses:\s+\.\/\.github\/actions\/setup-playwright\s*$/u;
-const BROWSER_PROJECTS = ["ayokoding-web-fe-e2e", "ose-web-fe-e2e"];
+const BROWSER_PROJECTS = new Set(["ayokoding-web-fe-e2e", "ose-web-fe-e2e"]);
 
-/** The jobs that run a browser project's integration or e2e target, and a problem for each that sets up Playwright after
- * its run step, or never. Commented-out lines are not steps, so they do not count. */
+/**
+ * The jobs that run a browser project's integration or e2e target, and a problem for each that sets up Playwright after
+ * its run step, or never. Commented-out lines are not steps, so they do not count.
+ * @param {string} text - the workflow text to review
+ * @returns {{ checked: string[], problems: string[] }} the browser jobs, and the jobs whose setup comes too late or is missing
+ */
 function playwrightProblems(text) {
   const checked = [];
   const problems = [];
   for (const id of jobIds(text)) {
     const lines = requireJob(text, id).filter((line) => !line.trimStart().startsWith("#"));
-    const match = /-t\s+test:(?:integration|e2e)\s+--projects=(\S+)/u.exec(runScripts(lines).join("\n"));
-    if (match === null || !match[1].split(",").some((project) => BROWSER_PROJECTS.includes(project))) {
+    const list = /-t\s+test:(?:integration|e2e)\s+--projects=(?<list>\S+)/u.exec(runScripts(lines).join("\n"))?.groups
+      ?.list;
+    if (list === undefined || !list.split(",").some((project) => BROWSER_PROJECTS.has(project))) {
       continue;
     }
     checked.push(id);

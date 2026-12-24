@@ -122,7 +122,7 @@ test("the checker flags mutants of the real workflow", () => {
     "pnpm exec nx run ose-web:install",
   );
   assert.notEqual(outside, text);
-  assert.notEqual(reviewOseWebJobs(outside).problems, []);
+  assert.ok(reviewOseWebJobs(outside).problems.length > 0, "an install outside ./hippo run must be flagged");
   const at = text.indexOf("\n  e2e:\n");
   const withoutE2eInstall = text.slice(0, at) + text.slice(at).replace(INSTALL_STEP, "");
   assert.notEqual(withoutE2eInstall, text);
@@ -130,27 +130,40 @@ test("the checker flags mutants of the real workflow", () => {
 });
 
 // The Playwright browsers must be installed before a job runs a browser project's integration or e2e target.
-const PLAYWRIGHT_SETUP = "uses: ./.github/actions/setup-playwright";
-const BROWSER_PROJECTS = ["ose-web-fe-e2e"];
+const PLAYWRIGHT_SETUP = /^\s*-\s+uses:\s+\.\/\.github\/actions\/setup-playwright\s*$/u;
+const BROWSER_PROJECTS = ["ayokoding-web-fe-e2e", "ose-web-fe-e2e"];
 
-test("every job that runs a browser project's integration or e2e target sets up Playwright first", () => {
-  const text = readWorkflow(WORKFLOW);
+/** The jobs that run a browser project's integration or e2e target, and a problem for each that sets up Playwright after
+ * its run step, or never. Commented-out lines are not steps, so they do not count. */
+function playwrightProblems(text) {
   const checked = [];
   const problems = [];
   for (const id of jobIds(text)) {
-    const lines = requireJob(text, id);
-    const scripts = runScripts(lines).join("\n");
-    const match = /-t\s+test:(?:integration|e2e)\s+--projects=(\S+)/u.exec(scripts);
+    const lines = requireJob(text, id).filter((line) => !line.trimStart().startsWith("#"));
+    const match = /-t\s+test:(?:integration|e2e)\s+--projects=(\S+)/u.exec(runScripts(lines).join("\n"));
     if (match === null || !match[1].split(",").some((project) => BROWSER_PROJECTS.includes(project))) {
       continue;
     }
     checked.push(id);
-    const setup = lines.findIndex((line) => line.includes(PLAYWRIGHT_SETUP));
+    const setup = lines.findIndex((line) => PLAYWRIGHT_SETUP.test(line));
     const run = lines.findIndex((line) => line.includes("run-many"));
     if (setup === -1 || setup > run) {
       problems.push(id);
     }
   }
-  assert.deepEqual(problems, []);
-  assert.deepEqual(checked, ["integration", "e2e"]);
+  return { checked, problems };
+}
+
+test("every job that runs a browser project's integration or e2e target sets up Playwright first", () => {
+  assert.deepEqual(playwrightProblems(readWorkflow(WORKFLOW)), { checked: ["integration", "e2e"], problems: [] });
+});
+
+test("a commented-out Playwright setup step does not count", () => {
+  const text = readWorkflow(WORKFLOW);
+  const commented = text.replaceAll(
+    "      - uses: ./.github/actions/setup-playwright\n",
+    "      # - uses: ./.github/actions/setup-playwright\n",
+  );
+  assert.notEqual(commented, text);
+  assert.deepEqual(playwrightProblems(commented).problems, ["integration", "e2e"]);
 });

@@ -50,7 +50,7 @@ GitHub-hosted ubuntu runner does, then sets the same text as one that does not. 
 pin does not reach a browser, before a layout scenario reports the symptom as a wrong line count.
 
 `browser-fonts.test.mjs` runs in `test:quick`, so every pull request checks that no comment in the font configuration
-is unterminated or holds two hyphens in a row, the defect that broke it before. It does not parse the whole file:
+is unterminated, holds two hyphens in a row, or ends in a hyphen, the defect that broke it before. It does not parse the whole file:
 `font-environment.spec.ts` parses it in a browser, in the e2e lane.
 
 ## Server and settings

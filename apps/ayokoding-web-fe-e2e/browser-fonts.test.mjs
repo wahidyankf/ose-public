@@ -1,5 +1,5 @@
 // Checks the font configuration that every Linux browser launches with, on every pull request. It checks one defect
-// class: a comment that is not terminated, or that holds two hyphens in a row. Fontconfig drops a file with that defect
+// class: a comment that is not terminated, holds two hyphens in a row, or ends in a hyphen. Fontconfig drops a file with that defect
 // without a visible error. This file does not parse the whole XML. The browser-side spec
 // tests/e2e/font-environment.spec.ts parses the whole file with DOMParser in the e2e lane, and that is the full check.
 import { strict as assert } from "node:assert";
@@ -10,6 +10,7 @@ import { browserEnv, browserFontConfigPath } from "./browser-fonts.ts";
 const COMMENT_OPEN = "<!--";
 const COMMENT_CLOSE = "-->";
 const FORBIDDEN_IN_COMMENT = "--";
+const TRAILING_IN_COMMENT = "-";
 const APP_DIR = import.meta.dirname;
 
 /** The first comment defect in an XML text, or null when every comment is terminated and has no double hyphen.
@@ -24,8 +25,12 @@ function commentProblem(text) {
     if (end === -1) {
       return "an unterminated comment";
     }
-    if (text.slice(bodyStart, end).includes(FORBIDDEN_IN_COMMENT)) {
+    const body = text.slice(bodyStart, end);
+    if (body.includes(FORBIDDEN_IN_COMMENT)) {
       return "a comment with two hyphens in a row";
+    }
+    if (body.endsWith(TRAILING_IN_COMMENT)) {
+      return "a comment ending in a hyphen";
     }
     start = text.indexOf(COMMENT_OPEN, end + COMMENT_CLOSE.length);
   }
@@ -41,6 +46,10 @@ test("a comment with two hyphens in a row is caught, as in the original broken c
     commentProblem("<fontconfig>\n  <!-- as a command-line flag does: --flag -->\n</fontconfig>"),
     "a comment with two hyphens in a row",
   );
+});
+
+test("a comment that ends in a hyphen is caught, as an XML parser rejects it", () => {
+  assert.equal(commentProblem("<fontconfig><!-- ends with dash ---></fontconfig>"), "a comment ending in a hyphen");
 });
 
 test("an unterminated comment is caught", () => {

@@ -1427,6 +1427,7 @@ gates:
           - literal: --test
           - literal: scripts/ayokoding-web-test-deploy-prod.test.mjs
           - literal: scripts/ose-web-test-deploy-prod.test.mjs
+          - literal: scripts/non-product-full-quality.test.mjs
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."

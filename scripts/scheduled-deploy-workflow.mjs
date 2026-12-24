@@ -1,8 +1,8 @@
 // Shared contract for the scheduled test-deploy workflows. Each one runs the quick, integration and
 // e2e lanes of its projects, then asks ose-private to deploy production with a workflow dispatch.
 // The reader is text-based, like scripts/workflow-language-lanes.test.mjs: no YAML dependency, and
-// every assertion is a line or block match. This file is a helper, not a test: the two *.test.mjs
-// files import it and stay thin.
+// every assertion is a line or block match. This file is a helper, not a test: each *.test.mjs file that imports it
+// stays thin.
 import { strict as assert } from "node:assert";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";

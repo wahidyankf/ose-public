@@ -31,6 +31,9 @@ jobs:
       - uses: ./.github/actions/setup-go
       - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-python
+      - name: Install the ose-web dependencies
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install
       - name: Run complete non-product quick gates serially
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:quick
@@ -47,7 +50,11 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-go
       - uses: ./.github/actions/setup-elixir
+      - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/setup-python
+      - name: Install the ose-web dependencies
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install
       - name: Run every applicable non-product Integration target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:integration
@@ -67,6 +74,9 @@ jobs:
       - uses: ./.github/actions/setup-playwright
       - uses: ./.github/actions/setup-python
       - uses: ./.github/actions/setup-podman
+      - name: Install the ose-web dependencies
+        run: >-
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install
       - name: Run every applicable non-product E2E target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:e2e

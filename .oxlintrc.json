@@ -2237,6 +2237,13 @@
       }
     },
     {
+      "files": ["apps/ayokoding-web-fe-e2e/browser-fonts.test.mjs"],
+      "rules": {
+        // The font configuration check runs under node --test in test:quick, on the Node host.
+        "import/no-nodejs-modules": ["error", { "allow": ["node:assert", "node:fs/promises", "node:test"] }]
+      }
+    },
+    {
       "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/localdev.steps.ts"],
       "rules": {
         // Local-development steps create and inspect a temporary fixture in the Node test host.

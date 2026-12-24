@@ -4,6 +4,8 @@
 import { promises } from "node:fs";
 import path from "node:path";
 
+import { browserFontConfigPath } from "#browser-fonts";
+
 const DIRECT_COURSE_LESSON_SEGMENTS = 3;
 const COURSE_ROUTE_FROM_LEARN_SEGMENTS = 4;
 const MIN_LEARNING_PAGE_SEGMENTS = 2;
@@ -16,6 +18,11 @@ const appRoot = path.join(repoRoot, "apps/ayokoding-web");
 const contentRoot = path.join(appRoot, "content");
 const coursesRoot = path.join(contentRoot, "en/learn/courses");
 const manifestRoot = path.join(appRoot, "manifests");
+
+// The font configuration the browsers launch with on Linux (browser-fonts.ts), read as the test input it is.
+export async function readBrowserFontConfig(): Promise<string> {
+  return promises.readFile(browserFontConfigPath(path.join(repoRoot, "apps/ayokoding-web-fe-e2e")), "utf8");
+}
 
 export interface CourseIndex {
   readonly slug: string;

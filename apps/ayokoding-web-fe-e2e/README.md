@@ -9,7 +9,7 @@ real browser against the real Go server. The HTTP-only scenarios are bound by `a
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `typecheck`               | `pnpm exec tsc --noEmit`                                                                                                                                                                              |
 | `lint`                    | `pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .`                                                                                          |
-| `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`. It starts no server and no browser.                                                                                                                   |
+| `test:quick`              | `typecheck`, `lint`, `test:behaviour:coverage`, and `browser-fonts.test.mjs`. It starts no server and no browser.                                                                                     |
 | `test:e2e`                | `bddgen` and `playwright test` on `playwright.real-corpus.config.ts`, for Chromium, Firefox, and WebKit, on port 3191. `dependsOn` the `build` target of `ayokoding-web`. The command builds nothing. |
 | `test:behaviour:coverage` | `./rhino behaviour coverage validate`                                                                                                                                                                 |
 | `test:e2e:ui`             | The real-corpus config in Playwright UI mode                                                                                                                                                          |
@@ -48,6 +48,11 @@ fontconfig names for the generic sans family. The scenarios that count the lines
 `pnpm exec playwright install-deps` installs for the browsers, ahead of every other sans family. A host that also carries DejaVu Sans, as the
 GitHub-hosted ubuntu runner does, then sets the same text as one that does not. `tests/e2e/font-environment.spec.ts` fails when the
 pin does not reach a browser, before a layout scenario reports the symptom as a wrong line count.
+
+`browser-fonts.test.mjs` runs in `test:quick`, so every pull request checks that no comment in the font configuration
+is unterminated, holds two hyphens in a row, or ends in a hyphen. Two hyphens in a row inside a comment is the defect
+that broke the configuration before. The test does not parse the whole file: `font-environment.spec.ts` parses it in a
+browser, in the e2e lane.
 
 ## Server and settings
 

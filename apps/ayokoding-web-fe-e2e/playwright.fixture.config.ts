@@ -78,7 +78,7 @@ const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, web
   projects: browsers.map((browser: BrowserSpec) => ({
     name: `bdd-fixture-${browser.name}`,
     testDir: bddTestDir,
-    use: { ...devices[browser.deviceName], launchOptions: { env: browserEnv(hostEnv()) } },
+    use: { ...devices[browser.deviceName], launchOptions: { env: browserEnv(hostEnv(), __dirname) } },
   })),
 });
 export { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, webServer, projects };

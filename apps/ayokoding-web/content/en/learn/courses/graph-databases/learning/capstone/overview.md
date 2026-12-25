@@ -28,7 +28,7 @@ recommendation query (co-15) [x] a graph-vs-SQL contrast (co-03).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: The capstone: a small recommendation/knowledge-graph, end to end
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Step 1 load.py co-01, co-06, co-11, Step 2 queries.cypher + run.py co-05, co-09, Step 3 recommend.py co-10, co-15, Step 4 contrast.md co-03. Connections: Step 1 load.py co-01, co-06, co-11 to Step 2 queries.cypher + run.py co-05, co-09, Step 2 queries.cypher + run.py co-05, co-09 to Step 3 recommend.py co-10, co-15, Step 3 recommend.py co-10, co-15 to Step 4 contrast.md co-03.
     A["Step 1<br/>load.py<br/>co-01, co-06, co-11"]:::blue --> B["Step 2<br/>queries.cypher +<br/>run.py<br/>co-05, co-09"]:::orange

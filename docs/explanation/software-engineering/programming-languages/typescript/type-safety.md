@@ -15,7 +15,7 @@ related:
   - ./interfaces-and-types.md
   - ./best-practices.md
   - ./anti-patterns.md
-  - ../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md
 principles:
   - explicit-over-implicit
   - immutability
@@ -42,7 +42,7 @@ Type safety is TypeScript's core strength. A properly type-safe codebase prevent
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Type Narrowing Decision Tree
     accDescr: unknown value leads to typeof; unknown value leads to instanceof; unknown value leads to 'property' in obj; unknown value leads to Custom type guard; and 4 more links.
     Unknown["unknown value"]:::blue
@@ -260,7 +260,7 @@ Discriminated unions (tagged unions) model mutually exclusive states safely.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Discriminated Union Narrowing
     accDescr: status leads to 'pending' Access submittedAt; status leads to 'processing' Access processedBy; status leads to 'completed' Access transactionId; status leads to 'failed' Access error; and 5 more links.
     Union["Payment Union<br/>Pending | Processing<br/>|<br/>Completed | Failed"]:::blue
@@ -847,8 +847,8 @@ const handleUSD: USDHandler = handleMoney; // ✓ OK
 
 ### Development Practices
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Clear configuration
-- **[Immutability](../../../../../repo-governance/principles/software-engineering/immutability.md)** - Immutable patterns
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Clear configuration
+- **[Immutability](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)** - Immutable patterns
 
 ---
 
@@ -858,7 +858,7 @@ const handleUSD: USDHandler = handleMoney; // ✓ OK
 ## Type Safety Mechanisms
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Type Safety Mechanisms
     accDescr: Type Safety in TS leads to Static Analysis Compile-Time; Type Safety in TS leads to Runtime Guards Type Predicates; Type Safety in TS leads to Branded Types Nominal Typing; and 13 more links.
     A[Type Safety in TS] --> B[Static Analysis<br/>Compile-Time]

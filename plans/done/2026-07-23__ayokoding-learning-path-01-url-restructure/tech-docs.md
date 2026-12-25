@@ -1014,7 +1014,7 @@ stateDiagram-v2
 ## UI-gate and API-gate posture (R9)
 
 Both postures are declared explicitly. Per the
-[api-quality-gate workflow](../../../repo-governance/workflows/api/api-quality-gate.md)'s
+[api-quality-gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/api/api-quality-gate.md)'s
 §Relationship to Other Gates, a plan bearing neither surface **is not thereby exempt** — exemption
 belongs only to a plan with no reachable behavioural delta at all, and it must be stated here.
 

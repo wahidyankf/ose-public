@@ -9,7 +9,7 @@ repository root as its working directory.
 
 ## Why
 
-- The [BDD standard's Dedicated E2E row](../../../../../repo-governance/development/behaviour-driven-development.md) lets
+- The [BDD standard's Dedicated E2E row](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) lets
   a dedicated E2E project implement its owner's corpus only, with no independent Unit or Integration adapter and no
   independent spec. A pixel comparison with its own Unit tests in the fe home would be such an independent spec. In the
   owning app, the logic runs under `ayokoding-web:test:unit` with the 99% gate.

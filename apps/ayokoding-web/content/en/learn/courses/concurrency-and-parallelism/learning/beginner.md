@@ -17,15 +17,15 @@ Two coroutines run on one thread, interleaving their steps in a fixed order; two
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 1: Concurrency vs. Parallelism, Illustrated
     accDescr: Flowchart with 6 nodes and 3 connections. Nodes: A0, B0, A1, B1, Process A: A0 A1 A2, Process B: B0 B1 B2. Connections: A0 to B0, B0 to A1, A1 to B1.
     subgraph Concurrency["Concurrency<br/>(interleaved)"]
-        direction LR
+        direction TB
         A1["A0"]:::blue --> B1["B0"]:::orange --> A2["A1"]:::blue --> B2["B1"]:::orange
     end
     subgraph Parallelism["Parallelism<br/>(simultaneous)"]
-        direction LR
+        direction TB
         C1["Process A: A0 A1 A2"]:::teal
         C2["Process B: B0 B1 B2"]:::purple
     end
@@ -469,11 +469,11 @@ flowchart TD
     accTitle: Example 5: I/O-Bound Threads Actually Help
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: sleep A (0.2s), sleep B (0.2s), sleep A (0.2s), sleep B (0.2s). Connections: sleep A (0.2s) to sleep B (0.2s), sleep A (0.2s) to sleep B (0.2s) (GIL released during sleep -- B runs too).
     subgraph Serial["Serial: 0.4s total"]
-        direction LR
+        direction TB
         S1["sleep A (0.2s)"]:::blue --> S2["sleep B (0.2s)"]:::orange
     end
     subgraph Threaded["Threaded: ~0.2s<br/>total"]
-        direction LR
+        direction TB
         T1["sleep A (0.2s)"]:::teal
         T2["sleep B (0.2s)"]:::purple
         T1 -.->|"GIL released during<br/>sleep -- B runs too"| T2
@@ -1392,7 +1392,7 @@ A `threading.Semaphore(2)` lets at most two threads into a guarded section simul
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 15: A Semaphore Limits Concurrent Access
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Semaphore(2) 2 permits, Thread 1, Thread 2, Thread 3, Thread 4. Connections: Thread 1 to Semaphore(2) 2 permits (acquires permit), Thread 2 to Semaphore(2) 2 permits (acquires permit), Thread 3 to Semaphore(2) 2 permits (BLOCKS: no permits left), Thread 4 to Semaphore(2) 2 permits (BLOCKS: no permits left).
     S["Semaphore(2)<br/>2 permits"]:::blue
@@ -1697,7 +1697,7 @@ A `threading.Barrier(4)` is an N-way rendezvous point: it releases ALL waiting t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 18: A Barrier Rendezvous Point
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: Thread 1 arrives early, Barrier(4), Thread 2, Thread 3, Thread 4 arrives last, All 4 proceed. Connections: Thread 1 arrives early to Barrier(4) (wait()), Thread 2 to Barrier(4) (wait()), Thread 3 to Barrier(4) (wait()), Thread 4 arrives last to Barrier(4) (wait()), Barrier(4) to All 4 proceed (ALL 4 arrived -- release together).
     T1["Thread 1<br/>arrives early"]:::blue -->|"wait()"| Bar["Barrier(4)"]:::orange
@@ -2015,7 +2015,7 @@ One producer thread and one consumer thread, connected by a single `queue.Queue`
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 21: A Basic Producer/Consumer Pipeline
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Producer put(0..9), queue.Queue(), Consumer get() x 10. Connections: Producer put(0..9) to queue.Queue(), queue.Queue() to Consumer get() x 10.
     P["Producer<br/>put(0..9)"]:::blue --> Q["queue.Queue()"]:::orange --> C["Consumer<br/>get() x 10"]:::teal

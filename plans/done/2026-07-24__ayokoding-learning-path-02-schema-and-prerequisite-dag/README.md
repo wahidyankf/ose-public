@@ -150,7 +150,7 @@ flowchart LR
 carried by line style (solid versus dotted) **and** by the edge labels; corpus versus plan is carried
 by node shape (cylinder versus rectangle). Fills use the verified accessible palette (`#0173B2`
 blue, `#029E73` teal, `#DE8F05` orange) with black borders and WCAG-AA-contrasting text, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## The DD-34 / DD-35 / DD-39 numbering gap is deliberate
 

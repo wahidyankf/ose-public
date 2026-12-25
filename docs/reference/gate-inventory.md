@@ -11,64 +11,57 @@ created: 2026-11-22
 This table lists every check the repository runs, where it runs, what it covers, and the command that runs it. The
 registry in `repo-config.yml` is normative: `./rhino gate list --output text` prints the declared surfaces, and this
 page must agree with it. The contract it records is the test and gate contract in
-[`repo-governance/development/quality/checks/test-and-gate-contract.md`](../../repo-governance/development/quality/checks/test-and-gate-contract.md).
+[`repo-governance/development/quality/checks/test-and-gate-contract.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/checks/test-and-gate-contract.md).
 
 ## Local Surfaces
 
-| Check                         | Surface     | Scope           | Command                                |
-| ----------------------------- | ----------- | --------------- | -------------------------------------- |
-| `tracked-paths`               | pre-commit  | Git index paths | `bash scripts/check-tracked-paths.sh`  |
-| `format-staged`               | pre-commit  | changed files   | `./scripts/format-staged <staged>`     |
-| `commit-message`              | commit-msg  | the message     | `bash scripts/check-commit-message.sh` |
-| `public-safety-range`         | pre-push    | the range       | `bash scripts/public-safety/check.sh`  |
-| `pr-leak-review` (agent push) | before push | the head        | the `pr-leak-review` workflow          |
+| Check                         | Surface     | Scope           | Command                                 |
+| ----------------------------- | ----------- | --------------- | --------------------------------------- |
+| `tracked-paths`               | pre-commit  | Git index paths | `bash scripts/check-tracked-paths.sh`   |
+| `format-staged`               | pre-commit  | changed files   | `./scripts/format-staged <staged>`      |
+| `commit-message`              | commit-msg  | the message     | `bash scripts/check-commit-message.sh`  |
+| `public-safety-range`         | pre-push    | the range       | `bash scripts/public-safety/check.sh`   |
+| `pr-leak-review` (agent push) | before push | the head        | a leak review run from a command center |
 
 ## Pull-Request Registry Checks
 
 All of these run on the `pull-request` surface (the `repository-policy` job of `pr-quality-gate.yml`) and are global
 unless the scope says otherwise.
 
-| Check                              | Scope         | Command                                                                    |
-| ---------------------------------- | ------------- | -------------------------------------------------------------------------- |
-| `public-safety-tree`               | global        | `bash scripts/public-safety/check.sh`                                      |
-| `public-safety-commit-message`     | the range     | `./scripts/public-safety/check-commit-message`                             |
-| `commit-message`                   | the range     | `bash scripts/check-commit-message.sh`                                     |
-| `commit-range-message`             | the range     | `bash scripts/check-commit-range.sh`                                       |
-| `public-safety-range`              | the range     | `bash scripts/public-safety/check.sh`                                      |
-| `remote-dispatch-refusal`          | global        | `bash scripts/check-remote-dispatch-refusal.sh` after its test             |
-| `tracked-paths`                    | global        | `bash scripts/check-tracked-paths.sh` over the whole index                 |
-| `machine-local-tooling`            | global        | the tracked-path, adapter-generation, and Pi policy tests                  |
-| `scheduled-workflow-contracts`     | global        | the three scheduled-workflow contract tests under `node --test`            |
-| `format-staged`                    | changed files | `./scripts/format-staged` (verify clean)                                   |
-| `repo-config`                      | global        | `./rhino repo-config validate`                                             |
-| `harness-adapters`                 | global        | `./rhino harness adapters validate` plus hook tests                        |
-| `agent-hooks-worktree-create`      | global        | `bash .claude/hooks/worktree-create.test.sh`                               |
-| `agent-hooks-format-lint-markdown` | global        | `bash .claude/hooks/format-lint-markdown.test.sh`                          |
-| `governance-vendor`                | global        | `./rhino governance vendor validate`                                       |
-| `governance-quality-gates`         | global        | `./rhino governance quality-gates validate`                                |
-| `env-validate`                     | global        | `./rhino env validate`                                                     |
-| `js-toolchain`                     | global        | `node scripts/check-js-toolchain.mjs`                                      |
-| `js-toolchain-tests`               | global        | `node --test scripts/check-js-toolchain.test.mjs`                          |
-| `agent-policy-router-tests`        | global        | `node --test scripts/agent-policy-router.test.mjs`                         |
-| `oxfmt-safe-tests`                 | global        | `node --test over the scripts/oxfmt-safe-*.test.mjs files`                 |
-| `js-lint`                          | global        | `pnpm exec oxlint with the strict type-aware profile, over the repository` |
-| `js-typecheck`                     | global        | `pnpm exec tsc -p tsconfig.scripts.json`                                   |
-| `js-project-typecheck`             | global        | `pnpm exec nx run-many -t typecheck over every TypeScript project`         |
-| `js-ose-web-typecheck`             | global        | `pnpm exec nx run ose-web:typecheck:js`                                    |
-| `js-audit`                         | global        | `pnpm audit --audit-level=low`                                             |
-| `markdownlint`                     | global        | `markdownlint-cli2 **/*.md`                                                |
-| `md-mermaid`                       | changed files | `./scripts/validate-mermaid-files`                                         |
-| `md-mermaid-repository`            | global        | `./rhino md mermaid validate`                                              |
-| `md-readme-index`                  | global        | `./rhino md readme-index validate`                                         |
-| `md-internal-link`                 | global        | `./rhino md internal-link validate`                                        |
-| `word-budget`                      | global        | `./rhino governance word-budget validate`                                  |
-| `md-heading-hierarchy`             | global        | `./rhino md heading-hierarchy validate`                                    |
-| `md-naming`                        | global        | `./rhino md naming validate`                                               |
-| `md-frontmatter`                   | global        | `./rhino md frontmatter validate`                                          |
-| `convention-emoji`                 | global        | `./rhino convention emoji validate`                                        |
-| `shellcheck`                       | changed files | `./scripts/lint-shell`                                                     |
-| `hadolint`                         | changed files | `./scripts/lint-dockerfiles`                                               |
-| `actionlint`                       | changed files | `./scripts/lint-workflows`                                                 |
+| Check                          | Scope         | Command                                                                    |
+| ------------------------------ | ------------- | -------------------------------------------------------------------------- |
+| `public-safety-tree`           | global        | `bash scripts/public-safety/check.sh`                                      |
+| `public-safety-commit-message` | the range     | `./scripts/public-safety/check-commit-message`                             |
+| `commit-message`               | the range     | `bash scripts/check-commit-message.sh`                                     |
+| `commit-range-message`         | the range     | `bash scripts/check-commit-range.sh`                                       |
+| `public-safety-range`          | the range     | `bash scripts/public-safety/check.sh`                                      |
+| `tracked-paths`                | global        | `bash scripts/check-tracked-paths.sh` over the whole index                 |
+| `machine-local-tooling`        | global        | the tracked-path test                                                      |
+| `scheduled-workflow-contracts` | global        | the three scheduled-workflow contract tests under `node --test`            |
+| `format-staged`                | changed files | `./scripts/format-staged` (verify clean)                                   |
+| `repo-config`                  | global        | `./rhino repo-config validate`                                             |
+| `env-validate`                 | global        | `./rhino env validate`                                                     |
+| `js-toolchain`                 | global        | `node scripts/check-js-toolchain.mjs`                                      |
+| `js-toolchain-tests`           | global        | `node --test scripts/check-js-toolchain.test.mjs`                          |
+| `oxfmt-safe-tests`             | global        | `node --test over the scripts/oxfmt-safe-*.test.mjs files`                 |
+| `js-lint`                      | global        | `pnpm exec oxlint with the strict type-aware profile, over the repository` |
+| `js-typecheck`                 | global        | `pnpm exec tsc -p tsconfig.scripts.json`                                   |
+| `js-project-typecheck`         | global        | `pnpm exec nx run-many -t typecheck over every TypeScript project`         |
+| `js-ose-web-typecheck`         | global        | `pnpm exec nx run ose-web:typecheck:js`                                    |
+| `js-audit`                     | global        | `pnpm audit --audit-level=low`                                             |
+| `markdownlint`                 | global        | `markdownlint-cli2 **/*.md`                                                |
+| `md-mermaid`                   | changed files | `./scripts/validate-mermaid-files`                                         |
+| `md-mermaid-repository`        | global        | `./rhino md mermaid validate`                                              |
+| `md-readme-index`              | global        | `./rhino md readme-index validate`                                         |
+| `md-internal-link`             | global        | `./rhino md internal-link validate`                                        |
+| `word-budget`                  | global        | `./rhino governance word-budget validate`                                  |
+| `md-heading-hierarchy`         | global        | `./rhino md heading-hierarchy validate`                                    |
+| `md-naming`                    | global        | `./rhino md naming validate`                                               |
+| `md-frontmatter`               | global        | `./rhino md frontmatter validate`                                          |
+| `convention-emoji`             | global        | `./rhino convention emoji validate`                                        |
+| `shellcheck`                   | changed files | `./scripts/lint-shell`                                                     |
+| `hadolint`                     | changed files | `./scripts/lint-dockerfiles`                                               |
+| `actionlint`                   | changed files | `./scripts/lint-workflows`                                                 |
 
 ## Pull-Request Workflow Jobs
 

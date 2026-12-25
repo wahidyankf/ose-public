@@ -254,4 +254,4 @@ claim — one fewer propagation target for every future governance change — is
 - [delivery.md](./delivery.md) — phased delivery checklist
 - [Related Repositories](../../../docs/reference/related-repositories.md)
 - [SDLC Gate Standard](../../../docs/reference/sdlc-gate-standard.md)
-- [Multi-Plans Execution workflow](../../../repo-governance/workflows/plan/multi-plans-execution.md)
+- [Multi-Plans Execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/multi-plans-execution.md)

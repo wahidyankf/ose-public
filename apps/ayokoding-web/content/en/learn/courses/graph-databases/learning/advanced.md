@@ -29,7 +29,7 @@ this tier names it by string.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 55: GDS: Project an In-Memory Graph
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Transactional graph on disk, In-memory projection social, Algorithm results streamed back. Connections: Transactional graph on disk to In-memory projection social (gds.graph.project), In-memory projection social to Algorithm results streamed back (gds.pageRank.stream etc.).
     A["Transactional graph<br/>on disk"]:::blue -->|gds.graph.project| B["In-memory projection<br/>'social'"]:::orange
@@ -89,7 +89,7 @@ poorly-connected ones.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 56: GDS: PageRank
     accDescr: Graph with 4 nodes and 3 connections. Nodes: A, Hub, B, C. Connections: A to Hub (KNOWS), B to Hub (KNOWS), C to Hub (KNOWS).
     A:::orange -->|KNOWS| Hub:::blue
@@ -164,7 +164,7 @@ its own degree.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 57: GDS: Betweenness Centrality
     accDescr: Graph with 5 nodes and 4 connections. Nodes: A1, A2, Bridge, B1, B2. Connections: A1 to A2 (KNOWS), A2 to Bridge (KNOWS), Bridge to B1 (KNOWS), B1 to B2 (KNOWS).
     A1:::blue -->|KNOWS| A2:::blue -->|KNOWS| Bridge:::orange -->|KNOWS| B1:::teal -->|KNOWS| B2:::teal
@@ -233,7 +233,7 @@ to two distinct community IDs.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 58: GDS: Louvain Community Detection
     accDescr: Graph with 6 nodes and 6 connections. Nodes: A1, A2, A3, B1, B2, B3. Connections: A1 to A2 (KNOWS), A2 to A3 (KNOWS), A3 to A1 (KNOWS), B1 to B2 (KNOWS), B2 to B3 (KNOWS), B3 to B1 (KNOWS).
     subgraph Community0["communityId 0"]
@@ -309,7 +309,7 @@ bought heavily overlapping sets of items score high similarity, the algorithmic 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 59: GDS: Node Similarity
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Ada, Keyboard, Monitor, Bob. Connections: Ada to Keyboard (BOUGHT), Ada to Monitor (BOUGHT), Bob to Keyboard (BOUGHT), Bob to Monitor (BOUGHT).
     Ada:::blue -->|BOUGHT| Keyboard:::teal
@@ -384,7 +384,7 @@ weight.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 60: GDS: Dijkstra Source-Target
     accDescr: Graph with 4 nodes and 4 connections. Nodes: A, B, Z, C. Connections: A to B (cost 10), B to Z (cost 10), A to C (cost 5), C to Z (cost 5).
     A:::blue -->|"cost 10"| B:::orange -->|"cost 10"| Z:::purple
@@ -453,7 +453,7 @@ reachable node in a single call, rather than requiring one source-target call pe
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 61: GDS: Dijkstra Single-Source
     accDescr: Graph with 3 nodes and 2 connections. Nodes: A, B, C. Connections: A to B (cost 5), B to C (cost 5).
     A:::blue -->|"cost 5"| B:::orange -->|"cost 5"| C:::teal
@@ -522,7 +522,7 @@ not.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 62: Recommendation Powered by GDS Similarity
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Ada, Keyboard, Monitor, Bob, Mousepad. Connections: Ada to Keyboard (BOUGHT), Ada to Monitor (BOUGHT), Bob to Keyboard (BOUGHT), Bob to Monitor (BOUGHT), Bob to Mousepad (BOUGHT).
     Ada:::blue -->|BOUGHT| Keyboard:::teal
@@ -609,7 +609,7 @@ community unflagged.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 63: Fraud Ring via Community Detection
     accDescr: Graph with 6 nodes and 7 connections. Nodes: R1, R2, R3, R4, N1, N2. Connections: R1 to R2 (SENT), R2 to R3 (SENT), R3 to R4 (SENT), R4 to R1 (SENT), R1 to R3 (SENT), R2 to R4 (SENT), N1 to N2 (SENT).
     subgraph Ring["Dense ring, flagged"]
@@ -1310,7 +1310,7 @@ Example 44's traversal-cost problem.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 72: Mitigate a Supernode with a Grouping Node
     accDescr: Graph with 8 nodes and 6 connections. Nodes: Acc1, verified, Acc2, Acc3, AccA, Bucket, verified, AccB. Connections: Acc1 to verified (HAS_STATUS), Acc2 to verified (HAS_STATUS), Acc3 to verified (HAS_STATUS), AccA to Bucket (IN_GROUP), Bucket to verified (HAS_STATUS), AccB to Bucket (IN_GROUP).
     subgraph Before
@@ -1784,7 +1784,7 @@ function (Example 16) -- same question, standardized syntax, identical answer on
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 79: GQL-Conformant SHORTEST Path Selector
     accDescr: Graph with 3 nodes and 3 connections. Nodes: Ada, Bob, Zoe. Connections: Ada to Bob (KNOWS (2-hop route)), Bob to Zoe (KNOWS), Ada to Zoe (KNOWS (SHORTEST 1)).
     Ada:::blue -->|"KNOWS (2-hop<br/>route)"| Bob:::orange -->|KNOWS| Zoe:::purple

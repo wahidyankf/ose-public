@@ -57,7 +57,7 @@ so none requires a separate backlog plan.
 
 - _Dogfooding / final-cycle-caught-HIGH / over-inheritance_ → **routed (already durable)**: the
   fixed-3-cycle no-early-exit rationale and the specialists-never-post contract are now normative in
-  [`pr-review-disciplines.md`](../../../repo-governance/development/quality/pr-review-disciplines.md)
+  [`pr-review-disciplines.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md)
   (Phases 5 + Cycle-3 fix). Retained inline as the concrete evidence that motivated them.
 - _Semantic-port + link-target cascade_ → **routed inline (small, non-code)**: a durable multi-repo
   propagation gotcha; kept here as the terminal home rather than expanding the parity workflow doc,
@@ -66,5 +66,5 @@ so none requires a separate backlog plan.
   "fix the class, not the named sites" practice; no new surface needed.
 - _Self-hosted runner toolchain-download flake_ → **routed (already durable)**: same class as the
   known CI rustup-concurrency-race infra flake; remediation already documented in
-  [ci-blocker-resolution](../../../repo-governance/development/quality/ci-blocker-resolution.md). No
+  [ci-blocker-resolution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md). No
   new surface needed.

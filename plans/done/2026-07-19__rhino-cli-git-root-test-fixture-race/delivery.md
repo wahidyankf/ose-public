@@ -20,8 +20,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before deleting
 the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -220,7 +220,7 @@ flowchart LR
 
 - [ ] `nx affected -t typecheck lint test:quick` green (the specs gate is already folded into
       `test:quick`'s 5-step composition; see
-      [nx-targets.md](../../../repo-governance/development/infra/nx-targets.md) — `rhino-cli` has no
+      [nx-targets.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) — `rhino-cli` has no
       `specs:coverage` target, only `specs:behavior:coverage`, which is not run standalone here)
 - [ ] Fix any preexisting failures found incidentally (Root Cause Orientation)
 
@@ -248,7 +248,7 @@ flowchart LR
   — acceptance: `gh pr view --json state` shows `"state":"OPEN"`
 
 - [ ] Monitor CI per the
-      [CI Monitoring convention](../../../repo-governance/development/workflow/ci-monitoring.md):
+      [CI Monitoring convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md):
       poll every 2 minutes via `gh run view --json status,conclusion` (never `gh run watch`, never
       tight-loop) until all checks conclude — acceptance: all CI checks show
       `"conclusion":"success"`
@@ -315,7 +315,7 @@ flowchart LR
   — acceptance: `gh pr view --json state` (from that worktree) shows `"state":"OPEN"`
 
 - [ ] Monitor CI per the
-      [CI Monitoring convention](../../../repo-governance/development/workflow/ci-monitoring.md):
+      [CI Monitoring convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md):
       poll every 2 minutes via `gh run view --json status,conclusion` — acceptance: all checks show
       `"conclusion":"success"`
 
@@ -369,7 +369,7 @@ flowchart LR
   — acceptance: `gh pr view --json state` (from that worktree) shows `"state":"OPEN"`
 
 - [ ] Monitor CI per the
-      [CI Monitoring convention](../../../repo-governance/development/workflow/ci-monitoring.md):
+      [CI Monitoring convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md):
       poll every 2 minutes via `gh run view --json status,conclusion` — acceptance: all checks show
       `"conclusion":"success"`
 
@@ -406,7 +406,7 @@ flowchart LR
 ### Phase 8 Gate
 
 - [ ] Knowledge Capture complete per the
-      [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+      [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 
 > **Pause Safety**: safe to stop here.
 

@@ -597,7 +597,7 @@ fun Application.configureRouting() {
 Ktor's WebSocket support enables full-duplex communication over a persistent connection. The `webSocket` route handler receives and sends frames in a coroutine scope, making bidirectional streaming natural to write.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 34: Basic WebSocket Handler
   accDescr: Graph with 2 nodes and 6 connections. Nodes: Client, Ktor WebSocket Handler. Connections: Client to Ktor WebSocket Handler (HTTP Upgrade), Ktor WebSocket Handler to Client (101 Switching Protocols), Client to Ktor WebSocket Handler (Text Frame: hello), Ktor WebSocket Handler to Client (Text Frame: Echo: hello), Client to Ktor WebSocket Handler (Close Frame), Ktor WebSocket Handler to Client (Close Frame).
   A["Client"] -->|"HTTP Upgrade"| B["Ktor WebSocket<br/>Handler"]

@@ -18,7 +18,7 @@ request, which is reviewed, gated, and merged by the authorized AI delivery flow
 states its delivery mode and any exceptions. External contribution intake is closed.
 
 For plan structure, naming, lifecycle, and evidence requirements, read the
-[Plans Organization Convention](../repo-governance/conventions/structure/plans.md). For help
+[Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md). For help
 choosing between permanent documentation and a temporary plan, see
 [How to Organize Your Work](../docs/how-to/organize-work.md).
 
@@ -27,10 +27,10 @@ choosing between permanent documentation and a temporary plan, see
 Every plan in `backlog/` and `in-progress/` appears here. Plans with no arrow between them run in parallel. An arrow
 means the head starts only after the tail; a dotted arrow means the tail should land first without blocking. The graph
 is updated in the same change that moves, adds, or removes a plan, per
-[Plan-Order Graph and Legend](../repo-governance/conventions/structure/plans/plan-order-graph-and-legend.md).
+[Plan-Order Graph and Legend](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/plan-order-graph-and-legend.md).
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Plan order
   accDescr: Ten live plans; plans 06 through 13 also precede the plan 14 terminal gate.
   P10["🏗️ 10-migration"]:::inprogress

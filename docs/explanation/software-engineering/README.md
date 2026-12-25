@@ -70,12 +70,12 @@ Use these pages after you know the relevant application or library. They explain
 
 ## How this material relates to the rest of the documentation
 
-These pages are **explanation**: they provide context, vocabulary, and the reasoning behind approaches. When you need to perform a concrete task, look for a how-to guide; when you need a precise rule or interface, use reference documentation. The [Explanation index](../README.md) describes how this fits within the project's [Diátaxis documentation structure](../../../repo-governance/conventions/structure/diataxis-framework.md).
+These pages are **explanation**: they provide context, vocabulary, and the reasoning behind approaches. When you need to perform a concrete task, look for a how-to guide; when you need a precise rule or interface, use reference documentation. The [Explanation index](../README.md) describes how this fits within the project's [Diátaxis documentation structure](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md).
 
 Many linked pages also record repository-specific standards. Their mandatory language applies when working in this repository; this index is the place to orient yourself before using those detailed standards.
 
 ## Related reading
 
 - [Software Design Reference](./software-design-reference.md) — Cross-reference index for software design documentation.
-- [Functional Programming](../../../repo-governance/development/pattern/functional-programming.md) — The project's preference for immutability and pure functions.
-- [Repository Governance Architecture](../../../repo-governance/repository-governance-architecture.md) — How technical practices connect to the wider governance model.
+- [Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md) — The project's preference for immutability and pure functions.
+- [Repository Governance Architecture](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/repository-governance-architecture.md) — How technical practices connect to the wider governance model.

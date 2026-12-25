@@ -82,19 +82,19 @@ records the as-merged name in `<plan>/evidence/phase-0-contracts.md`; a missing 
 ## Surfaces and Quality Gates
 
 - **Content-bearing:** yes, and it is the main surface. Each course runs its mode's tutorial quality gate
-  ([By Example](../../../../repo-governance/workflows/quality/tutorial-by-example-quality-gate.md) or
-  [Annotated Concept](../../../../repo-governance/workflows/quality/tutorial-annotated-concept-quality-gate.md)),
-  the [Content Quality Gate](../../../../repo-governance/workflows/quality/content-quality-gate.md), and the
+  ([By Example](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/tutorial-by-example-quality-gate.md) or
+  [Annotated Concept](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/tutorial-annotated-concept-quality-gate.md)),
+  the [Content Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md), and the
   harness. Every loop runs at most 2 cycles (the user's cap of 2026-10-09).
 - **UI-bearing:** yes, narrowly. The two ERP path pages gain the phase structure that plans 02 and 04
   already built, and the skills category landing copy changes. No component or screen is designed here
   (see the UI design funnel exemption in [prd.md](../prd.md#ui-design-funnel)). The delivery runs the
-  [UI Web Quality Gate](../../../../repo-governance/workflows/quality/ui-web-quality-gate.md) and the
-  [UX review triad](../../../../repo-governance/workflows/quality/ux-review-fix-planning.md) (rule 15) on the
+  [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md) and the
+  [UX review triad](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md) (rule 15) on the
   changed pages in `en` and `id`.
 - **API-bearing:** no procedure or schema changes. Phase 0 confirms with `rtk git grep` that the marker
   never appears in a tRPC output schema; if it does, the
-  [API HTTP Quality Gate](../../../../repo-governance/workflows/quality/api-http-quality-gate.md) and the
+  [API HTTP Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/api-http-quality-gate.md) and the
   rule-16 retest run on `coursePaths.getRouteData` ([006](./006-path-restructure-and-pending-removal.md#removal-inventory)).
 - **Rule-bearing:** yes, by retirement. The marker rule of decision 39 and its enforcement are retired. The
   Sharia content rules and the drilling convention are consumed from plan 06, and land here only if plan 06 did

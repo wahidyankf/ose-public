@@ -76,7 +76,7 @@ _Source: Aho, Lam, Sethi, Ullman — "Compilers: Principles, Techniques, and Too
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Token
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: Characters ( + 4 2 ), Lexer, Token: LPAREN, Token: SYMBOL +, Token: NUMBER 42, Token: RPAREN. Connections: Characters ( + 4 2 ) to Lexer, Lexer to Token: LPAREN, Lexer to Token: SYMBOL +, Lexer to Token: NUMBER 42, Lexer to Token: RPAREN.
     CH["Characters<br/>( + 4 2 )"]
@@ -133,7 +133,7 @@ For the expression `(+ 1 2)`:
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Abstract Syntax Tree
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: expr, LPAREN, SYMBOL: plus, NUMBER: 1, NUMBER: 2, RPAREN. Connections: expr to LPAREN, expr to SYMBOL: plus, expr to NUMBER: 1, expr to NUMBER: 2, expr to RPAREN.
     C1["expr"] --> C2["LPAREN"]
@@ -151,7 +151,7 @@ flowchart LR
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Abstract Syntax Tree
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: apply, op: plus, arg: 1, arg: 2. Connections: apply to op: plus, apply to arg: 1, apply to arg: 2.
     A1["apply"] --> A2["op: plus"]

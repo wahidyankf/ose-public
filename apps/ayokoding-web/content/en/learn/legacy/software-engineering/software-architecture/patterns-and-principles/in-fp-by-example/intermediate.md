@@ -32,7 +32,7 @@ Hexagonal architecture separates the application core from external systems by d
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 29: Hexagonal Architecture — Ports and Adapters
     accDescr: Graph with 4 nodes and 3 connections. Nodes: CLI Adapter (Driving), Application Core + Port Types, InMemory Adapter (Driven - Repo), Console Adapter (Driven - Notifier). Connections: CLI Adapter (Driving) to Application Core + Port Types (UserPort fns), Application Core + Port Types to InMemory Adapter (Driven - Repo) (UserRepo fns), Application Core + Port Types to Console Adapter (Driven - Notifier) (Notifier fn).
     A["CLI Adapter<br/>(Driving)"]
@@ -1018,7 +1018,7 @@ The Observer pattern defines a one-to-many dependency so that when one object ch
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 32: Observer Pattern — Event Notification Without Coupling
     accDescr: Graph with 4 nodes and 3 connections. Nodes: EventBus (publish fn), emailHandler (fn), auditHandler (fn), statsHandler (fn). Connections: EventBus (publish fn) to emailHandler (fn) (notify), EventBus (publish fn) to auditHandler (fn) (notify), EventBus (publish fn) to statsHandler (fn) (notify).
     A["EventBus<br/>(publish fn)"]
@@ -4158,7 +4158,7 @@ The State pattern allows an object to alter its behaviour when its internal stat
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 43: State Pattern — Objects That Change Behavior Based on State
     accDescr: Graph with 4 nodes and 5 connections. Nodes: Idle, Processing, Completed, Cancelled. Connections: Idle to Processing (Start), Processing to Completed (Complete), Processing to Cancelled (Cancel), Completed to Idle (Reset), Cancelled to Idle (Reset).
     A["Idle"]
@@ -8647,7 +8647,7 @@ The Circuit Breaker pattern stops calls to a failing dependency when the failure
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 57: Circuit Breaker Pattern — Preventing Cascade Failures
     accDescr: Graph with 3 nodes and 4 connections. Nodes: Closed (normal), Open (blocking), HalfOpen (probing). Connections: Closed (normal) to Open (blocking) (failures >= threshold), Open (blocking) to HalfOpen (probing) (timeout elapsed), HalfOpen (probing) to Closed (normal) (success), HalfOpen (probing) to Open (blocking) (failure).
     A["Closed<br/>(normal)"]

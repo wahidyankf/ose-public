@@ -28,7 +28,7 @@ identically to zero files failed.
 This is the **silent-false-pass** class: a check that cannot fail certifies nothing, yet it occupies
 the same slot in every status report as a check that can. It is strictly worse than a missing test,
 because a missing test at least leaves a visible hole.
-[Trustworthy Measurement — Rule 5](../../../repo-governance/development/practice/trustworthy-measurement/rule-5-probes-and-scans-must-assert-their-reach.md)
+[Trustworthy Measurement — Rule 5](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement/rule-5-probes-and-scans-must-assert-their-reach.md)
 covers the same failure class from the acceptance-evidence angle, and
 [`mermaid-validator-does-not-check-syntax`](../q1-urgent-important/mermaid-validator-does-not-check-syntax.md) covers it
 from the validator angle. This brief covers the test-discovery angle.
@@ -64,7 +64,7 @@ looks for it. Every new route segment, feature slice, or `apps/*`/`libs/*` proje
 to add a test file under a directory shape no existing glob covers, and each one lands green. The
 population of already-silent test files in this repo is unmeasured and, by construction, invisible to
 every check currently running. Meanwhile the repo's own
-[Regression Test Mandate](../../../repo-governance/development/quality/regression-test-mandate.md)
+[Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md)
 requires a reproducing test with every bug fix — a rule this defect defeats silently while appearing
 to satisfy it.
 
@@ -73,20 +73,20 @@ to satisfy it.
 - **Trustworthy Measurement — Rule 5** — the same silent-false-pass class, framed as a
   falsifiability probe that must move the byte a check actually guards; its negative-case proof is
   exactly the technique that caught this one.
-  [rule](../../../repo-governance/development/practice/trustworthy-measurement/rule-5-probes-and-scans-must-assert-their-reach.md)
+  [rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement/rule-5-probes-and-scans-must-assert-their-reach.md)
 - **`mermaid-validator-does-not-check-syntax`** — a validator cited as the correctness gate that
   never parses syntax; same shape, different surface.
   [brief](../q1-urgent-important/mermaid-validator-does-not-check-syntax.md)
 - **Regression Test Mandate** — the governance rule this defect defeats while appearing to satisfy
   it; a guard here restores the mandate's teeth.
-  [regression-test-mandate](../../../repo-governance/development/quality/regression-test-mandate.md)
+  [regression-test-mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md)
 - **Specs & feature-change-completeness gate** — the existing anti-hollow-spec machinery, and the
   closest precedent for "a spec/test that exists but proves nothing"; a glob-coverage guard is the
   test-discovery analogue.
-  [feature-change-completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
+  [feature-change-completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 - **Nx targets convention** — the canonical target model any new guard must thread through if it
   lands as a wired target rather than a checker-agent enhancement.
-  [nx-targets](../../../repo-governance/development/infra/nx-targets.md)
+  [nx-targets](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
 
 ## Proposed direction (sketch)
 

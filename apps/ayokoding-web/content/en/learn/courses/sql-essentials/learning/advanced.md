@@ -290,7 +290,7 @@ every query as it fires to make that cost visible.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 62: N+1 Query Problem Demonstrated
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: SELECT id, name FROM author query 1 -- the parents, SELECT title FROM book WHERE author_id = 1 query 2, SELECT title FROM book WHERE author_id = 2 query 3, queries executed: 3 1 parent query + N child queries. Connections: SELECT id, name FROM author query 1 -- the parents to SELECT title FROM book WHERE author_id = 1 query 2, SELECT id, name FROM author query 1 -- the parents to SELECT title FROM book WHERE author_id = 2 query 3, SELECT title FROM book WHERE author_id = 1 query 2 to queries executed: 3 1 parent query + N child queries.
     A["SELECT id, name FROM<br/>author<br/>query 1 -- the<br/>parents"]:::blue
@@ -400,7 +400,7 @@ SQL does the recombination work that Example 62's Python loop did manually, one 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 63: N+1 Fixed with a Single Join
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: author JOIN book ONE query, ONE round trip, queries executed: 1 not 1 + N. Connections: author JOIN book ONE query, ONE round trip to queries executed: 1 not 1 + N.
     A["author JOIN book<br/>ONE query, ONE round<br/>trip"]:::blue
@@ -509,7 +509,7 @@ batched round trip -- 2 total queries, independent of how many authors there are
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 64: N+1 Fixed with a Batched Fetch
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: SELECT id, name FROM author query 1 -- every parent, collect ids: [1, 2], SELECT ... WHERE author_id IN (1, 2) query 2 -- every child, batched. Connections: SELECT id, name FROM author query 1 -- every parent to collect ids: [1, 2], collect ids: [1, 2] to SELECT ... WHERE author_id IN (1, 2) query 2 -- every child, batched.
     A["SELECT id, name FROM<br/>author<br/>query 1 -- every<br/>parent"]:::blue
@@ -625,7 +625,7 @@ rejected by the engine itself.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 65: Composite Primary Key
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: book_tag (book_id=1, tag_id=1), PRIMARY KEY (book_id, tag_id), duplicate pair REJECTED by the engine. Connections: book_tag (book_id=1, tag_id=1) to PRIMARY KEY (book_id, tag_id), PRIMARY KEY (book_id, tag_id) to duplicate pair REJECTED by the engine.
     A["book_tag<br/>#40;book_id=1,<br/>tag_id=1#41;"]:::blue
@@ -706,7 +706,7 @@ but only once `PRAGMA foreign_keys = ON` has actually turned on enforcement for 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 66: Cascade Delete
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: DELETE FROM author WHERE id = 1, ON DELETE CASCADE fires book rows author_id = 1, books_after: 0 authors_after: 0. Connections: DELETE FROM author WHERE id = 1 to ON DELETE CASCADE fires book rows author_id = 1, ON DELETE CASCADE fires book rows author_id = 1 to books_after: 0 authors_after: 0.
     A["DELETE FROM author<br/>WHERE id = 1"]:::blue
@@ -797,7 +797,7 @@ explicitly.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 67: Restrict Delete
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: DELETE FROM author WHERE id = 1, any book.author_id = 1?, REJECTED FOREIGN KEY constraint failed. Connections: DELETE FROM author WHERE id = 1 to any book.author_id = 1?, any book.author_id = 1? to REJECTED FOREIGN KEY constraint failed.
     A["DELETE FROM author<br/>WHERE id = 1"]:::blue
@@ -869,7 +869,7 @@ the work done since it was set, while the outer transaction itself stays open an
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 68: Savepoint Partial Rollback
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: BEGIN outer transaction opens, SAVEPOINT sp1, INSERT (bad row), ROLLBACK TO sp1 only the bad row undone. Connections: BEGIN outer transaction opens to SAVEPOINT sp1, SAVEPOINT sp1 to INSERT (bad row), INSERT (bad row) to ROLLBACK TO sp1 only the bad row undone.
     A["BEGIN<br/>outer transaction<br/>opens"]:::blue
@@ -1103,7 +1103,7 @@ right" pattern -- an `INNER JOIN` would silently drop exactly the rows this quer
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 71: Anti-Join Missing Rows
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: author LEFT JOIN book unmatched rows get NULL, WHERE book.id IS NULL, authors with ZERO books, INNER JOIN here would silently drop these rows. Connections: author LEFT JOIN book unmatched rows get NULL to WHERE book.id IS NULL, WHERE book.id IS NULL to authors with ZERO books, author LEFT JOIN book unmatched rows get NULL to INNER JOIN here would silently drop these rows (NOT this).
     A["author LEFT JOIN<br/>book<br/>unmatched rows get<br/>NULL"]:::blue
@@ -1182,7 +1182,7 @@ abandoned with `ROLLBACK` before either leg ever lands.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 72: Atomic Transfer
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: BEGIN, debit account A, credit account B, commit() -- both legs visible OR rollback() -- neither leg visible. Connections: BEGIN to debit account A, debit account A to credit account B, credit account B to commit() -- both legs visible OR rollback() -- neither leg visible.
     A["BEGIN"]:::blue
@@ -1564,7 +1564,7 @@ violations -- neither one checks what the other checks.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 76: Integrity Checks
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: database file, PRAGMA integrity_check on-disk B-tree corruption, PRAGMA foreign_key_check FK reference violations. Connections: database file to PRAGMA integrity_check on-disk B-tree corruption, database file to PRAGMA foreign_key_check FK reference violations.
     A["database file"]:::blue
@@ -1638,7 +1638,7 @@ with no transitive dependency anywhere in it.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 77: Design a 3NF Schema
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: author id, name, publisher id, name, city, book id, title, price, author_id FK, publisher_id FK, tag id, name UNIQUE, book_tag book_id FK, tag_id FK composite PRIMARY KEY. Connections: author id, name to book id, title, price, author_id FK, publisher_id FK, publisher id, name, city to book id, title, price, author_id FK, publisher_id FK, book id, title, price, author_id FK, publisher_id FK to book_tag book_id FK, tag_id FK composite PRIMARY KEY, tag id, name UNIQUE to book_tag book_id FK, tag_id FK composite PRIMARY KEY.
     author["author<br/>id, name"]:::blue
@@ -1815,7 +1815,7 @@ not the raw rows -- down to authors with more than one book.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 79: Join, Group, and Having Report
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: author JOIN book, GROUP BY author.id and author.name, HAVING count(*) > 1, authors with 2+ books. Connections: author JOIN book to GROUP BY author.id and author.name, GROUP BY author.id and author.name to HAVING count(*) > 1, HAVING count(*) > 1 to authors with 2+ books.
     A["author JOIN book"]:::blue

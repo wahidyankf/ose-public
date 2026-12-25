@@ -15,7 +15,7 @@ Generic functions work with multiple types using type parameters. They provide t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 31: Generic Functions
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Generic Function, Called with string, Called with number, Called with custom type, Returns T (string), Returns T (number), Returns T (custom). Connections: Generic Function to Called with string, Generic Function to Called with number, Generic Function to Called with custom type, Called with string to Returns T (string), Called with number to Returns T (number), Called with custom type to Returns T (custom).
     A["Generic Function<T>"] --> B["Called with string"]
@@ -116,7 +116,7 @@ Generic classes define type parameters at the class level. All methods share the
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 32: Generic Classes
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Stack<T>, Stack<string>, Stack<number>, push(hello), pop() => string, push(42), pop() => number. Connections: Stack<T> to Stack<string> (instantiate with string), Stack<T> to Stack<number> (instantiate with number), Stack<string> to push(hello), Stack<string> to pop() => string, Stack<number> to push(42), Stack<number> to pop() => number.
     A["Stack&lt;T&gt;"] -->|"instantiate with<br/>string"| B["Stack&lt;string&gt;"]
@@ -355,7 +355,7 @@ console.log(scores.alice); // => Output: 95
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 34: Utility Types in API Design - Partial and Required
     accDescr: Graph with 3 nodes and 2 connections. Nodes: User name: string, email: string, age: number, Partial name?, email?, age?, Required name!, email!, age!. Connections: User name: string, email: string, age: number to Partial name?, email?, age? (Partial), User name: string, email: string, age: number to Required name!, email!, age! (Required).
     A["User {name: string,<br/>email: string, age:<br/>number}"] -->|"Partial<User>"| B["Partial<User><br/>{name?, email?,<br/>age?}"]
@@ -1496,7 +1496,7 @@ Branded types create distinct types from the same underlying type. They prevent 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 45: Branded Types
     accDescr: Graph with 3 nodes and 4 connections. Nodes: string (unbranded), UserId = string & _brand: UserId, ProductId = string & _brand: ProductId. Connections: string (unbranded) to UserId = string & _brand: UserId (brand as UserId), string (unbranded) to ProductId = string & _brand: ProductId (brand as ProductId), UserId = string & _brand: UserId to ProductId = string & _brand: ProductId (not assignable to), ProductId = string & _brand: ProductId to UserId = string & _brand: UserId (not assignable to).
     A["string (unbranded)"] -->|"brand as UserId"| B["UserId = string &<br/>{_brand: UserId}"]
@@ -1956,7 +1956,7 @@ The `Awaited<T>` utility type unwraps Promise types recursively. It's essential 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 50: Awaited Type
     accDescr: Graph with 6 nodes and 3 connections. Nodes: Promise<string>, string, Promise< Promise<number>>, number, Promise<User[]>, User[]. Connections: Promise<string> to string (Awaited), Promise< Promise<number>> to number (Awaited), Promise<User[]> to User[] (Awaited).
     A["Promise&lt;string&gt;"] -->|"Awaited<>"| B["string"]

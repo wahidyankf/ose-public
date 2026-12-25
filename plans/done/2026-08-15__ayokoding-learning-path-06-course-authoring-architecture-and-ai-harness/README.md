@@ -101,7 +101,7 @@ flowchart LR
 double-bordered = this plan, hexagon = downstream consumer) and by explicit edge labels stating what
 each dependency actually needs, never by fill colour alone. Fills use the repo's verified
 color-blind-friendly palette (`#CA9161` tan, `#DE8F05` orange, `#029E73` teal) per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Manifest-ownership boundary
 
@@ -208,7 +208,7 @@ than an omission.
 ## Rule-15 three-tester retest — exemption recorded
 
 **Exempt, with reasons stated (not silently omitted) — same reasoning as the parent plan.** The
-[User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md)
+[User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md)
 Rule 15 mandates a near-end three-tester round for web-UI feature-change plans. This plan is not one:
 
 1. **It ships no screen and no component.** Every artefact is a markdown page bundle under

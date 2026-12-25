@@ -22,8 +22,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before deleting
 the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -40,7 +40,7 @@ off; merging each is on the maintainer's own schedule.
 > maintainer reaffirms it for this plan; otherwise it stays `[HUMAN]`.
 >
 > **Exception — ose-public merge timing**: because the plan folder is tracked in `ose-public` only,
-> the [archival-in-PR requirement](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential)
+> the [archival-in-PR requirement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential)
 > applies to the ose-public PR specifically: its merge is deferred to Phase 9, after the archival
 > `git mv` commit lands on that PR branch. The ose-primer and ose-infra PRs carry no plan folder and
 > merge normally in their own phases (4 and 5) with no such deferral.
@@ -203,7 +203,7 @@ flowchart TD
 
 > Four RED→GREEN pairs incrementally build `fix_target_shares(...)`, one pair per listed scenario;
 > a single REFACTOR closes the cycle. Each RED targets exactly one scenario per the
-> [Gherkin-Tagged Delivery Steps](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
+> [Gherkin-Tagged Delivery Steps](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
 > convention.
 
 - [ ] [AI] **RED**: add test `fix_creates_symlink` in `target_share.rs` using a tempdir +
@@ -276,7 +276,7 @@ flowchart TD
 > Four RED→GREEN pairs incrementally build `prune_orphans(...)`/`live_referenced_entries(...)`, one
 > pair per listed scenario; a single REFACTOR closes the cycle. Each RED targets exactly one scenario
 > per the
-> [Gherkin-Tagged Delivery Steps](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
+> [Gherkin-Tagged Delivery Steps](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
 > convention.
 
 - [ ] [AI] **RED**: add test `prune_removes_orphan` in `target_share.rs` using a tempdir cache
@@ -530,10 +530,10 @@ flowchart TD
 
 - [ ] [AI] Run the PR-Review Maker→Fixer Cycle (default 3 sequential CI-gated cycles:
       `pr-review-maker` → `pr-review-fixer`) per the
-      [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+      [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
       — acceptance: 3 cycles complete, CI green after the final fixer pass, no unresolved review threads
 - [ ] [AI] Leave the ose-public PR **open, unmerged** at this point. Per the archival-in-PR
-      requirement in [plan-execution §8](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
+      requirement in [plan-execution §8](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
       the plan-folder `git mv` must be committed and pushed to this PR branch before it is merged.
       The merge step is deferred to Phase 9
       — acceptance: PR remains unmerged; proceed to Phase 4/5
@@ -572,7 +572,7 @@ flowchart TD
       `specs/apps/rhino/behavior/rhino-cli/gherkin/system/cargo-target-share.feature` +
       `specs/apps/rhino/behavior/rhino-cli/gherkin/README.md`. Recreate the files with the exact byte
       content from ose-public (do NOT `cp` across repos/worktrees; per
-      [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md),
+      [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md),
       cross-repo relative paths are a known failure mode)
       — acceptance: (see byte-identity check below)
   - _Suggested executor: `swe-rust-dev`_
@@ -580,7 +580,7 @@ flowchart TD
       repo's own `worktrees/rust-cargo-target-dir-sharing/` copy, NOT the primary checkout: the
       ose-public PR stays open/unmerged until Phase 9 (after this phase runs), so
       `~/ose-projects/ose-public/apps/rhino-cli` does not yet contain these changes at diff
-      time (see [Worktree Toolchain Initialization §Absolute Source Paths in Delivery-Checklist Commands](../../../repo-governance/development/workflow/worktree-setup.md#absolute-source-paths-in-delivery-checklist-commands-same-repo-worktree-vs-primary-checkout)):
+      time (see [Worktree Toolchain Initialization §Absolute Source Paths in Delivery-Checklist Commands](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md#absolute-source-paths-in-delivery-checklist-commands-same-repo-worktree-vs-primary-checkout)):
       `diff -rq --exclude=target --exclude=dist ~/ose-projects/ose-public/worktrees/rust-cargo-target-dir-sharing/apps/rhino-cli ~/ose-projects/ose-primer/worktrees/rust-cargo-target-dir-sharing/apps/rhino-cli`
       and
       `diff -rq --exclude=target --exclude=dist ~/ose-projects/ose-public/worktrees/rust-cargo-target-dir-sharing/specs/apps/rhino ~/ose-projects/ose-primer/worktrees/rust-cargo-target-dir-sharing/specs/apps/rhino`
@@ -758,7 +758,7 @@ build/test-through-symlink checks, and the disk `du` comparison.
 ## Phase 8: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [ ] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason
@@ -797,7 +797,7 @@ build/test-through-symlink checks, and the disk `du` comparison.
 > and `ose-infra` carry no plan folder and no archival obligation. Run every step below in the
 > **ose-public** worktree, on the same branch as the still-open Phase 3 PR
 > (`rust-cargo-target-dir-sharing`). Per the archival-in-PR HARD requirement in
-> [plan-execution §8](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
+> [plan-execution §8](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
 > the `git mv` + README updates are committed and pushed to that PR branch **before** the PR is
 > merged — never as a separate commit landed on `main` after merge.
 
@@ -819,7 +819,7 @@ build/test-through-symlink checks, and the disk `du` comparison.
       (`rust-cargo-target-dir-sharing`) — acceptance: the PR diff now includes the `git mv`; CI
       re-triggered on the new head commit
 - [ ] [AI] Re-verify CI is green on the ose-public PR after the archival commit, per the
-      [CI Monitoring Convention](../../../repo-governance/development/workflow/ci-monitoring.md)
+      [CI Monitoring Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md)
       — acceptance: every required check passes on the PR's new head commit
 - [ ] [HUMAN] Merge the ose-public PR to `main` when ready (or `[AI]` if the maintainer reaffirms the
       standing auto-merge preference for this plan) — signal to resume: PR shows "Merged". This is

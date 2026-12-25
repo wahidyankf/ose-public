@@ -560,7 +560,7 @@ Boundary conditions often reveal off-by-one errors and edge case bugs. TDD syste
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 11: Testing Boundaries - Numbers
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Min: 0 (infant), Boundary: 12→13, Range: 13-19 (teen), Boundary: 19→20, Max+ (adult). Connections: Min: 0 (infant) to Boundary: 12→13 (just below), Boundary: 12→13 to Range: 13-19 (teen) (just above), Range: 13-19 (teen) to Boundary: 19→20 (just below), Boundary: 19→20 to Max+ (adult) (just above).
     A["Min: 0 (infant)"]
@@ -721,7 +721,7 @@ The AAA pattern provides clear test structure: Arrange (setup), Act (execute), A
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 13: Arrange-Act-Assert Pattern
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Arrange: Set Up State, Act: Execute Behavior, Assert: Verify Result. Connections: Arrange: Set Up State to Act: Execute Behavior (test data ready), Act: Execute Behavior to Assert: Verify Result (result produced).
     A[Arrange: Set Up<br/>State]
@@ -829,7 +829,7 @@ Given-When-Then is an alternative to AAA that emphasizes behavioral specificatio
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 14: Given-When-Then Test Structure
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Given: System State, When: User Action, Then: Expected Outcome. Connections: Given: System State to When: User Action (precondition set), When: User Action to Then: Expected Outcome (event triggered).
     A["Given: System State"]
@@ -1343,7 +1343,7 @@ TDD changes how you think about requirements. Writing tests first forces clarity
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 20: Test-First Thinking Exercise
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Requirements, Tests First, Implementation, Verified Behavior. Connections: Requirements to Tests First (translate to), Tests First to Implementation (drives), Implementation to Verified Behavior (passes).
     A[Requirements]
@@ -2044,7 +2044,7 @@ Array filtering is a common operation requiring edge case coverage. TDD ensures 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 28: Testing Collections - Filtering
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Input: [1,2,3,4,5], Predicate: isEven, Output: [2,4]. Connections: Input: [1,2,3,4,5] to Predicate: isEven (each element tested), Predicate: isEven to Output: [2,4] (passing elements kept).
     A["Input: [1,2,3,4,5]"]
@@ -2187,7 +2187,7 @@ Array aggregation operations combine elements into a single value. TDD ensures c
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 30: Testing Aggregation
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Array: [3,1,4,1,5], reduce: Math.max, Result: 5. Connections: Array: [3,1,4,1,5] to reduce: Math.max (fold over), reduce: Math.max to Result: 5 (accumulate).
     A["Array: [3,1,4,1,5]"]

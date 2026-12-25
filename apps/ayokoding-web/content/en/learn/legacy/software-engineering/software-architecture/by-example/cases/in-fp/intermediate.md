@@ -200,7 +200,7 @@ type SavePurchaseOrder =
 The Npgsql stack in `procurement-platform-be` replaces raw `IDbConnection` threading with a per-request connection factory. The port record stays in the application layer with no Npgsql import — the adapter in `Infrastructure/` owns the Npgsql dependency:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: App/Ports.fs PurchaseOrder Repository record, Infra/ NpgsqlPORepository. fs npgsqlPORepository, Infra/InMemoryPO Repository.fs inMemoryPORepository, App/ SubmitPurchaseOrder. fs submitPurchaseOrder (repo). Connections: App/Ports.fs PurchaseOrder Repository record to Infra/ NpgsqlPORepository. fs npgsqlPORepository (satisfied by), App/Ports.fs PurchaseOrder Repository record to Infra/InMemoryPO Repository.fs inMemoryPORepository (satisfied by in tests), App/ SubmitPurchaseOrder. fs submitPurchaseOrder (repo) to App/Ports.fs PurchaseOrder Repository record (calls).
     port["App/Ports.fs<br/>PurchaseOrder<br/>Repository record"]:::orange
@@ -1670,7 +1670,7 @@ publish event = do
 The record-of-functions port groups all publisher operations into one injected value. The application service receives the record and calls whichever fields apply to the current operation:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: App/Ports.fs EventPublisher record, Infra/InMemoryEvent Publisher inMemoryPublisher, Infra/ OutboxEventPublisher outboxPublisher, App/ SubmitPurchaseOrder. fs submitPurchaseOrder (pub). Connections: App/Ports.fs EventPublisher record to Infra/InMemoryEvent Publisher inMemoryPublisher (satisfied by), App/Ports.fs EventPublisher record to Infra/ OutboxEventPublisher outboxPublisher (satisfied by in prod), App/ SubmitPurchaseOrder. fs submitPurchaseOrder (pub) to App/Ports.fs EventPublisher record (calls).
     port["App/Ports.fs<br/>EventPublisher<br/>record"]:::orange
@@ -3571,7 +3571,7 @@ createGoodsReceiptNote po receivedQty =
 The ACL adapter lives in `receiving`'s infrastructure layer. It imports the `purchasing` application-layer query port and translates into `receiving`'s own domain types:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: purchasing Domain/PurchaseOrder, purchasing App/ FindPurchaseOrder, receiving Infra/ PurchasingAcl.fs, receiving Application/ POSummaryPort, receiving Domain/ PurchaseOrderSummary. Connections: purchasing App/ FindPurchaseOrder to receiving Infra/ PurchasingAcl.fs (queried by), purchasing Domain/PurchaseOrder to receiving Infra/ PurchasingAcl.fs (translated by), receiving Infra/ PurchasingAcl.fs to receiving Domain/ PurchaseOrderSummary (returns), receiving Infra/ PurchasingAcl.fs to receiving Application/ POSummaryPort (satisfies).
     purdom["purchasing<br/>Domain/PurchaseOrder"]:::blue

@@ -480,7 +480,7 @@ gRPC is a high-performance RPC framework using Protocol Buffers (protobuf) for s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 62: gRPC Concepts — Protobuf and Streams
     accDescr: Graph with 4 nodes and 0 connections. Nodes: Unary req -> resp, Server Stream req -> stream, Client Stream stream -> resp, Bidirectional stream stream.
     subgraph Patterns["gRPC Communication<br/>Patterns"]
@@ -880,7 +880,7 @@ A VPN (Virtual Private Network) creates an encrypted tunnel between endpoints, m
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 65: VPN — Tunnel and Encryption Overview
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Client 192.0.2.10, TUN Interface 10.8.x.2 (virtual), Encryption AES-256-GCM, UDP/443 Outer packet, VPN Server 203.0.113.1, Target Network 10.0.0.0/8. Connections: Client 192.0.2.10 to TUN Interface 10.8.x.2 (virtual) (traffic to 10.0.x.5), TUN Interface 10.8.x.2 (virtual) to Encryption AES-256-GCM (capture + encrypt), Encryption AES-256-GCM to UDP/443 Outer packet (encapsulate), UDP/443 Outer packet to VPN Server 203.0.113.1 (internet), VPN Server 203.0.113.1 to Target Network 10.0.0.0/8 (decrypt + forward).
     C["Client<br/>192.0.2.10"]
@@ -1357,7 +1357,7 @@ TCP BBR (Bottleneck Bandwidth and Round-trip time) replaces loss-based congestio
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 69: TCP BBR Congestion Control
     accDescr: Graph with 4 nodes and 4 connections. Nodes: STARTUP Exponential grow Detect BtlBw, DRAIN Drain startup queue RTT back to RTprop, PROBE_BW Steady state 8-cycle gain [1.25 0.75 1.0...], PROBE_RTT Every 10s cwnd=4 to measure RTT. Connections: STARTUP Exponential grow Detect BtlBw to DRAIN Drain startup queue RTT back to RTprop (BtlBw stable 3 RTTs), DRAIN Drain startup queue RTT back to RTprop to PROBE_BW Steady state 8-cycle gain [1.25 0.75 1.0...] (RTT = RTprop), PROBE_BW Steady state 8-cycle gain [1.25 0.75 1.0...] to PROBE_RTT Every 10s cwnd=4 to measure RTT (10 seconds elapsed), PROBE_RTT Every 10s cwnd=4 to measure RTT to PROBE_BW Steady state 8-cycle gain [1.25 0.75 1.0...] (200ms complete).
     STARTUP["STARTUP<br/>Exponential grow<br/>Detect BtlBw"]
@@ -1615,7 +1615,7 @@ Network observability combines metrics (counters/gauges), flow data (NetFlow/IPF
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 71: Network Observability — Metrics, Flow Data
     accDescr: Graph with 6 nodes and 8 connections. Nodes: Network Packets / Flows, Counters bytes_total, packets_tcp, Gauges active_connections, Histograms RTT p50/p95/p99, Flow Records src, dst, bytes, proto, Dashboard Alerts + Capacity Planning. Connections: Network Packets / Flows to Counters bytes_total, packets_tcp, Network Packets / Flows to Gauges active_connections, Network Packets / Flows to Histograms RTT p50/p95/p99, Network Packets / Flows to Flow Records src, dst, bytes, proto, Counters bytes_total, packets_tcp to Dashboard Alerts + Capacity Planning, Gauges active_connections to Dashboard Alerts + Capacity Planning, Histograms RTT p50/p95/p99 to Dashboard Alerts + Capacity Planning, Flow Records src, dst, bytes, proto to Dashboard Alerts + Capacity Planning.
     NET["Network<br/>Packets / Flows"]
@@ -1852,7 +1852,7 @@ Network performance metrics quantify path quality. Throughput measures data rate
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 73: Network Performance Testing — Throughput, Latency, Jitter
     accDescr: Graph with 7 nodes and 4 connections. Nodes: Throughput Mbps / Gbps How much data/sec?, Latency p50 / p95 / p99 How long per packet?, Jitter Std deviation of RTT How variable is delay?, VoIP/Video Jitter < 30ms RTT < 150ms, Web Browsing RTT < 200ms Throughput secondary, Database RTT < 1ms local < 5ms same DC, Bulk Transfer Throughput primary Latency secondary. Connections: Throughput Mbps / Gbps How much data/sec? to Bulk Transfer Throughput primary Latency secondary, Latency p50 / p95 / p99 How long per packet? to Database RTT < 1ms local < 5ms same DC, Latency p50 / p95 / p99 How long per packet? to Web Browsing RTT < 200ms Throughput secondary, Jitter Std deviation of RTT How variable is delay? to VoIP/Video Jitter < 30ms RTT < 150ms.
     THR["Throughput<br/>Mbps / Gbps<br/>How much data/sec?"]
@@ -2851,7 +2851,7 @@ Token bucket allows bursts within capacity; leaky bucket smooths bursty traffic 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 82: Rate Limiting Algorithms — Token Bucket and Leaky Bucket
     accDescr: Graph with 8 nodes and 6 connections. Nodes: Refill rate r tokens/sec, Bucket max capacity c, Consume 1 token -> ALLOW, No token -> DENY, Input bursty, Queue capacity c, Output constant rate r, Overflow -> DROP. Connections: Refill rate r tokens/sec to Bucket max capacity c, Bucket max capacity c to Consume 1 token -> ALLOW, Bucket max capacity c to No token -> DENY, Input bursty to Queue capacity c, Queue capacity c to Output constant rate r, Input bursty to Overflow -> DROP (full).
     subgraph TB["Token Bucket"]

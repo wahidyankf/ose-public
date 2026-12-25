@@ -475,7 +475,7 @@ export default function DashboardPage() {
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Streaming Benefits
     accDescr: Request leads to HTML Shell Immediate; HTML Shell Immediate leads to Fast Component Streams first; HTML Shell Immediate leads to Slow Component Streams later.
     A["Request"]:::blue

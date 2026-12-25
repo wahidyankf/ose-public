@@ -10,7 +10,7 @@ on archival. **One consumer inside `plans/` does exist** —
 reads this plan's syllabus corpus by relative link for the cross-plan prerequisite edges it must cite
 by id (see [§Corpus Custody](#corpus-custody) below); that is a `plans/`-internal read and does not
 trip the promotion trigger. See
-[Learning-Plan Syllabus Convention §Corpus Disposition](../../../repo-governance/conventions/structure/learning-plan-syllabus/corpus-disposition.md#corpus-disposition).
+[Learning-Plan Syllabus Convention §Corpus Disposition](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/corpus-disposition.md#corpus-disposition).
 
 ## Corpus Custody
 
@@ -206,7 +206,7 @@ flowchart LR
 
 **Accessibility note.** Domain is carried by node shape and by the two labelled subgraph containers,
 never by colour alone, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Why split at the Stage A/B boundary
 

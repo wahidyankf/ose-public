@@ -116,7 +116,7 @@ The hexagonal pattern enforces the boundary by making each context own its own `
 The diagram below shows the per-context layout that the `Contexts/` scaffolding targets.
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 6 nodes and 2 connections. Nodes: Domain/ (PO, VOs, Events), Application/ (ports, services), Infrastructure/ (adapters, DB), Domain/ (Supplier types), Application/ (PurchaseOrderIssued Port), Infrastructure/ (ACL adapter). Connections: Application/ (PurchaseOrderIssued Port) to Application/ (ports, services) (consumes port only), Infrastructure/ (ACL adapter) to Infrastructure/ (adapters, DB) (calls HTTP / DB).
     subgraph ctx["purchasing context"]
@@ -1425,7 +1425,7 @@ type SavePurchaseOrder = PurchaseOrder -> Either Text ()
 Each stack wraps its ports in a typed error union and makes the async or effectful nature explicit. The port declaration remains a plain type alias or protocol definition in every case — no HTTP framework or database driver types appear in the application-layer ports file:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Application layer PurchaseOrder Repository port, Infrastructure layer npgsqlPurchaseOrder Repository, Test infrastructure inMemoryPORepository. Connections: Application layer PurchaseOrder Repository port to Infrastructure layer npgsqlPurchaseOrder Repository (satisfied by), Application layer PurchaseOrder Repository port to Test infrastructure inMemoryPORepository (satisfied by in tests).
     app["Application layer<br/>PurchaseOrder<br/>Repository port"]:::orange

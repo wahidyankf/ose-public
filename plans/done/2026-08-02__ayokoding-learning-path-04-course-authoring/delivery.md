@@ -36,7 +36,7 @@ see [README §Successor plans](./README.md#successor-plans).
 > (draft PR opened, 3-cycle PR-Review, CI green, `[AI]` merge, `ayokoding-www` deployed); a gate in an
 > **intermediate** phase instead confirms the work is committed to its delivery unit's branch with
 > nothing pushed for review yet — see [Plans Organization Convention §PRs Open at Delivery
-> Boundaries](../../../repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-rules.md#prs-open-at-delivery-boundaries-not-every-phase-hard-rule).
+> Boundaries](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-rules.md#prs-open-at-delivery-boundaries-not-every-phase-hard-rule).
 > A phase is not complete until every gate check is green.
 >
 > **Executor environment note — RTK-wrapped commands emit an empty-output marker, not true
@@ -487,7 +487,7 @@ No phase may create an additional worktree or branch. The final phase is the onl
       Falsifiable both ways: pushing this branch makes the first return **1**; opening a PR for it
       makes the second return **1** — either fails the gate. The `evidence/` baseline and slug
       register written here ride the **Phase 1** PR
-      ([§Phase 0 Opens No PR](../../../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md#phase-0-opens-no-pr--the-earliest-pr-is-phase-1-hard-rule)).
+      ([§Phase 0 Opens No PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md#phase-0-opens-no-pr--the-earliest-pr-is-phase-1-hard-rule)).
       **Date**: 2026-07-26. **Status**: Done. Both commands returned **0** — branch not pushed, no
       PR open.
 
@@ -1137,7 +1137,7 @@ MERGED_COMMIT: 8bca5d45b5e27cb037319f88fbdb343183bfeb3d
 ## Phase 8: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason — acceptance: every

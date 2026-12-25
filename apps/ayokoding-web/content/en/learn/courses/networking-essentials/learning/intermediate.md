@@ -291,7 +291,7 @@ TCP delivers a raw byte stream with NO built-in message boundaries -- the protoc
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 33: Line Framing with Delimiters
     accDescr: Graph with 5 nodes and 4 connections. Nodes: send(full line), recv(4) chunk 1, recv(4) chunk 2..N, buffer accumulates until found, one complete line. Connections: send(full line) to recv(4) chunk 1, recv(4) chunk 1 to recv(4) chunk 2..N, recv(4) chunk 2..N to buffer accumulates until found, buffer accumulates until found to one complete line.
     A["send#40;full<br/>line#41;"]:::blue --> B["recv#40;4#41;<br/>chunk 1"]:::orange
@@ -393,7 +393,7 @@ For a FIXED-size payload (as opposed to a delimited line), the correct pattern i
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 34: Handle Partial recv -- Reassemble a Large Message
     accDescr: Graph with 5 nodes and 4 connections. Nodes: recv_ exact(5000) requested, recv() 1 1500 bytes, recv() 2 1500 bytes, recv() N remaining bytes, exactly 5000 bytes assembled. Connections: recv_ exact(5000) requested to recv() 1 1500 bytes, recv() 1 1500 bytes to recv() 2 1500 bytes, recv() 2 1500 bytes to recv() N remaining bytes, recv() N remaining bytes to exactly 5000 bytes assembled.
     A["recv_<br/>exact#40;5000#41;<br/>requested"]:::blue --> B["recv#40;#41; #35;1<br/>1500 bytes"]:::orange
@@ -1265,7 +1265,7 @@ An HTTP/1.1 response's ONE universal, fixed boundary is the blank line (`\r\n\r\
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 44: Split a Raw HTTP Response into Status Line, Headers, and Body
     accDescr: Graph with 5 nodes and 4 connections. Nodes: raw response bytes, partition on the blank-line boundary, head: status line + headers, body, split head on CRLF -> status line + N headers. Connections: raw response bytes to partition on the blank-line boundary, partition on the blank-line boundary to head: status line + headers, partition on the blank-line boundary to body, head: status line + headers to split head on CRLF -> status line + N headers.
     A["raw response bytes"]:::blue --> B["partition on the<br/>blank-line boundary"]:::orange
@@ -1701,7 +1701,7 @@ When a server doesn't know a response's total size in advance, it uses `Transfer
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 53: Chunked Transfer Encoding
     accDescr: Graph with 4 nodes and 3 connections. Nodes: server response body, total size known in advance?, Content-Length: N one fixed block, Transfer-Encoding: chunked size-prefixed chunks. Connections: server response body to total size known in advance?, total size known in advance? to Content-Length: N one fixed block (yes), total size known in advance? to Transfer-Encoding: chunked size-prefixed chunks (no).
     A["server response body"]:::blue --> B{"total size known<br/>in advance?"}
@@ -2159,7 +2159,7 @@ _ex-60 &middot; exercises co-03, co-10_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 60: Resolve a Hostname to an IP Address in Python
     accDescr: Graph with 5 nodes and 4 connections. Nodes: example.com, gethostbyname (), getaddrinfo(), 1 IPv4 address, N results: IPv4 + IPv6. Connections: example.com to gethostbyname (), example.com to getaddrinfo(), gethostbyname () to 1 IPv4 address, getaddrinfo() to N results: IPv4 + IPv6.
     A["example.com"]:::blue --> B["gethostbyname<br/>#40;#41;"]:::orange

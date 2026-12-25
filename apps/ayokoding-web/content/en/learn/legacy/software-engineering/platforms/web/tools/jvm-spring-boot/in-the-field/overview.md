@@ -26,7 +26,7 @@ Spring Boot is NOT a separate framework—it's Spring Framework plus:
 Every guide follows three-stage progression showing why Spring Boot adds value:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Spring Core First Principle
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Manual Spring XML or Java Config, Spring Boot Auto-configuration, Production Override Conventions. Connections: Manual Spring XML or Java Config to Spring Boot Auto-configuration (Boilerplate), Spring Boot Auto-configuration to Production Override Conventions (Customization).
     A[Manual Spring<br/>XML or Java Config] -->|Boilerplate| B[Spring Boot<br/>Auto-configuration]

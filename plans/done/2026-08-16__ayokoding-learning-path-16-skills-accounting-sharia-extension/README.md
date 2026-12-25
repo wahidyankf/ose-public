@@ -104,7 +104,7 @@ continuing the requirement plan 14 established and plan 15 continued. Full state
 ## Syllabus layer (own slice)
 
 This plan's five courses carry syllabi with an explicit concept/worked-example breakdown, per the
-[Learning-Plan `syllabus/` Folder Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md),
+[Learning-Plan `syllabus/` Folder Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md),
 authored inside this plan's own folder — never editing plan 14's, plan 15's, or plan 02's
 `syllabus/`. Two of this plan's five courses (`sharia-accounting-and-aaoifi-standards`,
 `sukuk-and-islamic-capital-markets-accounting`) use the Annotated-concept format. See

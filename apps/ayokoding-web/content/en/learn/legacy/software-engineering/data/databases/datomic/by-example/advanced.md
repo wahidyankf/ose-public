@@ -241,7 +241,7 @@ Combine multiple aggregates and grouping for analytical workloads.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 63: Analytical Queries with Aggregates
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Datoms (all persons), Group by tenant, Acme: count=15 avg=32.5, Globex: count=12 avg=29.3, Analytical result set. Connections: Datoms (all persons) to Group by tenant (:find ?tenant (count) (avg ?age)), Group by tenant to Acme: count=15 avg=32.5, Group by tenant to Globex: count=12 avg=29.3, Acme: count=15 avg=32.5 to Analytical result set, Globex: count=12 avg=29.3 to Analytical result set.
     A["Datoms<br/>(all persons)"] -->|":find ?tenant<br/>(count) (avg ?age)"| B["Group by tenant"]
@@ -789,7 +789,7 @@ Manage schema evolution across versions using additive schema changes and migrat
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 68: Schema Versioning and Migration
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Schema v1 :person/name, Schema v2 + :person/email, Schema v3 + :person/status, Old entities get :person/status, Instant availability to all peers. Connections: Schema v1 :person/name to Schema v2 + :person/email (Add attribute), Schema v2 + :person/email to Schema v3 + :person/status (Add attribute), Schema v3 + :person/status to Old entities get :person/status (Lazy migration), Schema v2 + :person/email to Instant availability to all peers (No downtime No ALTER TABLE).
     A["Schema v1<br/>:person/name"] -->|"Add attribute"| B["Schema v2<br/>+ :person/email"]
@@ -1155,7 +1155,7 @@ Create backups and restore to specific points in time.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 70: Backup and Point-in-Time Recovery
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Datomic DB (immutable log), Backup storage (S3 / local), Restored DB, Point-in-time DB value (no backup needed), Historical query result. Connections: Datomic DB (immutable log) to Backup storage (S3 / local) (backupDb), Backup storage (S3 / local) to Restored DB (restoreDb), Datomic DB (immutable log) to Point-in-time DB value (no backup needed) (as-of T1), Point-in-time DB value (no backup needed) to Historical query result (d/q).
     A["Datomic DB<br/>(immutable log)"] -->|"backupDb"| B["Backup storage<br/>(S3 / local)"]
@@ -1378,7 +1378,7 @@ Understand Datomic's MVCC model: reads never block writes, writes never block re
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 72: Multi-Version Concurrency Control
     accDescr: Graph with 7 nodes and 5 connections. Nodes: Writer Transact T1, Transactor (serializes writes), Reader 1 d/db at basis T0, Consistent Read no blocking, Reader 2 d/db at basis T0, New DB Value basis T1, Same results regardless of T1. Connections: Writer Transact T1 to Transactor (serializes writes), Reader 1 d/db at basis T0 to Consistent Read no blocking, Reader 2 d/db at basis T0 to Consistent Read no blocking, Transactor (serializes writes) to New DB Value basis T1, Consistent Read no blocking to Same results regardless of T1 (Still valid T0 snapshot).
     A["Writer<br/>Transact T1"] --> B["Transactor<br/>(serializes writes)"]
@@ -2011,7 +2011,7 @@ Use Datomic's immutable log as event store for event sourcing architecture.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 78: Building Event Sourcing Systems
     accDescr: Graph with 6 nodes and 6 connections. Nodes: Command (user action), Transaction (Datomic commit), Transaction Log (IS the event log), Event Replay projection rebuild, Incremental projection update, Read Model (derived view). Connections: Command (user action) to Transaction (Datomic commit), Transaction (Datomic commit) to Transaction Log (IS the event log), Transaction Log (IS the event log) to Event Replay projection rebuild (d/tx-range), Transaction Log (IS the event log) to Incremental projection update (d/since), Event Replay projection rebuild to Read Model (derived view), Incremental projection update to Read Model (derived view).
     A["Command<br/>(user action)"] --> B["Transaction<br/>(Datomic commit)"]

@@ -40,7 +40,7 @@ Exact source footprint:
 
 ## Documented lint exception
 
-The repository's existing [Lint Strictness policy](../../../../../repo-governance/development/quality/cross-language-lint-strictness/policy.md)
+The repository's existing [Lint Strictness policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/cross-language-lint-strictness/policy.md)
 permits a documented point waiver when applying a rule reduces clarity or reproducibility for
 no real safety gain. Its caller-decision route does not reserve approval to a human. Independent
 review accepted the exact two-comment candidate and the coordinator approved this specific

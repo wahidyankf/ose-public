@@ -22,13 +22,13 @@ shape" is live — every new topic is an opportunity to drift.
 
 - **Existing AyoKoding structural checkers** — the `by-example` and `in-the-field` checkers already
   validate per-track content shape; this extends that idea to the canonical topic tree.
-  [by-example-checker](../../../agents/tutorial-by-example-checker.md)
+  [by-example-checker](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/agents/tutorial-by-example-checker.md)
 - **Maker-Checker-Fixer pattern** — the repo's standard three-stage quality workflow a
   shape-enforcement checker plugs into.
-  [pattern](../../../repo-governance/development/pattern/maker-checker-fixer.md)
+  [pattern](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/maker-checker-fixer.md)
 - **Diátaxis framework convention** — establishes a documented content shape as the thing checkers
   enforce, exactly the "documented vs enforced" gap this idea closes.
-  [diataxis](../../../repo-governance/conventions/structure/diataxis-framework.md)
+  [diataxis](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md)
 - **markdownlint** — prior art for mechanically validating documentation structure against declared
   rules. [markdownlint](https://github.com/DavidAnson/markdownlint)
 

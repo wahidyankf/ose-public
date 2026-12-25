@@ -199,7 +199,7 @@ manifest plans) as well as by fill; this plan's node additionally carries a thic
 is carried by line style (solid = hard blocking edge; dotted = partial/staged or signal-only edge) and
 by edge labels. Fills use the verified accessible palette (`#0173B2` blue, `#DE8F05` orange, `#029E73`
 teal, `#CC78BC` purple) with black borders and WCAG-AA-contrasting text, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Delivery flow
 

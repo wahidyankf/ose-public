@@ -25,7 +25,7 @@ per iteration. `running_total` has a seeded sign-flip bug that only fires when a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 1: First Breakpoint with breakpoint
     accDescr: Graph with 3 nodes and 3 connections. Nodes: for n in values:, breakpoint() pauses HERE, p n, total inspect, then c. Connections: for n in values: to breakpoint() pauses HERE, breakpoint() pauses HERE to p n, total inspect, then c, p n, total inspect, then c to for n in values: (loop continues).
     A["for n in values:"]:::blue --> B["breakpoint()<br/>pauses HERE"]:::orange
@@ -332,7 +332,7 @@ moves back. Printing the same name (`amount`) at two different frames shows two 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 5: Navigating Frames with up/down
     accDescr: Graph with 3 nodes and 3 connections. Nodes: to_cents() amount = 19.99 (float), parse_amount() amount = 19.99 (float), handle_request() amount = 19.99 (str). Connections: to_cents() amount = 19.99 (float) to parse_amount() amount = 19.99 (float) (u), parse_amount() amount = 19.99 (float) to to_cents() amount = 19.99 (float) (d), parse_amount() amount = 19.99 (float) to handle_request() amount = 19.99 (str) (u (not visited)).
     A["to_cents()<br/>amount = 19.99<br/>(float)"]:::teal -->|"u"| B["parse_amount()<br/>amount = 19.99<br/>(float)"]:::orange
@@ -484,7 +484,7 @@ continuing, confirms or refutes a hypothesis in the exact same debugging session
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 7: Mutating a Variable to Confirm a Hypothesis
     accDescr: Graph with 5 nodes and 4 connections. Nodes: break zone_key = intl, p zone_key confirms wrong value, zone_key = international WRITE, live, c resumes with the fix, 24.0 hypothesis CONFIRMED. Connections: break zone_key = intl to p zone_key confirms wrong value, p zone_key confirms wrong value to zone_key = international WRITE, live, zone_key = international WRITE, live to c resumes with the fix, c resumes with the fix to 24.0 hypothesis CONFIRMED.
     A["break<br/>zone_key = 'intl'"]:::blue --> B["p zone_key<br/>confirms wrong value"]:::orange
@@ -557,7 +557,7 @@ times but only ONE iteration is interesting.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 8: Conditional Breakpoint in a Loop
     accDescr: Graph with 3 nodes and 4 connections. Nodes: for i in range(100):, i == 50?, breakpoint fires p i, total. Connections: for i in range(100): to i == 50?, i == 50? to for i in range(100): (no (x99)), i == 50? to breakpoint fires p i, total (yes (x1)), breakpoint fires p i, total to for i in range(100):.
     A["for i in range(100):"]:::blue --> B{"i == 50?"}:::orange
@@ -995,7 +995,7 @@ post-mortem debugging, right at the raising frame -- no `breakpoint()` call need
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 15: First Post-Mortem with python -m pdb
     accDescr: Graph with 5 nodes and 4 connections. Nodes: python -m pdb parse_config.py, c runs to completion or crash, KeyError: port UNCAUGHT, post-mortem opens AT the raising frame, p config locals still intact. Connections: python -m pdb parse_config.py to c runs to completion or crash, c runs to completion or crash to KeyError: port UNCAUGHT, KeyError: port UNCAUGHT to post-mortem opens AT the raising frame, post-mortem opens AT the raising frame to p config locals still intact.
     A["python -m pdb<br/>parse_config.py"]:::blue --> B["c<br/>runs to completion<br/>or crash"]:::orange
@@ -1500,7 +1500,7 @@ the exact commit that introduced a regression in `O(log2 n)` steps instead of ch
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 22: git bisect by Hand
     accDescr: Graph with 5 nodes and 4 connections. Nodes: commit 1 good, commit 2 good, commit 3 good, commit 4 BAD (regression), commit 5 bad (HEAD). Connections: commit 1 good to commit 2 good, commit 2 good to commit 3 good, commit 3 good to commit 4 BAD (regression), commit 4 BAD (regression) to commit 5 bad (HEAD).
     A["commit 1<br/>good"]:::teal --> B["commit 2<br/>good"]:::teal
@@ -1651,7 +1651,7 @@ large failing string down toward its essential trigger in a handful of steps.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 24: Minimizing a Failing Input by Hand
     accDescr: Graph with 6 nodes and 5 connections. Nodes: 77 chars still_fails() == True, drop a left chunk still_fails() == True, ... 4 more left drops all still True, drop a right chunk still_fails() == True, ... 4 more right drops all still True, BADSEQ 6 chars, still True. Connections: 77 chars still_fails() == True to drop a left chunk still_fails() == True, drop a left chunk still_fails() == True to ... 4 more left drops all still True, ... 4 more left drops all still True to drop a right chunk still_fails() == True, drop a right chunk still_fails() == True to ... 4 more right drops all still True, ... 4 more right drops all still True to BADSEQ 6 chars, still True.
     A["77 chars<br/>still_fails() ==<br/>True"]:::blue --> B["drop a left chunk<br/>still_fails() ==<br/>True"]:::orange

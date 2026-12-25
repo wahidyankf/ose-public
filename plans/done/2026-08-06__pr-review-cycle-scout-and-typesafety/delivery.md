@@ -31,9 +31,9 @@ executing agent/session to first change into that repo's own root (`cd
 ~/ose-projects/<repo>`) before the worktree-provisioning step applies there — the automatic
 single-repo gate does not itself jump repos. Each track's own Phase 0 states this explicitly.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
 [Plans Organization Convention §Worktree
-Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -48,7 +48,7 @@ not open a second PR.
 `ose-public`'s `plans/` — `ose-primer`, the private sibling, and `beaver-nest` have no `plans/` entry for
 this work, so their PRs carry no plan-folder content and have no archival step at all. This is the
 ordinary cross-repo carve-out from the
-[Archival-in-PR HARD RULE](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode),
+[Archival-in-PR HARD RULE](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode),
 not a special case invented for this plan — `ose-public`'s own Phase 5 (Track A) is the only one that
 performs the `git mv` into `plans/done/`.
 
@@ -64,14 +64,14 @@ No repo's track depends on any other repo's track — a stalled `ose-primer` tra
 the private sibling from proceeding, and none of the four blocks Phase 0 baseline work in another.
 
 **Not a byte-identity-boundary sibling-PR scenario**: unlike the byte-identity-boundary sibling-PR
-scenario [`pr-review-quality-gate.md`'s own Notes section](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#notes)
+scenario [`pr-review-quality-gate.md`'s own Notes section](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#notes)
 already warns about (where one repo's fixer commits make a concurrently-running sibling PR stale),
 these four tracks' diffs are independently scoped and never required to converge to byte-identical
 content, so no track's fixer commits can make another track's PR stale — concurrent execution here
 does not recreate that wasteful pattern.
 
 **Chosen N = 4** (one background agent/session per repo track), raised above the
-[Agent Workflow Orchestration Convention](../../../repo-governance/development/agents/agent-workflow-orchestration.md)'s
+[Agent Workflow Orchestration Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/agent-workflow-orchestration.md)'s
 default N=3 — justified per-plan by capacity: all four tracks are docs-only edits (no
 `apps/`/`libs/` source), low blast radius, and the fan-out width is capped naturally by the repo
 count itself (4), not chosen arbitrarily above it. If executing with fewer available agents, run the
@@ -342,7 +342,7 @@ Every value below is mechanically re-verified live at that repo's own Phase 0 �
   "eleventh" .claude/agents/pr-review-synthesis-maker.md` returns `>= 1`; `grep -c
   "pr-review-scout-maker" .claude/agents/pr-review-synthesis-maker.md` returns `>= 1`
 - [ ] [AI] Run `repo-rules-checker`'s discipline-conformance audit (per
-      [pr-review-disciplines.md's Enforcement section](../../../repo-governance/development/quality/pr-review-disciplines.md#enforcement))
+      [pr-review-disciplines.md's Enforcement section](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#enforcement))
       against both new agent files, confirming each carries a `SUPPRESS`-equivalent scope guard and a
       routing table entry consistent with the convention doc's updated table — acceptance: 0 findings
 - [ ] [AI] Verify Agent Naming Convention compliance for both new filenames:
@@ -481,7 +481,7 @@ which is deprecated, schedule-only, and must not be monitored or gated on, in an
       above landed as a commit on that PR branch, confirmed by the step above); the other three repos'
       Done-Definition check has no archival clause to satisfy
 - [ ] [AI] Verify the five hardened merge preconditions (a)-(e) per
-      [PR Merge Protocol](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#hardened-merge-preconditions)
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#hardened-merge-preconditions)
       — 3 cycles with no escalation, 0 CRITICAL + 0 HIGH outstanding, branch up-to-date with `{REPO}`'s
       own `origin/main`, all gates green, no UI/API surface changed (docs+agent-prompt-only PR —
       record this exemption explicitly per the surface-conditional rule) — acceptance: all five hold
@@ -494,7 +494,7 @@ which is deprecated, schedule-only, and must not be monitored or gated on, in an
 
 - [ ] [AI] `{REPO}`'s PR merged; local `main` fast-forwarded (or `reset --soft`-recovered) to match
       `{REPO}`'s `origin/main` per [the FF-local-main-after-side-worktree-push
-      practice](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup.md);
+      practice](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup.md);
       worktree removed — acceptance: `git -C {REPO_ROOT} rev-parse HEAD` equals
       `git -C {REPO_ROOT} rev-parse origin/main`. **For `ose-public` only**, additionally:
       `test -d plans/done/*pr-review-cycle-scout-and-typesafety` returns true (archival landed inside
@@ -516,7 +516,7 @@ before. Executes on `ose-public`'s local `main` (the plan folder's only home).
       (`plans/done/YYYY-MM-DD__pr-review-cycle-scout-and-typesafety/`, on `ose-public`'s local `main`,
       per plan-docs-on-main practice — the folder already moved during `ose-public`'s Phase 5 in-PR
       archival) with the mandatory H1 as its first content line, per the
-      [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+      [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 - [ ] [AI] Log every learning surfaced during all four tracks' Phases 0-5 as it is discovered (running
       log, not reconstructed after the fact) — candidates to watch for specifically: any surprise in
       how a repo's dogfooded review cycle behaved with the new scout stage (e.g. scout
@@ -577,6 +577,6 @@ Phase 6, not a second archival, and not a repeat of any repo's own delivery.
 ## Related Documentation
 
 - [README.md](./README.md), [brd.md](./brd.md), [prd.md](./prd.md), [tech-docs.md](./tech-docs.md)
-- [Plans Organization Convention](../../../repo-governance/conventions/structure/plans.md)
-- [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+- [Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md)
+- [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
 - [Related Repositories reference](../../../docs/reference/related-repositories.md)

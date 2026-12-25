@@ -78,5 +78,5 @@ ceremony.
 
 ## References
 
-- [Accessibility First principle](../../../repo-governance/principles/content/accessibility-first.md)
-- [Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
+- [Accessibility First principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/accessibility-first.md)
+- [Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)

@@ -1154,7 +1154,7 @@ graph TD
 Database migrations in a multi-service deployment require careful ordering to prevent downtime.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 83: Deployment Diagram — Database Migration Strategy
     accDescr: Graph with 6 nodes and 2 connections. Nodes: ALTER TABLE purchase_orders ADD COLUMN new_field TEXT DEFAULT NULL Old code: ignores new column New code: writes new column, Deploy purchasing-api v1.5.0 Reads and writes new_field Old code runs during rollout, ALTER TABLE purchase_orders ALTER new_field NOT NULL After 100 pods on v1.5.0, Step1, Step2, Step3. Connections: Step1 to Step2 (Migration runs first), Step2 to Step3 (All pods updated).
     subgraph Step1["Step 1:<br/>Backward-Compatible<br/>Migration"]

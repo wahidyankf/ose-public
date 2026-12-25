@@ -81,5 +81,5 @@ Stated as exclusions so a reader does not infer them from the presence of a back
 
 - [`prd.md`](./prd.md) — the product scope and acceptance criteria these goals resolve to
 - [`tech-docs.md`](./tech-docs.md) — the design decisions and their rejected alternatives
-- [Resource-Aware Development](../../../repo-governance/development/practice/resource-aware-development.md)
+- [Resource-Aware Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development.md)
   — the compute-coordination contract every command in this plan runs under

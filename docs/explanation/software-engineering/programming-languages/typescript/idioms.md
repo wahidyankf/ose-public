@@ -16,7 +16,7 @@ related:
   - ./type-safety.md
   - ./interfaces-and-types.md
   - ./anti-patterns.md
-  - ../../../../../repo-governance/development/pattern/functional-programming.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md
 principles:
   - explicit-over-implicit
   - immutability
@@ -139,7 +139,7 @@ Idiomatic TypeScript code:
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Common TypeScript Patterns Catalog
     accDescr: TypeScript Idioms leads to Type Patterns; TypeScript Idioms leads to Narrowing Patterns; TypeScript Idioms leads to Functional Patterns; TypeScript Idioms leads to Structural Patterns; Type Patterns leads to Branded Types; and 11 more links.
     Patterns["TypeScript Idioms"]:::blue
@@ -405,7 +405,7 @@ TypeScript provides built-in utility types for common transformations.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Utility Type Selection Guide
     accDescr: Transform Type? leads to What Change?; What Change? leads to ✅ Partial<T> all props optional via Make optional; What Change? leads to ✅ Required<T> remove optional via Make required; and 10 more links.
     A["Transform<br/>Type?"]:::blue --> B{"What<br/>Change?"}:::orange
@@ -437,7 +437,7 @@ Where those common uses show up:
 
 ```mermaid
 %% Color Palette: Teal #029E73
-graph LR
+graph TD
     accTitle: Utility Type Selection Guide 2
     accDescr: Common Uses leads to • API updates Partial; Common Uses leads to • Immutability Readonly; Common Uses leads to • Subset types Pick/Omit; Common Uses leads to • Union filtering Extract.
     I["Common Uses"]:::teal --> I1["• API updates<br/>(Partial)"]
@@ -857,7 +857,7 @@ Mapped types transform all properties of an object type.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Mapped Type Selection Guide
     accDescr: Need to Transform Object Type? leads to What Transformation?; What Transformation? leads to Add or Remove Modifiers? via Property Modifiers; What Transformation? leads to Rename or Filter Keys? via Key Changes; and 6 more links.
     A["Need to Transform<br/>Object Type?"]:::blue --> B{"What<br/>Transformation?"}:::orange
@@ -886,7 +886,7 @@ Every branch above converges on the same guarantees:
 
 ```mermaid
 %% Color Palette: Teal #029E73
-graph LR
+graph TD
     accTitle: Mapped Type Selection Guide 2
     accDescr: Transformed Type leads to All properties affected; Transformed Type leads to Type-safe transformation; Transformed Type leads to Compiler enforced.
     K["Transformed Type"]:::teal --> K1["All properties<br/>affected"]
@@ -1515,8 +1515,8 @@ function handlePayment(payment: Payment): void {
 
 ### Development Practices
 
-- **[Functional Programming](../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Clear configuration
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Clear configuration
 
 ---
 

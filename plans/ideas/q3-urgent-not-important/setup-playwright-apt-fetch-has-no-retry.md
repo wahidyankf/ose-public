@@ -42,7 +42,7 @@ blocker: two occurrences on one branch is the whole recorded evidence.
   no retry, measured at seven flakes in one phase. Kept separate deliberately (each has its own
   distinct promotion gate), but whichever lands first should set the retry/backoff shape the other
   reuses.
-- [`ci-blocker-resolution`](../../../repo-governance/development/quality/ci-blocker-resolution.md) —
+- [`ci-blocker-resolution`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md) —
   the standing rule that CI failures are investigated at the root cause, never bypassed; a re-run
   habit is the symptom this brief proposes to remove.
 - **The existing MSRV pre-install step in `setup-rust`** — the in-repo precedent for hardening a

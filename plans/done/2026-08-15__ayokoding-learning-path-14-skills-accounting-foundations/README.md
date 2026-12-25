@@ -122,7 +122,7 @@ pre-Dangerous-1. The full statement, with its consequences for personas and acce
 ## Syllabus layer (new requirement, own slice)
 
 Every one of this plan's eleven courses carries a syllabus with an explicit concept/worked-example
-breakdown, per the [Learning-Plan `syllabus/` Folder Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md).
+breakdown, per the [Learning-Plan `syllabus/` Folder Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md).
 This plan authors its own corpus inside its own folder — `syllabus/courses/<course-id>.md` per
 course (11 files plus a folder `README.md`), `syllabus/paths/` for its own slice of the two path
 mirrors — per A3's ownership split, rather than editing plan 02's custody-frozen corpus or any
@@ -178,7 +178,7 @@ flowchart TD
 **Accessibility note.** Role is carried by node **shape** (rectangle = upstream, hexagon = this
 plan, stadium = downstream) and by every edge's explicit label, never by colour alone. Fills use
 the repo's verified colour-blind-friendly palette with black borders and WCAG-AA-contrasting text,
-per the [Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+per the [Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 **This plan has NO edge to any course-authoring or careers-manifest plan** — confirmed, matching
 the retired plan's own "no edge" findings for `ayokoding-learning-path-04-course-authoring` and

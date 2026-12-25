@@ -61,7 +61,7 @@ byte-identity parity boundary and therefore has to change in both repositories i
 
 Because this supersedes an existing rule rather than adding documentation, it runs as two
 independent
-[rules-propagation](../../../repo-governance/workflows/rules/rules-propagation.md) runs — one per
+[rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md) runs — one per
 repository — whose ten steps appear as explicit `RP-` checkboxes in `delivery.md`. That workflow is
 what forces every propagated rule to carry an enforcement disposition instead of silence, and what
 records the sibling obligation between the two repositories.

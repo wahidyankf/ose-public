@@ -8,7 +8,7 @@ weight: 10
 Examples 1–24 establish the C++ toolchain and the highest-value delta over C: names, references, classes, construction, RAII, and the everyday STL containers. Every artifact is standalone, source-matched, and uses the C++17 standard library only.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: object enters scope, RAII owner, destructor releases resource. Connections: object enters scope to RAII owner, RAII owner to destructor releases resource.
   O["object enters scope"] --> R["RAII owner"] --> D["destructor releases<br/>resource"]

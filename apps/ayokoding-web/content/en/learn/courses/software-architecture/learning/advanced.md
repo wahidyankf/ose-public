@@ -63,7 +63,7 @@ Name the stable concept or integration contract that both sides are trying to ow
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Worked Example 42: Plan a strangler migration
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Caller, Facade, Legacy path, New path. Connections: Caller to Facade, Facade to Legacy path, Facade to New path.
     A["Caller"]:::blue --> B["Facade"]:::orange

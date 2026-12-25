@@ -589,7 +589,7 @@ HTTP/2 multiplexes multiple requests over a single TCP connection using binary f
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 35: HTTP/2 Concepts — Multiplexing and Frames
     accDescr: Graph with 10 nodes and 6 connections. Nodes: Connection 1: GET /page, Response 1, Connection 2: GET /css, Response 2, Connection 3: GET /js, Response 3, One TCP Connection, Response 1, Response 2, Response 3. Connections: Connection 1: GET /page to Response 1, Connection 2: GET /css to Response 2, Connection 3: GET /js to Response 3, One TCP Connection to Response 1 (Stream 1: GET /page), One TCP Connection to Response 2 (Stream 3: GET /css), One TCP Connection to Response 3 (Stream 5: GET /js).
     subgraph HTTP1["HTTP/1.1 — Multiple<br/>connections"]
@@ -1361,7 +1361,7 @@ NAT allows multiple devices on a private network to share one public IP address.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 42: NAT — Network Address Translation
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Host A 192.168.x.10, Host B 192.168.x.20, NAT Router Private: 192.168.x.1 Public: 203.0.113.5, Server 93.184.216.34. Connections: Host A 192.168.x.10 to NAT Router Private: 192.168.x.1 Public: 203.0.113.5 (src=192.168.x. 10:54321), Host B 192.168.x.20 to NAT Router Private: 192.168.x.1 Public: 203.0.113.5 (src=192.168.x. 20:54322), NAT Router Private: 192.168.x.1 Public: 203.0.113.5 to Server 93.184.216.34 (src=203.0.113. 5:10001), NAT Router Private: 192.168.x.1 Public: 203.0.113.5 to Server 93.184.216.34 (src=203.0.113. 5:10002).
     subgraph Private["Private Network<br/>192.168.x.0/24"]

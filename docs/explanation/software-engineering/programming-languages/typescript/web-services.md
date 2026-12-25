@@ -1334,7 +1334,7 @@ flowchart TD
 ## NestJS Module Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: NestJS Module Architecture
     accDescr: App Module leads to Zakat Module; App Module leads to Donation Module; App Module leads to Auth Module; App Module leads to Database Module; Zakat Module leads to Zakat Controller; and 12 more links.
     A[App Module] --> B[Zakat Module]

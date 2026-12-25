@@ -11,7 +11,7 @@ and retention—not any transport. Protocols are inbound adapters; PostgreSQL an
 adapters.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: FERRET backend ports
   accDescr: REST and a fake adapter call application ports. Deferred GraphQL and MCP adapters will use the same ports. Application code depends on domain and outbound ports.
   R["REST adapter"] --> A["Use cases"]

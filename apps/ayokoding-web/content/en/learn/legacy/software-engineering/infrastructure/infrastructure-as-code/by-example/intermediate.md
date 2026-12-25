@@ -118,7 +118,7 @@ Module outputs expose resource attributes to the calling configuration, enabling
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 30: Module Output Values and Cross-Module Reference
   accDescr: Graph with 3 nodes and 2 connections. Nodes: module.network, Root config, module.compute. Connections: module.network to Root config (output: vpc_id), Root config to module.compute (module.network.vpc_ id).
   A["module.network"] -->|"output: vpc_id"| B["Root config"]
@@ -387,7 +387,7 @@ Data sources query existing infrastructure or external systems without creating 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 35: Data Sources for Cross-Stack References
   accDescr: Graph with 3 nodes and 2 connections. Nodes: networking stack Owns VPC, data.aws_vpc.shared, compute stack Reads VPC ID. Connections: networking stack Owns VPC to data.aws_vpc.shared (AWS API), data.aws_vpc.shared to compute stack Reads VPC ID (data.aws_vpc. shared.id).
   A["networking stack<br/>Owns VPC"] -->|"AWS API"| B["data.aws_vpc.shared"]
@@ -855,7 +855,7 @@ resource "null_resource" "deploy_app" {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 44: terraformremotestate Data Source
   accDescr: Graph with 3 nodes and 2 connections. Nodes: networking stack Outputs: vpc_id, subnet_ids, terraform_remote_ state.networking, compute stack Uses VPC ID. Connections: networking stack Outputs: vpc_id, subnet_ids to terraform_remote_ state.networking (S3 state file), terraform_remote_ state.networking to compute stack Uses VPC ID (outputs.vpc_id).
   A["networking stack<br/>Outputs: vpc_id,<br/>subnet_ids"] -->|"S3 state file"| B["terraform_remote_<br/>state.networking"]
@@ -1834,7 +1834,7 @@ The `moved` block tells Terraform that a resource has been renamed or moved to a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 57: moved Block for State Refactoring Without Destroy
   accDescr: Graph with 2 nodes and 1 connections. Nodes: Old state address aws_instance.web_ server, New state address module.compute.aws_ instance.app. Connections: Old state address aws_instance.web_ server to New state address module.compute.aws_ instance.app (moved block).
   A["Old state address<br/>aws_instance.web_<br/>server"] -->|"moved block"| B["New state address<br/>module.compute.aws_<br/>instance.app"]

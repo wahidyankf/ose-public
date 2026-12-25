@@ -376,7 +376,7 @@ that redirects requests to new modules as they are built. The router is a pure f
 path and payload to a response, making the routing table explicit, testable, and inspectable.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 59: Strangler Fig Pattern
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Client, Strangler Router (pure function), New Modules, Legacy Monolith. Connections: Client to Strangler Router (pure function), Strangler Router (pure function) to New Modules (migrated routes), Strangler Router (pure function) to Legacy Monolith (legacy routes).
     Client["Client"] --> Proxy["Strangler Router<br/>(pure function)"]
@@ -981,7 +981,7 @@ strings to lists of handler functions registered at startup.
 **Happy path**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 61: Saga Choreography
     accDescr: Graph with 4 nodes and 3 connections. Nodes: OrderPlaced event, Inventory reserves stock, StockReserved event, Payment charges card. Connections: OrderPlaced event to Inventory reserves stock, Inventory reserves stock to StockReserved event, StockReserved event to Payment charges card.
     A["OrderPlaced<br/>event"] --> B["Inventory<br/>reserves stock"]
@@ -1000,7 +1000,7 @@ graph LR
 **Compensation path** (continues from `Payment`):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 61: Saga Choreography
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Payment charges card, PaymentFailed event, Inventory releases stock. Connections: Payment charges card to PaymentFailed event, PaymentFailed event to Inventory releases stock.
     D["Payment<br/>charges card"] --> E["PaymentFailed<br/>event"]
@@ -3141,7 +3141,7 @@ concerns before and after delegation. F# expresses this as a function wrapper; C
 Ring-style middleware; TypeScript as a higher-order function wrapping an async handler.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 68: Sidecar Pattern
     accDescr: Graph with 3 nodes and 1 connections. Nodes: App Handler (business logic), Sidecar Wrapper (logging, TLS, metrics), Collector (Prometheus / Loki). Connections: Sidecar Wrapper (logging, TLS, metrics) to Collector (Prometheus / Loki).
     subgraph Pod["Pod / VM"]
@@ -6229,7 +6229,7 @@ state. In Clojure, toggles are plain maps in an atom-backed store; evaluation is
 receiving the dereferenced store.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 78: Feature Toggle Architecture
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Deployed Code (all features), Toggle Store (immutable Map), User Segment A (flag=ON), User Segment B (flag=OFF), New Feature Path, Old Feature Path. Connections: Deployed Code (all features) to Toggle Store (immutable Map), Toggle Store (immutable Map) to User Segment A (flag=ON) (segment A), Toggle Store (immutable Map) to User Segment B (flag=OFF) (segment B), User Segment A (flag=ON) to New Feature Path, User Segment B (flag=OFF) to Old Feature Path.
     Code["Deployed Code<br/>(all features)"]
@@ -7208,7 +7208,7 @@ separate type built by projecting events. F# represents commands as discriminate
 a discriminated union with `Result` wrappers — the CQRS boundary is the same regardless of syntax.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 81: CQRS
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Client, Command Side (write model), Query Side (read model), Event List (source of truth), Read Store (denormalised). Connections: Client to Command Side (write model) (commands), Client to Query Side (read model) (queries), Command Side (write model) to Event List (source of truth), Event List (source of truth) to Read Store (denormalised) (project events), Query Side (read model) to Read Store (denormalised).
     C["Client"]
@@ -7576,7 +7576,7 @@ containing both stores makes atomicity structural — there is no intermediate s
 business record exists without its corresponding outbox entry.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 82: Outbox Pattern for Reliable Event Publishing
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Application, State Tuple (record + outbox), Outbox Relay (poller), Message Broker (Kafka / RabbitMQ), Downstream Services. Connections: Application to State Tuple (record + outbox) (single pure fn), Outbox Relay (poller) to State Tuple (record + outbox) (reads unpublished), Outbox Relay (poller) to Message Broker (Kafka / RabbitMQ) (publishes), Message Broker (Kafka / RabbitMQ) to Downstream Services.
     App["Application"] -->|"single pure fn"| DB["State Tuple<br/>(record + outbox)"]
@@ -8689,7 +8689,7 @@ boundary: a non-blocking offer that returns false (or a typed rejection signal) 
 exhausted gives producers an explicit feedback mechanism without throwing exceptions.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 85: Reactive Architecture with Backpressure
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Producer (fast: 1000 items/s), Backpressure Signal (inbox full — drop), Bounded Inbox (MailboxProcessor), Consumer (slow: 100 items/s). Connections: Producer (fast: 1000 items/s) to Bounded Inbox (MailboxProcessor) (Post), Bounded Inbox (MailboxProcessor) to Consumer (slow: 100 items/s) (Receive), Bounded Inbox (MailboxProcessor) to Backpressure Signal (inbox full — drop) (full — TryPost false), Backpressure Signal (inbox full — drop) to Producer (fast: 1000 items/s) (feedback).
     P["Producer<br/>(fast: 1000 items/s)"]
@@ -9054,7 +9054,7 @@ ROP composes effectful steps that may fail into a single pipeline. Each step tak
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
   accTitle: Example 86: Railway-Oriented Programming
   accDescr: Graph with 6 nodes and 7 connections. Nodes: Input, validate, normalize, Error track, persist, Success. Connections: Input to validate, validate to normalize (Ok), validate to Error track (Error), normalize to persist (Ok), normalize to Error track (Error), persist to Success (Ok), persist to Error track (Error).
   A[Input] --> B[validate]

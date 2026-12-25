@@ -346,7 +346,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 ## Architecture Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Architecture Diagram
     accDescr: Graph with 9 nodes and 7 connections. Nodes: java -jar app.jar, Spring Boot, Embedded Tomcat, Servlet Container, DispatcherServlet, HTTP Requests, Traditional WAR, External Tomcat, Multiple WARs. Connections: java -jar app.jar to Spring Boot (starts), Spring Boot to Embedded Tomcat (initializes), Embedded Tomcat to Servlet Container (creates), Servlet Container to DispatcherServlet (registers), DispatcherServlet to HTTP Requests (handles), Traditional WAR to External Tomcat (requires), External Tomcat to Multiple WARs (deploys).
     A["java -jar app.jar"] -->|"starts"| B["Spring Boot"]

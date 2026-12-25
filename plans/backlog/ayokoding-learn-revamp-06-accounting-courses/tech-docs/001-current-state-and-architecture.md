@@ -67,7 +67,7 @@ screen-reader-only text (`sr-only`), so it is heard, not seen. The skills hub pa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Accounting content and path data flow
   accDescr: Course Markdown and frontmatter are read by the content repository into course metadata. Path manifests are parsed by the course-paths schema. Both feed the course library and the tRPC route data, which the path pages, rail, and roadmap render. Course code units are run by the author, not by a tool.
   C["content/en/learn/<br/>courses/&lt;slug&gt;/<br/>Markdown +<br/>frontmatter"] --> R["content repository<br/>ContentMeta"]

@@ -17,7 +17,7 @@ _ex-29 &middot; exercises co-07_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 29: A Read-Only Property
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: r.area looks like an attribute read, @property area(self) method runs on every access. Connections: r.area looks like an attribute read to @property area(self) method runs on every access (no () needed).
     R["r.area<br/>looks like an<br/>attribute read"]:::blue
@@ -603,7 +603,7 @@ _ex-36 &middot; exercises co-06_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 36: A Frozen Dataclass Rejects Field Assignment
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: p = Point( 1, 2) @dataclass( frozen=True), p.x = 99, raises FrozenInstanceError. Connections: p = Point( 1, 2) @dataclass( frozen=True) to p.x = 99, p.x = 99 to raises FrozenInstanceError.
     P["p #61; Point#40;<br/>1, 2#41;<br/>#64;dataclass#40;<br/>frozen#61;True#41;"]:::blue
@@ -1086,7 +1086,7 @@ When a subclass needs its own `__init__`, `super().__init__(...)` explicitly run
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 42: Chaining Construction with super.init
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Cat(Rex, indoor=True), super().__ init__(name) runs Animals constructor first, Cats own __init__ body sets self.indoor. Connections: Cat(Rex, indoor=True) to super().__ init__(name) runs Animals constructor first, super().__ init__(name) runs Animals constructor first to Cats own __init__ body sets self.indoor.
     A["Cat#40;#34;Rex#34;,<br/>indoor#61;True#41;"]:::blue
@@ -1310,7 +1310,7 @@ A single `list[Animal]` can hold instances of several different subclasses, and 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 45: Polymorphic Dispatch Over a Mixed List
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: animals: list[Animal] [Cat(), Dog(), Animal()], a.speak() for a in animals ONE call-site, Cat.speak() returns Meow, Dog.speak() returns Woof. Connections: animals: list[Animal] [Cat(), Dog(), Animal()] to a.speak() for a in animals ONE call-site, a.speak() for a in animals ONE call-site to Cat.speak() returns Meow, a.speak() for a in animals ONE call-site to Dog.speak() returns Woof.
     L["animals:<br/>list#91;Animal#93;<br/>#91;Cat#40;#41;,<br/>Dog#40;#41;,<br/>Animal#40;#41;#93;"]:::blue
@@ -1480,7 +1480,7 @@ _ex-47 &middot; exercises co-15_
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Blue #0173B2
-flowchart LR
+flowchart TD
     accTitle: Example 47: A classmethod Alternative Constructor
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: 2026-07-14 a string, not a Date, Date.from_ iso(s) @classmethod, cls = Date, Date(2026, 7, 14) built via cls(...). Connections: 2026-07-14 a string, not a Date to Date.from_ iso(s) @classmethod, cls = Date, Date.from_ iso(s) @classmethod, cls = Date to Date(2026, 7, 14) built via cls(...).
     S["#34;2026-07-14#34;<br/>a string, not a Date"]:::orange

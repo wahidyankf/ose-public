@@ -18,7 +18,7 @@
 
 ## Sources and Reproducibility
 
-- [Dependency Bump Stability & Safety Policy](../../../../repo-governance/development/workflow/dependency-bump-policy.md)
+- [Dependency Bump Stability & Safety Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 - [NVD CVE-2026-39365](https://nvd.nist.gov/vuln/detail/CVE-2026-39365)
 - [GitHub Advisory Database](https://github.com/advisories)
 - [Snyk Vite package record](https://security.snyk.io/package/npm/vite)

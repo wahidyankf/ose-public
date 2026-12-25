@@ -11,7 +11,7 @@ raw records are retained here rather than discarded. The feature (per-crate `tar
 worktree-aware cache GC folded into `rhino-cli doctor`, local-dev-only + CI-guarded) shipped
 byte-identically across all three repos via PR #77 (ose-public), #12 (ose-primer), #14 (ose-infra),
 squash-merged 2026-07-19. Per the
-[Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md),
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md),
 this explicit "none" record is the terminal KC state for this plan.
 
 ### Baseline measurements (in-flight running log — not triaged as durable)

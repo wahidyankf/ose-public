@@ -31,7 +31,7 @@ via `EXPLAIN`'s own text plan, that a `GROUP BY` aggregate over 2 of those 6 col
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 86: DuckDB Columnar Scan
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: amounts table 6 columns, Projections: category, amount, noise1, noise2, noise3. Connections: amounts table 6 columns to Projections: category, amount (GROUP BY category, sum(amount)), amounts table 6 columns to noise1, noise2, noise3 (never touched).
     T[("amounts table<br/>6 columns")]:::orange
@@ -138,7 +138,7 @@ mirror image of Example 86's column-count-sensitive DuckDB projection.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 87: Row vs. Column Scan Contrast
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: Row store 1 page, 6 cols, hit = 15 blocks same either way, Column store 6 separate chunks, Projections: 2 of 6 cols. Connections: Row store 1 page, 6 cols to hit = 15 blocks same either way (SELECT reads whole row anyway), Column store 6 separate chunks to Projections: 2 of 6 cols (SELECT 2 cols projects 2 chunks).
     A["Row store<br/>1 page, 6 cols"]:::orange -->|"SELECT reads<br/>whole row anyway"| B["hit = 15 blocks<br/>same either way"]:::blue
@@ -435,7 +435,7 @@ reading a single row within them.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 90: ClickHouse MergeTree Aggregate
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: WHERE order_date in February, Jan partition, Feb partition Parts: 1/3 read, Mar partition. Connections: WHERE order_date in February to Jan partition (pruned), WHERE order_date in February to Feb partition Parts: 1/3 read, WHERE order_date in February to Mar partition (pruned).
     Q["WHERE order_date<br/>in February"]:::orange

@@ -3,7 +3,7 @@
 This plan is rule-affecting: it creates two rules that every AyoKoding course author must follow (no filler;
 the filler list only shrinks) and applies one existing rule (reserved addresses) to two courses for the first
 time. The rules-propagation phase of [../delivery.md](../delivery.md) runs the repository's
-[Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) workflow over the
+[Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) workflow over the
 inventory below, then the Rules Quality Gate (at most 2 cycles). Only one repository is affected: `ose-public`.
 
 ## Rule Inventory

@@ -2026,6 +2026,6 @@ and EXECUTION-CLOSURE must prove the terminal state without adding a shorter mer
 | Final proof      | Phase 6 checkboxes instantiated by EXECUTION-CLOSURE               |
 | Assembly order   | PLAN merges/resyncs before separate PUB-IDEAS and PRIV-IDEAS PRs   |
 
-[worktree-spec]: ../../../repo-governance/conventions/structure/plans/worktree-specification.md
-[worktree-cap]: ../../../repo-governance/conventions/structure/plans/worktree-cap.md
-[worktree-path]: ../../../repo-governance/conventions/structure/worktree-path.md
+[worktree-spec]: https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md
+[worktree-cap]: https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md
+[worktree-path]: https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md

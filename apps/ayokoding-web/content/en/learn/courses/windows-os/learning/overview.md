@@ -8,7 +8,7 @@ weight: 1
 This track has 78 contiguous, runnable, annotated Windows examples. Build each C example on Windows with `cl /W4 /TC example.c`; run each PowerShell inspection example from Windows PowerShell. Do not run them on Linux: the APIs, object model, and observations are deliberately Windows-only.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Win32 and handles, Threads, memory, and I/O, Integrated Windows program. Connections: Win32 and handles to Threads, memory, and I/O, Threads, memory, and I/O to Integrated Windows program.
   A["Win32 and handles"]:::blue --> B["Threads, memory, and<br/>I/O"]:::orange --> C["Integrated Windows<br/>program"]:::teal

@@ -582,7 +582,7 @@ evidence, and pins exact versions. Use `dbup-sqlite`, not legacy umbrella `dbup`
 ## Security Clearance Status
 
 This is the execution-time decision register required by the
-[Dependency Bump Stability & Safety Policy](../../../repo-governance/development/workflow/dependency-bump-policy.md).
+[Dependency Bump Stability & Safety Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md).
 It deliberately does not claim that a planned version is CVE-clean before the phase that selects it.
 Before an external package or image is introduced, retained in a rewritten Dockerfile, or merged, its
 evidence file and this table must record the selection date; the `today - 60 days`

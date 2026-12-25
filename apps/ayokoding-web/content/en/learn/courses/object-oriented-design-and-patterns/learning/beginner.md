@@ -17,7 +17,7 @@ A single class that parses raw text, formats a report, and writes it to a file h
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 1: Split a God Class by Responsibility
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: DataParser parses text, ReportFormatter formats rows, ReportWriter saves report. Connections: DataParser parses text to ReportFormatter formats rows (rows), ReportFormatter formats rows to ReportWriter saves report (report).
     A["DataParser<br/>parses text"]:::blue
@@ -503,7 +503,7 @@ Making `Square` inherit from `Rectangle` looks reasonable until a client resizes
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 5: Square Breaks Liskov Substitution
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: Rectangle resize to 5x4, area is 20.0 correct, BrokenSquare resize to 5x4, area is 16.0 WRONG. Connections: Rectangle resize to 5x4 to area is 20.0 correct, BrokenSquare resize to 5x4 to area is 16.0 WRONG.
     R["Rectangle<br/>resize to 5x4"]:::blue
@@ -1148,7 +1148,7 @@ Calling `driver.car.engine.ignite()` reaches through two objects `Driver` does n
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 11: Replace a Train Wreck with Tell, Dont Ask
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: Driver, Car, Engine. Connections: Driver to Engine (train wreck, two dots), Driver to Car (tell-dont-ask, one dot), Car to Engine.
     D["Driver"]:::blue
@@ -1732,7 +1732,7 @@ _ex-17 &middot; exercises co-09_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 17: Low Coupling: Decouple via an Event Bus
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: OrderModule, EventBus the only shared dependency, InventoryModule. Connections: OrderModule to EventBus the only shared dependency (publish order_placed), EventBus the only shared dependency to InventoryModule (notify subscriber).
     O["OrderModule"]:::blue
@@ -1863,7 +1863,7 @@ A caller that writes `Circle(2.0)` directly must import `Circle` and commit to t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 18: Factory Method: ShapeFactory Hides Concrete Types
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: ShapeFactory. create(kind, size) a template, not an object, Circle or Square constructed internally. Connections: ShapeFactory. create(kind, size) a template, not an object to Circle or Square constructed internally (returns Shape).
     A["ShapeFactory.<br/>create#40;kind,<br/>size#41;<br/>a template, not an<br/>object"]:::blue
@@ -2210,7 +2210,7 @@ A `Newsletter` that calls out to specific subscriber functions by name would nee
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 21: Observer: Notify Subscribers on Publish
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Newsletter publish(headline), log_subscriber, urgent_subscriber. Connections: Newsletter publish(headline) to log_subscriber (notifies), Newsletter publish(headline) to urgent_subscriber (notifies).
     N["Newsletter<br/>publish(headline)"]:::blue
@@ -2639,7 +2639,7 @@ _ex-25 &middot; exercises co-28_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 25: Template Method: One Skeleton, Many Subclasses
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Report. generate() the fixed skeleton, header() shared default, body() overridden per subclass, footer() shared default. Connections: Report. generate() the fixed skeleton to header() shared default, header() shared default to body() overridden per subclass, body() overridden per subclass to footer() shared default.
     G["Report.<br/>generate#40;#41;<br/>the fixed skeleton"]:::blue

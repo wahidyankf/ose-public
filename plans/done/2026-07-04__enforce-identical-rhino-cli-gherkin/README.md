@@ -73,7 +73,7 @@ Gherkin files."_
 - **Anti-drift gate** — extend the existing cross-repo rhino-cli byte-identity boundary
   ([SDLC Gate Standard](../../../docs/reference/sdlc-gate-standard.md)) to explicitly cover the Gherkin
   tree, and add a verification step to the
-  [multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+  [multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
   so the tree can never silently diverge again.
 - **Re-place `repo-config validate` at pre-commit (staged) + PR gate + main gate; remove from pre-push**
   (Decision 8) — the schema-parity gate currently runs only at **pre-push** in all three. Move it to:
@@ -172,7 +172,7 @@ asserts the touched repo passes its own full gate before pause.
 - [First plan](../../done/2026-07-01__standardize-rhino-cli-sdlc-parity/README.md) — SDLC gate mechanics
 - [Second plan](../../done/2026-07-03__unify-rhino-cli-sdlc-parity/README.md) — canonical union synthesis
 - [SDLC Gate Standard](../../../docs/reference/sdlc-gate-standard.md) — rhino-cli byte-identity boundary
-- [plan-multi-repo-parity-planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+- [plan-multi-repo-parity-planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 - [AGENTS.md §Related Repositories](../../../AGENTS.md) — the three-repo parity model
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

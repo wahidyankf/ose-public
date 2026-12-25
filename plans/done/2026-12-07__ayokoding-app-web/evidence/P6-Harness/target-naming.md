@@ -5,7 +5,7 @@ is not registered.
 
 ## Rule applied
 
-The [Nx target naming rules](../../../../../repo-governance/development/infra/nx-targets/target-naming-rules.md) say:
+The [Nx target naming rules](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/target-naming-rules.md) say:
 
 - Separate variants with a colon and use lowercase kebab-case within each segment. `design-parity` is lowercase kebab-case,
   and it is a variant of `test:e2e`.

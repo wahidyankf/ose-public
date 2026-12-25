@@ -235,5 +235,5 @@ independently in all four repos (`ose-public`, `ose-primer`, the private sibling
 ## Related Documentation
 
 - [README.md](./README.md), [brd.md](./brd.md), [tech-docs.md](./tech-docs.md), [delivery.md](./delivery.md)
-- [Criticality Levels Convention](../../../repo-governance/development/quality/criticality-levels.md)
-- [PR Reviewer-Discipline Convention](../../../repo-governance/development/quality/pr-review-disciplines.md)
+- [Criticality Levels Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/criticality-levels.md)
+- [PR Reviewer-Discipline Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md)

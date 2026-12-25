@@ -7,7 +7,7 @@ reads it: no checker, agent, Nx target, build/generation step, or shipped conten
 syllabus path (the consumers are the sibling `plans/` — plans 04 and 05 — which do not trigger
 promotion). The corpus therefore moves to `plans/done/` with the plan folder on archival; the
 promotion trigger (name a non-plan reader) is not met. See
-[Learning-Plan Syllabus Convention §Corpus Disposition](../../../repo-governance/conventions/structure/learning-plan-syllabus/corpus-disposition.md#corpus-disposition).
+[Learning-Plan Syllabus Convention §Corpus Disposition](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/corpus-disposition.md#corpus-disposition).
 
 ## Overview
 
@@ -137,7 +137,7 @@ downstream, cylinder = data contract) **and** by each node's own label naming it
 by colour alone. Call direction versus downstream consumption is carried by line style (solid versus
 dotted) **and** by the edge labels. Fills use the verified accessible palette (`#0173B2` blue,
 `#029E73` teal, `#DE8F05` orange) with black borders and WCAG-AA-contrasting text, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Course-block schema
 
@@ -632,7 +632,7 @@ This is the genuinely hard question, and the honest answer has two parts.
 infer intent from the DAG alone (e.g., "flag it if the omitted prerequisite has many dependents" or
 "flag it if it's a _direct_ rather than _transitive_ prerequisite") would be a heuristic standing in
 for a judgment call, producing exactly the false-positive/false-negative churn this plan's own
-[Anti-Hallucination](../../../repo-governance/development/quality/plan-anti-hallucination.md)
+[Anti-Hallucination](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/plan-anti-hallucination.md)
 discipline warns against for machine-generated claims. **The check's silence in this direction is by
 design, not a hole to be closed by more cleverness inside the function.**
 
@@ -1118,7 +1118,7 @@ instruction even though the fix, if any is needed, belongs to a sibling plan.
 ## UI-gate and API-gate posture (R9)
 
 Both postures are declared explicitly. Per the
-[api-quality-gate workflow](../../../repo-governance/workflows/api/api-quality-gate.md)'s
+[api-quality-gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/api/api-quality-gate.md)'s
 §Relationship to Other Gates, a plan bearing neither surface **is not thereby exempt** — exemption
 belongs only to a plan with no reachable behavioural delta at all, and it must be stated here.
 

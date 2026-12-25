@@ -119,7 +119,7 @@ The `servers` array defines base URLs where the API is available. Tools use thes
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 3: Server Definitions
     accDescr: Graph with 4 nodes and 3 connections. Nodes: OpenAPI Doc, Production api.example.com, Staging staging-api.example. com, Local Dev localhost:3000. Connections: OpenAPI Doc to Production api.example.com, OpenAPI Doc to Staging staging-api.example. com, OpenAPI Doc to Local Dev localhost:3000.
     Doc["OpenAPI Doc"] --> S1["Production<br/>api.example.com"]
@@ -303,7 +303,7 @@ A path item defines operations available at a URL path. The simplest pattern is 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 6: Basic GET Operation
     accDescr: Graph with 2 nodes and 2 connections. Nodes: Client, Server. Connections: Client to Server (GET /books), Server to Client (200 + JSON Array).
     Client["Client"] -->|"GET /books"| Server["Server"]

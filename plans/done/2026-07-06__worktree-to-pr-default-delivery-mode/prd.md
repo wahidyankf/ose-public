@@ -292,7 +292,7 @@ Scenario: Only the ose-public PR carries the archival move
 
 - **Specs/Gherkin two-path completeness — EXEMPT.** This plan changes only documentation and
   governance prose; it creates, modifies, or deletes **no** observable behavior in `apps/`, `libs/`,
-  or `specs/`. Per [Feature Change Completeness Convention §Two Paths](../../../repo-governance/development/quality/feature-change-completeness.md),
+  or `specs/`. Per [Feature Change Completeness Convention §Two Paths](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md),
   docs/governance-only changes are exempt from the companion-`specs/` requirement. Enforcement of the
   new vocabulary is via agent-checker prose, **not** new `rhino-cli` code, so no `.feature` Gherkin is
   required. The Gherkin blocks above are plan acceptance criteria, not `specs/` feature files.

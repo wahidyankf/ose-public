@@ -304,7 +304,7 @@ gradually redirects requests to new microservices as they are built, leaving unt
 legacy system. The monolith is "strangled" until all routes are migrated and it can be retired.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 59: Strangler Fig Pattern
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Client, Strangler Proxy (router), New Services, Legacy Monolith. Connections: Client to Strangler Proxy (router), Strangler Proxy (router) to New Services (migrated routes), Strangler Proxy (router) to Legacy Monolith (legacy routes).
     Client["Client"] --> Proxy["Strangler Proxy<br/>(router)"]
@@ -879,7 +879,7 @@ another directly, but the saga's flow is implicit across multiple event handlers
 **Happy path then compensation**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 61: Saga Choreography
     accDescr: Graph with 4 nodes and 3 connections. Nodes: OrderPlaced event, Inventory Service reserves stock, StockReserved event, Payment Service charges card. Connections: OrderPlaced event to Inventory Service reserves stock, Inventory Service reserves stock to StockReserved event, StockReserved event to Payment Service charges card.
     A["OrderPlaced<br/>event"] --> B["Inventory Service<br/>reserves stock"]
@@ -896,7 +896,7 @@ graph LR
 ```
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 61: Saga Choreography
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Payment Service charges card, PaymentFailed event, Inventory Service releases stock (compensation). Connections: Payment Service charges card to PaymentFailed event, PaymentFailed event to Inventory Service releases stock (compensation).
     D["Payment Service<br/>charges card"] --> E["PaymentFailed<br/>event"]
@@ -2882,7 +2882,7 @@ the same pod or VM, sharing the same network namespace. The sidecar handles cros
 free of infrastructure concerns.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 68: Sidecar Pattern
     accDescr: Graph with 3 nodes and 1 connections. Nodes: Application Container (business logic), Sidecar Container (logging, TLS, metrics), Log Collector / Prometheus. Connections: Sidecar Container (logging, TLS, metrics) to Log Collector / Prometheus.
     subgraph Pod["Pod / VM"]
@@ -6043,7 +6043,7 @@ inactive for most users, enabling trunk-based development, A/B testing, canary r
 kill-switch controls without re-deploying. The toggle system decouples deployment from release.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 78: Feature Toggle Architecture
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Deployed Code (all features), Feature Store (toggles config), User Segment A (flag=ON), User Segment B (flag=OFF), New Feature Path, Old Feature Path. Connections: Deployed Code (all features) to Feature Store (toggles config), Feature Store (toggles config) to User Segment A (flag=ON) (segment A), Feature Store (toggles config) to User Segment B (flag=OFF) (segment B), User Segment A (flag=ON) to New Feature Path, User Segment B (flag=OFF) to Old Feature Path.
     Code["Deployed Code<br/>(all features)"]
@@ -6993,7 +6993,7 @@ enabling each side to be optimised independently. The write model enforces busin
 invariants; the read model (or multiple read models) is denormalised for fast query performance.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 81: CQRS
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Client, Command Side (write model), Query Side (read model / projections), Event Store / DB (source of truth), Read Model DB (denormalised). Connections: Client to Command Side (write model) (commands), Client to Query Side (read model / projections) (queries), Command Side (write model) to Event Store / DB (source of truth), Event Store / DB (source of truth) to Read Model DB (denormalised) (events / replication), Query Side (read model / projections) to Read Model DB (denormalised).
     C["Client"]
@@ -7375,7 +7375,7 @@ transaction as the business record, then polling and publishing the outbox async
 once semantics are achievable within a single service.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 82: Outbox Pattern for Reliable Event Publishing
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Application, Database (record + outbox), Outbox Relay (poller), Message Broker (Kafka / RabbitMQ), Downstream Services. Connections: Application to Database (record + outbox) (single transaction), Outbox Relay (poller) to Database (record + outbox) (reads unpublished), Outbox Relay (poller) to Message Broker (Kafka / RabbitMQ) (publishes), Message Broker (Kafka / RabbitMQ) to Downstream Services.
     App["Application"] -->|"single transaction"| DB["Database<br/>(record + outbox)"]
@@ -8437,7 +8437,7 @@ backpressure mechanisms that signal upstream producers to slow down when downstr
 cannot keep up, preventing out-of-memory crashes from unbounded queues.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 85: Reactive Architecture with Backpressure
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Producer (fast: 1000 items/s), Backpressure Signal (slow down!), Bounded Buffer (max capacity), Consumer (slow: 100 items/s). Connections: Producer (fast: 1000 items/s) to Bounded Buffer (max capacity) (emit), Bounded Buffer (max capacity) to Consumer (slow: 100 items/s) (process), Bounded Buffer (max capacity) to Backpressure Signal (slow down!) (full — drop or signal backpressure), Backpressure Signal (slow down!) to Producer (fast: 1000 items/s) (feedback).
     P["Producer<br/>(fast: 1000 items/s)"]

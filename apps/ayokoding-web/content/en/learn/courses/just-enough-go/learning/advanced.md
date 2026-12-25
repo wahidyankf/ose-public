@@ -246,7 +246,7 @@ cannot store `7` while the receiver is absent. The code block is rendered from
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 62 unbuffered channel handoff
     accDescr: The worker sends 7 and waits until main receives it. After the handoff, main prints 7 and the worker returns.
     A["Worker sends 7"]:::blue --> B["Handoff"]:::orange

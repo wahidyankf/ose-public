@@ -6,7 +6,7 @@ Make the four drifted in-boundary `apps/rhino-cli/src/` files identical across `
 `ose-primer`, and `ose-infra` by adopting the **union command/tool surface** as canonical, then
 verify full rhino-cli byte-identity across all three repos. The reconciliation runs across all three
 working trees via the
-[Plan Multi-Repo Parity Planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+[Plan Multi-Repo Parity Planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 `[Repo-grounded]`.
 
 ## Personas

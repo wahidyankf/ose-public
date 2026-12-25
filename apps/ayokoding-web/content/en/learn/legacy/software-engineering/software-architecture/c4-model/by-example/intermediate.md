@@ -660,7 +660,7 @@ graph TD
 The invoice three-way matching process spans three containers. A container-level view shows which containers participate and in what order.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 44: Three-Way Match Flow — Container Interaction
     accDescr: Graph with 5 nodes and 5 connections. Nodes: [Container: REST API] purchasing-api Source: PO data, [Container: Message Broker] event-bus / Kafka, [Container: REST API] receiving-api Source: GRN data, [Container: REST API] invoicing-api Matcher: PO vs GRN vs Invoice, [Container: Background Worker] payments-worker Disburser on match. Connections: [Container: REST API] purchasing-api Source: PO data to [Container: Message Broker] event-bus / Kafka (1. PurchaseOrderIssued), [Container: REST API] receiving-api Source: GRN data to [Container: Message Broker] event-bus / Kafka (2. GoodsReceived), [Container: Message Broker] event-bus / Kafka to [Container: REST API] invoicing-api Matcher: PO vs GRN vs Invoice (3. Delivers both events), [Container: REST API] invoicing-api Matcher: PO vs GRN vs Invoice to [Container: Message Broker] event-bus / Kafka (4. InvoiceMatched (if all three match)), [Container: Message Broker] event-bus / Kafka to [Container: Background Worker] payments-worker Disburser on match (5. Triggers payment run).
     PurchAPI["[Container: REST<br/>API]<br/>purchasing-api<br/>Source: PO data"]

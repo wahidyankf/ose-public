@@ -14,7 +14,7 @@ so verify syntax and semantics against the included project files before invokin
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 21: Bazel target
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: BUILD rule, target label, declared output. Connections: BUILD rule to target label, target label to declared output.
   A["BUILD rule"]:::blue --> B["target label"]:::orange --> C["declared output"]:::teal
@@ -28,7 +28,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Flow 22: Bazel cache
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: declared inputs, action hash, cache, output. Connections: declared inputs to action hash, action hash to cache, cache to output.
   A["declared inputs"]:::blue --> B["action hash"]:::orange --> C["cache"]:::teal --> D["output"]:::purple
@@ -43,7 +43,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 23: Gradle configuration
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: build script, task graph, task execution. Connections: build script to task graph, task graph to task execution.
   A["build script"]:::blue --> B["task graph"]:::orange --> C["task execution"]:::teal
@@ -74,7 +74,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 25: DSL choice
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: build intent, Groovy or Kotlin DSL, Gradle task graph. Connections: build intent to Groovy or Kotlin DSL, Groovy or Kotlin DSL to Gradle task graph.
   A["build intent"]:::blue --> B["Groovy or Kotlin DSL"]:::orange --> C["Gradle task graph"]:::teal
@@ -330,7 +330,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 27: Reproducible build
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: pinned inputs, hermetic action, same bytes. Connections: pinned inputs to hermetic action, hermetic action to same bytes.
   A["pinned inputs"]:::blue --> B["hermetic action"]:::orange --> C["same bytes"]:::teal
@@ -344,7 +344,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Flow 28: Tool selection
   accDescr: Flowchart with 4 nodes and 2 connections. Nodes: named task, just, file graph, Make or Bazel or Gradle. Connections: named task to just, file graph to Make or Bazel or Gradle.
   A["named task"]:::blue --> B["just"]:::orange
@@ -360,7 +360,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 29: CI invokes build
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: CI job, build target, evidence. Connections: CI job to build target, build target to evidence.
   A["CI job"]:::blue --> B["build target"]:::orange --> C["evidence"]:::teal
@@ -392,7 +392,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 31: Cache boundary in CI
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: complete key, restore or build, verified output. Connections: complete key to restore or build, restore or build to verified output.
   A["complete key"]:::blue --> B["restore or build"]:::orange --> C["verified output"]:::teal

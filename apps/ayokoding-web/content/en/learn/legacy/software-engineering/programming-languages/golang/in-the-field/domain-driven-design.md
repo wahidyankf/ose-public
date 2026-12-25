@@ -25,7 +25,7 @@ Domain-Driven Design (DDD) structures complex business domains through explicit 
 ## DDD Building Blocks and Boundaries
 
 ```mermaid
-graph LR
+graph TD
     accTitle: DDD Building Blocks and Boundaries
     accDescr: Graph with 13 nodes and 9 connections. Nodes: Portfolio (Aggregate Root), Account (Entity), Account (Entity), Money (Value Object), Money (Value Object), Zakat Portfolio (Aggregate Root), Obligation (Entity), Obligation (Entity), Nisab (Value Object), Portfolio Repository, Aggregate1, Zakat Repository, and 1 more. Connections: Portfolio (Aggregate Root) to Account (Entity) (contains), Portfolio (Aggregate Root) to Account (Entity) (contains), Account (Entity) to Money (Value Object) (has balance), Account (Entity) to Money (Value Object) (has balance), Zakat Portfolio (Aggregate Root) to Obligation (Entity) (contains), Zakat Portfolio (Aggregate Root) to Obligation (Entity) (contains), Obligation (Entity) to Nisab (Value Object) (has threshold), Portfolio Repository to Aggregate1 (persists), Zakat Repository to Aggregate2 (persists).
     subgraph Aggregate1["Portfolio Aggregate<br/>(Consistency<br/>Boundary)"]

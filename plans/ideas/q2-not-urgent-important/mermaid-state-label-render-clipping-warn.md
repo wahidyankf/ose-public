@@ -33,7 +33,7 @@ construction.
 - **GitHub native Mermaid rendering** — the specific renderer whose clipping no text validator can
   observe. [GitHub blog](https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/)
 - **Diagrams convention (§Render-Fidelity Caveat)** — the repo doc the shipped rule would be pointed at.
-  [diagrams](../../../repo-governance/conventions/formatting/diagrams.md)
+  [diagrams](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams.md)
 
 ## Proposed direction (sketch)
 

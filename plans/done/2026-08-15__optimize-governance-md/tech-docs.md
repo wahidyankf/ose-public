@@ -475,7 +475,7 @@ It is not a waiver list.
 
 - Kebab-case, `NN-` numeric prefix for reading order: `01-agent-catalog.md`
 - The prefix defines narrative sequence, not category — no lookup table to memorize, per the
-  [File Naming Convention](../../../repo-governance/conventions/structure/file-naming.md)
+  [File Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md)
 - Each child is self-contained: a complete section, never a mid-sentence continuation
 - Each child carries full frontmatter, including `when_to_use` (FR-4)
 

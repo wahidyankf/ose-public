@@ -449,7 +449,7 @@ A coroutine moves through a small set of states over its lifetime: `suspended` (
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 71: coroutine.status -- the Suspended/Running/Dead Lifecycle
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: suspended created, not yet run, or paused at yield, running executing between yields, dead the coroutines function has returned. Connections: suspended created, not yet run, or paused at yield to running executing between yields (coroutine.resume), running executing between yields to suspended created, not yet run, or paused at yield (coroutine.yield), running executing between yields to dead the coroutines function has returned (function returns).
     S["suspended<br/>created, not yet<br/>run, or paused at<br/>yield"]:::blue
@@ -710,7 +710,7 @@ _ex-78 &middot; exercises co-18_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 78: vim.tbldeepextend -- Recursively Merging Config Tables
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: a=1, b=c=2 first table, b=c=3 second table (force), a=1, b=c=3 merged result. Connections: a=1, b=c=2 first table to a=1, b=c=3 merged result (a survives untouched), b=c=3 second table (force) to a=1, b=c=3 merged result (b.c overrides, recursively merged).
     A["#123;a=1,<br/>b=#123;c=2#125;#125;<br/>first table"]:::blue

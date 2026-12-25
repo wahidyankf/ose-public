@@ -14,7 +14,7 @@ The four sections here address concerns that surface at scale: high-throughput e
 Topic-based routing dispatches domain events to handlers subscribed to a named topic, fully decoupling producers from consumers. The bus owns the fan-out logic; producers know only a topic string, and consumers know only the event shape — neither knows who else is listening or emitting.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 58: EventBus with Topic-Based Routing
     accDescr: Graph with 6 nodes and 5 connections. Nodes: POApprovalService publisher, InvoiceService publisher, EventBus topic router, NotificationHandler po.approved, AnalyticsHandler po.approved, ReconcileHandler invoice.received. Connections: POApprovalService publisher to EventBus topic router (publish po.approved), InvoiceService publisher to EventBus topic router (publish invoice.received), EventBus topic router to NotificationHandler po.approved, EventBus topic router to AnalyticsHandler po.approved, EventBus topic router to ReconcileHandler invoice.received.
     P1["POApprovalService<br/>publisher"]:::blue
@@ -695,7 +695,7 @@ impl POSummaryProjection {
 Structured logging attaches machine-readable key-value fields to every log entry. Log management systems (Datadog, Loki, CloudWatch) can then filter and aggregate by field values rather than parsing freeform strings.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 63: Structured Logging Pattern
     accDescr: Graph with 4 nodes and 3 connections. Nodes: AppService log.Info(msg, fields...), Logger interface Info / Error / With, JSONFormatter marshal to JSON, Log Sink stdout /file / Datadog. Connections: AppService log.Info(msg, fields...) to Logger interface Info / Error / With, Logger interface Info / Error / With to JSONFormatter marshal to JSON, JSONFormatter marshal to JSON to Log Sink stdout /file / Datadog.
     SVC["AppService<br/>log.Info#40;msg,<br/>fields...#41;"]:::blue

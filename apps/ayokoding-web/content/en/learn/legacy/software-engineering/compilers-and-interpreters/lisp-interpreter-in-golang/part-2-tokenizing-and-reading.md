@@ -66,7 +66,7 @@ atom    ::= number | string | boolean | symbol
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Context-Free Grammars
     accDescr: Flowchart with 7 nodes and 7 connections. Nodes: s-expr, atom, list ( s-expr* ), number, symbol, string, boolean. Connections: s-expr to atom (is either), s-expr to list ( s-expr* ) (or), list ( s-expr* ) to s-expr (contains zero or more), atom to number, atom to symbol, atom to string, atom to boolean.
     SE["s-expr"]
@@ -136,7 +136,7 @@ func (Nil)     lispVal() {}
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-graph LR
+graph TD
     accTitle: The LispVal Type
     accDescr: Graph with 9 nodes and 8 connections. Nodes: LispVal interface, Number Value float64, Str Value string, Bool Value bool, Symbol Value string, List Values []LispVal, Lambda Params []string Body LispVal Env *Env, Builtin Fn func([]LispVal) (LispVal, error), Nil empty list (). Connections: LispVal interface to Number Value float64, LispVal interface to Str Value string, LispVal interface to Bool Value bool, LispVal interface to Symbol Value string, LispVal interface to List Values []LispVal, LispVal interface to Lambda Params []string Body LispVal Env *Env, LispVal interface to Builtin Fn func([]LispVal) (LispVal, error), LispVal interface to Nil empty list ().
     LV["LispVal<br/>interface"]
@@ -371,7 +371,7 @@ After Part 2, we can transform any valid Scheme expression from text into a stru
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
 %% Parses: (if (> x 0) x (- 0 x))
-graph LR
+graph TD
     accTitle: What We Have
     accDescr: Graph with 11 nodes and 10 connections. Nodes: List, Symbol: if, List - test, Symbol: gt, Symbol: x, Number: 0, Symbol: x, List - alternate, Symbol: minus, Number: 0, Symbol: x. Connections: List to Symbol: if, List to List - test, List to Symbol: x, List to List - alternate, List - test to Symbol: gt, List - test to Symbol: x, List - test to Number: 0, List - alternate to Symbol: minus, List - alternate to Number: 0, List - alternate to Symbol: x.
     root["List"]

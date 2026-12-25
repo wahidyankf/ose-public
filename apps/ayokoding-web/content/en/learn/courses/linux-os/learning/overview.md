@@ -53,7 +53,7 @@ Each Mermaid figure has a text equivalent immediately above it. The repeated thr
 Text equivalent: unprivileged code asks the privileged kernel; isolation is enforced at this boundary.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 01: Kernel and user mode
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (kernel and user mode), Linux kernel to Observable result.
   U[User program] -->|kernel and user mode| K[Linux kernel]
@@ -66,7 +66,7 @@ flowchart LR
 Text equivalent: a syscall transfers a request and returns a result or errno.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 02: System calls
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (system calls), Linux kernel to Observable result.
   U[User program] -->|system calls| K[Linux kernel]
@@ -79,7 +79,7 @@ flowchart LR
 Text equivalent: strace reports the syscall boundary, not every line of C.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 03: Tracing
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (tracing), Linux kernel to Observable result.
   U[User program] -->|tracing| K[Linux kernel]
@@ -92,7 +92,7 @@ flowchart LR
 Text equivalent: a PID and PPID place a process in a tree.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 04: Process model
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (process model), Linux kernel to Observable result.
   U[User program] -->|process model| K[Linux kernel]
@@ -105,7 +105,7 @@ flowchart LR
 Text equivalent: fork copies a process execution context into parent and child paths.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 05: fork
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (fork), Linux kernel to Observable result.
   U[User program] -->|fork| K[Linux kernel]
@@ -118,7 +118,7 @@ flowchart LR
 Text equivalent: exec replaces a process image while retaining its identity.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 06: exec
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (exec), Linux kernel to Observable result.
   U[User program] -->|exec| K[Linux kernel]
@@ -131,7 +131,7 @@ flowchart LR
 Text equivalent: waitpid collects a terminated child and its status.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 07: wait
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (wait), Linux kernel to Observable result.
   U[User program] -->|wait| K[Linux kernel]
@@ -144,7 +144,7 @@ flowchart LR
 Text equivalent: shells compose fork, exec, and wait.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 08: Shell launch
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (shell launch), Linux kernel to Observable result.
   U[User program] -->|shell launch| K[Linux kernel]
@@ -157,7 +157,7 @@ flowchart LR
 Text equivalent: signals asynchronously change process control flow.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 09: Signals
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (signals), Linux kernel to Observable result.
   U[User program] -->|signals| K[Linux kernel]
@@ -170,7 +170,7 @@ flowchart LR
 Text equivalent: kill selects a target process or group.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 10: Signal delivery
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (signal delivery), Linux kernel to Observable result.
   U[User program] -->|signal delivery| K[Linux kernel]
@@ -183,7 +183,7 @@ flowchart LR
 Text equivalent: running, sleeping, stopped, and zombie states describe lifecycle.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 11: Process states
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (process states), Linux kernel to Observable result.
   U[User program] -->|process states| K[Linux kernel]
@@ -196,7 +196,7 @@ flowchart LR
 Text equivalent: each process has private virtual addresses.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 12: Virtual memory
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (virtual memory), Linux kernel to Observable result.
   U[User program] -->|virtual memory| K[Linux kernel]
@@ -209,7 +209,7 @@ flowchart LR
 Text equivalent: first access can materialize a page on demand.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 13: Paging
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (paging), Linux kernel to Observable result.
   U[User program] -->|paging| K[Linux kernel]
@@ -222,7 +222,7 @@ flowchart LR
 Text equivalent: text, data, heap, mappings, and stack occupy separate regions.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 14: Address-space layout
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (address-space layout), Linux kernel to Observable result.
   U[User program] -->|address-space layout| K[Linux kernel]
@@ -235,7 +235,7 @@ flowchart LR
 Text equivalent: mmap installs a file-backed or anonymous address range.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 15: mmap
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (mmap), Linux kernel to Observable result.
   U[User program] -->|mmap| K[Linux kernel]
@@ -248,7 +248,7 @@ flowchart LR
 Text equivalent: the program break is one allocator backing mechanism.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 16: Heap break
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (heap break), Linux kernel to Observable result.
   U[User program] -->|heap break| K[Linux kernel]
@@ -261,7 +261,7 @@ flowchart LR
 Text equivalent: integer handles name open files and streams.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 17: File descriptors
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (file descriptors), Linux kernel to Observable result.
   U[User program] -->|file descriptors| K[Linux kernel]
@@ -274,7 +274,7 @@ flowchart LR
 Text equivalent: names resolve to metadata objects that may have many links.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 18: Inodes
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (inodes), Linux kernel to Observable result.
   U[User program] -->|inodes| K[Linux kernel]
@@ -287,7 +287,7 @@ flowchart LR
 Text equivalent: the same read/write API spans many filesystem implementations.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 19: VFS
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (vfs), Linux kernel to Observable result.
   U[User program] -->|vfs| K[Linux kernel]
@@ -300,7 +300,7 @@ flowchart LR
 Text equivalent: mode bits and ownership constrain access.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 20: Permissions
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (permissions), Linux kernel to Observable result.
   U[User program] -->|permissions| K[Linux kernel]
@@ -313,7 +313,7 @@ flowchart LR
 Text equivalent: a filesystem becomes visible at a directory mount point.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 21: Mounts
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (mounts), Linux kernel to Observable result.
   U[User program] -->|mounts| K[Linux kernel]
@@ -326,7 +326,7 @@ flowchart LR
 Text equivalent: a pipe is a one-way kernel byte stream.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 22: Pipes
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (pipes), Linux kernel to Observable result.
   U[User program] -->|pipes| K[Linux kernel]
@@ -339,7 +339,7 @@ flowchart LR
 Text equivalent: a shared mapping gives processes common bytes.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 23: Shared memory
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (shared memory), Linux kernel to Observable result.
   U[User program] -->|shared memory| K[Linux kernel]
@@ -352,7 +352,7 @@ flowchart LR
 Text equivalent: Unix sockets provide bidirectional local IPC.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 24: Unix sockets
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (unix sockets), Linux kernel to Observable result.
   U[User program] -->|unix sockets| K[Linux kernel]
@@ -365,7 +365,7 @@ flowchart LR
 Text equivalent: Linux decides which runnable task gets CPU time.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 25: Scheduling
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (scheduling), Linux kernel to Observable result.
   U[User program] -->|scheduling| K[Linux kernel]
@@ -378,7 +378,7 @@ flowchart LR
 Text equivalent: threads share an address space; processes do not.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 26: Threads and processes
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (threads and processes), Linux kernel to Observable result.
   U[User program] -->|threads and<br/>processes| K[Linux kernel]
@@ -391,7 +391,7 @@ flowchart LR
 Text equivalent: nice is a scheduling weight hint, not a deadline.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 27: Nice priority
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (nice priority), Linux kernel to Observable result.
   U[User program] -->|nice priority| K[Linux kernel]
@@ -404,7 +404,7 @@ flowchart LR
 Text equivalent: /proc presents live kernel and process state as files.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 28: proc filesystem
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (proc filesystem), Linux kernel to Observable result.
   U[User program] -->|proc filesystem| K[Linux kernel]
@@ -417,7 +417,7 @@ flowchart LR
 Text equivalent: ps and top summarize process state for humans.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 29: Process tools
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (process tools), Linux kernel to Observable result.
   U[User program] -->|process tools| K[Linux kernel]
@@ -430,7 +430,7 @@ flowchart LR
 Text equivalent: process, memory, filesystem, and IPC abstractions recur across OSes.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram 30: OS theory
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: User program, Linux kernel, Observable result. Connections: User program to Linux kernel (os theory), Linux kernel to Observable result.
   U[User program] -->|os theory| K[Linux kernel]

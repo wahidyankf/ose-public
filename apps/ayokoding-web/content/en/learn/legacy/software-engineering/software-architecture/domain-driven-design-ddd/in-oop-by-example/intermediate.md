@@ -6703,7 +6703,7 @@ console.log(view.reason); // => Output: PO exceeds L2 threshold — requires L3 
 A `Specification<T>` encapsulates a named business predicate. Specifications compose with `and`, `or`, `not` — building complex queries from simple, tested, domain-language predicates.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 47: Specification pattern — composing query predicates from domain concepts
     accDescr: Graph with 4 nodes and 3 connections. Nodes: AwaitingApprovalSpec, HighValueSpec, combined.and(), PORepository. findAll(combined). Connections: AwaitingApprovalSpec to combined.and(), HighValueSpec to combined.and(), combined.and() to PORepository. findAll(combined).
     A["AwaitingApprovalSpec"]:::blue
@@ -7479,7 +7479,7 @@ console.log(dashboard.highValuePending()[0].approvalLevel); // => Output: L3
 The hexagonal (ports-and-adapters) architecture separates the domain from infrastructure. The domain defines a `port` (interface); infrastructure provides the `adapter` (implementation). Tests swap adapters freely.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 49: Hexagonal architecture — port and adapter for PurchaseOrderRepository
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Application Service, PurchaseOrder Repository port, JpaPurchaseOrder Adapter (infrastructure), InMemoryPurchase OrderAdapter (test). Connections: Application Service to PurchaseOrder Repository port (uses), PurchaseOrder Repository port to JpaPurchaseOrder Adapter (infrastructure) (implemented by), PurchaseOrder Repository port to InMemoryPurchase OrderAdapter (test) (implemented by).
     A["Application Service"]:::blue

@@ -184,7 +184,7 @@ time-since-last-loss for that growback, rather than the older linear additive-in
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 19: CUBICs Slow Start Transitioning to Congestion Avoidance
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Slow start cwnd roughly doubles per RTT exponential growth, Loss event detected, Congestion avoidance CUBICs cubic-function growback toward the pre-loss cwnd, Next loss event the cycle repeats. Connections: Slow start cwnd roughly doubles per RTT exponential growth to Loss event detected, Loss event detected to Congestion avoidance CUBICs cubic-function growback toward the pre-loss cwnd, Congestion avoidance CUBICs cubic-function growback toward the pre-loss cwnd to Next loss event the cycle repeats, Next loss event the cycle repeats to Loss event detected.
     A["Slow start<br/>cwnd roughly doubles<br/>per RTT<br/>exponential growth"]:::blue --> B{"Loss event<br/>detected"}:::orange

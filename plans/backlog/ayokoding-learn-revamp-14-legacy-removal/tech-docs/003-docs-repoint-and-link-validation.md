@@ -16,7 +16,7 @@ longest-prefix lookup of every link against plan 10's mapping rows.
 - **Does not change**: any other line of the 94 files, any docs file that has no legacy link, the
   relative prefix in front of `apps/ayokoding-web/content/en/learn/` (the part that depends on the file's
   depth, which already satisfies the
-  [internal AyoKoding references convention](../../../../repo-governance/conventions/linking/internal-ayokoding-references.md)),
+  [internal AyoKoding references convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/linking/internal-ayokoding-references.md)),
   and the `/en/` language directory.
 
 ## Measurements
@@ -132,7 +132,7 @@ The topic word stays only when the destination course teaches it, which the keyw
 
 ### 3. The SE separation convention stays satisfied
 
-The [Programming Language Documentation Separation Convention](../../../../repo-governance/conventions/structure/programming-language-docs-separation.md)
+The [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md)
 requires each language style-guide `README.md` to carry a Prerequisite Knowledge statement that links to
 the AyoKoding learning material. These facts hold after the repoint and are checked:
 

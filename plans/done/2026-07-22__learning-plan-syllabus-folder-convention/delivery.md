@@ -28,16 +28,16 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before deleting
 the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
 The repo default. Work happens in the worktree above; a draft PR is opened against `main`; the
 PR-Review Maker→Fixer Cycle runs before the merge; `[AI]` merges once the five hardened preconditions
 hold. See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
-and the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+and the [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 
 ## Surface Exemptions (declared, not skipped)
 
@@ -287,7 +287,7 @@ flowchart TD
       a count ≥ 1; before this step it exits 1
 - [x] [AI] Verify the new prose is vendor-neutral: no vendor product name appears outside a
       `Platform Binding Examples` heading in any edited `repo-governance/` file, per the
-      [Governance Vendor-Independence Convention](../../../repo-governance/conventions/structure/governance-vendor-independence.md)
+      [Governance Vendor-Independence Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md)
       — acceptance: the repo's vendor-audit check reports zero findings for the edited files
 - [x] [AI] Regenerate the platform-binding mirrors: `npm run generate:bindings`
       — acceptance: exits 0, **and** `git status --porcelain .opencode/agents/` lists the three
@@ -402,7 +402,7 @@ flowchart TD
   `## Concepts`; plans 06 and 07 report zero REQUIRED-section misses.
 
 - [x] [AI] Create `plans/ideas/syllabus-conformance-validator.md` (_New file_) as a two-pager per the
-      [Ideas Folder convention](../../../repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers),
+      [Ideas Folder convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers),
       covering all eight required sections and citing this plan as prior art
       — acceptance: `test -f plans/ideas/syllabus-conformance-validator.md` exits 0; before this step
       it exits 1
@@ -480,7 +480,7 @@ flowchart TD
 > **Do NOT merge here.** Under the `*-to-pr` Archival-in-PR rule, the Knowledge Capture commit
 > (Phase 7) and the archival move (Phase 8) land **inside this same PR**, on the PR branch, before
 > the merge. The merge is the final step of Phase 8. See
-> [plan-execution §8 Archival-in-PR](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential).
+> [plan-execution §8 Archival-in-PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential).
 
 ### Phase 5 Gate
 
@@ -516,7 +516,7 @@ flowchart TD
 >
 > **Both siblings are bare repositories.** `git -C <repo> rev-parse --is-bare-repository` reports
 > `true` for each. Every git and tooling invocation below must therefore follow
-> [the bare-repo landing method](../../../repo-governance/development/workflow/bare-repo-landing-method.md);
+> [the bare-repo landing method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md);
 > a plain `git -C` write against either repo root will not behave as it does in `ose-public`.
 
 ### 6.1 — Confirm the propagation surface before copying anything
@@ -538,7 +538,7 @@ flowchart TD
 - [x] [AI] Create a worktree off `origin/main` per the bare-repo landing method — acceptance:
       `git -C ~/ose-projects/ose-primer worktree list` lists the new path
 - [x] [AI] Run `npm install` **and** `npm run doctor -- --fix` in the new worktree, per
-      [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)
+      [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
       — acceptance: both exit 0
 - [x] [AI] Apply the convention document and every shared-surface edit, **adapted to that repo's own
       existing text** — this is not a blind file copy. Where a sibling's `plan-checker.md` numbers its
@@ -581,7 +581,7 @@ flowchart TD
 ## Phase 7: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason

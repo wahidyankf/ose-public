@@ -383,7 +383,7 @@ Stream timed out
 Racing multiple Futures to get first completion.
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 55: Future.any and Future.race
     accDescr: Flowchart with 6 nodes and 6 connections. Nodes: Future.any starts, Server 1 800ms delay, Server 2 500ms delay, Server 3 1200ms delay, Winner returned Others cancelled, Ignored. Connections: Future.any starts to Server 1 800ms delay, Future.any starts to Server 2 500ms delay, Future.any starts to Server 3 1200ms delay, Server 2 500ms delay to Winner returned Others cancelled (fastest), Server 1 800ms delay to Ignored, Server 3 1200ms delay to Ignored.
     Start[Future.any starts] --> S1[Server 1<br/>800ms delay]
@@ -4225,7 +4225,7 @@ void main() async {                     // => Execute statement
 Implementing comprehensive testing strategies including unit, widget, integration, and property-based tests.
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 75: Advanced Testing Strategies
     accDescr: Flowchart with 12 nodes and 3 connections. Nodes: Zero wealth → 0.0, Below nisab → 0.0, Above nisab → 2.5, Negative → throws, Exactly at nisab, Nisab + 0.01, Zakat ≤ wealth always, Monotonic: wealth->zakat, ZakatCalculator, Unit, Boundary, Property. Connections: Unit to ZakatCalculator, Boundary to ZakatCalculator, Property to ZakatCalculator.
     subgraph Unit["Unit Tests"]

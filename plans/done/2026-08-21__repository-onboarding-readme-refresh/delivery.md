@@ -19,9 +19,9 @@ Before the first change-producing phase, create it with
 `claude --worktree repository-onboarding-readme-refresh` from the repository root, verify the
 resulting path with `git worktree list`, and record the exact branch in the Phase 0 execution record.
 Every later delivery unit reuses this same worktree and switches branches, per the
-[Worktree Cap](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule).
+[Worktree Cap](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule).
 Follow the
-[Plans Organization Convention](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
+[Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
 for provisioning and reconciliation.
 
 ## Delivery Mode and Worktrees
@@ -101,7 +101,7 @@ above during P0-003A: `repo-config validate` (Phase 3 may edit `repo-config.yml`
 
 Repository-wide surface (`pre-push`): the authoritative command is the registry runner itself, the
 same one Iron Rule 5 of the
-[plan-execution workflow](../../../repo-governance/workflows/plan/plan-execution/iron-rules-1-5.md#iron-rules-non-negotiable)
+[plan-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution/iron-rules-1-5.md#iron-rules-non-negotiable)
 requires before every push —
 
 ```bash
@@ -174,7 +174,7 @@ Every “full unit gates” task executes all three gates above.
 > create and complete its separate blocking plan before resuming this documentation program.
 
 **Commit thematically.** Each commit is one logically cohesive group of changes using
-[Conventional Commits](../../../repo-governance/development/workflow/commit-messages.md): plan-control
+[Conventional Commits](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md): plan-control
 changes, the documentation refresh, and any correction are separate commits, and an unrelated fix is
 never bundled into a commit that already carries another concern. Generated mirrors stay in the same
 commit as the canonical source that produced them.

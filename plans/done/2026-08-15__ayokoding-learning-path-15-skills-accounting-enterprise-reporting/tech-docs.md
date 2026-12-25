@@ -5,7 +5,7 @@
 `archive-with-plan` — this plan custodies its own `syllabus/` corpus (courses #12–#19 only) and no
 consumer **outside `plans/`** reads it. The corpus therefore moves to `plans/done/` with the plan
 folder on archival. See
-[Learning-Plan Syllabus Convention §Corpus Disposition](../../../repo-governance/conventions/structure/learning-plan-syllabus/corpus-disposition.md#corpus-disposition).
+[Learning-Plan Syllabus Convention §Corpus Disposition](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/corpus-disposition.md#corpus-disposition).
 
 ## Provenance of this split
 
@@ -434,7 +434,7 @@ Root-relative annotated tree — the scan-first source of truth for this plan's 
 **This plan owns its own `syllabus/` corpus slice and must ship the required folder layout** —
 `syllabus/README.md` with the `**Custodian**` line, plus `syllabus/courses/README.md` and
 `syllabus/paths/README.md`, per the
-[Learning-Plan Syllabus Convention §Required Folder Layout](../../../repo-governance/conventions/structure/learning-plan-syllabus/required-folder-layout.md#required-folder-layout).
+[Learning-Plan Syllabus Convention §Required Folder Layout](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/required-folder-layout.md#required-folder-layout).
 The corpus is new, so both per-subfolder READMEs are REQUIRED rather than grandfathered.
 
 **Every cross-plan row is an `[E]` growth of a file plan 14 authored**, never a re-creation. That is a

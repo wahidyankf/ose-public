@@ -5,7 +5,7 @@ depend on the processor count, admission of a service image, and offline network
 05, 08, 09, and 11 created (HC1 to HC8, S1 to S9, CL1 to CL4 and CC1 to CC7, FILL1, FILL2, TC1, TC2) without changing
 them, and keeps the definition-of-done floors plan-local. The rules-propagation phase of
 [../delivery.md](../delivery.md) runs the repository's
-[Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) workflow over the inventory
+[Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) workflow over the inventory
 below, then the Rules Quality Gate (at most 2 cycles). Only one repository is affected: `ose-public`. The private
 sibling and the upstream tools (RHINO, HIPPO) are independent and are not consulted or notified.
 

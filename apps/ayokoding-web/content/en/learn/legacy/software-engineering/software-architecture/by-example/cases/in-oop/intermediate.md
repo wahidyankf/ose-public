@@ -195,7 +195,7 @@ export interface PurchaseOrderRepository {
 Spring Boot 4 ships a modernised `JdbcClient` (Spring Framework 6.1+) that is leaner than `JdbcTemplate` and does not require a full JPA entity graph. The adapter lives in `infrastructure`, implements the port interface from `application`, and maps between the domain record and SQL rows. The port interface is never modified to accommodate the adapter:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: IssuePurchaseOrder ServiceImpl (application package), PurchaseOrder Repository (application package), JdbcPurchaseOrder Repository @Repository (infrastructure), InMemoryPORepository (test). Connections: IssuePurchaseOrder ServiceImpl (application package) to PurchaseOrder Repository (application package) (declares dependency on), PurchaseOrder Repository (application package) to JdbcPurchaseOrder Repository @Repository (infrastructure) (satisfied in production), PurchaseOrder Repository (application package) to InMemoryPORepository (test) (satisfied in tests).
     svc["IssuePurchaseOrder<br/>ServiceImpl<br/>(application<br/>package)"]:::orange
@@ -1660,7 +1660,7 @@ class InProcessEventBus {
 The domain event publisher port is a plain interface (or equivalent structural type) in the `application` package. Its implementations — an in-memory adapter for tests and an outbox adapter for production — satisfy the same port contract:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: EventPublisher interface (application package), InMemoryEvent Publisher (test infrastructure), OutboxEventPublisher @Component (infrastructure), IssuePurchaseOrder ServiceImpl (application package). Connections: EventPublisher interface (application package) to InMemoryEvent Publisher (test infrastructure) (satisfied in tests), EventPublisher interface (application package) to OutboxEventPublisher @Component (infrastructure) (satisfied in production), IssuePurchaseOrder ServiceImpl (application package) to EventPublisher interface (application package) (calls).
     port["EventPublisher<br/>interface<br/>(application<br/>package)"]:::orange
@@ -3778,7 +3778,7 @@ export function isWithinQuantityTolerance(po: PurchaseOrder, receivedQty: number
 The ACL adapter lives in `receiving.infrastructure`. It imports the `purchasing` context's application-layer port (not the domain layer) and translates into `receiving`'s own domain types:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: purchasing domain/PurchaseOrder record, purchasing application/ PORepository port, receiving infra/ PurchaseOrderAcl, receiving application/ PurchasedItemsPort, receiving domain/ PurchasedItems record. Connections: purchasing application/ PORepository port to receiving infra/ PurchaseOrderAcl (queried by), purchasing domain/PurchaseOrder record to receiving infra/ PurchaseOrderAcl (translated by), receiving infra/ PurchaseOrderAcl to receiving domain/ PurchasedItems record (returns), receiving infra/ PurchaseOrderAcl to receiving application/ PurchasedItemsPort (satisfies).
     purdom["purchasing<br/>domain/PurchaseOrder<br/>record"]:::blue

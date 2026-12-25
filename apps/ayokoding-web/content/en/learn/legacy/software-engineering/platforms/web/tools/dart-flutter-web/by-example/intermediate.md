@@ -901,7 +901,7 @@ class _ImplicitAnimationDemoState extends State<ImplicitAnimationDemo> {
 Explicit animations use `AnimationController` for full control over playback: start, stop, reverse, repeat, and seek. They are essential for looping animations, sequenced animations, and animations triggered by user gestures. `Tween` defines value range; `CurvedAnimation` applies easing.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 36: Explicit Animations
   accDescr: Graph with 4 nodes and 3 connections. Nodes: AnimationController drives time 0.0 to 1.0, CurvedAnimation applies easing curve, Tween.animate maps 0.0-1.0 to typed values, AnimatedBuilder rebuilds on each frame. Connections: AnimationController drives time 0.0 to 1.0 to CurvedAnimation applies easing curve, CurvedAnimation applies easing curve to Tween.animate maps 0.0-1.0 to typed values, Tween.animate maps 0.0-1.0 to typed values to AnimatedBuilder rebuilds on each frame.
   A["AnimationController<br/>drives time 0.0 to<br/>1.0"] --> B["CurvedAnimation<br/>applies easing curve"]

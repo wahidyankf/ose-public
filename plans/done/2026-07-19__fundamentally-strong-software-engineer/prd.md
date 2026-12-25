@@ -624,7 +624,7 @@ introduce a third-party dependency it is:
 
 - **Pinned to an exact version** (no floating ranges), chosen as the latest patch with **no open CVE**.
 - **Verified CVE-clean across the five policy sources** of the repo's
-  [dependency-bump planning workflow](../../../repo-governance/workflows/repo/repo-dependency-bump-planning.md):
+  [dependency-bump planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/repo/repo-dependency-bump-planning.md):
   **NVD, GitHub Security Advisories, the Snyk vulnerability DB, the vendor's own advisory page, and
   CISA KEV**. A dependency on CISA KEV, or with EPSS ≥ 0.5, is not used in a teaching example until a
   patched version clears all five.
@@ -983,7 +983,7 @@ The syllabus enumeration and the delivery checkboxes must stay 1:1 (same count, 
 grounded in authoritative sources (official docs, canonical books/tutorials, standard curricula) and
 is genuinely comprehensive rather than invented. The researcher returns the sized inventory (slugs +
 one-line specs + verify observables); the syllabus enumeration and delivery mirror are written from
-it. Per the [Web Research Delegation Convention](../../../repo-governance/conventions/writing/web-research-delegation.md),
+it. Per the [Web Research Delegation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/web-research-delegation.md),
 `web-researcher` is the default primitive for this inventory work.
 
 **Concept enumeration (`co-NN`, 1:1 delivery mirror)**: examples are not the only enumerated unit —

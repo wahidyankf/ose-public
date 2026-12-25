@@ -111,7 +111,7 @@ The Kotlin API configures Flyway programmatically. `Flyway.configure()` returns 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Flyway Kotlin configuration builder chain
-graph LR
+graph TD
     accTitle: Example 3: Flyway.configure.dataSource Setup
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Flyway.configure(), .dataSource(url, user, pw), .load(), Flyway instance ready to use. Connections: Flyway.configure() to .dataSource(url, user, pw), .dataSource(url, user, pw) to .load(), .load() to Flyway instance ready to use.
     A["Flyway.configure()"]:::blue

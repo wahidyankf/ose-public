@@ -378,7 +378,7 @@ while every build actually runs on `1.95.0`. The check cannot detect the drift i
 
 **Why `1.95.0` and not the newest.** Latest stable is **1.97.1**, released 2026-07-14 — 25 days old
 at plan authoring, so it fails the 60-day soak the
-[dependency bump policy](../../../repo-governance/development/workflow/dependency-bump-policy.md)
+[dependency bump policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 requires on Path B. `1.95.0` is what the repos already run, so unification carries **zero
 version-change risk** and keeps this plan's CI-performance thesis separable from a version bump. A
 later bump is explicitly out of scope here and must run the policy's own soak and CVE checks.
@@ -554,7 +554,7 @@ Markers: `[E]` edited · `[N]` new · `[D]` deleted · `[G]` generated (never ha
 
 - **Generated artifacts are not optional touches.** `package.json`'s `lint-staged` block and the three
   `.husky/` shims are emitted by `gate emit`; `.opencode/`, `.cursor/`, and `.amazonq/` are emitted by
-  `npm run generate:bindings`. Per [File-Touch Discipline](../../../repo-governance/development/practice/file-touch-discipline.md)
+  `npm run generate:bindings`. Per [File-Touch Discipline](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/file-touch-discipline.md)
   they belong on the ledger and land in the **same commit** as the source that produced them.
 - **Ordering is load-bearing.** DD-3 (`ci_group` required) must land before DD-4 (build-once artifact),
   because the workflow's matrix source changes shape first. DD-1 must land before the CI sites are

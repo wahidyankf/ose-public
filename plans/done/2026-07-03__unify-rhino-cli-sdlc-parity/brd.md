@@ -32,7 +32,7 @@ AI agent) who learns any surface in one repo applies that knowledge unchanged in
   additionally carry `contracts`/`java`/`test-coverage` dirs public lacks — so the canonical BDD
   surface is the reconciled union of all three, and the tool that
   enforces spec coverage everywhere is itself only harness-wired in one of three repos. [Repo-grounded]
-- **Parity-loop cost.** The [multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+- **Parity-loop cost.** The [multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
   cannot be near-mechanical while the three rhino-cli codebases are structurally different. Byte
   identity is what makes propagation a copy, not a translation. [Repo-grounded]
 

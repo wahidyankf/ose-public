@@ -684,7 +684,7 @@ postgresViewRepo = GetPurchaseOrderView $ \i -> do
 Every output port that performs I/O wraps its return type in both an asynchronous effect and a result type. Composing two such calls without a helper requires explicit nesting and result inspection at each step. Each language provides a mechanism — computation expressions, threading macros, pipe helpers, or monad transformers — that restores a linear pipeline reading style while preserving full error propagation.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 28: Async Output Port — Async> Composition
     accDescr: Graph with 4 nodes and 4 connections. Nodes: save port Async Result unit, publish port Async Result unit, Ok track happy path, Error track short-circuit. Connections: save port Async Result unit to publish port Async Result unit (Ok ()), save port Async Result unit to Error track short-circuit (Error e), publish port Async Result unit to Ok track happy path (Ok ()), publish port Async Result unit to Error track short-circuit (Error e).
     A["save port<br/>Async Result unit"]:::blue
@@ -6345,7 +6345,7 @@ demo = do
 A port contract test suite runs the same assertions against every adapter implementation. Passing the same test suite against the in-memory adapter and the Postgres adapter proves they are interchangeable without any coupling between them.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 44: Port Contract Testing — Verifying Every Adapter Satisfies the Same Spec
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Port Contract Test Suite, In-Memory Adapter, Postgres Adapter (stub), All Green, All Green. Connections: Port Contract Test Suite to In-Memory Adapter (same tests), Port Contract Test Suite to Postgres Adapter (stub) (same tests), In-Memory Adapter to All Green (passes), Postgres Adapter (stub) to All Green (passes).
     CONTRACT["Port Contract<br/>Test Suite"]:::blue
@@ -10143,7 +10143,7 @@ demo = do
 This final intermediate example shows a composition root that wires the `purchasing` and `receiving` contexts together: `PurchaseOrderRepository`, `GoodsReceiptNoteRepository`, `ApprovalRouterPort`, and `ObservabilityPort` — all assembled in one place, with the application services accepting only port types.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 55: Composition Root for the Full Purchasing + Receiving Flow
     accDescr: Graph with 7 nodes and 11 connections. Nodes: Composition Root, PurchaseOrder Repository Postgres adapter, GoodsReceiptNote Repository Postgres adapter, ApprovalRouterPort In-process adapter, ObservabilityPort Console adapter, submitPO service, recordGRN service. Connections: Composition Root to PurchaseOrder Repository Postgres adapter, Composition Root to GoodsReceiptNote Repository Postgres adapter, Composition Root to ApprovalRouterPort In-process adapter, Composition Root to ObservabilityPort Console adapter, Composition Root to submitPO service, Composition Root to recordGRN service, PurchaseOrder Repository Postgres adapter to submitPO service, GoodsReceiptNote Repository Postgres adapter to recordGRN service, ApprovalRouterPort In-process adapter to submitPO service, ObservabilityPort Console adapter to submitPO service, ObservabilityPort Console adapter to recordGRN service.
     ROOT["Composition Root"]:::orange

@@ -13,7 +13,7 @@ mode and the trade-off the team accepts.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Mental model
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Requirements and load, Estimate a bottleneck, Choose a building block, Name failure and trade-off. Connections: Requirements and load to Estimate a bottleneck, Estimate a bottleneck to Choose a building block, Choose a building block to Name failure and trade-off.
     A["Requirements<br/>and load"]:::blue --> B["Estimate a<br/>bottleneck"]:::orange

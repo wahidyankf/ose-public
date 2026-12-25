@@ -31,10 +31,10 @@ families rather than maintaining a fragile duplicate list.
 2. Read the workflow’s `name`, `on`, permissions, and reusable-workflow call
    before assuming what it changed.
 3. For a failed quality check, reproduce the named local command from the
-   [development guides](../../repo-governance/development/README.md).
+   [development guides](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/README.md).
 4. Treat a queued run as a capacity signal first. OSE repositories share a
    limited runner pool; follow the
-   [CI monitoring guidance](../../repo-governance/development/workflow/ci-monitoring.md)
+   [CI monitoring guidance](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md)
    before changing code or configuration.
 
 ## Maintenance boundaries
@@ -50,8 +50,8 @@ families rather than maintaining a fragile duplicate list.
   names are a contract with the private repository.
 - A workflow can run scheduled or managed delivery work; that does not make it
   the local onboarding route.
-- Follow the [CI conventions](../../repo-governance/development/infra/ci-conventions.md)
-  and [workflow naming convention](../../repo-governance/development/infra/github-actions-workflow-naming.md)
+- Follow the [CI conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/ci-conventions.md)
+  and [workflow naming convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/github-actions-workflow-naming.md)
   when changing automation.
 
 ## Related guides
@@ -59,5 +59,5 @@ families rather than maintaining a fragile duplicate list.
 - [Composite Actions](../actions/README.md) — shared toolchain setup
 - [CI/CD reference](../../docs/reference/system-architecture/ci-cd.md) — how
   quality and delivery fit together
-- [Repository validation](../../repo-governance/development/quality/repository-validation.md)
+- [Repository validation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/repository-validation.md)
   — local checks and their purpose

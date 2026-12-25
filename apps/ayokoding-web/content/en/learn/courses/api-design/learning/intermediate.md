@@ -790,7 +790,7 @@ demonstrate the contract.
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Teal #029E73, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 40: 429 Too Many Requests + Retry-After
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Budget: 3, Budget: 0, 429 + Retry-After: 60. Connections: Budget: 3 to Budget: 0 (calls 1-3: 200 OK), Budget: 0 to 429 + Retry-After: 60 (call 4).
     A["Budget: 3"] -->|calls 1-3: 200 OK| D["Budget: 0"]

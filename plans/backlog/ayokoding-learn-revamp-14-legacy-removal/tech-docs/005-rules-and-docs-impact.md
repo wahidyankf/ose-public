@@ -206,7 +206,7 @@ If execution surfaces a candidate that holds beyond this deletion, it goes throu
 
 ## Rules-propagation steps
 
-The repository's [Rules Propagation workflow](../../../../repo-governance/workflows/quality/rules-propagation.md)
+The repository's [Rules Propagation workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md)
 is the required route for any edit to a rule-bearing path; it is named in a commit-time notice. These are
 the nine steps, in order, each with the record it leaves and the acceptance that closes it. The record is
 the placement record `local-tmp/ayokoding-learn/plan-14/rules-placement.md` plus the phase evidence
@@ -225,7 +225,7 @@ file; neither holds an absolute path.
 | 9    | Verify and close        | `LINT-MD` exits 0; read the changed text once for closure; reconcile the placement record with `rtk git status --short` so every changed path is accounted for. Then run the Rules Quality Gate (below) and record the propagation `status`                                                                                                                                                                                                                                                     | Exit 0; no unexplained path; `status` is `landed`, or `not triggered` per RC3 or RC4           |
 
 **Rules Quality Gate.** After step 9's checks, the executor requests the
-[Rules Quality Gate](../../../../repo-governance/workflows/quality/rules-quality-gate.md) with `subject`
+[Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) with `subject`
 "RC1 to RC6 and their reasons" (kind `effective`), `mode` `normal`, and `max-cycles` 2. Its built-in limit
 is higher than this plan's cap, so the input is always passed. Acceptance: a verdict of `PASS` or
 `PASS_WITH_FINDINGS` with no open blocking row. A rule that still fails after cycle 2 is `BLOCKED`: it is
@@ -241,7 +241,7 @@ deletes the tree comes after the docs batches and the rule edits that remove lin
 
 ## Docs propagation
 
-The repository's [Docs Propagation workflow](../../../../repo-governance/workflows/quality/docs-propagation.md)
+The repository's [Docs Propagation workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md)
 runs after the rule edits. Its inputs and outputs for this plan:
 
 | Surface                                                                                      | Action                                                                                                                                                                          | Owner               |

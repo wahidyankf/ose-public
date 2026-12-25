@@ -22,6 +22,6 @@ This section points to the security reference material used when shaping or revi
 
 ## When to use this section
 
-Start here when you need vocabulary or a source reference for a security discussion. For the rules that govern repository work, read [the security conventions](../../../repo-governance/conventions/security/README.md). For the product-level structure those rules help protect, use the [system architecture reference](../system-architecture/README.md).
+Start here when you need vocabulary or a source reference for a security discussion. For the rules that govern repository work, read [the security conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/README.md). For the product-level structure those rules help protect, use the [system architecture reference](../system-architecture/README.md).
 
 Never place credentials, tokens, production identifiers, or real environment values in these documents or any other tracked file.

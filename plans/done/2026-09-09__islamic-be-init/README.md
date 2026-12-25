@@ -98,6 +98,6 @@ Phase 7 captures knowledge; Phase 8 archives the plan.
 
 - [`lms-init`](../../in-progress/lms-init/README.md) — the Java lane plan this one builds on; authored in PR
   #487, execution pending
-- [BDD standard](../../../repo-governance/development/behaviour-driven-development.md)
-- [Nx Target Standards](../../../repo-governance/development/infra/nx-targets.md)
-- [Cross-Repo rhino-cli Byte-Identity Standard](../../../repo-governance/development/infra/nx-targets/cache-cross-repo-byte-identity.md)
+- [BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md)
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
+- [Cross-Repo rhino-cli Byte-Identity Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/cache-cross-repo-byte-identity.md)

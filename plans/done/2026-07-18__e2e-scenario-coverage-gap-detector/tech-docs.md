@@ -240,7 +240,7 @@ manifests and `project.json` target wiring are repo-specific (different e2e proj
   and node-free) `[Repo-grounded: apps/ayokoding-www-fe-e2e/project.json runs`npx bddgen`]`.
 
 No new third-party crate is anticipated; if one is required it follows the
-[Dependency Bump Stability & Safety Policy](../../../repo-governance/development/workflow/dependency-bump-policy.md)
+[Dependency Bump Stability & Safety Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 and both `Cargo.toml` and `Cargo.lock` propagate under byte-identity.
 
 ## Rollback
@@ -275,7 +275,7 @@ rollback is a straightforward revert at three independent granularities:
 
 ## Testing Strategy
 
-Per the [Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md),
+Per the [Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md),
 tests precede implementation. The `prd.md` Gherkin scenarios are the source of the first failing
 tests. The `rhino-cli` cucumber-rs harness is deferred repo-wide; behavior is covered by Rust
 `#[cfg(test)]` unit tests plus the shadow-diff, matching every other `rhino-cli` command
@@ -299,7 +299,7 @@ in `e2e-coverage.feature`, satisfying the specs/Gherkin completeness rule.
 ## Specs & Gherkin Completeness
 
 This plan changes observable behavior under `apps/` (a new `rhino-cli` command) and `specs/`, so per
-the [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+the [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 it carries companion Gherkin (`e2e-coverage.feature`) and a `specs:coverage`/`specs:behavior:coverage`
 gate in the delivery checklist. Not exempt.
 

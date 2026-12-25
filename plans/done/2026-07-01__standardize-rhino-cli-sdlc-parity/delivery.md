@@ -15,7 +15,7 @@
 > **Multi-repo note**: This plan is authored in `ose-public`. Phases 0–2 execute here. Phases 3–4
 > execute in `ose-primer` and `ose-infra` respectively — each begins by propagating this plan folder
 > and the two reference docs into the sibling repo (per the
-> [multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)),
+> [multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)),
 > then converging that repo in its own working tree. ose-infra is a **bare** repo worked only
 > through linked worktrees — all operations execute from a linked worktree (the bare top-level
 > directory has no working tree; `git status` there fails), never a direct checkout.
@@ -34,8 +34,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before
 deleting the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ---
 

@@ -4470,7 +4470,7 @@ spec:
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: => Service: stable network endpoint for the pod replicas — DNS-resolvable cluster-internal address
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: CI workflow (build + push OCI image), Kubernetes Secret (DB password, bank API key), Kubernetes ConfigMap (DATASOURCE_URL, ports), Deployment (2 replicas), Service ClusterIP :80 → :8080, PostgreSQL (postgres-svc), Prometheus (/actuator/ prometheus :8081). Connections: CI workflow (build + push OCI image) to Deployment (2 replicas) (OCI image pull), Kubernetes Secret (DB password, bank API key) to Deployment (2 replicas) (envFrom secretRef), Kubernetes ConfigMap (DATASOURCE_URL, ports) to Deployment (2 replicas) (envFrom configMapRef), Deployment (2 replicas) to PostgreSQL (postgres-svc) (HikariCP adapter DATASOURCE_URL), Deployment (2 replicas) to Prometheus (/actuator/ prometheus :8081) (Prometheus scrape :8081), Service ClusterIP :80 → :8080 to Deployment (2 replicas) (routes :80 → pod :8080).
     ci["CI workflow<br/>(build + push OCI<br/>image)"]:::orange
@@ -4835,7 +4835,7 @@ data:
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Extend apps/procurement-platform-be/deploy/k8s/configmap.yaml with observability keys
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: HTTP request (Spring @RestController), ObservationRegistry (Micrometer), Micrometer Tracing (Brave bridge), Micrometer Metrics (Prometheus registry), OTLP Collector (otel-collector-svc :4318), Prometheus (/actuator/ prometheus). Connections: HTTP request (Spring @RestController) to ObservationRegistry (Micrometer) (observation. start()), ObservationRegistry (Micrometer) to Micrometer Tracing (Brave bridge) (span emitted), ObservationRegistry (Micrometer) to Micrometer Metrics (Prometheus registry) (timer recorded), Micrometer Tracing (Brave bridge) to OTLP Collector (otel-collector-svc :4318) (OTLP/HTTP export), Micrometer Metrics (Prometheus registry) to Prometheus (/actuator/ prometheus) (scrape).
     req["HTTP request<br/>(Spring<br/>@RestController)"]:::blue

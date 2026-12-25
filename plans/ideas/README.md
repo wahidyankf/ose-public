@@ -12,7 +12,7 @@ ideas/ (two-pagers) → backlog/ (full 6-doc plans) → in-progress/ → done/
 
 ## Two-Pagers
 
-Grouped into Eisenhower quadrants by [`plan-ideas-grooming`](../../repo-governance/workflows/plan/plan-ideas-grooming.md).
+Grouped into Eisenhower quadrants by [`plan-ideas-grooming`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-ideas-grooming.md).
 
 ### Q1 — Urgent & Important
 
@@ -110,9 +110,9 @@ promoted yet" is a legitimate state, distinct from "rejected".
 
 ## See Also
 
-- [Plans Organization Convention → Ideas Folder (Two-Pagers)](../../repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers)
+- [Plans Organization Convention → Ideas Folder (Two-Pagers)](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers)
   — the authoritative convention, template, and discipline.
-- [Knowledge Capture Convention](../../repo-governance/development/quality/knowledge-capture.md) —
+- [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md) —
   routes future-work learnings from plan execution here as two-pagers.
 
 ## Grooming Log
@@ -150,7 +150,7 @@ run's repo set is the two repositories under active coordination — `beaver-nes
 obligation and was not swept.
 
 - **Pre-grooming additions** (3), filed directly per the
-  [Ideas Folder convention](../../repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers)
+  [Ideas Folder convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers)
   and then swept by this run: `next-image-builds-cannot-resolve-ts-env-loader.md` (Q1),
   `fsharp-env-loader-covers-markers-are-inert.md` (Q2), `next-standalone-output-parity.md` (Q4). All
   three surfaced during the runtime-port-override delivery (PR #230) and were deliberately excluded

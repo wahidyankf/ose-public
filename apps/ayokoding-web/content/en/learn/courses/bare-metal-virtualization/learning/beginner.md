@@ -606,7 +606,7 @@ These ten small diagrams reinforce the named relationships; their labels carry m
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Hardware, KVM host. Connections: Hardware to KVM host.
   A["Hardware"]:::blue --> B["KVM host"]:::teal
@@ -617,7 +617,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: KVM, QEMU devices. Connections: KVM to QEMU devices.
   A["KVM"]:::blue --> B["QEMU devices"]:::orange
@@ -628,7 +628,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Host kernel, LXC shares kernel. Connections: Host kernel to LXC shares kernel.
   A["Host kernel"]:::blue --> B["LXC shares kernel"]:::teal
@@ -639,7 +639,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Proxmox API, UI and CLI. Connections: Proxmox API to UI and CLI.
   A["Proxmox API"]:::blue --> B["UI and CLI"]:::orange
@@ -650,7 +650,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: VM lifecycle, Health check. Connections: VM lifecycle to Health check.
   A["VM lifecycle"]:::blue --> B["Health check"]:::teal
@@ -661,7 +661,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Direct disks, ZFS RAID-Z. Connections: Direct disks to ZFS RAID-Z.
   A["Direct disks"]:::blue --> B["ZFS RAID-Z"]:::orange
@@ -672,7 +672,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Dataset, Snapshot. Connections: Dataset to Snapshot.
   A["Dataset"]:::blue --> B["Snapshot"]:::teal
@@ -683,7 +683,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Template, Cloud-init guest. Connections: Template to Cloud-init guest.
   A["Template"]:::blue --> B["Cloud-init guest"]:::orange
@@ -694,7 +694,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Votes, Quorum majority. Connections: Votes to Quorum majority.
   A["Votes"]:::blue --> B["Quorum majority"]:::teal
@@ -705,7 +705,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05.
-flowchart LR
+flowchart TD
   accTitle: Beginner architecture snapshots
   accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Approved lab, Read-only inspection. Connections: Approved lab to Read-only inspection.
   A["Approved lab"]:::blue --> B["Read-only inspection"]:::orange

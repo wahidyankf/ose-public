@@ -31,8 +31,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before
 deleting the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ### Additional worktrees (sibling repositories)
 
@@ -54,12 +54,12 @@ head of Phases 6 and 7 and `tech-docs.md` DD-13.
 
 Work happens in the worktree declared above, and in each sibling repository's own worktree. Each
 delivery unit integrates through a draft PR against that repository's `main`, runs the
-[PR-Review Maker→Fixer Cycle](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+[PR-Review Maker→Fixer Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
 (3 sequential CI-gated cycles), and is merged by `[AI]` once the hardened preconditions hold.
 
 **Plan-docs-only carve-out.** Phases 1, 8, and 9 touch only `plans/**` in `ose-public` and therefore
 push direct to `origin main` from the primary checkout, opening no PR, per the
-[plan-planning workflow](../../../repo-governance/workflows/plan/plan-planning.md). That is a
+[plan-planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md). That is a
 deliberate exception recorded in `tech-docs.md` DD-8, not an oversight.
 
 **Archival-in-PR exception (DD-8 extension).** Under `worktree-to-pr`, archival (`git mv` to
@@ -67,9 +67,9 @@ deliberate exception recorded in `tech-docs.md` DD-8, not an oversight.
 archival to Phase 9 (plan-docs-only direct push) because PR 1 is a prerequisite for PRs 2 and 3 —
 archiving inside PR 1 would declare the plan complete while two-thirds of its delivery units remain
 unopened. See `tech-docs.md` DD-8 for the full rationale and the
-[PR Review Quality Gate workflow §Done-Definition, Three-repo nuance](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes).
+[PR Review Quality Gate workflow §Done-Definition, Three-repo nuance](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes).
 
-See [Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
+See [Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
 
 ## Parallelization Model
 
@@ -157,7 +157,7 @@ These blocks are referenced by name from the phase gates below. Run them whereve
 - [x] [AI] Push to this delivery unit's PR branch — acceptance: `git push` exits 0
 - [x] [AI] Monitor the PR's check run, polling every **2 minutes** with a single
       `gh run view --json status,conclusion` per wakeup — never `gh run watch`, never a tight loop
-      (see [CI Monitoring](../../../repo-governance/development/workflow/ci-monitoring.md))
+      (see [CI Monitoring](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md))
 - [x] [AI] Verify ALL CI checks pass — acceptance: every check's `conclusion` is `success`
 - [x] [AI] If any CI check fails, fix the root cause and push a follow-up commit — never bypass
 - [x] [AI] Repeat until ALL checks pass with zero failures
@@ -360,7 +360,7 @@ These blocks are referenced by name from the phase gates below. Run them whereve
       `adopt-cursor-platform-binding`
 - [x] [AI] Initialise the toolchain for the new worktree: `npm install && npm run doctor -- --fix`
       — acceptance: both exit 0 (see
-      [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md))
+      [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md))
 
 ### TDD Cycle A — the Cursor model-tier mapping
 
@@ -673,7 +673,7 @@ These blocks are referenced by name from the phase gates below. Run them whereve
   `Given a Claude agent whose frontmatter carries no model field` step, and the single
   `When the developer runs harness bindings generate` step. This scaffolding is
   non-Gherkin-tagged per the
-  [Gherkin-Tagged Delivery Steps rule](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
+  [Gherkin-Tagged Delivery Steps rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
   — it defines no `Then`/`And` bodies and binds no scenario by itself; Cycles E1 through E4 each
   add their own single scenario's `Then`/`And` steps on top of it
   — command: `cargo test --manifest-path apps/rhino-cli/Cargo.toml --test cursor_binding --no-run`
@@ -1605,11 +1605,11 @@ These blocks are referenced by name from the phase gates below. Run them whereve
       to the PR branch
       — acceptance: three completed cycles are visible in the PR's review history and the final
       cycle's CI run is green. See the
-      [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+      [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 - [x] [AI] Mark the PR ready: `gh pr ready` — acceptance: the PR is no longer in draft state
 - [x] [AI] Merge PR 1 once all five hardened preconditions hold
       — acceptance: `gh pr view --json state --jq '.state'` returns `MERGED`. Per the
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md), `[AI]`
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md), `[AI]`
       is the default merge actor here; no `[HUMAN]` merge gate is declared for this plan.
 - [x] [AI] Fast-forward the primary checkout's local `main` after the merge — a side-worktree push
       advances `origin/main` but leaves local `main` silently behind
@@ -2097,7 +2097,7 @@ These blocks are referenced by name from the phase gates below. Run them whereve
 > _Repository: `ose-public`, primary checkout on `main` (plan-docs-only carve-out). **No PR.**_
 >
 > Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason

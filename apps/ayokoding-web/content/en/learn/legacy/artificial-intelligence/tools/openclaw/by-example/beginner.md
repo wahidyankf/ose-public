@@ -17,7 +17,7 @@ OpenClaw is distributed as an npm package requiring Node.js 22.19+ or 24+ (recom
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 1: Installing OpenClaw
     accDescr: Graph with 4 nodes and 3 connections. Nodes: npm install, openclaw CLI, ~/.openclaw/, Gateway Daemon. Connections: npm install to openclaw CLI (global install), openclaw CLI to ~/.openclaw/ (onboard), ~/.openclaw/ to Gateway Daemon (start).
     A["npm install"]
@@ -750,7 +750,7 @@ Skills are markdown files that teach the agent how to perform specific tasks. A 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 21: Your First Skill — Hello World
     accDescr: Graph with 4 nodes and 4 connections. Nodes: SKILL.md, YAML Frontmatter name, description, Markdown Body Instructions, Agent Behavior. Connections: SKILL.md to YAML Frontmatter name, description, SKILL.md to Markdown Body Instructions, YAML Frontmatter name, description to Agent Behavior, Markdown Body Instructions to Agent Behavior.
     A["SKILL.md"]

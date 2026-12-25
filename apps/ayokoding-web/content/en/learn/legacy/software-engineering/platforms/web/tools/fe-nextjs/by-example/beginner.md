@@ -26,7 +26,7 @@ Server Components are Next.js default. They run on the server and send HTML to t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 1: Basic Server Component
   accDescr: Graph with 5 nodes and 5 connections. Nodes: Request, Server Component, Database/API, HTML Response, Browser. Connections: Request to Server Component, Server Component to Database/API, Database/API to Server Component, Server Component to HTML Response, HTML Response to Browser.
   A[Request] --> B[Server Component]
@@ -165,7 +165,7 @@ Client Components opt-in with 'use client' directive. They enable React hooks, e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 3: Adding Client Component with use client
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Server Component page.tsx, Client Component CounterButton.tsx, Browser State, Click Events, Browser HTML. Connections: Server Component page.tsx to Client Component CounterButton.tsx (renders), Client Component CounterButton.tsx to Browser State (useState), Client Component CounterButton.tsx to Click Events (event handlers), Server Component page.tsx to Browser HTML (no JS sent).
   A[Server Component<br/>page.tsx] -->|renders| B[Client Component<br/>CounterButton.tsx]
@@ -593,7 +593,7 @@ Next.js Link component enables client-side navigation with prefetching. It's fas
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 6: Navigation with Link Component
   accDescr: Graph with 7 nodes and 5 connections. Nodes: Link hover, Prefetch /about, Code cached in browser, Link click, Client-side navigation, Instant page transition, No full page reload. Connections: Link hover to Prefetch /about, Prefetch /about to Code cached in browser, Link click to Client-side navigation, Client-side navigation to Instant page transition, Client-side navigation to No full page reload.
   A[Link hover] --> B[Prefetch /about]
@@ -854,7 +854,7 @@ Server Actions are async functions that run on the server. They enable backend l
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 8: Basic Server Action for Form Handling
   accDescr: Graph with 6 nodes and 5 connections. Nodes: HTML Form, Server Action use server, Validate Input, Database Write, revalidatePath, Updated UI. Connections: HTML Form to Server Action use server (submit), Server Action use server to Validate Input, Validate Input to Database Write, Database Write to revalidatePath, revalidatePath to Updated UI.
   A[HTML Form] -->|submit| B[Server Action<br/>use server]
@@ -1225,7 +1225,7 @@ Server Actions can revalidate cached data after mutations. Use revalidatePath or
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 10: Server Action with Revalidation
   accDescr: Graph with 6 nodes and 5 connections. Nodes: Server Action, Update Database, revalidatePath /donations, Stale cache cleared, Next request fetches fresh data, User sees updated list. Connections: Server Action to Update Database, Update Database to revalidatePath /donations, revalidatePath /donations to Stale cache cleared, Stale cache cleared to Next request fetches fresh data, Next request fetches fresh data to User sees updated list.
   A[Server Action] --> B[Update Database]
@@ -1404,7 +1404,7 @@ Server Components can fetch multiple data sources in parallel using Promise.all.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 11: Parallel Data Fetching
   accDescr: Graph with 7 nodes and 6 connections. Nodes: Fetch Donations, Fetch Stats, Render: 300ms, Promise.all, Fetch Donations, Fetch Stats, Render: 100ms. Connections: Fetch Donations to Fetch Stats, Fetch Stats to Render: 300ms, Promise.all to Fetch Donations, Promise.all to Fetch Stats, Fetch Donations to Render: 100ms, Fetch Stats to Render: 100ms.
   subgraph Sequential["Sequential (slow)"]
@@ -2406,7 +2406,7 @@ Use generateMetadata function to create metadata based on dynamic route paramete
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 18: Dynamic Metadata with generateMetadata
   accDescr: Graph with 7 nodes and 6 connections. Nodes: Request /posts/1, generateMetadata, Fetch post data, Build Metadata object, title: post.title, description: post.excerpt, openGraph.image: post.image. Connections: Request /posts/1 to generateMetadata, generateMetadata to Fetch post data, Fetch post data to Build Metadata object, Build Metadata object to title: post.title, Build Metadata object to description: post.excerpt, Build Metadata object to openGraph.image: post.image.
   A[Request /posts/1] --> B[generateMetadata]
@@ -3282,7 +3282,7 @@ The `template.tsx` file creates a new instance on every navigation, while `layou
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 26: template.tsx vs layout.tsx Behavior
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Navigate /a, layout.tsx persists, template.tsx remounts, Navigate /b, template.tsx new instance. Connections: Navigate /a to layout.tsx persists, Navigate /a to template.tsx remounts, Navigate /b to layout.tsx persists, Navigate /b to template.tsx new instance.
   A[Navigate /a] --> B[layout.tsx persists]

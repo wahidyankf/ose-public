@@ -43,7 +43,7 @@ couples typography to viewport width. See
   placed below the roster (settled decision D3). This **rewords the AC-32 Gherkin scenario**.
 - **R5** — the fix-caused desktop horizontal-overflow regression, with a reproducing regression
   test at the real e2e layer per the
-  [Regression Test Mandate](../../../repo-governance/development/quality/regression-test-mandate.md).
+  [Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md).
 - **Tap targets** — the `(Source)` evidence links reach WCAG 2.5.8's 24x24 CSS px minimum.
 - **Capability-class rename** — the third rated class becomes `haiku`, so the rated vocabulary reads
   **opus / sonnet / haiku** rather than two model-tier names plus one weight adjective

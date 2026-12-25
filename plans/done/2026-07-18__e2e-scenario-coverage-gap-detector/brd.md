@@ -73,5 +73,5 @@ the artifacts:
 ## Related
 
 - [prd.md](./prd.md) — the testable acceptance scenarios that operationalize these goals.
-- [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+- [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 - [SDLC Gate Standard — rhino-cli Byte-Identity Boundary](../../../docs/reference/sdlc-gate-standard.md#rhino-cli-byte-identity-boundary)

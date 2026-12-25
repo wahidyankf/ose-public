@@ -1302,7 +1302,7 @@ main = do
 MVC separates a program into a Model (data and rules), a View (formatting output), and a Controller (coordinating input and response). In FP, each MVC component is a group of pure functions: the Controller receives input, asks the Model to process it, then passes results to the View for display.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 5: Model-View-Controller Basics
     accDescr: Graph with 4 nodes and 5 connections. Nodes: User Input, Controller module (coordinates), Model module (data + rules), View module (formats output). Connections: User Input to Controller module (coordinates) (request), Controller module (coordinates) to Model module (data + rules) (queries / commands), Model module (data + rules) to Controller module (coordinates) (data), Controller module (coordinates) to View module (formats output) (data), View module (formats output) to User Input (response).
     User["User Input"]
@@ -4445,7 +4445,7 @@ main = do
 Reducing coupling means modules communicate through stable function interfaces, not through internal fields. In FP, encapsulation is achieved by giving each domain concept its own module with opaque types and smart accessor/mutator functions — callers depend on behavior, not representation.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 16: Low Coupling Through Encapsulation
     accDescr: Graph with 3 nodes and 4 connections. Nodes: placeOrder function, Customer module (encapsulated), Inventory module (encapsulated). Connections: placeOrder function to Customer module (encapsulated) (canAcceptCharge), placeOrder function to Customer module (encapsulated) (recordCharge), placeOrder function to Inventory module (encapsulated) (isAvailable), placeOrder function to Inventory module (encapsulated) (decrement).
     OS["placeOrder function"]
@@ -5886,7 +5886,7 @@ main = do
 The Repository pattern abstracts the data access layer behind a collection-like interface. In FP, a repository is expressed as a record-of-functions (or map-of-functions) — `find`, `save`, `findAll` — that can be satisfied by either an in-memory implementation or a database driver. The business layer sees only the interface, never the implementation.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 21: Repository Pattern Basics
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Business Logic (pure functions), Repository (record of functions), inMemoryRepo (tests), dbRepo (production). Connections: Business Logic (pure functions) to Repository (record of functions) (depends on), Repository (record of functions) to inMemoryRepo (tests) (implemented by), Repository (record of functions) to dbRepo (production) (implemented by).
     Service["Business Logic<br/>(pure functions)"]

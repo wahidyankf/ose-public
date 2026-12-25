@@ -7,7 +7,7 @@
  *   1. CLI flag  — an explicit `--port` passed at start time.
  *   2. Env var   — the app's own prefixed variable (e.g. `OSE_WWW_PORT`), never a bare `PORT`.
  *                  A prefixed name is what lets one shell hold every app's port at once; see
- *                  `repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md`.
+ *                  https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md.
  *   3. Fallback  — the app's compiled-in default, which is also the value documented in
  *                  `docs/reference/web-sites.md`.
  *

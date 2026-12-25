@@ -15,7 +15,7 @@ infecting another.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: How to use these examples
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Language and value objects, Aggregates and events, Contexts and integration, Capstone: protected seams. Connections: Language and value objects to Aggregates and events, Aggregates and events to Contexts and integration, Contexts and integration to Capstone: protected seams.
     A["Language and value<br/>objects"]:::blue --> B["Aggregates and<br/>events"]:::orange

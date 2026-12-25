@@ -698,7 +698,7 @@ public class WebConfig implements WebMvcConfigurer {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 12 nodes and 9 connections. Nodes: Manual Servlet REST ObjectMapper + HttpServletResponse, Manual JSON, Boilerplate, JSON Only, @RestController Automatic Serialization, Automatic JSON, HTTP Semantics, Type-Safe, Advanced REST HATEOAS + Negotiation, Hypermedia Links, XML/JSON, API Evolution. Connections: Manual Servlet REST ObjectMapper + HttpServletResponse to Manual JSON (80+ Lines), Manual Servlet REST ObjectMapper + HttpServletResponse to Boilerplate (Manual Status Codes), Manual Servlet REST ObjectMapper + HttpServletResponse to JSON Only (No Content Negotiation), @RestController Automatic Serialization to Automatic JSON (10 Lines), @RestController Automatic Serialization to HTTP Semantics (ResponseEntity), @RestController Automatic Serialization to Type-Safe (@RequestBody/ @ResponseBody), Advanced REST HATEOAS + Negotiation to Hypermedia Links (EntityModel), Advanced REST HATEOAS + Negotiation to XML/JSON (produces/consumes), Advanced REST HATEOAS + Negotiation to API Evolution (Versioning).
     A[Manual Servlet REST<br/>ObjectMapper +<br/>HttpServletResponse] -->|80+ Lines| B[Manual JSON]

@@ -21,7 +21,7 @@ The `sed` (stream editor) command performs text transformations on files or stre
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 6 nodes and 6 connections. Nodes: Input Stream stdin / file, sed Pattern Space, Match Pattern?, Apply Command s/old/new/, Pass Through, Output Stream stdout. Connections: Input Stream stdin / file to sed Pattern Space (line by line), sed Pattern Space to Match Pattern?, Match Pattern? to Apply Command s/old/new/ (yes), Match Pattern? to Pass Through (no), Apply Command s/old/new/ to Output Stream stdout, Pass Through to Output Stream stdout.
     A[Input Stream<br/>stdin / file] -->|line by line| B[sed Pattern Space]
@@ -1196,7 +1196,7 @@ Task scheduling automates recurring jobs with `cron` or one-time execution with 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 6 nodes and 6 connections. Nodes: crontab entry m h d M dow cmd, cron daemon checks every minute, Time matches?, Fork Process run command, Wait next minute, stdout/stderr → mail or redirect. Connections: crontab entry m h d M dow cmd to cron daemon checks every minute, cron daemon checks every minute to Time matches?, Time matches? to Fork Process run command (yes), Time matches? to Wait next minute (no), Wait next minute to cron daemon checks every minute, Fork Process run command to stdout/stderr → mail or redirect.
     A[crontab entry<br/>m h d M dow cmd] --> B[cron daemon<br/>checks every minute]
@@ -2690,7 +2690,7 @@ Process substitution treats command output as a file, enabling commands that req
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 6 nodes and 5 connections. Nodes: command1, /dev/fd/N named pipe, command2, /dev/fd/M named pipe, diff command, Output. Connections: command1 to /dev/fd/N named pipe (stdout), command2 to /dev/fd/M named pipe (stdout), /dev/fd/N named pipe to diff command (as file arg), /dev/fd/M named pipe to diff command (as file arg), diff command to Output.
     A[command1] -->|stdout| B[/dev/fd/N<br/>named pipe]

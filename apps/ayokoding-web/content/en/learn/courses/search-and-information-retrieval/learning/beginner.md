@@ -183,7 +183,7 @@ The inverted index at its simplest is a `dict[str, set[int]]`: every term maps t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 4: Build Term-Doc Map
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: 3 documents already tokenized, scan each doc, each term, term -> doc-id set the inverted index. Connections: 3 documents already tokenized to scan each doc, each term, scan each doc, each term to term -> doc-id set the inverted index.
     A["3 documents<br/>already tokenized"]:::blue --> B{"scan each doc,<br/>each term"}:::orange
@@ -1511,7 +1511,7 @@ Lemmatization uses a dictionary to reduce a word to its canonical form (`better 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 19: Lemmatize vs Stem
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: word: better, stemmer suffix rules only, lemmatizer dictionary lookup, better no suffix rule fires, good irregular form resolved. Connections: word: better to stemmer suffix rules only, word: better to lemmatizer dictionary lookup, stemmer suffix rules only to better no suffix rule fires, lemmatizer dictionary lookup to good irregular form resolved.
     A["word: better"]:::blue --> B["stemmer<br/>suffix rules only"]:::orange
@@ -1747,7 +1747,7 @@ Running the same query with and without stemming quantifies the recall-precision
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 20: Normalization Recall Delta
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: same query, no stemming exact-term match only, with stemming morphological variants match, fewer hits, strictly more hits. Connections: same query to no stemming exact-term match only, same query to with stemming morphological variants match, no stemming exact-term match only to fewer hits, with stemming morphological variants match to strictly more hits.
     A["same query"]:::blue --> B["no stemming<br/>exact-term match<br/>only"]:::orange
@@ -2107,7 +2107,7 @@ A skip-pointer posting list adds evenly-spaced shortcuts, roughly every `sqrt(P)
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 23: Skip-Pointer Build
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: sorted posting list P entries, compute spacing ~sqrt(P), attach a skip pointer every ~sqrt(P) entries. Connections: sorted posting list P entries to compute spacing ~sqrt(P), compute spacing ~sqrt(P) to attach a skip pointer every ~sqrt(P) entries.
     A["sorted posting list<br/>P entries"]:::blue --> B["compute spacing<br/>~sqrt(P)"]:::orange

@@ -23,7 +23,7 @@ cycle 3 (`ayokoding-www-fe-e2e`): only 3 of `resizable-panel.feature`'s 10 scena
 defs bound; the other 7 silently became `test.fixme`. This was the **second** occurrence of the same
 root cause in the same PR — cycle 1 had already "resolved" an equivalent gap with an in-comment
 justification. A documented justification did not prevent recurrence; a mechanical gate would have.
-Filed per the [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+Filed per the [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 code-routing rule (code-homed learnings become a backlog plan, never landed inline in the originating
 plan's PR).
 
@@ -140,9 +140,9 @@ flowchart TD
 
 ## Related
 
-- [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
-- [BDD Spec-to-Test Mapping](../../../repo-governance/development/infra/bdd-spec-test-mapping.md)
-- [Nx Target Standards](../../../repo-governance/development/infra/nx-targets.md)
+- [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
+- [BDD Spec-to-Test Mapping](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/bdd-spec-test-mapping.md)
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
 - [SDLC Gate Standard — rhino-cli Byte-Identity Boundary](../../../docs/reference/sdlc-gate-standard.md#rhino-cli-byte-identity-boundary)
 - [rhino-cli-source-drift-reconciliation](../../done/2026-07-17__rhino-cli-source-drift-reconciliation/README.md) — **predecessor**; restores tri-repo byte-identity before this plan's new subcommand lands. Completed 2026-07-17.
 - [Related Repositories](../../../docs/reference/related-repositories.md)

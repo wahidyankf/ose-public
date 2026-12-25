@@ -13,8 +13,8 @@ Worktree path: `worktrees/e2e-coverage-rule-feature-skip-fixme-gap/`
 claude --worktree e2e-coverage-rule-feature-skip-fixme-gap
 ```
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -35,7 +35,7 @@ multi-repo pattern used by the originating plan.
 - [ ] Create the `learnings.md` scaffold file at
       `plans/backlog/2026-07-18__e2e-coverage-rule-feature-skip-fixme-gap/learnings.md` (sibling to
       this file) containing only the running-log header comment (see the
-      [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)).
+      [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)).
       Acceptance: the file exists and contains the header comment only.
 - [ ] Run `npx nx run rhino-cli:test:quick` — record the result as the Phase 0 baseline. Acceptance:
       exits 0 (green) before any code changes begin.

@@ -36,7 +36,7 @@ Declared plan worktree path: `worktrees/sdlc-gate-registry-enforcement/`
 
 This exact plan-slug path is the mandatory plan-execution worktree in `ose-public` and the first
 delivery worktree in each sibling repo. Worktrees land under `worktrees/` in the repo root per the
-[Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md), routed
+[Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md), routed
 there by the repo-local `WorktreeCreate` hook. Because `ose-public` has four distinct PR delivery
 units, its later units use plan-slug suffixes to preserve strict 1-PR to 1-worktree ownership. The
 same exact plan-slug path may exist independently in different repository roots.
@@ -70,7 +70,7 @@ claude --worktree sdlc-gate-registry-enforcement
 
 After every `git worktree add`, run `npm install` and `npm run doctor -- --fix` before any other
 command — see
-[Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md).
+[Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md).
 
 Plan-document edits (this folder) are made on local `main` under the plan-docs-only carve-out;
 execution-time tick marks go in the worktree copy.

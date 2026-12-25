@@ -69,7 +69,7 @@ These specifications are consumed at all three testing levels. Unit tests mock d
 
 ```mermaid
 %% Color Palette: Purple #CC78BC (contracts), Blue #0173B2 (scripting), Orange #DE8F05 (JVM), Teal #029E73 (functional)
-graph LR
+graph TD
     accTitle: One Contract, Many Languages
     accDescr: OpenAPI 3.1 Contract specs/apps/a-demo/contracts/ leads to Go / Gin via codegen; OpenAPI 3.1 Contract specs/apps/a-demo/contracts/ leads to Python / FastAPI via codegen; OpenAPI 3.1 Contract specs/apps/a-demo/contracts/ leads to TypeScript / Effect via codegen; and 30 more links.
     OA["OpenAPI 3.1 Contract<br/>specs/apps/a-demo/<br/>contracts/"]:::contract
@@ -259,7 +259,7 @@ All frontends have contract codegen from the shared OpenAPI specification and ar
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (frontends), Purple #CC78BC (contract), Orange #DE8F05 (backends), Teal #029E73 (testing)
-graph LR
+graph TD
     accTitle: Demo Frontends: Three Frameworks, One API
     accDescr: Next.js 16 React + shadcn-ui leads to OpenAPI 3.1 Contract; TanStack Start Type-safe routing leads to OpenAPI 3.1 Contract; Flutter Web Dart leads to OpenAPI 3.1 Contract; and 6 more links.
     subgraph Frontends
@@ -327,7 +327,7 @@ You are reading this update on the migrated ose-web. The Hugo site that publishe
 
 ```mermaid
 %% Color Palette: Orange #DE8F05 (before), Blue #0173B2 (after), Teal #029E73 (shared)
-graph LR
+graph TD
     accTitle: ose-web
     accDescr: ayokoding-web Hugo + Hextra leads to Migration; ose-web Hugo + PaperMod leads to Migration; Migration leads to ayokoding-web Next.js 16 + tRPC FlexSearch, Mermaid, KaTeX; Migration leads to ose-web Next.js 16 + tRPC; and 2 more links.
     subgraph Before
@@ -380,7 +380,7 @@ JWT-based authentication with refresh tokens was implemented initially in Spring
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (frontend), Orange #DE8F05 (backend), Purple #CC78BC (contract), Teal #029E73 (external)
-graph LR
+graph TD
     accTitle: Authentication and OAuth
     accDescr: organiclever-contracts OpenAPI 3.1 leads to organiclever-web Next.js 16 + React 19 via codegen; organiclever-contracts OpenAPI 3.1 leads to organiclever-be F / Giraffe via codegen; and 5 more links.
     FE["organiclever-web<br/>Next.js 16 + React<br/>19"]:::frontend
@@ -450,7 +450,7 @@ Each of the 11 demo backends has a dedicated workflow (`test-a-demo-be-*.yml`) t
 
 ```mermaid
 %% Color Palette: Purple #CC78BC (templates), Blue #0173B2 (backend), Orange #DE8F05 (frontend), Teal #029E73 (platform)
-graph LR
+graph TD
     accTitle: CI/CD: From 7 to 29 Workflows
     accDescr: backend-coverage leads to Go/Gin; backend-lint leads to Go/Gin; backend-integration leads to Go/Gin; backend-coverage leads to Python/FastAPI; backend-lint leads to Python/FastAPI; backend-integration leads to Python/FastAPI; backend-coverage leads to...9 more; backend-lint leads to...9 more; and 6 more links.
     subgraph Reusable Templates

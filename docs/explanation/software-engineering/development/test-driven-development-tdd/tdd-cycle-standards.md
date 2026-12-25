@@ -76,7 +76,7 @@ class ZakatCalculator {
 **REQUIRED**: Refactor only when the focused selection is green and no known checks fail.
 
 Selection, execution evidence, and phase/pre-PR regression follow
-[Focused Runs and Regression Gates](../../../../../repo-governance/development/workflow/test-driven-development/the-red-green-refactor-cycle.md#focused-runs-and-regression-gates).
+[Focused Runs and Regression Gates](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development/the-red-green-refactor-cycle.md#focused-runs-and-regression-gates).
 
 **REQUIRED**: Run tests after each small refactoring step.
 

@@ -27,7 +27,7 @@ created: 2026-03-09
 
 **This document is OSE Platform-specific**, not a Rust tutorial. We define HOW to apply Rust in THIS codebase, not WHAT Rust is.
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md)
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md)
 
 ## Purpose
 
@@ -65,7 +65,7 @@ fn calculate_zakat(wealth:Decimal,nisab:Decimal)->Decimal{
 }
 ```
 
-**See**: [Automation Over Manual Principle](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)
+**See**: [Automation Over Manual Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)
 
 ### 2. Explicit Over Implicit
 
@@ -96,7 +96,7 @@ fn update_murabaha_price(contract: &mut MurabahaContract, new_cost: Decimal) {
 }
 ```
 
-**See**: [Explicit Over Implicit Principle](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)
+**See**: [Explicit Over Implicit Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)
 
 ### 3. Immutability Over Mutability (Compiler-Enforced)
 
@@ -131,7 +131,7 @@ let mut transaction = ZakatTransaction { ... };
 transaction.zakat_amount = corrected; // Mutation not needed; create new value
 ```
 
-**See**: [Immutability Principle](../../../../../repo-governance/principles/software-engineering/immutability.md)
+**See**: [Immutability Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)
 
 ### 4. Pure Functions Over Side Effects
 
@@ -160,7 +160,7 @@ fn calculate_zakat(wealth: Decimal, nisab: Decimal) -> Decimal {
 }
 ```
 
-**See**: [Pure Functions Principle](../../../../../repo-governance/principles/software-engineering/pure-functions.md)
+**See**: [Pure Functions Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)
 
 ### 5. Reproducibility First
 
@@ -178,7 +178,7 @@ components = ["rustfmt", "clippy"]
 targets = ["x86_64-unknown-linux-gnu"]
 ```
 
-**See**: [Reproducibility Principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
+**See**: [Reproducibility Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)
 
 ## Naming Conventions
 
@@ -544,11 +544,11 @@ These standards are enforced through:
 
 **Software Engineering Principles**:
 
-- [Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)
-- [Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)
-- [Immutability](../../../../../repo-governance/principles/software-engineering/immutability.md)
-- [Pure Functions](../../../../../repo-governance/principles/software-engineering/pure-functions.md)
-- [Reproducibility](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
+- [Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)
+- [Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)
+- [Immutability](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)
+- [Pure Functions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)
+- [Reproducibility](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)
 
 ---
 

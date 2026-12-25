@@ -23,7 +23,7 @@ created: 2026-02-09
 
 **This document is OSE Platform-specific**, not a C4 tutorial. We define HOW to apply C4 in THIS codebase, not WHAT C4 is.
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md)
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md)
 
 ## Purpose
 
@@ -140,7 +140,7 @@ Donor -->|"Submits Zakat<br/>calculation<br/>[HTTPS/JSON]"| ZMS
 **Example Context Diagram**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: OSE-Specific Patterns
     accDescr: Donor Person leads to Zakat Management System; Zakat Management System leads to Donor Person; Administrator Person leads to Zakat Management System; Zakat Management System leads to Payment Gateway External System; and 2 more links.
     ZMS["Zakat Management<br/>System"]:::blue
@@ -205,7 +205,7 @@ All Container diagrams MUST include:
 **Example Container Diagram**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Alignment with DDD Bounded Contexts
     accDescr: Zakat Web UI Container: Next.js User interface leads to Zakat API Container: Spring Boot Business logic; Zakat API Container: Spring Boot Business logic leads to Zakat Database Container: PostgreSQL Assessment storage; and 3 more links.
     Web["Zakat Web UI<br/>[Container: Next.js]<br/>User interface"]:::blue
@@ -296,8 +296,8 @@ This consistency ensures readers can instantly recognize element types by color 
 - **[Notation Standards](./notation-standards.md)** - WCAG colors, Mermaid syntax, labeling conventions, C4 element color mapping
 - **[Bounded Context Visualization](./bounded-context-visualization.md)** - Mapping DDD bounded contexts to C4 containers
 - **[Nx Workspace Visualization](./nx-workspace-visualization.md)** - Representing Nx apps and libs
-- **[Color Accessibility Convention](../../../../../repo-governance/conventions/formatting/color-accessibility.md)** - Verified accessible color palette and WCAG compliance
+- **[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md)** - Verified accessible color palette and WCAG compliance
 
 ## Principles Implemented
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)**: All relationships must have explicit labels with protocols, technology choices must be visible on containers, and system boundaries must be clearly defined.
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)**: All relationships must have explicit labels with protocols, technology choices must be visible on containers, and system boundaries must be clearly defined.

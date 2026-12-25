@@ -31,7 +31,7 @@ names — so the incumbent tool is not a good fit for this repo's Rust-heavy sou
   verified).
 - **Secrets and Env Standards convention** — the repo's existing no-secrets-in-git policy this gate
   would reinforce pre-push.
-  [convention](../../../repo-governance/conventions/security/secrets-and-env-standards.md)
+  [convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md)
 
 ## Proposed direction (sketch)
 

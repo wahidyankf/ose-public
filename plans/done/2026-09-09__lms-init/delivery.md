@@ -64,7 +64,7 @@ immediately once the plan is done using that repository, not deferred to archiva
 - Public created at: `2026-09-07T13:36:16Z`
 - Private created by: the plan-execution session, through
   `git worktree add worktrees/lms-init -b worktree/lms-init origin/main`, the documented
-  [step-by-step procedure](../../../repo-governance/development/workflow/worktree-setup/step-by-step-procedure.md)
+  [step-by-step procedure](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup/step-by-step-procedure.md)
   step 1. `claude --worktree` is the interactive equivalent and was not available to a
   non-interactive executor; the resulting route, branch, and layout are identical.
 - Private created at: `2026-09-08T01:38:24Z`
@@ -134,7 +134,7 @@ Phase 0 opens no pull request. Its outcome is a recorded clean baseline in both 
       `PRIVATE_WT=$(git -C <<private-sibling> repository root> worktree list --porcelain | awk '/^worktree /{p=$2} /^branch .*worktree\/lms-init$/{print p}')`.
       Acceptance: `test -d "$PRIVATE_WT/apps/rhino-cli"` succeeds. Committing a resolved host path
       into this document violates
-      [what-counts-as-machine-specific-information.md](../../../repo-governance/development/quality/no-machine-specific-commits/what-counts-as-machine-specific-information.md)
+      [what-counts-as-machine-specific-information.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/no-machine-specific-commits/what-counts-as-machine-specific-information.md)
       §Formal Plan Delivery Documents and the required PR leak review rejects it.
 
 <!-- Date: 2026-09-08 | Status: done | Files Changed: plans/in-progress/lms-init/delivery.md (Provisioned Worktree Identity section) | Notes: created with `git worktree add worktrees/lms-init -b worktree/lms-init origin/main` from the private sibling root, off `origin/main` at f6979f9016. `claude --worktree` is the interactive equivalent and is unavailable to a non-interactive executor; worktree-setup step 1 documents `git worktree add` as the creation method, and the resulting route and branch are identical. `git worktree list --porcelain` in the private sibling now lists the route `worktrees/lms-init` on branch `worktree/lms-init`. The `PRIVATE_WT` idiom in this checkbox was executed as written and resolved correctly; `test -d "$PRIVATE_WT/apps/rhino-cli"` succeeded. Route, branch, and both creation timestamps recorded in Provisioned Worktree Identity above. -->
@@ -339,7 +339,7 @@ Delivers one pull request per repository, byte-identical in `apps/rhino-cli`.
 ### Rules Propagation — DU1, per repository
 
 Run the complete repository-local
-[`rules-propagation`](../../../repo-governance/workflows/rules/rules-propagation.md) outcome once
+[`rules-propagation`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md) outcome once
 for `ose-public` and once for the private sibling. Every checkbox below is executed twice, once per
 repository, and each run produces its own manifest.
 
@@ -676,7 +676,7 @@ One pull request in `ose-public`.
       renderer.
 - [x] [AI] Visually confirm each rendered `architecture.md` diagram in the GitHub pull-request
       preview before marking this phase complete, per the
-      [render-fidelity caveat](../../../repo-governance/conventions/formatting/diagrams/mermaid-render-fidelity-caveat.md):
+      [render-fidelity caveat](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/mermaid-render-fidelity-caveat.md):
       a green `md mermaid validate` is necessary, not sufficient. Acceptance: no label is clipped in
       the rendered output.
 - [x] [AI] Write the four feature files verbatim from `prd.md`: `behaviours/health/health.feature`,

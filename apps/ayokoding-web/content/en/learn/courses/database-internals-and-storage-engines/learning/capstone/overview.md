@@ -20,7 +20,7 @@ MVCC).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: pages.py slotted page + buffer pool co-02, co-03, co-04, co-06, index.py B+-tree-style index co-07, wal.py WAL + crash recovery co-16, co-17, co-18, co-19, mvcc.py snapshot read co-21, co-22. Connections: pages.py slotted page + buffer pool co-02, co-03, co-04, co-06 to wal.py WAL + crash recovery co-16, co-17, co-18, co-19, index.py B+-tree-style index co-07 to wal.py WAL + crash recovery co-16, co-17, co-18, co-19, wal.py WAL + crash recovery co-16, co-17, co-18, co-19 to mvcc.py snapshot read co-21, co-22.
     A["pages.py<br/>slotted page +<br/>buffer pool<br/>co-02, co-03, co-04,<br/>co-06"]:::blue

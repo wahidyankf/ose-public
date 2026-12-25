@@ -12,7 +12,7 @@ Examples 52–76 cover strategic DDD patterns and advanced tactical constructs t
 A bounded context is an explicit boundary within which a domain model is internally consistent. The same term used in two different bounded contexts — such as `Invoice` — can carry entirely different meaning and structure; treating them as the same type leaks one context's concerns into another.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 52: Defining Bounded Context Boundaries
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Procurement Context Invoice = goods receipt, Finance Context Invoice = payment obligation, Anti-Corruption Layer translates between models. Connections: Procurement Context Invoice = goods receipt to Anti-Corruption Layer translates between models (publishes event), Anti-Corruption Layer translates between models to Finance Context Invoice = payment obligation (translates to).
     PC["Procurement Context<br/>Invoice = goods<br/>receipt"]:::blue

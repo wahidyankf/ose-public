@@ -2667,7 +2667,7 @@ pub fn rate_limit_layer(requests_per_second: u64) -> RateLimitLayer {
 A production container with no resource limits can consume all memory on a node and trigger OOM kills for every other pod. Under-sizing limits causes OOM kills for the service itself. The container image size and the Kubernetes resource envelope are production requirements that must be decided before the first deployment — retrofitting them after a production incident is painful and risky.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Why It Matters
     accDescr: Graph with 10 nodes and 5 connections. Nodes: app container (Go/Rust binary) cpu: 100m-500m mem: 128Mi-256Mi, otel-collector sidecar (OpenTelemetry Collector) cpu: 50m-200m mem: 64Mi-128Mi, app container (Go/Rust binary), otel-collector sidecar, Kubernetes Service (ClusterIP / LoadBalancer), PostgreSQL (managed: RDS /Cloud SQL), Kafka (managed: MSK / Confluent), Jaeger / Tempo (observability backend), Pod, Pod2. Connections: Kubernetes Service (ClusterIP / LoadBalancer) to Pod, Kubernetes Service (ClusterIP / LoadBalancer) to Pod2, app container (Go/Rust binary) cpu: 100m-500m mem: 128Mi-256Mi to PostgreSQL (managed: RDS /Cloud SQL), app container (Go/Rust binary) cpu: 100m-500m mem: 128Mi-256Mi to Kafka (managed: MSK / Confluent), otel-collector sidecar (OpenTelemetry Collector) cpu: 50m-200m mem: 64Mi-128Mi to Jaeger / Tempo (observability backend).
     subgraph Node["Kubernetes Node"]

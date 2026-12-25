@@ -25,7 +25,7 @@ file is not documentation ABOUT the test -- it IS the test.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 81: One Given/When/Then Scenario, Bound to pytest-bdd
     accDescr: Graph with 4 nodes and 3 connections. Nodes: greeting.feature Given/When/Then, @scenario() binds the .feature to pytest, @given /@when /@then real Python step functions, pytest runs it as a REAL test. Connections: greeting.feature Given/When/Then to @scenario() binds the .feature to pytest, @scenario() binds the .feature to pytest to @given /@when /@then real Python step functions, @given /@when /@then real Python step functions to pytest runs it as a REAL test.
     A["greeting.feature<br/>Given/When/Then"]:::blue --> B["@scenario#40;#41;<br/>binds the .feature<br/>to pytest"]:::orange

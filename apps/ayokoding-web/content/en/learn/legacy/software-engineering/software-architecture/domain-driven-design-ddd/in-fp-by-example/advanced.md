@@ -36,7 +36,7 @@ Domain types never directly touch serialization libraries. JSON serialization us
 **Inbound boundary** (JSON to validated domain):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 56: Serialization — JSON via DTO Boundary
     accDescr: Graph with 3 nodes and 0 connections. Nodes: JSON string (HTTP request body), CreatePODto (deserialized DTO), PurchaseOrderAgg (validated domain type).
     JSON_In["JSON string<br/>(HTTP request body)"]
@@ -56,7 +56,7 @@ graph LR
 **Outbound boundary** (domain to JSON):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 56: Serialization — JSON via DTO Boundary
     accDescr: Graph with 3 nodes and 1 connections. Nodes: PurchaseOrderAgg (validated domain type), PoResponseDto (serialized DTO), JSON string (HTTP response body). Connections: PurchaseOrderAgg (validated domain type) to PoResponseDto (serialized DTO) (toDto (infallible)).
     Domain["PurchaseOrderAgg<br/>(validated domain<br/>type)"]
@@ -1100,7 +1100,7 @@ runDemo = do
 The `Invoice` aggregate in the `invoicing` context registers supplier invoices and matches them against the PO and GRN. The match rule: invoice amount must equal `sum(GRN quantities × PO unit price)` within the configured `Tolerance` (default 2%).
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 59: Invoice Aggregate — Three-Way Matching
     accDescr: Graph with 6 nodes and 5 connections. Nodes: PurchaseOrder (unit price per line), GoodsReceiptNote (actual quantities), Invoice (suppliers billed amount), threeWayMatch Invoice ≈ GRN qty × PO price (within Tolerance), Matched → schedule payment, Disputed → block payment. Connections: PurchaseOrder (unit price per line) to threeWayMatch Invoice ≈ GRN qty × PO price (within Tolerance), GoodsReceiptNote (actual quantities) to threeWayMatch Invoice ≈ GRN qty × PO price (within Tolerance), Invoice (suppliers billed amount) to threeWayMatch Invoice ≈ GRN qty × PO price (within Tolerance), threeWayMatch Invoice ≈ GRN qty × PO price (within Tolerance) to Matched → schedule payment (within 2), threeWayMatch Invoice ≈ GRN qty × PO price (within Tolerance) to Disputed → block payment (outside tolerance).
     PO["PurchaseOrder<br/>(unit price per<br/>line)"]
@@ -2174,7 +2174,7 @@ runDemo = do
 An Anti-Corruption Layer (ACL) translates between two bounded context models. When the invoicing context needs to verify that a GRN exists and is valid, it calls through an ACL that translates the receiving context's `GoodsReceiptNote` into invoicing's `GrnSummary`.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 62: ACL as a Translation Function Between Contexts
     accDescr: Graph with 3 nodes and 2 connections. Nodes: receiving context GoodsReceiptNote (internal type), translateGrnTo Summary (ACL function), invoicing context GrnSummary (invoicings view). Connections: receiving context GoodsReceiptNote (internal type) to translateGrnTo Summary (ACL function) (internal type never crosses), translateGrnTo Summary (ACL function) to invoicing context GrnSummary (invoicings view) (translated summary).
     R["receiving context<br/>GoodsReceiptNote<br/>(internal type)"]
@@ -4245,7 +4245,7 @@ runDemo = do
 Property-based testing generates hundreds of random inputs and verifies that an invariant holds for all of them. For the procurement domain, the invariant "approval level is always one of L1, L2, or L3 for any non-negative total" is a property.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 68: Property-Based Test for an Invariant — FsCheck
     accDescr: Graph with 5 nodes and 4 connections. Nodes: FsCheck Generator (random decimal inputs), deriveApprovalLevel (pure domain function), Property assertion result ∈ L1, L2, L3, PASS (100 samples), FAIL + shrink (counterexample found). Connections: FsCheck Generator (random decimal inputs) to deriveApprovalLevel (pure domain function) (random total), deriveApprovalLevel (pure domain function) to Property assertion result ∈ L1, L2, L3 (ApprovalLevel), Property assertion result ∈ L1, L2, L3 to PASS (100 samples) (all pass), Property assertion result ∈ L1, L2, L3 to FAIL + shrink (counterexample found) (one fails).
     GEN["FsCheck Generator<br/>(random decimal<br/>inputs)"]

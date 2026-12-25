@@ -27,14 +27,14 @@ principles:
 
 The repository's three quality checks cover complementary properties. oxlint detects code problems, oxfmt
 enforces consistent formatting, and the TypeScript compiler checks type correctness. The
-[JavaScript Toolchain Convention](../../../../../repo-governance/conventions/structure/javascript-toolchain.md)
+[JavaScript Toolchain Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/javascript-toolchain.md)
 defines the shared toolchain and the enforcement rules.
 
 The root manifest pins oxlint 1.97.0, oxlint-tsgolint 7.0.2009, oxfmt 0.82.0 and TypeScript 7.0.2.
 mise provisions Node.js 24.24.0 and pnpm 12.29.0. The shared CI setup action uses mise 2026.12.6.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: TypeScript Quality Tools
   accDescr: Source files are checked for lint findings, formatting differences and type errors before changes pass the pull-request gate.
   Code[Source code]:::blue --> Lint[Type-aware oxlint]:::orange
@@ -157,5 +157,5 @@ before merging.
 
 - [TypeScript Best Practices](best-practices.md) — coding standards
 - [TypeScript TDD](test-driven-development.md) — testing practices
-- [JavaScript Toolchain Convention](../../../../../repo-governance/conventions/structure/javascript-toolchain.md) —
+- [JavaScript Toolchain Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/javascript-toolchain.md) —
   binding toolchain and enforcement rules

@@ -8,12 +8,12 @@ governance layer already requires, and make `plan-checker` notice when they are 
 ## Context
 
 The obligation exists and is thorough. `branch-cleanup.md` under
-[worktree-and-artifact-cleanup](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
+[worktree-and-artifact-cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
 defines proof-gated local and remote branch deletion, and two surfaces route to it:
 
-- [`plan-execution` finalization](../../../repo-governance/workflows/plan/plan-execution/finalization-worktree-cleanup-and-pr-archival.md)
+- [`plan-execution` finalization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution/finalization-worktree-cleanup-and-pr-archival.md)
   — "`git worktree remove`, complete the canonical branch cleanup … and run `git worktree prune`"
-- [`plans` worktree specification](../../../repo-governance/conventions/structure/plans/worktree-specification-continued.md)
+- [`plans` worktree specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification-continued.md)
   — the same sequence at the convention layer
 
 What does **not** exist is the scaffolding. The authoring template at
@@ -56,7 +56,7 @@ get deleted when the workflow is followed. The damage is narrower and still real
 ## Approach Summary
 
 One template edit, one validation rule extension, one fixer recipe, per repository — run through
-[rules-propagation](../../../repo-governance/workflows/rules/rules-propagation.md) because it
+[rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md) because it
 changes a rules surface. Small enough to be one delivery unit per repository.
 
 ## Navigation

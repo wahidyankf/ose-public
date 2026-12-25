@@ -1925,7 +1925,7 @@ describe("DonationController (security)", () => {
 **Maintainers**: OSE Platform Documentation Team
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Sources
     accDescr: TypeScript Security leads to Type Safety Compile-Time; TypeScript Security leads to Input Validation Runtime; TypeScript Security leads to Authentication JWT; TypeScript Security leads to Data Protection Encryption; and 14 more links.
     A[TypeScript Security] --> B[Type Safety<br/>Compile-Time]

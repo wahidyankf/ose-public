@@ -17,7 +17,7 @@ OpenAPI 3.1 fully aligns with JSON Schema 2020-12, unlocking keywords that were 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 56: JSON Schema 2020-12 Alignment
     accDescr: Graph with 3 nodes and 2 connections. Nodes: OpenAPI 3.0 Modified JSON Schema, OpenAPI 3.1 Full JSON Schema 2020-12, Standard JSON Schema Validators Work. Connections: OpenAPI 3.0 Modified JSON Schema to OpenAPI 3.1 Full JSON Schema 2020-12 (Migration), OpenAPI 3.1 Full JSON Schema 2020-12 to Standard JSON Schema Validators Work.
     OAS30["OpenAPI 3.0<br/>Modified JSON Schema"] -->|"Migration"| OAS31["OpenAPI 3.1<br/>Full JSON Schema<br/>2020-12"]

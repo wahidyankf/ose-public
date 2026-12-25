@@ -470,7 +470,7 @@ public class KafkaConsumerExample {
 **Consumer Groups**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Consumer API
     accDescr: Flowchart with 8 nodes and 9 connections. Nodes: Topic: orders 3 partitions, Partition 0, Partition 1, Partition 2, Consumer 1, Consumer 2, Consumer 3, Consumer Group: order-processing- group. Connections: Topic: orders 3 partitions to Partition 0, Topic: orders 3 partitions to Partition 1, Topic: orders 3 partitions to Partition 2, Partition 0 to Consumer 1 (assigned to), Partition 1 to Consumer 2 (assigned to), Partition 2 to Consumer 3 (assigned to), Consumer 1 to Consumer Group: order-processing- group, Consumer 2 to Consumer Group: order-processing- group, Consumer 3 to Consumer Group: order-processing- group.
     T[Topic: orders<br/>3 partitions]

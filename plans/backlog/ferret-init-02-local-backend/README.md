@@ -17,7 +17,7 @@ frontend, GraphQL endpoint, MCP server, subscription transport, pub/sub infrastr
 ## Dependency Chain
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: FERRET backend dependency
   accDescr: The delivered standalone CLI gains optional reliable synchronization to a local protocol-independent backend; later adapters and cloud deployment remain separate work.
   A["01 Local CLI"] --> B["02 Local backend"]

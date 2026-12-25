@@ -240,7 +240,7 @@ keeps successful integers in order or carries an error to the caller.
 
 ```mermaid
 %% Accessible palette: blue #0173B2, orange #DE8F05, teal #029E73, purple #CC78BC, brown #CA9161.
-flowchart LR
+flowchart TD
     accTitle: Sequence a list of Results
     accDescr: Text items are parsed, then combined into either one successful integer list or one error message.
     A(["Text list"]):::blue --> B["Parse<br/>each item"]:::orange --> C{"Any<br/>Error?"}:::purple
@@ -803,7 +803,7 @@ before it can produce a successful arithmetic result.
 
 ```mermaid
 %% Accessible palette: blue #0173B2, orange #DE8F05, teal #029E73, purple #CC78BC, brown #CA9161.
-flowchart LR
+flowchart TD
     accTitle: Evaluate an expression tree
     accDescr: A number succeeds directly. Addition and division evaluate child nodes, propagate errors, and check a zero divisor before arithmetic.
     A(["Expr tree"]):::blue --> B{"Node<br/>case?"}:::purple

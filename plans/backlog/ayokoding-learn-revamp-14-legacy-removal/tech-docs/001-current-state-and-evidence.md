@@ -219,7 +219,7 @@ not edit them. See [005](./005-rules-and-docs-impact.md).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Gray #808080
-flowchart LR
+flowchart TD
   accTitle: Where a legacy URL goes before and after this plan
   accDescr: Before this plan, a pre-IA address redirects once to the legacy bucket where the page is served with a noindex tag. After this plan, both the pre-IA address and the legacy address redirect once, with HTTP 308, to the course that replaces the topic, or to the catalog when no course matches.
   subgraph Before

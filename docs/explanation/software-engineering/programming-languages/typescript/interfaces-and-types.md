@@ -156,7 +156,7 @@ type DonationMap = Record<string, Donation>;
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Generic Type Constraints Flow
     accDescr: Generic Type T leads to Constraint T extends HasId; Constraint T extends HasId leads to Constraint Satisfied?; Constraint Satisfied? leads to Type Accepted T is valid via Yes; and 1 more links.
     Generic["Generic Type T"]:::blue
@@ -298,7 +298,7 @@ const rates: ExchangeRates = {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Structural Typing Duck Typing
     accDescr: Object id: 'D1' name: 'John' email: 'j@ex.com' leads to Satisfies A?; Object id: 'D1' name: 'John' email: 'j@ex.com' leads to Satisfies B?; Satisfies A? leads to Accepted as A via Has id, name; and 1 more links.
     Type1["Interface A<br/>{id: string<br/>name: string}"]:::blue

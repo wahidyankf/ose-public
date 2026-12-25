@@ -36,7 +36,7 @@ just the hot field into a dense array (struct-of-arrays).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 58: Optimize a Kernel End to End
     accDescr: Graph with 4 nodes and 3 connections. Nodes: step 1: profile AoS, 132 B/record, step 2: hypothesis only 1 hot field is touched, step 3: fix extract hot field to SoA, step 4: re-measure same stopwatch, same data. Connections: step 1: profile AoS, 132 B/record to step 2: hypothesis only 1 hot field is touched, step 2: hypothesis only 1 hot field is touched to step 3: fix extract hot field to SoA, step 3: fix extract hot field to SoA to step 4: re-measure same stopwatch, same data.
     A["step 1: profile<br/>AoS, 132 B/record"]:::blue --> B["step 2: hypothesis<br/>only 1 hot field is<br/>touched"]:::orange
@@ -239,11 +239,11 @@ graph TD
     accTitle: Example 59: Blocked Transpose
     accDescr: Graph with 4 nodes and 3 connections. Nodes: read src row-major (sequential), write dst column-major (stride N*4 bytes), read a BLOCK-tile of src, write the matching tile of dst. Connections: read src row-major (sequential) to write dst column-major (stride N*4 bytes), read a BLOCK-tile of src to write the matching tile of dst, write the matching tile of dst to read a BLOCK-tile of src (tile stays hot in L1d).
     subgraph Naive["naive transpose"]
-        direction LR
+        direction TB
         N1["read src row-major<br/>(sequential)"]:::teal --> N2["write dst<br/>column-major<br/>(stride N*4 bytes)"]:::brown
     end
     subgraph Blocked["blocked transpose"]
-        direction LR
+        direction TB
         B1["read a BLOCK-tile of<br/>src"]:::blue --> B2["write the matching<br/>tile of dst"]:::purple
         B2 -.->|"tile stays hot in<br/>L1d"| B1
     end
@@ -441,7 +441,7 @@ with whatever the auto-vectorizer already does (that's ex-47's job).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 60: Particle Simulation -- AoS vs SoA+SIMD
     accDescr: Graph with 3 nodes and 2 connections. Nodes: AoS scalar interleaved struct fields, SoA scalar x[], vx[] separate arrays, SoA + NEON SIMD 4 particles per instruction. Connections: AoS scalar interleaved struct fields to SoA scalar x[], vx[] separate arrays, SoA scalar x[], vx[] separate arrays to SoA + NEON SIMD 4 particles per instruction.
     A["AoS scalar<br/>interleaved struct<br/>fields"]:::brown --> B["SoA scalar<br/>x[], vx[] separate<br/>arrays"]:::orange
@@ -714,11 +714,11 @@ graph TD
     accTitle: Example 61: Parallel Histogram -- Shared vs Per-Thread Bins
     accDescr: Graph with 7 nodes and 5 connections. Nodes: thread 0..7, 256-int array 8 cache lines, all contended, thread 0, own private row, thread 1..7, own private row, final histogram. Connections: thread 0..7 to 256-int array 8 cache lines, all contended (atomic increment), thread 0 to own private row, thread 1..7 to own private row, own private row to final histogram (cheap single-threaded merge), own private row to final histogram.
     subgraph Shared["8 threads, SHARED<br/>atomic bins"]
-        direction LR
+        direction TB
         S1["thread 0..7"]:::orange -->|"atomic increment"| SB["256-int array<br/>8 cache lines, all<br/>contended"]:::brown
     end
     subgraph PerThread["8 threads,<br/>PER-THREAD bins"]
-        direction LR
+        direction TB
         T0["thread 0"]:::blue --> R0["own private row"]:::teal
         T1["thread 1..7"]:::blue --> R1["own private row"]:::teal
         R0 -.->|"cheap<br/>single-threaded<br/>merge"| M["final histogram"]:::purple
@@ -1262,7 +1262,7 @@ this example runs the honest direct test of that fact instead of faking a gap th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 64: NUMA-Local vs NUMA-Remote Allocation
     accDescr: Graph with 4 nodes and 3 connections. Nodes: thread first-touches a fresh page, OS first-touch policy binds the page to the writing CPUs NUMA node, same-node read later = local access, different-node read later = remote access, real latency premium (this machine: single node -- N/A). Connections: thread first-touches a fresh page to OS first-touch policy binds the page to the writing CPUs NUMA node, OS first-touch policy binds the page to the writing CPUs NUMA node to same-node read later = local access, OS first-touch policy binds the page to the writing CPUs NUMA node to different-node read later = remote access, real latency premium (this machine: single node -- N/A).
     A["thread first-touches<br/>a fresh page"]:::blue --> B["OS first-touch<br/>policy<br/>binds the page to<br/>the<br/>writing CPU's NUMA<br/>node"]:::orange
@@ -3127,11 +3127,11 @@ graph TD
     accTitle: Example 74: A Pipeline Load-Use Hazard, Diagrammed
     accDescr: Graph with 11 nodes and 10 connections. Nodes: IF, ID, EX, MEM r1 becomes ready here, WB, IF, ID, stall bubble measured extra 0.7410 ns per iteration, EX needs r1s value, MEM, WB. Connections: IF to ID, ID to EX, EX to MEM r1 becomes ready here, MEM r1 becomes ready here to WB, IF to ID, ID to stall bubble measured extra 0.7410 ns per iteration, stall bubble measured extra 0.7410 ns per iteration to EX needs r1s value, EX needs r1s value to MEM, MEM to WB, MEM r1 becomes ready here to EX needs r1s value (forwards r1).
     subgraph I1["Instruction 1: LOAD<br/>r1 from memory"]
-        direction LR
+        direction TB
         A1["IF"]:::blue --> A2["ID"]:::blue --> A3["EX"]:::blue --> A4["MEM<br/>r1 becomes ready<br/>here"]:::teal --> A5["WB"]:::blue
     end
     subgraph I2["Instruction 2: ADD<br/>r2, r1, r3 --<br/>consumes r1"]
-        direction LR
+        direction TB
         B1["IF"]:::blue --> B2["ID"]:::blue --> B3["stall bubble<br/>measured extra<br/>0.7410 ns per<br/>iteration"]:::orange --> B4["EX<br/>needs r1's value"]:::purple --> B5["MEM"]:::blue --> B6["WB"]:::blue
     end
     A4 -.->|forwards r1| B4
@@ -3626,11 +3626,11 @@ graph TD
     accTitle: Example 77: A Cache-Friendly Hash Map
     accDescr: Graph with 6 nodes and 4 connections. Nodes: slot i, slot i+1 (consecutive, same line), slot i+2, bucket head, node (pool slot 4821), node (pool slot 91). Connections: slot i to slot i+1 (consecutive, same line), slot i+1 (consecutive, same line) to slot i+2, bucket head to node (pool slot 4821) (pointer chase), node (pool slot 4821) to node (pool slot 91) (pointer chase).
     subgraph OA["open addressing"]
-        direction LR
+        direction TB
         O1["slot i"]:::blue --> O2["slot i+1<br/>(consecutive, same<br/>line)"]:::blue --> O3["slot i+2"]:::blue
     end
     subgraph Chain["separate chaining"]
-        direction LR
+        direction TB
         H["bucket head"]:::orange -.->|"pointer chase"| N1["node (pool slot<br/>#4821)"]:::brown
         N1 -.->|"pointer chase"| N2["node (pool slot #91)"]:::brown
     end
@@ -4029,7 +4029,7 @@ profile-guided layout change should follow.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 79: A Profile-Guided Layout Decision Record
     accDescr: Graph with 5 nodes and 4 connections. Nodes: TaskRecord: 252 B priority + deadline (hot, 8 B) + 240 B cold description, AoS scan touches all 252 B per record to read 8 hot bytes, SoA: priority[], deadline[] only the hot fields, packed, SoA scan touches only 8 B per record, decision record: every claim cites a number measured THIS run. Connections: TaskRecord: 252 B priority + deadline (hot, 8 B) + 240 B cold description to AoS scan touches all 252 B per record to read 8 hot bytes, SoA: priority[], deadline[] only the hot fields, packed to SoA scan touches only 8 B per record, AoS scan touches all 252 B per record to read 8 hot bytes to decision record: every claim cites a number measured THIS run, SoA scan touches only 8 B per record to decision record: every claim cites a number measured THIS run.
     A["TaskRecord: 252 B<br/>priority + deadline<br/>(hot, 8 B)<br/>+ 240 B cold<br/>description"]:::brown --> B["AoS scan<br/>touches all 252 B<br/>per record<br/>to read 8 hot bytes"]:::orange

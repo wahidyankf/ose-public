@@ -46,7 +46,7 @@ Velero restore drill.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC; labels carry meaning.
-flowchart LR
+flowchart TD
     accTitle: Acceptance criteria
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Three-server quorum, On-prem add-ons, Git desired state, Digest promotion, Backup and restore evidence. Connections: Three-server quorum to On-prem add-ons, On-prem add-ons to Git desired state, Git desired state to Digest promotion, Digest promotion to Backup and restore evidence.
     Q["Three-server quorum"]:::blue --> A["On-prem add-ons"]:::orange

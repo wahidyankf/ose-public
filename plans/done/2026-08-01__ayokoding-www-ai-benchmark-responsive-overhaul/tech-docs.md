@@ -840,7 +840,7 @@ than assumed away.
 
 ## Testing strategy
 
-Per the [Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md),
+Per the [Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md),
 every behaviour-implementing cycle in `delivery.md` binds to **exactly one** Gherkin scenario from
 `prd.md`, embeds its `Given/When/Then` verbatim in the RED step, and separates RED / GREEN /
 REFACTOR into three checkboxes.

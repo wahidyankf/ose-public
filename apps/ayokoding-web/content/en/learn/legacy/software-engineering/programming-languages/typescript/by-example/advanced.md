@@ -15,7 +15,7 @@ Conditional types distribute over unions automatically. Understanding distributi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 52: Advanced Conditional Types with Distribution
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Type string | number, Conditional Type T extends string, Distributes to: string | number, Results: true | false. Connections: Type string | number to Conditional Type T extends string, Conditional Type T extends string to Distributes to: string | number, Distributes to: string | number to Results: true | false.
     A["Type<br/>string | number"] --> B["Conditional Type<br/>T extends string"]
@@ -187,7 +187,7 @@ Template literal types enable type-level string manipulation. Combine with mappe
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 54: Template Literal Types - Advanced Patterns
     accDescr: Graph with 5 nodes and 4 connections. Nodes: user, Capitalize, User, Add get, getUser. Connections: user to Capitalize, Capitalize to User, User to Add get, Add get to getUser.
     A["'user'"] --> B["Capitalize"]
@@ -340,7 +340,7 @@ The `infer` keyword enables extracting types from generic positions. Master infe
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 56: Type Inference with Infer Keyword Mastery
     accDescr: Graph with 6 nodes and 4 connections. Nodes: T extends (...args: infer P) => infer R, P = parameter types, R = return type, (a: string) => boolean, [string], boolean. Connections: T extends (...args: infer P) => infer R to P = parameter types (T is function), T extends (...args: infer P) => infer R to R = return type (T is function), (a: string) => boolean to [string] (Parameters), (a: string) => boolean to boolean (ReturnType).
     A["T extends (...args:<br/>infer P) => infer R"] -->|"T is function"| B["P = parameter types"]
@@ -447,7 +447,7 @@ Branded types prevent mixing semantically different values of the same primitive
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 57: Branded Types for Runtime Safety
     accDescr: Graph with 5 nodes and 6 connections. Nodes: string (structural), B, C, getUserById(id: UserId), getProductById(id: ProductId). Connections: string (structural) to B (brand function), string (structural) to C (brand function), B to C (compile error), C to B (compile error), B to getUserById(id: UserId) (OK), C to getProductById(id: ProductId) (OK).
     A["string (structural)"] -->|"brand function"| B["UserId
@@ -1353,7 +1353,7 @@ AsyncIterators enable iteration over async sequences. AsyncGenerators simplify a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 65: AsyncIterator and AsyncGenerator Types
     accDescr: Graph with 5 nodes and 4 connections. Nodes: async function* generator(), value 1 (async), value 2 (async), value N (async), return value. Connections: async function* generator() to value 1 (async) (yield), value 1 (async) to value 2 (async) (next()), value 2 (async) to value N (async) (next()), value N (async) to return value (done: true).
     A["async function*<br/>generator()"] -->|"yield"| B["value 1 (async)"]
@@ -1637,7 +1637,7 @@ Proxies intercept object operations. Type proxies carefully to maintain type saf
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 67: Proxy Typing for Meta-Programming
     accDescr: Graph with 5 nodes and 6 connections. Nodes: obj.prop, ProxyHandler.get, Target Object, obj.prop = val, ProxyHandler.set. Connections: obj.prop to ProxyHandler.get (triggers get trap), ProxyHandler.get to Target Object (delegate to target), Target Object to ProxyHandler.get (raw value), ProxyHandler.get to obj.prop (transformed), obj.prop = val to ProxyHandler.set (triggers set trap), ProxyHandler.set to Target Object (validates).
     A["obj.prop"] -->|"triggers get trap"| B["ProxyHandler.get"]
@@ -3044,7 +3044,7 @@ Test type transformations at compile time using conditional types and `never`.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 76: Testing Type Utilities with Conditional Types
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Expect<Equal<A, B>>, PASS (never error), FAIL: true not assignable to false. Connections: Expect<Equal<A, B>> to PASS (never error) (A extends B AND B extends A), Expect<Equal<A, B>> to FAIL: true not assignable to false (types differ).
     A["Expect&lt;Equal&lt;A, B&gt;&gt;"] -->|"A extends B AND B<br/>extends A"| B["PASS (never error)"]

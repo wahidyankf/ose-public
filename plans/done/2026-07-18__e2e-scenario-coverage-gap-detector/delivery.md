@@ -22,8 +22,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before deleting
 the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -32,8 +32,8 @@ against `main`; the final PR merge is `[HUMAN]`. Per this mode, the finalization
 **PR-Review Maker→Fixer Cycle** (default 3 sequential CI-gated cycles) before the `[HUMAN]` merge.
 Pushing to the PR branch is `[AI]`; only the merge to `main` is `[HUMAN]`.
 
-See [Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
-and [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+See [Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+and [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 
 ## Multi-Repo rhino-cli Delivery
 
@@ -52,7 +52,7 @@ cycle and gates.
   plan-folder archival (the plan folder lives only in `ose-public`).
 
 Each leg mirrors the per-repo plan-execution model of the
-[Plan Multi-Repo Parity Planning and Execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+[Plan Multi-Repo Parity Planning and Execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 — every repo independently resolving `worktree-to-pr` → 3-cycle review + gates + `[HUMAN]` merge —
 applied directly in this plan's own delivery checklist rather than as a separate composite
 invocation, since the propagation here is a single verbatim diff with no cross-repo design deviation
@@ -516,7 +516,7 @@ stateDiagram-v2
 - [x] [AI] Commit and push to origin `e2e-scenario-coverage-gap-detector` (the PR branch)
 - [x] [AI] Open a draft PR against `main` (worktree-to-pr mode)
 - [x] [AI] Monitor ALL GitHub Actions workflows triggered by the push (poll every 2 min per
-      [ci-monitoring](../../../repo-governance/development/workflow/ci-monitoring.md))
+      [ci-monitoring](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md))
 - [x] [AI] Verify ALL CI checks pass; if any fails, fix at root cause and push a follow-up commit;
       repeat until green — do NOT proceed while CI is red
 
@@ -773,7 +773,7 @@ stateDiagram-v2
 > the plan folder lives only in `ose-public`. Required for `worktree-to-pr` mode before the
 > `[HUMAN]` merge. Default 3 sequential CI-gated review cycles, followed by Knowledge Capture and
 > Archival-in-PR — both committed and pushed to the PR branch **before** the merge, per
-> [PR Review Quality Gate workflow §Done-Definition item 4](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
+> [PR Review Quality Gate workflow §Done-Definition item 4](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
 > ("the plan-to-done archival move... is committed inside the delivering PR itself"). The `[HUMAN]`
 > merge is the final step of this phase, occurring only after archival is already on the PR branch.
 
@@ -785,7 +785,7 @@ stateDiagram-v2
 > finish, one more fixer pass if needed, then hard-stop at cycle 7 and merge regardless of cycle 7's
 > outcome. Cycle 7 found 2 non-blocking MEDIUM findings, both deferred per that decision — see
 > `learnings.md` and the two backlog plans it routes to. See
-> [PR Review Quality Gate workflow — cycle-overrun guidance](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#notes)
+> [PR Review Quality Gate workflow — cycle-overrun guidance](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#notes)
 > (added by this plan's Knowledge Capture) for the now-documented process this established.
 
 - [x] [AI] Cycle 1 — `pr-review-maker` reviews the PR via the GitHub Reviews API; `pr-review-fixer`
@@ -805,7 +805,7 @@ stateDiagram-v2
 ### Knowledge Capture
 
 > Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch it automatically next time; discard the rest with a one-line reason

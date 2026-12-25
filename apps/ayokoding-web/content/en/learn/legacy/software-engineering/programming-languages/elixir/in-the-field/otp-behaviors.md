@@ -714,7 +714,7 @@ ConfigCache.reload()                         # => :ok (reloads from environment)
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Complexity vs Control Spectrum
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Agent Least Code, Task Async Only, GenServer General Purpose, GenStateMachine Explicit FSM, Supervisor Lifecycle Management. Connections: Agent Least Code to Task Async Only, Task Async Only to GenServer General Purpose, GenServer General Purpose to GenStateMachine Explicit FSM, GenStateMachine Explicit FSM to Supervisor Lifecycle Management.
     A["Agent<br/>Least Code"] --> B["Task<br/>Async Only"] --> C["GenServer<br/>General Purpose"] --> D["GenStateMachine<br/>Explicit FSM"] --> E["Supervisor<br/>Lifecycle Management"]

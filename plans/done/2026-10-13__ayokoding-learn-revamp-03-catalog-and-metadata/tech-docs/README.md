@@ -55,12 +55,12 @@ The annotated, root-relative file tree is owned by
 ## Surfaces and Quality Gates
 
 - **UI-bearing:** yes (three screens). The delivery runs the
-  [UI Web Quality Gate](../../../../repo-governance/workflows/quality/ui-web-quality-gate.md) and the
-  [UX review triad](../../../../repo-governance/workflows/quality/ux-review-fix-planning.md) (rule 15),
+  [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md) and the
+  [UX review triad](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md) (rule 15),
   across `/en/` and `/id/`.
 - **API-bearing:** yes, narrowly. `content.getTree` adds an optional `category` field to tree nodes.
   The delivery runs the
-  [API HTTP Quality Gate](../../../../repo-governance/workflows/quality/api-http-quality-gate.md) on
+  [API HTTP Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/api-http-quality-gate.md) on
   `content.getTree` and `content.getBySlug`.
 - **Rule-bearing:** yes. See [009](./009-rule-and-docs-impact.md).
 - Every quality gate runs at most 2 cycles.

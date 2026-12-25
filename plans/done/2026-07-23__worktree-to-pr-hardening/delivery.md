@@ -36,7 +36,7 @@ markdown plus register/binding updates.
 > **Three-repo parity scope** — Phases 0–8 deliver the change set in `ose-public` (the **source of
 > truth**). Phases 9 (`ose-primer`) and 10 (`ose-infra`) then propagate the identical shared-scaffolding
 > artifacts to the two downstream repos, **each as its own `worktree-to-pr` delivery in its own repo**,
-> delivered in the spirit of the [multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+> delivered in the spirit of the [multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 > but adapted to this plan's single shared plan folder rather than that workflow's canonical
 > one-folder-per-repo output — see [tech-docs.md §Repo Scope & Propagation](./tech-docs.md#repo-scope--propagation-three-repo-parity)
 > for the rationale. The two downstream phases are independent of each other (D11). Because Phases 9–11
@@ -60,15 +60,15 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before deleting
 the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
 Work in `worktrees/worktree-to-pr-hardening/`; open a draft PR against `main`; run the
 **PR-Review Maker→Fixer Cycle** (3 sequential CI-gated cycles) before an `[AI]` merge once the five
 hardened merge preconditions hold. This plan dogfoods the workflow it hardens. Per the
-[Git Push Default Convention](../../../repo-governance/development/workflow/git-push-default.md), the
+[Git Push Default Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-default.md), the
 finalization phase opens the draft PR; git-mechanical steps are `[AI]`.
 
 ## Dependency DAG
@@ -122,7 +122,7 @@ runs while a delivery node it depends on is still in flight. See
 for why Phase 12 is deliberately deferred this far past Phase 8's merge.
 
 **Chosen N**: this plan's only fan-out point is the Phase 9/Phase 10 pair — **N=2**, well under the
-[Agent Workflow Orchestration Convention](../../../repo-governance/development/agents/agent-workflow-orchestration.md)'s
+[Agent Workflow Orchestration Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/agent-workflow-orchestration.md)'s
 default N=3 (1 main thread + N background agents). No other point in this plan fans out; Phases 0-8
 and Phase 11-12 are single-threaded by construction (each is one worktree, one PR, one repo).
 
@@ -230,7 +230,7 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
 > _Suggested executor: `agent-maker`_ — one checkbox each for the eight agents (D1 = 7 + D14
 > instruction-decay = 8). Model tier per D5 (decided): every specialist inherits **`sonnet`**; the
 > coordinator (Phase 3) inherits **opus**. Frontmatter `color: blue` (Maker role, per the
-> [AI Agents Convention](../../../repo-governance/development/agents/ai-agents.md) role-color mapping)
+> [AI Agents Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/ai-agents.md) role-color mapping)
 > for all eight, matching the retired monolith's own `color: blue`.
 
 - [x] [AI] Author `.claude/agents/pr-review-architecture-maker.md` (sibling reference
@@ -601,7 +601,7 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
 
 ### PR-Review Maker→Fixer Cycle (mandatory for `worktree-to-pr`)
 
-> Runs the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+> Runs the [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
 > — 3 strictly sequential cycles, each CI-gated. **Because the monolith was retired at cutover (Phase 4),
 > this plan's own PR is reviewed by the NEW pipeline** — the eight specialists fan out to
 > `pr-review-synthesis-maker`, which posts the consolidated review that `pr-review-fixer` consumes. This
@@ -616,7 +616,7 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
 ### Merge (once the five hardened preconditions hold)
 
 - [x] [AI] Verify the five hardened merge preconditions (a)-(e) per
-      [pr-merge-protocol.md](../../../repo-governance/development/workflow/pr-merge-protocol.md): (a)
+      [pr-merge-protocol.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md): (a)
       3 cycles complete + not escalated; (b) 0 CRITICAL + 0 HIGH; (c) branch non-destructively up to
       date with `origin/main`; (d) all gates green; (e) tester gates run or no-reachable-behavior
       exemption recorded (this plan changes no reachable behavior — record the docs/agents exemption
@@ -645,7 +645,7 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
 
 > Depends on Phase 8 merge; **independent of Phase 10** — may run in parallel (D11). This is a
 > **separate `worktree-to-pr` delivery in the `ose-primer` repo** (its own worktree, PR, review cycle,
-> and merge), delivered in the spirit of the [multi-repo parity planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+> and merge), delivered in the spirit of the [multi-repo parity planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 > — see [tech-docs.md §Repo Scope & Propagation](./tech-docs.md#repo-scope--propagation-three-repo-parity)
 > for the single-folder adaptation rationale. **Re-verify the bare-repo topology at execution time** —
 > `ose-primer` is a BARE repo with worktrees; use the bare-repo git method (`-c core.bare=false
@@ -817,7 +817,7 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
 ## Phase 11: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason
@@ -899,5 +899,5 @@ and Phase 11-12 are single-threaded by construction (each is one worktree, one P
 <!-- -->
 
 > **Note**: This plan starts in `plans/backlog/`. When work begins it moves to `plans/in-progress/`
-> (pure move, no date prefix) per the [Plans Organization Convention](../../../repo-governance/conventions/structure/plans.md);
+> (pure move, no date prefix) per the [Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md);
 > the date prefix is added only at this archival step.

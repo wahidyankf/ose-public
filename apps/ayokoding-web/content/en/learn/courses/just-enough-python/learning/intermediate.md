@@ -515,7 +515,7 @@ Three calls to one returned counter print one, two, and three as its captured st
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 41: Closure Counter
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: make_counter() call creates count = 0, increment (closure) captures count BY REFERENCE, counter() call 1 count becomes 1, counter() call 2 count becomes 2, counter() call 3 count becomes 3. Connections: make_counter() call creates count = 0 to increment (closure) captures count BY REFERENCE, increment (closure) captures count BY REFERENCE to counter() call 1 count becomes 1, counter() call 1 count becomes 1 to counter() call 2 count becomes 2, counter() call 2 count becomes 2 to counter() call 3 count becomes 3.
     A["make_counter() call<br/>creates count = 0"]:::blue

@@ -18,7 +18,7 @@ this topic's Beginner, Intermediate, or Advanced tiers.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 5 nodes and 5 connections. Nodes: graph.py build_graph, BFS/DFS O(n + e), graph.py topological_sort Kahns, O(n + e), critical_path.py DP longest path O(n + e), shortest.py dijkstra O((n + e) log n), workbench.py feasibility check. Connections: graph.py build_graph, BFS/DFS O(n + e) to graph.py topological_sort Kahns, O(n + e), graph.py topological_sort Kahns, O(n + e) to critical_path.py DP longest path O(n + e), critical_path.py DP longest path O(n + e) to workbench.py feasibility check, graph.py topological_sort Kahns, O(n + e) to shortest.py dijkstra O((n + e) log n), shortest.py dijkstra O((n + e) log n) to workbench.py feasibility check.
     A["graph.py<br/>build_graph, BFS/DFS<br/>O#40;n + e#41;"]:::blue

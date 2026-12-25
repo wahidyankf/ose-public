@@ -13,7 +13,7 @@ TypeScript is a statically-typed superset of JavaScript that adds compile-time t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 1: Basic Types and Type Annotations
     accDescr: Graph with 4 nodes and 3 connections. Nodes: TypeScript Code .ts files, TypeScript Compiler (tsc), JavaScript Code .js files, Runtime (Node.js/Browser). Connections: TypeScript Code .ts files to TypeScript Compiler (tsc), TypeScript Compiler (tsc) to JavaScript Code .js files, JavaScript Code .js files to Runtime (Node.js/Browser).
     A["TypeScript Code<br/>.ts files"] --> B["TypeScript Compiler<br/>(tsc)"]
@@ -337,7 +337,7 @@ Enums define a set of named constants. Numeric enums auto-increment, string enum
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 6: Enums for Named Constants
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Enum Declaration, Numeric Enum (0, 1, 2...), String Enum (explicit values), Runtime Object. Connections: Enum Declaration to Numeric Enum (0, 1, 2...), Enum Declaration to String Enum (explicit values), Numeric Enum (0, 1, 2...) to Runtime Object, String Enum (explicit values) to Runtime Object.
     A["Enum Declaration"] --> B["Numeric Enum<br/>(0, 1, 2...)"]
@@ -984,7 +984,7 @@ Custom type guard functions use `is` keyword to narrow types. They return boolea
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 13: Type Guards with User-Defined Functions
     accDescr: Graph with 5 nodes and 2 connections. Nodes: value: Cat | Dog, B, ) available, C, ) available. Connections: value: Cat | Dog to B (isCat(value) === true), value: Cat | Dog to C (isDog(value) === true).
     A["value: Cat | Dog"] -->|"isCat(value) === true"| B["Cat
@@ -1003,7 +1003,7 @@ graph LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 13: Type Guards with User-Defined Functions
     accDescr: Graph with 5 nodes and 2 connections. Nodes: value: Cat | Dog, B, ) available, C, ) available. Connections: value: Cat | Dog to B (isCat(value) === true), value: Cat | Dog to C (isDog(value) === true).
     A["value: Cat | Dog"] -->|"isCat(value) === true"| B["Narrowed: Cat
@@ -2601,7 +2601,7 @@ Conditional types select types based on conditions using `extends` keyword. They
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 28: Conditional Types
     accDescr: Graph with 7 nodes and 4 connections. Nodes: T extends string ?, TrueType, FalseType, IsString<string>, true, IsString<number>, false. Connections: T extends string ? to TrueType (true), T extends string ? to FalseType (false), IsString<string> to true, IsString<number> to false.
     A["T extends string ?"] -->|"true"| B["TrueType"]
@@ -2627,7 +2627,7 @@ graph LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 28: Conditional Types
     accDescr: Graph with 7 nodes and 4 connections. Nodes: T extends string ?, TrueType, FalseType, IsString, true, IsString, false. Connections: T extends string ? to TrueType (true), T extends string ? to FalseType (false), IsString to true, IsString to false.
     A["T extends string ?"] -->|"true"| B["TrueType"]

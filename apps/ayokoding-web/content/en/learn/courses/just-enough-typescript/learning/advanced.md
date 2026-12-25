@@ -389,7 +389,7 @@ single, precisely typed return value -- exactly the shape a real API call's resu
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 69: Async Discriminated State
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: awaiting fetchData() conceptually loading, status: success data: number, status: error msg: string. Connections: awaiting fetchData() conceptually loading to status: success data: number, awaiting fetchData() conceptually loading to status: error msg: string.
     A["awaiting fetchData()<br/>conceptually loading"]:::blue

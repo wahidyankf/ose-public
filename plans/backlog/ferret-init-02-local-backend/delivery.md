@@ -27,8 +27,8 @@ the delivered Plan 01 event/schema/CLI/project/harness contracts and amend it be
 ## Worktree
 
 Worktree path: `worktrees/ferret-init-02-local-backend/`. This declaration follows the
-[Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and the
-[plan Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md).
+[Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and the
+[plan Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md).
 
 Provisioning status: pending. This plan stays in `plans/backlog/` until Plan 01 is delivered, because its
 contracts extend the Plan 01 event, schema, CLI, project, and harness surfaces that Plan 01 creates. Phase 0

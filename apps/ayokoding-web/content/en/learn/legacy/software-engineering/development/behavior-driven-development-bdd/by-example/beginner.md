@@ -371,7 +371,7 @@ Tags categorize scenarios for selective execution, enabling filtering by feature
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 7 nodes and 7 connections. Nodes: All Scenarios, Tag Filter, Smoke Suite, Critical Fast Suite, Auth Suite, Quick CI Run, Full Regression. Connections: All Scenarios to Tag Filter, Tag Filter to Smoke Suite (@smoke), Tag Filter to Critical Fast Suite (@critical and not @slow), Tag Filter to Auth Suite (@authentication), Smoke Suite to Quick CI Run, Critical Fast Suite to Quick CI Run, Auth Suite to Full Regression.
     A[All Scenarios] --> B{Tag Filter}
@@ -2282,7 +2282,7 @@ Background runs before each scenario but is visible in Gherkin, while Before hoo
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 8 nodes and 7 connections. Nodes: Setup Needed, Stakeholder Visible?, Use Background, Use Before Hook, Visible in Feature File, Hidden in Step Definitions, Business Stakeholders Can Read, Developer Concern Only. Connections: Setup Needed to Stakeholder Visible?, Stakeholder Visible? to Use Background (Yes - Business Rule), Stakeholder Visible? to Use Before Hook (No - Technical Only), Use Background to Visible in Feature File, Use Before Hook to Hidden in Step Definitions, Visible in Feature File to Business Stakeholders Can Read, Hidden in Step Definitions to Developer Concern Only.
     A[Setup Needed] --> B{Stakeholder Visible?}

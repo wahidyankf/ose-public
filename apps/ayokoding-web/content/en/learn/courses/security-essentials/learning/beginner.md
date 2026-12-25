@@ -272,7 +272,7 @@ at all, and the printed query text shows exactly how the string was rewritten.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 3: SQL Injection -- Live Exploit
     accDescr: Graph with 4 nodes and 3 connections. Nodes: username = alice OR 1=1, f-string concatenation, ...WHERE username = alice OR 1=1 AND ..., row found login success: True. Connections: username = alice OR 1=1 to f-string concatenation, f-string concatenation to ...WHERE username = alice OR 1=1 AND ..., ...WHERE username = alice OR 1=1 AND ... to row found login success: True.
     A["username = alice' OR<br/>'1'='1"]:::orange --> B["f-string<br/>concatenation"]:::orange
@@ -436,7 +436,7 @@ payload is syntactically legal and returns secret rows disguised as search resul
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 5: SQL Injection -- UNION Data Exfiltration
     accDescr: Graph with 4 nodes and 3 connections. Nodes: term = zzz UNION SELECT username, password FROM users --, LIKE ... splice, products UNION users (2 cols each), LEAKED ROWS: alice/s3cret-pw, bob/hunter2. Connections: term = zzz UNION SELECT username, password FROM users -- to LIKE ... splice, LIKE ... splice to products UNION users (2 cols each), products UNION users (2 cols each) to LEAKED ROWS: alice/s3cret-pw, bob/hunter2.
     A["term = zzz' UNION<br/>SELECT<br/>username, password<br/>FROM users --"]:::orange --> B["LIKE '%...%' splice"]:::orange
@@ -544,7 +544,7 @@ injected command actually ran -- and `subprocess.run([...], shell=False)` closes
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 6: Command Injection -- Live
     accDescr: Graph with 4 nodes and 3 connections. Nodes: host = 127.0.0.1 touch injected_marker.txt, os.system(command), /bin/sh -c runs BOTH commands, marker file CREATED. Connections: host = 127.0.0.1 touch injected_marker.txt to os.system(command), os.system(command) to /bin/sh -c runs BOTH commands, /bin/sh -c runs BOTH commands to marker file CREATED.
     A["host = 127.0.0.1;<br/>touch<br/>injected_marker.txt"]:::orange --> B["os.system(command)"]:::orange
@@ -654,7 +654,7 @@ prefix check on the RESOLVED path -- not the raw string -- closes the same hole.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 7: Path Traversal -- File Read
     accDescr: Graph with 4 nodes and 3 connections. Nodes: filename = ../secret_config.txt, os.path. join(base, filename), downloads/../ secret_config.txt, file read OUTSIDE sandbox. Connections: filename = ../secret_config.txt to os.path. join(base, filename), os.path. join(base, filename) to downloads/../ secret_config.txt, downloads/../ secret_config.txt to file read OUTSIDE sandbox.
     A["filename =<br/>../secret_config.txt"]:::orange --> B["os.path.<br/>join#40;base,<br/>filename#41;"]:::orange
@@ -764,7 +764,7 @@ Requesting it with a `<script>` payload produces a response body containing the 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 8: Reflected XSS -- Live
     accDescr: Graph with 3 nodes and 2 connections. Nodes: ?name=<script>..., f-string splice NO encoding, response body: literal <script> tag. Connections: ?name=<script>... to f-string splice NO encoding, f-string splice NO encoding to response body: literal <script> tag.
     A["?name=&lt;script&gt;..."]:::orange --> B["f-string splice<br/>NO encoding"]:::orange
@@ -1037,7 +1037,7 @@ contains none of the blocked characters and slips past the blocklist, but the al
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 11: Allow-List vs. Deny-List
     accDescr: Graph with 5 nodes and 4 connections. Nodes: payload = ＵS (fullwidth U + S), in ALLOWED_COUNTRY_ CODES?, contains blocklisted char?, REJECTED, ACCEPTED -- missed!. Connections: payload = ＵS (fullwidth U + S) to in ALLOWED_COUNTRY_ CODES?, payload = ＵS (fullwidth U + S) to contains blocklisted char?, in ALLOWED_COUNTRY_ CODES? to REJECTED (no), contains blocklisted char? to ACCEPTED -- missed! (no).
     A["payload = ＵS<br/>(fullwidth U + S)"]:::orange --> B{"in ALLOWED_COUNTRY_<br/>CODES?"}:::purple
@@ -1283,7 +1283,7 @@ millisecond; the one genuinely random password survives because it is not in the
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 14: MD5 Password Store Is Broken
     accDescr: Graph with 4 nodes and 3 connections. Nodes: leaked MD5 hash, for guess in dictionary: md5(guess) == hash?, password RECOVERED, survives -- not in dictionary. Connections: leaked MD5 hash to for guess in dictionary: md5(guess) == hash?, for guess in dictionary: md5(guess) == hash? to password RECOVERED (match), for guess in dictionary: md5(guess) == hash? to survives -- not in dictionary (no match (carol)).
     A["leaked MD5 hash"]:::orange --> B["for guess in<br/>dictionary:<br/>md5#40;guess#41; ==<br/>hash?"]:::orange
@@ -2319,7 +2319,7 @@ second query with an f-string (unsafe) -- the injection fires on the _second_, l
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 26: Second-Order SQL Injection
     accDescr: Graph with 5 nodes and 4 connections. Nodes: payload, users table, second query, UNION SELECT fires, treated as literal. Connections: payload to users table (parameterized INSERT (safe)), users table to second query (read back), second query to UNION SELECT fires (f-string (VULNERABLE)), second query to treated as literal (bound ? (FIXED)).
     A["payload"]:::orange -->|"parameterized<br/>INSERT<br/>(safe)"| B[("users table")]:::blue

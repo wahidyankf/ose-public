@@ -181,7 +181,7 @@ The slot array grows forward from right after the header; each slot is a fixed 4
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 3: Append a Slot to the Slot Array
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Header pd_lower, pd_upper, Slot array grows right, Free space, Tuple data grows left. Connections: Header pd_lower, pd_upper to Slot array grows right, Slot array grows right to Free space, Free space to Tuple data grows left.
     A["Header<br/>pd_lower, pd_upper"]:::blue
@@ -626,7 +626,7 @@ Because each slot carries its own length field, records on the same page can be 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 7: Variable-Length Records by Slot
     accDescr: Graph with 4 nodes and 2 connections. Nodes: Slot 0 offset, length=5, Slot 1 offset, length=40, short record 5 bytes, long record 40 bytes. Connections: Slot 0 offset, length=5 to short record 5 bytes, Slot 1 offset, length=40 to long record 40 bytes.
     A["Slot 0<br/>offset, length=5"]:::blue
@@ -1064,7 +1064,7 @@ A fetch for a non-resident page must load it from disk and cache it before retur
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 11: Buffer Fetch on a Miss
     accDescr: Graph with 4 nodes and 3 connections. Nodes: fetch(page_id), page in page table?, MISS read from disk, insert into page table. Connections: fetch(page_id) to page in page table?, page in page table? to MISS read from disk (no), MISS read from disk to insert into page table.
     A["fetch(page_id)"]:::blue
@@ -1264,7 +1264,7 @@ A frame currently in use must never be evicted out from under its user. This exa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 13: Pin Count Guards Against Eviction
     accDescr: Graph with 5 nodes and 4 connections. Nodes: pin(frame), pin_count > 0?, evict blocked, unpin(frame), evict allowed. Connections: pin(frame) to pin_count > 0?, pin_count > 0? to evict blocked (yes), unpin(frame) to pin_count > 0?, pin_count > 0? to evict allowed (no).
     A["pin(frame)"]:::blue
@@ -1575,7 +1575,7 @@ CLOCK approximates LRU cheaply with a single reference bit per frame and a sweep
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 16: CLOCK Eviction
     accDescr: Graph with 4 nodes and 4 connections. Nodes: hand points at frame, ref bit set?, clear bit advance hand, evict frame. Connections: hand points at frame to ref bit set?, ref bit set? to clear bit advance hand (yes), clear bit advance hand to hand points at frame, ref bit set? to evict frame (no).
     A["hand points<br/>at frame"]:::blue
@@ -2053,7 +2053,7 @@ Sibling-linked leaves let a range scan walk forward leaf-to-leaf without ever re
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 21: B-Tree Range Scan via Sibling Links
     accDescr: Graph with 3 nodes and 2 connections. Nodes: leaf 1 [1,2,3], leaf 2 [4,5,6], leaf 3 [7,8,9]. Connections: leaf 1 [1,2,3] to leaf 2 [4,5,6] (next), leaf 2 [4,5,6] to leaf 3 [7,8,9] (next).
     A["leaf 1<br/>[1,2,3]"]:::blue
@@ -2347,7 +2347,7 @@ Once a memtable crosses a size threshold, it flushes to disk as an immutable SST
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 24: Flush a Memtable to an SSTable
     accDescr: Graph with 4 nodes and 3 connections. Nodes: memtable full, sorted, flush to disk, immutable SSTable, new empty memtable. Connections: memtable full, sorted to flush to disk, flush to disk to immutable SSTable, flush to disk to new empty memtable.
     A["memtable<br/>full, sorted"]:::blue
@@ -2445,7 +2445,7 @@ A point read checks the memtable first, then on-disk SSTables from newest to old
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 25: LSM Read Path: Newest Wins
     accDescr: Graph with 4 nodes and 5 connections. Nodes: memtable newest, SSTable 1 newer, SSTable 0 oldest, first match wins, stop. Connections: memtable newest to SSTable 1 newer (miss), SSTable 1 newer to SSTable 0 oldest (miss), memtable newest to first match wins, stop (hit), SSTable 1 newer to first match wins, stop (hit), SSTable 0 oldest to first match wins, stop (hit).
     A["memtable<br/>newest"]:::blue

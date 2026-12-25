@@ -28,7 +28,7 @@ equivalent join-based rewrite.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 1: Uncorrelated Subquery
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: book rows 3 rows, (SELECT AVG(price)) evaluated ONCE -- 29.83, WHERE price > 29.83 keeps 2 rows. Connections: book rows 3 rows to (SELECT AVG(price)) evaluated ONCE -- 29.83, (SELECT AVG(price)) evaluated ONCE -- 29.83 to WHERE price > 29.83 keeps 2 rows.
     A["book rows<br/>3 rows"]:::blue
@@ -573,7 +573,7 @@ which then filters down to only the above-average authors.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 5: Multi-Step CTE
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: book_totals per-author avg, above_average_ authors compare the two, overall_avg one row. Connections: book_totals per-author avg to above_average_ authors compare the two, overall_avg one row to above_average_ authors compare the two.
     A["book_totals<br/>per-author avg"]:::blue --> C["above_average_<br/>authors<br/>compare the two"]:::teal
@@ -742,7 +742,7 @@ until it returns zero new rows, generating a number sequence here as the simples
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 6: Recursive CTE Counter
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: anchor: n = 1, recursive: n+1 while n < 10, stops: n = 10 10 rows total. Connections: anchor: n = 1 to recursive: n+1 while n < 10, recursive: n+1 while n < 10 to recursive: n+1 while n < 10 (repeats), recursive: n+1 while n < 10 to stops: n = 10 10 rows total.
     A["anchor: n = 1"]:::blue --> B["recursive: n+1<br/>while n < 10"]:::orange
@@ -1007,7 +1007,7 @@ window function: sum everything from the start of the ordering up to the current
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 8: Window Running Total
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Jan 1: 100, Jan 2: 50 total 150, Jan 3: 75 total 225, Jan 4: 120 total 345. Connections: Jan 1: 100 to Jan 2: 50 total 150, Jan 2: 50 total 150 to Jan 3: 75 total 225, Jan 3: 75 total 225 to Jan 4: 120 total 345.
     A["Jan 1: 100"]:::blue --> B["Jan 2: 50<br/>total 150"]:::orange
@@ -1569,7 +1569,7 @@ signed up for both programs.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 13: UNION vs UNION ALL
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: newsletter: ada, grace, UNION, loyalty: grace, alan, 3 rows: ada, alan, grace grace de-duplicated. Connections: newsletter: ada, grace to UNION, loyalty: grace, alan to UNION, UNION to 3 rows: ada, alan, grace grace de-duplicated.
     A["newsletter: ada,<br/>grace"]:::blue --> C{"UNION"}:::orange
@@ -2259,7 +2259,7 @@ ever run.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly
-flowchart LR
+flowchart TD
     accTitle: Example 19: BEGIN, COMMIT, and ROLLBACK
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: BEGIN, UPDATE balance -100, INSERT savings account, ROLLBACK, balance unchanged savings never existed. Connections: BEGIN to UPDATE balance -100, UPDATE balance -100 to INSERT savings account, INSERT savings account to ROLLBACK, ROLLBACK to balance unchanged savings never existed.
     A["BEGIN"]:::blue --> B["UPDATE balance -100"]:::orange
@@ -2612,7 +2612,7 @@ meaningful instead of trivial.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 22: EXPLAIN Basic
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: SELECT ... WHERE isbn = ?, planner chooses NO execution yet, EXPLAIN output: Seq Scan, cost, est. rows. Connections: SELECT ... WHERE isbn = ? to planner chooses NO execution yet, planner chooses NO execution yet to EXPLAIN output: Seq Scan, cost, est. rows.
     A["SELECT ... WHERE<br/>isbn = ?"]:::blue --> B["planner chooses<br/>NO execution yet"]:::orange
@@ -2753,7 +2753,7 @@ index -- the planner switches strategy entirely on its own, with no query rewrit
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly
-flowchart LR
+flowchart TD
     accTitle: Example 24: Seq Scan vs Index Scan
     accDescr: Flowchart with 5 nodes and 3 connections. Nodes: WHERE isbn = ? no index, Seq Scan cost 0.00..1986.00, CREATE INDEX on isbn, WHERE isbn = ? same query, Index Scan cost 0.42..8.44. Connections: WHERE isbn = ? no index to Seq Scan cost 0.00..1986.00, CREATE INDEX on isbn to WHERE isbn = ? same query, WHERE isbn = ? same query to Index Scan cost 0.42..8.44.
     A["WHERE isbn = ?<br/>no index"]:::blue --> B["Seq Scan<br/>cost 0.00..1986.00"]:::orange

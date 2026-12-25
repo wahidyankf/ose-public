@@ -271,7 +271,7 @@ public class Application {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Manual Factory Static Methods, Java Config @Configuration + @Bean, Component Scanning @ComponentScan, No Flexibility, Runtime Decisions, Zero Config. Connections: Manual Factory Static Methods to Java Config @Configuration + @Bean (Type Safety IDE Support), Java Config @Configuration + @Bean to Component Scanning @ComponentScan (Auto-Discovery Less Config), Manual Factory Static Methods to No Flexibility (Hard-coded), Java Config @Configuration + @Bean to Runtime Decisions (Conditional Logic), Component Scanning @ComponentScan to Zero Config (Convention-based).
     A[Manual Factory<br/>Static Methods] -->|Type Safety<br/>IDE Support| B[Java Config<br/>@Configuration +<br/>@Bean]

@@ -154,7 +154,7 @@ profiles without duplicating workflow code.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 31: strategy.matrix for Cross-Platform Builds
     accDescr: Graph with 7 nodes and 9 connections. Nodes: push trigger, matrix expand, ubuntu-22.04 node 18, ubuntu-22.04 node 20, windows-latest node 18, windows-latest node 20, all pass → merge. Connections: push trigger to matrix expand, matrix expand to ubuntu-22.04 node 18, matrix expand to ubuntu-22.04 node 20, matrix expand to windows-latest node 18, matrix expand to windows-latest node 20, ubuntu-22.04 node 18 to all pass → merge, ubuntu-22.04 node 20 to all pass → merge, windows-latest node 18 to all pass → merge, windows-latest node 20 to all pass → merge.
     TRIGGER["push trigger"] --> MATRIX["matrix expand"]
@@ -1462,7 +1462,7 @@ to the caller.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 49: workflowcall Trigger
     accDescr: Graph with 4 nodes and 4 connections. Nodes: caller workflow (deploy.yml), reusable workflow (build.yml), inputs: environment, version, outputs: image-tag. Connections: caller workflow (deploy.yml) to reusable workflow (build.yml) (uses: ./.github/ workflows/build.yml), inputs: environment, version to reusable workflow (build.yml), reusable workflow (build.yml) to outputs: image-tag, outputs: image-tag to caller workflow (deploy.yml).
     CALLER["caller workflow<br/>(deploy.yml)"]

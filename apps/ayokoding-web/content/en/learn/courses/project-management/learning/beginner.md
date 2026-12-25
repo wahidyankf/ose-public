@@ -137,7 +137,7 @@ schedule anything.
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
 %% Aurora Checkout Redesign dependency graph, durations in working days
-graph LR
+graph TD
     accTitle: Worked Scenario 4: Draw the Dependency Graph
     accDescr: Graph with 9 nodes and 8 connections. Nodes: 1.1 Stripe adapter 3d, 1.2 PayPal adapter 3d, 1.3 Apple Pay adapter 2d, 2.1 Cart persistence 4d, 2.2 Order summary UI 3d, 2.3 Order confirmation email 2d, 3.1 E2E test suite 5d, 3.2 Load test 3d, 3.3 Feature-flag rollout 2d. Connections: 2.1 Cart persistence 4d to 2.2 Order summary UI 3d, 2.2 Order summary UI 3d to 2.3 Order confirmation email 2d, 1.1 Stripe adapter 3d to 3.1 E2E test suite 5d, 1.2 PayPal adapter 3d to 3.1 E2E test suite 5d, 1.3 Apple Pay adapter 2d to 3.1 E2E test suite 5d, 2.2 Order summary UI 3d to 3.1 E2E test suite 5d, 3.1 E2E test suite 5d to 3.2 Load test 3d, 3.2 Load test 3d to 3.3 Feature-flag rollout 2d.
     A1["1.1 Stripe adapter<br/>3d"]:::blue

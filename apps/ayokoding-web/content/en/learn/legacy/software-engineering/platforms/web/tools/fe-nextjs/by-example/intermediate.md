@@ -755,7 +755,7 @@ Use revalidatePath() to invalidate specific route cache immediately. Perfect for
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 30: On-Demand Revalidation with revalidatePath
   accDescr: Graph with 6 nodes and 5 connections. Nodes: Server Action: updatePost, Update Database, revalidatePath /posts, Cache invalidated, Next request regenerates page, User sees fresh data. Connections: Server Action: updatePost to Update Database, Update Database to revalidatePath /posts, revalidatePath /posts to Cache invalidated, Cache invalidated to Next request regenerates page, Next request regenerates page to User sees fresh data.
   A[Server Action:<br/>updatePost] --> B[Update Database]
@@ -1703,7 +1703,7 @@ Use middleware to protect multiple routes at once. More efficient than checking 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 38: Middleware-Based Authentication
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Request, middleware.ts, Protected Route, Redirect to /login, /login?redirect= original-path. Connections: Request to middleware.ts, middleware.ts to Protected Route (has auth cookie), middleware.ts to Redirect to /login (no auth cookie), Redirect to /login to /login?redirect= original-path.
   A[Request] --> B{middleware.ts}

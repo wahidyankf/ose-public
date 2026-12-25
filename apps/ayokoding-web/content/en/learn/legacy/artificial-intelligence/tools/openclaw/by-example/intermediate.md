@@ -724,7 +724,7 @@ Lobster is OpenClaw's companion workflow engine — a typed, local-first "macro 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 45: Your First Lobster Workflow
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Step 1 Shell command, Step 2 Process data, Step 3 LLM analysis, Output. Connections: Step 1 Shell command to Step 2 Process data (stdout), Step 2 Process data to Step 3 LLM analysis (json), Step 3 LLM analysis to Output (text).
     A["Step 1<br/>Shell command"]

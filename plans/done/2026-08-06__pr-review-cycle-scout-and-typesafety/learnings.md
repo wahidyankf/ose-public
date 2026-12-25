@@ -1,7 +1,7 @@
 # Learnings: Scout-First Tiering, Cycle-Number Visibility, and a Type-Soundness Discipline
 
 Knowledge Capture per the
-[Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md),
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md),
 triaged across all four repo tracks' Phases 0-5 (`ose-public` PR #139, `ose-primer` PR #19,
 the private sibling's PR #21, `beaver-nest` PR #3) before Phase 7 finalization.
 

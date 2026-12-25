@@ -87,5 +87,5 @@ and structurally verifiable (rules present, linked, propagated, gate-green).
 
 - [prd.md](./prd.md) — testable acceptance scenarios for each rule delta.
 - [tech-docs.md](./tech-docs.md) — the concrete surface inventory and rule text deltas.
-- [Git Push Safety Convention](../../../repo-governance/development/workflow/git-push-safety.md) —
+- [Git Push Safety Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-safety.md) —
   existing remote-destructive-op rule the new local rule complements.

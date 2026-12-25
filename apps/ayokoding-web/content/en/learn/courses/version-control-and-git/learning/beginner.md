@@ -24,7 +24,7 @@ Before Git can track anything, a plain folder has to become a repository. `git i
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 1: Init a Repository
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Plain folder no .git/, Repository .git/ exists, No commits yet. Connections: Plain folder no .git/ to Repository .git/ exists (git init), Repository .git/ exists to No commits yet (git status).
     A["Plain folder<br/>no .git#47;"]:::blue -->|"git init"| B["Repository<br/>.git#47; exists"]:::teal
@@ -130,7 +130,7 @@ does not consider it part of any snapshot yet.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 3: Create an Untracked File
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Working tree (file.txt on disk), Index (not staged yet), History (no commit yet). Connections: Working tree (file.txt on disk) to Index (not staged yet) (git add (not yet run)), Index (not staged yet) to History (no commit yet) (git commit (not yet run)).
     A["Working tree<br/>(file.txt on disk)"]:::orange -->|"git add (not yet<br/>run)"| B["Index<br/>(not staged yet)"]:::blue
@@ -188,7 +188,7 @@ three-states model, between the working tree and committed history.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 4: Stage a File
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Working tree, Index (staged), History (no commit yet). Connections: Working tree to Index (staged) (git add), Index (staged) to History (no commit yet) (git commit (not yet run)).
     A["Working tree"]:::blue -->|"git add"| B["Index<br/>(staged)"]:::teal
@@ -396,7 +396,7 @@ the working-tree edit survives untouched either way.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 8: Unstage a File
     accDescr: Graph with 2 nodes and 1 connections. Nodes: Index (staged), Working tree (back to untracked). Connections: Index (staged) to Working tree (back to untracked) (git restore --staged).
     A["Index<br/>(staged)"]:::blue -->|"git restore<br/>--staged"| B["Working tree<br/>(back to untracked)"]:::teal
@@ -835,15 +835,15 @@ something new, but always a brand-new hash.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 17: Amend the Last Commit
     accDescr: Graph with 5 nodes and 2 connections. Nodes: main, commit: iniital typo, main, commit: initial commit (new hash), commit: iniital typo (unreferenced). Connections: main to commit: iniital typo, main to commit: initial commit (new hash).
     subgraph Before["Before amend"]
-        direction LR
+        direction TB
         B1["main"]:::orange --> B2["commit: iniital typo"]:::orange
     end
     subgraph After["After amend"]
-        direction LR
+        direction TB
         A1["main"]:::teal --> A2["commit: initial<br/>commit<br/>(new hash)"]:::teal
         A3["commit: iniital typo<br/>(unreferenced)"]:::blue
     end
@@ -1059,7 +1059,7 @@ to it; the working tree stays exactly where it was.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 21: Create a Branch
     accDescr: Graph with 3 nodes and 2 connections. Nodes: commit: initial, main, feature (new pointer, same commit). Connections: main to commit: initial, feature (new pointer, same commit) to commit: initial.
     C["commit: initial"]:::blue
@@ -1201,7 +1201,7 @@ branch name directly land on the identical commit.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 24: HEAD Tracks the Branch
     accDescr: Graph with 3 nodes and 2 connections. Nodes: HEAD, hotfix (branch ref), commit (same hash either way). Connections: HEAD to hotfix (branch ref) (points to), hotfix (branch ref) to commit (same hash either way) (points to).
     HEAD["HEAD"]:::blue -->|"points to"| Branch["hotfix<br/>(branch ref)"]:::teal
@@ -1396,7 +1396,7 @@ tag object behind it (unlike an annotated tag, Example 73).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 28: A Lightweight Tag
     accDescr: Graph with 4 nodes and 2 connections. Nodes: v1 (tag, stays put), commit: initial release candidate, main (keeps advancing), later commits. Connections: v1 (tag, stays put) to commit: initial release candidate, main (keeps advancing) to later commits (future commits).
     Tag["v1<br/>(tag, stays put)"]:::teal --> Commit["commit: initial<br/>release candidate"]:::blue

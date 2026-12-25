@@ -241,7 +241,7 @@ flowchart LR
 tree that previously occupied `apps/rhino-cli/src/` was deleted in the same sub-phase. This is the
 durable record of that decision — `learnings.md#fsharp-source-root` also carries it, but
 `learnings.md` is a transient running log a future date may delete, per
-[the transient-log caveat](../../../repo-governance/development/quality/knowledge-capture/the-transient-log-caveat.md),
+[the transient-log caveat](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture/the-transient-log-caveat.md),
 so this line, not that one, is what Phase 9d and Phase 10 should be read as depending on.
 
 ### Dispatch shim during migration
@@ -613,7 +613,7 @@ cannot live in `local-tmp/` (`AGENTS.md`'s Plans & Temporary Files rule permits 
 any time) and must be a **committed, tracked** artifact in each repo's own tree.
 
 `ose-public`'s copy follows the ordinary
-[evidence-capture convention](../../../repo-governance/development/quality/evidence-capture/the-rule.md#where-the-folder-lives):
+[evidence-capture convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/evidence-capture/the-rule.md#where-the-folder-lives):
 `plans/in-progress/rewrite-rhino-cli-to-fsharp/evidence/gate-before-ose-public.json`, inside the
 plan's own folder, travelling to `plans/done/` on archival like any other plan evidence.
 The private sibling cannot receive the same treatment — this plan's own Plan Archival section

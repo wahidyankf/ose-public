@@ -47,7 +47,7 @@ A **Task Processing Pipeline** that:
 ## Project Structure
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Project Structure
     accDescr: Graph with 12 nodes and 19 connections. Nodes: Quick Start: F, Immutable Values, Functions, Pattern Matching, Piping, Option Types, Records, Discriminated Unions, Computation Expressions, Async Workflows, Task Pipeline, By-Example Tutorial. Connections: Quick Start: F to Immutable Values, Quick Start: F to Functions, Quick Start: F to Pattern Matching, Quick Start: F to Piping, Quick Start: F to Option Types, Quick Start: F to Records, Quick Start: F to Discriminated Unions, Quick Start: F to Computation Expressions, Quick Start: F to Async Workflows, Immutable Values to Task Pipeline, Functions to Task Pipeline, Pattern Matching to Task Pipeline, and 7 more.
     A[Quick Start: F#] --> B[Immutable Values]

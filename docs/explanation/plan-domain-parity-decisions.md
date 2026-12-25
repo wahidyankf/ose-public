@@ -102,7 +102,7 @@ removed with `git worktree remove`.
 mechanics (HEAD pushed to the confirmed push target, defaulting to
 `origin main`). The `target-stage` field is retained because ose-public and
 the private sibling already use it; dropping it would be a regression. The
-[Worktree Toolchain Initialization](../../repo-governance/development/workflow/worktree-setup.md)
+[Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
 convention covers the initialization sequence.
 
 ### Row 4 — plan-execution.md Drift
@@ -164,7 +164,7 @@ The infra improvement — requiring grilling to be documented and verified befor
 plan authoring proceeds — is adopted across both repos.
 
 **Rationale**: infra independently developed a stronger enforcement mechanism. The
-[Documentation First](../../repo-governance/principles/content/documentation-first.md)
+[Documentation First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/documentation-first.md)
 principle supports adopting the more rigorous approach. Importing an improvement
 from a downstream repo is consistent with the bidirectional content-flow model.
 
@@ -340,9 +340,9 @@ All web research performed by web-researcher on 2026-06-05 to 2026-06-06:
   strategy, and rollback plan
 - Plan README — delivery
   checklist and phase structure
-- [Worktree Toolchain Initialization](../../repo-governance/development/workflow/worktree-setup.md) —
+- [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md) —
   provisioning sequence referenced by row 3
-- [Platform Bindings Reference](../reference/platform-bindings.md) — full catalog
+- [Platform Bindings Reference](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/docs/reference/platform-bindings.md) — full catalog
   of binding directories affected by rows 17–20
-- [Multi-Harness Binding Convention](../../repo-governance/conventions/structure/multi-harness-binding.md) —
+- [Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md) —
   two-tier binding model governing rows 17–19

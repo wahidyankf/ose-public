@@ -57,7 +57,7 @@ A naive left-to-right reading gives `(3 + 4) * 2 = 14`. The correct answer is `3
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: The Problem with Most Language Syntaxes
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: 3 + 4 * 2, Precedence table 15+ levels in Java, Associativity rules, Special form grammar, AST. Connections: 3 + 4 * 2 to Precedence table 15+ levels in Java, Precedence table 15+ levels in Java to Associativity rules, Associativity rules to Special form grammar, Special form grammar to AST.
     I1["3 + 4 * 2"] --> I2["Precedence table<br/>15+ levels in Java"] --> I3["Associativity<br/>rules"] --> I4["Special form<br/>grammar"] --> I5["AST"]
@@ -71,7 +71,7 @@ flowchart LR
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: The Problem with Most Language Syntaxes
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: (+ 3 (* 4 2)), One rule: LPAREN = read list else = read atom, AST. Connections: (+ 3 (* 4 2)) to One rule: LPAREN = read list else = read atom, One rule: LPAREN = read list else = read atom to AST.
     L1["(+ 3 (* 4 2))"] --> L2["One rule:<br/>LPAREN = read list<br/>else = read atom"] --> L5["AST"]
@@ -108,7 +108,7 @@ The grammar expressed as a diagram:
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: S-Expressions: One Rule to Parse Them All
     accDescr: Flowchart with 7 nodes and 7 connections. Nodes: S-expression, Atom, List ( S-expr* ), Number 42, -7, 3.14, Symbol x, +, define, String hello, Boolean t, f. Connections: S-expression to Atom, S-expression to List ( S-expr* ), List ( S-expr* ) to S-expression (contains zero or more), Atom to Number 42, -7, 3.14, Atom to Symbol x, +, define, Atom to String hello, Atom to Boolean t, f.
     SE["S-expression"]
@@ -151,7 +151,7 @@ Every S-expression is a tree. `(+ (* 2 3) (- 5 1))` parses into:
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-graph LR
+graph TD
     accTitle: S-Expressions as Trees
     accDescr: Graph with 10 nodes and 9 connections. Nodes: List, Symbol +, List, List, Symbol *, Number 2, Number 3, Symbol -, Number 5, Number 1. Connections: List to Symbol +, List to List, List to List, List to Symbol *, List to Number 2, List to Number 3, List to Symbol -, List to Number 5, List to Number 1.
     root["List"]
@@ -245,7 +245,7 @@ Lisp programs are written in the same structure that Lisp uses for lists at runt
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Homoiconicity: Code as Data
     accDescr: Flowchart with 1 nodes and 0 connections. Nodes: Source code (text)] -. completely separate .-> rt[Runtime data (objects, arrays).
     src["Source code<br/>(text)"] -. "completely separate" .-> rt["Runtime data<br/>(objects, arrays)"]
@@ -259,7 +259,7 @@ flowchart LR
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Homoiconicity: Code as Data
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: (+ 1 2) Source code, List: Symbol + Number Number Runtime data. Connections: (+ 1 2) Source code to List: Symbol + Number Number Runtime data (same structure).
     lsrc["(+ 1 2)<br/>Source code"] <-->|"same structure"| lrt["List: Symbol +<br/>Number Number<br/>Runtime data"]

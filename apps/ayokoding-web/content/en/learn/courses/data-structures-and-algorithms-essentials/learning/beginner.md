@@ -185,7 +185,7 @@ A stack is last-in-first-out (LIFO): the most recently pushed element is the fir
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 5: Stack with Push and Pop
     accDescr: Graph with 4 nodes and 3 connections. Nodes: push first [first], push second [first,second], push third [first,second,third], pop returns third [first,second]. Connections: push first [first] to push second [first,second], push second [first,second] to push third [first,second,third], push third [first,second,third] to pop returns third [first,second].
     A["push first<br/>#91;first#93;"]:::blue
@@ -245,7 +245,7 @@ Checking whether brackets are balanced is a classic stack application: push ever
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 6: Balanced Parentheses via Stack
     accDescr: Graph with 4 nodes and 3 connections. Nodes: see ( push, stack: 1 item, see ( push, stack: 2 items, see ) pop, stack: 1 item, see ) pop, stack empty. Connections: see ( push, stack: 1 item to see ( push, stack: 2 items, see ( push, stack: 2 items to see ) pop, stack: 1 item, see ) pop, stack: 1 item to see ) pop, stack empty.
     A["see #40;<br/>push, stack: 1 item"]:::blue
@@ -314,7 +314,7 @@ A queue is first-in-first-out (FIFO): the first element enqueued is the first on
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 7: Queue with collections.deque
     accDescr: Graph with 4 nodes and 3 connections. Nodes: enqueue first [first], enqueue second, third [first,second,third], dequeue front returns first, remaining: [second,third]. Connections: enqueue first [first] to enqueue second, third [first,second,third], enqueue second, third [first,second,third] to dequeue front returns first, dequeue front returns first to remaining: [second,third].
     A["enqueue first<br/>#91;first#93;"]:::blue
@@ -376,7 +376,7 @@ _ex-08 &middot; exercises co-06_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 8: Deque Operations at Both Ends
     accDescr: Graph with 4 nodes and 3 connections. Nodes: start: [2,3], appendleft 1, append 4 [1,2,3,4], pop() from right: 4 [1,2,3], popleft() from left: 1 [2,3]. Connections: start: [2,3] to appendleft 1, append 4 [1,2,3,4], appendleft 1, append 4 [1,2,3,4] to pop() from right: 4 [1,2,3], pop() from right: 4 [1,2,3] to popleft() from left: 1 [2,3].
     A["start: #91;2,3#93;"]:::blue
@@ -441,7 +441,7 @@ _ex-09 &middot; exercises co-05, co-01_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 9: list.pop vs deque.popleft -- Same Result, Different Cost
     accDescr: Graph with 4 nodes and 4 connections. Nodes: [a,b,c], list.pop(0) shifts b,c left: O(n), deque. popleft() moves head ptr: O(1), both return a [b,c] remains. Connections: [a,b,c] to list.pop(0) shifts b,c left: O(n), list.pop(0) shifts b,c left: O(n) to both return a [b,c] remains, [a,b,c] to deque. popleft() moves head ptr: O(1), deque. popleft() moves head ptr: O(1) to both return a [b,c] remains.
     S["#91;a,b,c#93;"]:::blue
@@ -721,7 +721,7 @@ Linear search scans a sequence one element at a time until it finds a match, in 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 15: Linear Search -- Value Found
     accDescr: Graph with 3 nodes and 2 connections. Nodes: check 8, 3 no match, check 5, 1 no match, check 9 match at index 4. Connections: check 8, 3 no match to check 5, 1 no match, check 5, 1 no match to check 9 match at index 4.
     A["check 8, 3<br/>no match"]:::blue
@@ -973,7 +973,7 @@ Factorial is the simplest classic recursive function: `factorial(n) = n * factor
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 21: Recursive Factorial
     accDescr: Graph with 4 nodes and 3 connections. Nodes: factorial(5) calls factorial(4), ... calls down to factorial(0), factorial(0) returns 1 base case, unwinds: 5*4*3*2*1 result 120. Connections: factorial(5) calls factorial(4) to ... calls down to factorial(0), ... calls down to factorial(0) to factorial(0) returns 1 base case, factorial(0) returns 1 base case to unwinds: 5*4*3*2*1 result 120.
     A["factorial#40;5#41;<br/>calls<br/>factorial#40;4#41;"]:::blue
@@ -1134,7 +1134,7 @@ This example makes Big-O concrete by _measuring_ it: a `dict` lookup takes exact
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 24: Big-O in Practice -- O Dict Lookup vs O List Scan
     accDescr: Graph with 3 nodes and 2 connections. Nodes: n=10 dict:1 list:10, n=100 dict:1 list:100, n=1000 dict:1 list:1000. Connections: n=10 dict:1 list:10 to n=100 dict:1 list:100, n=100 dict:1 list:100 to n=1000 dict:1 list:1000.
     A["n=10<br/>dict:1 list:10"]:::blue
@@ -1305,7 +1305,7 @@ A singly linked list is built from `Node` objects, each holding a value and a re
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 27: Build a Singly Linked List
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Node: val=1 head, Node: val=2, Node: val=3 next=None. Connections: Node: val=1 head to Node: val=2, Node: val=2 to Node: val=3 next=None.
     A["Node: val=1<br/>head"]:::blue

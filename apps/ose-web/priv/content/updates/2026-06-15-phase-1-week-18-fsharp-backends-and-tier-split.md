@@ -83,7 +83,7 @@ ecosystem.**
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (F#), Orange #DE8F05 (Java), Teal #029E73 (Rust), Purple #CC78BC (final)
-graph LR
+graph TD
     accTitle: The Backend Language Odyssey: F → Java → Rust → F
     accDescr: F/Giraffe start leads to Java/ Spring Boot; Java/ Spring Boot leads to Rust/Axum; Rust/Axum leads to F/Giraffe settled.
     A["F#/Giraffe<br/>(start)"]:::fs --> B["Java/<br/>Spring Boot"]:::jv

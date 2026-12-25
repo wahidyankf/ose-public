@@ -24,7 +24,7 @@ the left table regardless, filling any unmatched right-side columns with NULL --
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 31: Left Join Unmatched
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: author (LEFT table) 4 rows, book (RIGHT table) 5 rows, 3 distinct author_id, LEFT JOIN result 6 rows -- ALL 4 authors kept, Margaret Hamilton row book columns = NULL. Connections: author (LEFT table) 4 rows to LEFT JOIN result 6 rows -- ALL 4 authors kept, book (RIGHT table) 5 rows, 3 distinct author_id to LEFT JOIN result 6 rows -- ALL 4 authors kept, LEFT JOIN result 6 rows -- ALL 4 authors kept to Margaret Hamilton row book columns = NULL.
     A["author #40;LEFT<br/>table#41;<br/>4 rows"]:::blue
@@ -194,7 +194,7 @@ chained `JOIN` clauses, one per parent, both keyed off `book`'s two foreign keys
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 33: Three-Table Join
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: author, book hub table -- 2 FKs, publisher, joined result title + author_name + publisher_name. Connections: author to book hub table -- 2 FKs (author.id = book.author_id), publisher to book hub table -- 2 FKs (publisher.id = book.publisher_id), book hub table -- 2 FKs to joined result title + author_name + publisher_name.
     A["author"]:::blue
@@ -612,7 +612,7 @@ groups.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 39: Where Plus Having
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: 5 book rows, WHERE in_stock = 1 row filter -- BEFORE aggregation, GROUP BY author_id collapse survivors, HAVING sum(price) > 20 group filter -- AFTER aggregation, 2 result rows. Connections: 5 book rows to WHERE in_stock = 1 row filter -- BEFORE aggregation, WHERE in_stock = 1 row filter -- BEFORE aggregation to GROUP BY author_id collapse survivors, GROUP BY author_id collapse survivors to HAVING sum(price) > 20 group filter -- AFTER aggregation, HAVING sum(price) > 20 group filter -- AFTER aggregation to 2 result rows.
     A["5 book rows"]:::blue
@@ -944,7 +944,7 @@ aggregation then summarizes the joined result, exactly how a per-author revenue 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 44: Aggregate Over Join
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: author JOIN book 5 joined rows, GROUP BY a.id and a.name collapse into 3 groups, sum(price) per group 3 totals. Connections: author JOIN book 5 joined rows to GROUP BY a.id and a.name collapse into 3 groups, GROUP BY a.id and a.name collapse into 3 groups to sum(price) per group 3 totals.
     A["author JOIN book<br/>5 joined rows"]:::blue
@@ -1037,7 +1037,7 @@ split alone does not address.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 45: Normalize Repeating Group
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: book_flat tags: mathematics, history NOT atomic, book id, title, book_tag book_id, tag ONE atomic tag per row. Connections: book_flat tags: mathematics, history NOT atomic to book id, title (split into), book_flat tags: mathematics, history NOT atomic to book_tag book_id, tag ONE atomic tag per row (split into).
     A["book_flat<br/>tags: 'mathematics,<br/>history'<br/>NOT atomic"]:::blue
@@ -1153,7 +1153,7 @@ fact into its own lookup table is the 3NF fix.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 46: Normalize Transitive Dependency
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: book_wide publisher_name + publisher_city repeated per book row, publisher name, city -- ONE row per publisher, book publisher_id FK only. Connections: book_wide publisher_name + publisher_city repeated per book row to publisher name, city -- ONE row per publisher (extract lookup), book_wide publisher_name + publisher_city repeated per book row to book publisher_id FK only (keep only FK), book publisher_id FK only to publisher name, city -- ONE row per publisher (references).
     A["book_wide<br/>publisher_name +<br/>publisher_city<br/>repeated per book<br/>row"]:::blue
@@ -1502,7 +1502,7 @@ original connection's lifetime.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 51: Transaction Commit
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: conn: BEGIN, INSERT, commit(), conn.close(), conn2: fresh connection same file, count(*) = 1 write survived. Connections: conn: BEGIN, INSERT, commit() to conn.close(), conn.close() to conn2: fresh connection same file, conn2: fresh connection same file to count(*) = 1 write survived.
     A["conn: BEGIN, INSERT,<br/>commit#40;#41;"]:::blue
@@ -1583,7 +1583,7 @@ verified here by re-checking the row count returns to its pre-transaction baseli
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 52: Transaction Rollback
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: baseline: 1 row, committed, BEGIN, INSERT 2nd row visible inside transaction, rollback() back to 1 row. Connections: baseline: 1 row, committed to BEGIN, INSERT 2nd row visible inside transaction, BEGIN, INSERT 2nd row visible inside transaction to rollback() back to 1 row.
     A["baseline: 1 row,<br/>committed"]:::blue
@@ -1874,7 +1874,7 @@ update if it already exists, in one statement.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 55: Upsert On Conflict
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: INSERT id = 1, id 1 already exists?, INSERT -- new row, ON CONFLICT DO UPDATE price = excluded.price. Connections: INSERT id = 1 to id 1 already exists?, id 1 already exists? to INSERT -- new row (no), id 1 already exists? to ON CONFLICT DO UPDATE price = excluded.price (yes).
     A["INSERT id = 1"]:::blue
@@ -2037,7 +2037,7 @@ joining `employee` to a second aliased copy of itself pairs every employee with 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 57: Self Join
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: employee e (the row itself), employee m (same table, 2nd alias), e.manager_id = m.id employee paired with manager. Connections: employee e (the row itself) to e.manager_id = m.id employee paired with manager, employee m (same table, 2nd alias) to e.manager_id = m.id employee paired with manager.
     A["employee e<br/>#40;the row<br/>itself#41;"]:::blue

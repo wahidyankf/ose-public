@@ -70,7 +70,7 @@ because the damage lands quietly inside a pre-commit hook rather than at a faili
   `database-internals-and-storage-engines/pyrightconfig.json` (under the former Next.js site's content tree, now `apps/ayokoding-web/content`)
 - **The staged-formatter table** — the governance record of `ruff format` as the repo's Python
   formatter hook, alongside every other language's in-place formatter.
-  [Formatting and File-Type Linting](../../../repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md),
+  [Formatting and File-Type Linting](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md),
   [format-staged](../../../scripts/format-staged)
 - **`ayokoding-learning-path-04-course-authoring`** — the completed authoring plan this work was
   filed alongside and then explicitly decoupled from, as a code-adjacent configuration repair rather

@@ -4,7 +4,7 @@
 
 - **Specs/Gherkin mandate — EXEMPT.** This plan changes no observable behavior under `apps/`,
   `libs/`, or `specs/`. It ships agent-definition markdown and governance/workflow markdown, which are
-  docs-class changes; the [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+  docs-class changes; the [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
   exempts pure docs/governance changes. The plan's own Gherkin (in [prd.md](./prd.md)) is
   plan-acceptance criteria, not app/lib behavior specs, and does not require `specs/` step definitions.
 - **UI-design-funnel — EXEMPT.** No user-facing screen or component under `apps/` or `libs/` is added
@@ -20,9 +20,9 @@ repos [Repo-grounded — AGENTS.md §Related Repositories]: `ose-public` (source
 authored and validated first; the identical artifacts then propagate to the two downstream repos, each
 via its own `worktree-to-pr` delivery (own worktree + PR + review cycle + merge), delivered **in the
 spirit of** the
-[multi-repo parity planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+[multi-repo parity planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 and its planning companion
-[plan-multi-repo-parity-planning.md](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md).
+[plan-multi-repo-parity-planning.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md).
 
 **Single-folder adaptation (explicit, not a literal instantiation of that workflow)**: the cited
 workflow's own `plans-created` output contract is **one plan folder per target repo**, each
@@ -76,7 +76,7 @@ in the current scope does.
 
 ### Archival Timing — a documented exception to Archival-in-PR
 
-The [PR Review Quality Gate workflow's done-definition](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
+The [PR Review Quality Gate workflow's done-definition](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
 expects a `*-to-pr` plan whose folder is tracked in the repo carrying the PR to commit its
 `git mv … plans/done/` archival move **inside that same delivering PR** — which, taken literally, would
 be Phase 8's `ose-public` PR for this plan, since `worktree-to-pr-hardening/` is tracked in
@@ -94,7 +94,7 @@ it:
   Cycle, because it carries no substantive change; the substantive change already passed full review in
   Phase 8's PR. This mirrors the direct-push delivery modes' merge authority (`[AI]` pushes directly)
   for a mechanical, non-substantive move, exactly as the
-  [Git Push Default Convention](../../../repo-governance/development/workflow/git-push-default.md)
+  [Git Push Default Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-default.md)
   treats git-mechanical operations.
 - This exception applies specifically to **single-shared-folder, multi-repo-parity plans** whose
   propagation phases are embedded in the same `delivery.md` as the source-of-truth repo's own delivery —
@@ -525,7 +525,7 @@ below: the confidence-calibration papers are cited **by analogy** for general LL
 confidence-vs-correctness calibration (not code-review-specific), and the Graphite "74% faster
 merges" figure is **per Graphite's own blog self-reporting Ramp Engineering** (vendor-published,
 ~13 months old) — treated as directional, not an independently audited benchmark. See the
-[Plan Anti-Hallucination Convention](../../../repo-governance/development/quality/plan-anti-hallucination.md#web-research-delegation-lower-threshold-for-plans).
+[Plan Anti-Hallucination Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/plan-anti-hallucination.md#web-research-delegation-lower-threshold-for-plans).
 
 ### Finding 1 — the split is production-proven but CONDITIONAL on a coordinator
 
@@ -667,7 +667,7 @@ D8 → `pr-review-disciplines.md`, 4-tier CRITICAL/HIGH/MEDIUM/LOW severity kept
 exclusion; D14 → dedicated eighth specialist `pr-review-instruction-maker` for instruction-decay;
 D15 → defer archival to Phase 12 as the DAG terminal cleanup node, ratifying the plan's own
 recommended path over splitting propagation into a separate follow-up plan). Format follows the
-[Grilling-With-Options Convention](../../../repo-governance/development/workflow/grilling-with-options.md).
+[Grilling-With-Options Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/grilling-with-options.md).
 
 ### D1 — Exact specialist set & granularity
 
@@ -930,7 +930,7 @@ source.
 
 ### D15 — Archival timing under 3-repo-parity Archival-in-PR tension
 
-> Raised by `plan-checker`'s F1 finding: the [PR Review Quality Gate workflow's Done-Definition](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
+> Raised by `plan-checker`'s F1 finding: the [PR Review Quality Gate workflow's Done-Definition](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
 > item 4 requires Archival-in-PR inside the delivering PR; taken literally this applies to Phase 8's
 > `ose-public` PR, since `worktree-to-pr-hardening/` is tracked in `ose-public`. The plan's own
 > [§Archival Timing](#archival-timing--a-documented-exception-to-archival-in-pr) section had argued for

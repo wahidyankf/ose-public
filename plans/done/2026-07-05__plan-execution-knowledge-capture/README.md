@@ -16,7 +16,7 @@ no one ever reads again.
 This plan installs a lightweight, mandatory **harvest-and-route** practice across all five `plan-*`
 workflows. It is deliberately **NOT** an incident post-mortem system — blameless post-mortems
 already exist at
-[`repo-governance/conventions/structure/post-mortems.md`](../../../repo-governance/conventions/structure/post-mortems.md)
+[`repo-governance/conventions/structure/post-mortems.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md)
 and cover the _failure_ case. This plan harvests knowledge from **ordinary, successful** plan work
 (and cross-references post-mortems for the failure branch of the triage matrix rather than
 duplicating them).

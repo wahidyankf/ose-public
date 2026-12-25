@@ -3,7 +3,7 @@
 This plan is rule-affecting. It adds the first durable rules for capstone courses, closes a gap that plan
 03's mode rule leaves for `format: capstone`, and adds one path-model rule. The rules-propagation phase of
 [../delivery.md](../delivery.md) runs the repository's
-[Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) workflow over the
+[Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) workflow over the
 inventory below, then the Rules Quality Gate (at most 2 cycles). Only one repository is affected:
 `ose-public`. The private sibling and the upstream tools (RHINO, HIPPO) are independent and are not
 consulted or notified.

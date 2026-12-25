@@ -865,7 +865,7 @@ HEEx provides powerful template syntax for dynamic HTML generation. This example
 
 ```mermaid
 %% HEEx template rendering pipeline
-graph LR
+graph TD
     accTitle: Example 11: HEEx Template Syntax Deep Dive
     accDescr: Graph with 5 nodes and 4 connections. Nodes: HEEx Template, Compile Time Parse, Static Parts Cached, Runtime: Dynamic Expressions Evaluated, HTML Output with Assigns. Connections: HEEx Template to Compile Time Parse, Compile Time Parse to Static Parts Cached, Static Parts Cached to Runtime: Dynamic Expressions Evaluated, Runtime: Dynamic Expressions Evaluated to HTML Output with Assigns.
     A[HEEx Template] --> B[Compile Time Parse]

@@ -3,8 +3,8 @@
 This plan is rule-bearing by **retirement and consumption**: it retires one closed exception (the
 pending-restructure marker), narrows one rule's wording, and applies rules that plans 05 and 06 created. It
 creates no new durable rule. The rules-and-docs phase of [the delivery](../delivery.md#phase-6-rule-impact-and-docs-propagation)
-runs the repository's [Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) and
-[Docs Propagation](../../../../repo-governance/workflows/quality/docs-propagation.md) workflows over the inventory
+runs the repository's [Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) and
+[Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md) workflows over the inventory
 below, then the Rules Quality Gate (at most 2 cycles). Only one repository is affected: `ose-public`.
 
 ## Rule Inventory

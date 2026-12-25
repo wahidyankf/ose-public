@@ -56,7 +56,7 @@ close this orphan without reading why it is open.
 
 ## Prior art / precedents
 
-- **The `vendored` classification** — [platform bindings](../../../docs/reference/platform-bindings.md)
+- **The `vendored` classification** — [platform bindings](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/docs/reference/platform-bindings.md)
   declares hand-maintained harness payloads `vendored`, so they survive regeneration untouched. The
   attempt described above **empirically rules out** restoring a `.claude/` source and regenerating,
   which narrows the decision for any such file to delete-or-declare.

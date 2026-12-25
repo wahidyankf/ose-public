@@ -54,7 +54,7 @@ Three independent strands converge on "write it down, do not automate it":
   prompt, and `-f` — the only mode a scripted reconcile primitive could use — removes that single
   safety gate entirely. In this plan's own originating scenario, an `-f`-forced run would have
   destroyed the very WIP the plan protects, and the pair is forbidden outright by the
-  [No Destructive Git Operations Convention](../../../repo-governance/development/workflow/no-destructive-git-operations.md).
+  [No Destructive Git Operations Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md).
 
 The honest counter-argument is recorded rather than suppressed: documentation-over-automation has a
 real failure mode, articulated by Rahul Garg (Thoughtworks) in _Encoding Team Standards_
@@ -138,5 +138,5 @@ Deliberately expressed as observable checks or explicit judgment, never as fabri
 
 - [prd.md](./prd.md) — the testable scenarios these business claims imply
 - [tech-docs.md](./tech-docs.md) — design decisions DD-1..DD-8 and research findings F1-F4, S1-S8
-- [No Destructive Git Operations Convention](../../../repo-governance/development/workflow/no-destructive-git-operations.md)
-- [Worktree and Artifact Cleanup Convention](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup.md)
+- [No Destructive Git Operations Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md)
+- [Worktree and Artifact Cleanup Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup.md)

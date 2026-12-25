@@ -39,7 +39,7 @@ reference, and an integration or e2e reference or an exemption with a stated rea
 check inspects source, tests, Gherkin, and configuration without executing tests directly or
 transitively, and it is mandatory in `test:quick`. Static success proves coverage shape, not semantic
 implementation; material Gherkin or adapter changes also require the
-[Gherkin implementation review](../../repo-governance/workflows/quality/gherkin-implementation-review.md).
+[Gherkin implementation review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/gherkin-implementation-review.md).
 
 ## Failure Interpretation
 
@@ -49,5 +49,5 @@ implementation; material Gherkin or adapter changes also require the
 - A runtime target failure is a test failure, not a static coverage failure.
 - A stale report, hardcoded count, no-op target, or excluded production path is not proof.
 
-See the [BDD standard](../../repo-governance/development/behaviour-driven-development.md) and
-[Nx target standard](../../repo-governance/development/infra/nx-targets.md).
+See the [BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) and
+[Nx target standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md).

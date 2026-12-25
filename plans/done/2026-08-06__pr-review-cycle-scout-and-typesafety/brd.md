@@ -5,7 +5,7 @@
 The PR Review Quality Gate pipeline (nine agents: eight discipline specialists +
 `pr-review-synthesis-maker`, feeding `pr-review-fixer`, per the fixed 3-cycle loop) is the mandatory
 pre-merge gate for every `*-to-pr` delivery in this repo. Its own
-[Post-Cutover Monitoring Plan](../../../repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
+[Post-Cutover Monitoring Plan](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
 already commits to tracking precision, per-discipline acceptance rate, outdated rate, cost/latency per
 risk-tier, and human-override rate — but two of those five metric families (cost/latency per
 risk-tier, and the trend of "do later cycles find fewer issues") are unobservable from a posted review
@@ -215,6 +215,6 @@ evidence it holds in `ose-primer`, the private sibling, or `beaver-nest`.
 - [README.md](./README.md) — plan overview, scope, resolved design decisions
 - [prd.md](./prd.md) — product scope and Gherkin acceptance criteria
 - [tech-docs.md](./tech-docs.md) — architecture and detailed design
-- [PR Reviewer-Discipline Convention](../../../repo-governance/development/quality/pr-review-disciplines.md)
-- [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
-- [Instruction-File Size Budget Convention](../../../repo-governance/conventions/structure/instruction-file-size-budget.md)
+- [PR Reviewer-Discipline Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md)
+- [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
+- [Instruction-File Size Budget Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/instruction-file-size-budget.md)

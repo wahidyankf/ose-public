@@ -117,7 +117,7 @@ This framework documentation connects with:
 - **[Programming Languages](../programming-languages/README.md)** - Language-specific idioms (TypeScript, Rust, Go, F#)
 - **[Architecture](../architecture/README.md)** - C4 model, DDD patterns
 - **[Development Practices](../development/README.md)** - TDD, BDD, testing strategies
-- **[Functional Programming](../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
 - **[Monorepo Structure](../../../reference/monorepo-structure.md)** - Project organization
 
 ## Principles Reflected in Framework Documentation

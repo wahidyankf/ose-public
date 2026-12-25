@@ -27,9 +27,9 @@ that matches the question you have today.
 
 As an early engineer, use the repository guidance alongside the product documentation:
 
-- [Documentation Conventions](../repo-governance/conventions/README.md) describe the project's file
+- [Documentation Conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/README.md) describe the project's file
   naming, linking, and organization standards.
-- [Development Practices](../repo-governance/development/README.md) explain the tools, workflows,
+- [Development Practices](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/README.md) explain the tools, workflows,
   and quality practices used across the repository.
 
 When you are ready to explore beyond the first local run, the tutorial's next steps point to the

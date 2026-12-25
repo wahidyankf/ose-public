@@ -2,7 +2,7 @@
 
 This plan creates rules that content authors and plans 06–13 must follow, and it changes what the
 quality gates may judge. Phase 7 of [delivery.md](../delivery.md) runs the
-[Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) workflow over
+[Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) workflow over
 the inventory below, then the Rules Quality Gate (at most 2 cycles).
 
 ## Rule Inventory

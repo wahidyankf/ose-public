@@ -331,7 +331,7 @@ flowchart LR
   command comparison, hook diffs, cucumber pass in all three, parity table with zero `⚠️`.
 
 Phases 3 and 4 copy this plan folder into the sibling repo at the start of the phase (per the
-[multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)),
+[multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)),
 so the same checklist drives execution there.
 
 ## 7. Divergence Policy (Allowed vs. Drift)

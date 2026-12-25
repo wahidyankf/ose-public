@@ -98,7 +98,7 @@ flowchart LR
 plan, hexagon = sibling, parallelogram = downstream) and by explicit label text (`THIS PLAN`, `not
 created here`), never by fill colour alone. This plan's node additionally carries a **thicker
 border**. Fills use the repo's verified accessible palette per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 **No dependency edge exists between this plan and its sibling (`10`).** See
 [tech-docs.md §Dependency-edge investigation against plan 10](./tech-docs.md#dependency-edge-investigation-against-plan-10)

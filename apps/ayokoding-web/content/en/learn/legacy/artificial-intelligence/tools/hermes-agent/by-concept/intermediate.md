@@ -372,7 +372,7 @@ span a range from local shell to fully managed cloud containers.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Section 21: Terminal Backends
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Hermes Agent (tool call: bash), Local Your shell, your filesystem, Docker Isolated container, shared filesystem optional, SSH Remote host, any OS, Daytona Managed dev environment, Singularity HPC clusters, no root required, Modal Serverless cloud containers. Connections: Hermes Agent (tool call: bash) to Local Your shell, your filesystem, Hermes Agent (tool call: bash) to Docker Isolated container, shared filesystem optional, Hermes Agent (tool call: bash) to SSH Remote host, any OS, Hermes Agent (tool call: bash) to Daytona Managed dev environment, Hermes Agent (tool call: bash) to Singularity HPC clusters, no root required, Hermes Agent (tool call: bash) to Modal Serverless cloud containers.
     HERMES["Hermes Agent<br/>(tool call: bash)"]:::blue

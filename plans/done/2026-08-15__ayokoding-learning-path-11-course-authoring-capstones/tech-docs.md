@@ -5,7 +5,7 @@
 `custodied-by:ayokoding-learning-path-02-schema-and-prerequisite-dag` — this plan **reads** the
 shared course corpus custodied by plan 02 but never edits, copies, or forks any file under it. Any
 needed change to that corpus is routed to plan 02's own `delivery.md` as a change request, per the
-[Learning-Plan Syllabus Convention §Custody Rule](../../../repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
+[Learning-Plan Syllabus Convention §Custody Rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
 
 ## Overview
 
@@ -301,7 +301,7 @@ funnel is owned by `ayokoding-learning-path-03-navigation-ui`.
 
 ### Specs & Gherkin (app-code) exemption
 
-The [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+The [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 binds app/lib code changes to companion `specs/` Gherkin. This plan changes no app or lib code — it
 adds content under `apps/ayokoding-www/content/`, classified content-exempt from `specs:coverage`, per
 plan 04's own precedent. The Gherkin scenarios in [`prd.md`](./prd.md#acceptance-criteria-gherkin) are

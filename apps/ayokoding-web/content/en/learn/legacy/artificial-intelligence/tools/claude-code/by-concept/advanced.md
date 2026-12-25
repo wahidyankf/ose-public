@@ -205,7 +205,7 @@ a specialized analysis tool that runs faster as a local service than as a shell 
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 2. Building Custom MCP Servers
     accDescr: Graph with 5 nodes and 7 connections. Nodes: Claude Code, Custom MCP Server your process, Tool schema name, description, inputSchema, Tool handler executes logic, Your system DB / API / service. Connections: Claude Code to Custom MCP Server your process (initialize: list tools), Custom MCP Server your process to Claude Code (tool definitions (JSON schema)), Claude Code to Custom MCP Server your process (call: tool_name + args), Custom MCP Server your process to Tool handler executes logic, Tool handler executes logic to Your system DB / API / service, Your system DB / API / service to Tool handler executes logic (result), Tool handler executes logic to Claude Code (content: text/json).
     CC["Claude Code"]:::blue
@@ -776,7 +776,7 @@ in automated systems.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 6. Headless Mode and CI/CD
     accDescr: Graph with 5 nodes and 5 connections. Nodes: CI Pipeline GitHub Actions / GitLab CI, claude --headless non-interactive process, File + Shell tools same as interactive, Stdout output JSON or text, Next pipeline step parse, act on output. Connections: CI Pipeline GitHub Actions / GitLab CI to claude --headless non-interactive process (subprocess call), claude --headless non-interactive process to File + Shell tools same as interactive, File + Shell tools same as interactive to claude --headless non-interactive process (results), claude --headless non-interactive process to Stdout output JSON or text, Stdout output JSON or text to Next pipeline step parse, act on output.
     CI["CI Pipeline<br/>GitHub Actions /<br/>GitLab CI"]:::blue
@@ -1193,7 +1193,7 @@ where a higher-level orchestrator delegates coding tasks to Claude Code instance
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 9. Claude Code as MCP Server
     accDescr: Graph with 4 nodes and 6 connections. Nodes: MCP Client orchestrator /custom app, Claude Code running as MCP server, Claude Code tools Read Write Edit Bash Glob Grep, Local filesystem and shell. Connections: MCP Client orchestrator /custom app to Claude Code running as MCP server (MCP: execute_task), Claude Code running as MCP server to Claude Code tools Read Write Edit Bash Glob Grep, Claude Code tools Read Write Edit Bash Glob Grep to Local filesystem and shell, Local filesystem and shell to Claude Code tools Read Write Edit Bash Glob Grep (results), Claude Code tools Read Write Edit Bash Glob Grep to Claude Code running as MCP server (task result), Claude Code running as MCP server to MCP Client orchestrator /custom app (MCP response).
     CLIENT["MCP Client<br/>orchestrator /custom<br/>app"]:::blue

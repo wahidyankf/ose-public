@@ -180,7 +180,7 @@ follow-up it files.**
    `2.weeks.ago` ([S5](#research-findings)). The rule prevents an inconvenience, not a data loss.
 3. **Automating it would itself be destructive.** The WIP in question is a **foreign agent's active
    work**. An automated stash of another actor's staged content is precisely the class of operation
-   the [No Destructive Git Operations Convention](../../../repo-governance/development/workflow/no-destructive-git-operations.md)
+   the [No Destructive Git Operations Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md)
    forbids. A guard built to protect WIP that destroys WIP is a defect, not a feature.
 
 **Consequence**: C1's WIP section is prose. `plan-checker` should not expect an enforcement
@@ -330,7 +330,7 @@ git-ops method"** so the link resolves to real content.
 **Rationale**: this is precisely the defect C1 is built to fix, the fix is a one-line edit plus one
 sentence in a document being authored anyway, and leaving a known-dangling conceptual link in place
 while writing its missing target would violate
-[Root Cause Orientation](../../../repo-governance/principles/general/root-cause-orientation.md).
+[Root Cause Orientation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/general/root-cause-orientation.md).
 
 **Consequence**: the re-point propagates to both siblings with the rest of C6.
 
@@ -342,7 +342,7 @@ Neither `ose-primer` nor `ose-infra` receives a mirrored plan folder; each recei
 **changeset** through its own propagation phase (Phase 4, Phase 5) and its own PR.
 
 This is a **deliberate deviation** from
-[plan-multi-repo-parity-planning](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md),
+[plan-multi-repo-parity-planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md),
 whose declared output is "One plan folder path per target repo" — one plan per repo, one grill
 session across all repos. That deviation is recorded here so a later reader knows it was decided
 rather than overlooked.
@@ -378,7 +378,7 @@ indexes are untouched by this plan.
 Phase 7's archival commit (`git mv plans/in-progress/... plans/done/...`) lands via direct push to
 `origin main` **after** the Phase 3 `ose-public` PR — the only PR that ever carries this plan's
 folder (DD-10) — has already merged. This is a documented departure from
-[`plan-execution.md` §8 Finalization and Archival, "Archival-in-PR"](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
+[`plan-execution.md` §8 Finalization and Archival, "Archival-in-PR"](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
 which states, with no multi-repo carve-out: _"the `git mv plans/in-progress/... plans/done/...` move
 (and the accompanying README index updates) is committed **inside the delivering PR itself**, as a
 normal commit on the PR branch pushed before the merge — **not as a separate commit landed on
@@ -397,7 +397,7 @@ repositories the plan folder does not live in.
 **Rationale — the maintainer's standing instruction (secondary reason)**: independent of the
 structural argument above, plan-document lifecycle work (authoring, stage promotion, quality-gate
 review cycles, and archival) is standing maintainer policy to run on local `main`, landing via the
-[Plan-Docs-Only Carve-Out](../../../repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos)
+[Plan-Docs-Only Carve-Out](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos)
 rather than through a worktree/PR — the worktree and its PR are reserved for this plan's C1-C7
 implementation phases (DD-4).
 
@@ -552,7 +552,7 @@ primitive could use it — removes that single safety gate entirely. Unsuitable 
 any future write-up must not claim the destruction is unconditional.
 
 `reset --hard` is forbidden under this repo's
-[No Destructive Git Operations Convention](../../../repo-governance/development/workflow/no-destructive-git-operations.md),
+[No Destructive Git Operations Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md),
 and in Brief A's own originating scenario — roughly a hundred files of staged WIP — it would have
 destroyed exactly what the brief exists to protect.
 

@@ -690,5 +690,5 @@ delivery-unit order. No external state, no published image, and no consumer depe
 
 - [prd.md](./prd.md) — acceptance criteria implemented here.
 - [delivery.md](./delivery.md) — the execution checklist.
-- [Cross-Repo rhino-cli Byte-Identity Standard](../../../repo-governance/development/infra/nx-targets/cache-cross-repo-byte-identity.md)
-- [Behaviour-Driven Development](../../../repo-governance/development/behaviour-driven-development.md)
+- [Cross-Repo rhino-cli Byte-Identity Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/cache-cross-repo-byte-identity.md)
+- [Behaviour-Driven Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md)

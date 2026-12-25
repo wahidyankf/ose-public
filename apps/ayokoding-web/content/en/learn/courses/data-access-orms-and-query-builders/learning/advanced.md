@@ -364,7 +364,7 @@ event loop.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 60: Async Engine Session
     accDescr: Flowchart with 2 nodes and 0 connections. Nodes: Sync: Session blocking .execute(), Async: AsyncSession await .execute().
     A["Sync: Session<br/>blocking .execute()"]:::blue
@@ -2094,7 +2094,7 @@ reading Postgres' own schema and data.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 76: Migration Zero Downtime
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: only email column, email AND contact_email both populated, only contact_email column. Connections: only email column to email AND contact_email both populated (EXPAND: add contact_email, backfill old deploy still works), email AND contact_email both populated to only contact_email column (CONTRACT: drop email only after every deploy cut over).
     A["only email column"]:::blue

@@ -16,7 +16,7 @@ Advanced tiers of this topic; this capstone is where they all run together in on
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Liveness + readiness, Step 2 Full CRUD round trip, Step 3 Token-check middleware, Step 4 Pagination + filtering. Connections: Step 1 Liveness + readiness to Step 2 Full CRUD round trip, Step 2 Full CRUD round trip to Step 3 Token-check middleware, Step 3 Token-check middleware to Step 4 Pagination + filtering.
     A["Step 1<br/>Liveness + readiness"]:::blue

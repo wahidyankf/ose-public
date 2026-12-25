@@ -17,7 +17,7 @@ _ex-29 &middot; exercises co-09_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 29: flex-grow Absorbs Space
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: row: 400px flex container, .fixed: 60px flex-grow: 0, .grower: flex-grow: 1 absorbs 340px remaining. Connections: row: 400px flex container to .fixed: 60px flex-grow: 0, row: 400px flex container to .grower: flex-grow: 1 absorbs 340px remaining.
     A["row: 400px<br/>flex container"]:::blue --> B[".fixed: 60px<br/>flex-grow: 0"]:::orange
@@ -109,7 +109,7 @@ _ex-30 &middot; exercises co-10_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 30: Grid Two Column
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: grid: 400px 1fr 1fr, column 1: 200px cell A, column 2: 200px cell B. Connections: grid: 400px 1fr 1fr to column 1: 200px cell A, grid: 400px 1fr 1fr to column 2: 200px cell B.
     A["grid: 400px<br/>1fr 1fr"]:::blue --> B["column 1: 200px<br/>cell A"]:::orange
@@ -294,7 +294,7 @@ _ex-32 &middot; exercises co-10_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 32: Grid Gap
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: cell A: 100px, gap: 16px lives on container, cell B: 100px. Connections: cell A: 100px to gap: 16px lives on container, gap: 16px lives on container to cell B: 100px.
     A["cell A: 100px"]:::blue --> B["gap: 16px<br/>lives on container"]:::teal --> C["cell B: 100px"]:::orange
@@ -380,7 +380,7 @@ A `@media (max-width: 600px)` block only applies its rules when the viewport gen
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 33: Responsive Breakpoint
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: viewport width, max-width: 600px?, row layout columns side by side, column layout columns stacked. Connections: viewport width to max-width: 600px?, max-width: 600px? to row layout columns side by side (No), max-width: 600px? to column layout columns stacked (Yes).
     A["viewport width"]:::blue --> B{"max-width:<br/>600px?"}:::orange
@@ -626,7 +626,7 @@ A click event doesn't just fire on the element it happened on -- it BUBBLES upwa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 36: Event Bubbling
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: click on child, event bubbles through parent, parent listener fires. Connections: click on child to event bubbles through parent, event bubbles through parent to parent listener fires.
     A["click on #child"]:::blue --> B["event bubbles<br/>through #parent"]:::orange --> C["#parent listener<br/>fires"]:::teal
@@ -705,7 +705,7 @@ Instead of attaching a separate listener to every `<li>`, ONE listener on the pa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 37: Event Delegation List
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: click on any li, bubbles to items listener, event.target resolves the clicked item. Connections: click on any li to bubbles to items listener, bubbles to items listener to event.target resolves the clicked item.
     A["click on any li"]:::blue --> B["bubbles to<br/>#items listener"]:::orange --> C["event.target<br/>resolves<br/>the clicked item"]:::teal
@@ -1140,7 +1140,7 @@ A `render(state)` function reads a state object and rebuilds the DOM to match it
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 43: Render From State
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: state object name, count, render(state), DOM: h1 + p pure output of state. Connections: state object name, count to render(state), render(state) to DOM: h1 + p pure output of state.
     A["state object<br/>name, count"]:::blue --> B["render#40;state#41;"]:::orange --> C["DOM: h1 + p<br/>pure output of state"]:::teal
@@ -1219,7 +1219,7 @@ The full cycle is: mutate the state object, then call `render()` again -- the DO
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 44: State Change Triggers Render
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: mutate state state.count += 1, render() re-invoked, DOM reflects new state. Connections: mutate state state.count += 1 to render() re-invoked, render() re-invoked to DOM reflects new state.
     A["mutate state<br/>state.count += 1"]:::blue --> B["render#40;#41;<br/>re-invoked"]:::orange --> C["DOM reflects<br/>new state"]:::teal
@@ -1435,7 +1435,7 @@ Props flow strictly one way, parent to child -- a child can read and reflect wha
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 47: One-Way Data Flow
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: parentState.label, Child View(label), reflects label in its own DOM. Connections: parentState.label to Child View(label) (passed by value), Child View(label) to reflects label in its own DOM.
     A["parentState.label"]:::blue -->|passed by value| B["Child<br/>View#40;label#41;"]:::orange
@@ -1577,7 +1577,7 @@ Tracking each list item by a stable key (not its position) lets a re-render REUS
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 49: Keyed List Update
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: new items array keyed by id, key already in nodesByKey?, reuse existing li update text only, create new li store in nodesByKey. Connections: new items array keyed by id to key already in nodesByKey?, key already in nodesByKey? to reuse existing li update text only (Yes), key already in nodesByKey? to create new li store in nodesByKey (No).
     A["new items array<br/>keyed by id"]:::blue --> B{"key already<br/>in nodesByKey?"}:::orange

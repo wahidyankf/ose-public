@@ -57,7 +57,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 56: Cancel Button
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Cancel Button, Bound state, Visible result. Connections: User action to Cancel Button, Cancel Button to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Cancel Button"]:::orange
@@ -173,7 +173,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 59: Progress Bar
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Progress Bar, Bound state, Visible result. Connections: User action to Progress Bar, Progress Bar to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Progress Bar"]:::orange
@@ -289,7 +289,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 62: Non-Blocking Proof
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Non-Blocking Proof, Bound state, Visible result. Connections: User action to Non-Blocking Proof, Non-Blocking Proof to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Non-Blocking Proof"]:::orange
@@ -405,7 +405,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 65: Lifecycle Suspend
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Lifecycle Suspend, Bound state, Visible result. Connections: User action to Lifecycle Suspend, Lifecycle Suspend to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Lifecycle Suspend"]:::orange
@@ -521,7 +521,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 68: Deploy Self-Contained
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Deploy Self-Contained, Bound state, Visible result. Connections: User action to Deploy Self-Contained, Deploy Self-Contained to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Deploy<br/>Self-Contained"]:::orange
@@ -637,7 +637,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 71: DI Full App
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, DI Full App, Bound state, Visible result. Connections: User action to DI Full App, DI Full App to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["DI Full App"]:::orange
@@ -753,7 +753,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 74: Error Recovery
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Error Recovery, Bound state, Visible result. Connections: User action to Error Recovery, Error Recovery to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Error Recovery"]:::orange
@@ -869,7 +869,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 77: Integration Persistence Slice
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Integration Persistence Slice, Bound state, Visible result. Connections: User action to Integration Persistence Slice, Integration Persistence Slice to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Integration<br/>Persistence Slice"]:::orange
@@ -919,7 +919,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 78: Capstone Desktop App
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Capstone Desktop App, Bound state, Visible result. Connections: User action to Capstone Desktop App, Capstone Desktop App to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Capstone Desktop App"]:::orange

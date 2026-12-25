@@ -974,7 +974,7 @@ if rtk rg -q 'stack trace|connection string|127\.0\.0\.1:8501|/Users/|/home/|C:\
 ### Mandatory API Quality Gate
 
 - [x] [AI] Before the Phase 5 gate, execute the complete
-      [API Quality Gate](../../../repo-governance/workflows/api/api-quality-gate.md) in `strict` mode.
+      [API Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/api/api-quality-gate.md) in `strict` mode.
       Its immutable scope is the running `http://127.0.0.1:8501` backend, `GET /health/live`,
       `GET /health/ready`, the five disabled-capability method/path pairs in
       `tech-docs/006-api-contract-delta.md`, and matching foundation Gherkin. Its machine-readable
@@ -1022,7 +1022,7 @@ if rtk rg -q 'stack trace|connection string|127\.0\.0\.1:8501|/Users/|/home/|C:\
 ### Mandatory Static and Live UI Gates
 
 - [x] [AI] Execute the complete
-      [UI Quality Gate](../../../repo-governance/workflows/ui/ui-quality-gate.md) in `strict` mode with
+      [UI Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ui/ui-quality-gate.md) in `strict` mode with
       scope `apps/ose-id-web/` and `apps/ose-id-web-e2e/`, including the status component, error state,
       responsive 320-pixel layout, accessibility semantics, tokens, and dark mode. Invoke
       `swe-ui-checker`; if it reports an in-threshold finding, invoke `swe-ui-fixer` for the workflow's
@@ -1047,7 +1047,7 @@ if rtk rg -q 'stack trace|connection string|127\.0\.0\.1:8501|/Users/|/home/|C:\
       Rule-9 manual-pass instruction below to match the delivered, already-gated design instead of
       retrofitting an unneeded interactive control into tested code.
 - [x] [AI] Against the same running `http://127.0.0.1:3500/` status shell, execute the
-      [Web UX Test-Fixing Planning workflow](../../../repo-governance/workflows/web/web-ux-test-fixing-planning.md)
+      [Web UX Test-Fixing Planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/web/web-ux-test-fixing-planning.md)
       in its required order: `.claude/agents/web/web-exploratory-tester.md`, then
       `.claude/agents/web/web-usability-tester.md`, then
       `.claude/agents/web/web-design-tester.md`. Give each `output-mode: delivery`,
@@ -1839,7 +1839,7 @@ freshly rebuilt to include the `web-usability-tester` fixes (`http://127.0.0.1:3
 `ose-id-local-stack-pg-ef5a405bcf31`, fixture profile `foundation-ready`). Scope for this pass (per
 the invoking instructions, matching this section's own gate item): ready state only, 320-pixel
 viewport, and the canonical ~1280px desktop breakpoint (per
-[UI Mockups: Responsive Design](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-responsive-design-and-review-heuristic.md)),
+[UI Mockups: Responsive Design](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-responsive-design-and-review-heuristic.md)),
 each in both `prefers-color-scheme` light and dark. Ground truth: the plan's own committed mockups
 (`assets/status-option-a-compact-card.excalidraw.png`,
 `assets/status-option-b-readiness-timeline.excalidraw.png`), the runtime design tokens

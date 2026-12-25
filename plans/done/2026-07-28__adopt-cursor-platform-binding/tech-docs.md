@@ -266,7 +266,7 @@ mapping table carry an explicit `[Unverified]` label rather than a confident ass
 ### DD-1 — Generated Tier-2 binding, not a hand-written directory
 
 `.cursor/agents/` is emitted by `rhino-cli`, never hand-authored. Rule 4 of the
-[Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md)
+[Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md)
 mandates mechanical generation for any binding file that must exist, and Rule 5 mandates the
 byte-parity guard. Hand-maintaining 90 agent files across a third harness guarantees drift.
 
@@ -376,7 +376,7 @@ adds a colour and sees nothing in `.cursor/` should be told why, not left to gue
 The plan opens **exactly three PRs — one per repository** — and no more. Every other
 change-producing phase touches only `plans/**` and therefore lands via the **plan-docs-only
 carve-out** stated in
-[plan-planning §The Plan-Docs-Only Carve-Out](../../../repo-governance/workflows/plan/plan-planning.md),
+[plan-planning §The Plan-Docs-Only Carve-Out](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md),
 pushing direct to `origin main` from the primary checkout.
 
 | Phase(s) | What it produces                                   | Route                                |
@@ -399,7 +399,7 @@ stores, different governance documents) and are therefore **never** merged into 
 a PR, which the delivery-boundary rule forbids.
 
 **Why archival (Phase 9) is not folded into PR 1, despite the Three-repo nuance.** The
-[PR Review Quality Gate workflow's Done-Definition, Three-repo nuance](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
+[PR Review Quality Gate workflow's Done-Definition, Three-repo nuance](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#done-definition-for--to-pr-modes)
 addresses exactly this plan's shape — "a `plans/` folder that exists only in `ose-public`" — and
 states that item 4 (archival-in-PR) "applies only to the PR in the repo that actually carries the
 plan folder," with sibling-repo PRs using items 1-3 as their complete done-definition. Read
@@ -518,7 +518,7 @@ plan: it answers a different question and returns `false` from inside any linked
 which makes it a silent false negative exactly where the distinction matters
 [Repo-grounded — [SDLC Gate Standard §Worktree-Agnostic Execution](../../../docs/reference/sdlc-gate-standard.md)].
 Where the marker appears, the
-[Bare-Repo Base-Worktree Landing Method](../../../repo-governance/development/workflow/bare-repo-landing-method.md)
+[Bare-Repo Base-Worktree Landing Method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md)
 applies; where it does not, ordinary worktree provisioning applies.
 
 ### DD-14 — The emitter skips `README.md`, matching every existing guard
@@ -802,7 +802,7 @@ The **real** machine guard for this binding is `harness naming validate`'s bidir
 ### Specs and Gherkin completeness
 
 This plan ships code under `apps/`, so it is **not exempt** from the two-path rule in the
-[Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md).
+[Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md).
 The companion Gherkin at
 `specs/apps/rhino/behavior/rhino-cli/gherkin/cursor-binding/cursor-binding.feature` lands in the
 same PR as the emitter, in its own **dedicated** `cursor-binding/` topic directory (sibling to
@@ -812,7 +812,7 @@ boundary and are carried verbatim into `ose-primer` in Phase 6 and `ose-infra` i
 
 ## Surface-Conditional Gate Declaration
 
-Per [plan-planning §Surface-Conditional Tester Gates](../../../repo-governance/workflows/plan/plan-planning.md):
+Per [plan-planning §Surface-Conditional Tester Gates](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md):
 
 - **UI-bearing?** No. This plan adds no user-facing screen or component under `apps/` or `libs/`.
   The UI design funnel and the EWT/UWT/DWT tester triad **do not apply**, and rule 15 of the
@@ -847,10 +847,10 @@ and even those are cheap enough to re-run.
 
 ## Manual Behavioral Verification — the live subagent probe
 
-The [Manual Behavioral Verification Convention](../../../repo-governance/development/quality/manual-behavioral-verification.md)
+The [Manual Behavioral Verification Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/manual-behavioral-verification.md)
 requires behaviour to be exercised, not assumed. There is no UI and no API here, so the manual
 assertion is the live Cursor subagent probe, with evidence committed under `evidence/` per the
-[Evidence Capture Convention](../../../repo-governance/development/quality/evidence-capture.md).
+[Evidence Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/evidence-capture.md).
 
 **The probe is `[HUMAN]`-only.** Cursor ships a `cursor-agent` CLI whose session records were the
 very artifact that exposed the auto-switch defect (session logs showing
@@ -858,7 +858,7 @@ very artifact that exposed the auto-switch defect (session logs showing
 This plan's own research never turned up a verified, concrete `cursor-agent` invocation for
 launching a subagent non-interactively and reading its served model back from the session record —
 only the conceptual fact that the CLI exists and that its logs were useful once. Per the
-[Executor Tagging Convention](../../../repo-governance/conventions/structure/plans/executor-tagging-tags-and-bias.md#executor-tagging--ai-vs-human-hard-rule),
+[Executor Tagging Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/executor-tagging-tags-and-bias.md#executor-tagging--ai-vs-human-hard-rule),
 automation replaces a human step only when a real, agent-runnable command is known to exist; absent
 one here, the delivery checklist implements the probe as a single `[HUMAN]` step, with no
 CLI-detection branch. _Future improvement (deferred, not part of this plan): if a concrete, tested
@@ -1056,7 +1056,7 @@ No data migration, no persisted state, no deploy target. The binding is a set of
 This plan touches `repo-governance/**` prose **in all three repositories**, so the vendor-audit rule
 applies three times. Concrete vendor names (`Cursor`, `.cursor/`, `composer-2.5`) belong only under a
 `## Platform Binding Examples` heading or inside a `binding-example` fence, per the
-[Governance Vendor-Independence Convention](../../../repo-governance/conventions/structure/governance-vendor-independence.md).
+[Governance Vendor-Independence Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md).
 
 Each repo has a `## Platform Binding Examples` section in `model-selection.md` — at line 273 in
 `ose-public`, 261 in `ose-primer`, 255 in `ose-infra` [Repo-grounded] — so the Cursor mapping table
@@ -1077,6 +1077,6 @@ execution time rather than assume away.
 - [`prd.md`](./prd.md) — the 19 acceptance scenarios bound by the delivery TDD cycles
 - [`delivery.md`](./delivery.md) — the executable checklist
 - [SDLC Gate Standard](../../../docs/reference/sdlc-gate-standard.md)
-- [Bare-Repo Base-Worktree Landing Method](../../../repo-governance/development/workflow/bare-repo-landing-method.md)
-- [Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md)
-- [Plan Anti-Hallucination Convention](../../../repo-governance/development/quality/plan-anti-hallucination.md)
+- [Bare-Repo Base-Worktree Landing Method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md)
+- [Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md)
+- [Plan Anti-Hallucination Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/plan-anti-hallucination.md)

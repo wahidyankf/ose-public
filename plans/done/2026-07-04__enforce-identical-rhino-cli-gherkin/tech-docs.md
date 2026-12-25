@@ -312,7 +312,7 @@ Changes (docs/process, no new runtime command):
 - [`docs/reference/sdlc-gate-standard.md`](../../../docs/reference/sdlc-gate-standard.md) —
   extend the "rhino-cli byte-identity boundary" section to explicitly include
   `specs/apps/rhino/behavior/rhino-cli/gherkin/**` (`.feature` + `README.md`).
-- [`repo-governance/workflows/plan/plan-multi-repo-parity-planning.md`](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md) —
+- [`repo-governance/workflows/plan/plan-multi-repo-parity-planning.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md) —
   add a verification step that diffs the Gherkin tree across the three repos (md5 manifest).
 - `AGENTS.md` byte-identity note updated to mention the Gherkin tree is in-boundary (`CLAUDE.md`
   inherits automatically via its `@AGENTS.md` import — no separate edit needed for this note).

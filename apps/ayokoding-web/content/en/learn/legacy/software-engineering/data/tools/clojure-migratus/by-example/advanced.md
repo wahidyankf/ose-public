@@ -159,7 +159,7 @@ Removing a column safely requires three separate deployments to avoid errors in 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Three-phase column removal
-graph LR
+graph TD
     accTitle: Example 63: Zero-Downtime Column Removal
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Phase 1 Ignore column in code, Phase 2 Deploy + run migration, Phase 3 Drop column. Connections: Phase 1 Ignore column in code to Phase 2 Deploy + run migration, Phase 2 Deploy + run migration to Phase 3 Drop column.
     A[Phase 1<br/>Ignore column in<br/>code] --> B[Phase 2<br/>Deploy + run<br/>migration]
@@ -444,7 +444,7 @@ Running Migratus migrations automatically in CI/CD ensures the database schema m
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% CI/CD migration pipeline
-graph LR
+graph TD
     accTitle: Example 68: Migratus in CI/CD Pipeline
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Build artifact, Run migrations, Deploy application, Alert + halt, Health check. Connections: Build artifact to Run migrations, Run migrations to Deploy application (success), Run migrations to Alert + halt (failure), Deploy application to Health check.
     A[Build artifact] --> B[Run migrations]

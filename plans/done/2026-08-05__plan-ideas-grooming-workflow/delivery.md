@@ -25,8 +25,8 @@ This satisfies the Plans Organization Convention's mandatory Worktree Specificat
 N/A-with-reason: `main-to-origin-main` Delivery Mode has no worktree to declare, since there is no
 side branch — every phase edits, commits, and pushes directly on `main` in the target repo's
 existing checkout. See
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
-and [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md).
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
+and [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md).
 
 ## Delivery Mode: main-to-origin-main
 
@@ -594,7 +594,7 @@ new reviewable governance change; Phase 6's archival commit (moving this plan's 
 ## Phase 5: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry accrued during Phases 0-4 — keep
       only if a durable surface would catch this automatically next time; discard the rest with a

@@ -156,7 +156,7 @@ take precedence over global settings for overlapping keys.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 2. settings.json: Permissions
     accDescr: Graph with 3 nodes and 2 connections. Nodes: ~/.claude/ settings.json Global defaults, .claude/ settings.json Project overrides, Effective permissions for this session. Connections: ~/.claude/ settings.json Global defaults to Effective permissions for this session (base config), .claude/ settings.json Project overrides to Effective permissions for this session (overrides global).
     GLOBAL["~/.claude/<br/>settings.json<br/>Global defaults"]:::blue
@@ -418,7 +418,7 @@ queries, external APIs, and any other capability a server can expose.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 4. MCP Servers
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Claude Code CLI process, Playwright MCP browser automation, Database MCP SQL queries, Custom MCP your API, Real Browser chromium, Database postgres / sqlite, External API your service. Connections: Claude Code CLI process to Playwright MCP browser automation (tool call: browser_navigate), Claude Code CLI process to Database MCP SQL queries (tool call: sql_query), Claude Code CLI process to Custom MCP your API (tool call: custom_action), Playwright MCP browser automation to Real Browser chromium, Database MCP SQL queries to Database postgres / sqlite, Custom MCP your API to External API your service.
     CC["Claude Code<br/>CLI process"]:::blue
@@ -1034,7 +1034,7 @@ productive sessions.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 10. Context Management
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Context Window ~200k tokens (Sonnet), CLAUDE.md ~2k tokens, Memory ~1k tokens, Conversation history grows with each turn, File contents read largest variable, Tool outputs test results, git diff. Connections: CLAUDE.md ~2k tokens to Context Window ~200k tokens (Sonnet), Memory ~1k tokens to Context Window ~200k tokens (Sonnet), Conversation history grows with each turn to Context Window ~200k tokens (Sonnet), File contents read largest variable to Context Window ~200k tokens (Sonnet), Tool outputs test results, git diff to Context Window ~200k tokens (Sonnet).
     BUDGET["Context Window<br/>~200k tokens<br/>(Sonnet)"]:::blue

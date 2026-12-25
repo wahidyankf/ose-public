@@ -147,7 +147,7 @@ public class Application {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 7 nodes and 5 connections. Nodes: Manual Construction new Dependencies, Hard to Test, Hard to Maintain, Spring DI @Configuration + @Bean, Easy to Test, Easy to Maintain, Lifecycle Hooks. Connections: Manual Construction new Dependencies to Hard to Test (Tight Coupling), Manual Construction new Dependencies to Hard to Maintain (Spread Across Code), Spring DI @Configuration + @Bean to Easy to Test (Loose Coupling), Spring DI @Configuration + @Bean to Easy to Maintain (Centralized Config), Spring DI @Configuration + @Bean to Lifecycle Hooks (Container Managed).
     A[Manual Construction<br/>new Dependencies] -->|Tight Coupling| B[Hard to Test]

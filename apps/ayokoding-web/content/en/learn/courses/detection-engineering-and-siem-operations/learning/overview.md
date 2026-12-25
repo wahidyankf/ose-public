@@ -119,7 +119,7 @@ lifecycle, measurement, and safe emulation replay (`co-22`–`co-24`).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Lab map
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Original local log, Decoder fields, Rule and correlation, Dashboard evidence and tuning. Connections: Original local log to Decoder fields, Decoder fields to Rule and correlation, Rule and correlation to Dashboard evidence and tuning.
     A["Original local log"]:::blue --> B["Decoder fields"]:::orange

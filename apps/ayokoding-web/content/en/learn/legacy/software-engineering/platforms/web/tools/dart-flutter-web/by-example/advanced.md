@@ -30,7 +30,7 @@ tags:
 `Cubit` is a simplified `BLoC` that emits new states via methods instead of events. It is part of the `flutter_bloc` package and provides predictable, testable state management. Cubit is the recommended starting point - upgrade to full BLoC only when you need event-driven traceability.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 56: Cubit
   accDescr: Graph with 2 nodes and 2 connections. Nodes: UI Widget BlocBuilder, Cubit emits state. Connections: UI Widget BlocBuilder to Cubit emits state (cubit. method()), Cubit emits state to UI Widget BlocBuilder (new state).
   A["UI Widget<br/>BlocBuilder"] -->|"cubit.<br/>method#40;#41;"| B["Cubit<br/>emits state"]

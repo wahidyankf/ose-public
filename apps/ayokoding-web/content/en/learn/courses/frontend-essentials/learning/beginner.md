@@ -68,7 +68,7 @@ _ex-02 &middot; exercises co-02_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 2: Semantic Page Landmarks
     accDescr: Graph with 8 nodes and 4 connections. Nodes: <header>, role: banner, <nav>, role: navigation, <main>, role: main, <footer>, role: contentinfo. Connections: <header> to role: banner, <nav> to role: navigation, <main> to role: main, <footer> to role: contentinfo.
     A["&lt;header&gt;"]:::blue --> B["role: banner"]:::blue
@@ -738,7 +738,7 @@ By default (`box-sizing: content-box`), a declared `width` sizes only the conten
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 12: Box Model: Padding, Border, Margin
     accDescr: Flowchart with 5 nodes and 3 connections. Nodes: content: 200px, offsetWidth: 230px, padding: 10px &times 2 sides, border: 5px &times 2 sides, E. Connections: content: 200px to offsetWidth: 230px, padding: 10px &times 2 sides to offsetWidth: 230px, border: 5px &times 2 sides to offsetWidth: 230px.
     A["content: 200px"]:::blue --> D["offsetWidth: 230px"]:::blue
@@ -816,7 +816,7 @@ _ex-13 &middot; exercises co-07_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 13: box-sizing: border-box
     accDescr: Flowchart with 4 nodes and 1 connections. Nodes: width: 200px (the declared AND final width), border-box folds padding+border INSIDE, C, D. Connections: width: 200px (the declared AND final width) to border-box folds padding+border INSIDE.
     A["width: 200px<br/>(the declared AND<br/>final width)"]:::blue --> B["border-box folds<br/>padding+border<br/>INSIDE"]:::teal
@@ -1052,7 +1052,7 @@ _ex-16 &middot; exercises co-08_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 16: display: none Removes Layout
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Visible panel offsetParent: real element, Removed from layout offsetParent: null. Connections: Visible panel offsetParent: real element to Removed from layout offsetParent: null (display: none applied).
     A["Visible panel<br/>offsetParent: real<br/>element"]:::blue -->|"display: none<br/>applied"| B["Removed from layout<br/>offsetParent: null"]:::brown
@@ -1728,7 +1728,7 @@ _ex-27 &middot; exercises co-09_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 27: Flex Row Distribution
     accDescr: Graph with 3 nodes and 0 connections. Nodes: left chip x: 0, middle chip floats in remaining space, right chip right: 400.
     subgraph Row["display: flex;<br/>justify-content:<br/>space-between;<br/>width: 400px"]

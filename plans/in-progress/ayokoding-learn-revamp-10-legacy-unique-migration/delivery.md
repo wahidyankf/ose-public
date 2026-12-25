@@ -16,8 +16,8 @@ Authored 2026-10-09.
 ## Worktree
 
 - **Execution worktree:** `worktrees/ayokoding-learn-revamp-10-legacy-unique-migration/`
-- **Conventions:** the route follows the [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md)
-  (`worktrees/<plan-identifier>/`), and this section follows Plans §[Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md).
+- **Conventions:** the route follows the [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md)
+  (`worktrees/<plan-identifier>/`), and this section follows Plans §[Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md).
 - **Provisioning status:** pending
 - **Authoring-worktree exception:** this plan was authored inside the separate authoring worktree
   `.claude/worktrees/ayokoding-update` (branch `worktree-ayokoding-update`), which the user required
@@ -29,12 +29,12 @@ Authored 2026-10-09.
   `claude --worktree ayokoding-learn-revamp-10-legacy-unique-migration` (the initial branch is
   `ayokoding-learn-revamp-10-legacy-unique-migration-base`),
   initializes it per
-  [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md),
+  [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md),
   writes the immutable identity and the first inventory row into this section, replaces
   `Provisioning status: pending` with `Provisioning status: provisioned` in the same plan update, and
   syncs with `origin/main` before any delivery packet starts.
 - **Cleanup:** after the PR merges, the worktree and its branches come down through
-  [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+  [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
   (see Plan Archival).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 - **Never leave the worktree:** every command runs from the worktree root. Do not `cd` out of it; a
@@ -47,7 +47,7 @@ The PR opens as a draft at the first checkpoint push (after Wave 1's gate). It n
 current-head/base `Quality gate` from `.github/workflows/pr-quality-gate.yml` and an exact-head posted
 `pr-leak-review` `pass` (`leak-review` status). Broad semantic PR review is not run unless the user
 asks for it. `[AI]` merges once the hardened merge preconditions (a)–(e) of the
-[PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold. The plan
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold. The plan
 folder moves to `plans/done/` inside this same PR, before the merge (archival-in-PR).
 
 ### Delivery Unit
@@ -105,7 +105,7 @@ flowchart TD
 > Phase 0) and only then promote. A gate verdict of `BLOCKED` stops execution before any promotion.
 
 - [ ] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-10-legacy-unique-migration/` to
       `plans/in-progress/ayokoding-learn-revamp-10-legacy-unique-migration/` plus the
       `plans/backlog/README.md` and `plans/in-progress/README.md` index updates, landed on
@@ -877,7 +877,7 @@ coordinator instance runs it.
       extra note below if one is listed]. Acceptance: shown in the text or code.
 - [ ] [AI] **Mode gate.** `tutorial-<mode>-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over
       the published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row;
       otherwise `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK <slug>` on the final text, with the Measure commands and
@@ -1567,11 +1567,11 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
 
 ### UI Quality Gate and Rule-15 Retest
 
-- [ ] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
+- [ ] [AI] Run the [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md)
       against the local server for the catalog page and one new course page, `mode: normal`,
       `max-cycles` 2. Append each finding as an unchecked checkbox in the follow-ups section below and
       fix it with a regression test.
-- [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md)
+- [ ] [AI] Run [UX Review Fix Planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md)
       with `output-mode: delivery` and this plan's path: `swe-web-tester` (exploratory charter),
       `swe-usability-tester`, and `swe-web-tester` (design charter) against the running site in `en` and
       `id`. Each finding is appended to
@@ -1627,7 +1627,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
 - [ ] [AI] **7. Binding generation:** run `HARNESS-GENERATE`, then `HARNESS-VALIDATE`. Acceptance: both
       exit 0; record `rtk git status --short` (expected: none, since no rule or skill text changed).
 - [ ] [AI] **8. Verify:** run the
-      [Rules Quality Gate](../../../repo-governance/workflows/quality/rules-quality-gate.md) on any
+      [Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) on any
       touched rule surface (`max-cycles` 2; expected: no surface touched, so this step records "not
       triggered"). `LINT-MD` exits 0.
 - [ ] [AI] **9. Hand delivery to the caller:** reconcile with `rtk git status --short` and record the
@@ -1695,7 +1695,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       (explicit `<plan>/` paths).
 - [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` are neither staged nor modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Read the commits locally with git: the range is far larger than GitHub's diff view can show.
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Write the PR body to `<plan>/evidence/phase-7-pr-body.md` (scope, rollback, new-code
@@ -1720,7 +1720,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       trigger. On failure, read the failing log (`rtk gh run view <run-id> --log-failed`), fix the root
       cause, run the push leak review, push, and poll again. A shard that times out is the case Phase
       1's timing measurement warned about: stop and report to the user.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for the
       exact current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful
       `leak-review` status on that head. Any new push needs a new pass.
 
@@ -1817,7 +1817,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       push leak review, push, and poll every 2 minutes until the new head has a green `Quality gate`
       and a new `leak-review` `pass`.
 - [ ] [AI] Flip the PR to ready (`rtk gh pr ready <number>`) and confirm the five preconditions in
-      [Before Merging](../../../repo-governance/development/workflow/pr-merge-protocol/before-merging.md):
+      [Before Merging](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol/before-merging.md):
       (a) `Quality gate` green for the exact current head and base; (b) every pushed commit passed the
       push leak review and the current head has a `pass` record with `leak-review` `success`; (c) the
       branch is current with `main` and has no conflict; (d) every review conversation is resolved or
@@ -1835,7 +1835,7 @@ Funnel](./prd.md#ui-design-funnel) states no new screen or component was written
       per rule 14 as a new fix delivery.
 - [ ] Classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated.
 - [ ] Remove the worktree per
-      [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
+      [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
       after the checks in
       `repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md`:
       `rtk git worktree remove worktrees/ayokoding-learn-revamp-10-legacy-unique-migration`.

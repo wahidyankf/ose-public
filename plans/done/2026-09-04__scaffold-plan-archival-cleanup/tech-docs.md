@@ -17,7 +17,7 @@ OpenCode reads `.claude/skills/` natively and needs no mirror. Never hand-edit a
 
 **Rules surface.** A Skill reference module that states an authoring or validation obligation is a
 rules surface. Changing one runs through
-[rules-propagation](../../../repo-governance/workflows/rules/rules-propagation.md), not an ad-hoc
+[rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md), not an ad-hoc
 edit.
 
 ## Current State

@@ -122,7 +122,7 @@ actor.send({ type: "TICK" });
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 29: fromPromise — Promise Actors
     accDescr: Graph with 4 nodes and 3 connections. Nodes: idle not started, pending promise running, done output available, error snapshot.error set. Connections: idle not started to pending promise running (actor. start()), pending promise running to done output available (resolves), pending promise running to error snapshot.error set (rejects).
     A["idle<br/>not started"] -->|"actor.<br/>start#40;#41;"| B["pending<br/>promise running"]
@@ -1037,7 +1037,7 @@ Machine `input` lets you pass runtime data into a machine at creation time. The 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 36: Machine Input — Parameterizing Machines
     accDescr: Graph with 4 nodes and 3 connections. Nodes: create Actor(machine, input: data ), context initializer ( input ) => ..., Machine runs with parameterized context, Type: setup( types: input )). Connections: create Actor(machine, input: data ) to context initializer ( input ) => ..., context initializer ( input ) => ... to Machine runs with parameterized context, Type: setup( types: input )) to create Actor(machine, input: data ) (enforces).
     A["create<br/>Actor#40;machine,<br/>{ input: data }#41;"] --> B["context initializer<br/>#40;{ input }#41; =><br/>..."]
@@ -1561,7 +1561,7 @@ console.log(snapshot.hasTag("success"));
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 40: useMachine — React Hook Basics
     accDescr: Graph with 3 nodes and 4 connections. Nodes: React Component, useMachine actor, Re-render triggered. Connections: React Component to useMachine actor (send(event)), useMachine actor to React Component (snapshot), useMachine actor to Re-render triggered (state change), Re-render triggered to React Component.
     A["React Component"] -->|"send#40;event#41;"| B["useMachine<br/>actor"]
@@ -2752,7 +2752,7 @@ console.log("All match assertions passed");
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 48: Testing Invocations — Mocking Services
     accDescr: Graph with 5 nodes and 3 connections. Nodes: Production Machine, Real fetchUser Actor (network call), Test Machine machine.provide(. ..), Mock fetchUser Actor (fromPromise mock), Known test data. Connections: Production Machine to Real fetchUser Actor (network call) (invokes), Test Machine machine.provide(. ..) to Mock fetchUser Actor (fromPromise mock) (invokes), Mock fetchUser Actor (fromPromise mock) to Known test data (returns).
     A["Production Machine"] -->|"invokes"| B["Real fetchUser Actor<br/>#40;network call#41;"]

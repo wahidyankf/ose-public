@@ -36,7 +36,7 @@ selection precedence, defaulting to **worktree → PR**.
   "main checkout, push to main" — every variation must be re-explained in prose per plan. [Judgment call]
 - The irreversible trunk write currently happens automatically at each phase push; there is no single
   human checkpoint before trunk advances. [Repo-grounded — direct-push default in
-  [`git-push-default.md`](../../../repo-governance/development/workflow/git-push-default.md)]
+  [`git-push-default.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-default.md)]
 
 **Expected benefits**
 
@@ -71,7 +71,7 @@ that consume these governance files. No sign-off ceremony, sponsor, or stakehold
 ## Business-Scope Non-Goals
 
 - **No change to who holds merge authority beyond making it explicit** — the human already approves
-  merges under [`pr-merge-protocol.md`](../../../repo-governance/development/workflow/pr-merge-protocol.md)
+  merges under [`pr-merge-protocol.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md)
   [Repo-grounded]; this plan makes the human merge the default terminal step rather than an opt-in one.
 - **No abandonment of Trunk-Based Development** — short-lived plan branches merged frequently via PR
   remain a valid TBD flavor; the plan reconciles the language rather than replacing TBD.

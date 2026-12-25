@@ -154,7 +154,7 @@ See DDD and C4 Integration for examples and guidance.
 
 - **[Software Design Index](../README.md)** - Parent software design documentation
 - **[Explanation Documentation Index](../../README.md)** - All conceptual documentation
-- **[Repository Governance Architecture](../../../../repo-governance/repository-governance-architecture.md)** - Six-layer governance hierarchy
-- **[Functional Programming Principles](../../../../repo-governance/development/pattern/functional-programming.md)** - FP practices in this repository
-- **[Diagram Standards](../../../../repo-governance/conventions/formatting/diagrams.md)** - Mermaid and accessibility requirements
-- **[Content Quality Standards](../../../../repo-governance/conventions/writing/quality.md)** - Documentation writing guidelines
+- **[Repository Governance Architecture](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/repository-governance-architecture.md)** - Six-layer governance hierarchy
+- **[Functional Programming Principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP practices in this repository
+- **[Diagram Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams.md)** - Mermaid and accessibility requirements
+- **[Content Quality Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/quality.md)** - Documentation writing guidelines

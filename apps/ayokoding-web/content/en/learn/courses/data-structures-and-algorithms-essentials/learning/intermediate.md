@@ -86,7 +86,7 @@ A slow pointer advances one node per step while a fast pointer advances two; whe
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 30: Find the Middle Node with Slow/Fast Pointers
     accDescr: Graph with 4 nodes and 3 connections. Nodes: 1 slow and fast start, 2 fast: step 1, 3 slow lands here, 4 then 5 fast exits after 5. Connections: 1 slow and fast start to 2 fast: step 1, 2 fast: step 1 to 3 slow lands here, 3 slow lands here to 4 then 5 fast exits after 5.
     N1["1<br/>slow and fast start"]:::blue
@@ -164,7 +164,7 @@ Binary search halves a sorted range on every step: check the midpoint, and disca
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 31: Iterative Binary Search
     accDescr: Graph with 3 nodes and 2 connections. Nodes: range [1..13] mid=7, too low, range [9..13] mid=11, too high, range [9..9] mid=9, match. Connections: range [1..13] mid=7, too low to range [9..13] mid=11, too high, range [9..13] mid=11, too high to range [9..9] mid=9, match.
     A["range #91;1..13#93;<br/>mid=7, too low"]:::blue
@@ -936,7 +936,7 @@ Merge sort recursively splits the list in half until each piece has one element 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 46: Recursive Merge Sort
     accDescr: Graph with 4 nodes and 3 connections. Nodes: unsorted: 6 items, split into two halves, each half sorted recursively, merged into one sorted list. Connections: unsorted: 6 items to split into two halves, split into two halves to each half sorted recursively, each half sorted recursively to merged into one sorted list.
     A["unsorted: 6 items"]:::blue
@@ -1017,7 +1017,7 @@ Quicksort picks a pivot, partitions the remaining elements into "smaller than pi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 47: Recursive Quicksort
     accDescr: Graph with 4 nodes and 3 connections. Nodes: unsorted: 6 items, pick pivot partition around it, less than pivot and greater than pivot, recurse on each side then concatenate. Connections: unsorted: 6 items to pick pivot partition around it, pick pivot partition around it to less than pivot and greater than pivot, less than pivot and greater than pivot to recurse on each side then concatenate.
     A["unsorted: 6 items"]:::blue
@@ -1779,7 +1779,7 @@ A graph is represented here as a **dict-of-lists adjacency map**: each key is a 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 56: Build a Graph as a Dict-of-Lists Adjacency Map
     accDescr: Graph with 4 nodes and 4 connections. Nodes: a, b, c, d. Connections: a to b, a to c, b to d, c to d.
     A["a"]:::blue
@@ -1852,7 +1852,7 @@ Breadth-first search (BFS) explores a graph level by level, using a `deque`-back
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 57: Breadth-First Search over a Graph
     accDescr: Graph with 4 nodes and 3 connections. Nodes: visit a frontier: [b,c], visit b frontier: [c,d], visit c frontier: [d], visit d frontier empty. Connections: visit a frontier: [b,c] to visit b frontier: [c,d], visit b frontier: [c,d] to visit c frontier: [d], visit c frontier: [d] to visit d frontier empty.
     A["visit a<br/>frontier:<br/>#91;b,c#93;"]:::blue
@@ -1944,7 +1944,7 @@ Depth-first search (DFS) explores a graph as deep as possible along one branch b
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 58: Depth-First Search over a Graph
     accDescr: Graph with 4 nodes and 3 connections. Nodes: visit a recurse into b first, visit b recurse into d, visit d recurse into c, visit c all visited, backtrack. Connections: visit a recurse into b first to visit b recurse into d, visit b recurse into d to visit d recurse into c, visit d recurse into c to visit c all visited, backtrack.
     A["visit a<br/>recurse into b first"]:::blue

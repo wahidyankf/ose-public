@@ -32,7 +32,7 @@ ints, each touch becomes a fresh miss instead of reusing a line already pulled i
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 28: Cache-Miss Stride Sweep
     accDescr: Graph with 3 nodes and 2 connections. Nodes: stride = 1 int reuses the line already pulled in, stride = 32 ints = 128 B line boundary, stride > 32 ints every touch is a fresh line. Connections: stride = 1 int reuses the line already pulled in to stride = 32 ints = 128 B line boundary, stride = 32 ints = 128 B line boundary to stride > 32 ints every touch is a fresh line.
     A["stride = 1 int<br/>reuses the line<br/>already pulled in"]:::blue --> B["stride = 32 ints<br/>= 128 B line<br/>boundary"]:::orange
@@ -183,11 +183,11 @@ graph TD
     accTitle: Example 29: Matrix Traversal: ij vs ji
     accDescr: Graph with 6 nodes and 4 connections. Nodes: row 0: 0,1,2,3..., row 1: next line, row 2: next line, col 0, row 0, col 0, row 1, col 0, row 2. Connections: row 0: 0,1,2,3... to row 1: next line, row 1: next line to row 2: next line, col 0, row 0 to col 0, row 1 (+N stride), col 0, row 1 to col 0, row 2 (+N stride).
     subgraph IJ["[i][j] order --<br/>row-major walk"]
-        direction LR
+        direction TB
         A1["row 0: 0,1,2,3..."]:::blue --> A2["row 1: next line"]:::blue --> A3["row 2: next line"]:::blue
     end
     subgraph JI["[j][i] order --<br/>column-major walk"]
-        direction LR
+        direction TB
         B1["col 0, row 0"]:::orange -->|"+N stride"| B2["col 0, row 1"]:::orange -->|"+N stride"| B3["col 0, row 2"]:::orange
     end
 
@@ -1271,15 +1271,15 @@ A branch inside a hot loop that follows a predictable (sorted) pattern lets the 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 36: Branch Prediction: Sorted vs Shuffled
     accDescr: Graph with 6 nodes and 4 connections. Nodes: branch, predictor learns the pattern, near-zero mispredicts, same branch, no learnable pattern, pipeline flush on every miss. Connections: branch to predictor learns the pattern, predictor learns the pattern to near-zero mispredicts, same branch to no learnable pattern, no learnable pattern to pipeline flush on every miss.
     subgraph Sorted["sorted data"]
-        direction LR
+        direction TB
         S1["branch"]:::blue --> S2["predictor learns<br/>the pattern"]:::teal --> S3["near-zero<br/>mispredicts"]:::teal
     end
     subgraph Shuffled["shuffled data"]
-        direction LR
+        direction TB
         H1["same branch"]:::blue --> H2["no learnable<br/>pattern"]:::orange --> H3["pipeline flush<br/>on every miss"]:::brown
     end
 
@@ -1601,7 +1601,7 @@ A chain of additions where each one depends on the previous result forces the co
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 38: Pipeline Dependency Chains
     accDescr: Graph with 4 nodes and 3 connections. Nodes: acc += x1, acc += x2 (waits for A1), acc += x3 (waits for A2), acc += x4 (waits for A3). Connections: acc += x1 to acc += x2 (waits for A1), acc += x2 (waits for A1) to acc += x3 (waits for A2), acc += x3 (waits for A2) to acc += x4 (waits for A3).
     A1["acc += x1"]:::blue --> A2["acc += x2<br/>(waits for A1)"]:::orange --> A3["acc += x3<br/>(waits for A2)"]:::orange --> A4["acc += x4<br/>(waits for A3)"]:::orange
@@ -1852,7 +1852,7 @@ graph TD
     accTitle: Example 40: ILP via Multiple Accumulators
     accDescr: Graph with 5 nodes and 4 connections. Nodes: acc0 += x0, x4, x8..., acc1 += x1, x5, x9..., acc2 += x2, x6, x10..., acc3 += x3, x7, x11..., final = acc0+acc1+acc2+acc3. Connections: acc0 += x0, x4, x8... to final = acc0+acc1+acc2+acc3, acc1 += x1, x5, x9... to final = acc0+acc1+acc2+acc3, acc2 += x2, x6, x10... to final = acc0+acc1+acc2+acc3, acc3 += x3, x7, x11... to final = acc0+acc1+acc2+acc3.
     subgraph Chains["4 independent<br/>chains, issued in<br/>parallel"]
-        direction LR
+        direction TB
         C1["acc0 += x0, x4,<br/>x8..."]:::blue
         C2["acc1 += x1, x5,<br/>x9..."]:::teal
         C3["acc2 += x2, x6,<br/>x10..."]:::orange
@@ -2005,7 +2005,7 @@ graph TD
     accTitle: Example 41: TLB Pressure from Random Pages
     accDescr: Graph with 7 nodes and 5 connections. Nodes: page 1, page 2, page N (far apart), TLB (small, fixed entries), page 1, page 2, TLB -- working set fits and stays resident. Connections: page 1 to TLB (small, fixed entries) (lookup, likely MISS), page 2 to TLB (small, fixed entries) (lookup, likely MISS), page N (far apart) to TLB (small, fixed entries) (lookup, likely MISS), page 1 to TLB -- working set fits and stays resident (lookup, HIT), page 2 to TLB -- working set fits and stays resident (lookup, HIT).
     subgraph Scattered["many scattered pages"]
-        direction LR
+        direction TB
         P1["page 1"]:::orange
         P2["page 2"]:::orange
         P3["page N (far apart)"]:::orange
@@ -2016,7 +2016,7 @@ graph TD
     P3 -.->|"lookup, likely<br/>MISS"| TLB1
 
     subgraph Compact["a handful of pages"]
-        direction LR
+        direction TB
         Q1["page 1"]:::teal
         Q2["page 2"]:::teal
     end
@@ -2167,7 +2167,7 @@ A fresh anonymous `mmap` region has no backing physical pages until first touche
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 42: Page Faults via mmap
     accDescr: Graph with 5 nodes and 4 connections. Nodes: mmap() anonymous region no physical pages yet, first touch to a page, minor page fault traps to the kernel, kernel allocates + zeroes a physical page, mapping installed -- later touches to this page are free. Connections: mmap() anonymous region no physical pages yet to first touch to a page, first touch to a page to minor page fault traps to the kernel, minor page fault traps to the kernel to kernel allocates + zeroes a physical page, kernel allocates + zeroes a physical page to mapping installed -- later touches to this page are free.
     A["mmap() anonymous<br/>region<br/>no physical pages<br/>yet"]:::blue --> B["first touch to a<br/>page"]:::orange
@@ -2744,13 +2744,13 @@ graph TD
     accTitle: Example 46: Cache-Associativity Conflict Stride
     accDescr: Graph with 10 nodes and 6 connections. Nodes: addr 0, SAME cache set every access -- conflict misses, addr + stride, addr + 2*stride, addr 0, set 0, addr + stride, set 5, addr + 2*stride, set 11. Connections: addr 0 to SAME cache set every access -- conflict misses, addr + stride to SAME cache set every access -- conflict misses, addr + 2*stride to SAME cache set every access -- conflict misses, addr 0 to set 0, addr + stride to set 5, addr + 2*stride to set 11.
     subgraph P2["power-of-two stride"]
-        direction LR
+        direction TB
         A1["addr 0"]:::orange --> S["SAME cache set<br/>every access --<br/>conflict misses"]:::brown
         A2["addr + stride"]:::orange --> S
         A3["addr + 2*stride"]:::orange --> S
     end
     subgraph Padded["stride + a few extra<br/>bytes"]
-        direction LR
+        direction TB
         B1["addr 0"]:::blue --> D1["set 0"]:::teal
         B2["addr + stride'"]:::blue --> D2["set 5"]:::teal
         B3["addr + 2*stride'"]:::blue --> D3["set 11"]:::teal

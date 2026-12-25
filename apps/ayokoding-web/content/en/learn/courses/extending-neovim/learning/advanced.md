@@ -193,7 +193,7 @@ _ex-63 &middot; exercises co-12, co-05_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 63: Enable and Run Codelens
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: LspAttach fires, codelens. enable(true, bufnr), Server advertises codeLensProvider, grx (co-13 default) runs the lens with no error. Connections: LspAttach fires to codelens. enable(true, bufnr), codelens. enable(true, bufnr) to Server advertises codeLensProvider, Server advertises codeLensProvider to grx (co-13 default) runs the lens with no error.
     A["LspAttach fires"]:::blue
@@ -278,7 +278,7 @@ _ex-65 &middot; exercises co-12_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 65: Toggle LSP Inlay Hints
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: LspAttach fires, inlay_hint. enable(true, bufnr = args.buf), inlay_hint.is_ enabled(bufnr=0) reads back true. Connections: LspAttach fires to inlay_hint. enable(true, bufnr = args.buf), inlay_hint. enable(true, bufnr = args.buf) to inlay_hint.is_ enabled(bufnr=0) reads back true.
     A["LspAttach fires"]:::blue
@@ -559,7 +559,7 @@ A guarded file under `plugin/` runs automatically at Neovim startup, with no exp
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 73: Autoload a Plugin via plugin/
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Neovim startup, Every plugin/*.lua sourced automatically, plugin/myplugin.lua runs guard flag checked, then set, require(myplugin). setup() MyPluginCmd exists, zero init.lua calls. Connections: Neovim startup to Every plugin/*.lua sourced automatically, Every plugin/*.lua sourced automatically to plugin/myplugin.lua runs guard flag checked, then set, plugin/myplugin.lua runs guard flag checked, then set to require(myplugin). setup() MyPluginCmd exists, zero init.lua calls.
     A["Neovim startup"]:::blue
@@ -715,7 +715,7 @@ _ex-76 &middot; exercises co-18, co-02_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 76: Custom Statusline Component Driven by Lua
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Statusline redraw, v:lua. MyStatusFn() calls the GLOBAL function, Before attach: renders scratch.lua, After lua_ls attaches: renders scratch.lua lua_ls. Connections: Statusline redraw to v:lua. MyStatusFn() calls the GLOBAL function, v:lua. MyStatusFn() calls the GLOBAL function to Before attach: renders scratch.lua, v:lua. MyStatusFn() calls the GLOBAL function to After lua_ls attaches: renders scratch.lua lua_ls.
     A["Statusline redraw"]:::blue
@@ -855,7 +855,7 @@ _ex-79 &middot; exercises co-14_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 79: Populate the Location List from Diagnostics
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: Diagnostic set on buffer, vim.diagnostic. setloclist(), Per-window LOCATION list getloclist(0), Example 78s setqflist targets the GLOBAL quickfix list instead. Connections: Diagnostic set on buffer to vim.diagnostic. setloclist(), vim.diagnostic. setloclist() to Per-window LOCATION list getloclist(0).
     A["Diagnostic set on<br/>buffer"]:::blue

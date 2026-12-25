@@ -30,7 +30,7 @@ had ever been run against this feature file in `--adapter e2e` mode, days after 
 The underlying shape generalizes past Reqnroll. Registering a feature file in its test project is a
 separate edit from adding step bindings, in every framework that requires registration at all, and
 nothing about writing good bindings implies it. The
-[BDD contract](../../../repo-governance/development/behaviour-driven-development.md) already requires
+[BDD contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) already requires
 "Gherkin first, Unit always, applicable higher layers, static coverage in quick" — a correct set of
 requirements that places the coverage check at a point in time (a `test:quick` run) rather than at an
 event (a feature file being added), which is what makes a multi-day window of false confidence
@@ -49,19 +49,19 @@ repeat this keeps growing. The fix is a sentence in an existing contract, not a 
 
 - **Behaviour-Driven Development contract** — the rule this brief proposes sharpening; already
   mandates the static check, does not say when.
-  [behaviour-driven-development](../../../repo-governance/development/behaviour-driven-development.md)
+  [behaviour-driven-development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md)
 - **Feature-change completeness** — the existing anti-hollow-spec machinery, and the nearest precedent
   for "a spec that exists but proves nothing".
-  [feature-change-completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
+  [feature-change-completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 - **Trustworthy measurement, Rule 5** — probes and scans must assert their reach; a green suite that
   never discovered the file under test is that rule's exact failure mode.
-  [rule-5](../../../repo-governance/development/practice/trustworthy-measurement/rule-5-probes-and-scans-must-assert-their-reach.md)
+  [rule-5](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement/rule-5-probes-and-scans-must-assert-their-reach.md)
 - **`vitest-glob-coverage-guard`** — the same silent-zero-execution class from the test-discovery
   angle in TypeScript; a guard for one may inform the other.
   [brief](./vitest-glob-coverage-guard.md)
 - **Rules propagation workflow** — the required route for sharpening a contract in
   `repo-governance/development/`.
-  [rules-propagation](../../../repo-governance/workflows/quality/rules-propagation.md)
+  [rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md)
 
 ## Proposed direction (sketch)
 

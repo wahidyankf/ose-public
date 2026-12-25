@@ -104,7 +104,7 @@ all eight of #12–#19 — carries the mandatory "what still balances while bein
 ## Syllabus layer (own slice)
 
 This plan's eight courses carry syllabi with an explicit concept/worked-example breakdown, per the
-[Learning-Plan `syllabus/` Folder Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md),
+[Learning-Plan `syllabus/` Folder Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md),
 authored inside this plan's own folder — never editing plan 14's or plan 02's `syllabus/`. Two of
 this plan's eight courses (`financial-reporting-standards-ifrs-vs-gaap`,
 `financial-reporting-and-xbrl`) use the Annotated-concept format, and `audit-controls-and-compliance`

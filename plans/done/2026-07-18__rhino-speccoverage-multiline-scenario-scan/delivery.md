@@ -22,8 +22,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before
 deleting the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -32,8 +32,8 @@ Work in `worktrees/rhino-speccoverage-multiline-scenario-scan/`; open a draft PR
 (`pr-review-maker` → `pr-review-fixer`, default 3 sequential CI-gated cycles) before the `[HUMAN]`
 merge. "Done" is a green, fully-reviewed PR handed off; "merged" happens on the maintainer's own
 schedule. See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
-and the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+and the [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 `ose-primer` and `ose-infra` resolve this same `worktree-to-pr` mode independently, each inside its
 own repo — see the Multi-Repo rhino-cli Delivery note immediately below.
 
@@ -245,7 +245,7 @@ lives in `ose-public` alone.
 
 - [x] [AI] Monitor GitHub Actions workflows triggered by the push: poll
       `gh run view --json status,conclusion` every ~2 min per the
-      [CI monitoring convention](../../../repo-governance/development/workflow/ci-monitoring.md) —
+      [CI monitoring convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md) —
       no tight-loop, never `gh run watch`
       — done: polled via background job, no tight-loop
 - [x] [AI] Verify ALL CI checks pass; if any fails, fix at root cause and push a follow-up commit
@@ -310,7 +310,7 @@ lives in `ose-public` alone.
 ### Post-Push CI Verification — Phase 2
 
 - [x] [AI] Monitor GitHub Actions: poll `gh run view --json status,conclusion` every ~2 min per the
-      [CI monitoring convention](../../../repo-governance/development/workflow/ci-monitoring.md) —
+      [CI monitoring convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md) —
       no tight-loop, never `gh run watch`; verify ALL checks pass; fix at root cause and re-push on
       failure
       — done: polled via background job, no tight-loop
@@ -336,10 +336,10 @@ lives in `ose-public` alone.
 
 > _Executor: direct byte-identical propagation. No cross-repo design deviation exists here — the
 > change is a single verbatim diff — so the
-> [multi-repo parity **planning** workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+> [multi-repo parity **planning** workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 > (which authors one full plan-per-repo via a grilled deviation matrix) does not apply; that
 > workflow's output is a plan document, not an execution mechanism. The heavier
-> [plan-multi-repo-parity-planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+> [plan-multi-repo-parity-planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 > — which composes planning AND execution across repos behind its own three-grill contract — is
 > likewise the wrong tool here: it exists for cross-repo objectives that need per-repo
 > deviation-matrix grilling and independent plan authoring, not for propagating a single
@@ -354,7 +354,7 @@ lives in `ose-public` alone.
 >
 > **Sibling Delivery Mode**: `worktree-to-pr` for both `ose-primer` and `ose-infra` — each sibling
 > repo provisions its own worktree at `worktrees/rhino-speccoverage-multiline-scenario-scan/` (the
-> same [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md)
+> same [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md)
 > applied within that sibling's own checkout), commits the byte-identical change on a
 > same-named branch, pushes, and opens its own draft PR against its `main`. This phase (3a/3b) only
 > gets the draft PR open; each sibling's own 3-cycle review, quality gates, and `[HUMAN]` merge run
@@ -510,7 +510,7 @@ lives in `ose-public` alone.
 ## Phase 4: Multi-Repo PR-Review Cycles, Quality Gates & Merge
 
 > _Executors: `pr-review-maker` → `pr-review-fixer`, per the
-> [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+> [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 > Per the [Multi-Repo rhino-cli Delivery](#multi-repo-rhino-cli-delivery) rule above, all three legs
 > below run the identical shape — default 3 strictly-sequential CI-gated review cycles, then a
 > confirmed-green quality-gate check, then `[HUMAN]` merge. The only asymmetry: `ose-public`'s merge
@@ -659,7 +659,7 @@ lives in `ose-public` alone.
 ## Phase 5: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason

@@ -26,11 +26,11 @@ graph TD
     accTitle: Example 61: Inspect the Reflog
     accDescr: Graph with 8 nodes and 6 connections. Nodes: initial, c1, c2, c3, HEAD@0: commit c3, HEAD@1: commit c2, HEAD@2: commit c1, HEAD@3: commit initial. Connections: initial to c1, c1 to c2, c2 to c3, HEAD@0: commit c3 to HEAD@1: commit c2, HEAD@1: commit c2 to HEAD@2: commit c1, HEAD@2: commit c1 to HEAD@3: commit initial.
     subgraph Graph["Commit graph (what<br/>git log shows)"]
-        direction LR
+        direction TB
         A["initial"]:::blue --> B["c1"]:::blue --> C["c2"]:::blue --> D["c3"]:::blue
     end
     subgraph Reflog["Reflog (what git<br/>reflog shows)"]
-        direction LR
+        direction TB
         R0["HEAD@{0}: commit c3"]:::teal --> R1["HEAD@{1}: commit c2"]:::teal --> R2["HEAD@{2}: commit c1"]:::teal --> R3["HEAD@{3}: commit<br/>initial"]:::teal
     end
 
@@ -209,7 +209,7 @@ exact same mechanism as an `ssh://` or `https://` URL to a real hosted remote.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 64: Add a Remote
     accDescr: Graph with 2 nodes and 1 connections. Nodes: work/ (local repo), remote.git (bare repo). Connections: work/ (local repo) to remote.git (bare repo) (git remote add origin).
     W["work/<br/>(local repo)"]:::blue -->|"git remote add<br/>origin"| R["remote.git<br/>(bare repo)"]:::orange
@@ -318,7 +318,7 @@ _ex-66 &middot; exercises co-23_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 66: Push to a Remote
     accDescr: Graph with 2 nodes and 1 connections. Nodes: local main (has new commits), remote main (ref moves to match). Connections: local main (has new commits) to remote main (ref moves to match) (git push origin main).
     L["local main<br/>(has new commits)"]:::blue -->|"git push origin<br/>main"| RR["remote main<br/>(ref moves to match)"]:::orange
@@ -377,7 +377,7 @@ tracks the matching remote-tracking ref for future push/pull.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 67: Set Upstream Tracking
     accDescr: Graph with 3 nodes and 2 connections. Nodes: local feature, origin/feature (remote-tracking ref), remote feature (on origin). Connections: local feature to origin/feature (remote-tracking ref) (tracks), origin/feature (remote-tracking ref) to remote feature (on origin) (mirrors).
     Local["local feature"]:::blue -->|"tracks"| Tracking["origin/feature<br/>(remote-tracking<br/>ref)"]:::teal
@@ -442,7 +442,7 @@ the local branch (`main`) or working tree at all.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 68: Fetch Updates
     accDescr: Graph with 3 nodes and 1 connections. Nodes: remote main (2 commits), origin/main (updated: 2 commits), local main (UNCHANGED: 1 commit). Connections: remote main (2 commits) to origin/main (updated: 2 commits) (git fetch).
     Remote["remote main<br/>(2 commits)"]:::orange -->|"git fetch"| Track["origin/main<br/>(updated: 2 commits)"]:::teal
@@ -572,7 +572,7 @@ instead of merging -- keeping history linear even when both sides diverged.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 70: Pull with Rebase
     accDescr: Graph with 3 nodes and 2 connections. Nodes: initial, remote change (fetched), local change (replayed on top). Connections: initial to remote change (fetched), remote change (fetched) to local change (replayed on top).
     Base["initial"]:::blue --> Remote["remote change<br/>(fetched)"]:::orange
@@ -646,7 +646,7 @@ refuses to let a push accidentally discard someone else's already-published comm
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 71: Push Rejected
     accDescr: Graph with 3 nodes and 2 connections. Nodes: remote main (has ws2s commit), ws1 local main (stale, based on OLD tip), fetch first -- would discard ws2s work. Connections: ws1 local main (stale, based on OLD tip) to remote main (has ws2s commit) (git push (REJECTED)), remote main (has ws2s commit) to fetch first -- would discard ws2s work (reason).
     RemoteTip["remote main<br/>(has ws2's commit)"]:::orange
@@ -775,7 +775,7 @@ message, tagger name/email, and timestamp, separately from the commit it points 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 73: Create an Annotated Tag
     accDescr: Graph with 2 nodes and 1 connections. Nodes: tag object v1.0 (tagger, date, message), commit: release candidate. Connections: tag object v1.0 (tagger, date, message) to commit: release candidate.
     Tag["tag object v1.0<br/>(tagger, date,<br/>message)"]:::teal --> Commit["commit: release<br/>candidate"]:::blue
@@ -897,7 +897,7 @@ with a different hash, but the same author, message, and content change.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 75: Cherry-Pick a Commit
     accDescr: Graph with 3 nodes and 2 connections. Nodes: main tip, feature: handy bugfix, main: handy bugfix (new commit, same diff). Connections: feature: handy bugfix to main: handy bugfix (new commit, same diff) (git cherry-pick), main tip to main: handy bugfix (new commit, same diff).
     Main["main tip"]:::blue
@@ -1038,7 +1038,7 @@ creating the commit object, and aborts entirely if the hook refuses.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 77: Install a Pre-Commit Hook
     accDescr: Graph with 4 nodes and 3 connections. Nodes: git add + git commit, pre-commit hook exit code?, commit created, commit BLOCKED. Connections: git add + git commit to pre-commit hook exit code?, pre-commit hook exit code? to commit created (0), pre-commit hook exit code? to commit BLOCKED (nonzero).
     Stage["git add + git commit"]:::blue --> Hook{"pre-commit hook<br/>exit code?"}:::blue
@@ -1164,7 +1164,7 @@ what a hosted pull-request review's own "merge" button does underneath.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 79: A Pull-Request Branch Flow
     accDescr: Graph with 4 nodes and 4 connections. Nodes: trunk: initial, add-greeting (pushed, reviewed), Merge pull request (--no-ff), remote trunk (identical graph). Connections: trunk: initial to add-greeting (pushed, reviewed), trunk: initial to Merge pull request (--no-ff), add-greeting (pushed, reviewed) to Merge pull request (--no-ff), Merge pull request (--no-ff) to remote trunk (identical graph) (git push origin main).
     T1["trunk: initial"]:::blue --> B["add-greeting<br/>(pushed, reviewed)"]:::orange
@@ -1249,7 +1249,7 @@ almost immediately, then deleted -- never accumulating drift from trunk.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 80: A Trunk-Based Short-Lived Branch
     accDescr: Graph with 2 nodes and 1 connections. Nodes: main: initial, main: quick trunk fix (quick-fix branch gone). Connections: main: initial to main: quick trunk fix (quick-fix branch gone) (branch, commit, FF-merge, delete).
     T["main: initial"]:::blue -->|"branch, commit,<br/>FF-merge, delete"| T2["main: quick trunk<br/>fix<br/>(quick-fix branch<br/>gone)"]:::teal

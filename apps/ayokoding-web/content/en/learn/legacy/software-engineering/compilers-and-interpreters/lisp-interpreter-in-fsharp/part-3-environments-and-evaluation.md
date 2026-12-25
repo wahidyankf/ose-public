@@ -17,7 +17,7 @@ There are two mental models for how a programming language evaluates expressions
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Two Models of Evaluation
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: (define x 5) (+ x 3), Substitute x → 5 (+ 5 3), Result: 8. Connections: (define x 5) (+ x 3) to Substitute x → 5 (+ 5 3), Substitute x → 5 (+ 5 3) to Result: 8.
     S1["(define x 5)<br/>(+ x 3)"] --> S2["Substitute x → 5<br/>(+ 5 3)"] --> S3["Result: 8"]
@@ -144,7 +144,7 @@ The evaluator is structured as two mutually recursive functions: `eval` and `app
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Eval and Apply
     accDescr: Flowchart with 8 nodes and 8 connections. Nodes: eval(expr, env), apply(proc, args, env), Self-evaluating Number/Str/Bool → return as-is, Symbol → envLookup in chain, Special form define/if/lambda/ begin → handled directly, General application → eval head + all args then call apply, Builtin → call F fn directly, Lambda → extend closureEnv with args → eval body. Connections: eval(expr, env) to Self-evaluating Number/Str/Bool → return as-is, eval(expr, env) to Symbol → envLookup in chain, eval(expr, env) to Special form define/if/lambda/ begin → handled directly, eval(expr, env) to General application → eval head + all args then call apply, General application → eval head + all args then call apply to apply(proc, args, env) (calls), Lambda → extend closureEnv with args → eval body to eval(expr, env) (calls back), apply(proc, args, env) to Builtin → call F fn directly, apply(proc, args, env) to Lambda → extend closureEnv with args → eval body.
     EVAL["eval(expr, env)"]

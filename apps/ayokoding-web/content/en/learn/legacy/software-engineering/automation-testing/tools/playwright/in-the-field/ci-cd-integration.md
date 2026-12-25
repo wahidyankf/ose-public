@@ -353,7 +353,7 @@ jobs:
 ## Production CI/CD Architecture Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Production CI/CD Architecture Diagram
     accDescr: Graph with 10 nodes and 9 connections. Nodes: Git Push, GitHub Actions, Checkout Code, Install Dependencies, Install Browsers, Run Tests Parallel, Tests Pass?, Deploy, Upload Artifacts, Notify Team. Connections: Git Push to GitHub Actions, GitHub Actions to Checkout Code, Checkout Code to Install Dependencies, Install Dependencies to Install Browsers, Install Browsers to Run Tests Parallel, Run Tests Parallel to Tests Pass?, Tests Pass? to Deploy (Yes), Tests Pass? to Upload Artifacts (No), Upload Artifacts to Notify Team.
     A[Git Push] --> B[GitHub Actions]

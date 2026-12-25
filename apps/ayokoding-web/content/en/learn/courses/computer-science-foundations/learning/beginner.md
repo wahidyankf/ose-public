@@ -611,7 +611,7 @@ input combination paired with its output -- exhaustively enumerable with `iterto
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 11: Generating AND/OR/XOR Truth Tables Programmatically
     accDescr: Graph with 4 nodes and 5 connections. Nodes: Input a, Gate, Input b, Output. Connections: Input a to Gate, Input b to Gate, Gate to Output (AND: both true), Gate to Output (OR: either true), Gate to Output (XOR: differ).
     A["Input a"]:::blue --> G{"Gate"}:::orange
@@ -835,7 +835,7 @@ needs two outputs: a sum bit (via XOR) and a carry-out bit (via AND, since `1 + 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 14: The Half-Adder -- sum = XOR, carry = AND
     accDescr: Graph with 6 nodes and 6 connections. Nodes: a, XOR, b, AND, sum bit, carry bit. Connections: a to XOR, b to XOR, a to AND, b to AND, XOR to sum bit, AND to carry bit.
     A["a"]:::blue --> X{"XOR"}:::orange

@@ -183,11 +183,11 @@ Full per-file verdicts, one table per repository, live in
 
 ## Related
 
-- [Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md)
-- [Platform Bindings Catalog](../../../docs/reference/platform-bindings.md)
+- [Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md)
+- [Platform Bindings Catalog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/docs/reference/platform-bindings.md)
 - [SDLC Gate Standard](../../../docs/reference/sdlc-gate-standard.md)
-- [Model Selection Convention](../../../repo-governance/development/agents/model-selection.md)
-- [Bare-Repo Base-Worktree Landing Method](../../../repo-governance/development/workflow/bare-repo-landing-method.md)
-- [Plans Organization Convention](../../../repo-governance/conventions/structure/plans.md)
+- [Model Selection Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md)
+- [Bare-Repo Base-Worktree Landing Method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md)
+- [Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md)
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

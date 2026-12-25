@@ -4210,7 +4210,7 @@ graph TD
 **Type Specifiers**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 83: Bitstring Pattern Matching
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Type Specifiers, integer (default), float, binary, bits, utf8/utf16/utf32. Connections: Type Specifiers to integer (default), Type Specifiers to float, Type Specifiers to binary, Type Specifiers to bits, Type Specifiers to utf8/utf16/utf32.
     Format["Type Specifiers"] --> Int["integer<br/>#40;default#41;"]

@@ -83,7 +83,7 @@ requests with no exclude, so an edited course page must pass; untouched pages ar
 
 - **Diagrams Convention → Flowchart Width Constraints** — the direction-aware rule being enforced:
   in `LR` the checked horizontal axis is _depth_; in `TD` it is _span_.
-  [diagrams](../../../repo-governance/conventions/formatting/diagrams.md)
+  [diagrams](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams.md)
 - **`md links validate` content excludes** — the existing precedent for exempting
   the former ayokoding Next.js content tree and `apps/ose-www/content` from a repo-wide markdown gate, already
   applied in both the pre-push hook and CI at filing (neither exclude is present in `.github`, `.husky`, or `package.json` on 2026-12-14). This brief follows that shape but aims to _remove_ the

@@ -23,8 +23,8 @@ trees (matching the precedent set by
 this is a small, tightly-scoped cross-repo config/engine parity change, not a long-lived isolated
 feature branch).
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ---
 
@@ -32,7 +32,7 @@ See [Worktree Path Convention](../../../repo-governance/conventions/structure/wo
 
 - [x] [AI] Initialize the toolchain in the (freshly auto-provisioned) worktree root: run
       `npm install && npm run doctor -- --fix`. Acceptance: both commands exit 0 (per
-      [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)
+      [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
       — required before any `nx run` command below will work reliably). > **Done 2026-07-05**: `npm install` (1580 packages, 0 errors) then `npm run doctor -- --fix` > (13/13 tools OK, nothing to fix) — both exited 0.
 - [x] [AI] Confirm the live `opencode-go` roster is unchanged from this plan's research snapshot:
       run `opencode models | grep opencode-go`. Acceptance: output contains both `opencode-go/glm-5.2`

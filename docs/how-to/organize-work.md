@@ -54,7 +54,7 @@ flowchart TD
 
 ### docs/ - Permanent Documentation
 
-**Purpose:** Long-term, structured documentation using the [Diátaxis framework](../../repo-governance/conventions/structure/diataxis-framework.md)
+**Purpose:** Long-term, structured documentation using the [Diátaxis framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md)
 
 **Key Characteristics:**
 
@@ -104,7 +104,7 @@ flowchart TD
 
 A new formal plan never collapses to one `README.md`: simple work belongs in the task list, and early work in an idea brief.
 
-See [AGENTS.md Plans Organization](../../AGENTS.md#plans--temporary-files) for full details.
+See [plans/README.md](../../plans/README.md) for full details.
 
 ## When to Use Each Folder
 
@@ -283,16 +283,12 @@ See [AGENTS.md Plans Organization](../../AGENTS.md#plans--temporary-files) for f
 1. **Create formal doc in docs/explanation/**
 
    ```
-   repo-governance/conventions/formatting/new-convention.md
+   docs/explanation/new-topic.md
    ```
 
    - Write the explanation
    - Include examples and rationale
-   - Follow [Diátaxis framework](../../repo-governance/conventions/structure/diataxis-framework.md)
-
-2. **Update CLAUDE.md** (If it affects project workflow)
-   - Add reference to new convention
-   - Link to the full documentation
+   - Follow [Diátaxis framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md)
 
 ## Moving Content Between Folders
 
@@ -316,7 +312,7 @@ See [AGENTS.md Plans Organization](../../AGENTS.md#plans--temporary-files) for f
    - System architecture → `docs/explanation/`
    - Setup instructions → `docs/how-to/`
    - API specifications → `docs/reference/`
-2. Create appropriate docs following [Diátaxis framework](../../repo-governance/conventions/structure/diataxis-framework.md)
+2. Create appropriate docs following [Diátaxis framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md)
 3. Link from plan README to the permanent docs
 4. Move plan to `plans/done/` for archival
 
@@ -396,7 +392,6 @@ This project is complete. See the following documentation:
 | Git commit history       | Git only             | Not in this system                       |
 | Code comments            | Source code          | Not in this system                       |
 | README.md (repo root)    | Repo root            | Special file for GitHub                  |
-| CLAUDE.md                | Repo root            | Special file for Claude Code             |
 | API schemas              | `docs/reference/`    | Permanent reference                      |
 | Architecture diagrams    | `docs/explanation/`  | Permanent system understanding           |
 | Sprint burndown charts   | `plans/in-progress/` | Project-specific tracking                |
@@ -410,11 +405,11 @@ This project is complete. See the following documentation:
 
 ## Related Documentation
 
-- [Diátaxis Framework](../../repo-governance/conventions/structure/diataxis-framework.md) - Understanding the four documentation types
-- [File Naming Convention](../../repo-governance/conventions/structure/file-naming.md) - How to name files in `docs/`
-- [Diagram and Schema Convention](../../repo-governance/conventions/formatting/diagrams.md) - When to use Mermaid vs ASCII art
-- [AGENTS.md - Plans Organization](../../AGENTS.md#plans--temporary-files) - Detailed guide to the plans/ folder
-- [AGENTS.md - Project Structure](../../AGENTS.md#project-structure) - Overview of docs/ structure
+- [Diátaxis Framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md) - Understanding the four documentation types
+- [File Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md) - How to name files in `docs/`
+- [Diagram and Schema Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams.md) - When to use Mermaid vs ASCII art
+- [Plans Index](../../plans/README.md) - Overview of the plans/ folder
+- [Monorepo Structure](../reference/monorepo-structure.md) - Overview of the repository layout
 
 ---
 

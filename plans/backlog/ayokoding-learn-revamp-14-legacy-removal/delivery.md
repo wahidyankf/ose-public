@@ -27,12 +27,12 @@ every one of them.
   `origin/main` with
   `rtk git worktree add -b ayokoding-learn-revamp-14-legacy-removal-base worktrees/ayokoding-learn-revamp-14-legacy-removal origin/main`,
   initializes it per
-  [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md), writes
+  [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md), writes
   the immutable identity and the first inventory row into this section, replaces
   `Provisioning status: pending` with `Provisioning status: provisioned` in the same plan update, and syncs with
   `origin/main` before any delivery packet starts.
 - **Cleanup:** after the PR merges, the worktree and its branches come down through
-  [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md) (see Plan
+  [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md) (see Plan
   Archival, Merge, Deploy, and Series Closure).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 - **Never leave the worktree:** every command runs from the worktree root. Do not `cd` out of it; a session
@@ -45,7 +45,7 @@ as a draft at the first checkpoint push (after Phase 2). It needs the exact curr
 `.github/workflows/pr-quality-gate.yml` and an exact-head posted `pr-leak-review` `pass` (`leak-review` status).
 Broad semantic PR review is not run unless the user asks for it. `[AI]` merges once the hardened merge
 preconditions (a) to (e) of the
-[PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold. The plan folder
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold. The plan folder
 moves to `plans/done/` inside this same PR, before the merge (archival-in-PR), and only after the
 series-completion gate (Phase 10) has passed.
 
@@ -65,7 +65,7 @@ The phases are natural pauses inside the one branch; no phase is merged on its o
 > only then promote. A gate verdict of `BLOCKED` stops execution before any promotion.
 
 - [ ] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-14-legacy-removal/` to
       `plans/in-progress/ayokoding-learn-revamp-14-legacy-removal/` plus the `plans/backlog/README.md` and
       `plans/in-progress/README.md` index updates, landed on `origin/main` through its own PR. Acceptance:
@@ -798,7 +798,7 @@ rule is checked before any file (decision D10). Nothing deploys until the merge,
       the table, aggregator, config, the fixture, features S2 and S10, N1, N4, N6, N8, N9, N12, N13, N14, the
       deletions of the old module, its tests, S1, S6, and the be-e2e config edits). Acceptance: `QUICK` exits 0.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md);
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md);
       read the commits locally with git. Acceptance: no finding.
 - [ ] [AI] Push (`rtk git push -u origin ayokoding-learn-revamp-14-legacy-removal`) and open the draft PR with
       `rtk gh pr create --draft --title "feat(ayokoding-web): remove the legacy learn bucket and redirect its URLs" --body-file <file>`
@@ -915,7 +915,7 @@ collide. The coordinator then commits the batches one after the other, so each c
       Restore with `rtk git checkout -- <file>` and run `LINK-VALIDATE` again (exit 0). Save both outputs. This
       proves the validator inspects the new links and is not passing vacuously.
 - [ ] [AI] Run the `docs-quality-gate`
-      ([workflow](../../../repo-governance/workflows/quality/docs-quality-gate.md)) with `subject` the revision
+      ([workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-quality-gate.md)) with `subject` the revision
       range of commits 6 to 8, `mode` `normal`, and `max-cycles` 2. Triage each finding: caused by this plan
       (a wrong course name, a claim the course does not support, a broken link) is fixed in this PR; present
       before this plan (proved with `rtk git show origin/main:<path>`) is recorded in the PR body as a
@@ -954,7 +954,7 @@ collide. The coordinator then commits the batches one after the other, so each c
 
 ### Automatic Rule-Impact Coverage — repository `ose-public`
 
-The nine steps of the [Rules Propagation workflow](../../../repo-governance/workflows/quality/rules-propagation.md),
+The nine steps of the [Rules Propagation workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md),
 in order. RC2 must land before the tree is deleted, and RC6 must land after Batch C; this phase follows Phase 3, so
 both hold.
 
@@ -1025,21 +1025,21 @@ both hold.
       placement record with `rtk git status --short` so every changed path is accounted for. Acceptance: exit 0,
       no unexplained path, and the propagation `status` recorded (`landed`, or `not triggered` per RC3 or RC4).
 - [ ] [AI] **Rules Quality Gate.** Request the
-      [Rules Quality Gate](../../../repo-governance/workflows/quality/rules-quality-gate.md) with `subject`
+      [Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) with `subject`
       "RC1 to RC6 and their reasons" (kind `effective`), `mode` `normal`, and `max-cycles` 2 (its built-in limit is
       higher, so the input is always passed). Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking
       row. A rule still failing after cycle 2 is `BLOCKED`: record it, report it to the user, and do not merge
       until the user decides. A finding about a surface this plan did not edit is proved pre-existing with
       `rtk git show origin/main:<path>` and reported, not fixed here.
 - [ ] [AI] **Separation gate.** Request the `docs-software-engineering-separation-quality-gate`
-      ([workflow](../../../repo-governance/workflows/quality/docs-software-engineering-separation-quality-gate.md))
+      ([workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-software-engineering-separation-quality-gate.md))
       with `subject` `all`, `mode` `normal`, and `max-cycles` 2, now that RC6 gives its fourth question the
       as-merged course shape. Acceptance: a clean verdict for the Specific Prerequisites table's rows; a finding
       caused by this plan is fixed in this PR, a pre-existing one is recorded for the PR body.
 
 ### Docs Propagation
 
-- [ ] [AI] Run the [Docs Propagation workflow](../../../repo-governance/workflows/quality/docs-propagation.md)
+- [ ] [AI] Run the [Docs Propagation workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md)
       over the surfaces of tech-docs/005: re-read the retired Next.js app and the two e2e project READMEs
       for statements about redirects, the legacy bucket, or the renamed step files
       (`rtk git grep -n -i -E "legacy|three-bucket|redirect" -- the retired Next.js app apps/ayokoding-web-fe-e2e/README.md apps/ayokoding-web-be-e2e/README.md`),
@@ -1322,11 +1322,11 @@ owns it and rerun this list.
 
 ### UI Quality Gate and Rule-15 Retest
 
-- [ ] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
+- [ ] [AI] Run the [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md)
       against `http://localhost:3101` for `/en/learn` and `/en/learn/courses`, `mode: normal`, `max-cycles` 2.
       Append each finding as an unchecked checkbox in the follow-ups section below and fix it with a regression
       test.
-- [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md)
+- [ ] [AI] Run [UX Review Fix Planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md)
       with `output-mode: delivery` and this plan's path: `swe-web-tester` (exploratory charter),
       `swe-usability-tester`, and `swe-web-tester` (design charter) against the running site in `en` and `id`,
       each at `max-cycles` 2. Each finding is appended to
@@ -1380,7 +1380,7 @@ owns it and rerun this list.
 - [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` are
       neither staged nor modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Read the commits locally with git: the range is far larger than GitHub's diff view can show. Acceptance:
       no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and write the PR body with `rtk gh pr edit <number> --body-file <file>`. The body
@@ -1397,7 +1397,7 @@ owns it and rerun this list.
       Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is green for the exact current
       head and base. On failure, read the failing log (`rtk gh run view <run-id> --log-failed`), fix the root
       cause, run the push leak review, push, and poll again.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the exact
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for the exact
       current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful `leak-review` status
       on that head. Any new push needs a new pass.
 
@@ -1621,7 +1621,7 @@ created. Reasoning in
       Confirm `rtk git diff --stat <measured-head>..HEAD -- . ':!plans'` still prints nothing and record the
       final head's SHA (SC-17 holds on it).
 - [ ] [AI] Flip the PR to ready (`rtk gh pr ready <number>`) and confirm the five preconditions in
-      [Before Merging](../../../repo-governance/development/workflow/pr-merge-protocol/before-merging.md): (a)
+      [Before Merging](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol/before-merging.md): (a)
       `Quality gate` green for the exact current head and base; (b) every pushed commit passed the push leak review
       and the current head has a `pass` record with `leak-review` `success`; (c) the branch is current with `main`
       and has no conflict; (d) every review conversation is resolved or dismissed by the user; (e) the UI Web and
@@ -1665,15 +1665,15 @@ created. Reasoning in
 - [ ] [AI] **Clean the temporary artifacts**, after the final report, because the report uses them:
   - the execution ledger `local-tmp/ayokoding-learn/execution-ledger.md` and the rest of
     `local-tmp/ayokoding-learn/` (`blocked/`, `probe-content/`, `plan-14/`), per
-    [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md): summarize
+    [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md): summarize
     any `BLOCKED` history in the report first; these are working files, regenerated if ever needed, never
     protected;
   - classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated;
   - remove the execution worktree after the checks in
-    [Mandatory Pre-Removal Checks](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md):
+    [Mandatory Pre-Removal Checks](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md):
     `rtk git worktree remove worktrees/ayokoding-learn-revamp-14-legacy-removal`;
   - remove this plan's branches, local and remote, per
-    [Branch Cleanup](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md),
+    [Branch Cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md),
     then `rtk git worktree prune`;
   - verify the series left nothing behind: `rtk git worktree list --porcelain` shows no worktree named
     `ayokoding-learn-revamp-*` and `rtk git branch --list` shows no branch whose name contains

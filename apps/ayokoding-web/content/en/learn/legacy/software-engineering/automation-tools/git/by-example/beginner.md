@@ -119,7 +119,7 @@ git status
 The staging area (also called the index) holds a snapshot of what will go into the next commit. `git add` moves changes from the working directory into this staging area — a deliberate, two-step design that lets you craft precise commits.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 4: Stage Files with git add
     accDescr: Graph with 3 nodes and 3 connections. Nodes: Working Directory Untracked / Modified, Staging Area Indexed / Ready, Repository Committed History. Connections: Working Directory Untracked / Modified to Staging Area Indexed / Ready (git add), Staging Area Indexed / Ready to Repository Committed History (git commit), Repository Committed History to Working Directory Untracked / Modified (git checkout).
     A["Working Directory<br/>Untracked / Modified"] -->|git add| B["Staging Area<br/>Indexed / Ready"]
@@ -541,7 +541,7 @@ git commit -m "feat: add feature"
 A branch is a lightweight movable pointer to a commit. Creating a branch costs nothing — it writes one 41-byte file. Branches enable parallel development without interfering with stable code.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 13: Create and List Branches
     accDescr: Graph with 5 nodes and 4 connections. Nodes: a1b2c3d Initial commit, b2c3d4e Add feature, c3d4e5f Fix bug, main, feature/login. Connections: a1b2c3d Initial commit to b2c3d4e Add feature, b2c3d4e Add feature to c3d4e5f Fix bug, main to c3d4e5f Fix bug (points to), feature/login to b2c3d4e Add feature (points to).
     A["a1b2c3d<br/>Initial commit"] --> B["b2c3d4e<br/>Add feature"]
@@ -902,7 +902,7 @@ git pull --rebase origin main
 HEAD is a special pointer that indicates your current position in the repository. Normally it points to the tip of the current branch. Understanding HEAD is essential for navigating history.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 21: Understanding HEAD
     accDescr: Graph with 5 nodes and 4 connections. Nodes: a1b2c3d init, b2c3d4e add login, c3d4e5f add tests, HEAD, main. Connections: a1b2c3d init to b2c3d4e add login, b2c3d4e add login to c3d4e5f add tests, HEAD to main (usually), main to c3d4e5f add tests (points to).
     A["a1b2c3d<br/>init"] --> B["b2c3d4e<br/>add login"] --> C["c3d4e5f<br/>add tests"]
@@ -1145,7 +1145,7 @@ git push origin --delete feature/old-feature
 A fast-forward merge occurs when the target branch has not diverged — Git simply advances the branch pointer forward without creating a merge commit. This is the simplest and cleanest merge.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 26: Fast-Forward Merge
     accDescr: Graph with 5 nodes and 5 connections. Nodes: a1b2c3d, b2c3d4e (feature commit), main, feature/x, main. Connections: a1b2c3d to b2c3d4e (feature commit), main to a1b2c3d (before merge), feature/x to b2c3d4e (feature commit) (points to), a1b2c3d to b2c3d4e (feature commit), main to b2c3d4e (feature commit) (after merge).
     A["a1b2c3d"] --> B["b2c3d4e<br/>(feature commit)"]

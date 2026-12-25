@@ -134,7 +134,7 @@ new everywhere. A byte-identical copy is therefore both correct and simpler than
 **DD-4 — The workflow document must not hardcode any absolute local filesystem path.** This
 session's own grilling research used paths like `~/ose-projects/<repo>/` to do its
 cross-repo comparisons, but those are specific to one contributor's machine layout. Per
-[Governance Vendor-Independence](../../../repo-governance/conventions/structure/governance-vendor-independence.md)-style
+[Governance Vendor-Independence](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md)-style
 neutrality (harness-neutral, and by extension contributor-machine-neutral, governance content),
 the workflow document's `repos` input parameter is the **only** place a concrete repo list or path
 set may be supplied, and it is supplied **at invocation time**, never hardcoded into the document
@@ -156,10 +156,10 @@ workflow's own runs, each independently justified.** Two distinct claims, not on
 - **The future `plan-ideas-grooming` workflow's own runs** (independently) specify
   `main-to-origin-main` as their **documented default** execution mode: `plans/ideas/**` is
   entirely under `plans/**`, and per the
-  [plan-docs-only carve-out](../../../repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos),
+  [plan-docs-only carve-out](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos),
   a change touching only `plans/**` may push direct to `main` — no PR review cycle is warranted for
   idea-brief reshaping, since idea docs are already framed as low-stakes backlog documentation (see
-  [Ideas Folder convention](../../../repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers)).
+  [Ideas Folder convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#ideas-folder-two-pagers)).
   This is consistent with the low-stakes framing behind Q10's autonomous-with-ledger resolution.
   The workflow's frontmatter (see "Detailed Design" below) exposes this as a **`delivery-mode`
   input parameter**, defaulting to `main-to-origin-main`, so a future caller may explicitly
@@ -178,7 +178,7 @@ so the audit trail travels with the repo, not with a single external file.
 The rename capability (added mid-grilling as the seventh capability, alongside the original six)
 applies in three cases: (a) a merge or split leaves the wrong survivor name (or no name that
 matches the merged/split content); (b) a filename does not follow kebab-case
-(`[a-z0-9-]+\.md`, per [File Naming](../../../repo-governance/conventions/structure/file-naming.md));
+(`[a-z0-9-]+\.md`, per [File Naming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md));
 (c) a relocation reveals the name was scoped to the wrong context (e.g., a name specific to one
 repo's concern that turns out to be cross-repo generalizable, or vice versa). In every case, a
 rename produces exactly the same link-integrity obligation a relocation already produces — every
@@ -247,7 +247,7 @@ final Gherkin scenario).
 ## Testing / Verification Strategy
 
 **Surface-Conditional Tester Gates**: this plan ships no UI and no API. Per
-[plan-planning §Surface-Conditional Tester Gates](../../../repo-governance/workflows/plan/plan-planning.md#surface-conditional-tester-gates),
+[plan-planning §Surface-Conditional Tester Gates](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#surface-conditional-tester-gates),
 a workflow document is "a reachable surface with no gate listed" in the UI/API routing table, and
 is therefore **not exempt by omission** — its changed behavior must be exercised through its own
 interface. Concretely, for **this plan** (which authors but does not run the workflow), that
@@ -262,7 +262,7 @@ therefore not part of this plan's verification — it is future work.
 **Specs & Gherkin Completeness (Both Paths) — exemption**: this plan touches only
 `repo-governance/` and (transiently, only inside `plans/in-progress/`) its own plan documents — no
 `apps/`, `libs/`, or `specs/` path is created, modified, or deleted. Per
-[Feature Change Completeness §Two Paths](../../../repo-governance/development/quality/feature-change-completeness.md),
+[Feature Change Completeness §Two Paths](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md),
 this plan is exempt from the `specs:coverage` companion-Gherkin requirement. (The Gherkin scenarios
 in `prd.md` are the plan's own acceptance criteria, not `specs/` feature files — no `specs:coverage`
 target is affected.)

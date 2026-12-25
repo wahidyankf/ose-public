@@ -164,8 +164,8 @@ reason.
 
 ## Related Documentation
 
-- [Acceptance Criteria Convention](../../repo-governance/development/infra/acceptance-criteria.md) — canonical rule text
-- [Behaviour-Driven Development](../../repo-governance/development/behaviour-driven-development.md) — how specs are consumed
+- [Acceptance Criteria Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/acceptance-criteria.md) — canonical rule text
+- [Behaviour-Driven Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) — how specs are consumed
 - [Plan Domain Parity — Design Decisions (2026-06-06)](./plan-domain-parity-decisions.md) — precedent doc this follows
 - Plan Delivery Checklist — full phased execution plan
 - Technical Documentation — deviation matrix source

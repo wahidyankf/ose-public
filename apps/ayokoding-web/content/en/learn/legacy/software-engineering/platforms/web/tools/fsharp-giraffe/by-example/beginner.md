@@ -16,7 +16,7 @@ The `HttpHandler` type is Giraffe's core abstraction. Every route, middleware, a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 1: The HttpHandler Type
     accDescr: Graph with 4 nodes and 3 connections. Nodes: HttpContext (request), HttpHandler function, Next Handler (success), Short-circuit (handled or error). Connections: HttpContext (request) to HttpHandler function (passed to), HttpHandler function to Next Handler (success) (Some ctx), HttpHandler function to Short-circuit (handled or error) (None).
     A["HttpContext<br/>#40;request#41;"] -->|passed to| B["HttpHandler<br/>function"]

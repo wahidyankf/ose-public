@@ -560,7 +560,7 @@ Merging combines two DataFrames on a common key, analogous to SQL JOIN. Understa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 12: Merging DataFrames — pd.merge Join Types
     accDescr: Graph with 5 nodes and 6 connections. Nodes: Left DataFrame employees, Right DataFrame departments, inner join only matching rows, left join all left + matching right, outer join all rows from both. Connections: Left DataFrame employees to inner join only matching rows, Right DataFrame departments to inner join only matching rows, Left DataFrame employees to left join all left + matching right, Right DataFrame departments to left join all left + matching right, Left DataFrame employees to outer join all rows from both, Right DataFrame departments to outer join all rows from both.
     A["Left DataFrame<br/>employees"]

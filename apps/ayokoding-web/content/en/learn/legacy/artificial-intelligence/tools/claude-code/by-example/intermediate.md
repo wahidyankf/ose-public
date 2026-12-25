@@ -260,7 +260,7 @@ jobs:
 Orchestrate multi-stage pipeline where each stage depends on previous success. Claude analysis runs after tests pass.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 36: Multi-Stage Pipeline
     accDescr: Graph with 5 nodes and 6 connections. Nodes: Lint, Test, Claude Analysis, Deploy, Block. Connections: Lint to Test (pass), Test to Claude Analysis (pass), Claude Analysis to Deploy (pass), Lint to Block (fail), Test to Block (fail), Claude Analysis to Block (fail).
     A[Lint] -->|pass| B[Test]
@@ -926,7 +926,7 @@ jq '.risks[]' validation.json
 Convert callback-based async code to async/await. Claude identifies callback patterns and refactors to modern promise-based syntax.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 46: Async/Await Migration from Callbacks
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Callback Pattern, Nested Callbacks, Promise Wrapping, Async/Await. Connections: Callback Pattern to Nested Callbacks (Identify), Nested Callbacks to Promise Wrapping (Refactor), Promise Wrapping to Async/Await (Convert).
     A[Callback Pattern] -->|Identify| B[Nested Callbacks]

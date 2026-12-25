@@ -22,7 +22,7 @@ Demonstrates RESTful API with proper HTTP responses.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 6 nodes and 5 connections. Nodes: HTTP Request GET /api/zakat/100000, @RestController ZakatController, Business Logic, ResponseEntity 200 OK + body, ResponseEntity 404 NOT FOUND, ResponseEntity 500 ERROR. Connections: HTTP Request GET /api/zakat/100000 to @RestController ZakatController (DispatcherServlet), @RestController ZakatController to Business Logic (processes), Business Logic to ResponseEntity 200 OK + body (success), Business Logic to ResponseEntity 404 NOT FOUND (not found), Business Logic to ResponseEntity 500 ERROR (error).
     A["HTTP Request<br/>GET<br/>/api/zakat/100000"] -->|"DispatcherServlet"| B["@RestController<br/>ZakatController"]

@@ -13,7 +13,7 @@ Advanced implementation is consistency across localized versions, redirect behav
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Public-Page Consistency Flow
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Visible page, Canonical and locale, Structured data and links, Measured experience. Connections: Visible page to Canonical and locale, Canonical and locale to Structured data and links, Structured data and links to Measured experience.
   A["Visible page"]:::blue --> B["Canonical and locale"]:::orange --> C["Structured data and<br/>links"]:::teal --> D["Measured experience"]:::purple

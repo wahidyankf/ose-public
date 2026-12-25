@@ -25,7 +25,7 @@ created: 2026-02-09
 OSE Platform standards for maintaining living documentation through executable scenarios.
 
 This page applies the
-[canonical OSE BDD contract](../../../../../repo-governance/development/behaviour-driven-development.md).
+[canonical OSE BDD contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md).
 Every active scenario has mandatory Unit proof and must not use `@pending` or `@wip`.
 
 ## REQUIRED: Scenario Proof Runs on the Correct CI Surface
@@ -55,7 +55,7 @@ jobs:
 ```
 
 Run the repository's
-[Gherkin implementation review](../../../../../repo-governance/workflows/quality/gherkin-implementation-review.md)
+[Gherkin implementation review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/gherkin-implementation-review.md)
 after materially changing a feature, adapter, exemption, or coverage mechanism. It is a semantic
 review workflow, not a package script.
 

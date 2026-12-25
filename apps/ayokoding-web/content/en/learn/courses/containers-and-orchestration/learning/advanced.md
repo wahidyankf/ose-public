@@ -14,7 +14,7 @@ Every artifact is self-contained. Each command declares its required runtime—D
 _ex-56 · exercises co-25_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 56: Readiness probe
   accDescr: Graph with 3 nodes and 2 connections. Nodes: Pod, Ready probe, Service endpoints. Connections: Pod to Ready probe, Ready probe to Service endpoints.
   P[Pod] --> R[Ready probe] --> E[Service endpoints]
@@ -63,7 +63,7 @@ spec:
 _ex-57 · exercises co-25_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 57: Startup probe
   accDescr: Graph with 3 nodes and 2 connections. Nodes: Starting app, Startup probe, Enable liveness. Connections: Starting app to Startup probe, Startup probe to Enable liveness.
   S[Starting app] --> P[Startup probe] --> L[Enable liveness]
@@ -114,7 +114,7 @@ spec:
 _ex-58 · exercises co-25_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 58: Probe defaults
   accDescr: Graph with 3 nodes and 2 connections. Nodes: Probe defaults, Manifest values, Kubelet checks. Connections: Probe defaults to Manifest values, Manifest values to Kubelet checks.
   D[Probe defaults] --> V[Manifest values] --> K[Kubelet checks]
@@ -168,7 +168,7 @@ kubectl get pod/ex58 -o jsonpath='{.spec.containers[0].readinessProbe.periodSeco
 _ex-59 · exercises co-26_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 59: Resource requests
   accDescr: Graph with 3 nodes and 2 connections. Nodes: CPU request, Scheduler, Node placement. Connections: CPU request to Scheduler, Scheduler to Node placement.
   R[CPU request] --> S[Scheduler] --> N[Node placement]
@@ -217,7 +217,7 @@ spec:
 _ex-60 · exercises co-26_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 60: Resource limits
   accDescr: Graph with 3 nodes and 2 connections. Nodes: Memory limit, Cgroup limit, OOM outcome. Connections: Memory limit to Cgroup limit, Cgroup limit to OOM outcome.
   L[Memory limit] --> C[Cgroup limit] --> O[OOM outcome]
@@ -266,7 +266,7 @@ spec:
 _ex-61 · exercises co-26_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 61: QoS classes
   accDescr: Graph with 3 nodes and 2 connections. Nodes: Requests and limits, QoS class, Eviction order. Connections: Requests and limits to QoS class, QoS class to Eviction order.
   Q[Requests and limits] --> C[QoS class] --> E[Eviction order]
@@ -354,7 +354,7 @@ kubectl get pods ex61-guaranteed ex61-burstable ex61-besteffort -o custom-column
 _ex-62 · exercises co-26_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 62: OOMKilled
   accDescr: Graph with 3 nodes and 2 connections. Nodes: 64Mi allocation, 32Mi limit, OOMKilled status. Connections: 64Mi allocation to 32Mi limit, 32Mi limit to OOMKilled status.
   A[64Mi allocation] --> L[32Mi limit] --> O[OOMKilled status]
@@ -415,7 +415,7 @@ kubectl get pod/ex62-oom -o jsonpath='{.spec.containers[0].resources.limits.memo
 _ex-63 · exercises co-27_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 63: HorizontalPodAutoscaler
   accDescr: Graph with 3 nodes and 2 connections. Nodes: CPU metric, HPA target, Replica count. Connections: CPU metric to HPA target, HPA target to Replica count.
   M[CPU metric] --> H[HPA target] --> R[Replica count]
@@ -490,7 +490,7 @@ spec:
 _ex-64 · exercises co-27_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 64: HPA formula
   accDescr: Graph with 3 nodes and 2 connections. Nodes: Current usage, HPA formula, Desired replicas. Connections: Current usage to HPA formula, HPA formula to Desired replicas.
   U[Current usage] --> F[HPA formula] --> D[Desired replicas]
@@ -525,7 +525,7 @@ desiredReplicas = ceil(currentReplicas * currentUtilization / 70) = 6
 _ex-65 · exercises co-28_
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 65: StatefulSet
   accDescr: Graph with 3 nodes and 2 connections. Nodes: StatefulSet, Ordinal Pod, Stable DNS. Connections: StatefulSet to Ordinal Pod, Ordinal Pod to Stable DNS.
   S[StatefulSet] --> O[Ordinal Pod] --> D[Stable DNS]

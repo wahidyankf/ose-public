@@ -137,7 +137,7 @@ flowchart TD
 
 **Delivery mode**: `worktree-to-pr`. The plan uses one worktree for the whole program —
 `worktrees/repository-onboarding-readme-refresh/` — and switches branches per delivery unit, as the
-[Worktree Cap](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
+[Worktree Cap](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
 requires. Phase 0 opens no PR and pushes no branch.
 
 The documentation refresh is one cohesive delivery unit because its entry points, link graph,
@@ -158,9 +158,9 @@ boundaries.
 
 ## Related Documentation
 
-- [README Quality Convention](../../../repo-governance/conventions/writing/readme-quality.md)
-- [Content Quality Principles](../../../repo-governance/conventions/writing/quality.md)
-- [Diátaxis Framework](../../../repo-governance/conventions/structure/diataxis-framework.md)
-- [Plans Organization Convention](../../../repo-governance/conventions/structure/plans.md)
+- [README Quality Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/readme-quality.md)
+- [Content Quality Principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/quality.md)
+- [Diátaxis Framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md)
+- [Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md)
 - [Related Repositories](../../../docs/reference/related-repositories.md)
-- [Secrets and Environment Standards](../../../repo-governance/conventions/security/secrets-and-env-standards.md)
+- [Secrets and Environment Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md)

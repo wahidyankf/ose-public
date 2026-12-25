@@ -1486,7 +1486,7 @@ class GridViewDemo extends StatelessWidget {
 Flutter's Navigator maintains a stack of routes. `Navigator.push` adds a route to the stack (navigates forward); `Navigator.pop` removes the current route (navigates back). `MaterialPageRoute` provides a platform-appropriate transition animation.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 17: Navigator Push and Pop
   accDescr: Graph with 2 nodes and 2 connections. Nodes: Screen A Stack: [A], Screen B Stack: [A, B]. Connections: Screen A Stack: [A] to Screen B Stack: [A, B] (Navigator.push), Screen B Stack: [A, B] to Screen A Stack: [A] (Navigator.pop).
   A["Screen A<br/>Stack: #91;A#93;"] -->|"Navigator.push"| B["Screen B<br/>Stack: #91;A, B#93;"]

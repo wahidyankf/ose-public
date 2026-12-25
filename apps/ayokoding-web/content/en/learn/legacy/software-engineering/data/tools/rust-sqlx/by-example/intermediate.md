@@ -679,7 +679,7 @@ SQLx applies migrations in lexicographic order by filename. When a migration cre
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Migration dependency order: lower version must run before higher version
-graph LR
+graph TD
     accTitle: Example 43: Migration Ordering and Dependencies
     accDescr: Graph with 4 nodes and 3 connections. Nodes: 001_create_users.sql, 002_create_posts.sql, 003_add_post_stats. sql, 004_create_sessions. sql. Connections: 001_create_users.sql to 002_create_posts.sql (Must exist before), 002_create_posts.sql to 003_add_post_stats. sql (Must exist before), 001_create_users.sql to 004_create_sessions. sql (Must exist before).
     A["001_create_users.sql"] -->|"Must exist before"| B["002_create_posts.sql"]

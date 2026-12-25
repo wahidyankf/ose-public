@@ -65,7 +65,7 @@ Each context has the layers it actually uses—not every context has all four. E
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (presentation), Orange #DE8F05 (domain), Teal #029E73 (application), Purple #CC78BC (infrastructure)
-graph LR
+graph TD
     accTitle: Nine Bounded Contexts
     accDescr: journal leads to PGlite WASM browser-resident DB; routine leads to PGlite WASM browser-resident DB; settings leads to PGlite WASM browser-resident DB; workout-session leads to XState appMachine, workoutSessionMachine; app-shell leads to XState appMachine, workoutSessionMachine.
     subgraph "organiclever-web — 9<br/>bounded contexts"

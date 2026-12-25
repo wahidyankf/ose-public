@@ -22,7 +22,7 @@ degradation. Implement the two mechanisms that make its scale claims concrete.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Design artifact
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: Client, Gateway / limiter, Service, Cache, Durable store, Event queue, Analytics. Connections: Client to Gateway / limiter, Gateway / limiter to Service, Service to Cache, Cache to Durable store (miss), Service to Event queue, Event queue to Analytics.
     C["Client"]:::blue --> G["Gateway / limiter"]:::orange --> S["Service"]:::teal

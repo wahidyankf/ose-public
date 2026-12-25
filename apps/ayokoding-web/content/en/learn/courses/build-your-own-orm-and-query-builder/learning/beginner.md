@@ -17,7 +17,7 @@ A query builder's first move is representing a piece of SQL as a small immutable
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 1: Clause as Data, Not a String
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Column Ref(name=id) a data value, node.render() called lazily, id SQL text, only now. Connections: Column Ref(name=id) a data value to node.render() called lazily (render), node.render() called lazily to id SQL text, only now.
     A["Column<br/>Ref#40;name='id'#41;<br/>a data value"]:::blue
@@ -209,7 +209,7 @@ This is the one non-negotiable safety rule of the whole builder: a bound value a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 3: Bind a Value as a Placeholder, Never Interpolate It
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Param(value= hostile_string), render(), ? -- SQL text, [hostile_ string] -- params list. Connections: Param(value= hostile_string) to render(), render() to ? -- SQL text, render() to [hostile_ string] -- params list.
     A["Param(value=<br/>hostile_string)"]:::blue
@@ -416,7 +416,7 @@ _ex-05 &middot; exercises co-03_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 5: A Builder Method Returns a NEW Instance, Never Mutates
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: base wheres=(), .where(age > 18), filtered wheres=(age > 18). Connections: base wheres=() to .where(age > 18) (calls, returns NEW), .where(age > 18) to filtered wheres=(age > 18).
     A["base<br/>wheres=#40;#41;"]:::blue
@@ -919,7 +919,7 @@ _ex-10 &middot; exercises co-04_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 10: .join Adds a JOIN Fragment With an ON Predicate
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: select(...), .from_ (users), .join(orders, on=...), compile() SELECT ... FROM users JOIN orders ON .... Connections: select(...) to .from_ (users), .from_ (users) to .join(orders, on=...), .join(orders, on=...) to compile() SELECT ... FROM users JOIN orders ON ....
     A["select#40;...#41;"]:::blue
@@ -1295,7 +1295,7 @@ _ex-13 &middot; exercises co-05_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 13: Combine Two Predicates With OR, Parenthesized
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Or(left, right), (left OR right) ALWAYS parenthesized. Connections: Or(left, right) to (left OR right) ALWAYS parenthesized.
     A["Or#40;left,<br/>right#41;"]:::blue
@@ -2024,7 +2024,7 @@ The clause-as-data approach extends past SELECT: `insert("users").values(id=1, n
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 19: insert.values Compiles a Parameterized INSERT
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: insert(users), .values(id=1, name=Alice), INSERT INTO users (id, name) VALUES (?, ?) params: [1, Alice]. Connections: insert(users) to .values(id=1, name=Alice), .values(id=1, name=Alice) to INSERT INTO users (id, name) VALUES (?, ?) params: [1, Alice].
     A["insert('users')"]:::blue
@@ -2697,7 +2697,7 @@ _ex-25 &middot; exercises co-23_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 25: The Full PEP 249 Lifecycle -- Connect, Cursor, Execute, Fetch, Close
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: connect(), cursor(), execute(), fetchone() / fetchall(), close(). Connections: connect() to cursor(), cursor() to execute(), execute() to fetchone() / fetchall(), fetchone() / fetchall() to close().
     A["connect#40;#41;"]:::blue

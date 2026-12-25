@@ -74,7 +74,7 @@ total wall-clock time is approximately the sum of both waits.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 2: Sequential Awaits Add Up
     accDescr: Graph with 3 nodes and 2 connections. Nodes: await pause 0.10s, await pause 0.10s, total ~0.20s -- the SUM. Connections: await pause 0.10s to await pause 0.10s, await pause 0.10s to total ~0.20s -- the SUM.
     A["await pause 0.10s"]:::blue --> B["await pause 0.10s"]:::blue
@@ -144,7 +144,7 @@ loop and the total time is approximately the slower one, not the sum.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 3: Concurrent Awaits with gather
     accDescr: Graph with 3 nodes and 2 connections. Nodes: pause 0.10s, total ~0.10s -- the MAX, pause 0.10s. Connections: pause 0.10s to total ~0.10s -- the MAX (overlap on one loop), pause 0.10s to total ~0.10s -- the MAX (overlap on one loop).
     A["pause 0.10s"]:::blue -.->|overlap on one loop| C["total ~0.10s -- the<br/>MAX"]:::teal
@@ -688,7 +688,7 @@ on.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 12: A First FastAPI Route
     accDescr: Graph with 4 nodes and 3 connections. Nodes: curl GET /, FastAPI routes to read_root, return dict, auto JSON + 200. Connections: curl GET / to FastAPI routes to read_root, FastAPI routes to read_root to return dict, return dict to auto JSON + 200.
     A["curl GET /"]:::blue --> B["FastAPI routes to<br/>read_root"]:::orange
@@ -836,7 +836,7 @@ model. By the time the handler body runs, the body is already a typed, validated
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 15: A Pydantic Model as a Request Body
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST JSON body, matches Item model?, handler runs with a validated Item, 422 before handler. Connections: POST JSON body to matches Item model?, matches Item model? to handler runs with a validated Item (yes), matches Item model? to 422 before handler (no).
     A["POST JSON body"]:::blue --> B{"matches Item model?"}:::orange
@@ -956,7 +956,7 @@ model carries (`secret_note`) never reaches the response body if the output mode
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 17: Shaping the Output with a response model
     accDescr: Graph with 4 nodes and 3 connections. Nodes: ItemIn body: name + secret_note, handler validated by ItemIn, response_ model=ItemOut filters the output, JSON out: name ONLY. Connections: ItemIn body: name + secret_note to handler validated by ItemIn, handler validated by ItemIn to response_ model=ItemOut filters the output, response_ model=ItemOut filters the output to JSON out: name ONLY.
     A["ItemIn body:<br/>name + secret_note"]:::blue --> B["handler validated by<br/>ItemIn"]:::orange

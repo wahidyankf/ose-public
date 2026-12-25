@@ -379,7 +379,7 @@ genuine trade, never a free win.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 34: The Throughput/Latency Frontier
     accDescr: Graph with 4 nodes and 3 connections. Nodes: batch=1 62.5 tok/s, 16ms ITL, batch=8 347.8 tok/s, 23ms ITL, batch=32 680.9 tok/s, 47ms ITL, batch=64 810.1 tok/s, 79ms ITL. Connections: batch=1 62.5 tok/s, 16ms ITL to batch=8 347.8 tok/s, 23ms ITL, batch=8 347.8 tok/s, 23ms ITL to batch=32 680.9 tok/s, 47ms ITL, batch=32 680.9 tok/s, 47ms ITL to batch=64 810.1 tok/s, 79ms ITL.
     A["batch=1<br/>62.5 tok/s, 16ms ITL"]:::blue --> B["batch=8<br/>347.8 tok/s, 23ms<br/>ITL"]:::orange
@@ -519,7 +519,7 @@ This example measures the difference directly on one mixed workload.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 36: Scheduling Policy Affects Tails
     accDescr: Graph with 4 nodes and 2 connections. Nodes: FCFS: big(100) first, small3 waits 102, SRPT: small jobs first, small3 waits 2. Connections: FCFS: big(100) first to small3 waits 102, SRPT: small jobs first to small3 waits 2.
     A["FCFS: big(100) first"]:::orange --> B["small3 waits 102"]:::orange
@@ -723,7 +723,7 @@ example compares the naive and chunked worst-case stalls directly.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 39: Chunked Prefill
     accDescr: Graph with 4 nodes and 2 connections. Nodes: Naive: one 1000ms prefill block, Every in-flight decode stalls 1000ms, Chunked: ten 100ms chunks, Worst stall: 100ms decode runs BETWEEN chunks. Connections: Naive: one 1000ms prefill block to Every in-flight decode stalls 1000ms, Chunked: ten 100ms chunks to Worst stall: 100ms decode runs BETWEEN chunks.
     A["Naive: one 1000ms<br/>prefill block"]:::orange --> B["Every in-flight<br/>decode<br/>stalls 1000ms"]:::orange
@@ -1214,7 +1214,7 @@ protected progress before it becomes preemptible again.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 46: Preemption Thrashing
     accDescr: Graph with 5 nodes and 3 connections. Nodes: Round 1: 10 tokens preempted, Round 2: 10 tokens preempted AGAIN, ... 5 rounds, 50 tokens total wasted, Min-progress guard: protected at 20 tokens, 0 tokens wasted after protection. Connections: Round 1: 10 tokens preempted to Round 2: 10 tokens preempted AGAIN, Round 2: 10 tokens preempted AGAIN to ... 5 rounds, 50 tokens total wasted, Min-progress guard: protected at 20 tokens to 0 tokens wasted after protection.
     A["Round 1: 10 tokens<br/>preempted"]:::orange --> B["Round 2: 10 tokens<br/>preempted AGAIN"]:::orange
@@ -1349,7 +1349,7 @@ start finishing.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 48: Batch Occupancy Over Time -- Static vs Continuous
     accDescr: Graph with 4 nodes and 2 connections. Nodes: Static occupancy always 3.0, reports full even while idling, Continuous occupancy avg 1.5, reflects REAL, declining demand. Connections: Static occupancy always 3.0 to reports full even while idling, Continuous occupancy avg 1.5 to reflects REAL, declining demand.
     A["Static occupancy<br/>always 3.0"]:::orange --> B["reports 'full'<br/>even while idling"]:::orange

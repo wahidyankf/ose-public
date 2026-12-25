@@ -28,7 +28,7 @@ commit.
   constant, so they moved in lockstep and never visibly diverged even though they measured
   conceptually different things.
 - **Observation**: this is a specific instance of general root-cause debugging (already covered by
-  the [Root Cause Orientation principle](../../../repo-governance/principles/general/root-cause-orientation.md)
+  the [Root Cause Orientation principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/general/root-cause-orientation.md)
   and the "trace to root cause" step in `ci-blocker-resolution.md`) applied to this one component's
   SVG layout math, not a new class of defect a static checker could reliably detect (a legitimate
   shared constant is common and correct in most layout code; only this specific coupling was a bug).

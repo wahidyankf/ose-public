@@ -16,7 +16,7 @@ change.
 ## Worktree
 
 Worktree path: `worktrees/scaffold-plan-archival-cleanup/` — to be provisioned at execution start
-per [Worktree Specification](../../../.claude/skills/plan-creating-project-plans/reference/worktree-specification.md).
+per [Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/skills/plan-creating-project-plans/reference/worktree-specification.md).
 Provisioned at execution start; this plan now executes from `plans/in-progress/`.
 
 Provision from the repository root when work starts:
@@ -166,7 +166,7 @@ README-only stubs and two in-progress plans. Worktree provisioned `2026-09-04T07
 **Proof**: AC-1, AC-2, AC-3, AC-4; every `RP-` step ticked.
 
 This changes a rules surface, so it is a
-[rules-propagation](../../../repo-governance/workflows/rules/rules-propagation.md) run at
+[rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md) run at
 `mode: strict`, not an ordinary Skill edit.
 
 - [x] [AI] **RP-0 Intake** — normalize into falsifiable statements in
@@ -201,7 +201,7 @@ This changes a rules surface, so it is a
       classify every `Delivery Branch Inventory` entry as delivered, unused, or retained/escalated;
       (2) remove each worktree the plan provisioned, non-force, from the repository root; (3)
       complete the canonical
-      [branch cleanup](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
+      [branch cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
       for every plan-created branch, then run `git worktree prune`. Link out for the procedure; do
       not restate its proof gates, per
       [tech-docs.md §D-2](./tech-docs.md#d-2-the-template-links-out-it-does-not-restate-the-procedure)
@@ -301,7 +301,7 @@ non-firing conditions.
   > failure set and no path of this run's appears in it.
 
 - [x] [AI] **RP-8.3 Composed quality gate** — run
-      [rules-quality-gate](../../../repo-governance/workflows/rules/rules-quality-gate.md) at
+      [rules-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-quality-gate.md) at
       `mode: strict`. Fix findings attributable to this run; report those that predate it. Route
       failures per the workflow's table — budget to RP-5, contradiction to RP-3, duplication to
       RP-6, invalid gate declaration to RP-7
@@ -513,7 +513,7 @@ having happened. `mode: strict`.
       worktree being removed:
       `rtk git -C <repo-root> worktree remove worktrees/scaffold-plan-archival-cleanup`
 - [x] [AI] Complete the canonical
-      [branch cleanup](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
+      [branch cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
       for every plan-created branch in both repositories. These PRs squash-merge, so expect
       `git branch -d` to decline — a squash merge leaves the branch's own commits off `main`. Only
       then apply the proof-gated terminal path (`MERGED`, `headRefOid` equal to the local tip, merge
@@ -550,11 +550,11 @@ having happened. `mode: strict`.
 >
 > **Inventory classification**: both entries are `delivered`. The private sibling's worktree was removed
 > and both its refs deleted on `2026-09-04`, under all six
-> [pre-removal checks](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md);
+> [pre-removal checks](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md);
 > `git worktree list` and `git branch -a` there now show no residual reference. `ose-public`'s
 > worktree is the one this archival delivery is authored in, so its removal and branch deletion are
 > the terminal step immediately after this PR merges — the ordering
-> [plan-archival.md](../../../.claude/skills/plan-creating-project-plans/reference/plan-archival.md)
+> [plan-archival.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/skills/plan-creating-project-plans/reference/plan-archival.md)
 > requires, since the terminal audit runs against the delivered head before the worktree is cleaned.
 > No environment branch was touched: `ose-public` carries seven `prod-*` and one `stag-*` branch,
 > the private sibling none.

@@ -17,7 +17,7 @@ that makes knowledge capture a first-class, enforced part of the plan lifecycle.
 This is a **pure docs/governance change**: it touches no `apps/` or `libs/` source and ships no UI.
 
 - It is therefore **EXEMPT from the specs/Gherkin two-path rule** (per
-  [Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
+  [Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
   — pure-docs/governance changes need no companion `specs/` Gherkin). Enforcement of the new
   convention is via **agent checkers (prose instructions)**, not `rhino-cli` code, so no `.feature`
   files are required.

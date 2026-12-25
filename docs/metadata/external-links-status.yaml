@@ -7,8 +7,7 @@ links:
     statusCode: 200
     finalUrl: https://adr.github.io/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://arxiv.org/search/?query=financial+pattern+recognition
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -20,8 +19,7 @@ links:
     statusCode: 200
     finalUrl: https://aws.amazon.com/blogs/architecture/master-architecture-decision-records-adrs-best-practices-for-effective-decision-making/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://aws.amazon.com/textract/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -70,22 +68,19 @@ links:
     statusCode: 200
     finalUrl: https://colorbrewer2.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/color-accessibility.md
+    usedIn: []
   - url: https://commitlint.js.org/
     lastChecked: 2025-11-30 07:00:00+07:00
     statusCode: 200
     finalUrl: https://commitlint.js.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/commit-messages.md
+    usedIn: []
   - url: https://contributing.md/how-to-build-contributing-md/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://contributing.md/how-to-build-contributing-md/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://dataintensive.net/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -97,8 +92,7 @@ links:
     statusCode: 200
     finalUrl: https://detexify.kirelabs.org/classify.html
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/mathematical-notation.md
+    usedIn: []
     note: Canvas drawing interface may require modern browser (Chrome/Firefox)
   - url: https://developers.google.com/style
     lastChecked: 2025-12-05 10:30:00+07:00
@@ -113,10 +107,6 @@ links:
     redirectChain: null
     usedIn:
       - docs/README.md
-      - repo-governance/conventions/formatting/diagrams.md
-      - repo-governance/conventions/structure/diataxis-framework.md
-      - repo-governance/conventions/formatting/emoji.md
-      - repo-governance/conventions/formatting/linking.md
       - docs/how-to/organize-work.md
   - url: https://diataxis.fr/tutorials/
     lastChecked: 2025-12-05 10:30:00+07:00
@@ -129,15 +119,13 @@ links:
     statusCode: 200
     finalUrl: https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/best-practices.html
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://docs.github.com/en/code-security/security-advisories
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://docs.github.com/en/code-security/security-advisories
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://docs.oracle.com/en/java/javase/21/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -155,8 +143,7 @@ links:
     statusCode: 403
     finalUrl: https://en.wikibooks.org/wiki/LaTeX/Mathematics
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/mathematical-notation.md
+    usedIn: []
     note: Site returns 403 Forbidden. May require specific headers or authentication.
   - url: https://gdpr.eu/
     lastChecked: 2025-12-05 10:30:00+07:00
@@ -169,36 +156,31 @@ links:
     statusCode: 200
     finalUrl: https://gist.github.com/PurpleBooth/b24679402957c63ec426
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://github.blog/2022-05-19-math-support-in-markdown/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://github.blog/2022-05-19-math-support-in-markdown/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/mathematical-notation.md
+    usedIn: []
   - url: https://github.com/RichardLitt/standard-readme
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://github.com/RichardLitt/standard-readme
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://github.com/angular/angular/blob/main/CONTRIBUTING.md#type
     lastChecked: 2025-11-30 07:00:00+07:00
     statusCode: 200
     finalUrl: https://github.com/angular/angular/blob/main/CONTRIBUTING.md#type
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/commit-messages.md
+    usedIn: []
   - url: https://github.com/conventional-changelog/commitlint
     lastChecked: 2025-11-30 07:00:00+07:00
     statusCode: 200
     finalUrl: https://github.com/conventional-changelog/commitlint
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/commit-messages.md
+    usedIn: []
   - url: https://github.com/donnemartin/system-design-primer
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -216,15 +198,13 @@ links:
     statusCode: 200
     finalUrl: https://github.com/jehna/readme-best-practices
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://github.com/stumpsyn/policies/blob/master/citizen_code_of_conduct.md
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://github.com/stumpsyn/policies/blob/master/citizen_code_of_conduct.md
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://github.com/tesseract-ocr/tesseract
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -236,8 +216,7 @@ links:
     statusCode: 200
     finalUrl: https://github.com/wahidyankf/ose-public
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/linking.md
+    usedIn: []
   - url: https://go.dev/blog
     lastChecked: 2025-12-03 12:00:00+07:00
     statusCode: 200
@@ -279,29 +258,25 @@ links:
     statusCode: 200
     finalUrl: https://jfly.uni-koeln.de/color/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/color-accessibility.md
+    usedIn: []
   - url: https://keepachangelog.com/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://keepachangelog.com/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://keepachangelog.com/en/1.0.0/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://keepachangelog.com/en/1.0.0/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://learn.microsoft.com/en-us/style-guide/welcome/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -313,29 +288,25 @@ links:
     statusCode: 200
     finalUrl: https://mermaid.js.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/diagrams.md
+    usedIn: []
   - url: https://mermaid.live/
     lastChecked: 2025-11-30 07:00:00+07:00
     statusCode: 200
     finalUrl: https://mermaid.live/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/diagrams.md
+    usedIn: []
   - url: https://nx.dev/blog/managing-ts-packages-in-monorepos
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://nx.dev/blog/managing-ts-packages-in-monorepos
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://nx.dev/blog/new-nx-experience-for-typescript-monorepos
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://nx.dev/blog/new-nx-experience-for-typescript-monorepos
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://openjdk.org/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -395,15 +366,13 @@ links:
     statusCode: 200
     finalUrl: https://semver.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/commit-messages.md
+    usedIn: []
   - url: https://semver.org/spec/v2.0.0.html
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://semver.org/spec/v2.0.0.html
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://spec.commonmark.org/0.30/#list-items
     lastChecked: 2025-11-30 07:00:00+07:00
     statusCode: 200
@@ -421,23 +390,19 @@ links:
     statusCode: 200
     finalUrl: https://trunkbaseddevelopment.com/
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/trunk-based-development.md
+    usedIn: []
   - url: https://trunkbaseddevelopment.com/branch-for-release/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://trunkbaseddevelopment.com/branch-for-release/
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/trunk-based-development.md
+    usedIn: []
   - url: https://webaim.org/resources/contrastchecker/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://webaim.org/resources/contrastchecker/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/color-accessibility.md
-      - repo-governance/conventions/formatting/diagrams.md
+    usedIn: []
 
   - url: https://www.amazon.com/System-Design-Interview-insiders-Second/dp/B08CMF2CQF
     lastChecked: 2025-12-05 10:30:00+07:00
@@ -450,44 +415,37 @@ links:
     statusCode: 200
     finalUrl: https://www.asciiart.eu/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/diagrams.md
+    usedIn: []
   - url: https://www.color-blindness.com/coblis-color-blindness-simulator/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://www.color-blindness.com/coblis-color-blindness-simulator/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/color-accessibility.md
-      - repo-governance/conventions/formatting/diagrams.md
+    usedIn: []
   - url: https://www.contribution-guide.org/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://www.contribution-guide.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://www.contributor-covenant.org/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://www.contributor-covenant.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://www.conventionalcommits.org/
     lastChecked: 2025-11-30 07:00:00+07:00
     statusCode: 200
     finalUrl: https://www.conventionalcommits.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/development/workflow/commit-messages.md
+    usedIn: []
   - url: https://www.finos.org/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://www.finos.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://www.instructionaldesign.org/theories/cognitive-load/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -499,22 +457,19 @@ links:
     statusCode: 200
     finalUrl: https://www.linuxfoundation.org/research/the-2023-state-of-open-source-in-financial-services
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://www.makeareadme.com/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://www.makeareadme.com/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://www.mathjax.org/
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
     finalUrl: https://www.mathjax.org/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/mathematical-notation.md
+    usedIn: []
   - url: https://www.moderntreasury.com/learn
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -538,8 +493,7 @@ links:
     statusCode: 200
     finalUrl: https://www.readmecodegen.com/blog/beginner-friendly-readme-guide-open-source-projects
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/writing/oss-documentation.md
+    usedIn: []
   - url: https://www.retrievalpractice.org/make-it-stick
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 200
@@ -557,8 +511,7 @@ links:
     statusCode: 200
     finalUrl: https://www.w3.org/WAI/WCAG22/quickref/
     redirectChain: null
-    usedIn:
-      - repo-governance/conventions/formatting/color-accessibility.md
+    usedIn: []
   - url: https://www.wiley.com/en-us/How+Learning+Works%3A+Seven+Research+Based+Principles+for+Smart+Teaching-p-9780470484104
     lastChecked: 2025-12-05 10:30:00+07:00
     statusCode: 403

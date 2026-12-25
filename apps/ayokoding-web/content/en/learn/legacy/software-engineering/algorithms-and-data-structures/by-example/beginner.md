@@ -4859,7 +4859,7 @@ public class Example18 {
 Bubble sort repeatedly compares adjacent elements and swaps them if they are out of order. Large elements "bubble up" to the end. Time complexity is O(n²) average and worst case, O(n) best case (already sorted with early termination).
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 19: Bubble Sort
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Pass 1 [64,25,12,22,11], Pass 2 [25,12,22,11,64], Pass 3 [12,11,22,25,64], Sorted [11,12,22,25,64]. Connections: Pass 1 [64,25,12,22,11] to Pass 2 [25,12,22,11,64], Pass 2 [25,12,22,11,64] to Pass 3 [12,11,22,25,64], Pass 3 [12,11,22,25,64] to Sorted [11,12,22,25,64].
     P1["Pass 1<br/>[64,25,12,22,11]"] --> P2["Pass 2<br/>[25,12,22,11,64]"]

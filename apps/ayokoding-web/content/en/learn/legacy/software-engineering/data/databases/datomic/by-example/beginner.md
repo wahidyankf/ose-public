@@ -99,7 +99,7 @@ Datomic schema consists of attributes that describe what kinds of facts can be s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 2: Defining Schema with Attributes
     accDescr: Graph with 6 nodes and 5 connections. Nodes: :db/ident :person/name, Attribute Definition Map, :db/valueType :db.type/string, :db/cardinality :db.cardinality/one, :db/doc A person name, conn.transact() Schema is data!. Connections: :db/ident :person/name to Attribute Definition Map, :db/valueType :db.type/string to Attribute Definition Map, :db/cardinality :db.cardinality/one to Attribute Definition Map, :db/doc A person name to Attribute Definition Map, Attribute Definition Map to conn.transact() Schema is data!.
     A[":db/ident<br/>:person/name"] --> B["Attribute<br/>Definition Map"]
@@ -382,7 +382,7 @@ Datalog queries pattern-match against facts in the database. The `:find` clause 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 4: Querying with Datalog
     accDescr: Graph with 6 nodes and 6 connections. Nodes: [:find ?name :where [?e :person/name ?name]], Query Engine Pattern Match, ?e binds to entity IDs, ?name binds to name values, Unification joins patterns, [Alice Johnson]. Connections: [:find ?name :where [?e :person/name ?name]] to Query Engine Pattern Match, Query Engine Pattern Match to ?e binds to entity IDs, Query Engine Pattern Match to ?name binds to name values, ?e binds to entity IDs to Unification joins patterns, ?name binds to name values to Unification joins patterns, Unification joins patterns to [Alice Johnson].
     A["[:find ?name<br/>:where [?e<br/>:person/name ?name]]"] --> B["Query Engine<br/>Pattern Match"]
@@ -564,7 +564,7 @@ The entity API provides map-like access to entities. Navigate attributes and ref
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 5: Using the Entity API
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Query [:find ?e :where...], Entity ID 17592186045418, db.entity(id) Entity Object, alice.get(:person/ name) Lazy fetch, alice.touch() Eager load all. Connections: Query [:find ?e :where...] to Entity ID 17592186045418, Entity ID 17592186045418 to db.entity(id) Entity Object, db.entity(id) Entity Object to alice.get(:person/ name) Lazy fetch, db.entity(id) Entity Object to alice.touch() Eager load all.
     A["Query<br/>[:find ?e :where...]"] --> B["Entity ID<br/>17592186045418"]
@@ -1121,7 +1121,7 @@ Lookup refs provide convenient entity identification using unique attributes wit
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 9: Lookup Refs for Entity Identification
     accDescr: Graph with 4 nodes and 3 connections. Nodes: [:person/email alice@example.com], Entity ID 12345, db.entity(12345), Entity attrs :person/name, :person/age.... Connections: [:person/email alice@example.com] to Entity ID 12345 (Datomic resolves), Entity ID 12345 to db.entity(12345), db.entity(12345) to Entity attrs :person/name, :person/age....
     A["[:person/email<br/>alice@example.com]"] -->|"Datomic resolves"| B["Entity ID 12345"]
@@ -1247,7 +1247,7 @@ The pull API fetches nested entity data in one operation using a declarative pat
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 10: Pull API for Declarative Data Fetching
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Pull Pattern [:name :email :address [...]], Entity resolution, Flat attrs :name :email, Nested join :address entity, Result map. Connections: Pull Pattern [:name :email :address [...]] to Entity resolution (d/pull db), Entity resolution to Flat attrs :name :email, Entity resolution to Nested join :address entity, Flat attrs :name :email to Result map, Nested join :address entity to Result map.
     A["Pull Pattern<br/>[:name :email<br/>{:address [...]}]"] -->|"d/pull db"| B["Entity resolution"]
@@ -1345,7 +1345,7 @@ Reference attributes (`:db.type/ref`) create relationships between entities. The
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 11: Adding Reference Attributes
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Person Entity Bob Smith :person/address → ref, Address Entity 123 Main St Portland, 97201, Bob Smith, bob@example.com, Portland. Connections: Person Entity Bob Smith :person/address → ref to Address Entity 123 Main St Portland, 97201, Person Entity Bob Smith :person/address → ref to Bob Smith (:person/name), Person Entity Bob Smith :person/address → ref to bob@example.com (:person/email), Address Entity 123 Main St Portland, 97201 to Portland (:address/city).
     A["Person Entity<br/>Bob Smith<br/>:person/address →<br/>ref"] --> B["Address Entity<br/>123 Main St<br/>Portland, 97201"]
@@ -2235,7 +2235,7 @@ Query historical database states with `as-of`. Database values are immutable sna
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 21: Database Value as of Time
     accDescr: Graph with 8 nodes and 5 connections. Nodes: Transaction T1 Alice age=30, Transaction T2 Alice age=32, Transaction T3 Bob created, Current DB (latest), d/as-of db T1, DB Snapshot at T1: age=30, d/as-of db T2, DB Snapshot at T2: age=32. Connections: Transaction T1 Alice age=30 to Transaction T2 Alice age=32, Transaction T2 Alice age=32 to Transaction T3 Bob created, Transaction T3 Bob created to Current DB (latest), d/as-of db T1 to DB Snapshot at T1: age=30, d/as-of db T2 to DB Snapshot at T2: age=32.
     A["Transaction T1<br/>Alice age=30"] --> B["Transaction T2<br/>Alice age=32"]

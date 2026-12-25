@@ -26,7 +26,7 @@ A web app manifest is a JSON file that tells the browser your app's name, icons,
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 1: Creating a Web App Manifest — Required Fields for Installability
   accDescr: Graph with 6 nodes and 5 connections. Nodes: Browser visits URL, manifest.json linked in head?, Regular website No install prompt, Required fields present?, Partial PWA No install prompt, Installable PWA Install prompt shown. Connections: Browser visits URL to manifest.json linked in head?, manifest.json linked in head? to Regular website No install prompt (No), manifest.json linked in head? to Required fields present? (Yes), Required fields present? to Partial PWA No install prompt (Missing fields), Required fields present? to Installable PWA Install prompt shown (name, short_name start_url, display 192px icon).
   A["Browser visits URL"] --> B{"manifest.json<br/>linked in head?"}
@@ -740,7 +740,7 @@ Stale While Revalidate (SWR) serves the cached version immediately for speed, th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 13: Stale While Revalidate — Serve Cache Immediately, Update in Background
   accDescr: Graph with 7 nodes and 6 connections. Nodes: Fetch request arrives, Cache exists?, Return stale cache immediately to user, Wait for network, Fetch from network in background, Update cache with fresh response, Return network response on first visit. Connections: Fetch request arrives to Cache exists?, Cache exists? to Return stale cache immediately to user (Yes), Cache exists? to Wait for network (No), Fetch request arrives to Fetch from network in background, Fetch from network in background to Update cache with fresh response, Wait for network to Return network response on first visit.
   A["Fetch request<br/>arrives"] --> B{"Cache exists?"}

@@ -1692,7 +1692,7 @@ A trie stores strings character by character down a tree of nodes, so a lookup o
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 16: A Prefix Trie -- Insert and Lookup
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: root, c, a, t (end: cat), r (end: car). Connections: root to c, c to a, a to t (end: cat), a to r (end: car).
     R["root"]:::blue --> C1["c"]:::orange
@@ -2042,7 +2042,7 @@ BFS explores a graph level by level using a queue, so every node at distance k i
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 19: BFS -- Shortest Hop-Count
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: start dist 0, dist 1, dist 1, dist 2. Connections: start dist 0 to dist 1, start dist 0 to dist 1, dist 1 to dist 2, dist 1 to dist 2.
     A["start<br/>dist 0"]:::blue --> B["dist 1"]:::orange

@@ -29,7 +29,7 @@ Behaviour-Driven Development (BDD) uses natural language to describe system beha
 syntax allows stakeholders to understand and validate requirements. Every testable TypeScript
 owner stores that behaviour in its recursively discovered `specs/apps/**/behaviours/` or
 `specs/libs/**/behaviours/` corpus and follows the
-[canonical OSE BDD contract](../../../../../repo-governance/development/behaviour-driven-development.md).
+[canonical OSE BDD contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md).
 
 ### BDD Principles
 
@@ -447,7 +447,7 @@ test("donation form on mobile", async ({ page }) => {
 
 - **[TypeScript TDD](test-driven-development.md)** - TDD patterns
 - **[TypeScript Best Practices](best-practices.md)** - Coding standards
-- **[Canonical OSE BDD Contract](../../../../../repo-governance/development/behaviour-driven-development.md)** - Required corpus, adapters, boundaries, coverage, and review
+- **[Canonical OSE BDD Contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md)** - Required corpus, adapters, boundaries, coverage, and review
 
 ---
 

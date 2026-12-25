@@ -17,7 +17,7 @@ Flux CD v2 continuously reconciles a Git repository's state with the cluster. `f
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 58: GitOps with Flux CD v2 — Bootstrap on K3s
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Git Repository github.com/org/fleet, Flux Source Controller watches repo, Flux Kustomize Controller applies manifests, Flux Helm Controller manages releases, K3s Cluster desired state. Connections: Git Repository github.com/org/fleet to Flux Source Controller watches repo (poll every 1m), Flux Source Controller watches repo to Flux Kustomize Controller applies manifests (Kustomization CRs), Flux Source Controller watches repo to Flux Helm Controller manages releases (HelmRelease CRs), Flux Kustomize Controller applies manifests to K3s Cluster desired state (kubectl apply), Flux Helm Controller manages releases to K3s Cluster desired state (helm upgrade).
     GIT["Git Repository<br/>github.com/org/fleet"]
@@ -667,7 +667,7 @@ OPA (Open Policy Agent) Gatekeeper enforces custom admission policies using the 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 65: OPA Gatekeeper for Policy Enforcement
     accDescr: Graph with 5 nodes and 5 connections. Nodes: kubectl apply Pod, Kubernetes API Server, Gatekeeper ValidatingWebhook, ConstraintTemplate (Rego logic), Constraint (scope + params). Connections: kubectl apply Pod to Kubernetes API Server (admission request), Kubernetes API Server to Gatekeeper ValidatingWebhook (webhook call), Gatekeeper ValidatingWebhook to ConstraintTemplate (Rego logic) (evaluates against), ConstraintTemplate (Rego logic) to Constraint (scope + params) (scoped by), Gatekeeper ValidatingWebhook to Kubernetes API Server (allow / deny).
     REQ["kubectl apply Pod"]
@@ -886,7 +886,7 @@ Velero backs up Kubernetes resources (YAML) and persistent volume data to object
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 67: Velero for Cluster Backup and Restore
     accDescr: Graph with 4 nodes and 3 connections. Nodes: K3s Cluster Deployments + PVCs, Velero Controller + node-agent DaemonSet, S3 Bucket backup storage, Target Cluster (restore destination). Connections: K3s Cluster Deployments + PVCs to Velero Controller + node-agent DaemonSet (velero backup create), Velero Controller + node-agent DaemonSet to S3 Bucket backup storage (serializes YAML + PV snapshots), S3 Bucket backup storage to Target Cluster (restore destination) (velero restore create).
     K3S["K3s Cluster<br/>Deployments + PVCs"]
@@ -1023,7 +1023,7 @@ The kube-prometheus-stack Helm chart deploys Prometheus, Alertmanager, Grafana, 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 69: Prometheus and Grafana Stack via Helm
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Pods / Nodes (metrics endpoints), Prometheus scrapes via ServiceMonitor, Alertmanager routes alerts, Grafana dashboards, Slack / PagerDuty (notifications). Connections: Pods / Nodes (metrics endpoints) to Prometheus scrapes via ServiceMonitor (/metrics), Prometheus scrapes via ServiceMonitor to Alertmanager routes alerts (firing rules), Prometheus scrapes via ServiceMonitor to Grafana dashboards (data source), Alertmanager routes alerts to Slack / PagerDuty (notifications) (webhook).
     PODS["Pods / Nodes<br/>(metrics endpoints)"]
@@ -1360,7 +1360,7 @@ Grafana Tempo stores distributed traces and integrates with Grafana for trace vi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 72: Distributed Tracing with Tempo and Grafana
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Instrumented App (OTEL SDK), OpenTelemetry Collector (DaemonSet), Grafana Tempo trace storage, Grafana trace viewer. Connections: Instrumented App (OTEL SDK) to OpenTelemetry Collector (DaemonSet) (OTLP spans), OpenTelemetry Collector (DaemonSet) to Grafana Tempo trace storage (batch export), Grafana Tempo trace storage to Grafana trace viewer (data source).
     APP["Instrumented App<br/>(OTEL SDK)"]
@@ -1559,7 +1559,7 @@ KEDA (Kubernetes Event-Driven Autoscaler) scales Deployments based on external e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 74: KEDA — Event-Driven Autoscaling
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Event Source (SQS /Kafka /Redis), KEDA Operator reads queue depth, ScaledObject triggers + min/max replicas, Deployment scales 0 → N pods. Connections: Event Source (SQS /Kafka /Redis) to KEDA Operator reads queue depth (metric: queue depth), KEDA Operator reads queue depth to ScaledObject triggers + min/max replicas (evaluates), ScaledObject triggers + min/max replicas to Deployment scales 0 → N pods (adjusts replicas).
     SRC["Event Source<br/>(SQS /Kafka /Redis)"]
@@ -1826,7 +1826,7 @@ The system-upgrade-controller (SUC) manages in-place K3s upgrades using `Plan` c
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 77: K3s Upgrade via system-upgrade-controller
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Plan CRD version: v1.36.1+k3s1 concurrency: 1, system-upgrade- controller, Node 1 drain → upgrade → uncordon, Node 2 drain → upgrade → uncordon. Connections: Plan CRD version: v1.36.1+k3s1 concurrency: 1 to system-upgrade- controller (triggers), system-upgrade- controller to Node 1 drain → upgrade → uncordon (Job on node 1 first), Node 1 drain → upgrade → uncordon to Node 2 drain → upgrade → uncordon (complete → next).
     PLAN["Plan CRD<br/>version:<br/>v1.36.1+k3s1<br/>concurrency: 1"]
@@ -1920,7 +1920,7 @@ K3s automatically takes etcd snapshots every 12 hours by default, storing them l
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 78: K3s Backup and Restore — etcd Snapshot
     accDescr: Graph with 4 nodes and 3 connections. Nodes: K3s etcd (embedded), etcd snapshot /var/lib/rancher/ k3s/server/db/ snapshots/, S3 / NFS (off-node copy), k3s server --cluster-reset --cluster-reset- restore-path. Connections: K3s etcd (embedded) to etcd snapshot /var/lib/rancher/ k3s/server/db/ snapshots/ (every 12h auto or manual save), etcd snapshot /var/lib/rancher/ k3s/server/db/ snapshots/ to S3 / NFS (off-node copy) (copy off-node), S3 / NFS (off-node copy) to k3s server --cluster-reset --cluster-reset- restore-path (disaster recovery).
     ETCD["K3s etcd<br/>(embedded)"]
@@ -2208,7 +2208,7 @@ CRDs extend the Kubernetes API with custom resource types. An operator implement
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 81: Custom Resource Definitions — Write a Simple Operator
     accDescr: Graph with 4 nodes and 3 connections. Nodes: kubectl apply WebApp, K3s API Server (stores WebApp CR), Operator controller (watches WebApp CRD), Deployment + Service created. Connections: kubectl apply WebApp to K3s API Server (stores WebApp CR) (CR written), K3s API Server (stores WebApp CR) to Operator controller (watches WebApp CRD) (watch event), Operator controller (watches WebApp CRD) to Deployment + Service created (reconcile → creates).
     USER["kubectl apply WebApp"]

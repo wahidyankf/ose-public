@@ -513,7 +513,7 @@ Automatically detect and redact API keys, tokens, passwords, and other secrets f
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 62: Secret Redaction
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Command executes (e.g. env, cat .env), Raw output (contains secrets), Redaction engine (regex + entropy scan), Redacted output GITHUB_ TOKEN=[REDACTED], Agent context (never sees plaintext). Connections: Command executes (e.g. env, cat .env) to Raw output (contains secrets), Raw output (contains secrets) to Redaction engine (regex + entropy scan), Redaction engine (regex + entropy scan) to Redacted output GITHUB_ TOKEN=[REDACTED], Redacted output GITHUB_ TOKEN=[REDACTED] to Agent context (never sees plaintext).
     A["Command executes<br/>(e.g. env, cat .env)"]
@@ -595,7 +595,7 @@ Pre-scan agent commands with Tirith, a policy-as-code engine that evaluates comm
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 63: Tirith Security Scanning
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Agent proposes command, Tirith policy engine (rule evaluation), Rule match?, BLOCKED (with reason), ALLOWED (command executes). Connections: Agent proposes command to Tirith policy engine (rule evaluation), Tirith policy engine (rule evaluation) to Rule match?, Rule match? to BLOCKED (with reason) (yes — dangerous), Rule match? to ALLOWED (command executes) (no match).
     A["Agent proposes<br/>command"]
@@ -1248,7 +1248,7 @@ Connect Hermes Agent to external tools via the Model Context Protocol (MCP). MCP
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 68: MCP Server Configuration
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Hermes Agent (MCP Client), MCP Server A (stdio), MCP Server B (HTTP/SSE), Tools from A, Tools from B. Connections: Hermes Agent (MCP Client) to MCP Server A (stdio) (stdio pipe), Hermes Agent (MCP Client) to MCP Server B (HTTP/SSE) (HTTP/SSE), MCP Server A (stdio) to Tools from A, MCP Server B (HTTP/SSE) to Tools from B.
     A["Hermes Agent<br/>(MCP Client)"]
@@ -1427,7 +1427,7 @@ Enable voice interaction with Hermes Agent using configurable Text-to-Speech (TT
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 71: Voice Mode Setup
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Hold Ctrl+B (push-to-talk), Audio captured (mic input), STT provider (local/groq/openai), Text query, Agent processes + responds, TTS provider (edge/elevenlabs/ openai), Audio playback (auto_tts: true). Connections: Hold Ctrl+B (push-to-talk) to Audio captured (mic input), Audio captured (mic input) to STT provider (local/groq/openai), STT provider (local/groq/openai) to Text query, Text query to Agent processes + responds, Agent processes + responds to TTS provider (edge/elevenlabs/ openai), TTS provider (edge/elevenlabs/ openai) to Audio playback (auto_tts: true).
     A["Hold Ctrl+B<br/>(push-to-talk)"]
@@ -2207,7 +2207,7 @@ Create dynamic webhook subscriptions that trigger agent actions based on externa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 79: Webhook Subscriptions
     accDescr: Graph with 6 nodes and 5 connections. Nodes: External system (CI, monitoring, etc.), POST to webhook URL + JSON payload, Gateway (filter check), Template rendered (variables filled), Agent processes + skill loaded, Response delivered (Slack, Telegram, ...). Connections: External system (CI, monitoring, etc.) to POST to webhook URL + JSON payload, POST to webhook URL + JSON payload to Gateway (filter check), Gateway (filter check) to Template rendered (variables filled) (filter match), Template rendered (variables filled) to Agent processes + skill loaded, Agent processes + skill loaded to Response delivered (Slack, Telegram, ...).
     A["External system<br/>(CI, monitoring,<br/>etc.)"]

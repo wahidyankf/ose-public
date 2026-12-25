@@ -142,7 +142,7 @@ the new head. If the gate fails, none of this happens ([006](./006-series-comple
 **Order, after the merge.**
 
 1. **Merge** once the five merge preconditions hold
-   ([Before Merging](../../../../repo-governance/development/workflow/pr-merge-protocol/before-merging.md)).
+   ([Before Merging](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol/before-merging.md)).
    Record the merge commit.
 2. **Post-merge CI** on `origin/main` is green (polled every 2 minutes).
 3. **Release**: wait for the next scheduled release and poll it to success; `/_release` shows the deployed commit.
@@ -172,13 +172,13 @@ the new head. If the gate fails, none of this happens ([006](./006-series-comple
    - the execution ledger `local-tmp/ayokoding-learn/execution-ledger.md` and the rest of
      `local-tmp/ayokoding-learn/` (`blocked/`, `probe-content/`, `plan-14/`): summarize any `BLOCKED` history in
      the report first, then remove them per
-     [Dev Artifact Clean-Up](../../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md). These
+     [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md). These
      are working files and are regenerated if ever needed, never protected;
    - the execution worktree `worktrees/ayokoding-learn-revamp-14-legacy-removal/`, after the checks in
-     [Mandatory Pre-Removal Checks](../../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md):
+     [Mandatory Pre-Removal Checks](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md):
      `rtk git worktree remove worktrees/ayokoding-learn-revamp-14-legacy-removal`;
    - this plan's branches, local and remote, per
-     [Branch Cleanup](../../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md);
+     [Branch Cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md);
      then `rtk git worktree prune`;
    - verify the series left nothing behind: `rtk git worktree list --porcelain` shows no worktree named
      `ayokoding-learn-revamp-*`, and `rtk git branch --list` shows no branch whose name contains

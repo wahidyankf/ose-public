@@ -215,7 +215,7 @@ Adding a nullable column with a default value is inherently backward-compatible:
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 63: Zero-Downtime Column Addition
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Deploy Migration, Column exists in DB, New code writes column, Zero Downtime Achieved. Connections: Deploy Migration to Column exists in DB (ADD COLUMN nullable), Column exists in DB to New code writes column (Deploy New App), New code writes column to Zero Downtime Achieved (Stable).
     A[Deploy Migration] -->|ADD COLUMN nullable| B[Column exists in DB]

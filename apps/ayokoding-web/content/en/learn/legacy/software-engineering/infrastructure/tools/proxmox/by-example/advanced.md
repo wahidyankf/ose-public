@@ -256,7 +256,7 @@ Cross-cluster migration moves VMs between independent Proxmox clusters—require
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 62: Set Up Cross-Cluster VM Migration
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Source Cluster pve01 (DC1), Transfer, Destination Cluster pve-dr-01 (DC2), VM 100 Running on DR cluster. Connections: Source Cluster pve01 (DC1) to Transfer (1. Export config /etc/pve/ qemu-server/ 100.conf), Source Cluster pve01 (DC1) to Transfer (2. Copy disk (scp qcow2)), Transfer to Destination Cluster pve-dr-01 (DC2) (3. Import disk qm importdisk), Destination Cluster pve-dr-01 (DC2) to VM 100 Running on DR cluster (4. Create config qm start 100).
     A["Source Cluster<br/>pve01 (DC1)"] -->|"1. Export config<br/>/etc/pve/<br/>qemu-server/<br/>100.conf"| B["Transfer"]
@@ -1157,7 +1157,7 @@ This example demonstrates the complete infrastructure-as-code pipeline that prod
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 68: Full IaC Pipeline: Packer → PVE Template → Terraform Clone
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Git Commit ubuntu-packer.pkr. hcl, Packer Build Install OS + Harden, PVE Template VMID 9000 ubuntu-24-04-server, VM Fleet 300, 301, 302 cloud-init configured, Production VMs Running + Accessible. Connections: Git Commit ubuntu-packer.pkr. hcl to Packer Build Install OS + Harden (CI trigger), Packer Build Install OS + Harden to PVE Template VMID 9000 ubuntu-24-04-server (qm template), PVE Template VMID 9000 ubuntu-24-04-server to VM Fleet 300, 301, 302 cloud-init configured (terraform apply), VM Fleet 300, 301, 302 cloud-init configured to Production VMs Running + Accessible.
     A["Git Commit<br/>ubuntu-packer.pkr.<br/>hcl"] -->|"CI trigger"| B["Packer Build<br/>Install OS + Harden"]
@@ -1851,7 +1851,7 @@ Proxmox storage replication uses ZFS `zfs send | zfs recv` to keep VM disk repli
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 78: Configure Storage Replication Between Cluster Nodes
     accDescr: Graph with 3 nodes and 2 connections. Nodes: pve01 (source) VM 100 running ZFS tank/vm-100, pve02 (replica) ZFS tank/vm-100 (synchronized copy), pve03 (replica) ZFS tank/vm-100 (synchronized copy). Connections: pve01 (source) VM 100 running ZFS tank/vm-100 to pve02 (replica) ZFS tank/vm-100 (synchronized copy) (zfs send incremental every 15 minutes), pve01 (source) VM 100 running ZFS tank/vm-100 to pve03 (replica) ZFS tank/vm-100 (synchronized copy) (zfs send incremental).
     A["pve01 (source)<br/>VM 100 running<br/>ZFS tank/vm-100"] -->|"zfs send<br/>incremental<br/>every 15 minutes"| B["pve02 (replica)<br/>ZFS tank/vm-100<br/>(synchronized copy)"]
@@ -1969,7 +1969,7 @@ Ceph RBD mirroring asynchronously replicates block device images between two Cep
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 80: Set Up Ceph RBD Mirroring for Cross-Cluster Disaster Recovery
     accDescr: Graph with 3 nodes and 3 connections. Nodes: Primary Ceph Cluster (DC1) rbd-mirror daemon, DR Ceph Cluster (DC2) rbd-mirror daemon, DR VMs Start on DC2. Connections: Primary Ceph Cluster (DC1) rbd-mirror daemon to DR Ceph Cluster (DC2) rbd-mirror daemon (Async RBD mirroring (journal-based)), Primary Ceph Cluster (DC1) rbd-mirror daemon to Primary Ceph Cluster (DC1) rbd-mirror daemon (VM disk writes (synchronous to local OSDs)), DR Ceph Cluster (DC2) rbd-mirror daemon to DR VMs Start on DC2 (On failover: rbd mirror image promote).
     A["Primary Ceph Cluster<br/>(DC1)<br/>rbd-mirror daemon"] -->|"Async RBD mirroring<br/>(journal-based)"| B["DR Ceph Cluster<br/>(DC2)<br/>rbd-mirror daemon"]
@@ -2102,7 +2102,7 @@ PBS 4.2 (required for PVE 9 compatibility) adds S3-compatible object storage as 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 82: Configure S3-Compatible Backup Target in PBS 4.2
     accDescr: Graph with 4 nodes and 4 connections. Nodes: PBS Local Datastore (primary site), S3 Remote (AWS /MinIO /Wasabi), PVE Node Backups incremental + dedup, Recovery New PBS server. Connections: PBS Local Datastore (primary site) to S3 Remote (AWS /MinIO /Wasabi) (Sync job 04:00 daily), PBS Local Datastore (primary site) to PVE Node Backups incremental + dedup, PVE Node Backups incremental + dedup to PBS Local Datastore (primary site), S3 Remote (AWS /MinIO /Wasabi) to Recovery New PBS server (On disaster: restore from S3).
     A["PBS Local Datastore<br/>(primary site)"] -->|"Sync job<br/>04:00 daily"| B["S3 Remote<br/>(AWS /MinIO /Wasabi)"]

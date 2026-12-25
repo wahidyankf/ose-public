@@ -15,7 +15,7 @@ related:
   - ./type-safety.md
   - ./functional-programming.md
   - ./anti-patterns.md
-  - ../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md
 principles:
   - explicit-over-implicit
   - pure-functions
@@ -45,7 +45,7 @@ The Result pattern makes errors explicit in the type system.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Error Propagation Through Layers
     accDescr: Presentation Layer API Endpoint leads to Application Layer Use Case via Request; Application Layer Use Case leads to Domain Layer Business Logic via Command; and 4 more links.
     Presentation["Presentation Layer<br/>#40;API Endpoint#41;"]:::blue
@@ -683,7 +683,7 @@ async function calculateZakatWithContext(wealth: number, nisab: number): Promise
 
 ### Development Practices
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Clear error handling
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Clear error handling
 
 ---
 
@@ -693,7 +693,7 @@ async function calculateZakatWithContext(wealth: number, nisab: number): Promise
 ## Error Handling Patterns
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Error Handling Patterns
     accDescr: Error Handling leads to Try-Catch Exceptions; Error Handling leads to Result Type Success/Failure; Error Handling leads to Error Union Type | Error; Error Handling leads to Promise Rejection Async Errors; and 10 more links.
     A[Error Handling] --> B[Try-Catch<br/>Exceptions]

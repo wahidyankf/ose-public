@@ -15,7 +15,7 @@ Advanced tiers; this capstone is where they all run together in one real async s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 async DB + health, Step 2 typed CRUD + validation, Step 3 streaming + config + logging, Step 4 async tests + ruff/pyright. Connections: Step 1 async DB + health to Step 2 typed CRUD + validation, Step 2 typed CRUD + validation to Step 3 streaming + config + logging, Step 3 streaming + config + logging to Step 4 async tests + ruff/pyright.
     A["Step 1<br/>async DB + health"]:::blue

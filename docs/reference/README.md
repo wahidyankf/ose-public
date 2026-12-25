@@ -31,28 +31,25 @@ platform, the Nx workspace, and the engineering systems that support an early pr
 
 - [Code Coverage](./code-coverage.md) — check how coverage is measured, validated, and reported for
   workspace projects.
-- [Repository Adapter](../../repo-governance/development/quality/stacks/repository-adapter.md) — find which
+- [Repository Adapter](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/stacks/repository-adapter.md) — find which
   stack packs each project uses, the decisions they record, and each project's README.
 - [Gate Inventory](./gate-inventory.md) — find every check, its surface, scope, command, and the level
   placement of its tests.
 - [SDLC Gate Standard](./sdlc-gate-standard.md) — understand the current gate contract and the
   historical 2026-07 standardization record.
 
-## Security and agent infrastructure
+## Security and infrastructure
 
 - [Security Reference](./security/) — navigate security frameworks and compliance source
   material, including NIST SP 800-53 Rev. 5.
 - [Security Waivers and Functional Holds](./security-waivers.md) — consult the persistent register of
   approved dependency-security exceptions and functional holds.
-- [Platform Bindings](./platform-bindings.md) — locate the AI coding-agent bindings, root
-  instructions, and generated translation artifacts. Its Platform Binding Directories table and
-  verification stamp are maintained with the declared harness ownership; do not hand-edit generated adapter output.
 - [AI Model Benchmarks](./ai-model-benchmarks.md) — review the sourced benchmark and pricing data
-  behind agent model-tier decisions.
+  for AI models.
 
 ## Understand the wider OSE ecosystem
 
 - [Related Repositories](./related-repositories.md) — the OSE Code Repositories catalogue:
   distinguish OSE Public from its independent private sibling, ose-private, and from the RHINO,
-  HIPPO, py-typekit, ose-rules, and BeaverNest repositories, and find the right home for a question
+  HIPPO, py-typekit, ose-rules, ex-bdd, and super-agent repositories, and find the right home for a question
   or pattern.

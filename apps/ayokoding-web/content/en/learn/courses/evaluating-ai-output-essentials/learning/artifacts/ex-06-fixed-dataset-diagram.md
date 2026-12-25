@@ -11,7 +11,7 @@ weight: 6
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
-graph LR
+graph TD
     accTitle: graph diagram
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Fixed Dataset versioned JSONL, co-03, Run call the system, co-01, Score deterministic scorers, co-05, Compare baseline vs candidate, co-09. Connections: Fixed Dataset versioned JSONL, co-03 to Run call the system, co-01, Run call the system, co-01 to Score deterministic scorers, co-05, Score deterministic scorers, co-05 to Compare baseline vs candidate, co-09, Compare baseline vs candidate, co-09 to Run call the system, co-01 (next candidate).
     D["Fixed Dataset<br/>versioned JSONL,<br/>co-03"]:::blue --> R["Run<br/>call the system,<br/>co-01"]:::orange

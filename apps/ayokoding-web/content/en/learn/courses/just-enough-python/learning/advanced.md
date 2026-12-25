@@ -585,7 +585,7 @@ The three printed lines show entry, body execution, and exit in that order.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 71: Custom Context Manager
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: with Session(): starts the block, __enter__() runs prints enter, body runs prints body, __exit__() runs prints exit, guaranteed. Connections: with Session(): starts the block to __enter__() runs prints enter, __enter__() runs prints enter to body runs prints body, body runs prints body to __exit__() runs prints exit, guaranteed.
     A["with Session():<br/>starts the block"]:::blue
@@ -664,7 +664,7 @@ Only the two records with truthy `active` fields reach the written output.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 72: JSON File Roundtrip Pipeline
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: in.json 3 records, mixed active flags, json.load(f) parses into records, comprehension filter keeps only active records, json.dump(kept, f) writes out.json, out.json 2 active records. Connections: in.json 3 records, mixed active flags to json.load(f) parses into records, json.load(f) parses into records to comprehension filter keeps only active records, comprehension filter keeps only active records to json.dump(kept, f) writes out.json, json.dump(kept, f) writes out.json to out.json 2 active records.
     A["in.json<br/>3 records, mixed<br/>active flags"]:::blue
@@ -1332,7 +1332,7 @@ The runtime prints `3 3`, while the static checker rejects the mismatched argume
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 84: pyright Catches a Type Error
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: repeat_label(3, 2) str passed where int is annotated, python3 example.py runtime never checks hints, pyright example.py static analysis checks hints, exits 0 prints 3 3, 1 error reportArgumentType. Connections: repeat_label(3, 2) str passed where int is annotated to python3 example.py runtime never checks hints, repeat_label(3, 2) str passed where int is annotated to pyright example.py static analysis checks hints, python3 example.py runtime never checks hints to exits 0 prints 3 3, pyright example.py static analysis checks hints to 1 error reportArgumentType.
     A["repeat_label('3', 2)<br/>str passed where int<br/>is annotated"]:::blue

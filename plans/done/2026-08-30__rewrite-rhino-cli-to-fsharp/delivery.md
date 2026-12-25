@@ -27,8 +27,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 repository per plan and reused across every delivery unit landed there — is removed immediately
 once the plan is done using this repo, not deferred to archival.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -38,7 +38,7 @@ same mode here for symmetry, since this is not an infrastructure-as-code plan.
 > **Semantic PR review is not requested for the remainder of this plan's execution.** Every PR
 > from Phase 2 onward uses exact-current-head/base `pr-quality-gate.yml` plus applicable surface
 > gates and one current-head `pr-leak-review` pass — no broad
-> [PR-Review Cycle](../../../repo-governance/workflows/pr/pr-review-cycle.md) runs,
+> [PR-Review Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-cycle.md) runs,
 > superseding both the former default five-cycle cap and this plan's earlier "lighter review,
 > cap 2 cycles, override readily" policy. `[AI]` merges directly once CI passes; no review-cycle
 > comment, no override note is required beforehand. PR #309 (`ose-public`) and PR #76
@@ -77,22 +77,22 @@ Every change-producing phase appears in exactly one row. Both repositories use t
 name and the same branch per unit; the private sibling has no plan folder, so its branches carry only the
 implementation change.
 
-| Phase(s) | Delivery unit                                                                 | Worktree                      | Branch                       | PR opens                                                                                                               |
-| -------- | ----------------------------------------------------------------------------- | ----------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| —        | Initial plan documents (#305)                                                 | `worktrees/rewrite-rhino-cli` | `worktree/rewrite-rhino-cli` | yes — `ose-public` only, under the recorded rule-4 exclusion                                                           |
-| 0        | — (baseline and "before" benchmark)                                           | `worktrees/rewrite-rhino-cli` | —                            | no — [Phase 0 opens no PR](../../../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md)                |
-| 1        | `tree-sitter` removal + regenerated manifest                                  | `worktrees/rewrite-rhino-cli` | `worktree/rewrite-rhino-cli` | yes, dedicated PR — the private sibling (#75) only; `ose-public` folded it into this PR † instead                      |
-| 2        | Scaffold, dispatch shim, CI wiring                                            | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-scaffold`      | yes — at Phase 2                                                                                                       |
-| 3        | Wave A — `convention`, `parity`                                               | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-a`        | yes — one per feature file, then the flip PR                                                                           |
-| 4        | Wave B — `repo-config`, `env`                                                 | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-b`        | yes — one per feature file, then the flip PR                                                                           |
-| 5        | Wave C — `doctor`, `test-coverage`                                            | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-c`        | yes — one per feature file, then the flip PR                                                                           |
-| 6        | Wave D — `md`, `governance`, `git`                                            | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-d`        | yes — one per feature file, then the flip PR                                                                           |
-| 7        | Wave E — `harness`, `specs`, `repo-governance`                                | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-e`        | yes — PRs 1-18 one per feature file, the remaining files batched into one PR under the rule-4 waiver, then the flip PR |
-| 8        | Wave F — `gate`                                                               | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-f`        | yes — as few batched PRs as the work allows under the rule-4 waiver, then the flip PR                                  |
-| 9a-9e    | Retire the Rust crate, then the descriptive doc sweep it stales               | `worktrees/rewrite-rhino-cli` | `rhino-rust-teardown`        | yes — five PRs, in the stated order                                                                                    |
-| 10       | The "after" benchmark and comparison                                          | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-benchmark`     | yes — at Phase 10                                                                                                      |
-| 11       | Rules propagation (rule-bearing half only — the descriptive half moved to 9e) | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-rules`         | yes — at Phase 11                                                                                                      |
-| 12       | Knowledge capture and archival                                                | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-archive`       | yes — at Phase 12                                                                                                      |
+| Phase(s) | Delivery unit                                                                 | Worktree                      | Branch                       | PR opens                                                                                                                                                                              |
+| -------- | ----------------------------------------------------------------------------- | ----------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| —        | Initial plan documents (#305)                                                 | `worktrees/rewrite-rhino-cli` | `worktree/rewrite-rhino-cli` | yes — `ose-public` only, under the recorded rule-4 exclusion                                                                                                                          |
+| 0        | — (baseline and "before" benchmark)                                           | `worktrees/rewrite-rhino-cli` | —                            | no — [Phase 0 opens no PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md) |
+| 1        | `tree-sitter` removal + regenerated manifest                                  | `worktrees/rewrite-rhino-cli` | `worktree/rewrite-rhino-cli` | yes, dedicated PR — the private sibling (#75) only; `ose-public` folded it into this PR † instead                                                                                     |
+| 2        | Scaffold, dispatch shim, CI wiring                                            | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-scaffold`      | yes — at Phase 2                                                                                                                                                                      |
+| 3        | Wave A — `convention`, `parity`                                               | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-a`        | yes — one per feature file, then the flip PR                                                                                                                                          |
+| 4        | Wave B — `repo-config`, `env`                                                 | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-b`        | yes — one per feature file, then the flip PR                                                                                                                                          |
+| 5        | Wave C — `doctor`, `test-coverage`                                            | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-c`        | yes — one per feature file, then the flip PR                                                                                                                                          |
+| 6        | Wave D — `md`, `governance`, `git`                                            | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-d`        | yes — one per feature file, then the flip PR                                                                                                                                          |
+| 7        | Wave E — `harness`, `specs`, `repo-governance`                                | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-e`        | yes — PRs 1-18 one per feature file, the remaining files batched into one PR under the rule-4 waiver, then the flip PR                                                                |
+| 8        | Wave F — `gate`                                                               | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-wave-f`        | yes — as few batched PRs as the work allows under the rule-4 waiver, then the flip PR                                                                                                 |
+| 9a-9e    | Retire the Rust crate, then the descriptive doc sweep it stales               | `worktrees/rewrite-rhino-cli` | `rhino-rust-teardown`        | yes — five PRs, in the stated order                                                                                                                                                   |
+| 10       | The "after" benchmark and comparison                                          | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-benchmark`     | yes — at Phase 10                                                                                                                                                                     |
+| 11       | Rules propagation (rule-bearing half only — the descriptive half moved to 9e) | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-rules`         | yes — at Phase 11                                                                                                                                                                     |
+| 12       | Knowledge capture and archival                                                | `worktrees/rewrite-rhino-cli` | `rhino-fsharp-archive`       | yes — at Phase 12                                                                                                                                                                     |
 
 † As planned, the private sibling opened a dedicated Phase 1 PR (#75), in the same window as this PR; the
 publish-mode spike itself carries no reviewable change and folds into Phase 2 in both repos. In
@@ -165,7 +165,7 @@ plus the scaffolding, retirement, benchmark, propagation, and archival PRs.
 ### Fixture isolation is a per-cycle acceptance condition
 
 **Every new F# test fixture that shells out to `git` MUST implement all six mandatory layers of the
-[Git Fixture Isolation Convention](../../../repo-governance/development/quality/git-fixture-isolation.md)**
+[Git Fixture Isolation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/git-fixture-isolation.md)**
 before its cycle may be marked GREEN. This binds `EnvSteps.fs` (Wave B — several `env` scenarios
 build a throwaway repository, and `env-restore.feature` writes files back to "its original path in
 the repository") and `PreCommitHookSteps.fs` (Wave D — the five resequenced `git-pre-commit.feature`
@@ -411,7 +411,7 @@ per [DD-4](./tech-docs.md#dd-4--namespace-waves-ordered-by-risk-gate-last).
 ## Phase 0: Environment Setup and the "Before" Benchmark
 
 > This phase opens **no PR** [Repo-grounded —
-> [Phase 0 Opens No PR](../../../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md)].
+> [Phase 0 Opens No PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md)].
 > It is setup and baseline only: it measures, records, and changes nothing a reviewer can review.
 > Its only artifact is `benchmark.md`, which rides `ose-public` PR #306 as a baseline artifact — not
 > the plan's own first PR (#305), since `benchmark.md` did not exist until this later PR's Phase 0
@@ -509,7 +509,7 @@ per [DD-4](./tech-docs.md#dd-4--namespace-waves-ordered-by-risk-gate-last).
 ## Phase 1: Dependency Removal and the Publish-Mode Spike
 
 > In the private sibling, this phase opens a dedicated PR (#75) — the earliest phase permitted to, per
-> [Phase 0 Opens No PR](../../../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md)
+> [Phase 0 Opens No PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md)
 > — carrying exactly one reviewable change: the `tree-sitter` removal below, plus Phase 0's
 > `benchmark.md` baseline artifact riding along as that rule directs. In `ose-public`, this plan's
 > first PR was #305 (the plan-document promotion), and Phase 1's reviewable change is folded into
@@ -660,7 +660,7 @@ per [DD-4](./tech-docs.md#dd-4--namespace-waves-ordered-by-risk-gate-last).
       `npx nx show project rhino-cli-fsharp --json | jq -r '.tags[]'` lists `lang:fsharp`.
 - [x] [AI] Author the **six mandatory targets** on that project — `build`, `typecheck`, `lint`,
       `test:unit`, `test:quick`, `test:coverage` — per
-      [Mandatory Targets](../../../repo-governance/development/infra/nx-targets/mandatory-targets-all-projects-six-and-required.md)
+      [Mandatory Targets](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/mandatory-targets-all-projects-six-and-required.md)
       — acceptance:
       `npx nx show project rhino-cli-fsharp --json | jq -r '.targets | keys[]' | sort` lists all six,
       and each exits 0.
@@ -989,7 +989,7 @@ per [DD-4](./tech-docs.md#dd-4--namespace-waves-ordered-by-risk-gate-last).
       row contradicts the wave map — `git` was the sole mapping defect, already corrected above.
 
 Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.feature` file, per
-[Execution-Grade Clarity §One scenario per behavior cycle](../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md).
+[Execution-Grade Clarity §One scenario per behavior cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/execution-grade-clarity.md).
 
 ### Implementation cycles
 
@@ -1368,12 +1368,12 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
 > `env` touches real `.env*` files. Every fixture is a temporary directory; no scenario in this wave may read or write a real `.env` outside the fixture root.
 >
 > **Every fixture in this wave that shells out to `git` implements all six layers of the
-> [Git Fixture Isolation Convention](../../../repo-governance/development/quality/git-fixture-isolation.md)**
+> [Git Fixture Isolation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/git-fixture-isolation.md)**
 > — see §Fixture isolation is a per-cycle acceptance condition in the Scope section above. This is
 > not satisfied by the temp-directory sentence alone.
 
 Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.feature` file, per
-[Execution-Grade Clarity §One scenario per behavior cycle](../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md).
+[Execution-Grade Clarity §One scenario per behavior cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/execution-grade-clarity.md).
 
 ### Implementation cycles
 
@@ -3128,7 +3128,7 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
 > The `system` directory holds `doctor`, the shared-cargo-target behaviour, and the F# formatter-wrapper checks. `cargo-target-share.feature` describes behaviour that only has a consumer while the Rust crate exists — it is ported faithfully here and its disposition is decided at Phase 9, not silently dropped.
 
 Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.feature` file, per
-[Execution-Grade Clarity §One scenario per behavior cycle](../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md).
+[Execution-Grade Clarity §One scenario per behavior cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/execution-grade-clarity.md).
 
 ### Implementation cycles
 
@@ -4673,11 +4673,11 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
 >
 > **`PreCommitHookSteps.fs` builds throwaway git repositories and stages files into them**, so every
 > fixture behind the five resequenced `git-pre-commit.feature` scenarios implements all six layers of
-> the [Git Fixture Isolation Convention](../../../repo-governance/development/quality/git-fixture-isolation.md)
+> the [Git Fixture Isolation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/git-fixture-isolation.md)
 > — see §Fixture isolation is a per-cycle acceptance condition in the Scope section above.
 
 Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.feature` file, per
-[Execution-Grade Clarity §One scenario per behavior cycle](../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md).
+[Execution-Grade Clarity §One scenario per behavior cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/execution-grade-clarity.md).
 
 ### Implementation cycles
 
@@ -8061,7 +8061,7 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
 > The largest wave, 38 feature files. `harness` generates the binding mirrors, so a defect here corrupts `.opencode/`, `.codex/`, and `.agents/`; the wave gate re-runs `npm run generate:bindings` and asserts a clean `git diff`.
 
 Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.feature` file, per
-[Execution-Grade Clarity §One scenario per behavior cycle](../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md).
+[Execution-Grade Clarity §One scenario per behavior cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/execution-grade-clarity.md).
 
 ### Implementation cycles
 
@@ -12608,7 +12608,7 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
 > `gate` is last because it is the registry every CI job reads, per [DD-4](./tech-docs.md#dd-4--namespace-waves-ordered-by-risk-gate-last). Flipping it wrong breaks the enumeration that drives the six-group matrix, so its shadow-diff compares the full `gate list --surface=ci --by-group` JSON as well as per-command output.
 
 Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.feature` file, per
-[Execution-Grade Clarity §One scenario per behavior cycle](../../../repo-governance/conventions/structure/plans/execution-grade-clarity.md).
+[Execution-Grade Clarity §One scenario per behavior cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/execution-grade-clarity.md).
 
 ### Implementation cycles
 
@@ -15091,7 +15091,7 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
       the 20-file cap and 300-file machine ceiling on file count alone (515 deletions plus 85 renames
       from the flatten below) — added lines stay at 432, well under rule 4's ceiling without even
       invoking the standing waiver. Filed under
-      [the Atomicity Exception](../../../repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-pr-size-atomicity.md):
+      [the Atomicity Exception](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-pr-size-atomicity.md):
       deleting only part of the crate, or splitting the deletion from the same-commit Nx rewire,
       would leave `main` with a project.json pointing at a partially-deleted tree.
 - [x] [AI] Rewire `apps/rhino-cli/project.json`: change `tags` from `lang:rust` to `lang:fsharp` and
@@ -15706,7 +15706,7 @@ Each cycle below binds exactly one Gherkin scenario, copied verbatim from its `.
 ## Phase 11: Repo-Rules Propagation
 
 > This phase runs the
-> [rules-propagation workflow](../../../repo-governance/workflows/rules/rules-propagation.md)
+> [rules-propagation workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md)
 > in `mode: strict`, `isolation: current` — this plan's own worktree, not a dedicated one. It runs
 > after Phase 10 because the measured outcome is itself one of the facts being propagated.
 >

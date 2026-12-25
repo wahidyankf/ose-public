@@ -63,7 +63,7 @@ is documented. Whatever it does today is undefined behaviour this repo is relyin
 
 The repository already answers this question for two other harnesses. Hand-maintaining a binding
 file guarantees eventual drift, which is exactly why
-[Rule 4 of the Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md)
+[Rule 4 of the Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md)
 mandates mechanical generation and Rule 5 mandates a deterministic byte-parity guard. Adding Cursor
 as a third generated binding costs one converter and one registry entry; adding it as a hand-written
 directory costs a permanent drift liability.
@@ -191,5 +191,5 @@ is asserted as a measured fact, because no baseline exists. Signals 1, 2, 3, 5, 
 
 - [`prd.md`](./prd.md) — the testable scenarios behind success signals 1 through 4
 - [`tech-docs.md`](./tech-docs.md) — the design decisions and the per-file governance verdict table
-- [Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md)
-- [Platform Bindings Catalog](../../../docs/reference/platform-bindings.md)
+- [Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md)
+- [Platform Bindings Catalog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/docs/reference/platform-bindings.md)

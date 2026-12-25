@@ -1,7 +1,7 @@
 # Syllabus Courses — Accounting
 
 One file per course. Each file follows the
-[copy-paste course template](../../../../../repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md)
+[copy-paste course template](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md)
 and adds four plan-specific sections the executor needs:
 
 - `## Mode and targets` — the teaching mode, the reason for it, and the measurable targets.

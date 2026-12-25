@@ -5,7 +5,7 @@
 `custodied-by:ayokoding-learning-path-02-schema-and-prerequisite-dag` — this plan **reads** the shared
 course corpus custodied by that plan but never edits, copies, or forks any file under it. Any needed
 change to that corpus is routed to its own `delivery.md` as a change request, per the
-[Learning-Plan Syllabus Convention §Custody Rule](../../../repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
+[Learning-Plan Syllabus Convention §Custody Rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
 
 ## Overview
 
@@ -74,7 +74,7 @@ flowchart LR
 **Accessibility note.** Verdict is carried by node **shape** (hexagon = rejected, stadium = adopted)
 and by literal terminal labels (`FAILS` / `SCHEDULABLE`), never by fill colour alone. Fills use the
 verified accessible palette per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ### What the invariant permits and forbids, concretely
 
@@ -363,7 +363,7 @@ is owned by `ayokoding-learning-path-03-navigation-ui` and `ayokoding-learning-p
 
 ### Specs & Gherkin (app-code) exemption
 
-The [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+The [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 binds app/lib code changes to companion `specs/` Gherkin. This plan changes **no app or lib code** —
 it adds content under `apps/ayokoding-www/content/`, classified as "largely content (exempt from
 `specs:coverage`)". The eight Gherkin scenarios in [`prd.md`](./prd.md#acceptance-criteria-gherkin)

@@ -87,7 +87,7 @@ pub struct GoodsReceiptService {
 The hexagonal pattern enforces the boundary by making each context own its `domain`, `app`, `adapter/in`, and `adapter/out` packages (Go) or modules (Rust), and only exposing types through interfaces / traits declared in the `app` package / module. No type in `receiving/domain` imports anything from `purchasing/adapter/out`.
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 7 nodes and 2 connections. Nodes: domain/ (PurchaseOrder, Money structs), app/ (PO Repository interface), adapter/in/ (chi HTTP handler), adapter/out/ (postgres.Repo, mem.Repo), domain/ (GoodsReceipt struct), app/ (POQueryPort interface), adapter/out/ (POQueryAcl). Connections: app/ (POQueryPort interface) to app/ (PO Repository interface) (consumes port only), adapter/out/ (POQueryAcl) to adapter/out/ (postgres.Repo, mem.Repo) (calls HTTP / DB).
     subgraph ctx["purchasing context"]

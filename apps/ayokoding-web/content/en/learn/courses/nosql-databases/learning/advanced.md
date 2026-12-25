@@ -33,7 +33,7 @@ mechanism observable.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 55: LSM-Tree Write Path, Simulated
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: write(k1, v1) write(k2, v2), Memtable (mutable, in-memory), SSTable 0 (immutable, on disk). Connections: write(k1, v1) write(k2, v2) to Memtable (mutable, in-memory), Memtable (mutable, in-memory) to SSTable 0 (immutable, on disk) (flush).
     W["write(k1, v1)<br/>write(k2, v2)"]:::orange --> M["Memtable<br/>(mutable, in-memory)"]:::blue
@@ -133,7 +133,7 @@ engine's raw per-write I/O cost.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 56: B-Tree vs. LSM Write Amplification
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: 1 logical write, rewrite whole 4096-byte page amortized 4.1x lifetime amp, 100-byte sequential append 6.0x lifetime amp, compacted. Connections: 1 logical write to rewrite whole 4096-byte page amortized 4.1x lifetime amp (B-tree), 1 logical write to 100-byte sequential append 6.0x lifetime amp, compacted (LSM).
     W["1 logical write"]:::orange
@@ -235,7 +235,7 @@ several SSTables into one, directly reducing that per-read file-check cost.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 57: LSM Read Amplification
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: read(k1), memtable + 3 SSTables 4 files checked, memtable + 1 SSTable 2 files checked. Connections: read(k1) to memtable + 3 SSTables 4 files checked (before compaction), read(k1) to memtable + 1 SSTable 2 files checked (after compaction).
     R["read(k1)"]:::orange
@@ -451,7 +451,7 @@ query fans out to every node in the cluster.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 59: Cassandra Secondary Index Cost
     accDescr: Flowchart with 6 nodes and 4 connections. Nodes: WHERE customer_id = 7 (partition key), node owning that partition, WHERE status = shipped (secondary index), node A, node B, node C. Connections: WHERE customer_id = 7 (partition key) to node owning that partition, WHERE status = shipped (secondary index) to node A, WHERE status = shipped (secondary index) to node B, WHERE status = shipped (secondary index) to node C.
     PK["WHERE customer_id =<br/>7<br/>(partition key)"]:::orange --> N1(("node owning<br/>that partition")):::blue
@@ -926,7 +926,7 @@ directly onto every order.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 63: Secondary Index vs. Denormalization
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: find orders by author name, 2 queries author lookup, order lookup, 1 query author_name on every order. Connections: find orders by author name to 2 queries author lookup, order lookup (secondary index), find orders by author name to 1 query author_name on every order (denormalize).
     Q["find orders<br/>by author name"]:::orange
@@ -1632,7 +1632,7 @@ partitions instead.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 70: DynamoDB Hot Partition, Diagnosed
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: 100 events, 1 partition 100 items -- HOT, 10 partitions 10 items each. Connections: 100 events to 1 partition 100 items -- HOT (date-only key), 100 events to 10 partitions 10 items each (date+user key).
     E["100 events"]:::orange
@@ -1755,7 +1755,7 @@ MongoDB document, which has a hard 16MB ceiling.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 71: Wide-Column vs. Document Tradeoff
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: unbounded activity feed, independent rows per event no size ceiling, growing embedded array hard 16MB ceiling. Connections: unbounded activity feed to independent rows per event no size ceiling (Cassandra), unbounded activity feed to growing embedded array hard 16MB ceiling (MongoDB).
     F["unbounded activity<br/>feed"]:::orange
@@ -2041,7 +2041,7 @@ merge policy.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 73: CRDT vs. Vector Clock Tradeoff
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: concurrent edit, merge auto-resolves zero app code, CONCURRENT detected app must write merge logic. Connections: concurrent edit to merge auto-resolves zero app code (CRDT G-Counter), concurrent edit to CONCURRENT detected app must write merge logic (Vector clock).
     E["concurrent edit"]:::orange

@@ -117,7 +117,7 @@ FR-1.9's "zero files" target is scoped to the full covered surface (464/349 toda
 
 - **No rule may be deleted to satisfy the budget.** Progressive disclosure is the sole
   sanctioned remediation, per
-  [Progressive Disclosure](../../../repo-governance/principles/content/progressive-disclosure.md).
+  [Progressive Disclosure](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/progressive-disclosure.md).
 - **No exemption mechanism ships.** No allowlist, no waiver key, no per-file override for the
   word budget.
 - **Generated mirrors are never hand-edited.** A mirror violation is fixed in `.claude/`
@@ -125,7 +125,7 @@ FR-1.9's "zero files" target is scoped to the full covered surface (464/349 toda
 - **`ose-public` completes before the private sibling begins** its content work.
 - **Exactly one worktree named `optimize-governance-md` per repository**, matching the
   plan-folder identifier per the
-  [Worktree Specification HARD RULE](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
+  [Worktree Specification HARD RULE](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
   — no exception needed. (An earlier session instruction had provisioned the `ose-public`
   worktree under the shorter name `optimize-gov`; it was renamed via `git worktree move` +
   `git branch -m` to `worktrees/optimize-governance-md` on branch

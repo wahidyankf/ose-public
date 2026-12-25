@@ -40,7 +40,7 @@ Networks don't send data as continuous streams. Instead, they break data into sm
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Packets
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Header, Payload, Trailer. Connections: Header to Payload, Payload to Trailer.
     A[Header] --> B[Payload]
@@ -288,7 +288,7 @@ Most networked applications follow the client-server model:
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Client-Server Architecture
     accDescr: Flowchart with 4 nodes and 6 connections. Nodes: Client 1 Web Browser, Server Web Server Database API, Client 2 Mobile App, Client 3 Desktop App. Connections: Client 1 Web Browser to Server Web Server Database API, Client 2 Mobile App to Server Web Server Database API, Client 3 Desktop App to Server Web Server Database API, Server Web Server Database API to Client 1 Web Browser, Server Web Server Database API to Client 2 Mobile App, Server Web Server Database API to Client 3 Desktop App.
     C1[Client 1<br/>Web Browser] --> S[Server<br/>Web Server<br/>Database<br/>API]

@@ -803,7 +803,7 @@ gobuster dir -u http://example.com \
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Balancing Speed and Stealth
     accDescr: Flowchart with 9 nodes and 6 connections. Nodes: Stealth Mode, 10 threads, 100ms delay, Balanced Mode, 30 threads, No delay, Aggressive Mode, 100 threads, No delay. Connections: Stealth Mode to 10 threads, 10 threads to 100ms delay, Balanced Mode to 30 threads, 30 threads to No delay, Aggressive Mode to 100 threads, 100 threads to No delay.
     A[Stealth Mode] --> B[10 threads]

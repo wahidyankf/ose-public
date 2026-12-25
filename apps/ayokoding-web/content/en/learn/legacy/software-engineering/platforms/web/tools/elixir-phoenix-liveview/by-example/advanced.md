@@ -1641,7 +1641,7 @@ Hooks integrate custom JavaScript with LiveView lifecycle for client-side enhanc
 
 ```mermaid
 %% JavaScript hook lifecycle
-graph LR
+graph TD
     accTitle: Example 72: Client Hooks Basics
     accDescr: Graph with 7 nodes and 7 connections. Nodes: phx-hook element rendered, mounted called, Hook active, LiveView re-renders element, updated called, Element removed, destroyed called. Connections: phx-hook element rendered to mounted called, mounted called to Hook active, Hook active to LiveView re-renders element, LiveView re-renders element to updated called, updated called to Hook active, Hook active to Element removed, Element removed to destroyed called.
     A[phx-hook element<br/>rendered] --> B[mounted called]
@@ -3288,7 +3288,7 @@ Reduce memory usage for large datasets using temporary assigns that are cleared 
 
 ```mermaid
 %% Temporary assigns memory cycle
-graph LR
+graph TD
     accTitle: Example 84: Optimizing Rendering with Temporary Assigns
     accDescr: Graph with 6 nodes and 6 connections. Nodes: New Data Available, Assign to socket, render sends HTML, temporary_assigns clears, memory freed, Client retains displayed items. Connections: New Data Available to Assign to socket, Assign to socket to render sends HTML, render sends HTML to temporary_assigns clears, temporary_assigns clears to memory freed, memory freed to Client retains displayed items, Client retains displayed items to New Data Available.
     A[New Data Available] --> B[Assign to socket]

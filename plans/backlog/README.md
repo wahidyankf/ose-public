@@ -94,7 +94,7 @@ through here and is now archived alongside them.
 explicitly authorized `../ideas/<slug>.md` two-pager, or records `Reported without plan
 authorization`. It may not create, move, or write any file or folder under `backlog/`, and no
 instruction to a plan creates an exception — the promotion path below is the only route in. See the
-[Knowledge Capture Convention](../../repo-governance/development/quality/knowledge-capture/routing-timing-destination-aware-inline-vs-ideas.md).
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture/routing-timing-destination-aware-inline-vs-ideas.md).
 
 **Naming**: Plans in `backlog/` use NO date prefix — just the slug (e.g.,
 `doc-command-existence-validation/`). A date prefix is applied only when a plan is archived to

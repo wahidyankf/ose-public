@@ -1324,7 +1324,7 @@ fun Application.configureRouting() {
 The CORS plugin adds Cross-Origin Resource Sharing headers to responses, allowing browsers to make cross-origin requests to your API. Without correct CORS headers, browsers block API calls from different domains.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 21: CORS Plugin Configuration
   accDescr: Graph with 3 nodes and 5 connections. Nodes: Browser origin: app.example.com, Ktor CORS Plugin, API Response. Connections: Browser origin: app.example.com to Ktor CORS Plugin (OPTIONS /api/users Origin: app.example.com), Ktor CORS Plugin to Browser origin: app.example.com (200 OK Access-Control- Allow-Origin: app.example.com), Browser origin: app.example.com to Ktor CORS Plugin (GET /api/users Origin: app.example.com), Ktor CORS Plugin to API Response (200 OK with CORS headers), API Response to Browser origin: app.example.com.
   A["Browser<br/>origin:<br/>app.example.com"] -->|"OPTIONS /api/users<br/>Origin:<br/>app.example.com"| B["Ktor CORS Plugin"]

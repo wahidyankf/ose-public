@@ -31,14 +31,13 @@ Choose the test form that matches the defect:
 A fix without a pinning test is incomplete. The bug is free to return silently.
 
 **Authoritative rule**:
-[Regression Test Mandate](../../repo-governance/development/quality/regression-test-mandate.md)
+[Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md)
 
 ## When testing a live site
 
 Dimension-based or charter-driven testing samples; it reliably misses cross-surface
 inconsistencies and invariant violations. Apply these six forcing-functions on every live-site
-test run -- whether you are running one of the three live-site tester agents or doing manual
-exploratory testing:
+test run -- whether you run a live-site test or do manual exploratory testing:
 
 1. **Shared-control x surface matrix** -- exercise every shared control on every surface it
    appears on and assert consistent behaviour across all of them.
@@ -55,15 +54,15 @@ exploratory testing:
    verify surfaces adjacent to recent changes, and end with "what did we NOT enumerate?"
 
 **Authoritative practice**:
-[Live-Tester Systematic Coverage](../../repo-governance/development/quality/live-tester-systematic-coverage.md)
+[Live-Tester Systematic Coverage](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/live-tester-systematic-coverage.md)
 
 ## Related
 
-- [Regression Test Mandate](../../repo-governance/development/quality/regression-test-mandate.md) --
+- [Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md) --
   the full blocking rule with enforcement details and examples
-- [Live-Tester Systematic Coverage](../../repo-governance/development/quality/live-tester-systematic-coverage.md) --
-  the SSOT practice the three tester agents and the `ux-review-fix-planning` workflow implement
-- [Feature Change Completeness Convention](../../repo-governance/development/quality/feature-change-completeness.md) --
+- [Live-Tester Systematic Coverage](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/live-tester-systematic-coverage.md) --
+  the SSOT practice that live-site test runs implement
+- [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md) --
   the feature-change companion to the regression test mandate
-- [Behaviour-Driven Development](../../repo-governance/development/behaviour-driven-development.md) --
+- [Behaviour-Driven Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) --
   which test level to use for each defect type

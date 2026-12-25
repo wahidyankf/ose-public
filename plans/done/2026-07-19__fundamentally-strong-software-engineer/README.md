@@ -152,7 +152,7 @@ direct `[AI]` push to `origin main`, no PR, no human-merge gate; already execute
 PR-Review Maker→Fixer Cycle (3 cycles), then `[AI]` merges once all quality gates are green, and
 deploys ayokoding-www to prod immediately after — several phases' PRs may be open and in review
 concurrently. **Note**: the repo's
-[PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally requires
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally requires
 `[HUMAN]` approval on every merge with no exceptions; this plan's AI-auto-merge is an explicit,
 plan-scoped deviation the user authorized in-session (2026-07-14) — it does not amend the protocol
 itself or apply to any other plan. See [delivery.md](./delivery.md) for the full `## Worktree`,

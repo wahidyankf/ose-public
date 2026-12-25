@@ -388,7 +388,7 @@ end
 **Behavior**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Payment crash under one_for_one
     accDescr {
         Three snapshots in order.
@@ -450,7 +450,7 @@ end
 **Scenario 1: DonationProcessor crashes**
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: DonationProcessor crash under rest_for_one
     accDescr {
         The donation processor crashes, and the notification service restarts with it.
@@ -473,7 +473,7 @@ flowchart LR
 **Scenario 2: NotificationService crashes**
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: NotificationService crash under rest_for_one
     accDescr {
         The notification service crashes, and only the service restarts.
@@ -528,7 +528,7 @@ end
 **Behavior**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Any crash under one_for_all
     accDescr {
         Three snapshots in order.

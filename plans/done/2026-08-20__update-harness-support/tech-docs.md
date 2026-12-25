@@ -509,7 +509,7 @@ we do guarantee that everything we ship is in sync with `.claude/` and that ever
 owner.
 
 **The procedure already exists.** Run
-[repo-governance/workflows/repo/repo-harness-compatibility-quality-gate.md](../../../repo-governance/workflows/repo/repo-harness-compatibility-quality-gate.md).
+[repo-governance/workflows/repo/repo-harness-compatibility-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/repo/repo-harness-compatibility-quality-gate.md).
 Its **Phase 1** performs the web-research-backed external-conformance check — comparing what each
 vendor currently documents against what this repository's catalog claims. It accepts a `scope` input,
 so a single harness can be re-checked without running all three. Phase 0's deterministic parity
@@ -836,6 +836,6 @@ branch is unmerged, because each phase is its own commit on that branch.
 - [README.md](./README.md) — plan context and phase map
 - [prd.md](./prd.md) — Gherkin acceptance criteria realized by these decisions
 - [delivery.md](./delivery.md) — the executable checklist
-- [Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md)
-- [Mechanize Cross-File Invariants](../../../repo-governance/development/practice/mechanize-cross-file-invariants/prior-art-in-this-repository.md) —
+- [Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md)
+- [Mechanize Cross-File Invariants](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/mechanize-cross-file-invariants/prior-art-in-this-repository.md) —
   the pattern DD-7's declared vendored-subdirectory list follows

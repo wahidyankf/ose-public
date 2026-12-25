@@ -59,7 +59,7 @@ and kubelet realizes assigned Pods. Diagnose the owner of a failed transition in
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC.
-flowchart LR
+flowchart TD
     accTitle: Example 3: Control Plane Components
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: API server, etcd, scheduler/ controllers, kubelet. Connections: API server to etcd, etcd to scheduler/ controllers, scheduler/ controllers to kubelet.
     A["API server"]:::blue --> E["etcd"]:::orange --> S["scheduler/<br/>controllers"]:::teal --> K["kubelet"]:::purple

@@ -24,7 +24,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 27: INPC Model
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, INPC Model, Bound state, Visible result. Connections: User action to INPC Model, INPC Model to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["INPC Model"]:::orange
@@ -140,7 +140,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 30: MVVM Wiring
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, MVVM Wiring, Bound state, Visible result. Connections: User action to MVVM Wiring, MVVM Wiring to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["MVVM Wiring"]:::orange
@@ -256,7 +256,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 33: Button Command Bind
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Button Command Bind, Bound state, Visible result. Connections: User action to Button Command Bind, Button Command Bind to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Button Command Bind"]:::orange
@@ -372,7 +372,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 36: Async Load
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Async Load, Bound state, Visible result. Connections: User action to Async Load, Async Load to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Async Load"]:::orange
@@ -488,7 +488,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 39: UI Thread Violation
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, UI Thread Violation, Bound state, Visible result. Connections: User action to UI Thread Violation, UI Thread Violation to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["UI Thread Violation"]:::orange
@@ -604,7 +604,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 42: Settings Read
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Settings Read, Bound state, Visible result. Connections: User action to Settings Read, Settings Read to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Settings Read"]:::orange
@@ -720,7 +720,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 45: SQLite Query
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, SQLite Query, Bound state, Visible result. Connections: User action to SQLite Query, SQLite Query to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["SQLite Query"]:::orange
@@ -836,7 +836,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 48: Resource Dictionary
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Resource Dictionary, Bound state, Visible result. Connections: User action to Resource Dictionary, Resource Dictionary to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Resource Dictionary"]:::orange
@@ -952,7 +952,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 51: Command Unit Test
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Command Unit Test, Bound state, Visible result. Connections: User action to Command Unit Test, Command Unit Test to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Command Unit Test"]:::orange
@@ -1002,7 +1002,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 52: Error Surface
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Error Surface, Bound state, Visible result. Connections: User action to Error Surface, Error Surface to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Error Surface"]:::orange
@@ -1052,7 +1052,7 @@ example; the course intentionally assumes the C# syntax from Just Enough C# rath
 **Interaction map**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 53: Activation Args
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: User action, Activation Args, Bound state, Visible result. Connections: User action to Activation Args, Activation Args to Bound state, Bound state to Visible result.
     A["User action"]:::blue --> B["Activation Args"]:::orange

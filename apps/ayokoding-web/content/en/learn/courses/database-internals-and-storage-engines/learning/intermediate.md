@@ -114,7 +114,7 @@ The write-ahead-log rule requires a log record to reach stable storage before th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 30: WAL-Before-Page Ordering Guard
     accDescr: Graph with 3 nodes and 2 connections. Nodes: log record written, log fsyncd to disk, page flush now allowed. Connections: log record written to log fsyncd to disk, log fsyncd to disk to page flush now allowed.
     A["log record<br/>written"]:::blue
@@ -398,7 +398,7 @@ After a simulated crash, replaying the log must restore every committed write, s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 33: WAL Redo Replays Committed Writes
     accDescr: Graph with 3 nodes and 2 connections. Nodes: crash state lost, replay log start to end, committed writes restored. Connections: crash state lost to replay log start to end, replay log start to end to committed writes restored.
     A["crash<br/>state lost"]:::blue
@@ -600,7 +600,7 @@ A checkpoint record marks a point after which recovery only needs to scan forwar
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 35: A Checkpoint Bounds Redo Replay
     accDescr: Graph with 3 nodes and 2 connections. Nodes: log start skipped, checkpoint record, redo scans from here. Connections: log start skipped to checkpoint record (not read), checkpoint record to redo scans from here.
     A["log start<br/>skipped"]:::blue
@@ -796,7 +796,7 @@ A snapshot sees exactly the versions committed before it was taken and not yet d
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 37: Snapshot Visibility Rule
     accDescr: Graph with 4 nodes and 3 connections. Nodes: v1 xmin=1, v2 xmin=5, snapshot taken at tx=3, sees v1 not v2. Connections: v1 xmin=1 to snapshot taken at tx=3, v2 xmin=5 to snapshot taken at tx=3 (invisible), snapshot taken at tx=3 to sees v1 not v2.
     A["v1<br/>xmin=1"]:::blue
@@ -1116,7 +1116,7 @@ Versions superseded by every currently-possible reader are dead weight that must
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 40: Vacuum Reclaims Dead Versions
     accDescr: Graph with 3 nodes and 2 connections. Nodes: v1, v2, v3 version chain, older than oldest snapshot?, vacuum, reclaim slot. Connections: v1, v2, v3 version chain to older than oldest snapshot?, older than oldest snapshot? to vacuum, reclaim slot (yes).
     A["v1, v2, v3<br/>version chain"]:::blue
@@ -1711,7 +1711,7 @@ Deleting a key can drop a leaf below its minimum occupancy, which must be repair
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 45: B-Tree Leaf Underflow: Merge or Borrow
     accDescr: Graph with 4 nodes and 3 connections. Nodes: leaf underflows, sibling has spare key?, borrow from sibling, merge with sibling. Connections: leaf underflows to sibling has spare key?, sibling has spare key? to borrow from sibling (yes), sibling has spare key? to merge with sibling (no).
     A["leaf<br/>underflows"]:::blue
@@ -1933,7 +1933,7 @@ In a heap-organized table, a secondary index stores a `(page, slot)` pointer ins
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 47: Heap Table + Secondary Index via Pointer
     accDescr: Graph with 3 nodes and 2 connections. Nodes: secondary index key lookup, (page, slot) pointer, heap fetch actual row. Connections: secondary index key lookup to (page, slot) pointer, (page, slot) pointer to heap fetch actual row.
     A["secondary index<br/>key lookup"]:::blue
@@ -2040,7 +2040,7 @@ Size-tiered compaction merges several same-size SSTables into one larger table, 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 48: LSM Size-Tiered Compaction
     accDescr: Graph with 4 nodes and 3 connections. Nodes: SSTable 1, SSTable 2, SSTable 3, merged SSTable. Connections: SSTable 1 to merged SSTable, SSTable 2 to merged SSTable, SSTable 3 to merged SSTable.
     A["SSTable 1"]:::blue

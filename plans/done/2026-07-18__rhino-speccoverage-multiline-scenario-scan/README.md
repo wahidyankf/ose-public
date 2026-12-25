@@ -82,10 +82,10 @@ verification and a draft PR — see [delivery.md Phase 3](./delivery.md)), follo
 confirming ALL quality gates green, and then its own `[HUMAN]` merge (see
 [delivery.md's Multi-Repo rhino-cli Delivery note and Phase 4](./delivery.md)) — three peer PRs,
 each independently reviewed, gated, and merged, never a single PR with side-propagation. This is not
-the [multi-repo parity-planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md),
+the [multi-repo parity-planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md),
 which is **planning-only** (it produces per-repo plan documents, it does not execute propagation),
 nor the heavier
-[plan-multi-repo-parity-planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md),
+[plan-multi-repo-parity-planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md),
 which composes planning AND execution behind its own three-grill contract for objectives that need
 per-repo design-deviation grilling — unnecessary here since the change is a single verbatim diff with
 no cross-repo deviation. The `libs/web-ui` hack removal is **ose-public-only** — `libs/web-ui` is

@@ -399,7 +399,7 @@ TOTAL LIABILITIES + EQUITY        $35,000,000
 ### Financial Statement Relationships
 
 ```mermaid
-flowchart LR
+flowchart TD
  accTitle: Financial Statement Relationships
  accDescr: Flowchart with 8 nodes and 5 connections. Nodes: Income Statement Shows: Profitability, Net Income, Balance Sheet Shows: Financial Position, Assets: $35M, Debt: $11M, Equity: $20M, Cash Flow Statement Shows: Cash Movement, Cash: $5M. Connections: Income Statement Shows: Profitability to Net Income, Balance Sheet Shows: Financial Position to Assets: $35M, Balance Sheet Shows: Financial Position to Debt: $11M, Balance Sheet Shows: Financial Position to Equity: $20M, Cash Flow Statement Shows: Cash Movement to Cash: $5M.
  IS[Income Statement<br/>Shows: Profitability] --> NI[Net Income]
@@ -586,7 +586,7 @@ flowchart TD
 ### Ratio Analysis Summary
 
 ```mermaid
-flowchart LR
+flowchart TD
  accTitle: Ratio Analysis Summary
  accDescr: Flowchart with 8 nodes and 0 connections. Nodes: ROA: 16.07 Good, ROE: 28.13 Excellent, Current Ratio: 3.0 Very Healthy, Quick Ratio: 2.6 Strong, Debt/Equity: 0.55 Moderate, Debt/Assets: 31.4 Conservative, Asset Turnover: 1.43 Good, Inventory Turnover: 15 Efficient.
  subgraph "Profitability"

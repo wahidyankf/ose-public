@@ -20,13 +20,13 @@ Use `ephemeral` for restartable builds, tests, checks, and read-only reports who
 DAG writes only ignored/cache output; `service` for long-running or interactive processes; and
 `transactional` for resets, generators, and any command whose dependency closure writes tracked or
 explicitly requested report output. See
-[Resource-Aware Development](../../repo-governance/development/practice/resource-aware-development.md)
+[Resource-Aware Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development.md)
 for the governing class, retry, and serialization rules.
 
 ## Basic Project Commands
 
 > **Standard target names**: All target names follow
-> [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md). Use `test:quick` for
+> [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md). Use `test:quick` for
 > the fast quality gate, `test:unit` for isolated unit tests, `dev` for development servers, and `start`
 > for production server mode. Avoid `nx test`, `nx serve`, and other non-standard names.
 
@@ -370,7 +370,7 @@ jobs:
 > **Note**: `test:quick` is the required GitHub Actions status check before PR merge. Run impacted
 > Integration (`test:integration`) and E2E (`test:e2e`) targets manually during development or
 > review; scheduled workflows run the complete suites. Neither runtime layer runs on every PR. See
-> [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) for the full execution
+> [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for the full execution
 > model.
 
 ### Optimize CI with Caching
@@ -522,8 +522,8 @@ jq '.dependencies' graph.json
 
 ## Related Documentation
 
-- [Resource-Aware Development](../../repo-governance/development/practice/resource-aware-development.md) - Local HIPPO admission, workload classes, worker allocation, and correctness boundaries
-- [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) - Canonical target names, mandatory targets per project type, caching rules, and execution model
+- [Resource-Aware Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development.md) - Local HIPPO admission, workload classes, worker allocation, and correctness boundaries
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) - Canonical target names, mandatory targets per project type, caching rules, and execution model
 - [Add New App](./add-new-app.md)
 - [Add New Library](./add-new-lib.md)
 - [Monorepo Structure Reference](../reference/monorepo-structure.md)

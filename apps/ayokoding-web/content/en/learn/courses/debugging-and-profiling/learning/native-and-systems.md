@@ -242,7 +242,7 @@ function is visible in the crash backtrace.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 66: lldb Post-Mortem -- a Real Substitute
     accDescr: Graph with 5 nodes and 4 connections. Nodes: faulthandler._ sigsegv() REAL SIGSEGV, lldb -c core?, NOT available, macOS ReportCrash generates .ips report, symbolized backtrace crash_here() visible. Connections: faulthandler._ sigsegv() REAL SIGSEGV to lldb -c core?, lldb -c core? to NOT available (core dump generation fails on this sandbox), faulthandler._ sigsegv() REAL SIGSEGV to macOS ReportCrash generates .ips report, macOS ReportCrash generates .ips report to symbolized backtrace crash_here() visible.
     A["faulthandler._<br/>sigsegv()<br/>REAL SIGSEGV"]:::blue --> B{"lldb -c core?"}:::orange
@@ -669,7 +669,7 @@ regressions).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 72: One Repo, Two Bugs -- Correctness and Performance
     accDescr: Graph with 8 nodes and 7 connections. Nodes: git bisect run check_correctness.sh, commit 3 isolated (off-by-one), RED: test fails 7.5 != 10.0, fix correctness (qty, not qty-1), GREEN: test passes, profile_totals.py 653925.0us, fix perf regression (O(1) multiply), 9.4us + test STILL green. Connections: git bisect run check_correctness.sh to commit 3 isolated (off-by-one), commit 3 isolated (off-by-one) to RED: test fails 7.5 != 10.0, RED: test fails 7.5 != 10.0 to fix correctness (qty, not qty-1), fix correctness (qty, not qty-1) to GREEN: test passes, GREEN: test passes to profile_totals.py 653925.0us, profile_totals.py 653925.0us to fix perf regression (O(1) multiply), fix perf regression (O(1) multiply) to 9.4us + test STILL green.
     A["git bisect run<br/>check_correctness.sh"]:::blue --> B["commit 3 isolated<br/>(off-by-one)"]:::orange
@@ -990,7 +990,7 @@ unbounded version which would have grown proportionally every time.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 74: A Cache That Never Evicts
     accDescr: Graph with 5 nodes and 4 connections. Nodes: snap_a baseline, burst 1 fills cache to max_size, snap_b after burst 1, burst 2 evicts LRU entries, snap_c near-zero NET growth. Connections: snap_a baseline to burst 1 fills cache to max_size, burst 1 fills cache to max_size to snap_b after burst 1, snap_b after burst 1 to burst 2 evicts LRU entries, burst 2 evicts LRU entries to snap_c near-zero NET growth.
     A["snap_a<br/>baseline"]:::blue --> B["burst 1<br/>fills cache to<br/>max_size"]:::orange
@@ -1953,7 +1953,7 @@ confirmed: sys.monitoring's overhead is 1.8x lower than sys.settrace's, for the 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: learning/code/ex-80-sys-monitoring-low-overhead-tracer/comparetracers.py
     accDescr: Graph with 4 nodes and 4 connections. Nodes: no tracer 10.4ms, sys.settrace 87.7ms (+77.3ms), sys.monitoring 53.7ms (+43.3ms), 1.8x MORE overhead. Connections: no tracer 10.4ms to sys.settrace 87.7ms (+77.3ms), no tracer 10.4ms to sys.monitoring 53.7ms (+43.3ms), sys.settrace 87.7ms (+77.3ms) to 1.8x MORE overhead, sys.monitoring 53.7ms (+43.3ms) to 1.8x MORE overhead.
     A["no tracer<br/>10.4ms"]:::blue --> B["sys.settrace<br/>87.7ms (+77.3ms)"]:::orange

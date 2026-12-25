@@ -66,7 +66,7 @@ generated output's shape.
 
 The originating plan's `tech-docs.md` DD-6 lives in `plans/done/2026-07-18__e2e-scenario-coverage-gap-detector/`
 (archived, historical record — not meant to be edited post-archival per the
-[Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)'s
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)'s
 transient-log caveat, which is a distinct but analogous "done folders are historical" principle). This
 plan's own `tech-docs.md` (this file) is the new durable home for the current design decision; if a
 durable non-plan doc for the shipped `e2e-coverage` architecture exists by the time this plan executes

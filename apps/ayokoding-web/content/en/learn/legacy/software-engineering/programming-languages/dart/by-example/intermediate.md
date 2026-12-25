@@ -842,7 +842,7 @@ Transforming streams with map(), where(), and take() methods. Stream transformat
 - **fold**: Reduce stream to single value (awaits completion)
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 32: Stream Transformations
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Source Stream raw donations, Filtered Stream valid donations, Transformed Stream zakat amounts, Subscriber process results. Connections: Source Stream raw donations to Filtered Stream valid donations (where amount > 0), Filtered Stream valid donations to Transformed Stream zakat amounts (map to zakat), Transformed Stream zakat amounts to Subscriber process results (listen).
     Source[Source Stream<br/>raw donations] -->|where amount > 0| Filter[Filtered Stream<br/>valid donations]

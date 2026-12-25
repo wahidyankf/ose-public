@@ -1711,7 +1711,7 @@ MSW intercepts HTTP requests at the network level, enabling integration tests wi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 80: Integration Testing with MSW
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Code calls fetch(url), MSW Intercepts at Network Layer, Match Handler, Return Mock Response, Code receives Response. Connections: Code calls fetch(url) to MSW Intercepts at Network Layer, MSW Intercepts at Network Layer to Match Handler, Match Handler to Return Mock Response, Return Mock Response to Code receives Response.
     A["Code calls<br/>fetch#40;url#41;"] --> B["MSW Intercepts<br/>at Network Layer"]

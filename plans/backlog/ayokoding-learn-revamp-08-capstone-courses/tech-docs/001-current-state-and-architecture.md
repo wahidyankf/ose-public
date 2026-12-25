@@ -72,7 +72,7 @@ This plan gives the AI path its goal and a core that is the goal's closure:
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Capstone content, code, and manifest data flow
   accDescr: Capstone course Markdown and frontmatter are read by the content repository and by the content-shape unit test. Capstone code units are run only by the author. The AI Engineer manifest is parsed by the course-paths schema and checked by the integrity and AI manifest tests. The quality gates read the course Markdown and the code and judge it.
   C["content/en/learn/<br/>courses/&lt;slug&gt;/<br/>Markdown +<br/>frontmatter"] --> R["content repository<br/>ContentMeta"]

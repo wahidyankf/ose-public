@@ -31,7 +31,7 @@ env config + server secrets (co-12, co-13) [x] logs + health check (co-14) [x] b
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: The capstone: a fully self-hosted service on one box
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Step 1 01-setup.sh provision + harden + firewall co-02 to co-05, Step 2 02-service-and- proxy.sh systemd + TLS proxy + restart co-06 to co-10, co-15, Step 3 03-config-and- backup.sh env + secrets + backup + restore co-12, co-13, co-19, Step 4 04-paas-contrast.md git-push PaaS + trade-off co-16, co-20. Connections: Step 1 01-setup.sh provision + harden + firewall co-02 to co-05 to Step 2 02-service-and- proxy.sh systemd + TLS proxy + restart co-06 to co-10, co-15, Step 2 02-service-and- proxy.sh systemd + TLS proxy + restart co-06 to co-10, co-15 to Step 3 03-config-and- backup.sh env + secrets + backup + restore co-12, co-13, co-19, Step 3 03-config-and- backup.sh env + secrets + backup + restore co-12, co-13, co-19 to Step 4 04-paas-contrast.md git-push PaaS + trade-off co-16, co-20.
     A["Step 1<br/>01-setup.sh<br/>provision + harden +<br/>firewall<br/>co-02 to co-05"]:::blue --> B["Step 2<br/>02-service-and-<br/>proxy.sh<br/>systemd + TLS proxy<br/>+ restart<br/>co-06 to co-10,<br/>co-15"]:::orange

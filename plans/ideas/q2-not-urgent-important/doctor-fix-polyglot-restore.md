@@ -40,11 +40,11 @@ rediscovery cost.
 - **Worktree Toolchain Initialization** — the validate-then-provision-on-drift entry point this idea
   would complement, and whose per-project restoration page already documents the manual
   `dotnet restore` step.
-  [worktree-setup.md](../../../repo-governance/development/workflow/worktree-setup.md)
+  [worktree-setup.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
 - **Reproducible Environments convention** — already documents Volta/npm/lockfile reproducibility;
   the natural home for a "per-project restore" troubleshooting note, and where a `npm dedupe`
   workaround for the npm-hoisting variant of this gap was already landed inline by this plan.
-  [reproducible-environments.md](../../../repo-governance/development/workflow/reproducible-environments.md)
+  [reproducible-environments.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/reproducible-environments.md)
 
 ## Proposed direction (sketch)
 

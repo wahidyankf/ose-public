@@ -32,7 +32,7 @@ Complete reference for Nx workspace configuration files, options, and settings.
 ### Complete Example
 
 > **Note**: `targetDefaults` uses the canonical target names defined in
-> [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md). Runtime targets are
+> [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md). Runtime targets are
 > `test:unit`, `test:integration`, and `test:e2e`; the static behaviour corpus target is
 > `test:behaviour:coverage`, which runs `./rhino behaviour coverage validate`. `test:quick` composes
 > Unit runtime with that static check. See the governance document for role-specific applicability
@@ -185,7 +185,7 @@ Default configuration for targets across all projects.
 **Standard target names**: Use `test:quick`; the applicable runtime targets `test:unit`,
 `test:integration`, and `test:e2e`; and the static `test:behaviour:coverage` target, which runs
 `./rhino behaviour coverage validate`. Do not use a generic `test` target. See
-[Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) for the complete
+[Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for the complete
 role-based standard.
 
 **Codegen dependency chain** (demo apps): All demo app `typecheck` and `build` targets must declare `dependsOn: ["codegen"]`. This ensures generated types from the OpenAPI spec are always up to date before type checking or building. Example:
@@ -356,7 +356,7 @@ Per-project:
 }
 ```
 
-**Target names follow [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md)**:
+**Target names follow [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)**:
 `test:quick` is the mandatory fast quality gate, `test:unit` runs isolated Unit tests with a 99% line
 threshold configured in `vitest.config.ts`, and `test:behaviour:coverage` runs the shared behaviour
 corpus check. Avoid generic `test` targets and no-op placeholders.
@@ -632,7 +632,7 @@ Nx wrapper scripts.
 }
 ```
 
-**Note**: Use `test:quick` (not `test`) as the standard fast quality gate target. See [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) for canonical target names.
+**Note**: Use `test:quick` (not `test`) as the standard fast quality gate target. See [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for canonical target names.
 
 #### Runtime and package-manager pins
 
@@ -707,7 +707,7 @@ NX_DAEMON=false ./hippo run --class transactional --resource-tier standard --dis
 
 ## Related Documentation
 
-- [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) - Canonical target names, mandatory targets per project type, caching rules, and build output conventions
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) - Canonical target names, mandatory targets per project type, caching rules, and build output conventions
 - [How to Add New App](../how-to/add-new-app.md)
 - [How to Add New Library](../how-to/add-new-lib.md)
 - [How to Run Nx Commands](../how-to/run-nx-commands.md)

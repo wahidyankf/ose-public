@@ -292,7 +292,7 @@ async fn main() {
 Axum's `State` extractor injects shared application state into handlers. The state must be `Clone + Send + Sync + 'static`.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 6: Shared State with State Extractor
     accDescr: Graph with 5 nodes and 4 connections. Nodes: App Startup with_state(App State), Router, Handler A State<App State>, Handler B State<App State>, Handler C State<App State>. Connections: App Startup with_state(App State) to Router, Router to Handler A State<App State>, Router to Handler B State<App State>, Router to Handler C State<App State>.
     A["App Startup<br/>with_state#40;App<br/>State#41;"] --> B["Router"]

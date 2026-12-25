@@ -25,7 +25,7 @@ names, but none exposes per-adapter behavior-compliance targets.
 | `specs/libs/web-ui-token`      |             1 |
 
 [Repo-grounded] OSE's existing
-[Three-Level Testing Standard](../../../../repo-governance/development/quality/three-level-testing-standard.md)
+[Three-Level Testing Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/three-level-testing-standard.md)
 already gives unit, integration, and E2E different runtime boundaries and keeps integration/E2E out
 of `test:quick`. Its current structural `specs:behavior:coverage` target, however, proves shared step
 availability rather than a complete owner × adapter matrix.

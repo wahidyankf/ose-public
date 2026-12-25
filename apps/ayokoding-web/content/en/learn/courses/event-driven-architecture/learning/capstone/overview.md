@@ -14,7 +14,7 @@ consumer turns redelivery into one effect; a saga compensates a failed payment; 
 reaches a dead-letter queue.
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: OrderPlaced fact, Event store and outbox, Local broker relay, Idempotent CQRS projection, Saga, Compensation, DLQ. Connections: OrderPlaced fact to Event store and outbox, Event store and outbox to Local broker relay, Local broker relay to Idempotent CQRS projection, Local broker relay to Saga, Saga to Compensation (failure), Local broker relay to DLQ (poison).
     A[OrderPlaced fact] --> B[Event store and<br/>outbox]

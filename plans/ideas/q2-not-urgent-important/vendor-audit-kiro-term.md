@@ -30,7 +30,7 @@ so it is cheapest to close before the first mention lands, not after.
 ## Prior art / precedents
 
 - **Governance Vendor-Independence convention** — the rule the scanner enforces and whose companion term
-  table must stay in sync with the denylist. [vendor-independence](../../../repo-governance/conventions/structure/governance-vendor-independence.md)
+  table must stay in sync with the denylist. [vendor-independence](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md)
 - **OWASP allowlist-over-denylist guidance** — the security principle behind the "denylist fails open on
   every unnamed term" critique in the out-of-scope redesign. [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)
 - **Kiro (AWS)** — the Amazon Q successor tool whose term the scanner must learn to catch. [kiro.dev](https://kiro.dev/)

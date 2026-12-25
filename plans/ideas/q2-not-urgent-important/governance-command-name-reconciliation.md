@@ -65,7 +65,7 @@ future plan:
 
 - **`plan validate` has no replacement command.** The pinned Rhino has no `plan` command family:
   `./rhino --help` lists none, and `./rhino plan validate` exits with `unrecognized command`. The
-  [Plan Validator Contract](../../../repo-governance/conventions/structure/plan-validator-contract.md)
+  [Plan Validator Contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plan-validator-contract.md)
   freezes the plan-structure rules but says the catalog ships no validator, and `repo-config.yml`
   declares no plan-structure gate: `./rhino gate list` shows only generic Markdown checks (front
   matter, heading hierarchy, naming, Mermaid) for plans. The Plans Convention's own Validation sections

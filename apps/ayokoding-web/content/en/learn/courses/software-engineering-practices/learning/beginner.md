@@ -739,7 +739,7 @@ jobs: # => co-08: three ordered, GATED stages follow, cheapest first
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: ex-14: a minimal 3-stage pipeline -- lint, then test, then build, as ordered, GATED stages
     accDescr: Graph with 3 nodes and 2 connections. Nodes: lint ruff check + format, test pytest, build python -m build. Connections: lint ruff check + format to test pytest (needs), test pytest to build python -m build (needs).
     A["lint<br/>ruff check + format"]:::blue -->|needs| B["test<br/>pytest"]:::orange

@@ -286,7 +286,7 @@ describe("CLI demonstration", () => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 6: Equality Matchers - toBe vs toEqual
     accDescr: Graph with 4 nodes and 2 connections. Nodes: toBe(), Object.is() Reference Equality, toEqual(), Deep Comparison Structural Equality. Connections: toBe() to Object.is() Reference Equality, toEqual() to Deep Comparison Structural Equality.
     A["toBe#40;#41;"] --> B["Object.is#40;#41;<br/>Reference Equality"]
@@ -1282,7 +1282,7 @@ describe("todo tests", () => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 23: test.each - Parameterized Tests
     accDescr: Graph with 4 nodes and 3 connections. Nodes: test. each(data), Test with Input 1, Test with Input 2, Test with Input N. Connections: test. each(data) to Test with Input 1, test. each(data) to Test with Input 2, test. each(data) to Test with Input N.
     A["test.<br/>each#40;data#41;"] --> B["Test with Input 1"]
@@ -1794,7 +1794,7 @@ test("spyOn console.log", () => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 30: Timer Mocks - vi.useFakeTimers
     accDescr: Graph with 5 nodes and 5 connections. Nodes: vi.useFake Timers(), Replace setTimeout setInterval, Date, vi.advanceTimersBy Time(ms) Fast-forward time, vi. runAllTimers() Execute all pending, Callbacks Execute Instantly. Connections: vi.useFake Timers() to Replace setTimeout setInterval, Date, Replace setTimeout setInterval, Date to vi.advanceTimersBy Time(ms) Fast-forward time, Replace setTimeout setInterval, Date to vi. runAllTimers() Execute all pending, vi.advanceTimersBy Time(ms) Fast-forward time to Callbacks Execute Instantly, vi. runAllTimers() Execute all pending to Callbacks Execute Instantly.
     A["vi.useFake<br/>Timers#40;#41;"] --> B["Replace setTimeout<br/>setInterval, Date"]

@@ -467,7 +467,7 @@ if __name__ == "__main__":  # => guards the module-level call so importing this 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: learning/code/ex-53-cprofile-to-flame-graph/recordflamegraphandcompare.py
     accDescr: Graph with 6 nodes and 6 connections. Nodes: workload.prof cProfile, gprof2dot self-time, mini_sampler widest leaf frame, <genexpr> 66.29 self time, <genexpr> 73.1 of samples, same function, independently confirmed. Connections: workload.prof cProfile to gprof2dot self-time, workload.prof cProfile to mini_sampler widest leaf frame, gprof2dot self-time to <genexpr> 66.29 self time, mini_sampler widest leaf frame to <genexpr> 73.1 of samples, <genexpr> 66.29 self time to same function, independently confirmed, <genexpr> 73.1 of samples to same function, independently confirmed.
     A["workload.prof<br/>cProfile"]:::blue --> B["gprof2dot<br/>self-time %"]:::orange
@@ -525,7 +525,7 @@ CLI `pdb` stopping at the identical line.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 54: A Real Neovim DAP Breakpoint
     accDescr: Graph with 5 nodes and 4 connections. Nodes: nvim-dap toggle_breakpoint(), dap.run() launches debugpy, target.py hits the breakpoint, scopes + variables request, Locals scope == CLI pdbs p output. Connections: nvim-dap toggle_breakpoint() to dap.run() launches debugpy, dap.run() launches debugpy to target.py hits the breakpoint, target.py hits the breakpoint to scopes + variables request (stopped event), scopes + variables request to Locals scope == CLI pdbs p output.
     A["nvim-dap<br/>toggle_breakpoint()"]:::blue --> B["dap.run()<br/>launches debugpy"]:::orange
@@ -1344,7 +1344,7 @@ if __name__ == "__main__":  # => guards the module-level call so importing this 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: learning/code/ex-60-multiprocessing-vs-threading-profiling/cpubound.py
     accDescr: Graph with 5 nodes and 4 connections. Nodes: 1 worker alone 0.55s (baseline), 4 threads 2.01s -- 3.68x, 4 processes 0.57s -- 1.05x, GIL serializes: close to 4x, real parallel cores: well under 4x. Connections: 1 worker alone 0.55s (baseline) to 4 threads 2.01s -- 3.68x, 1 worker alone 0.55s (baseline) to 4 processes 0.57s -- 1.05x, 4 threads 2.01s -- 3.68x to GIL serializes: close to 4x, 4 processes 0.57s -- 1.05x to real parallel cores: well under 4x.
     A["1 worker alone<br/>0.55s (baseline)"]:::blue --> B["4 threads<br/>2.01s -- 3.68x"]:::orange
@@ -1395,7 +1395,7 @@ bisectable performance regression.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 61: git bisect run for a Performance Regression
     accDescr: Graph with 6 nodes and 5 connections. Nodes: commit 1 O(n), under threshold, commit 2 O(n), under threshold, commit 3 O(n), under threshold, commit 4 O(n^2) swapped in -- BAD, commit 5 still over threshold, commit 6 still over threshold (HEAD). Connections: commit 1 O(n), under threshold to commit 2 O(n), under threshold, commit 2 O(n), under threshold to commit 3 O(n), under threshold, commit 3 O(n), under threshold to commit 4 O(n^2) swapped in -- BAD, commit 4 O(n^2) swapped in -- BAD to commit 5 still over threshold, commit 5 still over threshold to commit 6 still over threshold (HEAD).
     A["commit 1<br/>O(n), under<br/>threshold"]:::teal --> B["commit 2<br/>O(n), under<br/>threshold"]:::teal

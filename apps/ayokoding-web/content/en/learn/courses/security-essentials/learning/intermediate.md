@@ -170,7 +170,7 @@ value, flipping a real CLI into a hidden mode.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 29: Argument Injection -- Not Just Shell Injection
     accDescr: Graph with 6 nodes and 4 connections. Nodes: user input: --dump-config, argv, no [--] separator, hidden branch fires, same input, argv with [--] separator added, literal filename, flag inert. Connections: user input: --dump-config to argv, no [--] separator, argv, no [--] separator to hidden branch fires (seen as a flag), same input to argv with [--] separator added, argv with [--] separator added to literal filename, flag inert (seen as positional).
     A["user input:<br/>--dump-config"]:::blue --> B["argv, no #91;--#93;<br/>separator"]:::orange
@@ -1007,7 +1007,7 @@ login.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 36: Session Fixation
     accDescr: Graph with 5 nodes and 4 connections. Nodes: attacker visits site gets sid=X, attacker tricks victim into using sid=X, victim logs in sid=X now privileged, attacker reuses sid=X -- now logged in as victim, attackers old sid=X is dead. Connections: attacker visits site gets sid=X to attacker tricks victim into using sid=X, attacker tricks victim into using sid=X to victim logs in sid=X now privileged, victim logs in sid=X now privileged to attacker reuses sid=X -- now logged in as victim (sid unchanged), victim logs in sid=X now privileged to attackers old sid=X is dead (sid regenerated).
     A["attacker visits site<br/>gets sid=X"]:::blue --> B["attacker tricks<br/>victim<br/>into using sid=X"]:::orange
@@ -2183,7 +2183,7 @@ owner) the power to lock the real owner out entirely -- a genuine denial-of-serv
 
 ```mermaid
 %% Color Palette: Blue #0173B2 decision, Teal #029E73 backoff (safe), Orange #DE8F05 lockout (DoS risk)
-flowchart LR
+flowchart TD
     accTitle: Example 47: Account Lockout vs. Throttle
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: Wrong password attempt, Which policy?, Sleep grows each failure, Owner still logs in, just slower, 3+ failures?, Account locked for EVERYONE, owner too, Attempt proceeds. Connections: Wrong password attempt to Which policy?, Which policy? to Sleep grows each failure (Backoff), Sleep grows each failure to Owner still logs in, just slower, Which policy? to 3+ failures? (Hard lockout), 3+ failures? to Account locked for EVERYONE, owner too (Yes), 3+ failures? to Attempt proceeds (No).
     A["Wrong password<br/>attempt"]:::blue --> B{"Which<br/>policy?"}:::blue

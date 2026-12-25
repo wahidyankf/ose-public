@@ -267,7 +267,7 @@ Sentinel is HashiCorp's policy-as-code framework embedded in Terraform Cloud/Ent
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 61: Sentinel Policy Enforcement
   accDescr: Graph with 7 nodes and 6 connections. Nodes: terraform plan, Sentinel Engine, Policy Check, terraform apply, Warning + Apply, Override Required, Apply Blocked. Connections: terraform plan to Sentinel Engine, Sentinel Engine to Policy Check, Policy Check to terraform apply (Pass), Policy Check to Warning + Apply (Fail (Advisory)), Policy Check to Override Required (Fail (Soft-Mandatory)), Policy Check to Apply Blocked (Fail (Hard-Mandatory)).
   A["terraform plan"] --> B["Sentinel Engine"]
@@ -952,7 +952,7 @@ Terratest is a Go library that writes automated tests for Terraform infrastructu
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 69: Terratest for Infrastructure Testing
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Test Code (Go), Deploy + Provision terraform apply, Real AWS/GCP/Azure Assertions run, terraform destroy, Log failure + destroy. Connections: Test Code (Go) to Deploy + Provision terraform apply, Deploy + Provision terraform apply to Real AWS/GCP/Azure Assertions run, Real AWS/GCP/Azure Assertions run to terraform destroy (Pass), Real AWS/GCP/Azure Assertions run to Log failure + destroy (Fail).
   A["Test Code (Go)"] --> B["Deploy + Provision<br/>terraform apply"]

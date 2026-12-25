@@ -149,15 +149,15 @@ edges are pushes to the already-open PR, not new PRs.
 
 ## Related
 
-- [Platform Bindings Catalog](../../../docs/reference/platform-bindings.md) — the artifact this plan
+- [Platform Bindings Catalog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/docs/reference/platform-bindings.md) — the artifact this plan
   mechanizes
-- [Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md) —
+- [Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md) —
   the two-tier binding model and no-shadowing rule
-- [Repository Harness Compatibility Quality Gate](../../../repo-governance/workflows/repo/repo-harness-compatibility-quality-gate.md) —
+- [Repository Harness Compatibility Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/repo/repo-harness-compatibility-quality-gate.md) —
   the existing drift-detection workflow nothing schedules
 - [harness-binding-catalog-drift](../../ideas/q2-not-urgent-important/harness-binding-catalog-drift.md) —
   the idea brief this plan supersedes for the three surviving harnesses
-- [Governance Word Budget Convention](../../../repo-governance/conventions/structure/governance-word-budget.md) —
+- [Governance Word Budget Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-word-budget.md) —
   the 500-word fail threshold this plan extends coverage of
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

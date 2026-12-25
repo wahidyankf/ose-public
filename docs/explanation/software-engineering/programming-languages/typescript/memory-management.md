@@ -40,7 +40,7 @@ V8 organizes memory into different spaces optimized for different object lifespa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: V8 Memory Spaces Architecture
     accDescr: V8 Heap leads to New Space Young Generation 1-8 MB; V8 Heap leads to Old Space Old Generation Variable size; V8 Heap leads to Large Object Space > 1 MB objects; and 5 more links.
     Heap["V8 Heap"]:::blue

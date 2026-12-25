@@ -31,5 +31,5 @@ additional human authentication step is needed. The terminal action remains exec
 the allowed fallback; re-probe if deployment observation later fails. This changes neither an
 acceptance criterion nor the installation, publication, or local runtime proof obligations.
 
-See the [Vercel capability convention](../../../../../repo-governance/development/infra/vercel-mcp.md)
-and its [degraded-mode rule](../../../../../repo-governance/development/infra/vercel-mcp/identifier-hygiene-degraded-mode-and-when-to-check.md).
+See the [Vercel capability convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/vercel-mcp.md)
+and its [degraded-mode rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/vercel-mcp/identifier-hygiene-degraded-mode-and-when-to-check.md).

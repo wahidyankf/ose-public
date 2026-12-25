@@ -12,7 +12,7 @@ beyond exporting those values.
 ## Consuming Boundary
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Consuming Boundary
     accDescr: web-ui components leads to web-ui-token; organiclever apps leads to web-ui-token; ose apps leads to web-ui-token; web-ui-token leads to Tailwind v4 theme layer.
     UI[web-ui components] --> TOK[web-ui-token]

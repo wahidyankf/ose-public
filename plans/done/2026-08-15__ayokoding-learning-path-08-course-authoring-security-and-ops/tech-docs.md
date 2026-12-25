@@ -5,7 +5,7 @@
 `custodied-by:ayokoding-learning-path-02-schema-and-prerequisite-dag` — this plan **reads** the shared
 course corpus custodied by that plan but never edits, copies, or forks any file under it. Any needed
 change to that corpus is routed to plan 02's own follow-up mechanism as a change request, per the
-[Learning-Plan Syllabus Convention §Custody Rule](../../../repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
+[Learning-Plan Syllabus Convention §Custody Rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
 
 ## Overview
 
@@ -334,7 +334,7 @@ no render.**
 
 ### Specs & Gherkin (app-code) exemption
 
-The [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+The [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 binds app/lib code changes to companion `specs/` Gherkin. This plan changes **no app or lib code** — it
 adds content under `apps/ayokoding-www/content/`, exempt from `specs:coverage`. The five Gherkin
 scenarios in [`prd.md`](./prd.md#acceptance-criteria-gherkin) are **content-level acceptance criteria**,
@@ -344,7 +344,7 @@ its verification phase to prove it introduced no regression.
 
 ### TDD exemption (this plan ships no application code)
 
-The [Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md)
+The [Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md)
 mandates an explicit RED → GREEN → REFACTOR three-substep shape for every **code**-delivery step. This
 plan has none. Its delivery steps produce prose, worked examples, and colocated runnable `code/`
 samples that are course material, not application code: no importable module, no test target, no

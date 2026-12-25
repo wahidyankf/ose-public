@@ -258,7 +258,7 @@ An actor pool holds an array of worker `ActorRef`s in context. A dispatcher mach
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 57: Actor Pools — Round-Robin Worker Dispatch
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Dispatcher, Worker 0, Worker 1, Worker 2. Connections: Dispatcher to Worker 0 (round-robin JOB), Dispatcher to Worker 1 (round-robin JOB), Dispatcher to Worker 2 (round-robin JOB).
     D["Dispatcher"]:::blue
@@ -1353,7 +1353,7 @@ export const formMachine = createMachine(
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 65: XState + Effect.ts
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Effect pipeline (typed errors), Effect.runPromise (bridge), XState fromPromise (actor), Machine onDone / onError. Connections: Effect pipeline (typed errors) to Effect.runPromise (bridge) (Effect<A, E, R>), Effect.runPromise (bridge) to XState fromPromise (actor) (Promise<A>), XState fromPromise (actor) to Machine onDone / onError (output / error).
     E["Effect pipeline<br/>(typed errors)"]:::teal
@@ -2320,7 +2320,7 @@ XState v5 renames and restructures several core APIs. This example shows the mos
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 75: XState v4 → v5 Migration Reference
     accDescr: Graph with 8 nodes and 4 connections. Nodes: interpret(machine), Machine(config), services: src, assign( obj ), create Actor(machine), createMachine( config), actors: src, assign(fn) or inline. Connections: interpret(machine) to create Actor(machine) (migrates to), Machine(config) to createMachine( config) (migrates to), services: src to actors: src (migrates to), assign( obj ) to assign(fn) or inline (migrates to).
     subgraph v4["XState v4 API"]

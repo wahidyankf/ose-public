@@ -8,7 +8,7 @@ weight: 20
 Examples 25–50 move from generic code and algorithms into modern C++ ownership, copy/move policy, polymorphism, and error representation. The productive default is explicit ownership and standard-library composition.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: unique_ptr, resource, shared_ptr. Connections: unique_ptr to resource (single owner), shared_ptr to resource (shared owner).
   U["unique_ptr"] -->|"single owner"| R["resource"]

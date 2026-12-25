@@ -776,7 +776,7 @@ The `diff` command compares two database schemas and reports structural differen
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 43: diff Command
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Reference DB - Production, diff Command, Target DB - Staging, Missing Tables, Extra Columns, Index Differences, Constraint Differences. Connections: Reference DB - Production to diff Command, Target DB - Staging to diff Command, diff Command to Missing Tables, diff Command to Extra Columns, diff Command to Index Differences, diff Command to Constraint Differences.
     A[Reference DB -<br/>Production] --> C[diff Command]

@@ -20,7 +20,7 @@ _ex-61 &middot; exercises co-23, co-14_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 61: http.client -- a GET Request via the Standard Library
     accDescr: Graph with 4 nodes and 3 connections. Nodes: DNS lookup co-03, TCP handshake co-07, HTTPConnection. request() writes request line + headers, getresponse() parses status + headers. Connections: DNS lookup co-03 to TCP handshake co-07, TCP handshake co-07 to HTTPConnection. request() writes request line + headers, HTTPConnection. request() writes request line + headers to getresponse() parses status + headers.
     A["DNS lookup<br/>co-03"]:::blue --> B["TCP handshake<br/>co-07"]:::orange

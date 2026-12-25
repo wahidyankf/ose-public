@@ -44,5 +44,5 @@ project's `install` target.
   actions
 - [CI/CD reference](../../docs/reference/system-architecture/ci-cd.md) — the
   broader quality and delivery model
-- [CI conventions](../../repo-governance/development/infra/ci-conventions.md)
+- [CI conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/ci-conventions.md)
   — repository standards for workflow design

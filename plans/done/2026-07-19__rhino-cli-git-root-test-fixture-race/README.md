@@ -18,7 +18,7 @@ isolated to a throwaway fixture.
 Surfaced 4 times during `plans/done/2026-07-18__e2e-scenario-coverage-gap-detector`'s PR #66
 PR-review maker→fixer cycles (cycles 5, 6, and twice more), each time during a
 `pr-review-fixer`'s `nx affected -t typecheck lint test:quick specs:coverage` run. Filed per the
-[Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 code-routing rule (a code-homed learning always becomes a backlog plan, never landed inline in the
 originating plan's PR).
 
@@ -70,7 +70,7 @@ contents.
 
 ## Related
 
-- [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+- [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 - [Git Identity Guardrail](../../../AGENTS.md#reproducible-environments)
 - `plans/done/2026-07-18__e2e-scenario-coverage-gap-detector/learnings.md` — full incident detail.
 

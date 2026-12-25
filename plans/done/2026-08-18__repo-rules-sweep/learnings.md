@@ -177,7 +177,7 @@ The other five extensions are aspiration, and the convention does not distinguis
 that is enforced.
 
 **A fifth, structural point for WS-B to decide**: the normative pointer to
-[Ordinal Filename Prefixes](../../../repo-governance/conventions/structure/ordinal-filename-prefixes.md)
+[Ordinal Filename Prefixes](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/ordinal-filename-prefixes.md)
 currently lives in a Principles-Implemented bullet. Normative content in a rationale section is easy
 to miss; it belongs in The Rule or in Exceptions.
 

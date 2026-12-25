@@ -1354,7 +1354,7 @@ A single-file tour of the four essential creational patterns -- factory method, 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 67: GoF Gallery -- Creational Patterns
     accDescr: Graph with 4 nodes and 0 connections. Nodes: Factory Method shape_factory(), Abstract Factory DarkWidgetFactory, Builder RequestBuilder, Singleton AppConfig.
     A["Factory Method<br/>shape_factory()"]:::blue
@@ -3358,7 +3358,7 @@ _ex-77 &middot; exercises co-25, co-02_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 77: Strategy -- Registry-Driven Plugin System
     accDescr: Graph with 4 nodes and 3 connections. Nodes: checkout() (core), PricingStrategy Registry (name -> strategy), StandardPricing (core, built-in), BlackFridayPricing (third-party plugin). Connections: checkout() (core) to PricingStrategy Registry (name -> strategy), StandardPricing (core, built-in) to PricingStrategy Registry (name -> strategy) (registers into), BlackFridayPricing (third-party plugin) to PricingStrategy Registry (name -> strategy) (registers into).
     A["checkout()<br/>(core)"]:::blue --> B["PricingStrategy<br/>Registry<br/>(name -> strategy)"]:::orange
@@ -4551,7 +4551,7 @@ Places the transition-table FSM (ex-81) side by side with the boolean-flag order
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 84: Transition-Table FSM vs. Boolean-Flag Soup -- a Direct Contrast
     accDescr: Graph with 5 nodes and 3 connections. Nodes: is_paid=False, is_shipped=True (illegal, yet representable), created, paid, shipped, delivered. Connections: created to paid, paid to shipped, shipped to delivered.
     subgraph FlagOrder["Boolean flags: 8<br/>representable<br/>combinations"]

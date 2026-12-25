@@ -772,7 +772,7 @@ Before deploying to production:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Blue-Green Deployment
     accDescr: Load Balancer leads to Blue Environment Current; Load Balancer leads to Green Environment New Version; Switch Traffic leads to Load Balancer.
     A["Load Balancer"]:::blue

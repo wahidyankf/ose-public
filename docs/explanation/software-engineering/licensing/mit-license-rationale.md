@@ -112,5 +112,5 @@ for that positioning.
 ## Related Documentation
 
 - [LICENSING-NOTICE.md](../../../../LICENSING-NOTICE.md) — Licensing structure summary
-- [Per-Directory Licensing Convention](../../../../repo-governance/conventions/structure/licensing.md) — License file placement rules
+- [Per-Directory Licensing Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/licensing.md) — License file placement rules
 - [Licensing Decisions](./licensing-decisions.md) — Analysis of notable dependency licenses

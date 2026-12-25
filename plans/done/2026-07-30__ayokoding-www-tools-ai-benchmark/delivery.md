@@ -35,9 +35,9 @@ Three standing constraints govern every step below.
 
 ## Worktree
 
-Per [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md)
+Per [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md)
 and the **One-Worktree-One-PR HARD RULE** in
-[plan-planning.md §Planning Granularity](../../../repo-governance/workflows/plan/plan-planning.md#one-branch-one-pr-one-delivery-unit-hard-rule),
+[plan-planning.md §Planning Granularity](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#one-branch-one-pr-one-delivery-unit-hard-rule),
 each **delivery unit** — the phase groupings named in the [Delivery Boundaries](#delivery-boundaries)
 table below — gets its **own** worktree: one worktree → one branch → one PR → one delivery unit,
 never a worktree shared across units.
@@ -63,8 +63,8 @@ the latest `origin/main` when missing, syncs with `origin/main` before implement
 unit's worktree once that unit's own PR lands — never deferred to plan end (see each unit's own
 Phase N Gate).
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -78,8 +78,8 @@ its boundary commit to the same worktree's branch and open no PR of their own.
 **Phase 0 is excluded from all of it**: it is local setup and baseline only — it opens no PR, pushes
 no branch, runs no review cycle, and merges nothing. Its evidence artifacts ride the Phase 1 PR.
 
-See [Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
-and the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+See [Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+and the [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 
 ## Parallelization Model
 
@@ -128,9 +128,9 @@ flowchart TB
 
 Each row below gets its **own** worktree and branch — one worktree → one branch → one PR → one
 delivery unit, never a worktree shared across units — per
-[Plans Organization Convention §PRs Open at Delivery Boundaries](../../../repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-rules.md#prs-open-at-delivery-boundaries-not-every-phase-hard-rule)
+[Plans Organization Convention §PRs Open at Delivery Boundaries](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-rules.md#prs-open-at-delivery-boundaries-not-every-phase-hard-rule)
 and the One-Worktree-One-PR HARD RULE in
-[plan-planning.md §Planning Granularity](../../../repo-governance/workflows/plan/plan-planning.md#one-branch-one-pr-one-delivery-unit-hard-rule).
+[plan-planning.md §Planning Granularity](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#one-branch-one-pr-one-delivery-unit-hard-rule).
 Phase 0 works inside unit 1's worktree (see [Worktree](#worktree)); every other unit provisions its
 own worktree at the start of its first phase and removes it once its PR merges.
 
@@ -369,7 +369,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 
 > _Suggested executor: `swe-ui-maker` for the tokens; the design finalists are authored per the
 > `swe-developing-frontend-ui` skill and the
-> [UI Mockups in Plan Docs convention](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope)._
+> [UI Mockups in Plan Docs convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope)._
 >
 > The low-fidelity tier, the named selection, the decision record, the responsive strategy, and both
 > hi-fidelity finalists (each committed as a hand-authored `.svg` source rendered via `rsvg-convert`
@@ -1327,7 +1327,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 
 ### Route and content shell
 
-> _Split per [Test-Driven Development Convention §Gherkin-Tagged Delivery Steps](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps):
+> _Split per [Test-Driven Development Convention §Gherkin-Tagged Delivery Steps](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps):
 > one cycle per scenario, never bundled. AC-1 (English) and AC-2 (Indonesian) each get their own
 > RED → GREEN cycle, for both the unit binding and the `@e2e` binding._
 
@@ -1561,7 +1561,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 
 ### Honesty surface
 
-> _Split per [Test-Driven Development Convention §Gherkin-Tagged Delivery Steps](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps):
+> _Split per [Test-Driven Development Convention §Gherkin-Tagged Delivery Steps](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps):
 > one cycle per scenario. AC-29 (snapshot date) and AC-32 (how-to-read disclosure) are unrelated
 > behaviors that happen to land in the same `<SHELL>how-to-read.tsx` component, so each gets its own
 > RED → GREEN cycle rather than one bundled RED._
@@ -1719,7 +1719,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 - [x] [AI] `npx nx affected -t typecheck lint` exits 0
   - **Date**: 2026-07-29
   - **Status**: done
-  - **Notes**: fresh (`--skip-nx-cache`) run — `Successfully ran targets typecheck, lint for 25 projects and 6 tasks they depend on`. Fixed 2 preexisting unused-import lint warnings in `core/url-state.ts` (`BANDS`, `HARNESS_IDS` imported but only referenced in JSDoc `{@link}` tags) as part of this gate. **Correction (recorded during PR review, cycle 1)**: this fix was NOT committed separately as the repo's own separate-commit rule (`delivery.md:206-209` and `AGENTS.md` §Git Workflow's "Split by domain/concern") requires — it shipped bundled inside commit `84318e982` together with all 14 new Phase-5 feature files. That commit is already published, and rewriting a published commit is forbidden by [No Destructive Git Operations](../../../repo-governance/development/workflow/no-destructive-git-operations.md), so the bundling itself stands as a recorded process miss rather than being corrected retroactively. The original note's "Iron Rule 3/7" citation does not correspond to any rule defined in this plan and has been dropped.
+  - **Notes**: fresh (`--skip-nx-cache`) run — `Successfully ran targets typecheck, lint for 25 projects and 6 tasks they depend on`. Fixed 2 preexisting unused-import lint warnings in `core/url-state.ts` (`BANDS`, `HARNESS_IDS` imported but only referenced in JSDoc `{@link}` tags) as part of this gate. **Correction (recorded during PR review, cycle 1)**: this fix was NOT committed separately as the repo's own separate-commit rule (`delivery.md:206-209` and `AGENTS.md` §Git Workflow's "Split by domain/concern") requires — it shipped bundled inside commit `84318e982` together with all 14 new Phase-5 feature files. That commit is already published, and rewriting a published commit is forbidden by [No Destructive Git Operations](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md), so the bundling itself stands as a recorded process miss rather than being corrected retroactively. The original note's "Iron Rule 3/7" citation does not correspond to any rule defined in this plan and has been dropped.
 - [x] [AI] Run the [Delivery-Boundary Integration Protocol](#delivery-boundary-integration-protocol)
       for branch `ayokoding-www-tools-ai-benchmark/phase-5-page-and-table` in worktree
       `worktrees/ayokoding-www-tools-ai-benchmark-phase-5-page-and-table/`
@@ -1870,7 +1870,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 
   - **Recorded process deviation (governance review, cycles 1-2)**: this step bundles five
     scenarios into one RED/GREEN cycle, which the
-    [TDD Convention §Gherkin-Tagged Delivery Steps](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
+    [TDD Convention §Gherkin-Tagged Delivery Steps](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
     hard-rules against. The reviewer correctly identified the violation and correctly rebutted this
     step's original "the tool forces it" justification — `<USTEPS>ai-benchmark.steps.tsx` bound
     single scenarios one at a time earlier in this same plan (`W-1a`, `Z-1..Z-17`) against the
@@ -1880,7 +1880,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
     this note therefore records an **unremediated deviation**, not a plan-granted exception; no
     reviewer asked for or authorized this as a fallback remedy. **Full remediation (re-executing
     A-3..A-16 as five independent RED→GREEN cycles) is not applied here.** The
-    [No Destructive Git Operations](../../../repo-governance/development/workflow/no-destructive-git-operations.md)
+    [No Destructive Git Operations](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md)
     convention's own alternatives table names the additive path for exactly this case — a revert
     commit (via `git revert`) undoing the already-pushed commit `d2b91aaa0` — a new inverse commit,
     not a rewrite of published history — followed by re-landing the five scenarios as separate
@@ -2730,7 +2730,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 > Non-boundary phase — commits to the Phase 9-10 branch and opens no PR of its own.
 >
 > Evidence obligations follow the
-> [Evidence Capture Convention](../../../repo-governance/development/quality/evidence-capture.md):
+> [Evidence Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/evidence-capture.md):
 > screenshots to `<EV>` named by phase, locale, and breakpoint; every supported locale exercised.
 
 - [x] [AI] Provision the Phase 9-10 unit's worktree from the latest `origin/main` — this is the
@@ -2897,7 +2897,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 ### Static UI quality gate
 
 - [x] [AI] **M-13**: run the
-      [ui-quality-gate workflow](../../../repo-governance/workflows/ui/ui-quality-gate.md) at
+      [ui-quality-gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ui/ui-quality-gate.md) at
       `mode: strict` with `scope: apps/ayokoding-www/src/features/ai-benchmark/` — acceptance:
       terminates with zero findings on two consecutive validations
   - **Date**: 2026-07-29
@@ -3102,7 +3102,7 @@ Runs after every push — and therefore **never in Phase 0**, which pushes nothi
 ### Rule-15 three-tester retest
 
 - [x] [AI] **RT-1**: run the three live-site testers — the
-      [web-ux-test-fixing-planning workflow](../../../repo-governance/workflows/web/web-ux-test-fixing-planning.md)'s
+      [web-ux-test-fixing-planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/web/web-ux-test-fixing-planning.md)'s
       `web-exploratory-tester` + `web-usability-tester` + `web-design-tester` — against the running
       target across **all** supported locales, entering via site navigation rather than a direct URL
       — acceptance: EWT-###, UWT-###, DWT-### findings and any SG-### spec gaps are recorded
@@ -3980,7 +3980,7 @@ spec-aware reviewer MUST confirm these are not already covered before adding the
 ## Phase 11: Knowledge Capture
 
 > _Triage every surviving `<PLAN>learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 >
 > Non-boundary phase — commits to the Phase 11-12 branch and opens no PR of its own.
 

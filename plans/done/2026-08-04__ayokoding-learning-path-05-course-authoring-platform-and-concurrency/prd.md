@@ -95,7 +95,7 @@ Scoped to this plan's surface — the 14 course bodies themselves.
 
 Every scenario below uses exactly one primary `Given`, one `When`, and one `Then`, with all extras
 chained via `And` / `But`, per the
-[Acceptance Criteria Convention](../../../repo-governance/development/infra/acceptance-criteria.md#step-keyword-cardinality-hard-rule).
+[Acceptance Criteria Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/acceptance-criteria.md#step-keyword-cardinality-hard-rule).
 
 ### Primer/platform pairing scenarios
 

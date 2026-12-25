@@ -12,7 +12,7 @@ data fetching, or application state.
 ## Consuming Boundary
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Consuming Boundary
     accDescr: organiclever-www leads to web-ui; web-ui leads to web-ui-token structural + brand tokens; web-ui leads to Radix UI primitives.
     OLW[organiclever-www] --> UI

@@ -155,7 +155,7 @@ prompts that look equally sized on arrival but diverge by 50x in actual tokens e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 3: Unknown Cost on Arrival
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Request arrives max_tokens = 500, Prompt A: closed-ended stops at 10 tokens, Prompt B: open-ended runs to 500 tokens, True cost: KNOWN only after the fact. Connections: Request arrives max_tokens = 500 to Prompt A: closed-ended stops at 10 tokens, Request arrives max_tokens = 500 to Prompt B: open-ended runs to 500 tokens, Prompt A: closed-ended stops at 10 tokens to True cost: KNOWN only after the fact, Prompt B: open-ended runs to 500 tokens to True cost: KNOWN only after the fact.
     A["Request arrives<br/>max_tokens = 500"]:::blue
@@ -351,7 +351,7 @@ depends on the other.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 6: Prefill vs Decode Profile
     accDescr: Graph with 4 nodes and 2 connections. Nodes: Prompt 200 tokens, 100 ms, Reply 50 tokens, 1000 ms. Connections: Prompt 200 tokens to 100 ms (prefill: compute-bound 0.5 ms/token), Reply 50 tokens to 1000 ms (decode: bandwidth-bound 20 ms/token).
     A["Prompt<br/>200 tokens"]:::blue -->|"prefill:<br/>compute-bound<br/>0.5 ms/token"| B["100 ms"]:::teal

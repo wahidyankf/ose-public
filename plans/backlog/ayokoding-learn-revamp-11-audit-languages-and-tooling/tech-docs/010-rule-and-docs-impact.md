@@ -4,7 +4,7 @@ This plan is lightly rule-affecting. It adds two small rules for AyoKoding conte
 modelled and statically checked examples, and the completion registry), applies rules that plans 05 and 09
 created (HC1 to HC8, FILL1, FILL2) without changing them, and keeps the definition-of-done floors
 plan-local. The rules-propagation phase of [../delivery.md](../delivery.md) runs the repository's
-[Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) workflow over the
+[Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) workflow over the
 inventory below, then the Rules Quality Gate (at most 2 cycles). Only one repository is affected:
 `ose-public`. The private sibling and the upstream tools (RHINO, HIPPO) are independent and are not
 consulted or notified.

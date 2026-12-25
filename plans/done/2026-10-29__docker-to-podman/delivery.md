@@ -184,8 +184,8 @@ classify every entry as delivered, unused, or retained/escalated. Never store ma
 resolved home paths in tracked docs. The separate promotion branch was already delivered and
 removed; its proof appears under the completed promotion action.
 
-See [Worktree setup](../../../repo-governance/development/workflow/worktree-setup.md) and the
-[worktree specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md).
+See [Worktree setup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md) and the
+[worktree specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -260,7 +260,7 @@ after complete HIPPO admission; dependency, shared-output, byte-identity, and tr
 still serialize. CI uses the same host-boundary rule, not a local wrapper around transport.
 
 Cleanup is the terminal node and depends on every delivery node, including the post-delivery
-audit. It invokes [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+audit. It invokes [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
 and its ownership checks. Neither peer worktree is an owned cleanup target.
 
 ## Evidence contract
@@ -1441,15 +1441,15 @@ Never run production/shared-system examples or publish an image solely to valida
 
 - [x] [AI] Classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated,
       naming evidence and owner for retained entries. Run the
-      [mandatory pre-removal checks](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md)
-      and [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+      [mandatory pre-removal checks](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md)
+      and [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
       for only this plan's resources; preserve data, base images, backups, and peer worktrees.
 
   **Closed (2026-10-29):** Every entry is classified in `evidence/P4/archival-record.md`, section 6. The two rehearsal volumes (label `owner=docker-to-podman-rehearsal`) were deleted by exact name after a check that no container used them; no base image, backup or peer worktree was touched.
 
 - [x] [AI] Remove the now-unused execution worktree non-force from the repository root with
       `rtk git worktree remove worktrees/docker-to-podman`. Complete every created branch's proof-gated
-      [branch cleanup](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md),
+      [branch cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md),
       then `rtk git worktree prune`. Never delete an ambiguous, retained, or unrecorded branch.
 
   **Closed (2026-10-29):** After PR #759 merged (reviewed head `9425569e6c2fb36b3ef02a52e2df00a7cf43c645`, squash `ad809d858`), the execution worktree was removed non-force from the repository root and each created branch was deleted after proof. The six pre-removal checks, the per-branch PR and timeline evidence, and the one discarded dirty file are in `evidence/P4/archival-record.md`, section 10.

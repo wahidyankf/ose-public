@@ -10,7 +10,7 @@ tags:
   - pnpm
 related:
   - ./best-practices.md
-  - ../../../../../repo-governance/principles/software-engineering/reproducibility.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md
 principles:
   - reproducibility
   - explicit-over-implicit
@@ -86,7 +86,7 @@ const wealth = createMoney(100000, "USD");
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: ESM Import/Export Flow
     accDescr: Module zakat.ts leads to export default ZakatCalculator; Module zakat.ts leads to export interface Money; Module zakat.ts leads to export function createMoney; export default ZakatCalculator leads to Default Import ZakatCalculator; and 4 more links.
     Module["Module<br/>zakat.ts"]:::blue
@@ -122,7 +122,7 @@ graph LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Barrel Export Pattern
     accDescr: money.ts leads to index.ts Barrel; zakat-calculator.ts leads to index.ts Barrel; donation.ts leads to index.ts Barrel; index.ts Barrel leads to app.ts Consumer.
     Barrel["index.ts<br/>#40;Barrel#41;"]:::blue
@@ -347,7 +347,7 @@ packages:
 ## Related Documentation
 
 - **[TypeScript Best Practices](best-practices.md)** - Coding standards
-- **[Reproducibility Principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Reproducible builds
+- **[Reproducibility Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - Reproducible builds
 
 ---
 
@@ -357,7 +357,7 @@ packages:
 ## Module System
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Module System
     accDescr: TS Module System leads to ES Modules import/export; TS Module System leads to CommonJS require/module.exports; TS Module System leads to AMD/UMD Legacy; TS Module System leads to Module Resolution Node/Classic; and 12 more links.
     A[TS Module System] --> B[ES Modules<br/>import/export]

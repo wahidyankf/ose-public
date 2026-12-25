@@ -14,7 +14,7 @@ tracking anything.
 ## System Context
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: System Context
     accDescr: Visitor desktop, tablet, mobile leads to OrganicLever Web; OrganicLever Web leads to Vercel Edge Network; OrganicLever Web leads to web-ui and web-ui-token.
     VISITOR[Visitor<br/>desktop, tablet,<br/>mobile] --> WWW[OrganicLever Web]

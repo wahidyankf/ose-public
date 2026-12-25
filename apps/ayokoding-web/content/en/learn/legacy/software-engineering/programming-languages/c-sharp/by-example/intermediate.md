@@ -463,7 +463,7 @@ Console.WriteLine(string.Join(", ", results));
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Task.WhenAny(task1, task2, timeoutTask), Which finished first?, Use SlowService result, Use FastService result, Timeout - use fallback. Connections: Task.WhenAny(task1, task2, timeoutTask) to Which finished first? (first to complete wins), Which finished first? to Use SlowService result (SlowService), Which finished first? to Use FastService result (FastService), Which finished first? to Timeout - use fallback (timeoutTask).
     A["Task.WhenAny(task1,<br/>task2, timeoutTask)"] -->|"first to complete<br/>wins"| B{"Which finished<br/>first?"}
@@ -1480,7 +1480,7 @@ Extension methods enable adding methods to existing types without modifying thei
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 4 connections. Nodes: static class StringExtensions (extension method host), string type (existing type, not modified), str.IsPalindrome(), str.WordCount(), str.ToTitleCase(). Connections: static class StringExtensions (extension method host) to string type (existing type, not modified) (extends), string type (existing type, not modified) to str.IsPalindrome() (new methods available), string type (existing type, not modified) to str.WordCount() (new methods available), string type (existing type, not modified) to str.ToTitleCase() (new methods available).
     A["static class<br/>StringExtensions<br/>(extension method<br/>host)"] -->|"extends"| B["string type<br/>(existing type, not<br/>modified)"]

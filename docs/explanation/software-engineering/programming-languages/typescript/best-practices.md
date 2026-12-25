@@ -14,7 +14,7 @@ related:
   - ./anti-patterns.md
   - ./type-safety.md
   - ../../../reference/monorepo-structure.md
-  - ../../../../../repo-governance/development/quality/code.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md
 principles:
   - automation-over-manual
   - explicit-over-implicit
@@ -52,7 +52,7 @@ This document provides best practices for TypeScript development in the enterpri
 
 ## Alignment with Software Engineering Principles
 
-TypeScript development follows the software engineering principles from `repo-governance/principles/software-engineering/`:
+TypeScript development follows the software engineering principles from [`repo-governance/principles/software-engineering/`](https://github.com/wahidyankf/ose-public/tree/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering):
 
 ### 1. Automation Over Manual
 
@@ -403,7 +403,7 @@ class ZakatCalculator {
 
 **Islamic Finance Application**: Pure Zakat calculation functions ensure deterministic, verifiable results. Calculate Zakat on 10,000 SAR wealth with 5,000 SAR nisab - always get 250 SAR (2.5%). Scholars and users can independently verify calculations match Shariah requirements. No hidden side effects that could manipulate results.
 
-**See Also**: [Pure Functions Principle](../../../../../repo-governance/principles/software-engineering/pure-functions.md)
+**See Also**: [Pure Functions Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)
 
 ### 5. Reproducibility First
 
@@ -440,8 +440,8 @@ Running with a floating Node version and installing dependencies without the rev
 compiler, dependency graph and runtime between builds. Financial calculations depend on reproducible build inputs
 when comparing audited results over time.
 
-See the [Reproducibility Principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
-and [JavaScript Toolchain Convention](../../../../../repo-governance/conventions/structure/javascript-toolchain.md).
+See the [Reproducibility Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)
+and [JavaScript Toolchain Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/javascript-toolchain.md).
 
 Best practices are proven approaches that improve code quality, reduce bugs, and enhance team productivity. For the
 OSE platform, which handles sensitive financial operations like Zakat calculations, Murabaha contracts, and Donation
@@ -707,7 +707,7 @@ Prefer explicit configuration and dependencies over implicit conventions or "mag
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Dependency Injection Pattern
     accDescr: Interface: DonationRepository leads to DonationService Business Logic; Interface: Logger leads to DonationService Business Logic; Interface: EventPublisher leads to DonationService Business Logic; PostgresRepository leads to Interface: DonationRepository via implements; and 2 more links.
     Interface1["Interface:<br/>DonationRepository"]:::blue
@@ -770,7 +770,7 @@ class ZakatCalculator {
 
 ## Automation Over Manual
 
-TypeScript development should leverage automation to reduce manual, error-prone tasks. This aligns with the [Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md) principle.
+TypeScript development should leverage automation to reduce manual, error-prone tasks. This aligns with the [Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md) principle.
 
 ### Build Automation
 
@@ -836,7 +836,7 @@ Nx project targets provide project-specific builds and tests.
 ## Reproducibility First
 
 TypeScript development should ensure reproducible builds across environments. Use the
-[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md) principle.
+[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md) principle.
 
 ### Version Pinning
 
@@ -846,7 +846,7 @@ The root manifest pins TypeScript 7.0.2, oxlint 1.97.0, oxlint-tsgolint 7.0.2009
 ### Dependency Version Management
 
 Commit `pnpm-lock.yaml` together with its reviewed manifest changes. The workspace release-age floor and the
-[Dependency Bump Stability Policy](../../../../../repo-governance/development/workflow/dependency-bump-policy.md)
+[Dependency Bump Stability Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 govern dependency changes.
 
 ### Documented Setup
@@ -1017,7 +1017,7 @@ src/
 ### 4. Keep Dependencies Current
 
 Review outdated dependencies and apply approved exact-version bumps under the
-[Dependency Bump Stability Policy](../../../../../repo-governance/development/workflow/dependency-bump-policy.md).
+[Dependency Bump Stability Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md).
 The workspace enforces the seven-day minimum release age. Review the resulting manifest and lockfile and run the
 affected checks.
 
@@ -2087,8 +2087,8 @@ class DonationDistributionService {
 ### Development Practices
 
 - **[Test-Driven Development](../../development/test-driven-development-tdd/README.md)** - TDD with TypeScript
-- **[Functional Programming](../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
-- **[Code Quality Standards](../../../../../repo-governance/development/quality/code.md)** - Platform standards
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Code Quality Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md)** - Platform standards
 
 ### Architecture
 
@@ -2103,7 +2103,7 @@ class DonationDistributionService {
 ## TypeScript Code Organization
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: TypeScript Code Organization
     accDescr: TS Project Structure leads to src/ Source Code; TS Project Structure leads to tests/ Test Files; TS Project Structure leads to types/ Type Definitions; TS Project Structure leads to dist/ Compiled Output; and 13 more links.
     A[TS Project Structure] --> B[src/<br/>Source Code]
@@ -2143,7 +2143,7 @@ flowchart LR
 ## Type Safety Best Practices
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Type Safety Best Practices
     accDescr: Type Safety leads to Strict Mode Enable All Checks; Type Safety leads to Type Guards Runtime Checks; Type Safety leads to Generics Type Parameters; Type Safety leads to Branded Types Nominal Typing; and 13 more links.
     A[Type Safety] --> B[Strict Mode<br/>Enable All Checks]

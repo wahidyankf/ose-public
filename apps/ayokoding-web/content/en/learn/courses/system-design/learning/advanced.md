@@ -16,7 +16,7 @@ ownership, failure modes, and the user-facing outcome of a compromise.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Worked Example 39: Design a URL shortener
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Browser, Load balancer, Redirect service, Cache, Code → URL store. Connections: Browser to Load balancer, Load balancer to Redirect service, Redirect service to Cache, Cache to Code → URL store (miss).
     U["Browser"]:::blue --> L["Load balancer"]:::orange --> A["Redirect service"]:::teal
@@ -170,7 +170,7 @@ Timeouts, partial responses, and API version ownership must be explicit before a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Worked Example 50: Preserve ordering only within a stream partition
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Producer key=user-7, Topic partition 1 offsets 19,20,21, Consumer group member. Connections: Producer key=user-7 to Topic partition 1 offsets 19,20,21, Topic partition 1 offsets 19,20,21 to Consumer group member.
     P["Producer key=user-7"]:::blue --> T["Topic partition 1<br/>offsets 19,20,21"]:::orange --> C["Consumer group<br/>member"]:::teal

@@ -36,7 +36,7 @@ the handler runs its own first line of defense.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 29: A Missing Required Field Fails Validation
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST /tasks body, title present in body, 422 handler never runs, 201 Created. Connections: POST /tasks body to title present in body, title present in body to 422 handler never runs, title present in body to 201 Created.
     A["POST /tasks<br/>body: {}"]:::blue --> B{"title present<br/>in body?"}:::orange
@@ -171,7 +171,7 @@ decode itself fails with one typed error that names the field and the type.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 30: A Wrong Type Also Fails Validation
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST body with priority, priority decodes as int, 422 decode error names field and type, 201 both fields echoed. Connections: POST body with priority to priority decodes as int, priority decodes as int to 422 decode error names field and type, priority decodes as int to 201 both fields echoed.
     A["POST /tasks<br/>priority: ..."]:::blue --> B{"priority decodes<br/>as int?"}:::orange
@@ -303,7 +303,7 @@ are the right type.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 31: Field Constraints Reject Out-of-Range Input
     accDescr: Graph with 4 nodes and 3 connections. Nodes: decoded body, title non-empty and priority positive, 422 names the violated rule, 201 both constraints satisfied. Connections: decoded body to title non-empty and priority positive, title non-empty and priority positive to 422 names the violated rule, title non-empty and priority positive to 201 both constraints satisfied.
     A["decoded body<br/>right types"]:::blue --> B{"title non-empty<br/>priority > 0?"}:::orange
@@ -444,7 +444,7 @@ rest of the batch reuses. The status stays 422; only the body shape changes.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 32: A Custom Error Envelope via writeError
     accDescr: Graph with 3 nodes and 2 connections. Nodes: validation fails, writeError builds the envelope, 422 with code plus message. Connections: validation fails to writeError builds the envelope, writeError builds the envelope to 422 with code plus message.
     A["validation<br/>fails"]:::blue --> B["writeError builds<br/>the envelope"]:::orange
@@ -571,7 +571,7 @@ the lookup function itself stays HTTP-status-free.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 33: A Centralized Error Writer Maps a Domain Error
     accDescr: Graph with 3 nodes and 2 connections. Nodes: lookup returns taskNotFoundError, errors.As tests the domain error, writeError returns 404 envelope. Connections: lookup returns taskNotFoundError to errors.As tests the domain error, errors.As tests the domain error to writeError returns 404 envelope.
     A["lookup returns<br/>taskNotFoundError"]:::blue
@@ -712,7 +712,7 @@ identical 404 envelope regardless of which method the caller used.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 34: One Shared Envelope Two Different HTTP Methods
     accDescr: Graph with 3 nodes and 2 connections. Nodes: GET or DELETE arrives, requireTask raises the same domain error, mapDomainError writes one 404 envelope. Connections: GET or DELETE arrives to requireTask raises the same domain error, requireTask raises the same domain error to mapDomainError writes one 404 envelope.
     A["GET or DELETE<br/>arrives"]:::blue --> B["requireTask raises<br/>the same error"]:::orange
@@ -879,7 +879,7 @@ work underneath.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 35: A Repository Opens SQLite and Runs a Query
     accDescr: Graph with 3 nodes and 2 connections. Nodes: handler, repository connect plus query, tasks.db. Connections: handler to repository connect plus query, repository connect plus query to tasks.db.
     A["handler"]:::blue --> B["repository<br/>connect + query"]:::orange
@@ -1036,7 +1036,7 @@ SQL, and matches zero rows while the table survives intact.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 36: Parameterized Queries Neutralize SQL Injection
     accDescr: Graph with 3 nodes and 2 connections. Nodes: attacker fragment arrives, bound placeholder sends it as data, zero rows table intact. Connections: attacker fragment arrives to bound placeholder sends it as data, bound placeholder sends it as data to zero rows table intact.
     A["attacker fragment<br/>arrives"]:::blue --> B["? placeholder<br/>binds it as DATA"]:::orange
@@ -1217,7 +1217,7 @@ handler can echo back the id SQLite actually assigned. The table starts empty
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 37: CRUD Create a Task
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST tasks with title, handler delegates the INSERT, parameterized INSERT into tasks.db, 201 plus the new row with server-assigned id. Connections: POST tasks with title to handler delegates the INSERT, handler delegates the INSERT to parameterized INSERT into tasks.db, parameterized INSERT into tasks.db to 201 plus the new row with server-assigned id.
     A["POST /tasks<br/>title"]:::blue --> B["handler delegates<br/>the INSERT"]:::orange
@@ -1385,7 +1385,7 @@ is the lesson.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 38: CRUD Read a Single Task by Id
     accDescr: Graph with 3 nodes and 2 connections. Nodes: GET tasks id, row exists, 200 row or plain 404. Connections: GET tasks id to row exists, row exists to 200 row or plain 404.
     A["GET /tasks/id"]:::blue --> B{"row exists?"}:::orange
@@ -1526,7 +1526,7 @@ The empty list is a 200 with `[]`, never a 404.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 39: CRUD Read the Whole List
     accDescr: Graph with 3 nodes and 2 connections. Nodes: POST grows the list, GET returns the array, empty list is 200 with empty array. Connections: POST grows the list to GET returns the array, GET returns the array to empty list is 200 with empty array.
     A["POST grows<br/>the list"]:::blue --> B["GET returns<br/>the array"]:::orange
@@ -1720,7 +1720,7 @@ from "nothing to update".
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 40: CRUD Update a Task
     accDescr: Graph with 4 nodes and 3 connections. Nodes: PUT tasks id full replacement body, row with this id exists, 404 PUT never creates, UPDATE WHERE id plus 200 fresh row. Connections: PUT tasks id full replacement body to row with this id exists, row with this id exists to 404 PUT never creates, row with this id exists to UPDATE WHERE id plus 200 fresh row.
     A["PUT /tasks/id<br/>full replacement"]:::blue --> B{"row with<br/>this id exists?"}:::orange
@@ -1899,7 +1899,7 @@ update in Example 40.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 41: CRUD Delete a Task
     accDescr: Graph with 3 nodes and 2 connections. Nodes: DELETE tasks id, row existed, 204 no body or plain 404. Connections: DELETE tasks id to row existed, row existed to 204 no body or plain 404.
     A["DELETE<br/>/tasks/id"]:::blue --> B{"row existed?"}:::orange
@@ -2045,7 +2045,7 @@ from both routes, instead of the plain default 404s those examples answered.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 42: Update or Delete Against a Missing Id Returns a 404 Envelope
     accDescr: Graph with 3 nodes and 2 connections. Nodes: PUT or DELETE id 999, rowcount is zero, shared 404 envelope. Connections: PUT or DELETE id 999 to rowcount is zero, rowcount is zero to shared 404 envelope.
     A["PUT or DELETE<br/>/tasks/999"]:::blue --> B["rowcount<br/>is zero"]:::orange
@@ -2280,7 +2280,7 @@ accepts a single request, and `main` asserts the `tasks` table exists before
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 43: Apply a schema.sql Migration at Startup
     accDescr: Graph with 3 nodes and 2 connections. Nodes: schema.sql file, applySchema runs it at boot, GET health re-verifies per request. Connections: schema.sql file to applySchema runs it at boot, applySchema runs it at boot to GET health re-verifies per request.
     A["schema.sql<br/>file"]:::blue --> B["applySchema runs it<br/>at boot"]:::orange
@@ -2414,7 +2414,7 @@ absent, then present.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 44: An Additive ALTER TABLE Plus Backfill Migration
     accDescr: Graph with 4 nodes and 3 connections. Nodes: v1 schema id title, seed one row before migrating, ALTER TABLE ADD COLUMN priority, UPDATE WHERE priority IS NULL. Connections: v1 schema id title to seed one row before migrating, seed one row before migrating to ALTER TABLE ADD COLUMN priority, ALTER TABLE ADD COLUMN priority to UPDATE WHERE priority IS NULL.
     A["v1 schema<br/>(id, title)"]:::blue
@@ -2595,7 +2595,7 @@ a string type. The one conversion point is the `Scan` plus `toTaskRow` call.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 45: A Repository That Returns Typed Rows
     accDescr: Graph with 3 nodes and 2 connections. Nodes: raw columns from Scan, toTaskRow types them once, handler trusts TaskRow. Connections: raw columns from Scan to toTaskRow types them once, toTaskRow types them once to handler trusts TaskRow.
     A["raw columns<br/>from Scan"]:::blue --> B["toTaskRow<br/>types them once"]:::orange
@@ -2748,7 +2748,7 @@ find nothing.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 46: Layering No SQL Lives in the Handler
     accDescr: Graph with 3 nodes and 2 connections. Nodes: handler calls one function, repository holds the only query, grep handler section finds nothing. Connections: handler calls one function to repository holds the only query, repository holds the only query to grep handler section finds nothing.
     A["handler calls<br/>one function"]:::blue --> B["repository holds<br/>the only query"]:::orange
@@ -2896,7 +2896,7 @@ already-open store instead of opening their own.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 47: A Store Constructor Takes the Database
     accDescr: Graph with 4 nodes and 3 connections. Nodes: main opens one pool, NewStore receives the pool, handler method uses the receiver store, pool closes at process exit. Connections: main opens one pool to NewStore receives the pool, NewStore receives the pool to handler method uses the receiver store, handler method uses the receiver store to pool closes at process exit.
     A["main opens<br/>one pool"]:::blue --> B["NewStore<br/>receives it"]:::orange
@@ -3038,7 +3038,7 @@ automatically, with zero per-route code.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 48: Middleware Stamps Every Response with X-Request-Id
     accDescr: Graph with 4 nodes and 3 connections. Nodes: request arrives, middleware stamps a fresh id, routing plus handler run, response carries the header. Connections: request arrives to middleware stamps a fresh id, middleware stamps a fresh id to routing plus handler run, routing plus handler run to response carries the header.
     A["request arrives"]:::blue --> B["middleware stamps<br/>a fresh id"]:::orange
@@ -3161,7 +3161,7 @@ through a recording writer.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 49: Middleware Logs One Line per Request
     accDescr: Graph with 3 nodes and 2 connections. Nodes: handler runs through recording writer, status captured, one log line per request. Connections: handler runs through recording writer to status captured, status captured to one log line per request.
     A["handler runs<br/>recording writer"]:::blue --> B["status<br/>captured"]:::orange
@@ -3287,7 +3287,7 @@ server-measured timing figure without needing their own client-side stopwatch.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 50: Middleware Measures Request Duration
     accDescr: Graph with 4 nodes and 3 connections. Nodes: request arrives start clock, handler runs, stop clock compute elapsed, X-Process-Time header set. Connections: request arrives start clock to handler runs, handler runs to stop clock compute elapsed, stop clock compute elapsed to X-Process-Time header set.
     A["request arrives<br/>start clock"]:::blue --> B["handler<br/>runs"]:::orange
@@ -3410,7 +3410,7 @@ the same body, just without the header a browser needs.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 51: Hand-Written CORS Middleware
     accDescr: Graph with 3 nodes and 2 connections. Nodes: request carries Origin, origin matches allow-list, header back or plain 200. Connections: request carries Origin to origin matches allow-list, origin matches allow-list to header back or plain 200.
     A["request carries<br/>Origin"]:::blue --> B{"origin matches<br/>allow-list?"}:::orange
@@ -3526,7 +3526,7 @@ envelope; the raw message only ever reaches the server logs, never the wire.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 52: A Sanitized 500 Envelope for Unhandled Panics
     accDescr: Graph with 3 nodes and 2 connections. Nodes: boom panics with detail, recover catches it logs server-side, 500 generic envelope on wire. Connections: boom panics with detail to recover catches it logs server-side, recover catches it logs server-side to 500 generic envelope on wire.
     A["/boom panics<br/>with detail"]:::blue --> B["recover catches it<br/>logs server-side"]:::orange
@@ -3655,7 +3655,7 @@ returning after the first, so the handler answers both in one 422 body with a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 53: The 422 Detail Array Lists Every Offending Field
     accDescr: Graph with 3 nodes and 2 connections. Nodes: body breaks two rules, validate collects both violations, one 422 with two detail entries. Connections: body breaks two rules to validate collects both violations, validate collects both violations to one 422 with two detail entries.
     A["body breaks<br/>two rules"]:::blue --> B["validate collects<br/>both violations"]:::orange
@@ -3790,7 +3790,7 @@ matching `curl`'s own default.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 54: Hand-Written Accept Header Negotiation
     accDescr: Graph with 4 nodes and 3 connections. Nodes: GET with Accept header, wantsJSON checks the header, 406 hand-written rejection, 200 JSON body as always. Connections: GET with Accept header to wantsJSON checks the header, wantsJSON checks the header to 406 hand-written rejection, wantsJSON checks the header to 200 JSON body as always.
     A["GET /tasks<br/>Accept: ..."]:::blue --> B{"wantsJSON checks<br/>the header"}:::orange
@@ -3912,7 +3912,7 @@ store in a guarded map so the idea stays dependency-free.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 55: Create Then Read An In-Memory Round Trip
     accDescr: Graph with 3 nodes and 2 connections. Nodes: POST writes one row, guarded map holds the row, GET reads the same id back. Connections: POST writes one row to guarded map holds the row, guarded map holds the row to GET reads the same id back.
     A["POST writes<br/>one row"]:::blue --> B["guarded map<br/>holds the row"]:::orange
@@ -4060,7 +4060,7 @@ rows into the next.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 56: An httptest Suite via go run selftest
     accDescr: Graph with 4 nodes and 3 connections. Nodes: selftest resets the store, in-process POST and GET run, assertions check status plus body, next case resets again. Connections: selftest resets the store to in-process POST and GET run, in-process POST and GET run to assertions check status plus body, assertions check status plus body to next case resets again.
     A["selftest resets<br/>the store"]:::blue --> B["in-process POST<br/>and GET run"]:::orange

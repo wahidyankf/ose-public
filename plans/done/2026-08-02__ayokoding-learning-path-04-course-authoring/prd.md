@@ -147,7 +147,7 @@ construction — see [README §Provenance](./README.md#provenance)).
 
 Every scenario below uses exactly one primary `Given`, one `When`, and one `Then`, with all extras
 chained via `And` / `But`, per the
-[Acceptance Criteria Convention](../../../repo-governance/development/infra/acceptance-criteria.md#step-keyword-cardinality-hard-rule).
+[Acceptance Criteria Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/acceptance-criteria.md#step-keyword-cardinality-hard-rule).
 
 ### Productivity and self-hosting courses
 

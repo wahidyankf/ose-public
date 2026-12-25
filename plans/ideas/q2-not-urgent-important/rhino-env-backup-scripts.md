@@ -23,10 +23,10 @@ so a sanctioned scripted path is the clean way to make backups routine.
 
 - **Secrets and Env Standards convention** — the no-secrets-in-git policy that makes `.env*`
   gitignored and therefore unrecoverable, the gap this idea fills.
-  [convention](../../../repo-governance/conventions/security/secrets-and-env-standards.md)
+  [convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md)
 - **Reproducible Environments practice** — `.env.example` plus lockfile pinning already give
   reproducibility for everything except the real secret values a backup would cover.
-  [reproducible-environments](../../../repo-governance/development/workflow/reproducible-environments.md)
+  [reproducible-environments](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/reproducible-environments.md)
 - **SOPS** — prior art for safely storing and recovering `.env`-style secret files, the heavier
   secrets-manager approach this idea deliberately scopes out. [sops](https://github.com/getsops/sops)
 

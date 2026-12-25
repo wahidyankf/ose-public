@@ -11,7 +11,7 @@ a shape; reflection shows that the candidate can change; a story bank prevents i
 clock. Keep names and sensitive details appropriately generalized, but never invent a result.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Situation, Task, My action, Result, Learning and next time. Connections: Situation to Task, Task to My action, My action to Result, Result to Learning and next time.
   S[Situation] --> T[Task]

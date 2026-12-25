@@ -453,7 +453,7 @@ Service workers can send and receive messages to/from their controlled clients. 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 62: Service Worker Message Passing — postMessage Between SW and Clients
   accDescr: Graph with 5 nodes and 5 connections. Nodes: Main thread (app.js), Service Worker (sw.js), Tab 1, Tab 2, Tab 3. Connections: Main thread (app.js) to Service Worker (sw.js) (registration. active. postMessage()), Service Worker (sw.js) to Main thread (app.js) (event.source. postMessage()), Service Worker (sw.js) to Tab 1 (client. postMessage() per client), Service Worker (sw.js) to Tab 2 (client. postMessage() per client), Service Worker (sw.js) to Tab 3 (client. postMessage() per client).
   A["Main thread (app.js)"] -->|"registration.<br/>active.<br/>postMessage()"| B["Service Worker<br/>(sw.js)"]
@@ -907,7 +907,7 @@ Navigation preload starts the network request for HTML documents in parallel wit
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 67: Navigation Preload — Reducing Service Worker Boot Latency
   accDescr: Graph with 7 nodes and 7 connections. Nodes: User clicks link, Browser starts SW boot (50-200ms), Navigation preload starts HTML fetch simultaneously, SW fetch handler runs, Network response arrives, event. preloadResponse already resolved!, Serve preloaded HTML Zero extra latency. Connections: User clicks link to Browser starts SW boot (50-200ms), User clicks link to Navigation preload starts HTML fetch simultaneously, Browser starts SW boot (50-200ms) to SW fetch handler runs, Navigation preload starts HTML fetch simultaneously to Network response arrives, SW fetch handler runs to event. preloadResponse already resolved!, event. preloadResponse already resolved! to Serve preloaded HTML Zero extra latency, Network response arrives to event. preloadResponse already resolved!.
   A["User clicks link"] --> B["Browser starts<br/>SW boot (50-200ms)"]

@@ -26,7 +26,7 @@ and none of them is visible from reading the command:
 3. The web E2E project's `test:e2e` target transitively started a Next.js dev server and Chromium on top of that
    residue.
 
-[`guarded-admission-and-parallelism.md`](../../../repo-governance/development/practice/resource-aware-development/guarded-admission-and-parallelism.md)
+[`guarded-admission-and-parallelism.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development/guarded-admission-and-parallelism.md)
 already states the governing principle — one outer HIPPO boundary per compute-bearing DAG node — and
 that principle is correct and sufficient in the abstract. What it does not do is tell a reader that a
 `run-many` over nested-chain targets is one of these nodes, or that a transitively-started dev server
@@ -49,16 +49,16 @@ the next person to hit it just pays the same recovery cost again.
 
 - **Guarded admission and parallelism** — the rule this brief proposes extending; already holds the
   principle, lacks the instances and the symptom.
-  [guarded-admission-and-parallelism](../../../repo-governance/development/practice/resource-aware-development/guarded-admission-and-parallelism.md)
+  [guarded-admission-and-parallelism](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development/guarded-admission-and-parallelism.md)
 - **Resource-aware development** — the parent practice that makes HIPPO admission normative for local
   compute, and the surface AGENTS.md points at.
-  [resource-aware-development](../../../repo-governance/development/practice/resource-aware-development.md)
+  [resource-aware-development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development.md)
 - **Rules propagation workflow** — the required route for any rule addition, and the reason this was
   not edited in place during the originating plan.
-  [rules-propagation](../../../repo-governance/workflows/quality/rules-propagation.md)
+  [rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md)
 - **Knowledge Capture convention** — the mechanism that routed this learning here instead of losing
   it in an archived plan.
-  [knowledge-capture](../../../repo-governance/development/quality/knowledge-capture.md)
+  [knowledge-capture](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 - **The former ayokoding Next.js site's e2e flake brief** (deleted with its retired suite) — an adjacent brief where unbounded fan-out in
   test code produces a different failure (flake, not exhaustion) from the same root shape.
 

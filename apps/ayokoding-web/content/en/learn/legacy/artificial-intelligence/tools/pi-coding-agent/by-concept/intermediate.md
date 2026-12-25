@@ -399,7 +399,7 @@ context for that turn; skills below the threshold are not. The threshold is conf
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Section 20: Dynamic Skill Injection
     accDescr: Graph with 6 nodes and 6 connections. Nodes: Current user message + recent history, Relevance scorer (embedding similarity), All discovered skills (titles + excerpts), Threshold filter (configurable), Injected skills (added to context this turn), Skipped skills (not in context this turn). Connections: Current user message + recent history to Relevance scorer (embedding similarity) (query), All discovered skills (titles + excerpts) to Relevance scorer (embedding similarity) (candidates), Relevance scorer (embedding similarity) to Threshold filter (configurable) (scores), Threshold filter (configurable) to Injected skills (added to context this turn) (above threshold), Threshold filter (configurable) to Skipped skills (not in context this turn) (below threshold), Injected skills (added to context this turn) to Current user message + recent history (prepended to).
     MSG["Current user message<br/>+ recent history"]:::teal

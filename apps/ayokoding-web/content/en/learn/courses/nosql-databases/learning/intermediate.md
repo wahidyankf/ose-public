@@ -457,7 +457,7 @@ stage's input, a data-flow model rather than nested subqueries.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 33: MongoDB Aggregation Pipeline Stages
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: 6 events 3 types, $match severity >= 2, $group + $sort avg severity DESC, error 4.5, login 3.0, logout 2.0. Connections: 6 events 3 types to $match severity >= 2, $match severity >= 2 to $group + $sort avg severity DESC, $group + $sort avg severity DESC to error 4.5, login 3.0, logout 2.0.
     E[("6 events<br/>3 types")]:::orange --> M["$match<br/>severity >= 2"]:::blue
@@ -1075,7 +1075,7 @@ replica objects here stand in directly for what a real Dynamo-style cluster's no
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 40: Leaderless Replication, Simulated
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: write(v1), replica-1, replica-2, replica-3 not written, read, R=2. Connections: write(v1) to replica-1 (W=2), write(v1) to replica-2 (W=2), replica-1 to read, R=2, replica-2 to read, R=2.
     W["write(v1)"]:::orange
@@ -1345,7 +1345,7 @@ A grow-only counter CRDT merges deterministically from two replicas, regardless 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 43: CRDT G-Counter
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: replica-A A:2, replica-B B:1, max per slot A:2, B:1, value = 3 order-independent. Connections: replica-A A:2 to max per slot A:2, B:1 (merge), replica-B B:1 to max per slot A:2, B:1 (merge), max per slot A:2, B:1 to value = 3 order-independent.
     A["replica-A<br/>{A:2}"]:::orange
@@ -1443,7 +1443,7 @@ replicas converge to the identical state, regardless of merge direction.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 44: CRDT LWW-Register
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: replica-1 cart:3-items, ts=500.0, replica-2 cart:5-items, ts=503.2, later timestamp wins cart:5-items. Connections: replica-1 cart:3-items, ts=500.0 to later timestamp wins cart:5-items (merge), replica-2 cart:5-items, ts=503.2 to later timestamp wins cart:5-items (merge).
     R1["replica-1<br/>cart:3-items,<br/>ts=500.0"]:::orange
@@ -2162,7 +2162,7 @@ access pattern the base table's own key cannot answer at all.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 52: DynamoDB GSI Access Pattern
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Base table keyed by order_id, one order, GSI customer_id-index re-partitioned by customer_id, all of cust-9s orders. Connections: Base table keyed by order_id to one order (Query by order_id), Base table keyed by order_id to GSI customer_id-index re-partitioned by customer_id (projected into), GSI customer_id-index re-partitioned by customer_id to all of cust-9s orders (Query by customer_id).
     Base[("Base table<br/>keyed by order_id")]:::orange

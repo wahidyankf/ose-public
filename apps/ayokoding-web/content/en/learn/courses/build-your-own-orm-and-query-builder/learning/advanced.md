@@ -30,7 +30,7 @@ appends to an in-memory list and issues zero SQL, deferring every write until a 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 55: UnitOfWork.registernew -- Tracking a Brand-New, Not-Yet-Saved Object
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: uow.register_ new(obj), appended to _new list, zero SQL issued yet. Connections: uow.register_ new(obj) to appended to _new list, appended to _new list to zero SQL issued yet.
     A["uow.register_<br/>new#40;obj#41;"]:::blue
@@ -143,7 +143,7 @@ database-assigned primary key is written back onto the same Python object the ca
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 56: Flushing the New Set Issues Real INSERTs and Assigns Primary Keys
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: register_ new(user) co-16, flush() co-20, INSERT ... user.id = cursor.lastrowid. Connections: register_ new(user) co-16 to flush() co-20, flush() co-20 to INSERT ... user.id = cursor.lastrowid.
     A["register_<br/>new#40;user#41;<br/>co-16"]:::blue
@@ -694,7 +694,7 @@ object produces a real `DELETE FROM ... WHERE id = ?`, and the row is genuinely 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 61: Flushing the Deleted Set Issues Real DELETE Statements
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: _deleted list [obj1, obj2], flush(), DELETE FROM ... WHERE id = ? per object, rows genuinely gone. Connections: _deleted list [obj1, obj2] to flush(), flush() to DELETE FROM ... WHERE id = ? per object, DELETE FROM ... WHERE id = ? per object to rows genuinely gone.
     A["_deleted list<br/>#91;obj1, obj2#93;"]:::blue
@@ -831,7 +831,7 @@ the parent have a real primary key the child's foreign key can legally point at.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 62: Flush Ordering -- a Parents INSERT Runs Before Its Childs
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: INSERT customers assigns customer.id, INSERT orders reads customer.id. Connections: INSERT customers assigns customer.id to INSERT orders reads customer.id.
     A["INSERT customers<br/>assigns customer.id"]:::blue
@@ -991,7 +991,7 @@ parent's own `DELETE` violates the same foreign-key constraint that insert order
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 63: Flush Ordering -- a Childs DELETE Runs Before Its Parents
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: DELETE child (order), DELETE parent (customer), FK constraint never violated. Connections: DELETE child (order) to DELETE parent (customer), DELETE parent (customer) to FK constraint never violated.
     A["DELETE child<br/>#40;order#41;"]:::blue
@@ -1268,7 +1268,7 @@ transaction -- including writes that individually would have succeeded, because 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 65: A Flush Failure Rolls Back EVERY Write in the Batch, Not Just the Failing One
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: INSERT Alice succeeds, INSERT Bob VIOLATES constraint, except: rollback(), Alices row ALSO gone. Connections: INSERT Alice succeeds to INSERT Bob VIOLATES constraint, INSERT Bob VIOLATES constraint to except: rollback(), except: rollback() to Alices row ALSO gone.
     A["INSERT Alice<br/>succeeds"]:::blue
@@ -1535,7 +1535,7 @@ right after construction.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 67: A Lazy-Loading Descriptor Defers Its Query Until First Attribute Access
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Customer( name=Alice) construction, customer.orders accessed?, loader() runs co-21. Connections: Customer( name=Alice) construction to customer.orders accessed?, customer.orders accessed? to loader() runs co-21 (first access).
     A["Customer#40;<br/>name#61;'Alice'#41;<br/>construction"]:::blue
@@ -1674,7 +1674,7 @@ the cached value on each instance separately.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 68: setname Lets a Descriptor Cache Per-Instance, Not Per-Descriptor
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: descriptor() class-level, ONE object, alice.orders, bob.orders, alice.__dict__[_ orders], bob.__dict__[_ orders]. Connections: descriptor() class-level, ONE object to alice.orders, alice.orders to alice.__dict__[_ orders], descriptor() class-level, ONE object to bob.orders, bob.orders to bob.__dict__[_ orders].
     A["descriptor#40;#41;<br/>class-level, ONE<br/>object"]:::blue
@@ -2086,7 +2086,7 @@ customer_id IN (...)` query, then group the results in memory -- total query cou
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 71: Fixing N+1 by Batch-Loading All Children in One Extra Query
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: 1 query: load N customers, 1 query: WHERE customer_id IN (...), group results in memory, total: 2 queries always. Connections: 1 query: load N customers to 1 query: WHERE customer_id IN (...), 1 query: WHERE customer_id IN (...) to group results in memory, group results in memory to total: 2 queries always.
     A["1 query:<br/>load N customers"]:::blue
@@ -2563,7 +2563,7 @@ one class: two DIFFERENT compiled queries that both touch the same row return th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 75: Wiring the Full Read Stack -- Builder, Driver, Identity Map, Mapper
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Select. compile() co-08, conn.execute() co-23, row_to_User() co-10, identity map co-13. Connections: Select. compile() co-08 to conn.execute() co-23, conn.execute() co-23 to row_to_User() co-10, row_to_User() co-10 to identity map co-13.
     A["Select.<br/>compile#40;#41;<br/>co-08"]:::blue

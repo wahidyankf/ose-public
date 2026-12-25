@@ -74,7 +74,7 @@ Four delivery units, each leaving `main` deployable:
 
 - [`apps/ose-be/README.md`](../../../apps/ose-be/README.md) — the F# backend this plan mirrors
   structurally
-- [BDD standard](../../../repo-governance/development/behaviour-driven-development.md) — the
+- [BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) — the
   adapter and coverage contract every new project inherits
-- [Nx Target Standards](../../../repo-governance/development/infra/nx-targets.md) — the target set
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) — the target set
   a new application must expose

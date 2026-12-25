@@ -22,7 +22,7 @@ AGENTS.md §Related Repositories].
   `repo-governance/`, and binding scaffolding, and receives identical artifacts.
 
 Propagation to the two downstream repos is delivered **in the spirit of** the
-[multi-repo parity planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+[multi-repo parity planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 — adapted to this plan's single shared `ose-public` plan folder rather than that workflow's canonical
 one-folder-per-repo output (see [tech-docs.md §Repo Scope & Propagation](./tech-docs.md#repo-scope--propagation-three-repo-parity)
 for the rationale) — with each downstream repo still delivered via its own `worktree-to-pr` cycle.

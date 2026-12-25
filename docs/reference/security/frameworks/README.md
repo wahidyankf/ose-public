@@ -23,4 +23,4 @@ These references give the team a shared starting point for security conversation
 ## Related reading
 
 - [Security Reference](../README.md) — when and how to use this material.
-- [Security conventions](../../../../repo-governance/conventions/security/README.md) — the repository's working rules.
+- [Security conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/README.md) — the repository's working rules.

@@ -29,7 +29,7 @@ identically in all four repos' live pipelines:
    re-categorization boundary). Nothing separates "decide what this PR needs" from "consolidate what
    the specialists found."
 3. **No discipline owns type-system soundness.** The eight-discipline table
-   ([pr-review-disciplines.md §The Nine Reviewer Disciplines](../../../repo-governance/development/quality/pr-review-disciplines.md#the-nine-reviewer-disciplines) —
+   ([pr-review-disciplines.md §The Nine Reviewer Disciplines](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#the-nine-reviewer-disciplines) —
    eight before this plan, now nine)
    covers architecture, correctness, governance, security, CI-gaming, performance, docs, and
    instruction-decay — none of which owns whether a change's **types** are sound. A compiler already
@@ -93,7 +93,7 @@ four-way broadcast of one diff):
   `full`-tier-only, per the same "new disciplines start conservative, earn their tier via
   post-cutover acceptance-rate data" posture the convention already applies to `performance` and
   `docs` (its own two most-recently-added disciplines), in every repo. Revisit once
-  [Post-Cutover Monitoring](../../../repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
+  [Post-Cutover Monitoring](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
   has data on it.
 - Reconciling the four repos' pipelines into one shared/mirrored source. Each repo keeps its own
   independent copy after this plan, exactly as before it — this plan lands the same enhancement four
@@ -143,7 +143,7 @@ all four selected the recommended option:
    per-language specialists.
 4. **Metrics tracking**: header-fields-only for now (`**Cycle**: N of {total}` plus the tier/rationale
    fields scout already produces) — no new persistent log artifact. The existing
-   [Post-Cutover Monitoring Plan](../../../repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
+   [Post-Cutover Monitoring Plan](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
    stays the periodic, manually-run measurement process it already is.
 
 Two additional decisions were **not** grilled (judged low-stakes enough to decide directly, recorded
@@ -174,7 +174,7 @@ one diff.
 ## Worktree and Delivery Mode
 
 **Delivery Mode**: `worktree-to-pr` (see
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)),
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)),
 run as **four independent tracks, one per repo**. Each track executes in its own dedicated worktree
 inside that repo (`worktrees/pr-review-cycle-scout-and-typesafety/` in each of `ose-public`,
 `ose-primer`, the private sibling, `beaver-nest`), opens its own PR against that repo's own `main`, and runs
@@ -199,8 +199,8 @@ same rule, not a special case invented for this plan.
 - [prd.md](./prd.md) — product scope, personas, Gherkin acceptance criteria
 - [tech-docs.md](./tech-docs.md) — architecture, design decisions, full new-agent charters
 - [delivery.md](./delivery.md) — phased execution checklist
-- [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
-- [PR Reviewer-Discipline Convention](../../../repo-governance/development/quality/pr-review-disciplines.md)
-- [pr-review-synthesis-maker.md](../../../.claude/agents/pr-review/pr-review-synthesis-maker.md)
+- [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
+- [PR Reviewer-Discipline Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md)
+- [pr-review-synthesis-maker.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/agents/pr-review/pr-review-synthesis-maker.md)
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

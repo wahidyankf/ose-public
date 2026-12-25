@@ -359,7 +359,7 @@ public CloudService awsCloudService() {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Manual if/else System.getProperty, @Profile Beans Annotation-based, app-profile. properties External Config, Hard to Maintain, Easy to Maintain, Deploy-time Config. Connections: Manual if/else System.getProperty to @Profile Beans Annotation-based (Declarative), @Profile Beans Annotation-based to app-profile. properties External Config (File-based), Manual if/else System.getProperty to Hard to Maintain (Scattered Logic), @Profile Beans Annotation-based to Easy to Maintain (Centralized), app-profile. properties External Config to Deploy-time Config (Zero Code Changes).
     A[Manual if/else<br/>System.getProperty] -->|Declarative| B[@Profile Beans<br/>Annotation-based]

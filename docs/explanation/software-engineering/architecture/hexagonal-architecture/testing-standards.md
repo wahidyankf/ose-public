@@ -42,7 +42,7 @@ specific Nx target.
 | Adapter Integration    | `test:integration` | Isolated local resource; no external  | No        | Real owned local adapters      |
 | End-to-end             | `test:e2e`         | Public browser, HTTP, or process path | No        | Full production boundary stack |
 
-**See**: [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for caching rules and the three-level testing standard.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for caching rules and the three-level testing standard.
 
 ## Standard 2: Domain Unit Tests
 
@@ -241,7 +241,7 @@ adapter → controlled resource — using isolated synthetic data and identities
 E2E tests in `ayokoding-web-be-e2e` target the running `ayokoding-web` process. They MUST NOT
 bypass the HTTP layer to call application services directly or use uncontrolled external services.
 
-**See**: [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for `test:e2e` caching and parallelism rules.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for `test:e2e` caching and parallelism rules.
 
 ## Standard 7: Fake vs In-Memory Adapter
 
@@ -268,6 +268,6 @@ The port contract test pattern is the central hexagonal testing insight: the por
 - **[Adapter Standards](./adapter-standards.md)** — In-memory and fake adapter conventions
 - **[Composition Root Standards](./composition-root-standards.md)** — Test composition root that wires in-memory adapters for `test:unit`
 - **[Hexagonal Architecture Overview](../README.md)** — Dependency direction rule and bounded context overview
-- **[Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md)** — Canonical target names, caching, and parallelism rules
+- **[Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)** — Canonical target names, caching, and parallelism rules
 - **[Hexagonal Architecture FP Tutorial](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Educational foundation: adapter swap for test isolation
 - **[Hexagonal Architecture OOP Tutorial](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Educational foundation: port contract tests with abstract base classes

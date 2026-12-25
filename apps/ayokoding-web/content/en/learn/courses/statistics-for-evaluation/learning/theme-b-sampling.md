@@ -495,7 +495,7 @@ worked example that demonstrates the failure at each stage.
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
-graph LR
+graph TD
     accTitle: Worked Example 19: The Sampling Pipeline, End to End
     accDescr: Graph with 4 nodes and 6 connections. Nodes: Population every real case, co-07, Frame what you can sample, co-07, Sample random/stratified/ convenience, co-07, Estimate rate + interval, co-24. Connections: Population every real case, co-07 to Frame what you can sample, co-07, Frame what you can sample, co-07 to Sample random/stratified/ convenience, co-07, Sample random/stratified/ convenience, co-07 to Estimate rate + interval, co-24, Population every real case, co-07 to Frame what you can sample, co-07 (frame mismatch, ex-18: frame excludes real cases (e.g. timeouts)), Frame what you can sample, co-07 to Sample random/stratified/ convenience, co-07 (strategy bias, ex-14: convenience sampling is not random sampling), Sample random/stratified/ convenience, co-07 to Estimate rate + interval, co-24 (sampling error + rare-mode miss, ex-03 /ex-17: reweight if stratified, ex-16).
     P["Population<br/>every real case,<br/>co-07"]:::blue --> F["Frame<br/>what you can sample,<br/>co-07"]:::orange

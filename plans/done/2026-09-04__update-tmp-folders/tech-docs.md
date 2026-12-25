@@ -289,7 +289,7 @@ canonical; the private sibling must follow before the next scheduled run, or tha
 
 This work supersedes an existing repository rule and rewrites an enforcement mandate, so it falls
 squarely inside the
-[rules-propagation workflow](../../../repo-governance/workflows/rules/rules-propagation.md). That
+[rules-propagation workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md). That
 workflow is not optional here and is not satisfied by editing the shards directly: it normalizes
 each rule into a falsifiable statement, scans for conflicts under layer-aware precedence, applies
 the instruction-surface admission-and-eviction test, and — the step most often skipped — assigns

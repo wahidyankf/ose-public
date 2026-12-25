@@ -74,7 +74,7 @@ flowchart TD
 
 Backlog — filed at execution-ready depth. Delivery Mode: `worktree-to-pr` (per repo). Operates on
 all three repos via the
-[Plan Multi-Repo Parity Planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md).
+[Plan Multi-Repo Parity Planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md).
 
 ## Document Navigation
 
@@ -87,7 +87,7 @@ all three repos via the
 ## Related
 
 - [rhino-cli Byte-Identity Boundary](../../../docs/reference/sdlc-gate-standard.md#rhino-cli-byte-identity-boundary)
-- [Plan Multi-Repo Parity Planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+- [Plan Multi-Repo Parity Planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 - [Related Repositories reference](../../../docs/reference/related-repositories.md)
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

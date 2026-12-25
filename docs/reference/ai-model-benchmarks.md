@@ -17,10 +17,8 @@ Canonical benchmark reference for all AI models used in this project. Last updat
 
 ## Purpose and Scope
 
-This document provides cited benchmark scores for every model used in `.claude/agents/` and
-`.opencode/agents/`. Its purpose is to make tier assignments in
-[AI Agent Model Selection Convention](../../repo-governance/development/agents/model-selection.md) **auditable and
-defensible** — anyone reading a tier decision can follow the citation chain from claim to
+This document provides cited benchmark scores for the AI models that the AyoKoding AI benchmark tracks. Its purpose is to make model comparisons **auditable and
+defensible** — anyone reading a comparison can follow the citation chain from claim to
 primary source here.
 
 All docs that cite benchmark numbers link to this file. This file links to primary sources.
@@ -348,7 +346,7 @@ higher limit = lighter/faster model.
 **Superseded as of 2026-09-06**: the OpenCode mirror no longer pins a model at any grade. The
 `opencode` entry in `repo-config.yml` declares no `model-map:`, so the emitted agent carries no
 `model` key and the developer's own OpenCode configuration decides — see
-[AI Agent Model Selection Convention](../../repo-governance/development/agents/model-selection.md).
+[AI Agent Model Selection Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md).
 The tier design described below is retained because the roster comparison that follows was the
 evidence behind it, and because it still records why no `opencode-go` model was treated as an
 Opus-grade substitute.
@@ -699,10 +697,9 @@ per 1M tokens — [Alibaba Cloud Model Studio Pricing](https://www.alibabacloud.
 
 ## Model Selection Mapping
 
-Cross-reference with [AI Agent Model Selection Convention](../../repo-governance/development/agents/model-selection.md)
+Cross-reference with [AI Agent Model Selection Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md)
 tier assignments. The Claude-to-OpenCode mapping records what the former in-tree binding generator
-produced; the current generator (`./rhino harness adapters generate`, configured by `repo-config.yml`
-`harness:`) writes OpenCode agent adapters with no `model` field.
+produced. That generator and its configuration were removed from this repository, so no current output carries a `model` field.
 
 | Claude Alias              | Claude Model (2026)         | Pricing (in/out MTok) | SWE-bench Verified | OpenCode Go ID           |
 | ------------------------- | --------------------------- | --------------------- | ------------------ | ------------------------ |

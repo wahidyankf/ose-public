@@ -3,7 +3,7 @@
 This plan is rule-affecting: it creates rules that content authors (here and in plan 07) must follow,
 and it corrects one stale rule that every new course would contradict. The rules-propagation phase of
 [../delivery.md](../delivery.md) runs the repository's
-[Rules Propagation](../../../../repo-governance/workflows/quality/rules-propagation.md) workflow over
+[Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) workflow over
 the inventory below, then the Rules Quality Gate (at most 2 cycles). Only one repository is affected:
 `ose-public`.
 

@@ -70,7 +70,7 @@ flowchart LR
 ### Per-file canonical decisions (concrete results, Phase 1)
 
 > Decision-rationale content lives here per the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 > ("`learnings.md` is not a decision log... that is `tech-docs.md`'s job") — relocated from
 > `learnings.md` during PR review after `pr-review-maker` correctly flagged the original placement
 > as a convention mismatch.
@@ -150,7 +150,7 @@ flowchart LR
 ```
 
 > **Note on the parity _planning_ workflow**: the
-> [Plan Multi-Repo Parity Planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+> [Plan Multi-Repo Parity Planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 > is a **planning-only** coordination pattern (it produces per-repo plan documents via a grilled
 > deviation matrix); it is **not** the execution mechanism for propagation. This plan's actual
 > propagation is the concrete byte-application + per-repo PR described above `[Repo-grounded]`.

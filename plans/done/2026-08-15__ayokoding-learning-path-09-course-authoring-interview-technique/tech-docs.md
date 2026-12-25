@@ -5,7 +5,7 @@
 `custodied-by:ayokoding-learning-path-02-schema-and-prerequisite-dag` — this plan **reads** the shared
 course corpus custodied by plan 02 but never edits, copies, or forks any file under it. Any needed
 change to that corpus is routed to plan 02's own `delivery.md` as a change request, per the
-[Learning-Plan Syllabus Convention §Custody Rule](../../../repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
+[Learning-Plan Syllabus Convention §Custody Rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
 This plan is a **consumer**, not the owner, of that corpus — exactly as the parent plan
 (`ayokoding-learning-path-04-course-authoring`) states of itself — and is therefore exempt from the
 `## Corpus Disposition` declaration that binds a learning-bearing plan which **owns** a corpus.
@@ -89,7 +89,7 @@ flowchart LR
 hexagon = excluded) and by the literal `EXCLUDED BY DESIGN` label, plus edge **style** (solid = grows,
 dotted = deliberately not named) — never by fill colour alone. Fills use the verified accessible
 palette per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 | Manifest                                               | Grows from this band's signal? | Why                                                                                                                              |
 | ------------------------------------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -316,7 +316,7 @@ being silently exempt:
 
 ### TDD exemption (this plan ships no application code)
 
-The [Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md)
+The [Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md)
 mandates an explicit RED → GREEN → REFACTOR shape for every **code**-delivery step. This plan has
 none. Its delivery steps produce prose, worked examples, and colocated runnable `code/` samples that
 are **course material**, not application code: no importable module, no test target, no runtime

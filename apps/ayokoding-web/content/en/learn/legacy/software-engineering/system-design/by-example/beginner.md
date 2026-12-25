@@ -17,7 +17,7 @@ Every networked application separates concerns into two roles: a client that ini
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 1: The Client-Server Model
     accDescr: Graph with 3 nodes and 4 connections. Nodes: Client Initiates Request, Network Transport Layer, Server Processes Request. Connections: Client Initiates Request to Network Transport Layer (HTTP Request), Network Transport Layer to Server Processes Request (Forward), Server Processes Request to Network Transport Layer (HTTP Response), Network Transport Layer to Client Initiates Request (Return).
     A["Client<br/>Initiates Request"]
@@ -3214,7 +3214,7 @@ A reverse proxy sits in front of backend servers, accepting requests from client
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 15: Reverse Proxy — Server-Side Intermediary
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Client Sees only proxy IP, Reverse Proxy nginx / Caddy, API Server :8001, Static Files :8002, Admin Service :8003. Connections: Client Sees only proxy IP to Reverse Proxy nginx / Caddy (HTTPS :443), Reverse Proxy nginx / Caddy to API Server :8001 (/api/*), Reverse Proxy nginx / Caddy to Static Files :8002 (/static/*), Reverse Proxy nginx / Caddy to Admin Service :8003 (/admin/*).
     Client["Client<br/>Sees only proxy IP"]
@@ -5468,7 +5468,7 @@ A message queue decouples services by placing messages in a buffer between produ
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 24: Message Queue Basics — Decoupling Services
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Producer Order Service, Message Queue Buffer, Consumer 1 Email Service, Consumer 2 Inventory Service. Connections: Producer Order Service to Message Queue Buffer (publish order.created), Message Queue Buffer to Consumer 1 Email Service (deliver message), Message Queue Buffer to Consumer 2 Inventory Service (deliver message).
     P["Producer<br/>Order Service"]

@@ -683,7 +683,7 @@ page size 2 with `OFFSET 2` skips exactly the first page's rows.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 15: Limit Offset Paging
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: 4 rows, ORDER BY id, OFFSET 2 skips ids 1-2, LIMIT 2 returns ids 3-4. Connections: 4 rows, ORDER BY id to OFFSET 2 skips ids 1-2, OFFSET 2 skips ids 1-2 to LIMIT 2 returns ids 3-4.
     A["4 rows, ORDER BY id"]:::blue
@@ -841,7 +841,7 @@ _ex-18 &middot; exercises co-04_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 18: Not Null Constraint
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: INSERT name = NULL, NOT NULL check, REJECTED row never written. Connections: INSERT name = NULL to NOT NULL check, NOT NULL check to REJECTED row never written.
     A["INSERT name = NULL"]:::blue
@@ -906,7 +906,7 @@ to enforce it, and any write that would create a duplicate is rejected.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 19: Unique Constraint
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: INSERT ada@example.com row 1, UNIQUE index on email, ACCEPTED -- first row, INSERT ada@example.com row 2 -- REJECTED. Connections: INSERT ada@example.com row 1 to UNIQUE index on email, UNIQUE index on email to ACCEPTED -- first row, INSERT ada@example.com row 2 -- REJECTED to UNIQUE index on email.
     A["INSERT<br/>'ada@example.com'<br/>row 1"]:::blue
@@ -1020,7 +1020,7 @@ _ex-21 &middot; exercises co-04_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 21: Check Constraint
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: INSERT price = -5, CHECK price >= 0, REJECTED row never written. Connections: INSERT price = -5 to CHECK price >= 0, CHECK price >= 0 to REJECTED row never written.
     A["INSERT price = -5"]:::blue
@@ -1083,7 +1083,7 @@ engine pick the next value automatically, one higher than the current maximum.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 22: Autoincrement Rowid
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: INSERT (Ada) no id supplied, engine picks id = 1, INSERT (Grace) no id supplied, engine picks id = 2. Connections: INSERT (Ada) no id supplied to engine picks id = 1, INSERT (Grace) no id supplied to engine picks id = 2.
     A["INSERT ('Ada')<br/>no id supplied"]:::blue
@@ -1300,7 +1300,7 @@ enforcing it (Example 27).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73 -- color-blind friendly, WCAG AA
-graph LR
+graph TD
     accTitle: Example 26: Declare Foreign Key
     accDescr: Graph with 2 nodes and 1 connections. Nodes: author id, name, book id, title, author_id. Connections: author id, name to book id, title, author_id (book.author_id REFERENCES author(id)).
     A["author<br/>id, name"]:::blue -->|"book.author_id<br/>REFERENCES<br/>author#40;id#41;"| B["book<br/>id, title, author_id"]:::teal
@@ -1364,7 +1364,7 @@ demonstrated.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 27: Enforce Foreign Key
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: PRAGMA foreign_keys=ON, INSERT book author_id = 99 (orphan), REJECTED FOREIGN KEY constraint failed. Connections: PRAGMA foreign_keys=ON to INSERT book author_id = 99 (orphan), INSERT book author_id = 99 (orphan) to REJECTED FOREIGN KEY constraint failed.
     A["PRAGMA<br/>foreign_keys=ON"]:::blue
@@ -1441,7 +1441,7 @@ undoing normalization (co-05) at query time.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-graph LR
+graph TD
     accTitle: Example 28: Inner Join Two Tables
     accDescr: Graph with 3 nodes and 2 connections. Nodes: author (1, Ada Lovelace) (2, Grace Hopper), book (title, author_id: 1) (title, author_id: 2), JOIN result title + matching author name. Connections: author (1, Ada Lovelace) (2, Grace Hopper) to JOIN result title + matching author name (author.id = book.author_id), book (title, author_id: 1) (title, author_id: 2) to JOIN result title + matching author name (author.id = book.author_id).
     A["author<br/>#40;1, Ada<br/>Lovelace#41;<br/>#40;2, Grace<br/>Hopper#41;"]:::blue
@@ -1599,7 +1599,7 @@ as pure data, never parsed as SQL syntax.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 30: Python Parameterized Insert
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: name = Ada Lovelace, ? placeholder bound as DATA, INSERT ... VALUES (?) structure fixed, value opaque. Connections: name = Ada Lovelace to ? placeholder bound as DATA, ? placeholder bound as DATA to INSERT ... VALUES (?) structure fixed, value opaque.
     A["name = 'Ada<br/>Lovelace'"]:::blue

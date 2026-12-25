@@ -190,7 +190,7 @@ Adding a `NOT NULL` column with a default value is the most common zero-downtime
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Zero-downtime column addition phases
-graph LR
+graph TD
     accTitle: Example 63: Zero-Downtime Column Addition
     accDescr: Graph with 3 nodes and 2 connections. Nodes: V10 ADD COLUMN nullable (no lock), V11 BATCH UPDATE existing rows, V12 SET NOT NULL (instant on PG 12+). Connections: V10 ADD COLUMN nullable (no lock) to V11 BATCH UPDATE existing rows, V11 BATCH UPDATE existing rows to V12 SET NOT NULL (instant on PG 12+).
     A["V10<br/>ADD COLUMN nullable<br/>#40;no lock#41;"]:::blue
@@ -483,7 +483,7 @@ A data backfill populates a new column derived from existing data. The pattern s
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Data backfill migration sequence
-graph LR
+graph TD
     accTitle: Example 68: Data Backfill Pattern
     accDescr: Graph with 3 nodes and 2 connections. Nodes: V55 ADD COLUMN display_name nullable, V56 UPDATE display_name from first_name + last_name, V57 ALTER COLUMN SET NOT NULL. Connections: V55 ADD COLUMN display_name nullable to V56 UPDATE display_name from first_name + last_name, V56 UPDATE display_name from first_name + last_name to V57 ALTER COLUMN SET NOT NULL.
     A["V55<br/>ADD COLUMN<br/>display_name<br/>nullable"]:::blue

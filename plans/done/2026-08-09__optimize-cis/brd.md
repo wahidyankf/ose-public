@@ -14,14 +14,14 @@ checks anything.
 
 **The gates are on the critical path of every change.** Every commit pays pre-commit, every push pays
 pre-push, and every PR pays the quality gate three times over — the
-[PR-Review Maker→Fixer Cycle](../../../repo-governance/workflows/pr/pr-review-quality-gate.md) runs
+[PR-Review Maker→Fixer Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md) runs
 three CI-gated cycles before merge. Overhead is therefore multiplied by roughly 3× per delivery unit,
 on top of a plan structure that opens PRs at delivery boundaries across four repos.
 
 **Slow gates corrupt behaviour, not just throughput.** A 194 s pre-push and a 3.5 s wait to commit a
 markdown fix create standing pressure to batch commits, to reach for `--no-verify`, and to defer
 pushes. The
-[CI Blocker Resolution](../../../repo-governance/development/quality/ci-blocker-resolution.md)
+[CI Blocker Resolution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md)
 convention forbids bypassing gates; making them fast removes the temptation rather than policing it.
 
 **The measured alternative was a rewrite.** The maintainer was, in their own words, "on the verge of"
@@ -127,7 +127,7 @@ not a target.
   test/typecheck/lint execution and the critical path of the gate. Shrinking it is a testing-strategy
   question — which tests belong on which surface — not a CI-plumbing one, and it deserves its own
   plan rather than being smuggled into this one.
-- **Changing the [PR-Review Maker→Fixer Cycle](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+- **Changing the [PR-Review Maker→Fixer Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
   governance workflow itself.** This plan makes each cycle cheaper and, for its own three PRs only,
   authors an explicit maintainer-authorized deviation from the workflow's standing fixed-3-cycle,
   escalate-on-exhaustion default — iterate until clean, capped at 10 cycles, merge unconditionally
@@ -137,7 +137,7 @@ not a target.
   [`tech-docs.md`](./tech-docs.md) §Why Not A Rewrite.
 - **Bumping Rust to a newer version.** M9 unifies on `1.95.0`, the value the repos already run.
   Latest stable is `1.97.1` (2026-07-14), which at authoring fails the 60-day soak on Path B of the
-  [dependency bump policy](../../../repo-governance/development/workflow/dependency-bump-policy.md).
+  [dependency bump policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md).
   Unification and bumping are separate changes with separate risks; bundling them would make a CI
   regression ambiguous between the two. The bump is follow-up work under that policy.
 - **Retiring the `compat:min-version` gate.** Aligning MSRV to the channel makes it tautological, but

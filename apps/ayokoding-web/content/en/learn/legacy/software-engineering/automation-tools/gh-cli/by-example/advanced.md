@@ -1222,7 +1222,7 @@ to each state transition in the workflow.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Example 83: Mermaid Diagram: PR Lifecycle with gh
     accDescr: Graph with 6 nodes and 7 connections. Nodes: gh pr create --draft Draft PR, gh pr checks --watch CI Running, gh pr ready Ready for Review, gh pr review --approve Approved, gh pr merge --squash Merged, gh pr review --request-changes Changes Requested. Connections: gh pr create --draft Draft PR to gh pr checks --watch CI Running, gh pr checks --watch CI Running to gh pr ready Ready for Review (CI pass), gh pr checks --watch CI Running to gh pr create --draft Draft PR (CI fail), gh pr ready Ready for Review to gh pr review --approve Approved, gh pr ready Ready for Review to gh pr review --request-changes Changes Requested, gh pr review --request-changes Changes Requested to gh pr create --draft Draft PR, gh pr review --approve Approved to gh pr merge --squash Merged.
     A["gh pr create --draft<br/>Draft PR"]:::orange

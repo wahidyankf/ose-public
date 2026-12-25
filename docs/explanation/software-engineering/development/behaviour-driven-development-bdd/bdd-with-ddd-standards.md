@@ -26,7 +26,7 @@ created: 2026-02-09
 OSE Platform standards for integrating BDD scenarios with DDD patterns.
 
 These examples implement the
-[canonical OSE BDD contract](../../../../../repo-governance/development/behaviour-driven-development.md).
+[canonical OSE BDD contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md).
 Store each feature in its owner's recursively discovered `specs/**/behaviours/` corpus; do not
 create a parallel root `features/` tree.
 

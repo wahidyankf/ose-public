@@ -228,5 +228,5 @@ Feature: Retirement of the fourth repository
 - [brd.md](./brd.md) — business rationale, baseline, prior art, success metrics
 - [tech-docs.md](./tech-docs.md) — architecture, file-impact analysis, rollback
 - [delivery.md](./delivery.md) — phased delivery checklist
-- [Gherkin Acceptance Criteria skill](../../../.claude/skills/plan-writing-gherkin-criteria/SKILL.md)
-- [File Naming Convention §App Naming Types](../../../repo-governance/conventions/structure/file-naming.md)
+- [Gherkin Acceptance Criteria skill](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/skills/plan-writing-gherkin-criteria/SKILL.md)
+- [File Naming Convention §App Naming Types](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md)

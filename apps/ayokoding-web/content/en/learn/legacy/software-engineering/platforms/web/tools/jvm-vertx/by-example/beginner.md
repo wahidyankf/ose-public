@@ -1134,7 +1134,7 @@ public class CustomExceptionsVerticle extends AbstractVerticle {
 The Vert.x event bus is a lightweight message-passing system connecting verticles. Point-to-point delivery sends a message to exactly one consumer registered at the address.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 15: Event Bus Point-to-Point Messaging
   accDescr: Graph with 3 nodes and 4 connections. Nodes: Sender Verticle, Event Bus, Consumer Verticle. Connections: Sender Verticle to Event Bus (eventBus. send(address, msg)), Event Bus to Consumer Verticle (delivers to ONE), Consumer Verticle to Event Bus (message.reply( response)), Event Bus to Sender Verticle (delivers reply).
   A["Sender Verticle"] -->|"eventBus.<br/>send#40;address,<br/>msg#41;"| B["Event Bus"]

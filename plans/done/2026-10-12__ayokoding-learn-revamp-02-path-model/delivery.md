@@ -69,12 +69,12 @@ outline today. How should the skills paths behave until their courses are writte
   above was provisioned from fresh `origin/main` during promotion and retained per the delivery
   mode. Phase 0's first outcome verifies the worktree (`rtk git worktree list --porcelain` lists
   it on the delivery branch), initializes the toolchain per
-  [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md),
+  [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md),
   and syncs with `origin/main` (`git merge --ff-only origin/main` from the base, then rebase the
   delivery branch as needed). No implementation step may start while the worktree is missing or
   behind `origin/main`.
 - **Cleanup:** after the PR merges, the worktree, its branches, and this plan's scratch come down
-  through [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+  through [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
   (Phase 10).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 
@@ -238,7 +238,7 @@ The full root-relative tree with `[E]`/`[N]`/`[D]`/`[G]` markers is in
 ### Before Phase 0: Promotion
 
 - [x] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-02-path-model/` to
       `plans/in-progress/ayokoding-learn-revamp-02-path-model/` plus the `plans/backlog/README.md` and
       `plans/in-progress/README.md` index updates, landed on `origin/main` through its own PR.
@@ -860,8 +860,8 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 ## Phase 7: Rule Impact and Docs Propagation
 
 - **Input:** the file-impact tree in [tech-docs/008](./tech-docs/008-file-impact.md);
-  [Rules Propagation](../../../repo-governance/workflows/quality/rules-propagation.md) and
-  [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md).
+  [Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) and
+  [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md).
 - **Outcome:** the content-author rules this plan creates live in one canonical home with recorded
   enforcement; one stale governance example is corrected; generated harness routes are regenerated;
   the READMEs describe the new model.
@@ -901,9 +901,9 @@ plans 06 and 07 remove, enforced by the allowlist and marker-usage tests, so it 
 - [x] [AI] **Conflict and precedence:** check PM1–PM3 against the learning-plan syllabus convention
       and plan 01's course-title and References rules (if merged). Acceptance: the record states no
       contradiction, or routes one per
-      [Statement and Conflict](../../../repo-governance/workflows/quality/rules-propagation/001-statement-and-conflict.md).
+      [Statement and Conflict](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/001-statement-and-conflict.md).
 - [x] [AI] **Placement:** per
-      [Placement](../../../repo-governance/workflows/quality/rules-propagation/002-placement.md),
+      [Placement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/002-placement.md),
       confirm or replace the proposed home
       `.agents/skills/apps-ayokoding-www-developing-content/reference/course-status-and-path-model.md`
       (reaches the ayokoding content makers through the skill). Record any eviction a full surface
@@ -927,20 +927,20 @@ plans 06 and 07 remove, enforced by the allowlist and marker-usage tests, so it 
       then `rtk ./hippo run --class ephemeral --resource-tier standard --disk-path . -- ./rhino harness adapters validate`.
       Acceptance: both exit 0; record the generated paths from `rtk git status --short`.
 - [x] [AI] **Propagation verification:** per
-      [Enforcement and Verification](../../../repo-governance/workflows/quality/rules-propagation/003-enforcement-and-verification.md):
+      [Enforcement and Verification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/003-enforcement-and-verification.md):
       regenerate derived surfaces (done above), run `LINT-MD` and `QUICK` judged by exit code, read the
       changed rule text once for closure, and reconcile the placement record with
       `rtk git status --short` (every changed path accounted for). Acceptance: all exit 0 and no
       unexplained path.
 - [x] [AI] **Rules Quality Gate:** run the
-      [Rules Quality Gate](../../../repo-governance/workflows/quality/rules-quality-gate.md) on the
+      [Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) on the
       changed rule surfaces (at most 2 cycles). Acceptance: no open blocking finding.
 - [x] [AI] **Final status:** record the propagation `status` (`landed`) with each rule's home and
       disposition in the placement record and copy a summary into the phase evidence.
 
 ### Docs Propagation
 
-- [x] [AI] Run [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md) for
+- [x] [AI] Run [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md) for
       the branch's change. At minimum: rewrite
       `apps/ayokoding-www/src/features/course-paths/manifests/README.md` to document `phases`, `goals`,
       `assumes`, the temporary `restructurePendingIn` marker (with plans 06 and 07 as its removal
@@ -1043,12 +1043,12 @@ plans 06 and 07 remove, enforced by the allowlist and marker-usage tests, so it 
 
 ### UI Quality Gate and Rule-15 Retest
 
-- [x] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
+- [x] [AI] Run the [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md)
       against the running dev server for the changed screens (at most 2 cycles). Append each finding
       below as an unchecked checkbox and repair it through
-      [UI Web Propagation](../../../repo-governance/workflows/quality/ui-web-propagation.md) with a
+      [UI Web Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-propagation.md) with a
       reproducing test.
-- [x] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md):
+- [x] [AI] Run [UX Review Fix Planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md):
       `swe-web-tester` (exploratory charter), `swe-usability-tester`, and `swe-web-tester` (design
       charter) against the running site in `en` and `id`. Append each finding here as an unchecked
       checkbox labelled `EWT-###`, `UWT-###`, or `DWT-###` with its source, then fix it with a
@@ -1170,7 +1170,7 @@ This is the only phase that pushes, opens the PR, and merges.
 - [ ] [AI] `rtk git status --short`: confirm `apps/ayokoding-www/next-env.d.ts` and
       `.serena/project.yml` are not staged or modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and open a PR against `main` with
       `gh pr create --base main --title "feat(ayokoding-www): group learning paths into core and extension phases" --body-file <file>`.
@@ -1186,14 +1186,14 @@ This is the only phase that pushes, opens the PR, and merges.
       Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is green for the exact
       current head and base. On failure, fix the root cause, commit, rerun the push leak review, push,
       and poll again.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for the
       exact current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful
       `leak-review` status on that head. Any new push needs a new pass.
 
 ### Merge, Deploy, and Live Check
 
 - [ ] [AI] Merge the PR once the hardened preconditions of the
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold
       (exact-head CI green, leak-review pass, surface gates done). Record the merge commit and the
       reviewed 40-character head SHA in the Delivery Branch Inventory (`delivered`).
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
@@ -1213,7 +1213,7 @@ This is the only phase that pushes, opens the PR, and merges.
 - [ ] [AI] Classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated;
       an ambiguous entry is escalated, never deleted.
 - [ ] [AI] Remove the worktree per
-      [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
+      [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
       after the checks in
       `repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md`:
       `rtk git worktree remove worktrees/ayokoding-learn-revamp-02-path-model`.

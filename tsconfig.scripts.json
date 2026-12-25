@@ -25,11 +25,6 @@
     "libs/**/*.js",
     "libs/**/*.mjs",
     "libs/**/*.cjs",
-    ".pi/**/*.js",
-    ".pi/**/*.mjs",
-    ".opencode/**/*.js",
-    ".opencode/**/*.mjs",
-    ".opencode/**/*.ts",
     "plans/**/*.js",
     "plans/**/*.mjs",
     "plans/**/*.cjs"

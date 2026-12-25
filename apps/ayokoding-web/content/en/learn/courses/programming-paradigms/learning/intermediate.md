@@ -435,7 +435,7 @@ returns a different state object rather than mutating a shared variable.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 34: State Machine -- OO
     accDescr: Graph with 2 nodes and 4 connections. Nodes: Locked, Unlocked. Connections: Locked to Unlocked (on_coin()), Unlocked to Locked (on_push()), Locked to Locked (on_push() -> self), Unlocked to Unlocked (on_coin() -> self).
     L["Locked"]:::blue -->|"on_coin()"| U["Unlocked"]:::orange
@@ -905,7 +905,7 @@ an assignment satisfying it -- with no graph-coloring algorithm hand-written for
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 38: Constraint Map Coloring
     accDescr: Graph with 3 nodes and 2 connections. Nodes: west, central, east. Connections: west to central (must differ), central to east (must differ).
     W["west"]:::blue ---|"must differ"| C["central"]:::orange
@@ -1163,7 +1163,7 @@ dictionary -- the event loop pattern underlying most event-driven frameworks.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 40: Event-Driven Loop
     accDescr: Graph with 4 nodes and 3 connections. Nodes: queue: [login/alice, login/bob, logout/alice], on_login(alice), on_login(bob), on_logout(alice). Connections: queue: [login/alice, login/bob, logout/alice] to on_login(alice) (popleft), queue: [login/alice, login/bob, logout/alice] to on_login(bob) (popleft), queue: [login/alice, login/bob, logout/alice] to on_logout(alice) (popleft).
     Q["queue: [login/alice,<br/>login/bob,<br/>logout/alice]"]:::blue -->|popleft| H1["on_login(alice)"]:::orange
@@ -1297,7 +1297,7 @@ of them change -- no manual "update c" call needed anywhere.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 41: Reactive Derived Value
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Signal a, Computed c = a + b, Signal b. Connections: Signal a to Computed c = a + b (on_change), Signal b to Computed c = a + b (on_change).
     A["Signal a"]:::blue -->|"on_change"| C["Computed c = a + b"]:::teal
@@ -1569,7 +1569,7 @@ every node it depends on has already been computed.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 43: Dataflow Topological Execute
     accDescr: Graph with 3 nodes and 3 connections. Nodes: a (no deps), b = a + 1, c = a + b. Connections: a (no deps) to b = a + 1, a (no deps) to c = a + b, b = a + 1 to c = a + b.
     A["a (no deps)"]:::blue --> B["b = a + 1"]:::orange
@@ -1709,7 +1709,7 @@ pulls exactly as many source values as needed, and not one more.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 44: Generator Pull Pipeline
     accDescr: Graph with 4 nodes and 3 connections. Nodes: take(pipeline, 3), gen_filter (even), gen_map (square), source (1, 2, 3, ...). Connections: take(pipeline, 3) to gen_filter (even) (pulls), gen_filter (even) to gen_map (square) (pulls), gen_map (square) to source (1, 2, 3, ...) (pulls).
     T["take(pipeline, 3)"]:::purple -->|pulls| F["gen_filter (even)"]:::teal
@@ -2070,7 +2070,7 @@ one declares the relationship, the other spells out the matching mechanics.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 47: Relational vs Nested-Loop Join
     accDescr: Graph with 4 nodes and 3 connections. Nodes: customers, JOIN, orders, (name, item) pairs. Connections: customers to JOIN (id = orders.customer_id), orders to JOIN (id = orders.customer_id), JOIN to (name, item) pairs.
     C["customers"]:::blue -->|"id =<br/>orders.customer_id"| J["JOIN"]:::teal
@@ -2281,7 +2281,7 @@ a clean boundary; crossing it never mutates the tuple.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 49: Multi-Paradigm Boundary
     accDescr: Graph with 3 nodes and 2 connections. Nodes: functional_ pipeline(raw_prices), boundary, InventoryService. record_batch(). Connections: functional_ pipeline(raw_prices) to boundary (immutable tuple), boundary to InventoryService. record_batch().
     F["functional_<br/>pipeline(raw_prices)"]:::blue -->|"immutable tuple"| B{"boundary"}:::teal
@@ -2922,7 +2922,7 @@ A typed `EventBus` notifies every subscriber to a topic, independently -- two su
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 55: Event Bus Pub/Sub
     accDescr: Graph with 3 nodes and 2 connections. Nodes: publish(order. created, payload), subscriber A, subscriber B. Connections: publish(order. created, payload) to subscriber A, publish(order. created, payload) to subscriber B.
     P["publish('order.<br/>created', payload)"]:::blue --> A["subscriber A"]:::orange
@@ -3160,7 +3160,7 @@ never triggers a wasted recompute of an unchanged node.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 57: Dataflow Memoized Nodes
     accDescr: Graph with 3 nodes and 2 connections. Nodes: source, derived = source * 2, unrelated. Connections: source to derived = source * 2, unrelated to derived = source * 2 (invalidate() -- no edge to derived).
     S["source"]:::blue --> D["derived = source * 2"]:::teal

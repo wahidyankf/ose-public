@@ -48,8 +48,8 @@ boundary** — see [Delivery Boundaries](#delivery-boundaries) below for which p
 **Phase 0 is excluded**: it is setup and baseline, pushes no branch and opens no PR, and its evidence
 artifacts ride the Phase 1 PR.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -60,11 +60,11 @@ Each **delivery unit** — the contiguous phase ranges named in
 flips the PR to ready, and `[AI]` **merges it automatically once all quality gates are green** — then
 `[AI]` **deploys `ayokoding-www` to `prod-ayokoding-www` after every merge** (this plan ships to
 ayokoding.com). See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
-and the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+and the [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 
 > **DN-11 DECIDED — `[AI]` auto-merge (now the repo default)**: the repo's
-> [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) has `[AI]`
+> [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) has `[AI]`
 > merge the PR **by default** once its five hardened preconditions hold; a `[HUMAN]` merge gate is an
 > explicit per-plan opt-in, and this plan does not opt in. When DN-11 was first recorded the protocol
 > still defaulted to a `[HUMAN]` merge, so the maintainer authorized `[AI]` merge for this plan
@@ -81,7 +81,7 @@ must-pass — not once per phase; a delivery unit's intermediate phases commit t
 and pass their own `### Phase N Gate`, but do not run this protocol). **Phase 0 is excluded**: it is
 Environment Setup and Baseline, opens no PR, pushes no branch, runs no review cycle, and merges
 nothing; its evidence artifacts ride the Phase 1 PR
-([§Phase 0 Opens No PR](../../../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md#phase-0-opens-no-pr--the-earliest-pr-is-phase-1-hard-rule)).
+([§Phase 0 Opens No PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md#phase-0-opens-no-pr--the-earliest-pr-is-phase-1-hard-rule)).
 
 1. [AI] Sync the worktree to latest `origin/main` and branch:
    `git fetch origin && git checkout main && git pull && git checkout -b
@@ -454,7 +454,7 @@ back to the source plan; do not renumber to "close the gaps".
 > output file is `<PLAN>assets/<screen>-option-<a|b>-<mobile|tablet|desktop>.png`, rendered from
 > `<PLAN>assets/src/<screen>-option-<a|b>-desktop.html` at **375 / 768 / 1280 px** — `.png` only, per
 > the
-> [UI Mockups convention](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope)
+> [UI Mockups convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope)
 > (`.excalidraw.svg` and inline HTML+CSS are ruled out: GitHub strips styles and blocks Excalidraw fonts).
 >
 > **Screen 4's six renders are NOT produced here** — they belong to
@@ -2325,7 +2325,7 @@ the first time here, at the e2e level, rather than via its own dedicated unit-le
     (`73eee0f48`) landed — unchanged.
 - [x] [AI] **UI Quality Gate (R9 — this plan is the programme's only component-bearing plan, so it runs
       the gate itself; see [tech-docs.md §UI-gate and API-gate posture](./tech-docs.md#ui-gate-and-api-gate-posture-r9))**
-      — invoke the [`ui-quality-gate` workflow](../../../repo-governance/workflows/ui/ui-quality-gate.md)
+      — invoke the [`ui-quality-gate` workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ui/ui-quality-gate.md)
       (`swe-ui-checker` → `swe-ui-fixer` loop, `mode=strict`) scoped to
       `apps/ayokoding-www/src/features/course-paths/` plus the touched files under
       `apps/ayokoding-www/src/features/app-shell/shell/` and
@@ -3827,7 +3827,7 @@ the first time here, at the e2e level, rather than via its own dedicated unit-le
 ## Phase 7: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason — acceptance: every

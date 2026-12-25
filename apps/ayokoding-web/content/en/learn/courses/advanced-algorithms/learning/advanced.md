@@ -1437,7 +1437,7 @@ A\* is Dijkstra plus a heuristic: it orders the frontier by g+h (cost-so-far plu
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 64: A Search with an Admissible Heuristic
     accDescr: Flowchart with 2 nodes and 0 connections. Nodes: Dijkstra expands EVERY direction equally, A* expands TOWARD the goal only.
     A["Dijkstra<br/>expands EVERY<br/>direction equally"]:::blue
@@ -1639,7 +1639,7 @@ The critical path (longest path through a DAG) combines two ideas: process tasks
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 65: Critical Path via DP over a Topological Order
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: design 0-3, build_a 3-8, build_b 3-5, test 8-12. Connections: design 0-3 to build_a 3-8, design 0-3 to build_b 3-5, build_a 3-8 to test 8-12, build_b 3-5 to test 8-12.
     D["design<br/>0-3"]:::blue --> A["build_a<br/>3-8"]:::orange
@@ -4225,7 +4225,7 @@ A realistic scheduler needs three algorithms at once: topological order sequence
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 80: Capstone Preview -- a Threaded Mini Scheduler
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Topo Sort Ex 35-36, Critical-Path DP Ex 65, Dijkstra Ex 38, Feasibility Check. Connections: Topo Sort Ex 35-36 to Critical-Path DP Ex 65, Dijkstra Ex 38 to Feasibility Check, Critical-Path DP Ex 65 to Feasibility Check.
     T["Topo Sort<br/>Ex 35-36"]:::blue --> C["Critical-Path DP<br/>Ex 65"]:::orange

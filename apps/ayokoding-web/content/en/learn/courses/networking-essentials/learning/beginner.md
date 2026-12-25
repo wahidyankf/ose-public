@@ -44,7 +44,7 @@ _ex-02 &middot; exercises co-19, co-13_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 2: curl Verbose -- See the Protocol Underneath
     accDescr: Graph with 3 nodes and 2 connections. Nodes: * Connect + TLS info lines, > request lines SENT by curl, < response lines RECEIVED by curl. Connections: * Connect + TLS info lines to > request lines SENT by curl, > request lines SENT by curl to < response lines RECEIVED by curl.
     A["* Connect + TLS<br/>info lines"]:::blue
@@ -126,7 +126,7 @@ _ex-03 &middot; exercises co-19, co-16_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 3: curl Headers Only, No Body
     accDescr: Graph with 3 nodes and 2 connections. Nodes: HEAD request (curl -I), Server runs identical logic to a GET request, Response: status line + headers, body omitted. Connections: HEAD request (curl -I) to Server runs identical logic to a GET request, Server runs identical logic to a GET request to Response: status line + headers, body omitted.
     A["HEAD request<br/>(curl -I)"]:::blue --> B["Server runs<br/>identical<br/>logic to a GET<br/>request"]:::orange
@@ -251,7 +251,7 @@ A URL decomposes into five parts: scheme, host, optional port, path, and query s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 7: URL Anatomy Breakdown
     accDescr: Graph with 6 nodes and 5 connections. Nodes: https://host:443/ path?q=1, scheme: https, host: host, port: 443, path: /path, query: q=1. Connections: https://host:443/ path?q=1 to scheme: https, https://host:443/ path?q=1 to host: host, https://host:443/ path?q=1 to port: 443, https://host:443/ path?q=1 to path: /path, https://host:443/ path?q=1 to query: q=1.
     A["https://host:443/<br/>path?q=1"]:::blue --> B["scheme: https"]:::orange
@@ -306,7 +306,7 @@ When a URL omits an explicit port, the scheme silently supplies a default: `80` 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 8: Default Ports -- HTTP 80, HTTPS 443
     accDescr: Graph with 4 nodes and 2 connections. Nodes: http://example.com no port given, default port 80, https://example.com no port given, default port 443. Connections: http://example.com no port given to default port 80, https://example.com no port given to default port 443.
     A["http://example.com<br/>no port given"]:::blue --> B["default port 80"]:::orange
@@ -390,7 +390,7 @@ Before `ping` can send a single ICMP packet, it must resolve the hostname to an 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 10: ping Shows the Resolved IP
     accDescr: Graph with 3 nodes and 2 connections. Nodes: ping example.com, DNS resolves hostname to an IP address first, ICMP Echo Request/Reply sent to that IP. Connections: ping example.com to DNS resolves hostname to an IP address first, DNS resolves hostname to an IP address first to ICMP Echo Request/Reply sent to that IP.
     A["ping example.com"]:::blue --> B["DNS resolves<br/>hostname<br/>to an IP address<br/>first"]:::orange
@@ -623,7 +623,7 @@ _ex-16 &middot; exercises co-04, co-03_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 16: dig a CNAME Record
     accDescr: Graph with 3 nodes and 2 connections. Nodes: www.github.com, CNAME alias points to github.com, github.com resolved to its own A records. Connections: www.github.com to CNAME alias points to github.com, CNAME alias points to github.com to github.com resolved to its own A records.
     A["www.github.com"]:::blue --> B["CNAME alias points<br/>to<br/>github.com"]:::orange
@@ -703,7 +703,7 @@ _ex-18 &middot; exercises co-20, co-03_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 18: nslookup Basics
     accDescr: Graph with 3 nodes and 2 connections. Nodes: nslookup example.com, Local resolver checks its own cache first, Non-authoritative answer returned from cache. Connections: nslookup example.com to Local resolver checks its own cache first, Local resolver checks its own cache first to Non-authoritative answer returned from cache.
     A["nslookup example.com"]:::blue --> B["Local resolver<br/>checks<br/>its own cache first"]:::orange
@@ -750,7 +750,7 @@ _ex-19 &middot; exercises co-20, co-04_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 19: The host Command
     accDescr: Graph with 4 nodes and 3 connections. Nodes: host example.com, A records (IPv4), AAAA records (IPv6), MX record (mail). Connections: host example.com to A records (IPv4), host example.com to AAAA records (IPv6), host example.com to MX record (mail).
     A["host example.com"]:::blue --> B["A records (IPv4)"]:::orange
@@ -796,7 +796,7 @@ _ex-20 &middot; exercises co-20, co-03_
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
 %% Intended full resolution path on an unrestricted network -- see prose above
 %% for how this sandbox's network policy truncates the walk in practice
-graph LR
+graph TD
     accTitle: Example 20: dig +trace -- Root to Authoritative
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Root nameservers, .com TLD nameservers, example.com authoritative nameservers. Connections: Root nameservers to .com TLD nameservers, .com TLD nameservers to example.com authoritative nameservers.
     A["Root nameservers"]:::blue --> B[".com TLD nameservers"]:::orange
@@ -1069,7 +1069,7 @@ Once a hostname resolves to an IP address, you can `curl` that IP DIRECTLY -- by
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 28: Resolve, Then curl by IP
     accDescr: Graph with 3 nodes and 2 connections. Nodes: dig +short example.com, Resolved IP address, curl -H Host:example.com http://IP (DNS bypassed). Connections: dig +short example.com to Resolved IP address, Resolved IP address to curl -H Host:example.com http://IP (DNS bypassed).
     A["dig +short<br/>example.com"]:::blue --> B["Resolved IP address"]:::orange

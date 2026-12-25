@@ -115,7 +115,7 @@ the distinction visible.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Worked Example 6: Compare style shapes
     accDescr: Flowchart with 4 nodes and 0 connections. Nodes: Layered vertical calls, Hexagonal ports around a core, Event-driven messages between handlers, Microkernel core plus plugins.
     A["Layered<br/>vertical calls"]:::blue
@@ -232,7 +232,7 @@ production code, while preserving the fact that durability and concurrency seman
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Worked Example 12: Place ports around the core
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: HTTP adapter, Input port application core, Output port storage adapter. Connections: HTTP adapter to Input port application core, Input port application core to Output port storage adapter.
     A["HTTP adapter"]:::blue --> B["Input port<br/>application core"]:::orange
@@ -333,7 +333,7 @@ without prematurely showing implementation details.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Worked Example 18: Draw a C4 context boundary
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Customer, Ordering system, Payment provider. Connections: Customer to Ordering system, Ordering system to Payment provider.
     A["Customer"]:::blue --> B["Ordering system"]:::orange

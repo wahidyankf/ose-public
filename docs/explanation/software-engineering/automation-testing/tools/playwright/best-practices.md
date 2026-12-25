@@ -25,7 +25,7 @@ created: 2026-02-08
 
 **This document is OSE Platform-specific**, not a Playwright tutorial.
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md)
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md)
 
 ## Purpose
 

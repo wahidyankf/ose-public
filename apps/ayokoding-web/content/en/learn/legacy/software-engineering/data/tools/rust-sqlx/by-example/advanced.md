@@ -216,7 +216,7 @@ Removing a column safely requires three deployment cycles to avoid errors when o
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% 3-phase zero-downtime column removal
-graph LR
+graph TD
     accTitle: Example 64: Zero-Downtime Column Removal
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Deploy 1: App ignores column, Deploy 2: Migration drops column, Deploy 3: Cleanup code. Connections: Deploy 1: App ignores column to Deploy 2: Migration drops column (no reads/writes), Deploy 2: Migration drops column to Deploy 3: Cleanup code (column gone).
     A["Deploy 1:<br/>App ignores column"] -->|"no reads/writes"| B["Deploy 2:<br/>Migration drops<br/>column"]

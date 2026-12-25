@@ -225,7 +225,7 @@ A **free variable** in a function body is one not in the parameter list — it m
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Free Variables and Variable Capture
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: (lambda (x) (+ x n)), Bound variable x — in parameter list, Free variable n — from enclosing scope, Free variable + — from global frame. Connections: (lambda (x) (+ x n)) to Bound variable x — in parameter list, (lambda (x) (+ x n)) to Free variable n — from enclosing scope, (lambda (x) (+ x n)) to Free variable + — from global frame.
     Body["(lambda (x) (+ x n))"]
@@ -289,7 +289,7 @@ eval (read "(fact 5)") env
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: What the Evaluator Can Now Do
     accDescr: Flowchart with 9 nodes and 8 connections. Nodes: eval, Self-evaluating atoms Number · Str · Bool, Symbol lookup env chain traversal, quote return unevaluated, define bind in current frame, if short-circuit branch, lambda create closure, begin sequence expressions, General application eval all → apply. Connections: eval to Self-evaluating atoms Number · Str · Bool, eval to Symbol lookup env chain traversal, eval to quote return unevaluated, eval to define bind in current frame, eval to if short-circuit branch, eval to lambda create closure, eval to begin sequence expressions, eval to General application eval all → apply.
     EV["eval"]

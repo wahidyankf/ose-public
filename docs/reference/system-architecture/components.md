@@ -33,7 +33,7 @@ RHINO is not an in-tree application or Nx project. It is released independently 
 `./rhino` bootstrap wrapper and the `rhino.lock` pin.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: RHINO bootstrap components
     accDescr: The ./rhino wrapper reads the rhino.lock pin, then installs, verifies, and runs the RHINO release executable, which reads repo-config.yml.
     WRAP[./rhino<br/>bootstrap wrapper]

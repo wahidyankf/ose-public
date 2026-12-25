@@ -481,7 +481,7 @@ A page write is not atomic across a crash, so a crash mid-write can leave a page
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 62: Torn-Page Simulation Detected by Checksum
     accDescr: Graph with 3 nodes and 2 connections. Nodes: write starts half old, half new, crash mid-write, checksum mismatch. Connections: write starts half old, half new to crash mid-write, crash mid-write to checksum mismatch.
     A["write starts<br/>half old, half new"]:::blue
@@ -590,7 +590,7 @@ Logging a full-page image on the first write after a checkpoint gives recovery a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 63: Full-Page-Write Recovery Repairs a Torn Page
     accDescr: Graph with 3 nodes and 2 connections. Nodes: torn page detected, full-page image in the log, page restored exact. Connections: torn page detected to full-page image in the log, full-page image in the log to page restored exact.
     A["torn page<br/>detected"]:::blue
@@ -699,7 +699,7 @@ The analysis phase scans forward from the checkpoint to rebuild which transactio
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 64: ARIES Analysis Phase Reconstructs the Transaction and Dirty-Page Tables
     accDescr: Graph with 4 nodes and 3 connections. Nodes: checkpoint, Analysis scan forward, Redo, Undo. Connections: checkpoint to Analysis scan forward, Analysis scan forward to Redo, Redo to Undo.
     A["checkpoint"]:::blue
@@ -827,7 +827,7 @@ ARIES's redo phase replays every logged change from the dirty-page table forward
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 65: ARIES Redo Repeats History Regardless of Commit Status
     accDescr: Graph with 3 nodes and 2 connections. Nodes: committed write, uncommitted write, redo replays both, no check. Connections: committed write to redo replays both, no check, uncommitted write to redo replays both, no check.
     A["committed<br/>write"]:::blue
@@ -933,7 +933,7 @@ Undo writes a compensation log record for every rollback step, so a second crash
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 66: ARIES Undo Writes Compensation Log Records
     accDescr: Graph with 3 nodes and 2 connections. Nodes: rollback step, write CLR, re-crash resumes safely. Connections: rollback step to write CLR, write CLR to re-crash resumes safely.
     A["rollback step"]:::blue
@@ -1057,7 +1057,7 @@ Running analysis, redo, and undo in sequence against a crashed log is the comple
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 67: Crash Recovery End-to-End: Analysis, Redo, Undo
     accDescr: Graph with 4 nodes and 3 connections. Nodes: crashed log, Analysis find losers, Redo repeat history, Undo remove losers. Connections: crashed log to Analysis find losers, Analysis find losers to Redo repeat history, Redo repeat history to Undo remove losers.
     A["crashed log"]:::orange
@@ -1392,7 +1392,7 @@ Optimistic concurrency control lets transactions read and compute freely, then v
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 70: Optimistic Concurrency Control: Read, Validate, Write
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Read no locks, Compute locally, Validate at commit, Write commits, abort, retry. Connections: Read no locks to Compute locally, Compute locally to Validate at commit, Validate at commit to Write commits (ok), Validate at commit to abort, retry (conflict).
     A["Read<br/>no locks"]:::blue
@@ -1508,7 +1508,7 @@ A wait-for graph tracks which transaction is waiting on which other transaction'
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 71: Deadlock Detection via a Wait-For Graph
     accDescr: Graph with 3 nodes and 3 connections. Nodes: T1 waits on T2, T2 waits on T3, T3 waits on T1. Connections: T1 waits on T2 to T2 waits on T3, T2 waits on T3 to T3 waits on T1, T3 waits on T1 to T1 waits on T2.
     T1["T1<br/>waits on T2"]:::blue
@@ -1791,7 +1791,7 @@ A phantom read happens when re-running a range query within one transaction retu
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 74: Phantom Read: a New Row Appears Under Repeatable-Read
     accDescr: Graph with 3 nodes and 2 connections. Nodes: T1: range query 3 rows, T2: inserts matching row, T1: re-query 4 rows -- phantom. Connections: T1: range query 3 rows to T2: inserts matching row, T2: inserts matching row to T1: re-query 4 rows -- phantom.
     A["T1: range query<br/>3 rows"]:::blue
@@ -2000,7 +2000,7 @@ True serializable isolation detects the cross-row dependency snapshot isolation 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 76: Serializable Isolation Prevents Write Skew
     accDescr: Graph with 4 nodes and 3 connections. Nodes: T1 reads row B writes row A, T2 reads row A writes row B, rw-cycle detected?, one aborts. Connections: T1 reads row B writes row A to rw-cycle detected?, T2 reads row A writes row B to rw-cycle detected?, rw-cycle detected? to one aborts (yes).
     A["T1 reads row B<br/>writes row A"]:::blue
@@ -2106,7 +2106,7 @@ Random inserts cost a B-tree a page write per key but cost an LSM engine only an
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 77: B-Tree vs LSM: Measured Write Throughput
     accDescr: Graph with 3 nodes and 2 connections. Nodes: insert key, B-tree: page write per key, LSM: append to memtable. Connections: insert key to B-tree: page write per key, insert key to LSM: append to memtable.
     A["insert key"]:::blue
@@ -2290,7 +2290,7 @@ Given a workload's read/write ratio, a simple chooser can recommend the engine t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 79: A Workload Chooser Selects LSM Then B-Tree
     accDescr: Graph with 4 nodes and 3 connections. Nodes: workload write fraction, write-heavy?, choose LSM, choose B-tree. Connections: workload write fraction to write-heavy?, write-heavy? to choose LSM (yes), write-heavy? to choose B-tree (no).
     A["workload<br/>write fraction"]:::blue
@@ -2384,7 +2384,7 @@ Wiring pages, a B-tree index, a WAL, and an MVCC snapshot read together into one
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 80: A Mini Storage Engine: Pages + B-Tree Index + WAL + Snapshot Read
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Pages storage unit, B-tree index, WAL durability, MVCC snapshot read. Connections: Pages storage unit to B-tree index, B-tree index to WAL durability, WAL durability to MVCC snapshot read.
     A["Pages<br/>storage unit"]:::blue

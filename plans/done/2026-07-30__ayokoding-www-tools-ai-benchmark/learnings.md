@@ -97,14 +97,14 @@ escape line: `No generalizable learnings — <one-line reason>`.
   (`libs/web-ui-token/src/*.css`) should be verified via `getComputedStyle` on a live page before
   being trusted, not assumed to "just work" the way the many pre-existing `@theme` declarations do.
   Standing guidance in
-  [`repo-governance/development/frontend/design-tokens.md`](../../../repo-governance/development/frontend/design-tokens.md)
+  [`repo-governance/development/frontend/design-tokens.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/frontend/design-tokens.md)
   and the `swe-developing-frontend-ui` skill's own `reference/design-tokens.md` currently state
   uncaveated that "bare variables belong in `:root`/`.dark`, Tailwind aliases belong in `@theme`" —
   neither currently warns that `@theme` can silently drop a declaration.
 - **Terminal state**: routed inline — non-code doc home, landed as a small caveat callout on both
-  [`repo-governance/development/frontend/design-tokens.md`](../../../repo-governance/development/frontend/design-tokens.md)
+  [`repo-governance/development/frontend/design-tokens.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/frontend/design-tokens.md)
   (after the "Naming Convention" section) and the `swe-developing-frontend-ui` skill's
-  [`reference/design-tokens.md`](../../../.claude/skills/swe-developing-frontend-ui/reference/design-tokens.md)
+  [`reference/design-tokens.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/skills/swe-developing-frontend-ui/reference/design-tokens.md)
   (end of "Token Format Differences") during Phase 11. Both now warn that a new `@theme` custom
   property should be verified via `getComputedStyle` on a live page before being trusted. Further
   isolating the exact drop condition is out of scope for this plan — noted as a caveat, not solved.

@@ -754,7 +754,7 @@ matchAndSaveInvoice repo inv poValue = do
 The `payments` context introduces `BankingPort` — the output port that initiates a disbursement via a bank's REST API. The port record exposes a single function; the production adapter makes the HTTP call while the test adapter captures the request for assertion.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 58: BankingPort — Initiating a Disbursement
     accDescr: Graph with 4 nodes and 3 connections. Nodes: PaymentService initiateDisbursement, BankingPort disburseFunds, PgBankingAdapter HTTP → Bank API, TestBankingAdapter captures call. Connections: PaymentService initiateDisbursement to BankingPort disburseFunds, BankingPort disburseFunds to PgBankingAdapter HTTP → Bank API (production), BankingPort disburseFunds to TestBankingAdapter captures call (tests).
     PS["PaymentService<br/>initiateDisbursement"]:::blue

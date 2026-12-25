@@ -507,7 +507,7 @@ Context values propagate down the component tree to all descendants:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Context Propagation
     accDescr: AuthProvider leads to App Component; AuthProvider leads to App Component via Provides Auth Context; App Component leads to Dashboard; App Component leads to Profile; App Component leads to Settings; and 5 more links.
     A[AuthProvider] --> B[App Component]

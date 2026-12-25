@@ -1435,7 +1435,7 @@ Health checks expose readiness and liveness endpoints that orchestrators (Kubern
 
 ```mermaid
 %% Health check types and their purposes
-graph LR
+graph TD
     accTitle: Example 43: Health Check Endpoints
     accDescr: Graph with 7 nodes and 8 connections. Nodes: Load Balancer or Kubernetes, GET /health/live Liveness probe, GET /health/ready Readiness probe, Is process alive? Basic self-check, Database check External dependencies, Cache check Redis connectivity, Healthy: include in LB Unhealthy: restart pod. Connections: Load Balancer or Kubernetes to GET /health/live Liveness probe, Load Balancer or Kubernetes to GET /health/ready Readiness probe, GET /health/live Liveness probe to Is process alive? Basic self-check, GET /health/ready Readiness probe to Database check External dependencies, GET /health/ready Readiness probe to Cache check Redis connectivity, Is process alive? Basic self-check to Healthy: include in LB Unhealthy: restart pod, Database check External dependencies to Healthy: include in LB Unhealthy: restart pod, Cache check Redis connectivity to Healthy: include in LB Unhealthy: restart pod.
     A["Load Balancer<br/>or Kubernetes"] --> B["GET /health/live<br/>Liveness probe"]

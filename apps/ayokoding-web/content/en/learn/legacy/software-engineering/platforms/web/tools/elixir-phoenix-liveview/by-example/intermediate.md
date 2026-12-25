@@ -1407,7 +1407,7 @@ Use temporary assigns for large lists that don't need to persist in memory betwe
 
 ```mermaid
 %% Temporary assigns memory lifecycle
-graph LR
+graph TD
     accTitle: Example 41: Temporary Assigns
     accDescr: Graph with 6 nodes and 6 connections. Nodes: Large Data Loaded, Assign to socket, render/1 sends HTML, Temporary assign cleared, socket.assigns.logs = empty, New data arrives. Connections: Large Data Loaded to Assign to socket, Assign to socket to render/1 sends HTML, render/1 sends HTML to Temporary assign cleared, Temporary assign cleared to socket.assigns.logs = empty, socket.assigns.logs = empty to New data arrives, New data arrives to Assign to socket.
     A[Large Data Loaded] --> B[Assign to socket]

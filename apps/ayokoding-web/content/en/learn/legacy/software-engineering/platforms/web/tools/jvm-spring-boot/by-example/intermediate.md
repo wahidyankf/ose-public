@@ -5705,7 +5705,7 @@ data class StockPrice(val symbol: String, val price: Double)
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 42: Server-Sent Events - Unidirectional Streaming
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: Spring Server, Client 1, Client 2, Client 3, data: event 1, data: event 2, data: event 3. Connections: Spring Server to Client 1 (SSE Stream), Spring Server to Client 2 (SSE Stream), Spring Server to Client 3 (SSE Stream), data: event 1 to Spring Server, data: event 2 to Spring Server, data: event 3 to Spring Server.
     Server[Spring Server] -->|SSE Stream| C1[Client 1]

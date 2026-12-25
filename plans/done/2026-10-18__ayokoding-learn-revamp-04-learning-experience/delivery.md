@@ -61,7 +61,7 @@ plan-quality-gate: PASS_WITH_FINDINGS (2 cycles, 0 open blocking, 9 open non-blo
   from fresh `origin/main` with
   `rtk git worktree add -b ayokoding-learn-revamp-04-learning-experience-base worktrees/ayokoding-learn-revamp-04-learning-experience origin/main`,
   initializes it per
-  [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md),
+  [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md),
   writes the immutable identity and the first inventory row into this section, replaces
   `Provisioning status: pending` with `Provisioning status: provisioned` in the same plan update, and
   syncs with `origin/main` before any delivery packet starts.
@@ -81,7 +81,7 @@ plan-quality-gate: PASS_WITH_FINDINGS (2 cycles, 0 open blocking, 9 open non-blo
 | `ayokoding-learn-revamp-04-learning-experience`      | `worktree-to-pr` | `active`        | created from `origin/main` `1c848ae0e` on 2026-10-14 (implementation branch) |
 
 - **Cleanup:** after the PR merges, the worktree and its branches come down through
-  [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+  [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
   (see Plan Archival).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 
@@ -107,7 +107,7 @@ in readers' browsers unused and harmless
 ### Before Phase 0: Promotion
 
 - [ ] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-04-learning-experience/` to
       `plans/in-progress/ayokoding-learn-revamp-04-learning-experience/` plus the
       `plans/backlog/README.md` and `plans/in-progress/README.md` index updates, landed on
@@ -902,8 +902,8 @@ zero violations and the layout-shift comparison within 1 px. Summaries in
 ## Phase 9: Rule Impact and Docs Propagation
 
 - **Input:** [tech-docs/008 Rule-Impact Classification](./tech-docs/008-file-impact.md#rule-impact-classification);
-  [Rules Propagation](../../../repo-governance/workflows/quality/rules-propagation.md) and
-  [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md).
+  [Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) and
+  [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md).
 - **Outcome:** the "no normative change" classification is confirmed on the execution branch with
   evidence; app, spec, and fixture READMEs describe the new features.
 - **Proof:** `<plan>/evidence/phase-9-rules-and-docs.md`.
@@ -1030,7 +1030,7 @@ depicts a state with completed courses, so this is arguably per-spec.
 
 ### UI Quality Gate and Rule-15 Retest
 
-- [x] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
+- [x] [AI] Run the [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md)
       against the running dev server for the four screens and the hubs (at most 2 cycles). Append each
       finding below as an unchecked checkbox and fix it with a regression test.
       **Ran 2026-10-15 (`swe-web-tester`, Chromium 375×667, production standalone build, all seven
@@ -1078,7 +1078,7 @@ depicts a state with completed courses, so this is arguably per-spec.
   ring-ring` on the three `lesson-nav.tsx` controls (+ `lesson-nav.test.tsx`); UIW-004 →
   `normalizeHeadingLevels` in `content/core/parser.ts` (+ `parser.unit.test.ts` cases). Focused suites:
   22 + 22 + 8 = 52 tests pass (orchestrator reran each file, `--maxWorkers=1`).
-- [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md):
+- [ ] [AI] Run [UX Review Fix Planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md):
       `swe-web-tester` (exploratory charter), `swe-usability-tester`, and `swe-web-tester` (design
       charter) against the running site. Append each finding here as an unchecked checkbox labelled
       `EWT-###`, `UWT-###`, or `DWT-###` with its source, then fix it with a regression test (at most 2
@@ -1367,7 +1367,7 @@ tests, the three-tester round has run and its findings are resolved, and `QUICK`
       modified at any resume commit (verified before each).**
 - [x] [AI] Commit per the Commit Guidelines (explicit paths only). **Done throughout (10 resume commits).**
 - [x] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding (a finding blocks the push until the history is cleaned). **Done 2026-10-18:
       fresh-context `leak-reviewer` CLEAN on head `2fcb0e5` (25 commits, 0 findings).**
 - [x] [AI] Push the branch and open a PR against `main` with
@@ -1382,7 +1382,7 @@ tests, the three-tester round has run and its findings are resolved, and `QUICK`
 - [ ] [AI] Poll the PR checks every 2 minutes with `rtk gh pr checks <number>` (never
       `gh run watch`). Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is
       green for the exact current head and base. On failure, fix the root cause, push, and poll again.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for the
       exact current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful
       `leak-review` status on that head. Any new push needs a new pass.
 
@@ -1476,7 +1476,7 @@ tests, the three-tester round has run and its findings are resolved, and `QUICK`
       leak review, push, and wait for a green `Quality gate` and a new `leak-review` `pass` on the new
       head.
 - [ ] [AI] Merge the PR once the hardened preconditions of the
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold
       (exact-head CI green, leak-review pass, surface gates done). Record the merge commit.
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
 - [ ] [AI] Deploy: run `rtk gh workflow run ayokoding-www-test-local-deploy-prod.yml --ref main` (or
@@ -1492,7 +1492,7 @@ tests, the three-tester round has run and its findings are resolved, and `QUICK`
       mismatch reopens the plan per rule 14.
 - [ ] Classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated.
 - [ ] Remove the worktree per
-      [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
+      [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
       after the checks in
       `repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md`:
       `rtk git worktree remove worktrees/ayokoding-learn-revamp-04-learning-experience`.

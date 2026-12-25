@@ -605,7 +605,7 @@ public class WebConfig implements WebMvcConfigurer {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 12 nodes and 9 connections. Nodes: Servlet API Manual Handling, Boilerplate, No Type Safety, Verbose Setup, Spring MVC @Controller, Automatic Binding, Type Safety, No XML, Advanced MVC Interceptors + Sessions, JSON/HTML, Multi-Step Forms, Cross-Cutting. Connections: Servlet API Manual Handling to Boilerplate (60+ Lines/Endpoint), Servlet API Manual Handling to No Type Safety (Manual Parsing), Servlet API Manual Handling to Verbose Setup (XML Configuration), Spring MVC @Controller to Automatic Binding (10 Lines/Endpoint), Spring MVC @Controller to Type Safety (Type Conversion), Spring MVC @Controller to No XML (Annotations), Advanced MVC Interceptors + Sessions to JSON/HTML (Content Negotiation), Advanced MVC Interceptors + Sessions to Multi-Step Forms (@SessionAttributes), Advanced MVC Interceptors + Sessions to Cross-Cutting (HandlerInterceptor).
     A[Servlet API<br/>Manual Handling] -->|60+ Lines/Endpoint| B[Boilerplate]

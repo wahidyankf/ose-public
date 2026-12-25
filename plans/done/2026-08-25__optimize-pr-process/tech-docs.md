@@ -244,7 +244,7 @@ change every listed path.
 ### Propagation and Generated-Parity Contract
 
 Every rule wave invokes
-[`repo-rules-propagation.md`](../../../repo-governance/workflows/repo/repo-rules-propagation.md)
+[`repo-rules-propagation.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/repo/repo-rules-propagation.md)
 with `isolation=current` in the already-owned worktree. Its placement manifest records surface,
 layer, disposition, and supersessions; its sibling obligation remains a separate output. The
 PR-native unit ledger records each normalized rule, authoritative source, consumer, enforcement

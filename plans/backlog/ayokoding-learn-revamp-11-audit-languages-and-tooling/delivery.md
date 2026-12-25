@@ -27,14 +27,14 @@ line is recorded here only then.
 - **Step 0 obligation (blocking):** Phase 0's first outcome after the plan quality gate provisions
   the execution worktree from
   fresh `origin/main` per the
-  [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md),
+  [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md),
   initializes it per
-  [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md),
+  [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md),
   writes the immutable identity and the first inventory row into this section, replaces
   `Provisioning status: pending` with `Provisioning status: provisioned`, and syncs with
   `origin/main`. No implementation step may start while the status is pending.
 - **Cleanup:** after the PR merges, the worktree, its branches, and this plan's scratch come down
-  through [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+  through [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
   (Phase 11).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 
@@ -227,7 +227,7 @@ The plan is still in `plans/backlog/` at this point, so the plan quality gate (t
 Phase 0) runs first, here; promote only after its verdict is `PASS` or `PASS_WITH_FINDINGS`.
 
 - [ ] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-11-audit-languages-and-tooling/` to
       `plans/in-progress/ayokoding-learn-revamp-11-audit-languages-and-tooling/` plus the `plans/backlog/README.md`
       and `plans/in-progress/README.md` index updates, landed on `origin/main` through its own PR.
@@ -498,14 +498,14 @@ Each course block below repeats the same six checkpoints. They follow
 [tech-docs/006](./tech-docs/006-execution-model.md#the-per-course-pipeline); the definition of done is
 [tech-docs/002](./tech-docs/002-definition-of-done-and-targets.md#the-definition-of-done).
 
-| Checkpoint | Done when                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CP-1**   | The audit: `EX-VALIDATE`, `EX-SYNC`, the mode checker, the probe run of the completion check (RED), and the prerequisite re-check are recorded in the ledger, and the brief is corrected where the findings differ materially.                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **CP-2**   | The coordinator starts the course's packets as background agents. Each packet prompt holds the course and mode, the inputs (the brief, the definition of done, the harness design, and the folders of the finished prerequisite courses), the task, the write set (the course folder only, never `_index.md` frontmatter, never `content/id/**`), the commands, the forbidden actions, and the report to return. Within 2 attempts per packet every page and unit in the brief exists and the packet owner's own `EX-VALIDATE`, `EX-SYNC`, and `EX-CHECK` exit 0, and `FILLER` shows no fired rule for the course. Otherwise BLOCKED at "fix". |
-| **CP-3**   | The mode gate — [Tutorial By Example](../../../repo-governance/workflows/quality/tutorial-by-example-quality-gate.md), [Primer](../../../repo-governance/workflows/quality/tutorial-primer-quality-gate.md), or [Annotated Concept](../../../repo-governance/workflows/quality/tutorial-annotated-concept-quality-gate.md) — runs with `subject` = the course folder, `mode: normal`, `max-cycles: 2`. Verdict `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row. Otherwise BLOCKED at "mode gate".                                                                                                                             |
-| **CP-4**   | The [Content Quality Gate](../../../repo-governance/workflows/quality/content-quality-gate.md) runs with `subject` = the course's Markdown pages, `mode: normal`, `max-cycles: 2`. Same verdict rule. Otherwise BLOCKED at "content gate".                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **CP-5**   | The coordinator runs `EX-CHECK <slug>` after the gates' fixers. Exit 0. A failure goes back to the course's `swe-developer` packet with the output, at most 2 repair cycles, each followed by `EX-CHECK`. Otherwise BLOCKED at "harness".                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **CP-6**   | `estimatedHours` recomputed and set; any `prerequisites` change made with the path tests green; the registry row added and `COMPLETION` green; for the five filler-baseline courses the entry removed and the cap lowered; the ledger row complete; one commit `fix(ayokoding-web): audit <slug> course` with explicit paths only. A BLOCKED course follows [Blocked Courses](./tech-docs/006-execution-model.md#blocked-courses): saved, restored, recorded, reported, and left out of every commit.                                                                                                                                          |
+| Checkpoint | Done when                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **CP-1**   | The audit: `EX-VALIDATE`, `EX-SYNC`, the mode checker, the probe run of the completion check (RED), and the prerequisite re-check are recorded in the ledger, and the brief is corrected where the findings differ materially.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **CP-2**   | The coordinator starts the course's packets as background agents. Each packet prompt holds the course and mode, the inputs (the brief, the definition of done, the harness design, and the folders of the finished prerequisite courses), the task, the write set (the course folder only, never `_index.md` frontmatter, never `content/id/**`), the commands, the forbidden actions, and the report to return. Within 2 attempts per packet every page and unit in the brief exists and the packet owner's own `EX-VALIDATE`, `EX-SYNC`, and `EX-CHECK` exit 0, and `FILLER` shows no fired rule for the course. Otherwise BLOCKED at "fix".                                                                                                               |
+| **CP-3**   | The mode gate — [Tutorial By Example](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/tutorial-by-example-quality-gate.md), [Primer](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/tutorial-primer-quality-gate.md), or [Annotated Concept](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/tutorial-annotated-concept-quality-gate.md) — runs with `subject` = the course folder, `mode: normal`, `max-cycles: 2`. Verdict `PASS` or `PASS_WITH_FINDINGS` with no open `needs-decision` row. Otherwise BLOCKED at "mode gate". |
+| **CP-4**   | The [Content Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) runs with `subject` = the course's Markdown pages, `mode: normal`, `max-cycles: 2`. Same verdict rule. Otherwise BLOCKED at "content gate".                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **CP-5**   | The coordinator runs `EX-CHECK <slug>` after the gates' fixers. Exit 0. A failure goes back to the course's `swe-developer` packet with the output, at most 2 repair cycles, each followed by `EX-CHECK`. Otherwise BLOCKED at "harness".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **CP-6**   | `estimatedHours` recomputed and set; any `prerequisites` change made with the path tests green; the registry row added and `COMPLETION` green; for the five filler-baseline courses the entry removed and the cap lowered; the ledger row complete; one commit `fix(ayokoding-web): audit <slug> course` with explicit paths only. A BLOCKED course follows [Blocked Courses](./tech-docs/006-execution-model.md#blocked-courses): saved, restored, recorded, reported, and left out of every commit.                                                                                                                                                                                                                                                        |
 
 Per wave, the coordinator starts at most 3 courses at once. After every course of a wave is DONE or BLOCKED it
 runs the wave gate. `status: outline` is not involved: none of the 32 courses is an outline.
@@ -675,7 +675,7 @@ Courses: `just-enough-kotlin` (slot 1), `just-enough-java` (slot 2), `just-enoug
 - [ ] [AI] `rtk git fetch origin`. If `origin/main` moved, read the full diff of the new commits, reconcile, and
       merge (not rebase) so pushed history stays stable; rerun the checks above.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and open a **draft** PR against `main` with
       `gh pr create --draft --base main --title "fix(ayokoding-web): audit 32 language, tooling, and infrastructure courses" --body-file <file>`.
@@ -1234,9 +1234,9 @@ plan closes.
       (`content/en/learn/courses`). Check the result against plan 05's `code-example-harness.md`, plan 09's
       `course-quality-guards.md`, and the content and tutorial gate adapters. Acceptance: the record lists each
       hit and states no contradiction, or routes one per
-      [Statement and Conflict](../../../repo-governance/workflows/quality/rules-propagation/001-statement-and-conflict.md).
+      [Statement and Conflict](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/001-statement-and-conflict.md).
 - [ ] [AI] **Placement:** per
-      [Placement](../../../repo-governance/workflows/quality/rules-propagation/002-placement.md), confirm the
+      [Placement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/002-placement.md), confirm the
       homes in tech-docs/010 under the merged module names recorded in Phase 0 (if a module is absent, create
       `.agents/skills/apps-ayokoding-web-developing-content/reference/audited-courses.md` for both rules and link
       it from `SKILL.md` and `reference/README.md`). Acceptance: the record names the home and the reach of each
@@ -1261,12 +1261,12 @@ plan closes.
       the generated paths from `rtk git status --short` (none is expected, since no skill `name` or `description`
       changed). Never edit a generated route by hand.
 - [ ] [AI] **Propagation verification:** per
-      [Enforcement and Verification](../../../repo-governance/workflows/quality/rules-propagation/003-enforcement-and-verification.md):
+      [Enforcement and Verification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/003-enforcement-and-verification.md):
       run `LINT-MD` and `QUICK` judged by exit code, read the changed rule text once for closure, and reconcile
       the placement record with `rtk git status --short` (every changed path accounted for). Acceptance: all
       exit 0 and no unexplained path.
 - [ ] [AI] **Rules Quality Gate:** run the
-      [Rules Quality Gate](../../../repo-governance/workflows/quality/rules-quality-gate.md) on the changed rule
+      [Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) on the changed rule
       surfaces with `mode: normal`, `max-cycles: 2`. Acceptance: `PASS` or `PASS_WITH_FINDINGS`, no open blocking
       finding.
 - [ ] [AI] **Final status:** record `landed` with each rule's home and disposition in the placement record, and
@@ -1274,7 +1274,7 @@ plan closes.
 
 ### Docs Propagation
 
-- [ ] [AI] Run [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md) for the
+- [ ] [AI] Run [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md) for the
       branch's change, covering at least the files in
       [tech-docs/010 Docs Propagation](./tech-docs/010-rule-and-docs-impact.md#docs-propagation). Search `docs/`
       and `apps/ayokoding-web/README.md` for statements about the number of audited courses, harness coverage,
@@ -1393,11 +1393,11 @@ The commands use the batch URL format of `apps/ayokoding-web-fe-e2e/tests/e2e/st
 - [ ] [AI] Stop `DEV`. Run `BUILD`. Acceptance: exit 0; record the duration and generated page count against the
       Phase 0 baseline; a build that is more than the baseline by a margin that threatens the host's limits is
       reported to the user, not ignored.
-- [ ] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md) on three
+- [ ] [AI] Run the [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md) on three
       rendered pages (a long-code learning page of `just-enough-rust`, a Mermaid-heavy page of
       `site-reliability-engineering`, and a drilling page), `mode: normal`, `max-cycles: 2`. Append each finding
       here as an unchecked checkbox and repair it through
-      [UI Web Propagation](../../../repo-governance/workflows/quality/ui-web-propagation.md) with a reproducing
+      [UI Web Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-propagation.md) with a reproducing
       test.
 - [ ] [AI] Tester triad (`swe-web-tester`, `swe-usability-tester`) and the API exploratory retest: not applicable.
       This plan changes no interactive surface and no API contract; the wire checks above cover the data.
@@ -1504,7 +1504,7 @@ Phases 2 to 5.)
 
 - [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` are not staged or modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding.
 - [ ] [AI] `rtk git fetch origin`; if `origin/main` moved, read the full diff of the new commits, reconcile, and
       merge (not rebase). Push the branch.
@@ -1518,14 +1518,14 @@ Phases 2 to 5.)
       Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is green for the exact current
       head and base, including the examples check. On failure, fix the root cause, commit, rerun the push leak
       review, push, and poll again.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the exact
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for the exact
       current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful `leak-review` status
       on that head. Any new push needs a new pass.
 
 ### Merge, Deploy, and Live Check
 
 - [ ] [AI] Merge the PR once the hardened preconditions of the
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold
       (exact-head CI green, leak-review pass, surface gates done). Record the merge commit and the
       reviewed 40-character head SHA in the Delivery Branch Inventory (`delivered`).
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
@@ -1543,7 +1543,7 @@ Phases 2 to 5.)
 - [ ] [AI] Classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated;
       an ambiguous entry is escalated, never deleted.
 - [ ] [AI] Remove the worktree per
-      [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
+      [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
       after the checks in
       `repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md`:
       `rtk git worktree remove worktrees/ayokoding-learn-revamp-11-audit-languages-and-tooling`.

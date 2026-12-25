@@ -1097,7 +1097,7 @@ The `links` object describes relationships between operations, showing how respo
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 42: Links Between Operations
     accDescr: Graph with 3 nodes and 2 connections. Nodes: POST /books Response: id=42, GET /books/42, GET /authors/15. Connections: POST /books Response: id=42 to GET /books/42 (id feeds into), GET /books/42 to GET /authors/15 (authorId feeds into).
     Create["POST /books<br/>Response: id=42"] -->|"id feeds into"| Get["GET /books/42"]
@@ -1207,7 +1207,7 @@ API key authentication sends a secret token in a header, query parameter, or coo
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 43: API Key Authentication
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Client, API Gateway, Server. Connections: Client to API Gateway (X-API-Key: abc123), API Gateway to Server (Validates key).
     Client["Client"] -->|"X-API-Key: abc123"| Gateway["API Gateway"]
@@ -2002,7 +2002,7 @@ Callbacks define webhooks that the API server sends to a client-provided URL. Th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 52: Callbacks for Asynchronous Operations
     accDescr: Graph with 3 nodes and 3 connections. Nodes: Client, Server, Client Webhook Endpoint. Connections: Client to Server (1. POST /orders callbackUrl: ...), Server to Client (2. 202 Accepted), Server to Client Webhook Endpoint (3. POST to callbackUrl Order status update).
     Client["Client"] -->|"1. POST /orders<br/>callbackUrl: ..."| Server["Server"]

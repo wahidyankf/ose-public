@@ -29,8 +29,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 the worktree after the plan is archived and pushed. `ose-primer` and `ose-infra` receive their own
 worktrees provisioned inside their respective repo roots (see Phase 4 and Phase 5).
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ---
 

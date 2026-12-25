@@ -30,7 +30,7 @@ Hexagonal architecture (also called Ports and Adapters) separates the applicatio
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 29: Hexagonal Architecture — Ports and Adapters
     accDescr: Graph with 5 nodes and 4 connections. Nodes: HTTP Adapter (Driving), CLI Adapter (Driving), Application Core + Ports, DB Adapter (Driven), Email Adapter (Driven). Connections: HTTP Adapter (Driving) to Application Core + Ports (UserPort), CLI Adapter (Driving) to Application Core + Ports (UserPort), Application Core + Ports to DB Adapter (Driven) (UserRepository), Application Core + Ports to Email Adapter (Driven) (NotifierPort).
     A["HTTP Adapter<br/>(Driving)"]
@@ -1183,7 +1183,7 @@ The Observer pattern defines a one-to-many dependency so that when one object ch
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 32: Observer Pattern — Event Notification Without Coupling
     accDescr: Graph with 4 nodes and 3 connections. Nodes: EventBus (Subject), EmailHandler (Observer), AuditHandler (Observer), StatsHandler (Observer). Connections: EventBus (Subject) to EmailHandler (Observer) (notify), EventBus (Subject) to AuditHandler (Observer) (notify), EventBus (Subject) to StatsHandler (Observer) (notify).
     A["EventBus<br/>(Subject)"]
@@ -3607,7 +3607,7 @@ The Decorator pattern attaches additional responsibilities to an object dynamica
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 39: Decorator Pattern — Adding Behavior Without Subclassing
     accDescr: Graph with 4 nodes and 3 connections. Nodes: LoggingDecorator, CachingDecorator, RetryDecorator, UserRepository (core). Connections: LoggingDecorator to CachingDecorator (wraps), CachingDecorator to RetryDecorator (wraps), RetryDecorator to UserRepository (core) (wraps).
     A["LoggingDecorator"]
@@ -4506,7 +4506,7 @@ The Command pattern encapsulates a request as an object, allowing you to paramet
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 41: Command Pattern — Encapsulate Actions as Objects
     accDescr: Graph with 6 nodes and 7 connections. Nodes: Invoker (CommandQueue), Command Interface, CreateUserCmd, DeleteUserCmd, UpdateEmailCmd, Receiver (UserService). Connections: Invoker (CommandQueue) to Command Interface (executes), Command Interface to CreateUserCmd (implements), Command Interface to DeleteUserCmd (implements), Command Interface to UpdateEmailCmd (implements), CreateUserCmd to Receiver (UserService) (calls), DeleteUserCmd to Receiver (UserService) (calls), UpdateEmailCmd to Receiver (UserService) (calls).
     A["Invoker<br/>(CommandQueue)"]
@@ -7419,7 +7419,7 @@ The Anti-Corruption Layer (ACL) is a translation layer between two bounded conte
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 48: Anti-Corruption Layer — Protecting the Domain from External Models
     accDescr: Graph with 3 nodes and 4 connections. Nodes: Domain Model (Internal), Anti-Corruption Layer, Legacy System (External). Connections: Domain Model (Internal) to Anti-Corruption Layer (domain concepts), Anti-Corruption Layer to Legacy System (External) (legacy format), Legacy System (External) to Anti-Corruption Layer (legacy format), Anti-Corruption Layer to Domain Model (Internal) (domain concepts).
     A["Domain Model<br/>(Internal)"]

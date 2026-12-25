@@ -18,7 +18,8 @@ is built and maintained in. The other seven have distinct roles: the independent
 [HIPPO](https://github.com/wahidyankf/hippo) supplies resource coordination,
 [py-typekit](https://github.com/wahidyankf/py-typekit) supplies typed result values,
 [ose-rules](https://github.com/wahidyankf/ose-rules) is a shared rules catalog,
-[BeaverNest](https://github.com/wahidyankf/beaver-nest) is an independent family product, and
+[super-agent](https://github.com/wahidyankf/super-agent) is an independent product that connects people and
+coding agents to data sources and channels, and
 [ex-bdd](https://github.com/wahidyankf/ex-bdd) supplies behaviour-driven development testing. Each of
 the eight versions and releases on its own schedule; the name is navigation, not a shared release.
 
@@ -104,7 +105,7 @@ mise install node pnpm
 ```
 
 `./hippo` verifies the pinned upstream release before `pnpm install --frozen-lockfile` installs dependencies, Git
-hooks, tooling, and [agent adapters](./docs/how-to/setup-development-environment.md#coding-agent-adapters-and-local-files). Follow the onboarding tutorial's focused check; install optional
+hooks, and tooling. Follow the onboarding tutorial's focused check; install optional
 tools only when your chosen work needs them. `pnpm run doctor` is a read-only check of every
 declared toolchain and accepts no arguments. Only when it reports a missing or drifted toolchain,
 provision the declared toolchains under a transactional reservation, then check again:

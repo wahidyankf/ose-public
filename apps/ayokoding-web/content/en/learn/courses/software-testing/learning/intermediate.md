@@ -30,7 +30,7 @@ co-11).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 29: A Stub Returns a Canned Value
     accDescr: Graph with 3 nodes and 2 connections. Nodes: calculate_ total(), StubTaxRateProvider get_rate returns 0.10, always 0.10, regardless of region. Connections: calculate_ total() to StubTaxRateProvider get_rate returns 0.10, StubTaxRateProvider get_rate returns 0.10 to always 0.10, regardless of region.
     A["calculate_<br/>total#40;#41;"]:::blue --> B["StubTaxRateProvider<br/>get_rate returns<br/>0.10"]:::orange
@@ -555,7 +555,7 @@ entirely (co-15).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 38: A Spy Wraps the Real Object
     accDescr: Graph with 3 nodes and 2 connections. Nodes: spy.add(2, 3), records the call (like a mock), forwards to real_calculator (genuine computation). Connections: spy.add(2, 3) to records the call (like a mock), spy.add(2, 3) to forwards to real_calculator (genuine computation).
     A["spy.add#40;2, 3#41;"]:::blue --> B["records the call<br/>(like a mock)"]:::orange
@@ -883,7 +883,7 @@ equal applying it once, for every generated integer (co-18, co-20).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 43: Property -- Idempotence
     accDescr: Graph with 3 nodes and 2 connections. Nodes: st.integers() generates 100+ values, normalize_ sign(x), normalize_ sign(normalize_ sign(x)) must be EQUAL. Connections: st.integers() generates 100+ values to normalize_ sign(x), normalize_ sign(x) to normalize_ sign(normalize_ sign(x)) must be EQUAL.
     A["st.integers#40;#41;<br/>generates 100+<br/>values"]:::blue --> B["normalize_<br/>sign#40;x#41;"]:::orange
@@ -953,7 +953,7 @@ non-ASCII Unicode (co-18, co-20).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 44: Property -- Round-Trip
     accDescr: Graph with 4 nodes and 3 connections. Nodes: st.text() generates original, encode(original), decode(bytes), round_tripped == original?. Connections: st.text() generates original to encode(original), encode(original) to decode(bytes), decode(bytes) to round_tripped == original?.
     A["st.text()<br/>generates original"]:::blue --> B["encode(original)"]:::orange
@@ -1125,7 +1125,7 @@ rather than reporting whatever large, hard-to-read input it happened to generate
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 47: Shrinking to a Minimal Counterexample
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Hypothesis finds a failing input, shrinks it repeatedly, reports the MINIMAL failing example: [1]. Connections: Hypothesis finds a failing input to shrinks it repeatedly, shrinks it repeatedly to reports the MINIMAL failing example: [1].
     A["Hypothesis finds<br/>a failing input"]:::blue --> B["shrinks it<br/>repeatedly"]:::orange
@@ -1223,7 +1223,7 @@ where both dimensions are constrained to be positive -- by combining simpler str
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 48: A Custom Composite Strategy
     accDescr: Graph with 4 nodes and 3 connections. Nodes: draw( st.integers(1,1000)) width, rectangles() @st.composite, draw( st.integers(1,1000)) height, (width, height) domain object. Connections: draw( st.integers(1,1000)) width to rectangles() @st.composite, draw( st.integers(1,1000)) height to rectangles() @st.composite, rectangles() @st.composite to (width, height) domain object.
     A["draw(<br/>st.integers(1,1000))<br/>width"]:::blue --> C["rectangles()<br/>@st.composite"]:::purple

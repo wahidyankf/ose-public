@@ -210,9 +210,9 @@ would silently reintroduce exactly the blind spot that rationale exists to preve
 
 **If this blocks your push**: the break is very likely pre-existing and unrelated to your change —
 this plan measured exactly one such link at PR time (above). Per
-[Proactive Preexisting Error Resolution](../../../repo-governance/development/practice/proactive-preexisting-error-resolution.md),
+[Proactive Preexisting Error Resolution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/proactive-preexisting-error-resolution.md),
 fix the broken link at its root cause rather than working around the gate; see
-[Scope Judgment](../../../repo-governance/development/practice/proactive-preexisting-error-resolution/scope-judgment.md)
+[Scope Judgment](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/proactive-preexisting-error-resolution/scope-judgment.md)
 for sizing — a single broken relative link is a small fix (fix inline, as part of your current
 work) unless it turns out to be symptomatic of a wider, unrelated problem, in which case it earns
 its own commit.

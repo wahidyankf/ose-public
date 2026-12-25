@@ -637,7 +637,7 @@ instant the `with` block exits.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 66: Spin Up a Throwaway DB Container for a Test
     accDescr: Graph with 4 nodes and 3 connections. Nodes: DockerContainer( postgres:17-alpine), waiting_for(Log MessageWait Strategy), with container: -- REAL container running, block exits -- container stopped + removed. Connections: DockerContainer( postgres:17-alpine) to waiting_for(Log MessageWait Strategy), waiting_for(Log MessageWait Strategy) to with container: -- REAL container running, with container: -- REAL container running to block exits -- container stopped + removed.
     A["DockerContainer(<br/>postgres:17-alpine)"]:::blue --> B["waiting_for(Log<br/>MessageWait<br/>Strategy)"]:::orange
@@ -985,7 +985,7 @@ just each individual response.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 69: Drive a Whole Small System Through a Multi-Step Flow
     accDescr: Graph with 5 nodes and 4 connections. Nodes: 1. POST /items add_item, 2. POST /items add_item, 3. GET /total read running total, 4. POST /checkout clears the cart, 5. GET /total confirms end-state: 0. Connections: 1. POST /items add_item to 2. POST /items add_item, 2. POST /items add_item to 3. GET /total read running total, 3. GET /total read running total to 4. POST /checkout clears the cart, 4. POST /checkout clears the cart to 5. GET /total confirms end-state: 0.
     A["1. POST /items<br/>add_item"]:::blue --> B["2. POST /items<br/>add_item"]:::blue
@@ -1108,7 +1108,7 @@ the test suite against each mutant. If the suite still passes, the mutant SURVIV
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 70: A Well-Tested Function -- Run mutmut, Read the Surviving-Mutant Report
     accDescr: Graph with 4 nodes and 4 connections. Nodes: age >= 18, age > 18, age >= 19, SURVIVED. Connections: age >= 18 to age > 18 (mutate (>)), age >= 18 to age >= 19 (mutate constant), age > 18 to SURVIVED (tests still pass?), age >= 19 to SURVIVED (tests still pass?).
     A["age &gt;= 18"]:::blue -->|"mutate<br/>#40;#62;#41;"| B["age &gt; 18"]:::orange
@@ -1208,7 +1208,7 @@ from `19`.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 71: Add a Test to Kill a Surviving Mutant
     accDescr: Graph with 4 nodes and 3 connections. Nodes: mutmut_1: age > 18 SURVIVED, test_is_adult_ boundary asserts is_adult(18) is True, mutmut_2: age >= 19 SURVIVED, both mutants KILLED. Connections: mutmut_1: age > 18 SURVIVED to test_is_adult_ boundary asserts is_adult(18) is True, mutmut_2: age >= 19 SURVIVED to test_is_adult_ boundary asserts is_adult(18) is True, test_is_adult_ boundary asserts is_adult(18) is True to both mutants KILLED.
     A["mutmut_1: age > 18<br/>SURVIVED"]:::orange --> C["test_is_adult_<br/>boundary<br/>asserts<br/>is_adult#40;18#41;<br/>is True"]:::blue

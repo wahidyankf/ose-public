@@ -12,7 +12,7 @@ All examples are Windows-only and independent. For C sources, use cl /W4 /TC exa
 _Exercises co-22._ This small experiment isolates **Process and Two Threads** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 55: Process and Two Threads
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Process and Two Threads, Observed state. Connections: Caller to Process and Two Threads, Process and Two Threads to Observed state.
   A["Caller"]:::blue --> B["Process and Two<br/>Threads"]:::orange --> C["Observed state"]:::teal
@@ -33,7 +33,7 @@ flowchart LR
 _Exercises co-22._ This small experiment isolates **Producer Consumer with Events** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 56: Producer Consumer with Events
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Producer Consumer with Events, Observed state. Connections: Caller to Producer Consumer with Events, Producer Consumer with Events to Observed state.
   A["Caller"]:::blue --> B["Producer Consumer<br/>with Events"]:::orange --> C["Observed state"]:::teal
@@ -54,7 +54,7 @@ flowchart LR
 _Exercises co-22._ This small experiment isolates **Shared Memory Mapping** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 57: Shared Memory Mapping
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Shared Memory Mapping, Observed state. Connections: Caller to Shared Memory Mapping, Shared Memory Mapping to Observed state.
   A["Caller"]:::blue --> B["Shared Memory<br/>Mapping"]:::orange --> C["Observed state"]:::teal
@@ -75,7 +75,7 @@ flowchart LR
 _Exercises co-23._ This small experiment isolates **Overlapped Completion Event** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 58: Overlapped Completion Event
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Overlapped Completion Event, Observed state. Connections: Caller to Overlapped Completion Event, Overlapped Completion Event to Observed state.
   A["Caller"]:::blue --> B["Overlapped<br/>Completion Event"]:::orange --> C["Observed state"]:::teal
@@ -105,7 +105,7 @@ _Exercises co-23._ This small experiment isolates **Find a Handle Leak** and lea
 _Exercises co-24._ This small experiment isolates **Race Then Critical-Section Fix** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 60: Race Then Critical-Section Fix
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Race Then Critical-Section Fix, Observed state. Connections: Caller to Race Then Critical-Section Fix, Race Then Critical-Section Fix to Observed state.
   A["Caller"]:::blue --> B["Race Then<br/>Critical-Section Fix"]:::orange --> C["Observed state"]:::teal
@@ -126,7 +126,7 @@ flowchart LR
 _Exercises co-24._ This small experiment isolates **Named Synchronization Between Processes** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 61: Named Synchronization Between Processes
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Named Synchronization Between Processes, Observed state. Connections: Caller to Named Synchronization Between Processes, Named Synchronization Between Processes to Observed state.
   A["Caller"]:::blue --> B["Named<br/>Synchronization<br/>Between Processes"]:::orange --> C["Observed state"]:::teal
@@ -165,7 +165,7 @@ _Exercises co-25._ This small experiment isolates **Registry Round Trip** and le
 _Exercises co-25._ This small experiment isolates **Handle File Round Trip** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 64: Handle File Round Trip
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Handle File Round Trip, Observed state. Connections: Caller to Handle File Round Trip, Handle File Round Trip to Observed state.
   A["Caller"]:::blue --> B["Handle File Round<br/>Trip"]:::orange --> C["Observed state"]:::teal
@@ -213,7 +213,7 @@ _Exercises co-26._ This small experiment isolates **PowerShell CIM Process Query
 _Exercises co-27._ This small experiment isolates **HANDLE and File Descriptor Contrast** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 68: HANDLE and File Descriptor Contrast
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, HANDLE and File Descriptor Contrast, Observed state. Connections: Caller to HANDLE and File Descriptor Contrast, HANDLE and File Descriptor Contrast to Observed state.
   A["Caller"]:::blue --> B["HANDLE and File<br/>Descriptor Contrast"]:::orange --> C["Observed state"]:::teal
@@ -234,7 +234,7 @@ flowchart LR
 _Exercises co-27._ This small experiment isolates **CreateProcess and fork/exec Contrast** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 69: CreateProcess and fork/exec Contrast
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, CreateProcess and fork/exec Contrast, Observed state. Connections: Caller to CreateProcess and fork/exec Contrast, CreateProcess and fork/exec Contrast to Observed state.
   A["Caller"]:::blue --> B["CreateProcess and<br/>fork/exec Contrast"]:::orange --> C["Observed state"]:::teal
@@ -264,7 +264,7 @@ _Exercises co-27._ This small experiment isolates **Object Manager and VFS Contr
 _Exercises co-28._ This small experiment isolates **Uniform Waitable Objects** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 71: Uniform Waitable Objects
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Uniform Waitable Objects, Observed state. Connections: Caller to Uniform Waitable Objects, Uniform Waitable Objects to Observed state.
   A["Caller"]:::blue --> B["Uniform Waitable<br/>Objects"]:::orange --> C["Observed state"]:::teal
@@ -294,7 +294,7 @@ _Exercises co-28._ This small experiment isolates **Small Thread Pool** and leav
 _Exercises co-29._ This small experiment isolates **Concurrent Overlapped I/O** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 73: Concurrent Overlapped I/O
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Concurrent Overlapped I/O, Observed state. Connections: Caller to Concurrent Overlapped I/O, Concurrent Overlapped I/O to Observed state.
   A["Caller"]:::blue --> B["Concurrent<br/>Overlapped I/O"]:::orange --> C["Observed state"]:::teal

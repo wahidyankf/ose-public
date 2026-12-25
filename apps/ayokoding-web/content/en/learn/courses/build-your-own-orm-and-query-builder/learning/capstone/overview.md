@@ -24,7 +24,7 @@ capstone therefore builds ten small, cleanly separated modules -- one per mechan
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: migrations.py + domain.py + metadata.py schema, types, registry, query_builder.py immutable fluent builder, mapper.py + identity_map.py row<->object, weak-ref cache, session.py + unit_of_work.py transaction boundary, atomic flush, lazy.py descriptor lazy load, N+1, run_scenario.py wires all five, one scenario. Connections: migrations.py + domain.py + metadata.py schema, types, registry to query_builder.py immutable fluent builder, query_builder.py immutable fluent builder to mapper.py + identity_map.py row<->object, weak-ref cache, mapper.py + identity_map.py row<->object, weak-ref cache to session.py + unit_of_work.py transaction boundary, atomic flush, session.py + unit_of_work.py transaction boundary, atomic flush to lazy.py descriptor lazy load, N+1, lazy.py descriptor lazy load, N+1 to run_scenario.py wires all five, one scenario.
     A["migrations.py +<br/>domain.py<br/>+ metadata.py<br/>schema, types,<br/>registry"]:::blue

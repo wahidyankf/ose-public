@@ -195,7 +195,7 @@ Dart provides standard arithmetic operators and operator precedence.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 4: Basic Arithmetic and Operators
     accDescr: Flowchart with 8 nodes and 7 connections. Nodes: Operands, Operator, Addition wealth + bonus, Subtraction wealth - zakat, Multiplication wealth * rate, Division double zakat / wealth, Integer Division zakat ~/ 1000, Modulo total 1000. Connections: Operands to Operator, Operator to Addition wealth + bonus (+), Operator to Subtraction wealth - zakat (-), Operator to Multiplication wealth * rate (*), Operator to Division double zakat / wealth (/), Operator to Integer Division zakat ~/ 1000 (~/), Operator to Modulo total 1000.
     A[Operands] --> B{Operator}
@@ -853,7 +853,7 @@ Lists are ordered collections of elements with dynamic or fixed length.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 9: Lists - Creation and Basic Operations
     accDescr: Flowchart with 9 nodes and 8 connections. Nodes: List Ordered Collection, Index Access list[0] O1, Modification add, insert, remove, Iteration for-in loop, Properties length, isEmpty, contains, Ahmad = index 0, Fatimah = index 1, add appends to end, for donor in donors. Connections: List Ordered Collection to Index Access list[0] O1, List Ordered Collection to Modification add, insert, remove, List Ordered Collection to Iteration for-in loop, List Ordered Collection to Properties length, isEmpty, contains, Index Access list[0] O1 to Ahmad = index 0, Index Access list[0] O1 to Fatimah = index 1, Modification add, insert, remove to add appends to end, Iteration for-in loop to for donor in donors.
     L[List<br/>Ordered Collection] --> Idx[Index Access<br/>list[0] O1]
@@ -990,7 +990,7 @@ Maps store data as key-value pairs for efficient lookups.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 10: Maps - Key-Value Storage
     accDescr: Flowchart with 9 nodes and 8 connections. Nodes: Map Key-Value Storage, Key: String Value: int, Ahmad → 500000, Fatimah → 1000000, Ali → 750000, Operations, map key → value or null, map key = value, map.remove key. Connections: Map Key-Value Storage to Key: String Value: int, Key: String Value: int to Ahmad → 500000, Key: String Value: int to Fatimah → 1000000, Key: String Value: int to Ali → 750000, Map Key-Value Storage to Operations, Operations to map key → value or null, Operations to map key = value, Operations to map.remove key.
     M[Map<br/>Key-Value Storage] --> KV[Key: String<br/>Value: int]
@@ -1143,7 +1143,7 @@ Functions encapsulate reusable code with parameters and return values.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 11: Function Basics
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: Input Parameters, Function Body Execute logic, Has return type?, return value Must match type, No return void function, Caller receives returned value, Caller continues no value received. Connections: Input Parameters to Function Body Execute logic, Function Body Execute logic to Has return type?, Has return type? to return value Must match type (Yes), Has return type? to No return void function (No void), return value Must match type to Caller receives returned value, No return void function to Caller continues no value received.
     Params[Input Parameters] --> Function[Function Body<br/>Execute logic]

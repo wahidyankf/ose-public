@@ -29,7 +29,6 @@ open-sharia-enterprise/
 ├── libs/                      # Reusable libraries (Nx monorepo, flat structure)
 ├── docs/                      # Documentation (Diátaxis framework)
 ├── plans/                     # Project planning documents
-├── .claude/                   # Claude Code configuration
 ├── infra/                     # Infrastructure configurations
 │   └── dev/                  # Local development Compose files per service (run with Podman Compose)
 │       └── [service]/        # docker-compose.yml for local dev environment
@@ -54,7 +53,6 @@ open-sharia-enterprise/
 ├── .dockerignore              # Container build context exclusions (web app)
 ├── .nxignore                  # Files to exclude from Nx processing
 ├── .gitignore                 # Git ignore rules
-├── CLAUDE.md                  # Claude Code guidance
 └── README.md                  # Project README
 ```
 
@@ -296,7 +294,7 @@ Location: `apps/[app-name]/project.json` or `libs/[lib-name]/project.json`
 }
 ```
 
-**Target names follow [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md)**: Use `test:quick` for the mandatory fast quality gate, `test:unit` for isolated unit tests. Avoid generic `test` targets.
+**Target names follow [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)**: Use `test:quick` for the mandatory fast quality gate, `test:unit` for isolated unit tests. Avoid generic `test` targets.
 
 **Fields**:
 
@@ -497,7 +495,7 @@ All build outputs are gitignored.
 
 ## Related Documentation
 
-- [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) - Canonical target names, mandatory targets per project type, caching rules, and build output conventions
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) - Canonical target names, mandatory targets per project type, caching rules, and build output conventions
 - [How to Add New App](../how-to/add-new-app.md)
 - [How to Add New Library](../how-to/add-new-lib.md)
 - [How to Run Nx Commands](../how-to/run-nx-commands.md)

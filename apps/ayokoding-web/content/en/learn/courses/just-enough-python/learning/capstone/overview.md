@@ -14,7 +14,7 @@ taught, individually, somewhere in the Beginner, Intermediate, or Advanced tiers
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: in.json inventory records, app.__main__ argparse CLI, app.transform validate_records, app.transform summarize + grand_total, out.json summary + total. Connections: in.json inventory records to app.__main__ argparse CLI, app.__main__ argparse CLI to app.transform validate_records, app.transform validate_records to app.transform summarize + grand_total, app.transform summarize + grand_total to out.json summary + total.
     A["in.json<br/>inventory records"]:::blue

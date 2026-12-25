@@ -56,10 +56,10 @@ waits.
 - `apps/organiclever-app-web-e2e/playwright.config.ts`
   — the in-repo correct pattern (`reuseExistingServer: !process.env.CI`); the remedy for the other
   configs is most likely to copy it verbatim.
-- [Playwright e2e development skill](../../../.agents/skills/writing-browser-e2e-tests/SKILL.md)
+- [Playwright e2e development skill](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.agents/skills/writing-browser-e2e-tests/SKILL.md)
   — the authoritative in-repo home for Playwright standards, and the natural place for a documented
   caveat if the remedy turns out to be documentation rather than config.
-- [`ci-checker` agent](../../../agents/ci-checker.md) — already validates projects against CI
+- [`ci-checker` agent](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/agents/ci-checker.md) — already validates projects against CI
   conventions including E2E pairing and env-variable compliance; the plausible host for an automated
   guard flagging any new `*-e2e` config that hardcodes `true`.
 - The former ayokoding Next.js site's e2e flake brief (deleted with its retired suite) — a sibling

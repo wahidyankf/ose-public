@@ -13,7 +13,7 @@ consume it from here.
 ## Consuming Boundary
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Consuming Boundary
     accDescr: organiclever-www leads to ts-env-loader; ts-env-loader leads to .env.APP_ENV tier file; ts-env-loader leads to process environment.
     OLW[organiclever-www] --> LIB

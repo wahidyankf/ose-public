@@ -43,7 +43,7 @@ own.
   per-hue `-wash` and `-ink` values with `.dark` inversions; this is the established in-repo solution,
   not a new invention.
 - **Accessibility-First principle** — WCAG AA and colour-blind-friendly are first-class repo
-  principles. [principles](../../../repo-governance/principles/README.md)
+  principles. [principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/README.md)
 
 ## Proposed direction (sketch)
 

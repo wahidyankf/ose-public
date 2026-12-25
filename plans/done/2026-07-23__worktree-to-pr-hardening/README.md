@@ -47,9 +47,9 @@ sibling repos, exactly like the prior `standardize-repo-toolchain-parity` and `l
 
 All three carry the `.claude/agents/`, `repo-governance/`, and OpenCode/Amazon-Q binding scaffolding
 this plan touches. Propagation is delivered **in the spirit of** the
-[multi-repo parity planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+[multi-repo parity planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 (and its planning companion
-[plan-multi-repo-parity-planning.md](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)),
+[plan-multi-repo-parity-planning.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)),
 **adapted to a single shared plan folder** rather than that workflow's canonical one-folder-per-repo
 output — the same single-folder posture the precedent `standardize-repo-toolchain-parity` and
 `lint-safety-parity` 3-repo plans used. `ose-public` merges first, then the same change set propagates

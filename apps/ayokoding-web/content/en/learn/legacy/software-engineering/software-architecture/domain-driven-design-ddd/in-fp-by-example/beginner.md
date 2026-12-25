@@ -1520,7 +1520,7 @@ main = putStrLn "Workflow type defined - signature is the domain contract"
 A single-case DU wraps a primitive type to give it a distinct identity. This prevents accidentally passing a `RequisitionId` where a `PurchaseOrderId` is expected, even though both are strings underneath. Single-case wrappers are the cheapest form of domain type safety — expressed as single-case discriminated unions in F#, `newtype` declarations in Haskell, single-key spec records in Clojure, and branded types in TypeScript.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 7: Single-Case Discriminated Union Wrapper
     accDescr: Graph with 6 nodes and 2 connections. Nodes: string req_abc po_xyz sup_999, RequisitionId of string, PurchaseOrderId of string, SupplierId of string, routeApproval (RequisitionId id), PurchaseOrderId cannot be passed to routeApproval (compile error). Connections: string req_abc po_xyz sup_999 to SupplierId of string (SupplierId.create), RequisitionId of string to routeApproval (RequisitionId id).
     Raw["string<br/>'req_abc'<br/>'po_xyz'<br/>'sup_999'"]
@@ -1756,7 +1756,7 @@ main = do
 A smart constructor validates its input and returns `Result<'T, 'Error>` rather than throwing an exception. This keeps validation in the type system and forces callers to handle the failure case. Smart constructors are the primary integrity mechanism for value objects in the procurement domain.
 
 ````mermaid
-graph LR
+graph TD
     accTitle: Example 8: Smart Constructor Returning Result
     accDescr: Graph with 14 nodes and 5 connections. Nodes: raw: string (untrusted input), IsNullOrWhiteSpace?, Matches req_ prefix?, Ok (RequisitionId raw) (valid wrapper), Error RequisitionId is blank, Error must start with req_, type, module, let, if, sprintf RequisitionId s must start with req_ raw, elif, and 2 more. Connections: raw: string (untrusted input) to IsNullOrWhiteSpace?, IsNullOrWhiteSpace? to Error RequisitionId is blank (yes), IsNullOrWhiteSpace? to Matches req_ prefix? (no), Matches req_ prefix? to Error must start with req_ (no), Matches req_ prefix? to Ok (RequisitionId raw) (valid wrapper) (yes).
     Raw["raw: string<br/>(untrusted input)"]
@@ -6668,7 +6668,7 @@ main = do
 The `ApprovalLevel` of a purchase requisition is a domain rule derived from its total value. This derivation is a pure function — no side effects, fully deterministic — and the result is a constrained type that drives the approval routing workflow.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 24: Approval Level Derived from Requisition Total
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Requisition Total (decimal), L1: ≤ $1,000 Direct manager, L2: $1,001–$10,000 Department head, L3: > $10,000 CFO /Finance Committee. Connections: Requisition Total (decimal) to L1: ≤ $1,000 Direct manager (≤ 1000), Requisition Total (decimal) to L2: $1,001–$10,000 Department head (1001–10000), Requisition Total (decimal) to L3: > $10,000 CFO /Finance Committee (> 10000).
     T["Requisition Total<br/>(decimal)"]

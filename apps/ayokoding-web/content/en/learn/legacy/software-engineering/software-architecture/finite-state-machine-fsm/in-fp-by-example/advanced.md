@@ -352,7 +352,7 @@ The Supplier FSM state gates which suppliers are selectable for new POs — a gu
 stateDiagram-v2
     accTitle: Example 52: Supplier State Consequences on PO Selection
     accDescr: State diagram with 11 items: Supplier Eligibility, Pending, Blocked, Approved, Allowed, Suspended, Blacklisted, NewPO, Rejected, Pending pending, Suspended suspended. Relationships: Pending to Blocked: supplierEligibleForPO = false; Approved to Allowed: supplierEligibleForPO = true; Suspended to Blocked: supplierEligibleForPO = false; Blacklisted to Blocked: supplierEligibleForPO = false; Allowed to NewPO: PO can be created; Blocked to Rejected: PO creation rejected.
-    direction LR
+    direction TB
     state "Supplier Eligibility" as Check {
         Pending --> Blocked: supplierEligibleForPO = false
         Approved --> Allowed: supplierEligibleForPO = true

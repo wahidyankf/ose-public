@@ -228,7 +228,7 @@ The composition root determines which Nx targets can run without external infras
 is opened. A database or broker reached through HTTP/TCP/UDP belongs to `test:e2e`, which must enter
 through the application's public boundary.
 
-**See**: [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for the three-level testing standard and caching rules.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for the three-level testing standard and caching rules.
 
 ## Rationale
 
@@ -240,6 +240,6 @@ A single, explicit composition root is the architectural guarantee that the hexa
 - **[Adapter Standards](./adapter-standards.md)** — Adapter implementations assembled in the composition root
 - **[Testing Standards](./testing-standards.md)** — Test composition root patterns and Nx target mapping
 - **[Hexagonal Architecture Overview](../README.md)** — Dependency direction rule and bounded context overview
-- **[Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md)** — Canonical target names and caching rules
+- **[Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)** — Canonical target names and caching rules
 - **[Hexagonal Architecture FP Tutorial](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Educational foundation: partial application as dependency injection
 - **[Hexagonal Architecture OOP Tutorial](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Educational foundation: constructor injection wiring

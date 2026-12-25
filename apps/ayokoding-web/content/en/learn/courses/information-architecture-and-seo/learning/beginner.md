@@ -15,7 +15,7 @@ without publishing a page.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Information Architecture Flow
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Content, Organization and labels, Navigation, Findability. Connections: Content to Organization and labels, Organization and labels to Navigation, Navigation to Findability.
   A["Content"]:::blue --> B["Organization and<br/>labels"]:::orange --> C["Navigation"]:::teal --> D["Findability"]:::purple
@@ -30,7 +30,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Semantic Page Flow
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Semantic HTML, Browser, crawler, AT, Shared outline. Connections: Semantic HTML to Browser, crawler, AT, Browser, crawler, AT to Shared outline.
   A["Semantic HTML"]:::blue --> B["Browser, crawler, AT"]:::orange --> C["Shared outline"]:::teal

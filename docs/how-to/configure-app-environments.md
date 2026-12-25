@@ -125,7 +125,7 @@ file is not an error) guarantees the loader won't fail when no tier file exists,
 any `.env.*` file on disk is by design, not an oversight.
 
 See the tiered injection standard in
-[Secrets and Environment-Variable Standards](../../repo-governance/conventions/security/secrets-and-env-standards/tiered-injection-standard.md#tiered-injection-standard)
+[Secrets and Environment-Variable Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards/tiered-injection-standard.md#tiered-injection-standard)
 for the full mapping of which platform (GitHub Environment, Vercel, the backend container platform) injects which key at
 each stage.
 
@@ -149,21 +149,17 @@ Each app's `apps/<app>/src/env.ts` declares its variables through `@t3-oss/env-n
 `createEnv()`, under a `server` key (server-only) or a `client` key (must be `NEXT_PUBLIC_`-
 prefixed, and is enforced by TypeScript types — a client variable without the prefix is a compile
 error). See
-[Secrets and Environment-Variable Standards §5](../../repo-governance/conventions/security/secrets-and-env-standards/startup-validation.md#startup-validation)
+[Secrets and Environment-Variable Standards §5](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards/startup-validation.md#startup-validation)
 for the full `createEnv()` pattern.
 
 ## Agent access to `.env.stag` and `.env.prod` is restricted
 
-AI agents must not directly read, write, or edit `.env.prod` or `.env.stag` — the
-`guard-env-file-access` policy. This is enforced on a **best-effort basis** by a `PreToolUse` hook
-(`.claude/hooks/block-env-file-access.sh`), not a hard technical guarantee: the hook denies the
-tool calls and Bash command shapes it can recognize, but it cannot see every way a shell command
-could reference a file, so treat it as a strong deterrent rather than a sandbox boundary. As the
-human operator, you are the primary and most reliable way to create or edit those two files, and
-you should apply compensating controls (secrets-manager storage, access logging, least-privilege
-credentials) rather than relying on the hook alone to keep production and staging secrets safe.
-Every other tier file (`.env.local`, `.env.test`) and the committed `.env.example` template
-remain agent-readable and agent-editable.
+AI agents must not directly read, write, or edit `.env.prod` or `.env.stag`. This is a repository rule that agents
+follow; it is not a technical guarantee. As the human operator, you are the primary and most reliable way to create or
+edit those two files, and you should apply compensating controls (secrets-manager storage, access logging,
+least-privilege credentials) rather than relying on the agent rule alone to keep production and staging secrets safe.
+Every other tier file (`.env.local`, `.env.test`) and the committed `.env.example` template remain agent-readable and
+agent-editable.
 
 This is a named-file rule, not a blanket deny on every `.env*` file — only `.env.prod` and
 `.env.stag` are denied. It is also independent of commit policy: commit policy stays deny-all for
@@ -173,7 +169,7 @@ agent is allowed to read.
 
 ## Related
 
-- [Secrets and Environment-Variable Standards](../../repo-governance/conventions/security/secrets-and-env-standards.md) —
+- [Secrets and Environment-Variable Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md) —
   the authoritative reference for env var naming, `.env.example` layout, startup validation, the
   `./rhino env` toolchain, the tiered injection standard, and the full `guard-env-file-access`
   policy (§9)

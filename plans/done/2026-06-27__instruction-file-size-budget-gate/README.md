@@ -109,6 +109,6 @@ plan was superseded by the word-budget gate) — but it has three gaps:
 
 - `apps/rhino-cli/src/application/repo_governance/agents_md_size.rs` — the single-file gate this plan generalized; since deleted, so no link resolves
 - [.husky/pre-push](../../../.husky/pre-push) — the changed-path-gated hook this plan extends
-- [repo-rules-quality-gate workflow](../../../repo-governance/workflows/repo/repo-rules-quality-gate.md) — Step 6 / preflight integration
-- [.claude/agents/repo-rules-checker.md](../../../.claude/agents/repo/repo-rules-checker.md) — Step 6 "AGENTS.md Size Check" being extended
-- [repo-governance/development/infra/nx-targets.md](../../../repo-governance/development/infra/nx-targets.md) — canonical Nx target names
+- [repo-rules-quality-gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/repo/repo-rules-quality-gate.md) — Step 6 / preflight integration
+- [.claude/agents/repo-rules-checker.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/agents/repo/repo-rules-checker.md) — Step 6 "AGENTS.md Size Check" being extended
+- [repo-governance/development/infra/nx-targets.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) — canonical Nx target names

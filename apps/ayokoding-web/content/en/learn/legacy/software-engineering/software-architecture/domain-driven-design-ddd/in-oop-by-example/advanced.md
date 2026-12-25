@@ -16,7 +16,7 @@ Examples 56–73 cover strategic and advanced tactical DDD using the `receiving`
 When the `receiving` context imports a `PurchaseOrder` from `purchasing`, it must not let purchasing vocabulary leak into receiving's model. An ACL class sits at the boundary and translates.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 56: Anti-Corruption Layer — translating purchasing vocabulary into receiving
     accDescr: Graph with 3 nodes and 2 connections. Nodes: purchasing context PurchaseOrder, ACL PurchaseOrder Translator, receiving context ExpectedDelivery. Connections: purchasing context PurchaseOrder to ACL PurchaseOrder Translator (raw purchasing DTO), ACL PurchaseOrder Translator to receiving context ExpectedDelivery (translated).
     A["purchasing context<br/>PurchaseOrder"]:::brown
@@ -7367,7 +7367,7 @@ console.log(req.total); // => Output: 500
 A saga orchestrates a multi-step business process that spans bounded contexts. Each step publishes an event; if a later step fails, compensating actions roll back prior steps. Here, `PurchaseOrderIssuanceSaga` coordinates supplier credit-check with PO issuance.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 75: Saga — coordinating PurchaseOrder issuance across purchasing and supplier contexts
     accDescr: Graph with 6 nodes and 5 connections. Nodes: PO DRAFT, SupplierCreditCheck Requested, SupplierCredit Approved, PO ISSUED, SupplierCreditDenied, PO CANCELLED (compensate). Connections: PO DRAFT to SupplierCreditCheck Requested (saga step 1), SupplierCreditCheck Requested to SupplierCredit Approved (approved), SupplierCredit Approved to PO ISSUED (saga step 2), SupplierCreditCheck Requested to SupplierCreditDenied (denied), SupplierCreditDenied to PO CANCELLED (compensate) (compensate).
     A["PO DRAFT"]:::blue
@@ -9026,7 +9026,7 @@ demo();
 An Open Host Service (OHS) exposes a context's capabilities via a well-defined, versioned API. External consumers interact with the OHS contract, not the internal domain model, protecting the domain from external coupling.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 79: Open Host Service — publishing a supplier API for external consumers
     accDescr: Graph with 4 nodes and 3 connections. Nodes: supplier context domain model, SupplierOpenHost Service (OHS), published API contract (SupplierSummaryDto), External consumers (purchasing, receiving). Connections: supplier context domain model to SupplierOpenHost Service (OHS) (maps to), SupplierOpenHost Service (OHS) to published API contract (SupplierSummaryDto) (publishes), published API contract (SupplierSummaryDto) to External consumers (purchasing, receiving) (consumed by).
     A["supplier context<br/>domain model"]:::blue

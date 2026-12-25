@@ -100,13 +100,6 @@
   ],
   "overrides": [
     {
-      // The queue chains capture promises, which the Promise lib type declares as an interface that readonly parameters cannot express.
-      "files": [".opencode/plugins/ferret.ts"],
-      "rules": {
-        "typescript/prefer-readonly-parameter-types": ["error", { "allow": [{ "from": "lib", "name": "Promise" }] }]
-      }
-    },
-    {
       // Type-only and value imports from the same package stay distinct under the consistent type-import rule.
       "files": [
         "libs/web-ui/tests/e2e/steps/components-visual.steps.ts",
@@ -237,11 +230,6 @@
         "apps/organiclever-www/src/app/layout.tsx",
         "apps/organiclever-www-fe-e2e/playwright.config.ts",
         "apps/ose-web-fe-e2e/playwright.config.ts",
-        ".pi/extensions/agent-policy.js",
-        ".pi/extensions/generate-adapters.js",
-        ".opencode/plugins/agent-policy.ts",
-        ".opencode/plugins/ferret.ts",
-        ".opencode/plugins/generate-adapters.ts",
         "libs/web-ui/src/bdd-harness.stories.tsx",
         "libs/web-ui/src/components/alert/alert.stories.tsx",
         "libs/web-ui/src/components/app-header/app-header.stories.tsx",
@@ -290,14 +278,6 @@
         // (b) Existing scoped exception under Rule 13.
         // Storybook CSF and Vitest, PostCSS, Playwright, Next.js, Pi, and OpenCode load these default exports.
         "import/no-default-export": "off"
-      }
-    },
-    {
-      // (c) The standalone OpenCode binding resolves the client from the checkout scripts tree.
-      "files": [".opencode/plugins/agent-policy.ts"],
-      "rules": {
-        // The native loader also copies the plugin outside the checkout; its fixed parent path finds the shared client.
-        "import/no-relative-parent-imports": "off"
       }
     },
     {
@@ -893,7 +873,7 @@
       }
     },
     {
-      "files": ["scripts/**/*", ".opencode/plugins/**/*", ".pi/extensions/**/*", "*.config.{js,mjs,cjs,ts}"],
+      "files": ["scripts/**/*", "*.config.{js,mjs,cjs,ts}"],
       "env": {
         "node": true,
         "builtin": true,
@@ -4796,8 +4776,7 @@
       "files": [
         "apps/ayokoding-web-be-e2e/tests/e2e/support/env.ts",
         "apps/ayokoding-web-fe-e2e/tests/e2e/support/env.ts",
-        "apps/ose-web-be-e2e/src/steps/env.ts",
-        ".opencode/plugins/ferret.ts"
+        "apps/ose-web-be-e2e/src/steps/env.ts"
       ],
       "env": { "node": true },
       "rules": {
@@ -5589,21 +5568,6 @@
         "typescript/prefer-readonly-parameter-types": [
           "error",
           { "allow": [{ "from": "package", "package": "vite", "name": ["InlineConfig"] }] }
-        ]
-      }
-    },
-    {
-      "files": [".opencode/plugins/generate-adapters.ts"],
-      "rules": {
-        "typescript/prefer-readonly-parameter-types": [
-          "error",
-          {
-            "allow": [
-              { "from": "lib", "name": ["Error"] },
-              { "from": "package", "package": "@types/node", "name": ["ExecFileException"] },
-              { "from": "package", "package": "node:child_process", "name": ["ExecFileException"] }
-            ]
-          }
         ]
       }
     },

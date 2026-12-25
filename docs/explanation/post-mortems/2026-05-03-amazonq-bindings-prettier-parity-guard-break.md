@@ -118,7 +118,7 @@ graph TD
 > The P0 item carries `—` in the `Ticket` column because it was fixed inline the same day and
 > needs no `plans/` promotion. The open P1/P2 items likewise remain `—` (no promotion pending yet);
 > promote them to a `plans/` entry if and when they are scheduled. `doc_status` is `closed` because
-> every P0 action item is resolved, per the [Post-Mortem Convention](../../../repo-governance/conventions/structure/post-mortems.md).
+> every P0 action item is resolved, per the [Post-Mortem Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md).
 
 ## What Went Well
 
@@ -140,8 +140,8 @@ graph TD
 
 ## References
 
-- [Post-Mortem Convention](../../../repo-governance/conventions/structure/post-mortems.md) — authoritative rules governing this document
-- [No Secrets in Git](../../../repo-governance/conventions/security/no-secrets-in-committed-files.md) — hard iron rule; this incident has no secrets, but the rule applies to all post-mortems
+- [Post-Mortem Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md) — authoritative rules governing this document
+- [No Secrets in Git](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/no-secrets-in-committed-files.md) — hard iron rule; this incident has no secrets, but the rule applies to all post-mortems
 - `.prettierignore` — root-level Prettier ignore file where the fix was applied
 - `validate:cross-vendor-parity` Nx target — the parity guard that detected the byte drift (defined in `nx.json` / project config)
-- [Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md) — defines the cross-vendor parity guard and the emitter-generated bindings (`.amazonq/`) involved in this incident
+- [Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md) — defines the cross-vendor parity guard and the emitter-generated bindings (`.amazonq/`) involved in this incident

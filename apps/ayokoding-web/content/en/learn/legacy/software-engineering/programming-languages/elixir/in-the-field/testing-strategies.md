@@ -719,7 +719,7 @@ end
 ## Visualization - Testing Strategy
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Visualization - Testing Strategy
     accDescr: Graph with 13 nodes and 12 connections. Nodes: Testing Strategies, Unit Tests - ExUnit, Property Tests - StreamData, Integration Tests - Database, Pattern Matching, Assertions, Pure Functions, Random Generation, Invariants, Edge Case Discovery, Database Sandbox, Transactions, and 1 more. Connections: Testing Strategies to Unit Tests - ExUnit, Testing Strategies to Property Tests - StreamData, Testing Strategies to Integration Tests - Database, Unit Tests - ExUnit to Pattern Matching, Unit Tests - ExUnit to Assertions, Unit Tests - ExUnit to Pure Functions, Property Tests - StreamData to Random Generation, Property Tests - StreamData to Invariants, Property Tests - StreamData to Edge Case Discovery, Integration Tests - Database to Database Sandbox, Integration Tests - Database to Transactions, Integration Tests - Database to Full Workflows.
     A[Testing Strategies] --> B[Unit Tests - ExUnit]

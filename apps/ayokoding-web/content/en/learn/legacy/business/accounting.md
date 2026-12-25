@@ -209,7 +209,7 @@ This isn't opinion or preference—it's the mathematical law that makes accounti
 Different types of accounts increase and decrease differently:
 
 ```mermaid
-flowchart LR
+flowchart TD
  accTitle: Account Types and Their Normal Balances
  accDescr: Flowchart with 10 nodes and 5 connections. Nodes: Debit = Increase, Credit = Decrease, Credit = Increase, Debit = Decrease, Credit = Increase, Debit = Decrease, Credit = Increase, Debit = Decrease, Debit = Increase, Credit = Decrease. Connections: Debit = Increase to Credit = Decrease, Credit = Increase to Debit = Decrease, Credit = Increase to Debit = Decrease, Credit = Increase to Debit = Decrease, Debit = Increase to Credit = Decrease.
  subgraph "Asset Accounts"
@@ -407,7 +407,7 @@ EXPENSES (5000-5999)
 ### Visual Organization
 
 ```mermaid
-flowchart LR
+flowchart TD
  accTitle: Visual Organization
  accDescr: Flowchart with 12 nodes and 0 connections. Nodes: 1000 Cash, 1100 Accounts Receivable, 1500 Equipment, 2000 Accounts Payable, 2100 Bank Loan, 3000 Owners Capital, 3900 Retained Earnings, 4000 Service Revenue, 4100 Parts Sales, 5000 Rent, 5200 Wages, 5400 Depreciation.
  subgraph "1000: Assets"
@@ -802,7 +802,7 @@ Final Balance: $450 (Credit)
 ### Ledger Organization
 
 ```mermaid
-flowchart LR
+flowchart TD
  accTitle: Ledger Organization
  accDescr: Flowchart with 8 nodes and 11 connections. Nodes: Journal Entries Chronological, Post to Ledger, Asset Accounts, Liability Accounts, Equity Accounts, Revenue Accounts, Expense Accounts, Trial Balance. Connections: Journal Entries Chronological to Post to Ledger, Post to Ledger to Asset Accounts, Post to Ledger to Liability Accounts, Post to Ledger to Equity Accounts, Post to Ledger to Revenue Accounts, Post to Ledger to Expense Accounts, Asset Accounts to Trial Balance, Liability Accounts to Trial Balance, Equity Accounts to Trial Balance, Revenue Accounts to Trial Balance, Expense Accounts to Trial Balance.
  J[Journal Entries<br/>Chronological] --> L{Post to Ledger}
@@ -1219,7 +1219,7 @@ Jan 25: Cash 300 / Accounts Receivable 300
 ### Principles Summary
 
 ```mermaid
-flowchart LR
+flowchart TD
  accTitle: Principles Summary
  accDescr: Flowchart with 8 nodes and 7 connections. Nodes: Accrual Basis, Quality Financial Information, Matching, Revenue Recognition, Going Concern, Consistency, Materiality, Better Decisions. Connections: Accrual Basis to Quality Financial Information, Matching to Quality Financial Information, Revenue Recognition to Quality Financial Information, Going Concern to Quality Financial Information, Consistency to Quality Financial Information, Materiality to Quality Financial Information, Quality Financial Information to Better Decisions.
  A[Accrual Basis] --> Q[Quality<br/>Financial<br/>Information]

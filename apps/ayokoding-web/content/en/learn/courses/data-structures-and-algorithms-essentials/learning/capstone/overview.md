@@ -16,7 +16,7 @@ topic; this is a light consolidation, not a new set of ideas.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: tasks.json id, priority, deps, parse_tasks O(n + e), build_graph O(n + e), schedule Kahns + heap tie-break O((n + e) log n), run order or SchedulerCycleError. Connections: tasks.json id, priority, deps to parse_tasks O(n + e), parse_tasks O(n + e) to build_graph O(n + e), build_graph O(n + e) to schedule Kahns + heap tie-break O((n + e) log n), schedule Kahns + heap tie-break O((n + e) log n) to run order or SchedulerCycleError.
     A["tasks.json<br/>id, priority, deps"]:::blue

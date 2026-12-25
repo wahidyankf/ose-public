@@ -3181,7 +3181,7 @@ Logical replication enables selective data replication (specific tables, columns
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 75: Logical Replication Basics
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Publisher Database (example_75_ publisher), Publication (my_publication), WAL Stream (logical decoding), Subscriber Database (example_75_ subscriber), Subscription (my_subscription), Replicated Tables (products, categories). Connections: Publisher Database (example_75_ publisher) to Publication (my_publication), Publication (my_publication) to WAL Stream (logical decoding), WAL Stream (logical decoding) to Subscription (my_subscription), Subscriber Database (example_75_ subscriber) to Subscription (my_subscription), Subscription (my_subscription) to Replicated Tables (products, categories).
     A["Publisher Database<br/>(example_75_<br/>publisher)"]
@@ -4735,7 +4735,7 @@ Write-Ahead Logging ensures durability and enables point-in-time recovery - crit
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 83: Write-Ahead Logging
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Transaction (INSERT/UPDATE/ DELETE), WAL Buffer (In-memory log), WAL Files (pg_wal/ on disk), Data Files (Heap/Indexes), Standby Server (Streaming replication), Point-in-Time Recovery (pg_restore + WAL replay). Connections: Transaction (INSERT/UPDATE/ DELETE) to WAL Buffer (In-memory log), WAL Buffer (In-memory log) to WAL Files (pg_wal/ on disk), WAL Files (pg_wal/ on disk) to Data Files (Heap/Indexes), WAL Files (pg_wal/ on disk) to Standby Server (Streaming replication), WAL Files (pg_wal/ on disk) to Point-in-Time Recovery (pg_restore + WAL replay).
     A["Transaction<br/>(INSERT/UPDATE/<br/>DELETE)"]

@@ -36,7 +36,7 @@ literal, while `run_shell` is the one function that touches `print`.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 57: A CSV Analyzer Split into a Pure Core and an I/O Shell
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: csv_text, parse_sales() PURE, total_by_ product() PURE, format_ report() PURE, run_shell() print only. Connections: csv_text to parse_sales() PURE, parse_sales() PURE to total_by_ product() PURE, total_by_ product() PURE to format_ report() PURE, format_ report() PURE to run_shell() print only.
     T["csv_text"]:::blue --> P["parse_sales#40;#41;<br/>PURE"]:::blue
@@ -332,7 +332,7 @@ equal, proving the reducer has no hidden dependency on anything but its own two 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 60: A Redux-Style Pure -> state Reducer
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: CartState items=(), total=0, items=(apple) total=2.0, items=( apple,bread) total=5.5, items=() total=0, items=(milk) total=4.0. Connections: CartState items=(), total=0 to items=(apple) total=2.0 (AddItem apple), items=(apple) total=2.0 to items=( apple,bread) total=5.5 (AddItem bread), items=( apple,bread) total=5.5 to items=() total=0 (ClearCart), items=() total=0 to items=(milk) total=4.0 (AddItem milk).
     S0["CartState<br/>items=#40;#41;,<br/>total=0"]:::blue -->|AddItem apple| S1["items=#40;apple#41;<br/>total=2.0"]:::orange
@@ -459,7 +459,7 @@ checks `isinstance(first, Err)` between steps instead of calling the next functi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 61: Composing Result-Returning Functions
     accDescr: Flowchart with 14 nodes and 11 connections. Nodes: 1, parse_int, Ok(1), reciprocal, Ok(1), 0, parse_int, Ok(0), reciprocal, Err: zero, x, parse_int, and 2 more. Connections: 1 to parse_int, parse_int to Ok(1), Ok(1) to reciprocal, reciprocal to Ok(1), 0 to parse_int, parse_int to Ok(0), Ok(0) to reciprocal, reciprocal to Err: zero, x to parse_int, parse_int to Err: not an int, Err: not an int to Err propagates (Re never runs).
     T["'1'"]:::blue --> P["parse_int"]:::blue --> R1["Ok#40;1#41;"]:::blue --> Re["reciprocal"]:::blue --> O1["Ok#40;1#41;"]:::blue
@@ -673,7 +673,7 @@ consumer actually pulls.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 63: A Lazy Prime Sieve Over an Infinite Generator
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: count(2) 2, 3, 4, 5, ..., sieve: first=2 filter n 2 != 0, sieve: first=3 filter n 3 != 0, sieve: first=5 ..., 2, 3, 5, 7, 11, .... Connections: count(2) 2, 3, 4, 5, ... to sieve: first=2 filter n 2 != 0, sieve: first=2 filter n 2 != 0 to sieve: first=3 filter n 3 != 0, sieve: first=3 filter n 3 != 0 to sieve: first=5 ..., sieve: first=5 ... to 2, 3, 5, 7, 11, ... (islice pulls 10).
     N["count#40;2#41;<br/>2, 3, 4, 5, ..."]:::blue --> S2["sieve: first=2<br/>filter n % 2 != 0"]:::orange
@@ -763,7 +763,7 @@ before the next starts.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 64: A Pull Pipeline of yield Stages
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: read_ lines(text), strip_blank, uppercase, [HELLO, WORLD, FP]. Connections: read_ lines(text) to strip_blank (pulled one line at a time), strip_blank to uppercase (pulled one line at a time), uppercase to [HELLO, WORLD, FP] (pulled by list()).
     R["read_<br/>lines#40;text#41;"]:::blue -->|pulled one line at a<br/>time| Sb["strip_blank"]:::orange
@@ -962,7 +962,7 @@ loop repeatedly calls that step in a single stack frame, however many "recursive
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 66: A Trampoline Simulating Tail-Call Optimization
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: trampoline() ONE stack frame, Bounce n=50000, Bounce n=49999, Bounce n=1, 1250025000. Connections: trampoline() ONE stack frame to Bounce n=50000 (calls thunk), Bounce n=50000 to Bounce n=49999 (result.thunk()), Bounce n=49999 to Bounce n=1 (... 50,000 bounces ...), Bounce n=1 to 1250025000 (returns plain int).
     T["trampoline#40;#41;<br/>ONE stack frame"]:::blue -->|calls thunk| B1["Bounce n=50000"]:::orange
@@ -1166,7 +1166,7 @@ called.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 68: Sequencing Option Computations, Do-Style
     accDescr: Flowchart with 9 nodes and 6 connections. Nodes: safe_div(100, 4), safe_sqrt, x100, Some(500.0), safe_div(100, 0), and_then skipped, safe_div(-100, 4), safe_sqrt, and_then skipped. Connections: safe_div(100, 4) to safe_sqrt (Some 25.0), safe_sqrt to x100 (Some 5.0), x100 to Some(500.0) (Some 500.0), safe_div(100, 0) to and_then skipped (Nothing), safe_div(-100, 4) to safe_sqrt (Some -25.0), safe_sqrt to and_then skipped (Nothing: negative).
     A["safe_div#40;100,<br/>4#41;"]:::blue -->|Some 25.0| B["safe_sqrt"]:::blue -->|Some 5.0| C["x100"]:::blue -->|Some 500.0| Ok["Some#40;500.0#41;"]:::blue
@@ -1290,7 +1290,7 @@ caller always learns about exactly one problem at a time.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 69: Validating a Form, Short-Circuiting on the First Failing Rule
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: check_username, check_password, check_age, welcome message, STOP: rules 2,3 skipped, STOP: rule 3 skipped. Connections: check_username to check_password (Ok), check_password to check_age (Ok), check_age to welcome message (Ok), check_username to STOP: rules 2,3 skipped (Err), check_password to STOP: rule 3 skipped (Err).
     U["check_username"]:::blue -->|Ok| P["check_password"]:::blue -->|Ok| A["check_age"]:::blue -->|Ok| W["welcome message"]:::blue
@@ -2268,7 +2268,7 @@ nothing at all, with no error to signal the mistake.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 78: A Case Where Laziness Saves Work, and One Where It Hides a Cost
     accDescr: Flowchart with 5 nodes and 3 connections. Nodes: lazy_squares(1.. 999), ~8 computed, not 999, lazy_squares(1.. 3), [1, 4, 9], [] -- silently empty. Connections: lazy_squares(1.. 999) to ~8 computed, not 999 (stops at first > 50), lazy_squares(1.. 3) to [1, 4, 9] (first pass: 3 computed), lazy_squares(1.. 3) to [] -- silently empty (second pass: EXHAUSTED).
     subgraph Case1["Case 1: laziness<br/>SAVES work"]
@@ -2386,7 +2386,7 @@ otherwise the two pipelines are structurally identical.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 79: The Same Pipeline in Option vs. Result
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: parse_ option(bad), Nothing() NO reason attached, parse_ result(bad), Err(bad is not a digit string) reason attached. Connections: parse_ option(bad) to Nothing() NO reason attached, parse_ result(bad) to Err(bad is not a digit string) reason attached.
     O["parse_<br/>option#40;'bad'#41;"]:::blue --> N["Nothing#40;#41;<br/>NO reason attached"]:::gray

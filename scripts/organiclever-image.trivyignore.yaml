@@ -1,5 +1,5 @@
 # Dated security waivers for the OrganicLever image scan, read by scripts/verify-organiclever-image.sh. Trivy stops
 # honouring a listed vulnerability after its expired_at date. Each waiver follows the Path C rules in
-# repo-governance/development/workflow/dependency-bump-policy/three-path-decision-tree.md and is recorded in
-# docs/reference/security-waivers.md. The register is empty: no finding is waived.
+# https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy/three-path-decision-tree.md
+# and is recorded in docs/reference/security-waivers.md. The register is empty: no finding is waived.
 vulnerabilities: []

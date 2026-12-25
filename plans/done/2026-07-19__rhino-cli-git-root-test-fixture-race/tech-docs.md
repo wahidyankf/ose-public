@@ -263,7 +263,7 @@ flowchart LR
 
 TDD: RED (reproduce the race deterministically, e.g. via a tight concurrent-execution harness) → GREEN
 (fix targeting whatever Phase 1 confirms as root cause) → REFACTOR. Per the
-[Regression Test Mandate](../../../repo-governance/development/quality/regression-test-mandate.md),
+[Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md),
 the regression test must fail against the pre-fix code and pass against the fix.
 
 ## Dependencies

@@ -18,12 +18,12 @@
 
 **Exactly one worktree named `optimize-governance-md` per repository**, reused across every delivery unit
 landed there — the
-[one-worktree-per-repo-per-plan HARD RULE](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule).
+[one-worktree-per-repo-per-plan HARD RULE](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule).
 Two repos, two worktrees, no more. Verify with `git worktree list` before creating anything.
 
 After `git worktree add` in the private sibling, run `npm install` **and**
 `npm run doctor -- --fix` per
-[Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md).
+[Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md).
 
 Optional manual pre-provisioning (run from each repo's root):
 
@@ -33,7 +33,7 @@ claude --worktree optimize-governance-md
 
 Phase 0 enters this worktree by default; the command above only pre-provisions it. `optimize-governance-md`
 matches the plan-folder identifier per the
-[Worktree Specification HARD RULE](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
+[Worktree Specification HARD RULE](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification)
 — no naming deviation. (See `brd.md` §Constraints for the note on the `ose-public` worktree's
 mid-session rename from its original shorter provisioning name.)
 

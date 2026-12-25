@@ -173,7 +173,7 @@ appears in this tier -- and its answer is cross-checked below against a real `cP
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 30: A Flame Graph from a Sampling Profiler
     accDescr: Graph with 5 nodes and 4 connections. Nodes: target_fn() runs on its own thread, sampler thread polls sys._current_ frames(), stack -> profile.collapsed, cProfile cross-check same workload, confirms the sample is trustworthy. Connections: target_fn() runs on its own thread to sampler thread polls sys._current_ frames(), sampler thread polls sys._current_ frames() to stack -> profile.collapsed (every interval_s), stack -> profile.collapsed to cProfile cross-check same workload, cProfile cross-check same workload to confirms the sample is trustworthy (same top function?).
     A["target_fn() runs<br/>on its own thread"]:::blue --> B["sampler thread polls<br/>sys._current_<br/>frames()"]:::orange
@@ -420,7 +420,7 @@ outside the process without stopping it, using a mechanism the process opts into
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 32: py-spy dump on a Hung Process
     accDescr: Graph with 3 nodes and 3 connections. Nodes: stuck_in_a_loop() running, never stopped, kill -USR1 <pid> signal from OUTSIDE, faulthandler dump live stack to stderr. Connections: stuck_in_a_loop() running, never stopped to kill -USR1 <pid> signal from OUTSIDE, kill -USR1 <pid> signal from OUTSIDE to faulthandler dump live stack to stderr, faulthandler dump live stack to stderr to stuck_in_a_loop() running, never stopped.
     A["stuck_in_a_loop()<br/>running, never<br/>stopped"]:::blue --> B["kill -USR1 &lt;pid&gt;<br/>signal from OUTSIDE"]:::orange
@@ -800,7 +800,7 @@ SAME line's growth roughly doubling, confirming it is a real, ongoing leak rathe
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 36: A tracemalloc Snapshot Diff for a Leak
     accDescr: Graph with 5 nodes and 4 connections. Nodes: snap_a after 2000 requests, snap_b after 4000 requests, diff: line 16 +104 KiB, snap_c after 6000 requests, diff: line 16 +104 KiB AGAIN. Connections: snap_a after 2000 requests to snap_b after 4000 requests, snap_b after 4000 requests to diff: line 16 +104 KiB (compare_to(snap_a)), snap_b after 4000 requests to snap_c after 6000 requests, snap_c after 6000 requests to diff: line 16 +104 KiB AGAIN (compare_to(snap_b)).
     A["snap_a<br/>after 2000 requests"]:::blue --> B["snap_b<br/>after 4000 requests"]:::orange
@@ -1170,7 +1170,7 @@ debugpy-bundled client library is needed.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 40: debugpy Attach to a Running Server
     accDescr: Graph with 6 nodes and 5 connections. Nodes: server_target.py debugpy.listen(), attach_client.py initialize + attach, setBreakpoints on handle_request, stopped event reason: breakpoint, scopes + variables read request_id, continue server keeps running. Connections: server_target.py debugpy.listen() to attach_client.py initialize + attach, attach_client.py initialize + attach to setBreakpoints on handle_request, setBreakpoints on handle_request to stopped event reason: breakpoint, stopped event reason: breakpoint to scopes + variables read request_id, scopes + variables read request_id to continue server keeps running.
     A["server_target.py<br/>debugpy.listen()"]:::blue --> B["attach_client.py<br/>initialize + attach"]:::orange
@@ -1526,7 +1526,7 @@ permission wall -- the same class of limitation `py-spy` hit in ex-29.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 42: pdb Remote Attach by PID
     accDescr: Graph with 3 nodes and 2 connections. Nodes: long_running_server. py PID known, python -m pdb -p <pid> remote attach attempt, permission wall same class as py-spy, ex-29. Connections: long_running_server. py PID known to python -m pdb -p <pid> remote attach attempt, python -m pdb -p <pid> remote attach attempt to permission wall same class as py-spy, ex-29.
     A["long_running_server.<br/>py<br/>PID known"]:::blue --> B["python -m pdb -p<br/>&lt;pid&gt;<br/>remote attach<br/>attempt"]:::orange
@@ -1723,7 +1723,7 @@ bisect run` to SKIP it automatically instead of stalling.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 44: git bisect run with a Skip
     accDescr: Graph with 5 nodes and 4 connections. Nodes: commits 1-4 good, commit 5 UNBUILDABLE, exit 125, commit 6 good, commit 7 BAD (regression), commit 8 bad (HEAD). Connections: commits 1-4 good to commit 5 UNBUILDABLE, exit 125, commit 5 UNBUILDABLE, exit 125 to commit 6 good (SKIP, not stall), commit 6 good to commit 7 BAD (regression), commit 7 BAD (regression) to commit 8 bad (HEAD).
     A["commits 1-4<br/>good"]:::teal --> B["commit 5<br/>UNBUILDABLE, exit<br/>125"]:::orange

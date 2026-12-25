@@ -497,7 +497,7 @@ further).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 39: State Machine Union
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: status: loading no data field, status: success data: string, status: error msg: string. Connections: status: loading no data field to status: success data: string, status: loading no data field to status: error msg: string.
     A["status: loading<br/>no data field"]:::blue

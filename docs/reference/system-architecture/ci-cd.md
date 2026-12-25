@@ -24,7 +24,7 @@ local development commands use the root HIPPO consumer.
 **Local development hooks:**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: CI/CD Pipeline Overview
     accDescr: Git Commit leads to Pre-commit + Commit-msg Hooks; Pre-commit + Commit-msg Hooks leads to Validated Commit; Validated Commit leads to Git Push.
     COMMIT[Git Commit]
@@ -46,7 +46,7 @@ graph LR
 **Pre-commit registry gates (the staged-path guard, then the staged formatter):**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: CI/CD Pipeline Overview 2
     accDescr: Pre-commit Hook leads to Tracked Paths; Tracked Paths leads to Format Staged; Format Staged leads to Restaged Index.
     PRE_COMMIT[Pre-commit Hook]
@@ -68,7 +68,7 @@ graph LR
 **Pre-push and remote CI flow:**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: CI/CD Pipeline Overview 3
     accDescr: Git Push leads to Pre-push Hook; Git Push leads to Pull Request; Pull Request leads to Env Branch + Vercel.
     PUSH[Git Push]
@@ -96,7 +96,7 @@ graph LR
 Each Husky hook is a thin shim that runs one surface of the `repo-config.yml` gate registry through
 `./rhino gate run --surface <surface>` inside a `./hippo run` boundary. The registry, not this page,
 owns every gate's command and order; list them with `./rhino gate list`. See
-[Git Hook Lifecycle](../../../repo-governance/development/workflow/git-hook-lifecycle.md).
+[Git Hook Lifecycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-hook-lifecycle.md).
 
 ### Pre-commit Hook
 
@@ -122,7 +122,7 @@ the public-safety tree screen, runs on the pull-request surface, so the commit s
 **Validation**: the declared `commit-msg` gate, `commit-message`, which runs Commitlint on the message
 
 **Format**: `<type>(<scope>): <description>` per the
-[Commit Message Convention](../../../repo-governance/development/workflow/commit-messages.md)
+[Commit Message Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md)
 
 **Impact**: Blocks a commit message that fails a declared gate
 
@@ -195,7 +195,7 @@ when no product deployment workflow owns them.
 
 **Files**: `.github/workflows/ayokoding-web-test-deploy-prod.yml` and `.github/workflows/ose-web-test-deploy-prod.yml`
 
-**Trigger**: Scheduled twice daily, the two sites one hour apart (times in the [CRON Schedule](../../../repo-governance/development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#cron-schedule)) or manual `workflow_dispatch`
+**Trigger**: Scheduled twice daily, the two sites one hour apart (times in the [CRON Schedule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#cron-schedule)) or manual `workflow_dispatch`
 
 **Steps:**
 
@@ -208,7 +208,7 @@ the request.
 **Trust boundary**: no deploy credential lives in this repository and no job has a `write` permission. Only
 `deploy-request` reads the dispatch token, and it ends successfully and sends nothing while the token is absent. A consumer
 in another repository decides whether to deploy; this repository does not read or depend on that decision. The shape
-rules are in [Scheduled Test-and-Request Workflows](../../../repo-governance/development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
+rules are in [Scheduled Test-and-Request Workflows](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/ci-conventions/github-actions-reusable-workflows-and-cron-scheduling.md#scheduled-test-and-request-workflows).
 
 **Purpose**: Deploy a VM-served site only from a tested `main` commit, without holding the deploy credential here
 

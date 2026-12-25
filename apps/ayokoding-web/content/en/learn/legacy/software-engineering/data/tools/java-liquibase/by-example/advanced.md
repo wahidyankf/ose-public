@@ -282,7 +282,7 @@ Removing a column safely requires the application to stop reading and writing it
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 64: Zero-Downtime Column Removal
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Phase 1 Ignore column in app, Phase 2 Deploy phase 1 app, Phase 3 Drop column in DB, Phase 4 Remove ignore code. Connections: Phase 1 Ignore column in app to Phase 2 Deploy phase 1 app, Phase 2 Deploy phase 1 app to Phase 3 Drop column in DB, Phase 3 Drop column in DB to Phase 4 Remove ignore code.
     A[Phase 1<br/>Ignore column in app] --> B[Phase 2<br/>Deploy phase 1 app]

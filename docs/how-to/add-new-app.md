@@ -348,7 +348,7 @@ specs/apps/[product]/
         └── [domain]/
 ```
 
-See [Specs Directory Structure Convention](../../repo-governance/conventions/structure/specs-directory-structure.md) for per-surface variants and full rules.
+See [Specs Directory Structure Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/specs-directory-structure.md) for per-surface variants and full rules.
 
 **Codegen dependency chain**: Both `typecheck` and `build` must declare `dependsOn: ["codegen"]`. This ensures contract violations surface during `nx affected -t typecheck` and the PR quality gate's `test:quick`.
 
@@ -370,9 +370,9 @@ array — do not inline the raw glob directly into a target's `inputs`:
 ```
 
 - `namedInputs.specs` — the `{workspaceRoot}/specs/apps/[domain]/be/behaviours/**/*.feature` glob for backends
-- `test:unit`/`test:quick` `inputs` — `"specs"` (the named-input reference) plus `{projectRoot}/generated-contracts/**/*` and language-specific source file globs (see `repo-governance/development/infra/nx-targets.md` for per-language patterns)
+- `test:unit`/`test:quick` `inputs` — `"specs"` (the named-input reference) plus `{projectRoot}/generated-contracts/**/*` and language-specific source file globs (see [`repo-governance/development/infra/nx-targets.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for per-language patterns)
 
-**See**: [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) for canonical target names, caching rules, and per-language input patterns.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for canonical target names, caching rules, and per-language input patterns.
 
 ## Common Issues
 
@@ -401,6 +401,6 @@ array — do not inline the raw glob directly into a target's `inputs`:
 - [Add New Library](./add-new-lib.md)
 - [Run Nx Commands](./run-nx-commands.md)
 - [Monorepo Structure Reference](../reference/monorepo-structure.md)
-- [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md)
-- [Behaviour-Driven Development](../../repo-governance/development/behaviour-driven-development.md)
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
+- [Behaviour-Driven Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md)
 - [Specs README](../../specs/README.md) - Standard folder layout for Gherkin specs and contracts

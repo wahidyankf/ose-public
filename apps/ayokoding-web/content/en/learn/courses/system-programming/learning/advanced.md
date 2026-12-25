@@ -18,7 +18,7 @@ Examples 53–78 bring the basic discipline to binary boundaries, allocators, si
 | 76 full-systems-slice; 77 integration-memclean; 78 capstone-systems-component                       | pool, serialization, and socket ownership together |
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: header declaration, object file, linker, executable. Connections: header declaration to object file, object file to linker, linker to executable.
   H[header declaration] --> O[object file] --> L[linker] --> X[executable]
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: free pool slot, allocate, use, return slot. Connections: free pool slot to allocate, allocate to use, use to return slot.
   P[free pool slot] --> A[allocate] --> U[use] --> R[return slot]
@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: signal, handler sets sig_atomic_t flag, normal flow acts. Connections: signal to handler sets sig_atomic_t flag, handler sets sig_atomic_t flag to normal flow acts.
   S[signal] --> H[handler sets<br/>sig_atomic_t flag] --> M[normal flow acts]

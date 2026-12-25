@@ -665,7 +665,7 @@ spring:
 ## Authentication Evolution Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Authentication Evolution Diagram
     accDescr: Graph with 16 nodes and 15 connections. Nodes: Basic Auth Credentials Every Request, Form Login Session Cookies, JWT Tokens No Server State, OAuth2/OIDC External Providers, ❌ Credentials Per Request, ❌ Browser Dialog, ❌ No Logout, ✅ Custom Login Page, ✅ Session Management, ✅ Remember-Me, ✅ Stateless, ✅ Mobile-Friendly, and 4 more. Connections: Basic Auth Credentials Every Request to Form Login Session Cookies (Add Sessions), Form Login Session Cookies to JWT Tokens No Server State (Add Stateless), JWT Tokens No Server State to OAuth2/OIDC External Providers (Add Federation), Basic Auth Credentials Every Request to ❌ Credentials Per Request, Basic Auth Credentials Every Request to ❌ Browser Dialog, Basic Auth Credentials Every Request to ❌ No Logout, ✅ Custom Login Page to Form Login Session Cookies, ✅ Session Management to Form Login Session Cookies, ✅ Remember-Me to Form Login Session Cookies, ✅ Stateless to JWT Tokens No Server State, ✅ Mobile-Friendly to JWT Tokens No Server State, ✅ Microservices to JWT Tokens No Server State, and 3 more.
     A[Basic Auth<br/>Credentials Every<br/>Request] -->|Add Sessions| B[Form Login<br/>Session Cookies]

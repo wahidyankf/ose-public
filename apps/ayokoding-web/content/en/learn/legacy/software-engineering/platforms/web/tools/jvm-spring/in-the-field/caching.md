@@ -429,7 +429,7 @@ public class ZakatAccountRepository {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 13 nodes and 10 connections. Nodes: Manual Map Cache ConcurrentHashMap, OutOfMemoryError, Stale Data, Inconsistency Risk, Spring Cache + Caffeine In-Memory, Bounded Memory, Automatic Freshness, Consistent Invalidation, Observability, Spring Cache + Redis Distributed, Multi-Instance, Survives Restarts, and 1 more. Connections: Manual Map Cache ConcurrentHashMap to OutOfMemoryError (No Eviction), Manual Map Cache ConcurrentHashMap to Stale Data (No TTL), Manual Map Cache ConcurrentHashMap to Inconsistency Risk (Manual Invalidation), Spring Cache + Caffeine In-Memory to Bounded Memory (LRU Eviction), Spring Cache + Caffeine In-Memory to Automatic Freshness (TTL), Spring Cache + Caffeine In-Memory to Consistent Invalidation (Declarative), Spring Cache + Caffeine In-Memory to Observability (Metrics), Spring Cache + Redis Distributed to Multi-Instance (Shared Cache), Spring Cache + Redis Distributed to Survives Restarts (Persistence), Spring Cache + Redis Distributed to Terabyte Cache (Scalable).
     A[Manual Map Cache<br/>ConcurrentHashMap] -->|No Eviction| B[OutOfMemoryError]

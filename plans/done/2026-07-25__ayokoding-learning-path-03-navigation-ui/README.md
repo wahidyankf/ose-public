@@ -127,7 +127,7 @@ carried by line style (solid = hard blocking edge; dotted = transitive artefact 
 by a solid path) **and** by every edge's own label. Fills use the verified accessible palette
 (`#0173B2` blue, `#DE8F05` orange, `#029E73` teal) with black borders and WCAG-AA-contrasting text per
 the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Depends-on
 

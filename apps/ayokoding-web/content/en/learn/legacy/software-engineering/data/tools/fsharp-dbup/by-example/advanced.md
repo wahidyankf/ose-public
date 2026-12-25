@@ -427,7 +427,7 @@ Running DbUp as part of a CI/CD pipeline requires dry-run detection, error handl
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% CI/CD migration pipeline
-graph LR
+graph TD
     accTitle: Example 69: DbUp in CI/CD Pipeline
     accDescr: Graph with 6 nodes and 6 connections. Nodes: CI/CD Pipeline, DbUp Console App, LogScriptOutput, PerformUpgrade, Pipeline Continues, exit 1 — Pipeline Fails. Connections: CI/CD Pipeline to DbUp Console App (migrate job), DbUp Console App to LogScriptOutput (dry-run flag), DbUp Console App to PerformUpgrade (execute flag), LogScriptOutput to Pipeline Continues (exit 0), PerformUpgrade to Pipeline Continues (Successful), PerformUpgrade to exit 1 — Pipeline Fails (Error).
     A[CI/CD Pipeline] -->|migrate job| B[DbUp Console App]

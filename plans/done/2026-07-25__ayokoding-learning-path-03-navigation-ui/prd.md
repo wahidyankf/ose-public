@@ -1590,7 +1590,7 @@ arc, sitting above a second section) that can collapse badly on a narrow viewpor
 designed and rendered, not assumed.
 
 **Format** — `.png` only, per the
-[UI Mockups convention](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope):
+[UI Mockups convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope):
 `.excalidraw.svg` is ruled out (GitHub blocks the Excalidraw font) and inline HTML+CSS is ruled out
 (GitHub strips styles). The `.html` sources are build inputs, never the embedded artefact.
 

@@ -17,7 +17,7 @@ Near-real-time (NRT) search means a newly added document is buffered but NOT yet
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 57: NRT Refresh Model
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: add(doc), pending buffer NOT searchable, committed index searchable. Connections: add(doc) to pending buffer NOT searchable, pending buffer NOT searchable to committed index searchable (refresh()).
     A["add(doc)"]:::blue --> B["pending buffer<br/>NOT searchable"]:::orange
@@ -180,7 +180,7 @@ Adding a document to an already-built `InvertedIndex` (Example 58) requires no r
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 59: Incremental Add
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: existing InvertedIndex N documents, add(new_doc), new docs terms merged into existing postings only, N+1 documents no rebuild of the other N. Connections: existing InvertedIndex N documents to add(new_doc), add(new_doc) to new docs terms merged into existing postings only, new docs terms merged into existing postings only to N+1 documents no rebuild of the other N.
     A["existing<br/>InvertedIndex<br/>N documents"]:::blue --> B["add(new_doc)"]:::orange
@@ -534,7 +534,7 @@ Delta-encoding stores each sorted doc-id as the DIFFERENCE from the previous one
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 63: Delta-Encode Postings
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: sorted doc-ids e.g. 5, 8, 9, 20, store gap from previous id 5, 3, 1, 11, small gaps -> fewer bytes. Connections: sorted doc-ids e.g. 5, 8, 9, 20 to store gap from previous id 5, 3, 1, 11, store gap from previous id 5, 3, 1, 11 to small gaps -> fewer bytes.
     A["sorted doc-ids<br/>e.g. 5, 8, 9, 20"]:::blue --> B["store gap from<br/>previous id<br/>5, 3, 1, 11"]:::orange
@@ -709,7 +709,7 @@ BM25F scores multiple fields (`title`, `body`) as WEIGHTED streams: each field's
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 65: BM25F: Fields
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: title field tf, weighted sum title_w*tf + body_w*tf, body field tf, ONE saturation + idf step on the combined weighted tf. Connections: title field tf to weighted sum title_w*tf + body_w*tf, body field tf to weighted sum title_w*tf + body_w*tf, weighted sum title_w*tf + body_w*tf to ONE saturation + idf step on the combined weighted tf.
     A["title field tf"]:::blue --> C["weighted sum<br/>title_w*tf +<br/>body_w*tf"]:::orange
@@ -878,7 +878,7 @@ Levenshtein edit distance -- the minimum number of single-character insertions, 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 67: Fuzzy: Levenshtein
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: source string, dynamic-programming edit table, target string, min insert/delete/sub count. Connections: source string to dynamic-programming edit table, target string to dynamic-programming edit table, dynamic-programming edit table to min insert/delete/sub count.
     A["source string"]:::blue --> C["dynamic-programming<br/>edit table"]:::orange
@@ -1138,7 +1138,7 @@ Edge n-grams index every PREFIX of a term (`s`, `se`, `sea`, `sear`, ...), so a 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 70: Edge N-Gram Autocomplete
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: term: search, every prefix s, se, sea, sear, ..., each prefix indexed at build time, partial query sea = single O(1) lookup. Connections: term: search to every prefix s, se, sea, sear, ..., every prefix s, se, sea, sear, ... to each prefix indexed at build time, each prefix indexed at build time to partial query sea = single O(1) lookup.
     A["term: search"]:::blue --> B["every prefix<br/>s, se, sea, sear,<br/>..."]:::orange
@@ -1216,7 +1216,7 @@ Character n-grams covering the WHOLE word (not just its prefix) enable substring
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 71: Char N-Gram Substring
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: term: engine, edge n-grams e, en, eng, ..., whole-word n-grams e, en, eng, ngi, gin, ine, ..., prefix match only, match anywhere inside the term. Connections: term: engine to edge n-grams e, en, eng, ..., term: engine to whole-word n-grams e, en, eng, ngi, gin, ine, ..., edge n-grams e, en, eng, ... to prefix match only, whole-word n-grams e, en, eng, ngi, gin, ine, ... to match anywhere inside the term.
     A["term: engine"]:::blue --> B["edge n-grams<br/>e, en, eng, ..."]:::orange
@@ -1556,7 +1556,7 @@ Blending a normalized BM25 score with a vector cosine score into one hybrid rank
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 75: Hybrid Lexical + Vector
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: BM25 score normalized, hybrid = alpha*BM25 + (1-alpha)*cosine, vector cosine score normalized, final hybrid rank. Connections: BM25 score normalized to hybrid = alpha*BM25 + (1-alpha)*cosine, vector cosine score normalized to hybrid = alpha*BM25 + (1-alpha)*cosine, hybrid = alpha*BM25 + (1-alpha)*cosine to final hybrid rank.
     A["BM25 score<br/>normalized"]:::blue --> C["hybrid = alpha*BM25<br/>+<br/>(1-alpha)*cosine"]:::orange
@@ -1712,7 +1712,7 @@ Power-iterating PageRank on a tiny 4-node link graph until convergence verifies 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 77: PageRank Toy
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: A, B, C, D. Connections: A to B, A to C, B to C, D to C.
     A((A)):::blue --> B((B)):::orange
@@ -1807,7 +1807,7 @@ Combining a PageRank link-authority score with a BM25 term-relevance score into 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 78: PageRank + BM25
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: PageRank score link authority, final = pr_w*PR + text_w*BM25, BM25 score term relevance, final web-style rank. Connections: PageRank score link authority to final = pr_w*PR + text_w*BM25, BM25 score term relevance to final = pr_w*PR + text_w*BM25, final = pr_w*PR + text_w*BM25 to final web-style rank.
     A["PageRank score<br/>link authority"]:::blue --> C["final = pr_w*PR +<br/>text_w*BM25"]:::orange

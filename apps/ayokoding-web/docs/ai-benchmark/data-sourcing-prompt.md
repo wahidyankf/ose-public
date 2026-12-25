@@ -183,4 +183,4 @@ own "last updated" date, and the benchmark version each score belongs to.
   [`ai-benchmark.json`](../../../../libs/ayokoding-data/data/ai-benchmark.json).
 - Sources and checked dates: `operators` and `priceSources` in the same file.
 
-[verify]: ../../../../repo-governance/workflows/maintenance/ayokoding-web-ai-benchmark-refresh/003-verification.md
+[verify]: https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/ayokoding-web-ai-benchmark-refresh/003-verification.md

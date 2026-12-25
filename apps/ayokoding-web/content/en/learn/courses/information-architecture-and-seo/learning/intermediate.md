@@ -13,7 +13,7 @@ These examples expose the technical signals around a well-organized page. A craw
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Discovery Signal Flow
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Sitemap, Crawl policy, Canonical and metadata, Search candidate. Connections: Sitemap to Crawl policy, Crawl policy to Canonical and metadata, Canonical and metadata to Search candidate.
   A["Sitemap"]:::blue --> B["Crawl policy"]:::orange --> C["Canonical and<br/>metadata"]:::teal --> D["Search candidate"]:::purple

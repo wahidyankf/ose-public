@@ -1928,7 +1928,7 @@ The same PO machine in Python illustrates how the "cancel from any pre-paid stat
 stateDiagram-v2
     accTitle: Example 10: Cancel From Any Pre-Paid State
     accDescr: State diagram with 7 items: Draft, Cancelled, AwaitingApproval, Approved, Issued, Acknowledged, Closed. Relationships: Draft to Cancelled: cancel ✓; AwaitingApproval to Cancelled: cancel ✓; Approved to Cancelled: cancel ✓; Issued to Cancelled: cancel ✓; Acknowledged to Cancelled: cancel ✓; Closed to Cancelled: cancel ✗ (terminal).
-    direction LR
+    direction TB
     Draft --> Cancelled: cancel ✓
     AwaitingApproval --> Cancelled: cancel ✓
     Approved --> Cancelled: cancel ✓

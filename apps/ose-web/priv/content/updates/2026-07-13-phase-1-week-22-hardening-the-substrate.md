@@ -101,7 +101,7 @@ resolves to a real step implementation on a real runner.
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (spec), Orange #DE8F05 (link), Teal #029E73 (impl), Purple #CC78BC (gate)
-graph LR
+graph TD
     accTitle: De-Hollowing the Specs: Gherkin That Actually Runs
     accDescr: .feature Gherkin scenario leads to @covers marker → code symbol; @covers marker → code symbol leads to real step impl cucumber-rs, vitest-cucumber, TickSpec, Kaocha, cabbage.
     G[".feature<br/>Gherkin scenario"]:::spec --> C["@covers marker<br/>→ code symbol"]:::link
@@ -118,7 +118,7 @@ guard turns any silent skip into a hard failure.
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (spec), Orange #DE8F05 (link), Teal #029E73 (impl), Purple #CC78BC (gate)
-graph LR
+graph TD
     accTitle: De-Hollowing the Specs: Gherkin That Actually Runs 2
     accDescr: real step impl cucumber-rs, vitest-cucumber, TickSpec, Kaocha, cabbage leads to rhino-cli runtime cross-check; rhino-cli runtime cross-check leads to fail-on-skip guard per test tier.
     S["real step impl<br/>(cucumber-rs,<br/>vitest-cucumber,<br/>TickSpec, Kaocha,<br/>cabbage)"]:::impl --> X["rhino-cli runtime<br/>cross-check"]:::gate

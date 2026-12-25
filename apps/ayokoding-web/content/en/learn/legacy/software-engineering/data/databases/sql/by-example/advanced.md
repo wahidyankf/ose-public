@@ -162,7 +162,7 @@ Cohort analysis groups users by shared characteristics (signup date) and tracks 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 62: Cohort Analysis
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Users Table signup_date, Cohort Assignment Group by week, Purchases Table purchase_date, Weeks Since Signup JULIANDAY diff, Retention Table Week 0, 1, 2, 3. Connections: Users Table signup_date to Cohort Assignment Group by week, Users Table signup_date to Weeks Since Signup JULIANDAY diff, Purchases Table purchase_date to Weeks Since Signup JULIANDAY diff, Cohort Assignment Group by week to Retention Table Week 0, 1, 2, 3, Weeks Since Signup JULIANDAY diff to Retention Table Week 0, 1, 2, 3.
     A["Users Table<br/>signup_date"]
@@ -508,7 +508,7 @@ Sessionization groups events into sessions using time-based windows. Essential f
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 64: Sessionization
     accDescr: Graph with 7 nodes and 7 connections. Nodes: Event Stream timestamps, LAG Window Previous event time, Gap Calculation minutes between events, Gap > 30 min?, New Session session_id + 1, Same Session session_id continues, Session Metrics duration, page count. Connections: Event Stream timestamps to LAG Window Previous event time, LAG Window Previous event time to Gap Calculation minutes between events, Gap Calculation minutes between events to Gap > 30 min?, Gap > 30 min? to New Session session_id + 1 (Yes), Gap > 30 min? to Same Session session_id continues (No), New Session session_id + 1 to Session Metrics duration, page count, Same Session session_id continues to Session Metrics duration, page count.
     A["Event Stream<br/>timestamps"]
@@ -672,7 +672,7 @@ Survival analysis tracks how long entities (customers, products) remain active. 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 65: Survival Analysis
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Customer signup_date, COALESCE churn_date or now(), lifetime_days end - start, 30-day Buckets NTILE grouping, Survival Curve surviving at each point. Connections: Customer signup_date to lifetime_days end - start, COALESCE churn_date or now() to lifetime_days end - start, lifetime_days end - start to 30-day Buckets NTILE grouping, 30-day Buckets NTILE grouping to Survival Curve surviving at each point.
     A["Customer signup_date"]
@@ -2556,7 +2556,7 @@ Audit logs track who changed what and when. Essential for compliance, debugging,
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 77: Audit Logging
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Application INSERT/UPDATE/DELETE, products table Current state only, Trigger or App Code Capture change, products_audit action, old_values, new_values, changed_by. Connections: Application INSERT/UPDATE/DELETE to products table Current state only, products table Current state only to Trigger or App Code Capture change, Application INSERT/UPDATE/DELETE to Trigger or App Code Capture change, Trigger or App Code Capture change to products_audit action, old_values, new_values, changed_by.
     A["Application<br/>INSERT/UPDATE/DELETE"]

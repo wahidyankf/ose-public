@@ -35,7 +35,7 @@ The `>>` operator composes two functions into one. It is the mathematical compos
 **Pipeline stages**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 26: Function Composition with >>
     accDescr: Graph with 3 nodes and 2 connections. Nodes: req-f4c2 (raw input), trimInput string→string, toUpperCase string→string. Connections: req-f4c2 (raw input) to trimInput string→string, trimInput string→string to toUpperCase string→string.
     In["'  req-f4c2  '<br/>(raw input)"]
@@ -53,7 +53,7 @@ graph LR
 ```
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 26: Function Composition with >>
     accDescr: Graph with 3 nodes and 2 connections. Nodes: toUpperCase string→string, addPrefix string→string, REQ_F4C2 (normalised). Connections: toUpperCase string→string to addPrefix string→string, addPrefix string→string to REQ_F4C2 (normalised).
     U["toUpperCase<br/>string→string"]
@@ -741,7 +741,7 @@ main = do
 A complete procurement workflow is a composition of pure steps. The `submitAndRoute` workflow composes validation, total computation, approval level derivation, and event production into a single pipeline using `>>` and `|>`.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 29: Workflow Expressed as Function Composition
     accDescr: Graph with 4 nodes and 3 connections. Nodes: validateLines Result, computeTotal decimal, deriveLevel ApprovalLevel, buildEvent RequisitionSubmitted Payload. Connections: validateLines Result to computeTotal decimal (Result.map), computeTotal decimal to deriveLevel ApprovalLevel (Result.map), deriveLevel ApprovalLevel to buildEvent RequisitionSubmitted Payload (Result.map).
     A["validateLines\nResult<RawLine list, string>"] -->|"Result.map"| B["computeTotal<br/>decimal"]
@@ -1383,7 +1383,7 @@ main = do
 **Happy track** (Input flows through three Result-returning steps to `Ok ApprovalLevel`):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 31: Result.bind — Chaining Fallible Steps
     accDescr: Graph with 4 nodes and 3 connections. Nodes: findRequisition Result, checkBudget Result, deriveLevel Result, Ok ApprovalLevel. Connections: findRequisition Result to checkBudget Result (Ok), checkBudget Result to deriveLevel Result (Ok), deriveLevel Result to Ok ApprovalLevel (Ok).
     S1["findRequisition\nResult<Req, Err>"]
@@ -1407,7 +1407,7 @@ graph LR
 **Error track** (first failure short-circuits):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 31: Result.bind — Chaining Fallible Steps
     accDescr: Graph with 4 nodes and 3 connections. Nodes: findRequisition, checkBudget, deriveLevel, Error ProcurementError. Connections: findRequisition to Error ProcurementError (Error), checkBudget to Error ProcurementError (Error), deriveLevel to Error ProcurementError (Error).
     S1["findRequisition"]
@@ -3178,7 +3178,7 @@ The `PurchaseOrder` is the workhorse aggregate of the purchasing context. Its st
 **Approval flow** (forward path from Draft to Issued):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 37: PurchaseOrder Aggregate — Full State Machine
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Draft, AwaitingApproval, Approved, Issued. Connections: Draft to AwaitingApproval (submit), AwaitingApproval to Approved (approve), Approved to Issued (issue).
     D["Draft"]
@@ -3203,7 +3203,7 @@ graph LR
 **Off-ramps and disputes** (Cancelled / Disputed states from various points):
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 37: PurchaseOrder Aggregate — Full State Machine
     accDescr: Graph with 5 nodes and 5 connections. Nodes: AwaitingApproval, Approved, Issued, Cancelled, Disputed. Connections: AwaitingApproval to Cancelled (reject), Issued to Cancelled (cancel), Issued to Disputed (dispute), Disputed to Approved (resolve-approve), Disputed to Cancelled (resolve-cancel).
     AA["AwaitingApproval"]
@@ -6468,7 +6468,7 @@ main = do
 The complete PO lifecycle from Draft to Issued involves three workflow steps: `CreateDraftPO → ApprovePO → IssuePO`. Composing them in a pipeline demonstrates how functional workflow orchestration works without a workflow engine.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 47: Pipeline Composition — Wiring Three Workflow Steps
     accDescr: Graph with 3 nodes and 2 connections. Nodes: createDraft DraftPO, Result, Result. Connections: createDraft DraftPO to Result, Result to Result (Result.map issueApproved).
     A["createDraft<br/>DraftPO"] -->|"|> approveDraft"| B["Result<ApprovedPO, string>"]
@@ -7915,7 +7915,7 @@ main = do
 The edge of the system is where pure domain functions meet impure I/O. This example shows the precise composition point: the shell reads from I/O, passes the data to the pure core, collects the output, and writes the output back to I/O.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 51: Pure Core Wrapping at the Edge
     accDescr: Graph with 4 nodes and 3 connections. Nodes: load poId (I/O read), transition data (pure core), save issued (I/O write), pub event (I/O write). Connections: load poId (I/O read) to transition data (pure core) (PoData), transition data (pure core) to save issued (I/O write) (Ok (PoIssued, PoEvent)), save issued (I/O write) to pub event (I/O write).
     Load["load poId<br/>(I/O read)"] -->|"PoData"| Core["transition data<br/>(pure core)"]

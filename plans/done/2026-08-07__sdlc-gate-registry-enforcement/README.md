@@ -189,8 +189,8 @@ copies rather than reconstructs:
 ## Related
 
 - [SDLC Gate Standard](../../../docs/reference/sdlc-gate-standard.md) — the normative rule this plan enforces
-- [Git Hook Lifecycle](../../../repo-governance/development/workflow/git-hook-lifecycle.md) — stale; rewritten by this plan
-- [Nx Targets](../../../repo-governance/development/infra/nx-targets.md) — references `main-ci.yml`
+- [Git Hook Lifecycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-hook-lifecycle.md) — stale; rewritten by this plan
+- [Nx Targets](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) — references `main-ci.yml`
 - [CI/CD System Architecture](../../../docs/reference/system-architecture/ci-cd.md) — references `main-ci.yml`
 - [`2026-07-01__standardize-rhino-cli-sdlc-parity`](../../done/2026-07-01__standardize-rhino-cli-sdlc-parity/README.md) — the predecessor that ratified the rule
 - `tri-repo-rhino-cli-byte-identity-gate` — the idea brief this plan fulfills (since deleted; see git history): R-11/R-12's hermetic parity gate plus the scheduled unauthenticated-fetch audit ([tech-docs §2.8.4](./tech-docs.md#284-enforcement--a-hermetic-gate-plus-a-non-hermetic-audit)) answer its open questions on run location, cadence, and the private-sibling auth model. Retired in Phase 6.

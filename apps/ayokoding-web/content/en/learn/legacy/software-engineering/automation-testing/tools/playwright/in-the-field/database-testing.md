@@ -420,7 +420,7 @@ test.describe("User Registration", () => {
 ## Database State Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Database State Progression Diagram
     accDescr: Graph with 10 nodes and 7 connections. Nodes: Standard Library: Manual SQL Cleanup, Failed Tests Data Corruption, Missed Cleanup Orphaned Data, Production Framework: Prisma Transactions, Clean State Every Test, Isolated Transactions No Conflicts, Test 1 Transaction, Database State, Test 2 Transaction, Test 3 Transaction. Connections: Standard Library: Manual SQL Cleanup to Failed Tests Data Corruption (Race Conditions), Standard Library: Manual SQL Cleanup to Missed Cleanup Orphaned Data (Manual DELETE), Production Framework: Prisma Transactions to Clean State Every Test (Automatic Rollback), Production Framework: Prisma Transactions to Isolated Transactions No Conflicts (Parallel Execution), Test 1 Transaction to Database State (Rollback), Test 2 Transaction to Database State (Rollback), Test 3 Transaction to Database State (Rollback).
     A["Standard Library:<br/>Manual SQL Cleanup"] -->|"Race Conditions"| B["Failed Tests<br/>Data Corruption"]

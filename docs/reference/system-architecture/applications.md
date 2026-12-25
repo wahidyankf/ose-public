@@ -108,7 +108,7 @@ repository tooling, not a container of the system or an Nx project: `rhino.lock`
 and per-platform digests.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: C4 Level 2: Container Diagram
     accDescr: The Nx Workspace build orchestration manages the ose-web Phoenix app and the ayokoding-web Go app.
     subgraph "Marketing & Education"
@@ -133,7 +133,7 @@ graph LR
 **OrganicLever platform applications:**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: C4 Level 2: Container Diagram 2
     accDescr: organiclever-www-fe-e2e Playwright FE E2E leads to organiclever-www Next.js App via Tests; Nx Workspace Build Orchestration leads to organiclever-www Next.js App via Manages.
     subgraph "OrganicLever Platform"

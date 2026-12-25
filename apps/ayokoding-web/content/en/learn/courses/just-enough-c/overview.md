@@ -37,7 +37,7 @@ bounds the programmer’s responsibility. Compile every example with
 `-Wall -Wextra -pedantic`; a warning is evidence to investigate, not output to ignore.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: The big idea
   accDescr: Flowchart with 5 nodes and 4 connections. Nodes: C source, compiler, object code, linker, executable. Connections: C source to compiler, compiler to object code, object code to linker, linker to executable.
   S["C source"] --> C["compiler"] --> O["object code"] --> L["linker"] --> B["executable"]
@@ -54,7 +54,7 @@ The build loop keeps separate responsibilities visible: the compiler checks each
 while the linker joins their declared interfaces into one executable.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: The big idea
   accDescr: Flowchart with 3 nodes and 3 connections. Nodes: value, pointer, never dereference. Connections: value to pointer (& takes address), pointer to value (* reads or writes valid object), pointer to never dereference (NULL /expired address).
   V["value"] -->|"& takes address"| P["pointer"]
@@ -73,7 +73,7 @@ This relationship is the prerequisite for reading buffers, records, file handles
 in the systems courses without confusing an object with the address used to reach it.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: The big idea
   accDescr: Flowchart with 4 nodes and 4 connections. Nodes: header: declarations, source A: definitions, source B: uses declarations, linker. Connections: header: declarations to source A: definitions, header: declarations to source B: uses declarations, source A: definitions to linker, source B: uses declarations to linker.
   H["header: declarations"] --> A["source A:<br/>definitions"]

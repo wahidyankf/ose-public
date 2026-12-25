@@ -409,7 +409,7 @@ A hand-built `ReaderWriterLock`, using a `threading.Condition` directly, allows 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 61: A Hand-Built Reader-Writer Lock -- Many Readers, OR One Writer
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: ReaderWriterLock, Reader 1, Reader 2, Writer (blocks ALL readers). Connections: ReaderWriterLock to Reader 1 (many readers OK together), ReaderWriterLock to Reader 2 (many readers OK together), ReaderWriterLock to Writer (blocks ALL readers) (writer needs EXCLUSIVE access).
     RW["ReaderWriterLock"]:::blue
@@ -571,7 +571,7 @@ _ex-62 &middot; exercises co-16, co-18_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 62: Detecting a Deadlock -- Finding a Cycle in a Wait-For Graph
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: Thread A, Thread B, Thread C. Connections: Thread A to Thread B (waits for), Thread B to Thread C (waits for), Thread C to Thread A (waits for).
     A["Thread A"]:::blue -->|"waits for"| B["Thread B"]:::orange
@@ -1426,7 +1426,7 @@ A three-stage pipeline -- read, transform, write -- connects its stages with TWO
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 70: A Three-Stage Pipeline -- Read -> Transform -> Write, via Two Queues
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Read, Transform, Write. Connections: Read to Transform (Queue 1), Transform to Write (Queue 2).
     R["Read"]:::blue -->|"Queue 1"| T["Transform"]:::orange -->|"Queue 2"| W["Write"]:::teal
@@ -1560,11 +1560,11 @@ A deliberately single-threaded, deterministic SIMULATION (not real threads, to a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 71: Work-Stealing -- an Idle Worker Steals From an Overloaded Peers Deque
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: task, task, task, owner pops HERE, Worker B (idle). Connections: task to task, task to task, task to owner pops HERE, Worker B (idle) to task (steals from the OPPOSITE end).
     subgraph Overloaded["Worker A (overloaded<br/>deque)"]
-        direction LR
+        direction TB
         A1["task"]:::orange --- A2["task"]:::orange --- A3["task"]:::orange --- A4["owner pops HERE"]:::blue
     end
     Idle["Worker B (idle)"]:::teal -.->|"steals from the<br/>OPPOSITE end"| A1
@@ -2041,7 +2041,7 @@ A `threading.Barrier` synchronizes several workers through DISTINCT phases of a 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 75: A Barrier Synchronizes Phased Parallel Computation
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: Worker 1: Phase 1, Barrier, Worker 2: Phase 1, Worker 3: Phase 1, Worker 1: Phase 2, Worker 2: Phase 2, Worker 3: Phase 2. Connections: Worker 1: Phase 1 to Barrier, Worker 2: Phase 1 to Barrier, Worker 3: Phase 1 to Barrier, Barrier to Worker 1: Phase 2, Barrier to Worker 2: Phase 2, Barrier to Worker 3: Phase 2.
     P1A["Worker 1: Phase 1"]:::blue --> Bar["Barrier"]:::orange
@@ -2494,7 +2494,7 @@ The classic dining-philosophers deadlock (five philosophers, five forks, each ne
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 79: Dining Philosophers -- Deadlock-Free, via a Global Fork-Acquisition Order
     accDescr: Flowchart with 10 nodes and 10 connections. Nodes: Philosopher 1, Fork 1, Philosopher 2, Fork 2, Philosopher 3, Fork 3, Philosopher 4, Fork 4, Philosopher 5, Fork 5. Connections: Philosopher 1 to Fork 1, Philosopher 2 to Fork 1, Philosopher 2 to Fork 2, Philosopher 3 to Fork 2, Philosopher 3 to Fork 3, Philosopher 4 to Fork 3, Philosopher 4 to Fork 4, Philosopher 5 to Fork 4, Philosopher 5 to Fork 5, Philosopher 1 to Fork 5.
     P1["Philosopher 1"]:::blue --- F1["Fork 1"]:::orange
@@ -2903,7 +2903,7 @@ _ex-82 &middot; exercises co-30_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 82: An Observable, map, and filter -- Reactive Streams via reactivex
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Observable from_ iterable(range(10)), squared values, even squares, Observer. Connections: Observable from_ iterable(range(10)) to squared values (map: x*x), squared values to even squares (filter: even only), even squares to Observer (on_next).
     S["Observable<br/>from_<br/>iterable(range(10))"]:::blue -->|"map: x*x"| M["squared values"]:::orange
@@ -3688,7 +3688,7 @@ A `merge` + `map` + `debounce` pipeline is run over two hand-defined marble stre
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 87: An Annotated Marble Diagram for merge -> map -> debounce
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: Source A: a1@0, a2@3, a3@7, merge, Source B: b1@1, b2@2, b3@8, map: str.upper, debounce(quiet=2), A2@5, B3@10. Connections: Source A: a1@0, a2@3, a3@7 to merge, Source B: b1@1, b2@2, b3@8 to merge, merge to map: str.upper, map: str.upper to debounce(quiet=2), debounce(quiet=2) to A2@5, B3@10.
     A["Source A: a1@0,<br/>a2@3, a3@7"]:::blue --> Merge["merge"]:::orange

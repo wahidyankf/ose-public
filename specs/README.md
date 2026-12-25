@@ -61,7 +61,7 @@ When exploring or preparing a change:
    specification structure itself changes, such as adding, renaming, or removing a product or
    library tree.
 
-For the detailed rules, see the [BDD standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/README.md), [Gherkin standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/gherkin-standards.md), [scenario standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/scenario-standards.md), and [spec-to-test mapping](../repo-governance/development/infra/bdd-spec-test-mapping.md).
+For the detailed rules, see the [BDD standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/README.md), [Gherkin standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/gherkin-standards.md), [scenario standards](../docs/explanation/software-engineering/development/behaviour-driven-development-bdd/scenario-standards.md), and [spec-to-test mapping](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/bdd-spec-test-mapping.md).
 
 - [Apps](./apps/README.md) — Product-family specification indexes for AyoKoding, OrganicLever, OSE, and Rhino.
 - [Libs](./libs/README.md) — Specification indexes for the shared libraries: env loaders and web UI.

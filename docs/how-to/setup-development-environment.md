@@ -39,7 +39,7 @@ and `hippo.lock`.
   you skipped (a `.py` or `.sh` file, say) fails the pre-commit `format-staged` gate.
 - **Full** — Every toolchain declared under `toolchains` in `repo-config.yml`, so `pnpm run doctor`
   reports no findings. Required for OpenAPI code generation (which needs a Java runtime) and the other declared toolchains. The
-  [tool inventory](../../repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
+  [tool inventory](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
   lists each toolchain and where to install it.
 - **Automated** — When the read-only `pnpm run doctor` reports a missing or drifted toolchain, run
   `./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino toolchain provision --apply`
@@ -163,7 +163,7 @@ The check fails when the selected connection is rootful, even when your account 
 list the connections with `podman system connection list` and select a rootless one. Do not run
 repository workflows with `sudo` or against a rootful engine.
 
-Install jq (needed for Claude Code hooks and shell scripts):
+Install jq (needed for shell scripts):
 
 ```bash
 # macOS
@@ -187,7 +187,7 @@ mise exec -- node --version   # v24.24.0
 mise exec -- pnpm --version   # 12.29.0
 ```
 
-Follow [Phase 3](../../repo-governance/workflows/maintenance/development-environment-setup/006-phase-3-nodejs-ecosystem.md)
+Follow [Phase 3](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/development-environment-setup/006-phase-3-nodejs-ecosystem.md)
 for the pinned installation requirements.
 
 Install Rust separately for the full toolchain setup. No active app or library currently needs it.
@@ -223,32 +223,8 @@ does three things:
 OSE Web uses Erlang/OTP 29.2 and Elixir 1.20.5 with Hex 2.8.0 and Rebar 3.28.1.
 The CI action uses the checksum-verified source bootstrap for Hex and Rebar, including the patched
 `ssl_verify_fun` 1.1.8 dependency. Follow the managed runtime setup and verification in
-[Phase 8](../../repo-governance/workflows/maintenance/development-environment-setup/010-phase-8-elixir-erlang-ecosystem.md).
+[Phase 8](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/development-environment-setup/010-phase-8-elixir-erlang-ecosystem.md).
 Run the full toolchain doctor after the BEAM runtime and Mix tools are available from a fresh shell.
-
-### Coding-agent adapters and local files
-
-Agent adapters (the files each coding agent reads under its own `agents/` folder) are not committed. `pnpm install --frozen-lockfile`
-generates them, and so do a merge, a branch checkout, and a session start in a harness that supports it. To run it by
-hand:
-
-```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- ./rhino harness adapters generate --local
-```
-
-The first pull past the change that stopped tracking them deletes the old copies from your checkout, so generate once
-afterwards. A `git pull --rebase` with local commits does not run the merge hook; run the command if a replayed commit
-changed an agent.
-
-Two optional files stay on your machine and out of Git:
-
-- `repo-config.local.yml` binds your own models and efforts. Copy
-  [`repo-config.local.example.yml`](../../repo-config.local.example.yml), edit it, and generate again.
-- `agent-context.local.yml` tells agents which other folders and machines you have. Copy
-  [`agent-context.local.example.yml`](../../agent-context.local.example.yml), edit it, and check it with
-  `./rhino context list`.
-
-Run `chmod go-w` on each. Never put a secret in either.
 
 ### HIPPO local policy and shared coordination
 
@@ -303,7 +279,7 @@ block requires safe disk cleanup, while a capacity, FIFO, lease, or rollout-coor
 means letting that attempt exit before retrying it, and never starting duplicate retries. Exit `125`
 means HIPPO started nothing, and requires configuration or reservation replanning. Do not bypass the guard,
 change workload class to gain admission, or delete state whose owner may still be live. See
-[Resource-Aware Development](../../repo-governance/development/practice/resource-aware-development.md).
+[Resource-Aware Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/resource-aware-development.md).
 
 ### Step 5: Keep local environment data out of onboarding
 
@@ -337,7 +313,7 @@ pnpm run doctor
 
 Expected output: `checked <n> declared toolchains, no findings`. Each finding names a toolchain
 and `unavailable` or `probe-failed`; install it from the step above or the
-[tool inventory](../../repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md).
+[tool inventory](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md).
 
 ### Test git hooks
 
@@ -379,7 +355,7 @@ them through the app's E2E stack instead of `test:integration`.
 
 Doctor prints one line per finding, `[toolchain-validate] <id>: unavailable` or `probe-failed`.
 It reports presence only, not versions. Install the tool through the phase the
-[tool inventory](../../repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
+[tool inventory](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/development-environment-setup/002-tool-inventory.md)
 names, then run `pnpm run doctor` again.
 
 ### Pre-push hook times out
@@ -463,10 +439,10 @@ Never hardcode version numbers in scripts — always read from these source-of-t
 
 ## Related Documentation
 
-- [Development Environment Setup Workflow](../../repo-governance/workflows/maintenance/development-environment-setup.md) —
+- [Development Environment Setup Workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/development-environment-setup.md) —
   Granular workflow with phases and success criteria. Its `scope: minimal` parameter selects
   which phases you run; the checker has no scope and always inspects every declared toolchain
-- [Reproducible Environments](../../repo-governance/development/workflow/reproducible-environments.md) —
+- [Reproducible Environments](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/reproducible-environments.md) —
   mise, pnpm, Podman reproducibility practices
-- [Code Quality Convention](../../repo-governance/development/quality/code.md) — Git hooks and
+- [Code Quality Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md) — Git hooks and
   automated formatting

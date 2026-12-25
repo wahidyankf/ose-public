@@ -51,8 +51,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before
 deleting the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -69,14 +69,14 @@ policy, not by this section.** Authoring this plan, promoting it between `plans/
 own quality-gate review cycles, and archiving it at completion (Phase 7) are **plan-document work**:
 they touch only paths under `plans/`, ship no runtime behaviour, and land on the local `main` branch
 via direct push under the
-[Plan-Docs-Only Carve-Out](../../../repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos).
+[Plan-Docs-Only Carve-Out](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos).
 DD-4 states this split directly: "the plan **documents** are pushed to `origin main`. The plan's own
 future **execution** runs `worktree-to-pr`." Phase 7's archival commit is therefore the terminal
 instance of that standing policy, not a per-plan divergence from it — the worktree and its PR are for
 this plan's C1-C7 **implementation** phases only.
 
 **This departs from `plan-execution.md` §8, named here rather than left implicit.**
-[§8 Finalization and Archival, "Archival-in-PR"](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential)
+[§8 Finalization and Archival, "Archival-in-PR"](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential)
 states, for every `*-to-pr` plan and with no multi-repo carve-out: _"the `git mv
 plans/in-progress/... plans/done/...` move (and the accompanying README index updates) is committed
 **inside the delivering PR itself**, as a normal commit on the PR branch pushed before the merge —
@@ -105,9 +105,9 @@ for the tracked follow-up proposing §8 gain an explicit multi-repo provision so
 this shape does not need to re-argue the case from first principles.
 
 This plan does **not** opt into a `[HUMAN]` merge gate. See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode),
-[PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md), and the
-[PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode),
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md), and the
+[PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 
 ## Parallelization Model
 
@@ -219,7 +219,7 @@ graph TD
       (markdown-only) content are the `rhino-cli md links/mermaid/heading-hierarchy validate`
       checks run at each later Phase Gate, not this nx target set.
 - [x] [AI] Resolve every preexisting failure before proceeding, per
-      [Root Cause Orientation](../../../repo-governance/principles/general/root-cause-orientation.md)
+      [Root Cause Orientation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/general/root-cause-orientation.md)
       — acceptance: zero unresolved preexisting failures
       — **Result**: zero preexisting failures were observed (baseline ran 0 tasks), so there is
       nothing to resolve. Out of scope and untouched, per instruction: the pre-existing broken
@@ -926,7 +926,7 @@ graph TD
       delivery-mode concern; C5 as the merge-protocol concern; C6 as the bareness concern)
 - [x] [AI] Follow Conventional Commits: `<type>(<scope>): <description>`
 - [x] [AI] Stage **explicit paths only** — never `git add -A` or `git add .`, per the
-      [No Destructive Git Operations Convention](../../../repo-governance/development/workflow/no-destructive-git-operations.md)
+      [No Destructive Git Operations Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md)
 - [x] [AI] Preexisting fixes get their own commits, separate from plan work
       — **Result — closed 2026-07-22 (Phase 7 pre-archival sweep)**: PR #79 landed **16 commits**,
       each one thematic and Conventional-Commits-formatted. The planned split held: `4f5556fa3`
@@ -957,7 +957,7 @@ graph TD
       `bare-repo-governance-hardening`
 - [x] [AI] Run the **PR-Review Maker→Fixer Cycle** — 3 strictly sequential
       `pr-review-maker` → `pr-review-fixer` cycles, each gated by a green CI run, per the
-      [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+      [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
       **Corrected during PR-review cycle 3 (final)**: `{cycles}` is a **hard ceiling**, not a floor —
       the loop runs exactly 3 cycles and is never extended past that count. The user ruled this
       directly (see the C5 checklist item's cycle-3 correction note above) and removed the
@@ -1167,7 +1167,7 @@ graph TD
       `branch -r --list 'origin/bare-repo*'` both empty beforehand)
 - [x] [AI] Initialize the toolchain in that worktree: `npm install` then `npm run doctor -- --fix`
       — acceptance: both exit 0 (see
-      [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md))
+      [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md))
       — **Result**: both exit 0. `npm install` added 1569 packages; `doctor --fix` reported
       "13/13 tools OK, 0 warning, 0 missing" and "Nothing to fix — all tools are installed", after
       creating 2 shared cargo target links
@@ -2048,7 +2048,7 @@ graph TD
 ## Phase 6: Knowledge Capture
 
 > Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason
@@ -2479,7 +2479,7 @@ graph TD
 - [x] [AI] **Land the archival commit on `origin/main`.** Archival is plan-document work, not
       implementation (see [Delivery Mode](#delivery-mode-worktree-to-pr) above) — it lands on the
       local `main` branch via direct push under the
-      [Plan-Docs-Only Carve-Out](../../../repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos),
+      [Plan-Docs-Only Carve-Out](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-planning.md#the-plan-docs-only-carve-out-superseded--retired-in-three-of-four-repos),
       which permits a direct push for any change touching only `plans/**` with no `apps/`/`libs/`
       code. Push it:
       `git push origin HEAD:main`
@@ -2497,7 +2497,7 @@ graph TD
     Carve-Out above), not the plan's `worktree-to-pr` Delivery Mode — that mode governs this plan's
     C1-C7 implementation only, and archival is plan-document work, not implementation. This departs
     from
-    [`plan-execution.md` §8, "Archival-in-PR"](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
+    [`plan-execution.md` §8, "Archival-in-PR"](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential),
     which requires the archival `git mv` be "committed **inside the delivering PR itself**... not as
     a separate commit landed on `main` after merge," with no multi-repo carve-out. Two reasons: (1)
     structural, primary — this plan's delivery spans **three PRs across three repositories**

@@ -143,7 +143,7 @@ git show HEAD~1:config.txt
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 60: Git Worktree — Parallel Working Directories
     accDescr: Graph with 4 nodes and 3 connections. Nodes: .git object store (shared), worktree: main /repo (primary), worktree: hotfix /repo-hotfix, worktree: experiment /repo-exp. Connections: .git object store (shared) to worktree: main /repo (primary), .git object store (shared) to worktree: hotfix /repo-hotfix, .git object store (shared) to worktree: experiment /repo-exp.
     G[".git object store<br/>(shared)"]
@@ -442,7 +442,7 @@ git worktree list
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 64: Git Bisect — Manual Binary Search for a Regression
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Known good v1.0.0, Bisect mid 1 test → good, Bisect mid 2 test → bad, Culprit commit found!. Connections: Known good v1.0.0 to Bisect mid 1 test → good (git bisect good), Bisect mid 1 test → good to Bisect mid 2 test → bad (git bisect bad), Bisect mid 2 test → bad to Culprit commit found! (git bisect bad).
     A["Known good<br/>v1.0.0"]
@@ -1240,7 +1240,7 @@ Shallow clones (`--depth N`) and partial clones (`--filter=blob:none` or `--filt
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 77: Shallow Clone and Partial Clone — Fast CI Checkouts
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Full clone all objects, all history, Shallow clone last N commits only, Blobless clone commits + trees no blobs, Treeless clone commits only no trees/blobs. Connections: Full clone all objects, all history to Shallow clone last N commits only (--depth N), Full clone all objects, all history to Blobless clone commits + trees no blobs (--filter=blob:none), Full clone all objects, all history to Treeless clone commits only no trees/blobs (--filter=tree:0).
     FULL["Full clone<br/>all objects, all<br/>history"]

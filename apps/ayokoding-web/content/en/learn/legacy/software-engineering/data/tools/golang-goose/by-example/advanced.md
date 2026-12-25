@@ -188,7 +188,7 @@ Adding a `NOT NULL` column with no default to a large live table causes a full t
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Zero-downtime column addition phases
-graph LR
+graph TD
     accTitle: Example 63: Zero-Downtime Column Addition
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Phase 1: ADD COLUMN NULL, Phase 2: Backfill rows, Phase 3: SET NOT NULL. Connections: Phase 1: ADD COLUMN NULL to Phase 2: Backfill rows, Phase 2: Backfill rows to Phase 3: SET NOT NULL.
     A[Phase 1: ADD COLUMN<br/>NULL] --> B[Phase 2: Backfill<br/>rows]
@@ -279,7 +279,7 @@ Dropping a column that the application still reads causes errors at runtime. The
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Safe column removal phases
-graph LR
+graph TD
     accTitle: Example 64: Zero-Downtime Column Removal
     accDescr: Graph with 4 nodes and 3 connections. Nodes: App: ignore column, Migration: DROP DEFAULT, Deploy new app version, Migration: DROP COLUMN. Connections: App: ignore column to Migration: DROP DEFAULT, Migration: DROP DEFAULT to Deploy new app version, Deploy new app version to Migration: DROP COLUMN.
     A[App: ignore column] --> B[Migration: DROP<br/>DEFAULT]
@@ -655,7 +655,7 @@ CI/CD migration checks use `goose status` to detect unapplied migrations before 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% CI/CD migration pipeline stages
-graph LR
+graph TD
     accTitle: Example 69: Migration in CI/CD Pipeline
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Build, Test with migrations, goose status check, Fail pipeline, Deploy app, goose up on prod DB. Connections: Build to Test with migrations, Test with migrations to goose status check, goose status check to Fail pipeline (Pending exists), goose status check to Deploy app (All applied), Deploy app to goose up on prod DB.
     A[Build] --> B[Test with migrations]
@@ -981,7 +981,7 @@ Large features often need both DDL changes (SQL migrations) and data seeding or 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Hybrid SQL + Go migration ordering
-graph LR
+graph TD
     accTitle: Example 72: Hybrid SQL + Go Migration Workflow
     accDescr: Graph with 3 nodes and 2 connections. Nodes: 00050_create_ regions.sql, 00051_seed_regions. go, 00052_add_region_fk. sql. Connections: 00050_create_ regions.sql to 00051_seed_regions. go, 00051_seed_regions. go to 00052_add_region_fk. sql.
     A[00050_create_<br/>regions.sql] --> B[00051_seed_regions.<br/>go]

@@ -23,7 +23,7 @@ graph.html
 # Homebrew
 Brewfile.lock.json
 
-# Environment files and every path .agents/agent-policy.json protects, in any letter case, so that a search which
+# Environment files and secret folders, in any letter case, so that a search which
 # follows ignore rules returns none of them. Only the example template is committable. Never re-include a protected
 # path in a nested ignore file.
 .[Ee][Nn][Vv]*
@@ -32,9 +32,7 @@ Brewfile.lock.json
 [Cc][Rr][Ee][Dd][Ee][Nn][Tt][Ii][Aa][Ll][Ss]
 
 # Machine-local customization. The `*.local.yml` files hold one person's models and agent context; only their
-# `*.local.example.yml` examples are tracked. Agent adapters are generated on each machine with
-# `./rhino harness adapters generate`; skill adapters and CLAUDE.md stay tracked. `.agents/agents/` holds only
-# generated adapters, because the canonical definitions are in `agents/`.
+# `*.local.example.yml` examples are tracked.
 *.local.yml
 .claude/agents/
 .codex/agents/
@@ -191,7 +189,7 @@ specs/apps/a-demo/contracts/generated/
 
 # Manual-verification evidence belongs in the owning plan's evidence/ subfolder
 # (plans/{backlog,in-progress,done}/<slug>/evidence/), which moves with the plan on
-# archival — see repo-governance/development/quality/evidence-capture/.
+# archival.
 # A repo-root evidence/ is always a misplacement. The leading slash anchors this to
 # the root, so per-plan evidence/ folders are unaffected.
 /evidence/

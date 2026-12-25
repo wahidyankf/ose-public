@@ -49,7 +49,7 @@ You MUST complete the [AyoKoding Playwright Learning Path](../../../../../../app
 - [Playwright Overview](../../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-testing/tools/playwright/overview.md) - Auto-waiting, cross-browser support, trace viewer
 - [Playwright By Example](../../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/automation-testing/tools/playwright/by-example/) (85+ annotated examples) - Hands-on code learning
 
-**Separation of Concerns**: See [Programming Language Documentation Separation Convention](../../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md).
+**Separation of Concerns**: See [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md).
 
 **What this documentation covers**: OSE Platform Playwright standards, test organization, page object patterns, how to apply Playwright knowledge in THIS codebase.
 
@@ -84,11 +84,11 @@ All Playwright tests MUST follow the patterns and practices documented here:
 
 ## Software Engineering Principles
 
-Playwright usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](../../../../../../repo-governance/principles/software-engineering/README.md):
+Playwright usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/README.md):
 
-1. **[Automation Over Manual](../../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - Playwright automates through codegen, trace viewer, auto-waiting, visual regression testing
-2. **[Explicit Over Implicit](../../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Playwright enforces through explicit locators, test.describe blocks, clear assertions, typed page objects
-3. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Playwright supports pinned versions in `pnpm-lock.yaml`, trace artifacts and CI/CD integration.
+1. **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)** - Playwright automates through codegen, trace viewer, auto-waiting, visual regression testing
+2. **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Playwright enforces through explicit locators, test.describe blocks, clear assertions, typed page objects
+3. **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - Playwright supports pinned versions in `pnpm-lock.yaml`, trace artifacts and CI/CD integration.
 
 ## Quick Reference
 
@@ -491,8 +491,8 @@ Read Playwright Anti-Patterns to prevent common mistakes:
 Read complementary documentation:
 
 - [TypeScript Standards](../../../programming-languages/typescript/README.md)
-- [Testing Principles](../../../../../../repo-governance/development/quality/code.md)
-- [CI/CD Workflows](../../../../../../repo-governance/development/workflow/implementation.md)
+- [Testing Principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md)
+- [CI/CD Workflows](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/implementation.md)
 - [Playwright Anti-Patterns](./anti-patterns.md) — Authoritative OSE Platform Playwright anti-patterns (common mistakes, problematic patterns to avoid)
 - [Playwright Assertion Standards](./assertions.md) — Authoritative OSE Platform Playwright assertion standards (web-first assertions, auto-waiting, assertion patterns)
 - [Playwright BDD Integration (playwright-bdd)](./bdd.md) — OSE Platform standards for playwright-bdd — driving Playwright tests from Gherkin feature files

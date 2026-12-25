@@ -1177,7 +1177,7 @@ console.log(handleCancelRequest(999)); // => Order 999 not found
 MVC separates a program into a Model (data and rules), a View (formatting output), and a Controller (coordinating input and response). The Controller receives input, asks the Model to process it, then passes results to the View for display.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 5: Model-View-Controller Basics
     accDescr: Graph with 4 nodes and 5 connections. Nodes: User Input, Controller (coordinates), Model (data + rules), View (formats output). Connections: User Input to Controller (coordinates) (request), Controller (coordinates) to Model (data + rules) (queries / commands), Model (data + rules) to Controller (coordinates) (data), Controller (coordinates) to View (formats output) (data), View (formats output) to User Input (response).
     User["User Input"]
@@ -4615,7 +4615,7 @@ console.log(svc.placeOrder(customer, inventory, "Laptop", 1200.0));
 Reducing coupling means modules communicate through stable public interfaces, not through internal fields. When internal representation changes, the public interface remains stable and callers are unaffected.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 16: Low Coupling Through Encapsulation
     accDescr: Graph with 3 nodes and 4 connections. Nodes: OrderService, Customer (encapsulated), Inventory (encapsulated). Connections: OrderService to Customer (encapsulated) (canAccept Charge(price)), OrderService to Customer (encapsulated) (record Charge(price)), OrderService to Inventory (encapsulated) (isAvailable( item)), OrderService to Inventory (encapsulated) (decrement( item)).
     OS["OrderService"]
@@ -6369,7 +6369,7 @@ console.log(order.toJson());
 The Repository pattern abstracts the data access layer behind a collection-like interface. The rest of the application treats data access as if it were querying an in-memory collection, regardless of whether the underlying store is a database, file, or external API.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 21: Repository Pattern Basics
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Business Logic (Service), Repository (interface), InMemoryRepository (tests), DatabaseRepository (production). Connections: Business Logic (Service) to Repository (interface) (depends on), Repository (interface) to InMemoryRepository (tests) (implemented by), Repository (interface) to DatabaseRepository (production) (implemented by).
     Service["Business Logic<br/>(Service)"]

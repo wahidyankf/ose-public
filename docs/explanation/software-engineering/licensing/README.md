@@ -27,7 +27,7 @@ Open-source licenses set conditions on use, modification, and distribution. Some
 
 ## Related Documentation
 
-- [Database Audit Trail Pattern](../../../../repo-governance/development/pattern/database-audit-trail.md) - Migration tool selection per language ecosystem
+- [Database Audit Trail Pattern](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/database-audit-trail.md) - Migration tool selection per language ecosystem
 - [Software Engineering Index](../README.md) - All software engineering documentation
 - [Production Dependency Compatibility Audit (Historical — 2026-04-04)](./dependency-compatibility.md) — Historical audit (2026-04-04) of all production dependency licenses. Originally scoped to FSL-1.1-MIT compatibility; the project has since reverted to MIT, so FSL-specific concerns no longer apply. Kept as a reference for the LGPL elimination and MPL-2.0 analysis.
 - [Licensing Decisions](./licensing-decisions.md) — License analysis and compliance decisions for notable open-source dependencies in open-sharia-enterprise, including Liquibase FSL-1.1-ALv2, Hibernate LGPL-2.1, sharp-libvips LGPL-3.0, and Logback EPL-1.0/LGPL-2.1

@@ -45,7 +45,7 @@ Render and bundle optimization strategies:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Performance Optimization Strategy
     accDescr: Performance Issue? leads to Identify Problem; Identify Problem leads to Memoization via Slow Renders; Identify Problem leads to Code Splitting via Large Bundle; Memoization leads to React.memo; Memoization leads to useMemo; and 4 more links.
     A[Performance Issue?] --> B{Identify Problem}
@@ -76,7 +76,7 @@ List and computation optimization strategies:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Performance Optimization Strategy 2
     accDescr: Performance Issue? leads to Identify Problem; Identify Problem leads to Virtualization via Long Lists; Identify Problem leads to Web Workers via Heavy Computation; Virtualization leads to react-window; Virtualization leads to react-virtualized; and 2 more links.
     A[Performance Issue?] --> B{Identify Problem}

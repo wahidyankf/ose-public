@@ -1685,7 +1685,7 @@ INTERSECT returns rows present in both queries. EXCEPT returns rows in first que
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 43: INTERSECT and EXCEPT
     accDescr: Graph with 5 nodes and 6 connections. Nodes: Query A results, Query B results, INTERSECT Rows in both A and B, EXCEPT A minus B In A but not B, UNION ALL All rows combined. Connections: Query A results to INTERSECT Rows in both A and B, Query B results to INTERSECT Rows in both A and B, Query A results to EXCEPT A minus B In A but not B, Query B results to EXCEPT A minus B In A but not B, Query A results to UNION ALL All rows combined, Query B results to UNION ALL All rows combined.
     A["Query A results"]
@@ -3784,7 +3784,7 @@ Window functions with frame specifications compute running totals and moving ave
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 57: Running Totals and Moving Averages
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Daily values 10, 15, 8, 20, 5, Running Total SUM OVER ORDER BY date 10, 25, 33, 53, 58, 7-Day Moving Avg ROWS BETWEEN 6 PRECEDING AND CURRENT ROW, Trend Visualization Smoothed data. Connections: Daily values 10, 15, 8, 20, 5 to Running Total SUM OVER ORDER BY date 10, 25, 33, 53, 58, Daily values 10, 15, 8, 20, 5 to 7-Day Moving Avg ROWS BETWEEN 6 PRECEDING AND CURRENT ROW, 7-Day Moving Avg ROWS BETWEEN 6 PRECEDING AND CURRENT ROW to Trend Visualization Smoothed data.
     A["Daily values<br/>10, 15, 8, 20, 5"]

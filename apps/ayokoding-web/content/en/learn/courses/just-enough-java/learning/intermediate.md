@@ -94,7 +94,7 @@ set.
 The sealed declaration restricts the result shapes the switch must handle:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Two permitted result variants
     accDescr: Result permits Success carrying a value and Missing carrying no value. The render switch handles both branches.
     A["Result"]:::blue --> B["Success(value)"]:::teal

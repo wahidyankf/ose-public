@@ -16,7 +16,7 @@ collaborate to deliver that responsibility.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Worked Example 19: Draw a C4 container view
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: Web application, Order API, Order database. Connections: Web application to Order API, Order API to Order database, Web application to Order API.
     A["Web application"]:::blue --> B["Order API"]:::orange
@@ -182,7 +182,7 @@ team ownership that the system actually needs.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Worked Example 27: Describe a microservice split
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Orders service, Payments service, Payment store. Connections: Orders service to Payments service (API or event), Payments service to Payment store.
     A["Orders service"]:::blue -->|"API or event"| B["Payments service"]:::orange

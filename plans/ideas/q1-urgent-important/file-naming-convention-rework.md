@@ -54,7 +54,7 @@ less than that.
 
 - [`repo-rules-sweep`](../../done/2026-08-18__repo-rules-sweep/README.md) — the sweep that exposed
   every item above; entries 6-8 of its `learnings.md` are the specification source.
-- [Iron Rule 3](../../../repo-governance/workflows/plan/plan-execution/012-iron-rules-1-5.md) — fix the
+- [Iron Rule 3](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution/012-iron-rules-1-5.md) — fix the
   class, not the sites a finding names; the propagation discipline any prose change here inherits.
 - **Rule reach** — the same underlying question one level up: which paths a governance rule actually
   reaches.

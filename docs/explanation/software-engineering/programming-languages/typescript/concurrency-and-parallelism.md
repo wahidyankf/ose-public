@@ -201,7 +201,7 @@ async function processParallel(ids: string[]): Promise<Donation[]> {
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Promise Combinator Selection Guide
     accDescr: Multiple Promises to Coordinate? leads to What Behaviour?; What Behaviour? leads to ✅ Promise.all Fail-fast via All must succeed; What Behaviour? leads to Success or Completion? via First to complete; and 7 more links.
     A["Multiple Promises<br/>to Coordinate?"]:::blue --> B{"What<br/>Behaviour?"}:::orange
@@ -229,7 +229,7 @@ What each combinator resolves to:
 
 ```mermaid
 %% Color Palette: Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Promise Combinator Selection Guide 2
     accDescr: ✅ Promise.all leads to All succeed → array One fails → reject; ✅ Promise.allSettled leads to All settle → array status, value/reason; ✅ Promise.any leads to One succeeds → value All fail → AggregateError; and 1 more links.
     C["✅ Promise.all()"]:::teal --> C1["All succeed → array<br/>One fails → reject"]
@@ -582,7 +582,7 @@ async function fetchDonationUnsafe(id: string): Promise<Donation> {
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Rate Limiting Pattern
     accDescr: Queue of Tasks 1000 items leads to Rate Limiter; Rate Limiter leads to Concurrent Batch max 10 at once; Concurrent Batch max 10 at once leads to Task 1; and 4 more links.
     A["Queue of Tasks<br/>(1000 items)"]:::blue --> B["Rate Limiter"]:::orange
@@ -606,7 +606,7 @@ Each batch then completes and the next one starts, until the queue drains:
 
 ```mermaid
 %% Color Palette: Teal #029E73, Purple #CC78BC, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Rate Limiting Pattern 2
     accDescr: Task 1 leads to Batch complete; Task 2 leads to Batch complete; Task 3 leads to Batch complete;... leads to Batch complete; Task 10 leads to Batch complete; and 1 more links.
     T1["Task 1"]:::teal --> Complete1["Batch complete"]:::purple

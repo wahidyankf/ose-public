@@ -17,7 +17,7 @@ Pressing Tab moves focus through interactive elements in DOM order by default --
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 61: Keyboard Tab Order
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: first-name 1st in source order, last-name 2nd in source order, submit-btn 3rd in source order. Connections: first-name 1st in source order to last-name 2nd in source order (Tab), last-name 2nd in source order to submit-btn 3rd in source order (Tab).
     A["#first-name<br/>1st in source order"]:::blue
@@ -1260,7 +1260,7 @@ The broken version (shown in a comment) is a `div` with only a `click` handler -
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 76: Fix: div-as-Button to Semantic Button
     accDescr: Flowchart with 6 nodes and 4 connections. Nodes: div + onclick, + role=button (manual), + tabindex=0 (manual), + keydown handler (Example 62s fix), real button (this example), click handler only -- Enter/Space free. Connections: div + onclick to + role=button (manual), + role=button (manual) to + tabindex=0 (manual), + tabindex=0 (manual) to + keydown handler (Example 62s fix), real button (this example) to click handler only -- Enter/Space free.
     A["div + onclick"]:::orange --> A1["+ role=button<br/>(manual)"]:::orange --> A2["+ tabindex=0<br/>(manual)"]:::orange --> A3["+ keydown handler<br/>(Example 62's fix)"]:::orange

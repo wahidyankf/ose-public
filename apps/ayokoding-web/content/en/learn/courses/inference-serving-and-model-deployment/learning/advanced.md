@@ -25,7 +25,7 @@ reconstruction error directly.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 51: Quantize a Model
     accDescr: Graph with 4 nodes and 3 connections. Nodes: fp16 weights 0.12, -0.45, 0.98..., Compute scale = max(abs)/127, Quantize: round(w/scale) -> INT8 codes, Dequantize: code*scale -> approximate float. Connections: fp16 weights 0.12, -0.45, 0.98... to Compute scale = max(abs)/127, Compute scale = max(abs)/127 to Quantize: round(w/scale) -> INT8 codes, Quantize: round(w/scale) -> INT8 codes to Dequantize: code*scale -> approximate float.
     A["fp16 weights<br/>0.12, -0.45, 0.98..."]:::blue --> B["Compute scale =<br/>max(abs)/127"]:::orange
@@ -721,7 +721,7 @@ GPU-aware policy must project that growth and scale out earlier.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 61: Autoscaling Policy
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Queue depth: 8 threshold: 20, Naive: 8 hold, Proactive: project 7s cold start ahead, 8 + 2/sec * 7s = 22 22 > 20 -> scale out NOW. Connections: Queue depth: 8 threshold: 20 to Naive: 8 hold, Queue depth: 8 threshold: 20 to Proactive: project 7s cold start ahead, Proactive: project 7s cold start ahead to 8 + 2/sec * 7s = 22 22 > 20 -> scale out NOW.
     A["Queue depth: 8<br/>threshold: 20"]:::blue --> B["Naive: 8 < 20<br/>-> hold"]:::orange
@@ -1018,7 +1018,7 @@ sides using deliberately illustrative, round numbers.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 65: Build-vs-Buy Calculation
     accDescr: Graph with 5 nodes and 4 connections. Nodes: $2.00/GPU-hour at 800 tok/sec, = $0.6944 per million tokens, $0.000002/token hosted API, = $2.00 per million tokens, self-hosted < hosted API?. Connections: $2.00/GPU-hour at 800 tok/sec to = $0.6944 per million tokens, $0.000002/token hosted API to = $2.00 per million tokens, = $0.6944 per million tokens to self-hosted < hosted API?, = $2.00 per million tokens to self-hosted < hosted API?.
     A["$2.00/GPU-hour<br/>at 800 tok/sec"]:::blue --> B["= $0.6944<br/>per million tokens"]:::teal
@@ -1681,7 +1681,7 @@ nearly 3.5x more, because idle GPU-hours still bill in full.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 75: TCO Sensitivity to Utilization
     accDescr: Graph with 4 nodes and 3 connections. Nodes: 90 utilization $0.7716/M tokens, vs hosted API $2.00/M tokens, 50 utilization $1.3889/M tokens, 10 utilization $6.9444/M tokens. Connections: 90 utilization $0.7716/M tokens to vs hosted API $2.00/M tokens, 50 utilization $1.3889/M tokens to vs hosted API $2.00/M tokens, 10 utilization $6.9444/M tokens to vs hosted API $2.00/M tokens.
     A["90% utilization<br/>$0.7716/M tokens"]:::teal --> D["vs hosted API<br/>$2.00/M tokens"]:::orange

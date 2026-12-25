@@ -52,7 +52,7 @@ teaching artifact meant to keep working unmodified for years.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Backend: hardened service + CORS-safe read endpoint, Step 2 Frontend: typed UI, loading/error/empty states, Step 3 Create/update form -> API -> SQLite, list reflects on refetch, Step 4 Testing-Library UI test + API integration test. Connections: Step 1 Backend: hardened service + CORS-safe read endpoint to Step 2 Frontend: typed UI, loading/error/empty states, Step 2 Frontend: typed UI, loading/error/empty states to Step 3 Create/update form -> API -> SQLite, list reflects on refetch, Step 3 Create/update form -> API -> SQLite, list reflects on refetch to Step 4 Testing-Library UI test + API integration test.
     A["Step 1<br/>Backend: hardened<br/>service + CORS-safe<br/>read endpoint"]:::blue

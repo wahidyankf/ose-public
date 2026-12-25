@@ -142,7 +142,7 @@ _ex-64 &middot; exercises co-21_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 64: trap ... INT Handles SIGINT
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: script starts trap installed, sleep 2 waiting..., SIGINT arrives kill -INT, trap fires echo interrupted exit 0, no signal sleep completes. Connections: script starts trap installed to sleep 2 waiting..., sleep 2 waiting... to SIGINT arrives kill -INT (signaled), SIGINT arrives kill -INT to trap fires echo interrupted exit 0, sleep 2 waiting... to no signal sleep completes (not signaled).
     A["script starts<br/>trap installed"]:::blue
@@ -1039,7 +1039,7 @@ _ex-83 &middot; exercises co-26, co-18_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 83: Process Substitution -- Diffing Two Live Pipelines
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: a.txt, b.txt, sort (process substitution), sort (process substitution), diff, identical result to temp-file staging. Connections: a.txt to sort (process substitution), sort (process substitution) to diff, b.txt to sort (process substitution), sort (process substitution) to diff, diff to identical result to temp-file staging.
     A["a.txt"]:::blue

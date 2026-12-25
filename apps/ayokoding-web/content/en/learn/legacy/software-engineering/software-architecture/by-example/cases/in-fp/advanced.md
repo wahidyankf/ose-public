@@ -5122,7 +5122,7 @@ spec:
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: => Deployment: manages a ReplicaSet — handles rollout, rollback, and scaling
     accDescr: Flowchart with 7 nodes and 6 connections. Nodes: CI workflow (build + push OCI image), Kubernetes Secret (DATABASE_URL, BankApiKey), Kubernetes ConfigMap (URL, Timeouts, Thresholds), Deployment (2 replicas), Service (ClusterIP :80 → :8080), PostgreSQL (postgres-svc), OTLP Collector (observability). Connections: CI workflow (build + push OCI image) to Deployment (2 replicas) (OCI image pull), Kubernetes Secret (DATABASE_URL, BankApiKey) to Deployment (2 replicas) (envFrom secretRef), Kubernetes ConfigMap (URL, Timeouts, Thresholds) to Deployment (2 replicas) (envFrom configMapRef), Deployment (2 replicas) to PostgreSQL (postgres-svc) (Npgsql adapter DATABASE_URL), Deployment (2 replicas) to OTLP Collector (observability) (OTLP exporter :4317), Service (ClusterIP :80 → :8080) to Deployment (2 replicas) (routes :80 → pod :8080).
     ci["CI workflow<br/>(build + push OCI<br/>image)"]:::orange

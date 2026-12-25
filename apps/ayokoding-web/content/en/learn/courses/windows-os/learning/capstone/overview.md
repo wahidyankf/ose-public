@@ -27,7 +27,7 @@ The child runs the same executable with --child. The parent waits on the child a
 - contrast.md contrasts handles/objects with fd and /proc, plus CreateProcess with fork/exec.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Acceptance checks
   accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Parent, Child image, Workers, counter = 2, completion event. Connections: Parent to Child image (CreateProcess), Parent to Workers (CreateThread twice), Workers to counter = 2 (mutex and critical section), Parent to completion event (overlapped HANDLE I/O).
   P["Parent"]:::blue -->|CreateProcess| C["Child image"]:::orange

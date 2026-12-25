@@ -109,7 +109,7 @@ Instead of embedded etcd, K3s can use an external PostgreSQL or MySQL database a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 30: HA K3s with External PostgreSQL Datastore
     accDescr: Graph with 3 nodes and 2 connections. Nodes: K3s Server 1 --datastore-endpoint, K3s Server 2 --datastore-endpoint, PostgreSQL HA db.example.com:5432 (Patroni / RDS). Connections: K3s Server 1 --datastore-endpoint to PostgreSQL HA db.example.com:5432 (Patroni / RDS) (reads/writes cluster state), K3s Server 2 --datastore-endpoint to PostgreSQL HA db.example.com:5432 (Patroni / RDS) (reads/writes cluster state).
     S1["K3s Server 1<br/>--datastore-endpoint"]
@@ -228,7 +228,7 @@ K3s uses Flannel for pod networking by default. Calico provides network policy e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 32: Replace Flannel with Calico CNI
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Pod A, Pod B, Pod A, Pod B, NetworkPolicy enforcement. Connections: Pod A to Pod B (VXLAN overlay), Pod A to Pod B (eBPF / BGP), NetworkPolicy enforcement to Pod A (enforces), NetworkPolicy enforcement to Pod B (enforces).
     subgraph Flannel["Flannel (default)"]
@@ -619,7 +619,7 @@ A `ClusterIssuer` configures how cert-manager obtains certificates from a CA (Le
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 38: ClusterIssuer and Certificate with cert-manager
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Certificate resource example.com, ClusterIssuer letsencrypt-prod (HTTP-01 via Traefik), Lets Encrypt ACME acme-v02.api. letsencrypt.org, Secret: example-tls tls.crt + tls.key. Connections: Certificate resource example.com to ClusterIssuer letsencrypt-prod (HTTP-01 via Traefik) (requests via), ClusterIssuer letsencrypt-prod (HTTP-01 via Traefik) to Lets Encrypt ACME acme-v02.api. letsencrypt.org (HTTP-01 challenge), Lets Encrypt ACME acme-v02.api. letsencrypt.org to ClusterIssuer letsencrypt-prod (HTTP-01 via Traefik) (issues cert), ClusterIssuer letsencrypt-prod (HTTP-01 via Traefik) to Secret: example-tls tls.crt + tls.key (stores in).
     CERT["Certificate resource<br/>example.com"]
@@ -960,7 +960,7 @@ K3s on bare metal cannot provision cloud LoadBalancers. MetalLB fills this gap b
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 41: MetalLB for LoadBalancer Services on Bare Metal
     accDescr: Graph with 4 nodes and 3 connections. Nodes: External Client, MetalLB IPAddressPool 192.0.2.200-210, Service type: LoadBalancer EXTERNAL-IP: 192.0.2.200, Backend Pods. Connections: External Client to MetalLB IPAddressPool 192.0.2.200-210 (ARP → 192.0.2.200), MetalLB IPAddressPool 192.0.2.200-210 to Service type: LoadBalancer EXTERNAL-IP: 192.0.2.200 (routes via L2Advertisement), Service type: LoadBalancer EXTERNAL-IP: 192.0.2.200 to Backend Pods (iptables DNAT).
     CLI["External Client"]
@@ -1294,7 +1294,7 @@ NetworkPolicies are Kubernetes API objects that use CNI plugins (Calico, Cilium)
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 45: NetworkPolicy — Restrict Pod-to-Pod Traffic
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Frontend pod app=frontend, Backend pod app=backend, Database pod app=database, External /other pods. Connections: Frontend pod app=frontend to Backend pod app=backend (allowed: port 8080), Backend pod app=backend to Database pod app=database (allowed: port 5432), External /other pods to Backend pod app=backend (DENIED by default-deny), External /other pods to Database pod app=database (DENIED by default-deny).
     FE["Frontend pod<br/>app=frontend"]
@@ -2198,7 +2198,7 @@ Taints repel pods from nodes unless the pod has a matching toleration. They are 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 56: Node Taints and Tolerations for Workload Placement
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Node: db-node taint: workload=db:No Schedule, Node: app-node (no taint), DB Pod toleration: workload=db, App Pod (no toleration). Connections: DB Pod toleration: workload=db to Node: db-node taint: workload=db:No Schedule (toleration matches → scheduled), App Pod (no toleration) to Node: db-node taint: workload=db:No Schedule (no toleration → REJECTED), App Pod (no toleration) to Node: app-node (no taint) (schedules normally).
     N1["Node: db-node<br/>taint:<br/>workload=db:No<br/>Schedule"]

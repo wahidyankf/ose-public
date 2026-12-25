@@ -19,7 +19,7 @@
   `ayokoding-www` already has real E2E coverage via the dedicated `ayokoding-www-fe-e2e` project
   (759 real Playwright tests, independently exercised multiple times this session), which is exactly
   the intended pattern documented in
-  [`nx-targets.md`'s dedicated-`*-e2e`-runner convention](../../../repo-governance/development/infra/nx-targets.md#mandatory-targets-by-project-type)
+  [`nx-targets.md`'s dedicated-`*-e2e`-runner convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md#mandatory-targets-by-project-type)
   ("E2E tests live in dedicated `*-e2e` runner projects; non-e2e projects declare
   `test:e2e: echo`"). `ayokoding-www:test:e2e`/`test:integration` being no-op stubs is the
   _correct_, documented pattern, not a gap — the original "repo-wide half" framing above was based

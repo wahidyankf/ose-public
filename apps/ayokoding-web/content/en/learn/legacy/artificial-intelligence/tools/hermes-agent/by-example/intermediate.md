@@ -322,7 +322,7 @@ Hermes Agent automatically creates skills when it detects reusable patterns duri
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 32: Autonomous Skill Creation
     accDescr: Flowchart with 8 nodes and 6 connections. Nodes: 5+ tool calls, Error recovery, User correction, Agent detects reusable pattern, SKILL.md written to ~/.hermes/skills/, Skill refined in later sessions, Persist, Improve. Connections: 5+ tool calls to Agent detects reusable pattern, Error recovery to Agent detects reusable pattern, User correction to Agent detects reusable pattern, Agent detects reusable pattern to Persist, Persist to Improve, Improve to Persist (Next use).
     subgraph Session["Current Session"]
@@ -1336,7 +1336,7 @@ Hermes Agent's browser toolset provides programmatic control of a headless brows
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 49: Browser Navigation
     accDescr: Flowchart with 6 nodes and 4 connections. Nodes: browser_navigate, browser_snapshot, Web Page, DOM / A11y Tree, Accessibility Tree (structured text), Agent. Connections: browser_navigate to Web Page (URL), browser_snapshot to DOM / A11y Tree (Capture), DOM / A11y Tree to Accessibility Tree (structured text), Accessibility Tree (structured text) to Agent.
     subgraph Agent["Hermes Agent"]

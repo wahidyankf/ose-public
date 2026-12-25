@@ -101,7 +101,7 @@ depends on accurate nmap output — understanding its scan types determines resu
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Scan Types Compared
     accDescr: Flowchart with 11 nodes and 10 connections. Nodes: nmap Scan Types, TCP Connect -sT, SYN Stealth -sS, UDP Scan -sU, Version Detection -sV, Script Scan -sC, Full 3-way handshake Logged by target No root needed, Half-open SYN Less logging Requires root, Stateless UDP probes Slow - no ACK Requires root, Banner grabbing Version identification, NSE Lua scripts Advanced enumeration. Connections: nmap Scan Types to TCP Connect -sT, nmap Scan Types to SYN Stealth -sS, nmap Scan Types to UDP Scan -sU, nmap Scan Types to Version Detection -sV, nmap Scan Types to Script Scan -sC, TCP Connect -sT to Full 3-way handshake Logged by target No root needed, SYN Stealth -sS to Half-open SYN Less logging Requires root, UDP Scan -sU to Stateless UDP probes Slow - no ACK Requires root, Version Detection -sV to Banner grabbing Version identification, Script Scan -sC to NSE Lua scripts Advanced enumeration.
     A[nmap Scan Types] --> B[TCP Connect -sT]

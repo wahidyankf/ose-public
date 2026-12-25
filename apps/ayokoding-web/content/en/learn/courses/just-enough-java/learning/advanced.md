@@ -921,7 +921,7 @@ output check matters. In a Maven project, keep both steps in a repeatable test c
 Each stage receives the values produced by the previous stage:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Filter, map, and reduce pipeline
     accDescr: The list 1, 2, 3, 4 is filtered to 2, 4, mapped to 20, 40, and reduced to the total 60.
     A["1, 2, 3, 4"]:::blue -->|filter even| B["2, 4"]:::orange

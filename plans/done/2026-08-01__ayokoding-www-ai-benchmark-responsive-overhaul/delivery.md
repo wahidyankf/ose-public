@@ -31,15 +31,15 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before
 deleting the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
 Work happens in the worktree above. Two draft PRs open against `main`, one per delivery unit. Each
 runs the PR-Review Maker→Fixer Cycle (3 sequential CI-gated cycles) before merge; `[AI]` merges
 once the hardened preconditions hold. See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
 
 ## Parallelization Model
 
@@ -510,7 +510,7 @@ behavior (cycle 1.1); no new behavior scenario to bind.
   > action was needed; this is a bookkeeping fix, not new verification.
 
 - [x] [AI] Run the PR-Review Maker→Fixer Cycle — 3 sequential cycles, each gated by a green CI run
-      (see [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      (see [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       — acceptance: cycle 3's consolidated review reports zero unresolved CRITICAL or HIGH findings
   > **Date**: 2026-07-31 **Status**: Done **Files changed**: none (review-only cycles)
   > **Notes**: 3 sequential cycles run, each fanning out all 8 discipline specialists, coordinated
@@ -3177,7 +3177,7 @@ SVG-geometry tests (DD-31), not a new behavior scenario.
 ## Phase 10: Live Manual Verification (Playwright MCP)
 
 > The evidence round. Every step produces a committed artefact per the
-> [Evidence Capture Convention](../../../repo-governance/development/quality/evidence-capture.md).
+> [Evidence Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/evidence-capture.md).
 
 ### Manual UI Verification — all locales x all breakpoints
 
@@ -3573,7 +3573,7 @@ SVG-geometry tests (DD-31), not a new behavior scenario.
 ## Phase 11: Rule-15 Three-Tester Retest
 
 > Mandatory for a web-UI feature change, per
-> [User-Facing Delivery Hardening](../../../repo-governance/development/quality/user-facing-delivery-hardening.md)
+> [User-Facing Delivery Hardening](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md)
 > Rule 15. Rule 16 (API exploratory retest) does **not** apply — see
 > [`tech-docs.md` §Exemptions](./tech-docs.md#exemptions-and-applicability).
 
@@ -4284,7 +4284,7 @@ Scenario: Price figures disclose their unit basis
 ## Phase 13: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface
       would catch this automatically next time; discard the rest with a one-line reason

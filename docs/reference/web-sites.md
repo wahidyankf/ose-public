@@ -42,7 +42,7 @@ ORGANICLEVER_WWW_PORT=4000 ./hippo run --class service --resource-tier standard 
 
 A bare `PORT` is deliberately not honoured — one exported `PORT` would otherwise retarget every app
 at once. See the
-[Environment Variable Naming Standard](../../repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md).
+[Environment Variable Naming Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md).
 
 ## Stock Service Ports
 

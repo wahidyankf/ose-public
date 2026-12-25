@@ -46,7 +46,7 @@ underneath it.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Import baseline under a green suite, Step 2 SOLID + functional core /imperative shell, Step 3 Concurrency + algorithm + SQL tuning, Step 4 CI gate + clean history + ADRs. Connections: Step 1 Import baseline under a green suite to Step 2 SOLID + functional core /imperative shell, Step 2 SOLID + functional core /imperative shell to Step 3 Concurrency + algorithm + SQL tuning, Step 3 Concurrency + algorithm + SQL tuning to Step 4 CI gate + clean history + ADRs.
     A["Step 1<br/>Import baseline<br/>under a green suite"]:::blue

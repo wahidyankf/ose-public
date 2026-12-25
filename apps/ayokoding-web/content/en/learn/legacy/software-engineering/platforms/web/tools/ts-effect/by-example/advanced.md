@@ -261,7 +261,7 @@ Effect.runPromise(allResults).then((results) => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 59: Semaphore — Limiting Concurrent Access
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Semaphore permits: 3, Fiber A (permit taken), Fiber B (permit taken), Fiber C (permit taken), Fiber D. Connections: Semaphore permits: 3 to Fiber A (permit taken) (withPermit), Semaphore permits: 3 to Fiber B (permit taken) (withPermit), Semaphore permits: 3 to Fiber C (permit taken) (withPermit), Fiber D to Semaphore permits: 3 (blocks until permit free).
   A["Semaphore<br/>permits: 3"] -->|"withPermit"| B["Fiber A<br/>(permit taken)"]
@@ -423,7 +423,7 @@ A `Sink<In, Out, E, R>` is a consumer that processes a stream and produces a res
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 61: Stream Sinks — Collecting Stream Results
   accDescr: Graph with 7 nodes and 4 connections. Nodes: Stream, Sink, final result Out, Sink.collectAll, Chunk, Sink.sum, number. Connections: Stream to Sink (elements), Sink to final result Out (accumulates), Sink.collectAll to Chunk (example), Sink.sum to number (example).
   A["Stream<A>"] -->|"elements"| B["Sink<In, Out>"]
@@ -773,7 +773,7 @@ Effect's `Metric` module provides counters, histograms, gauges, and frequencies 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 65: Metric — Counters, Histograms, and Gauges
   accDescr: Graph with 5 nodes and 6 connections. Nodes: Effect pipeline, Counter (increment), Histogram (distribution), Gauge (current value), MetricRegistry (in-process). Connections: Effect pipeline to Counter (increment) (Metric.counter), Effect pipeline to Histogram (distribution) (Metric.histogram), Effect pipeline to Gauge (current value) (Metric.gauge), Counter (increment) to MetricRegistry (in-process), Histogram (distribution) to MetricRegistry (in-process), Gauge (current value) to MetricRegistry (in-process).
   A["Effect<br/>pipeline"] -->|"Metric.counter"| B["Counter<br/>(increment)"]
@@ -1636,7 +1636,7 @@ Combining Stream with resource management enables processing large files without
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 75: Stream with External Resources — Reading Files
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Stream. acquireRelease (open file), Stream (file chunks), decoded lines, Chunk, close file (guaranteed). Connections: Stream. acquireRelease (open file) to Stream (file chunks) (yields), Stream (file chunks) to decoded lines (Stream.map), decoded lines to Chunk (Stream.runCollect), Stream. acquireRelease (open file) to close file (guaranteed) (stream ends or error).
   A["Stream.<br/>acquireRelease<br/>(open file)"] -->|"yields"| B["Stream<Uint8Array>\n(file chunks)"]
@@ -1929,7 +1929,7 @@ Effect.runPromise(
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 79: Effect.cached — Time-Bounded Memoization
   accDescr: Graph with 4 nodes and 4 connections. Nodes: Effect.cached (timeToLive: 30s), execute effect, cached value, return cached (no re-execution). Connections: Effect.cached (timeToLive: 30s) to execute effect (first call), execute effect to cached value (cache result), cached value to return cached (no re-execution) (within 30s), cached value to execute effect (after 30s expires).
   A["Effect.cached<br/>(timeToLive: 30s)"] -->|"first call"| B["execute<br/>effect"]

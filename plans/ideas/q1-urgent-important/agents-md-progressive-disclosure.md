@@ -36,10 +36,10 @@ is no longer a hypothetical future obstruction.
 
 - **Instruction-File Size Budget Convention** — the gate that fails `AGENTS.md` over threshold and
   names progressive disclosure as the sole sanctioned remediation.
-  [budget convention](../../../repo-governance/conventions/structure/governance-word-budget.md)
+  [budget convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-word-budget.md)
 - **Progressive Disclosure principle** — the repo principle this refactor applies to the
   most-loaded instruction surface.
-  [principle](../../../repo-governance/principles/content/progressive-disclosure.md)
+  [principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/progressive-disclosure.md)
 - **Progressive disclosure (Nielsen Norman)** — the origin UX concept of showing summaries and
   deferring detail behind a request.
   [nngroup](https://www.nngroup.com/articles/progressive-disclosure/)

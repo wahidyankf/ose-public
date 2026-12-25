@@ -729,7 +729,7 @@ message via structural typing (a `Protocol`), and each responds in its own way.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 8: Method Call As Message
     accDescr: Graph with 4 nodes and 3 connections. Nodes: announce(speaker), which object?, Quack, Woof. Connections: announce(speaker) to which object? (speaker.speak()), which object? to Quack (Duck), which object? to Woof (Dog).
     A["announce(speaker)"]:::blue -->|"speaker.speak()"| B{"which object?"}:::blue
@@ -1404,7 +1404,7 @@ An in-memory SQLite query states "top 3 words by frequency" declaratively via
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 15: SQL Declarative Query
     accDescr: Graph with 5 nodes and 4 connections. Nodes: words table, per-word groups, (word, count) pairs, ranked pairs, top 3. Connections: words table to per-word groups (GROUP BY word), per-word groups to (word, count) pairs (COUNT(*)), (word, count) pairs to ranked pairs (ORDER BY count DESC, word), ranked pairs to top 3 (LIMIT 3).
     A["words table"]:::blue -->|"GROUP BY word"| B["per-word groups"]:::orange
@@ -1647,7 +1647,7 @@ for changes.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 17: Reactive Counter
     accDescr: Graph with 4 nodes and 2 connections. Nodes: counter.set(1), for fn in subscribers: fn(1), counter.set(2), for fn in subscribers: fn(2). Connections: counter.set(1) to for fn in subscribers: fn(1), counter.set(2) to for fn in subscribers: fn(2).
     A["counter.set(1)"]:::blue --> B["for fn in<br/>subscribers: fn(1)"]:::blue
@@ -1763,7 +1763,7 @@ that depends on it -- `recompute()` must be called explicitly to fire the datafl
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 18: Dataflow Two Cells
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Cell a = 1, Cell b = a.value + 1, a.value = 10 (write directly), b.recompute(). Connections: Cell a = 1 to Cell b = a.value + 1 (depends on), a.value = 10 (write directly) to Cell b = a.value + 1 (b NOT refreshed yet), b.recompute() to Cell b = a.value + 1 (reads a.value NOW).
     A["Cell a = 1"]:::blue -->|"depends on"| B["Cell b = a.value + 1"]:::orange
@@ -1880,7 +1880,7 @@ facts inside a comprehension acting as a search.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 19: Logic Family Facts
     accDescr: Graph with 3 nodes and 3 connections. Nodes: alice, bob, carol. Connections: alice to bob (parent), bob to carol (parent), alice to carol (inferred: grandparent).
     A["alice"]:::blue -->|parent| B["bob"]:::orange

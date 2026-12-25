@@ -612,7 +612,7 @@ fun main() {
 Ktor provides `HttpClient` for making outbound HTTP requests using the same coroutine-native API as the server. The client shares the serialization and content negotiation ecosystem with the server.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 63: Ktor Client for Outbound HTTP
   accDescr: Graph with 5 nodes and 6 connections. Nodes: Ktor Server Route Handler, HttpClient CIO Engine, External API, Data Class, Browser Client. Connections: Ktor Server Route Handler to HttpClient CIO Engine (GET /external), HttpClient CIO Engine to External API (HTTP Request), External API to HttpClient CIO Engine (JSON Response), HttpClient CIO Engine to Data Class (Deserialize), Data Class to Ktor Server Route Handler, Ktor Server Route Handler to Browser Client (HTTP Response).
   A["Ktor Server<br/>Route Handler"] -->|"GET /external"| B["HttpClient<br/>CIO Engine"]

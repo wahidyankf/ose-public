@@ -1,7 +1,7 @@
 # Standardize App Spec Trees — Parity Decisions
 
 **Historical decision record.** The current canonical corpus uses recursive `behaviours/` trees as
-defined by the [BDD standard](../../repo-governance/development/behaviour-driven-development.md).
+defined by the [BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md).
 Legacy `behavior/.../gherkin/` paths below are preserved as historical evidence, not current
 authoring guidance.
 
@@ -156,6 +156,6 @@ this plan corrected both the code and the convention doc.
 
 ## Related Documents
 
-- [Specs Directory Structure Convention](../../repo-governance/conventions/structure/specs-directory-structure.md)
-- [App README vs Specs Convention](../../repo-governance/conventions/structure/app-readme-vs-specs.md)
+- [Specs Directory Structure Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/specs-directory-structure.md)
+- [App README vs Specs Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/app-readme-vs-specs.md)
 - Plan: standardize-app-spec-trees

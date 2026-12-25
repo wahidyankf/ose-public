@@ -119,8 +119,8 @@ flowchart TD
 ## 5. Testing strategy (TDD)
 
 Tests are written **before** implementation (RED → GREEN → REFACTOR), per the
-[Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md),
-and satisfy the [Regression Test Mandate](../../../repo-governance/development/quality/regression-test-mandate.md)
+[Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md),
+and satisfy the [Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md)
 (the reproducing test fails before the fix, passes after, in the same commit/PR).
 
 | Acceptance criterion | Test level             | Location / command                                                                                                                          |
@@ -145,7 +145,7 @@ current per-line scanner and pass after the whole-content change.
   verification is by Rust unit/behavior tests and the coverage gates.
 - **Specs & Gherkin completeness**: **NOT** exempt — the rhino-cli scanner behavior changes, so a
   companion Gherkin scenario (AC-4) + `specs:behavior:coverage` gate are included, per
-  [Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md).
+  [Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md).
 
 ## 7. Dependencies
 
@@ -168,10 +168,10 @@ simply reverting the web-ui commit). No data migration, no config change, no sch
 sibling repos carry the same file at the same path
 [Repo-grounded — `ose-primer/apps/rhino-cli/src/application/speccoverage/checker.rs` and
 `ose-infra/...` both exist]. Propagation is a **direct byte-identical application**, not the
-[multi-repo parity **planning** workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+[multi-repo parity **planning** workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 — that workflow is scoped to _authoring_ one full plan-document-per-repo via a grilled deviation
 matrix, and does not itself execute anything — nor the heavier
-[plan-multi-repo-parity-planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md),
+[plan-multi-repo-parity-planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md),
 which composes planning AND execution across repos behind its own three-grill contract for objectives
 that need per-repo deviation grilling. Neither applies here because there is no cross-repo design
 deviation to grill (the change is a single verbatim diff applied identically to all three repos, per

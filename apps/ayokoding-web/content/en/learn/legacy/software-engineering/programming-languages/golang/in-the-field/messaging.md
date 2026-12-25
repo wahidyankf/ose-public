@@ -26,7 +26,7 @@ Messaging systems enable asynchronous communication between services, decoupling
 ## Pub/Sub Messaging Pattern
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Pub/Sub Messaging Pattern
     accDescr: Graph with 11 nodes and 10 connections. Nodes: Publisher (Order Service), Message Broker (NATS/RabbitMQ/ Kafka), Publisher (Payment Service), Subscriber 1 (Email Service), Subscriber 2 (Inventory Service), Subscriber 3 (Analytics Service), Subscriber 4 (Accounting Service), Email System, Inventory DB, Analytics DB, Accounting DB. Connections: Publisher (Order Service) to Message Broker (NATS/RabbitMQ/ Kafka) (Publish: order.created), Publisher (Payment Service) to Message Broker (NATS/RabbitMQ/ Kafka) (Publish: payment.processed), Message Broker (NATS/RabbitMQ/ Kafka) to Subscriber 1 (Email Service) (Subscribe: order.*), Message Broker (NATS/RabbitMQ/ Kafka) to Subscriber 2 (Inventory Service) (Subscribe: order.created), Message Broker (NATS/RabbitMQ/ Kafka) to Subscriber 3 (Analytics Service) (Subscribe: order.*), Message Broker (NATS/RabbitMQ/ Kafka) to Subscriber 4 (Accounting Service) (Subscribe: payment.*), Subscriber 1 (Email Service) to Email System (Send email), Subscriber 2 (Inventory Service) to Inventory DB (Update stock), Subscriber 3 (Analytics Service) to Analytics DB (Track metrics), Subscriber 4 (Accounting Service) to Accounting DB (Record transaction).
     Publisher1["Publisher<br/>(Order Service)"] -->|"Publish:<br/>order.created"| Broker["Message Broker<br/>(NATS/RabbitMQ/<br/>Kafka)"]

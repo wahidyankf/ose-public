@@ -17,7 +17,7 @@
 > **Multi-repo note**: this plan is authored in `ose-public`. Phases 0–2 execute here. Phases 3–4
 > execute in `ose-primer` and `ose-infra` respectively — each begins by copying this plan folder into
 > the sibling repo (per the
-> [multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)).
+> [multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)).
 > `ose-infra` is a normal, non-bare repository — `git status`/`git reset --hard`/`git revert` all
 > work at the top level exactly as in `ose-public`/`ose-primer`. It is worked via the same
 > `worktrees/<name>/` convention as the other two repos (see the `## Worktree` section above); no
@@ -39,8 +39,8 @@ deleting the worktree after the plan is archived and pushed. This worktree hosts
 (`ose-public` execution); Phases 3–4 operate in their own sibling-repo worktrees per the multi-repo
 note above.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ---
 
@@ -440,7 +440,7 @@ plus two discovered during this phase, both net-additive (not missing mechanism)
 
 - [x] [AI] Push each repo's changes to `origin main`.
   - **Done** (2026-07-02): public `977c0f767` (Phase 3-5 doc/fix batch) then `c439c4ee5` (emoji-violation follow-up fix), both pushed clean. primer `1fe1df7af` then `92211a259`, both pushed clean. infra required 2 push attempts — the first `sh .husky/pre-push` run inside the commit flow caught a genuine, previously-undetected `.codex/agents/` binding-convention violation (fixed, see below); final push `b48423937` succeeded.
-- [x] [AI] Monitor GitHub Actions per [ci-post-push-verification](../../../repo-governance/development/workflow/ci-post-push-verification.md) — poll every 2 minutes, one `gh run view --json status,conclusion` per wakeup, never `gh run watch`. Watch `pr-quality-gate.yml` and `main-ci.yml` in ose-public and ose-primer; watch `pr-quality-gate.yml`, `main-ci.yml`, and infra's IaC-specific jobs in ose-infra.
+- [x] [AI] Monitor GitHub Actions per [ci-post-push-verification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-post-push-verification.md) — poll every 2 minutes, one `gh run view --json status,conclusion` per wakeup, never `gh run watch`. Watch `pr-quality-gate.yml` and `main-ci.yml` in ose-public and ose-primer; watch `pr-quality-gate.yml`, `main-ci.yml`, and infra's IaC-specific jobs in ose-infra.
   - **Done**: monitored the first push's runs (all 3 repos) and the follow-up fix push's runs.
 - [x] [AI] Verify all watched workflows report `success` in all three repos.
   - **Done** (2026-07-02/03): first push's `main-ci`/`pr-quality-gate` went red in public and primer.

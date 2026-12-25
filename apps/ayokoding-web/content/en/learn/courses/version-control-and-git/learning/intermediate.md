@@ -249,7 +249,7 @@ what `feature` adds beyond `main`, regardless of how many commits are behind eit
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 33: Diff Two Branches
     accDescr: Graph with 3 nodes and 2 connections. Nodes: main tip, feature tip, feature.txt added. Connections: main tip to feature tip (git diff main..feature), feature tip to feature.txt added (diff output).
     B["main tip"]:::blue -.->|"git diff<br/>main..feature"| F["feature tip"]:::orange
@@ -392,7 +392,7 @@ other branch's tip -- no new commit is created, and history stays perfectly line
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 36: A Fast-Forward Merge
     accDescr: Graph with 4 nodes and 3 connections. Nodes: initial, feature change, main (before), main (after merge). Connections: initial to feature change, main (before) to initial, main (after merge) to feature change.
     A["initial"]:::blue --> B["feature change"]:::teal
@@ -454,7 +454,7 @@ even when a fast-forward was possible -- preserving the feature branch as a visi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 37: Force a Merge Commit with --no-ff
     accDescr: Graph with 3 nodes and 3 connections. Nodes: initial, feature change, Merge commit (two parents). Connections: initial to feature change, initial to Merge commit (two parents), feature change to Merge commit (two parents).
     I["initial"]:::blue --> Fc["feature change"]:::orange
@@ -519,7 +519,7 @@ automatically into one new commit with two parent lines -- a real three-way merg
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 38: A Clean Three-Way Merge
     accDescr: Graph with 4 nodes and 4 connections. Nodes: common ancestor, main: edit b.txt, feature: edit a.txt, merge commit combines both. Connections: common ancestor to main: edit b.txt, common ancestor to feature: edit a.txt, main: edit b.txt to merge commit combines both, feature: edit a.txt to merge commit combines both.
     Base["common ancestor"]:::blue --> MainTip["main: edit b.txt"]:::orange
@@ -593,7 +593,7 @@ automatically -- it reports a conflict and leaves the merge unfinished rather th
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 39: Create a Merge Conflict
     accDescr: Graph with 4 nodes and 4 connections. Nodes: shared line, main: main version, feature: feature version, CONFLICT same line, two versions. Connections: shared line to main: main version, shared line to feature: feature version, main: main version to CONFLICT same line, two versions, feature: feature version to CONFLICT same line, two versions.
     Base["shared line"]:::brown --> MainEdit["main: main version"]:::orange
@@ -823,7 +823,7 @@ brand-new hash, and the result is a single straight line instead of a fork.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 43: Rebase onto Main
     accDescr: Graph with 4 nodes and 3 connections. Nodes: initial, main commit 1, feature commit 1 (replayed, new hash), feature commit 2 (replayed, new hash). Connections: initial to main commit 1, main commit 1 to feature commit 1 (replayed, new hash), feature commit 1 (replayed, new hash) to feature commit 2 (replayed, new hash).
     I["initial"]:::blue --> M1["main commit 1"]:::blue
@@ -1253,12 +1253,12 @@ graph TB
     accTitle: Example 50: Merge vs. Rebase -- Same Change, Different History
     accDescr: Graph with 7 nodes and 6 connections. Nodes: initial, main advances, merge commit, branch-a work, initial, main advances, branch-b work (replayed). Connections: initial to main advances, main advances to merge commit, initial to branch-a work, branch-a work to merge commit, initial to main advances, main advances to branch-b work (replayed).
     subgraph Merge["By merge: fork +<br/>rejoin"]
-        direction LR
+        direction TB
         M1["initial"]:::blue --> M2["main advances"]:::blue --> MM["merge commit"]:::teal
         M1 --> MA["branch-a work"]:::orange --> MM
     end
     subgraph Rebase["By rebase: single<br/>line"]
-        direction LR
+        direction TB
         R1["initial"]:::blue --> R2["main advances"]:::blue --> R3["branch-b work'<br/>(replayed)"]:::teal
     end
 
@@ -1345,7 +1345,7 @@ working tree are left completely untouched, so the undone commit's change reappe
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 51: Reset --soft
     accDescr: Graph with 3 nodes and 0 connections. Nodes: HEAD moves back, index: UNCHANGED (change stays staged), working tree: UNCHANGED.
     HEAD["HEAD moves back"]:::blue
@@ -1551,7 +1551,7 @@ its effect while leaving the original commit fully intact in history.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 55: Revert a Commit
     accDescr: Graph with 3 nodes and 2 connections. Nodes: initial, buggy change, Revert buggy change (new, inverse commit). Connections: initial to buggy change, buggy change to Revert buggy change (new, inverse commit).
     A["initial"]:::blue --> B["buggy change"]:::orange

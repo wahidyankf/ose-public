@@ -28,7 +28,7 @@ explicitly out of scope for this plan** — that is a separate, future invocatio
 
 Because no existing workflow type describes "a recurring sweep/reorganization over already-existing
 docs, with no iterate-to-zero-findings loop and no new plan as terminal deliverable," this plan
-also amends [`workflow-naming.md`](../../../repo-governance/conventions/structure/workflow-naming.md)
+also amends [`workflow-naming.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/workflow-naming.md)
 to add a fifth Type Vocabulary token, `grooming`, before the workflow file itself can be named
 compliantly.
 

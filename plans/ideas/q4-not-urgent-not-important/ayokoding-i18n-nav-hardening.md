@@ -35,7 +35,7 @@ and captured; filing now preserves it before it decays.
 - Next.js i18n routing and localized-slug patterns —
   [Next.js internationalization docs](https://nextjs.org/docs/app/building-your-application/routing/internationalization).
 - The repo's own `Accessibility First` principle (WCAG AA) —
-  [accessibility-first](../../../repo-governance/principles/content/accessibility-first.md).
+  [accessibility-first](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/accessibility-first.md).
 - The truncate-with-ellipsis-plus-title tree-navigator pattern (standard file-tree/IDE sidebars).
 - The just-completed `ayokoding-learning-path-01-url-restructure` plan, whose Phase-5 retest is the
   provenance of every finding here.

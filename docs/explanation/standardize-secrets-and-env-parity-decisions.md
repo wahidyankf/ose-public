@@ -125,7 +125,7 @@ an explicitly-blessed unprefixed shared name, not an oversight.
 > flag, then the prefixed variable, then the compiled-in default. The premise that renaming `PORT`
 > "would break `nx dev <app>`" was retired by `scripts/next-with-port.mjs`, which resolves the port
 > before Next.js starts and assigns `process.env.PORT` itself. See the
-> [Environment Variable Naming Standard](../../repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md)
+> [Environment Variable Naming Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards/environment-variable-naming-standard.md)
 > for the rule now in force. The text below is kept as the historical record of what was decided.
 
 **Decision (historical)**: In Next.js webs (`organiclever-www`, and the retired `ose-www` and the former ayokoding Next.js sites), `PORT` stays
@@ -147,4 +147,4 @@ All four policy decisions are aligned across both sibling repos after this plan.
 structural delta is Decision 6 (Next.js `PORT` vs backend `PORT`) — a necessary consequence of the
 mixed web/backend topology in ose-public that does not exist in the private sibling.
 
-See: [`secrets-and-env-standards.md`](../../repo-governance/conventions/security/secrets-and-env-standards.md)
+See: [`secrets-and-env-standards.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md)

@@ -3614,7 +3614,7 @@ React Query simplifies server state management with automatic caching, refetchin
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 16: React Query Basics
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Component mounts useQuery fires, React Query Cache, isLoading: true UI: spinner, data: result UI: renders data, error: Error UI: error message, 60s stale timeout. Connections: Component mounts useQuery fires to React Query Cache (fetch /api/data), React Query Cache to isLoading: true UI: spinner (loading state), React Query Cache to data: result UI: renders data (success), React Query Cache to error: Error UI: error message (error), 60s stale timeout to Component mounts useQuery fires (background refetch).
     A["Component mounts<br/>useQuery fires"] -->|"fetch /api/data"| B["React Query Cache"]
@@ -3793,7 +3793,7 @@ Mutations handle data modifications (POST, PUT, DELETE). Use useMutation for cre
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 17: React Query Mutations
     accDescr: Graph with 5 nodes and 4 connections. Nodes: useMutation hook, POST /api/donations, queryClient. invalidate (donations), use Query(donations) updated data, Show error toast. Connections: useMutation hook to POST /api/donations (mutate(new Donation)), POST /api/donations to queryClient. invalidate (donations) (onSuccess), queryClient. invalidate (donations) to use Query(donations) updated data (triggers refetch), POST /api/donations to Show error toast (onError).
     A["useMutation hook"] -->|"mutate(new<br/>Donation)"| B["POST /api/donations"]

@@ -25,7 +25,7 @@ created: 2026-02-09
 
 **This document is OSE Platform-specific**, defining how to visualize DDD bounded contexts in C4 diagrams for THIS codebase.
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md)
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md)
 
 ## Purpose
 
@@ -117,7 +117,7 @@ This document defines **authoritative standards** for visualizing DDD bounded co
 ### System Context (Enterprise Context Map)
 
 ```mermaid
-graph LR
+graph TD
     accTitle: System Context Enterprise Context Map
     accDescr: Donation Management Context leads to Beneficiary Registry Context; Zakat Calculation Context leads to Payment Context; Donation Management Context leads to Payment Context; Zakat Calculation Context leads to Compliance Reporting External; and 1 more links.
     ZC["Zakat Calculation<br/>Context"]:::blue
@@ -143,7 +143,7 @@ graph LR
 **Frontend and API layer:**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Container Diagram Single System with Multiple Contexts
     accDescr: Zakat Web UI Container: Next.js User interface leads to Zakat Calculation Context Container: Spring Boot Calculate Zakat; Zakat Web UI Container: Next.js User interface leads to Donation Management Container: Spring Boot Manage campaigns; and 1 more links.
     ZakatWeb["Zakat Web UI<br/>[Container: Next.js]<br/>User interface"]:::blue
@@ -162,7 +162,7 @@ graph LR
 **Persistence and messaging layer:**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Container Diagram Single System with Multiple Contexts 2
     accDescr: Zakat Calculation Container: Spring Boot leads to Zakat Database Container: PostgreSQL Zakat assessment storage; Zakat Calculation Container: Spring Boot leads to Event Bus Container: RabbitMQ Domain events; and 3 more links.
     ZakatAPI["Zakat Calculation<br/>[Container: Spring<br/>Boot]"]:::blue
@@ -192,7 +192,7 @@ graph LR
 **Example: Zakat Calculation Context Internals**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: OPTIONAL: Show Aggregates and Domain Services
     accDescr: Zakat Controller Component: REST Controller HTTP endpoints leads to Calculation Service Component: Domain Service Orchestrates calculations; Calculation Service Component: Domain Service Orchestrates calculations leads to Assessment Aggregate Component: Aggregate Root Zakat assessment lifecycle; and 3 more links.
     Controller["Zakat Controller<br/>[Component: REST<br/>Controller]<br/>HTTP endpoints"]:::blue
@@ -261,4 +261,4 @@ Before committing a bounded context visualization, verify:
 
 ## Principles Implemented
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By explicitly labeling context mapping patterns on relationships and showing clear bounded context boundaries, architectural decisions become visible rather than hidden in code.
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By explicitly labeling context mapping patterns on relationships and showing clear bounded context boundaries, architectural decisions become visible rather than hidden in code.

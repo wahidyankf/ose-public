@@ -2402,7 +2402,7 @@ Continuous Integration runs tests automatically on every commit. Configure CI to
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 53: CI/CD Integration for TDD
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Code Push, Unit + Integration Tests, Build, Deploy. Connections: Code Push to Unit + Integration Tests, Unit + Integration Tests to Build, Build to Deploy.
     A[Code Push]
@@ -2707,7 +2707,7 @@ Test data builders create complex test objects with readable, maintainable code.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 56: Test Data Builders Pattern
     accDescr: Graph with 4 nodes and 3 connections. Nodes: UserBuilder.new, .withName + .withRole .inOrganization, .build(), User Object. Connections: UserBuilder.new to .withName + .withRole .inOrganization, .withName + .withRole .inOrganization to .build(), .build() to User Object.
     A[UserBuilder.new]

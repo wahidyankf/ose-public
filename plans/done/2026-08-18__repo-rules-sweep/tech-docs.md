@@ -279,7 +279,7 @@ one.
 
 ## 10. Stated Deviation — One Atomic PR
 
-[PRs Open at Delivery Boundaries](../../../repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-boundary-test.md)
+[PRs Open at Delivery Boundaries](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-boundary-test.md)
 requires a delivery boundary to be a **reviewable whole**. A single PR carrying ~2092 renames plus
 editorial boundary rework across 176 directories fails that clause, and it is chosen anyway at the
 maintainer's explicit direction after the alternatives (per-subtree, per-directory) were presented

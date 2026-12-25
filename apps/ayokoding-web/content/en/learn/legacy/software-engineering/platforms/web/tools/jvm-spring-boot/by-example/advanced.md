@@ -425,7 +425,7 @@ class ReactiveUserClient(
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 42: WebClient - Reactive Non-Blocking Client
     accDescr: Flowchart with 6 nodes and 4 connections. Nodes: RestTemplate, Thread Waits, Response, WebClient, Thread Released, Callback on Response. Connections: RestTemplate to Thread Waits (Blocking), Thread Waits to Response, WebClient to Thread Released (Non-Blocking), Thread Released to Callback on Response.
     A[RestTemplate] -->|Blocking| B[Thread Waits]

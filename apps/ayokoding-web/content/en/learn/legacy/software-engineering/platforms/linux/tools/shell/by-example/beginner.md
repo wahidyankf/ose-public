@@ -21,7 +21,7 @@ The `echo` command outputs text to stdout, supporting variable expansion, escape
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 4 nodes and 3 connections. Nodes: stdin, echo command, Terminal / pipe, File. Connections: stdin to echo command (keyboard/pipe), echo command to Terminal / pipe (stdout), echo command to File (with >).
     A[stdin] -->|keyboard/pipe| B[echo command]
@@ -715,7 +715,7 @@ Pipes connect commands by sending stdout of one command to stdin of the next, en
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 4 connections. Nodes: cmd1, cmd2, cmd3, Terminal / File, stdin. Connections: cmd1 to cmd2 (stdout→stdin), cmd2 to cmd3 (stdout→stdin), cmd3 to Terminal / File (stdout), stdin to cmd1 (input).
     A[cmd1] -->|stdout→stdin| B[cmd2]
@@ -2766,7 +2766,7 @@ Here documents (`<<`) allow multi-line input to commands, while here strings (`<
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Script Source << EOF ... EOF, Shell Buffer, Command cat / sql / ssh, Output / File, Here String <<< word. Connections: Script Source << EOF ... EOF to Shell Buffer (multi-line text), Shell Buffer to Command cat / sql / ssh (stdin), Command cat / sql / ssh to Output / File (stdout), Here String <<< word to Command cat / sql / ssh (single line).
     A[Script Source<br/>&lt;&lt; EOF ... EOF] -->|multi-line text| B[Shell Buffer]

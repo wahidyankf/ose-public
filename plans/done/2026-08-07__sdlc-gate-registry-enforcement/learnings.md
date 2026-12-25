@@ -41,7 +41,7 @@ otherwise a mechanically correct copy step can revert newer work or fail before 
 baseline.
 
 **Home**: routed inline — added a "Survey freshness" paragraph to
-[`plan-multi-repo-parity-planning.md` § Step 1](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md#step-1--parity-set-survey-per-repo-parallelizable),
+[`plan-multi-repo-parity-planning.md` § Step 1](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md#step-1--parity-set-survey-per-repo-parallelizable),
 directing execution to re-run the survey live immediately before executing a phase with copy-ready
 artifacts, rather than trusting a stale prior inventory.
 
@@ -57,7 +57,7 @@ that the generate-and-validate pattern should be the default for any invariant s
 file, not a special case reserved for bindings.
 
 **Home**: routed inline — new practice
-[`mechanize-cross-file-invariants.md`](../../../repo-governance/development/practice/mechanize-cross-file-invariants.md),
+[`mechanize-cross-file-invariants.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/mechanize-cross-file-invariants.md),
 registered in `repo-governance/development/practice/README.md`, generalizing the existing
 generate-and-validate prior art (harness bindings, `repo-config.yml` schema parity, git hooks,
 `lint-staged` emission) into one named practice.
@@ -82,7 +82,7 @@ scoped, well-reasoned CI fix needs its resulting expression manually truth-table
 operand is involved, not just spot-checked against the one case that motivated it.
 
 **Home**: routed inline — added an "Expression Safety" subsection to
-[`ci-conventions.md` § GitHub Actions Conventions](../../../repo-governance/development/infra/ci-conventions.md#expression-safety),
+[`ci-conventions.md` § GitHub Actions Conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/ci-conventions.md#expression-safety),
 which also documents the `env:`-indirection expression-injection pattern `gate validate`'s
 `validate_ci_matrix_contract` enforces (previously enforced in code with no governance-doc backing).
 
@@ -114,7 +114,7 @@ verification." This should NOT be read as precedent for skipping CI when a repo'
 does enforce required checks, or when the blocker's root cause is unconfirmed/internal.
 
 **Home**: routed inline — generalized (repo/PR-number stripped) into
-[`ci-blocker-resolution.md` § Operational CI-Availability Exceptions](../../../repo-governance/development/quality/ci-blocker-resolution.md#operational-ci-availability-exceptions),
+[`ci-blocker-resolution.md` § Operational CI-Availability Exceptions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md#operational-ci-availability-exceptions),
 merged with the four related PR #22 instances below into one exception class with a shared
 verification checklist.
 
@@ -178,7 +178,7 @@ confirmation step is treated as non-blocking during the outage.
 **Home**: routed inline — repo-relevance gate applies (this instance is private-sibling-sourced), so
 only the generalized, repo-agnostic failure signature (webhook-trigger absence, distinct from job
 cancellation) was folded into
-[`ci-blocker-resolution.md` § Operational CI-Availability Exceptions](../../../repo-governance/development/quality/ci-blocker-resolution.md#operational-ci-availability-exceptions)
+[`ci-blocker-resolution.md` § Operational CI-Availability Exceptions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md#operational-ci-availability-exceptions)
 — no private-sibling-specific detail (repo name, PR number, runner-pool identity, branch-protection
 tier) was carried into this `ose-public` document.
 
@@ -247,7 +247,7 @@ catch exactly that kind of silent divergence.
 **Home**: routed inline — repo-relevance gate applies (this instance is private-sibling-sourced, PR
 #22), so only the generalized mechanism (not the repo name, PR number, or specific `package.json`
 diff) was folded into
-[`pr-merge-protocol.md` § Resolving Merge Conflicts in Generated Files](../../../repo-governance/development/workflow/pr-merge-protocol.md#resolving-merge-conflicts-in-generated-files),
+[`pr-merge-protocol.md` § Resolving Merge Conflicts in Generated Files](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md#resolving-merge-conflicts-in-generated-files),
 cross-linked from the new `mechanize-cross-file-invariants.md` practice.
 
 ### PR #22's final CI gate hit a distinct infra failure class: self-hosted-runner filesystem permission, not a GitHub outage
@@ -281,7 +281,7 @@ follow-up, not fixed here since it requires host-level access this session doesn
 **Home**: routed inline — repo-relevance gate applies (private-sibling-sourced); the generalized
 failure signature ("a generic, identical failure across many otherwise-unrelated matrix legs, traced
 to a shared setup step") was folded into
-[`ci-blocker-resolution.md` § Operational CI-Availability Exceptions](../../../repo-governance/development/quality/ci-blocker-resolution.md#operational-ci-availability-exceptions)
+[`ci-blocker-resolution.md` § Operational CI-Availability Exceptions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md#operational-ci-availability-exceptions)
 signature list, alongside the webhook-drop and job-cancellation signatures. No private-sibling-specific
 detail (repo name, PR number, the `/usr/share/dotnet` path, the runner label) was carried into
 `ose-public`.

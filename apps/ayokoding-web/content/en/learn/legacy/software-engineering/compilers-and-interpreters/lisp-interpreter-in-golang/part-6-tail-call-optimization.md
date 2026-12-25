@@ -15,7 +15,7 @@ When a function calls another function, the runtime pushes a **stack frame** ont
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: The Call Stack
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: fact(0) n=0, return 1 ← top of stack, fact(1) n=1, waiting for fact(0), fact(2) n=2, waiting for fact(1), fact(3) n=3, waiting for fact(2), fact(4) n=4, waiting for fact(3), main ← bottom of stack. Connections: fact(0) n=0, return 1 ← top of stack to fact(1) n=1, waiting for fact(0), fact(1) n=1, waiting for fact(0) to fact(2) n=2, waiting for fact(1), fact(2) n=2, waiting for fact(1) to fact(3) n=3, waiting for fact(2), fact(3) n=3, waiting for fact(2) to fact(4) n=4, waiting for fact(3), fact(4) n=4, waiting for fact(3) to main ← bottom of stack.
     subgraph Stack["Call stack for (fact<br/>4)"]
@@ -110,7 +110,7 @@ Go does not perform tail-call optimization. Every function call — including a 
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Why Gos Runtime Gives Us No Help
     accDescr: Flowchart with 1 nodes and 0 connections. Nodes: eval calls apply apply calls eval Go runtime grows stack no optimization possible.
     FS1["eval calls apply<br/>apply calls eval<br/>Go runtime grows<br/>stack<br/>no optimization<br/>possible"]
@@ -124,7 +124,7 @@ flowchart LR
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Why Gos Runtime Gives Us No Help
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: eval calls apply apply calls eval, each call = new Go frame not a direct tail call. Connections: eval calls apply apply calls eval to each call = new Go frame not a direct tail call.
     SC1["eval calls apply<br/>apply calls eval"] --> SC2["each call = new Go<br/>frame<br/>not a direct tail<br/>call"]
@@ -144,7 +144,7 @@ Before transforming the evaluator, we must identify which `eval` calls are in ta
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Identifying Tail Positions in the Evaluator
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: eval, test in (if test ...) result used to branch, operator in (f a b) result used as procedure, each arg in (f a b) result collected into slice. Connections: eval to test in (if test ...) result used to branch, eval to operator in (f a b) result used as procedure, eval to each arg in (f a b) result collected into slice.
     EV["eval"] --> NT1["test in (if test<br/>...)<br/>result used to<br/>branch"]
@@ -162,7 +162,7 @@ flowchart LR
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Identifying Tail Positions in the Evaluator
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: eval, consequent in (if t ...), alternate in (if f ...), last expr in (begin ...), body in lambda application, expanded form in let /cond. Connections: eval to consequent in (if t ...), eval to alternate in (if f ...), eval to last expr in (begin ...), eval to body in lambda application, eval to expanded form in let /cond.
     EV["eval"] --> TP1["consequent in (if #t<br/>...)"]
@@ -475,7 +475,7 @@ The trampoline is closely related to **continuation-passing style** (CPS) — a 
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Continuation-Passing Style
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: fact(n) = n * fact(n-1), result flows back through call stack. Connections: fact(n) = n * fact(n-1) to result flows back through call stack.
     D1["fact(n) = n *<br/>fact(n-1)"] --> D2["result flows back<br/>through call stack"]
@@ -523,28 +523,28 @@ flowchart TB
     accTitle: The Complete Interpreter: All Six Parts
     accDescr: Flowchart with 18 nodes and 12 connections. Nodes: (fact 5), tokenize, parse, LispVal tree, eval, apply, *Env chain, define · if · lambda · begin, Closures capture *Env, let · cond (desugar), REPL loop read→eval→print, for loop + continue replace tail eval calls, and 6 more. Connections: (fact 5) to tokenize, tokenize to parse, parse to LispVal tree, eval to apply (mutual recursion), *Env chain to eval, define · if · lambda · begin to Closures capture *Env, let · cond (desugar) to REPL loop read→eval→print, for loop + continue replace tail eval calls to O(1) stack for tail calls, P2 to P3, P3 to P4, P4 to P5, P5 to P6.
     subgraph P2["Part 2: Front End"]
-        direction LR
+        direction TB
         src["(fact 5)"] --> tok["tokenize"] --> par["parse"] --> ast["LispVal tree"]
     end
 
     subgraph P3["Part 3: Eval/Apply<br/>Core"]
-        direction LR
+        direction TB
         ev["eval"] <-->|"mutual recursion"| ap["apply"]
         en["*Env chain"] --> ev
     end
 
     subgraph P4["Part 4: Special<br/>Forms"]
-        direction LR
+        direction TB
         sf["define · if · lambda<br/>· begin"] --> cl["Closures<br/>capture *Env"]
     end
 
     subgraph P5["Part 5: Sugar + REPL"]
-        direction LR
+        direction TB
         ds["let · cond<br/>(desugar)"] --> rp["REPL loop<br/>read→eval→print"]
     end
 
     subgraph P6["Part 6: TCO"]
-        direction LR
+        direction TB
         lp["for loop + continue<br/>replace tail eval<br/>calls"] --> ss["O(1) stack<br/>for tail calls"]
     end
 

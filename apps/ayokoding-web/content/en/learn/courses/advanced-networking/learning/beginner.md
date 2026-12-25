@@ -763,7 +763,7 @@ remembers this mapping so the reply can be routed back to the correct private ho
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 12: NAT Translation -- a Packet Crossing the Gateway
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Private host src 192.168.x.10:51000, NAT gateway rewrites source address:port, Public Internet src rewritten to 203.0.113.5:40000. Connections: Private host src 192.168.x.10:51000 to NAT gateway rewrites source address:port, NAT gateway rewrites source address:port to Public Internet src rewritten to 203.0.113.5:40000.
     A["Private host<br/>src<br/>192.168.x.10:51000"]:::blue --> G{"NAT gateway<br/>rewrites source<br/>address:port"}:::orange

@@ -23,7 +23,7 @@ the suites enforce.
 | `ayokoding-www-fe-e2e` | Old Next.js standalone server on 3101, manifests fixture, drafts shown                        | `retries: process.env.CI ? 2 : 0`; `timeout: 150000` justified by retries; `support/resilient-request.ts` (`getResilient`, one retry inside the call, used 30 times); Chromium only in CI. |
 | `ayokoding-web-e2e`    | Go binary on 3191, fixture corpus, three browsers, `retries: 0`, `reuseExistingServer: false` | Fixture only: nothing proves the app against the real corpus. One home owns both HTTP and browser scenarios.                                                                               |
 
-The repository rule is [Flaky Tests Are Defects](../../../../repo-governance/development/workflow/test-driven-development/flaky-tests-are-defects.md):
+The repository rule is [Flaky Tests Are Defects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development/flaky-tests-are-defects.md):
 no retry, sleep, widened timeout, loosening, skip, or quarantine. The two old homes break it, so the
 rebuilt homes must not inherit their configuration or helper.
 
@@ -50,7 +50,7 @@ configs run `not @fixture`; the fixture config runs `@fixture and not @fixture-u
 runs `@fixture-unavailable`. Until `P5-Cache` the be home has no unavailable-catalog config and no `@fixture-unavailable` scenario. `ayokoding-web-fe-e2e` has one fixture config, `playwright.fixture.config.ts`, from `P3-Corpus` until `P5-Surfaces`; it runs only the htmx spec, because that spec asserts fixture-only content. No browser feature file needs fixture data.
 
 The HTTP-only files and the scenarios moved into them are listed in [008](./008-bdd-delta-map.md#existing-scenarios-that-move-to-the-http-home).
-Rule C13 of the [test and gate contract](../../../../repo-governance/development/quality/checks/test-and-gate-contract/005-behaviour-corpus.md)
+Rule C13 of the [test and gate contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/checks/test-and-gate-contract/005-behaviour-corpus.md)
 reads only the exemption tags, so moving scenarios between files and adding `@real-corpus`, `@fixture`, or `@fixture-unavailable` is expected not to change coverage
 accounting; the RED step of `P3-E2E` proves it with `test:behaviour:coverage` before and after.
 

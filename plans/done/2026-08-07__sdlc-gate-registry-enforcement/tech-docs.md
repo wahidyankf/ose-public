@@ -1293,7 +1293,7 @@ sequencing constraint that made Phase 11 blocking in the first place, applied ba
   variables the current workflows already read.
 - **No git history rewrite is used anywhere in this plan.** Rollback is `git revert`, never
   `reset --hard`, `push --force`, or a branch deletion — per
-  [No Destructive Git Operations](../../../repo-governance/development/workflow/no-destructive-git-operations.md).
+  [No Destructive Git Operations](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/no-destructive-git-operations.md).
 - **The retired `deps-audit.yml` is renamed, not deleted.** Reverting Phase 2 restores the original
   filename and `name:` field together, so a scheduled run that fires mid-rollback finds one workflow
   under one name in either state.

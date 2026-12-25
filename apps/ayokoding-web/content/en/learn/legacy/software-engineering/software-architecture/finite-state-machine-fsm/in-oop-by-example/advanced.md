@@ -384,7 +384,7 @@ The Supplier FSM state gates which suppliers are selectable for new POs — a gu
 stateDiagram-v2
     accTitle: Example 52: Supplier State Consequences on PO Selection
     accDescr: State diagram with 11 items: Supplier Eligibility, Pending, Blocked, Approved, Allowed, Suspended, Blacklisted, NewPO, Rejected, Pending pending, Suspended suspended. Relationships: Pending to Blocked: supplierEligibleForPO = false; Approved to Allowed: supplierEligibleForPO = true; Suspended to Blocked: supplierEligibleForPO = false; Blacklisted to Blocked: supplierEligibleForPO = false; Allowed to NewPO: PO can be created; Blocked to Rejected: PO creation rejected.
-    direction LR
+    direction TB
     state "Supplier Eligibility" as Check {
         Pending --> Blocked: supplierEligibleForPO = false
         Approved --> Allowed: supplierEligibleForPO = true
@@ -2855,7 +2855,7 @@ A payment disbursement has two parallel concerns: the financial transfer and the
 stateDiagram-v2
     accTitle: Example 60: Parallel Regions — Payment + Notification
     accDescr: State diagram with 13 items: start or end, Disbursing, Transferring, Notifying, Pending, Sent, Confirmed, Failed, Queued, Delivered, Completed, PartiallyFailed, and 1 more. Relationships: start or end to Disbursing; start or end to Transferring; start or end to Notifying; start or end to Pending; Pending to Sent: initiate; Sent to Confirmed: bank_ack; Sent to Failed: bank_error; start or end to Queued; Queued to Delivered: delivered; Queued to Failed: notify_error; Disbursing to Completed: both confirmed; Disbursing to PartiallyFailed: one failed.
-    direction LR
+    direction TB
     [*] --> Disbursing
     state Disbursing {
         [*] --> Transferring
@@ -3749,7 +3749,7 @@ The `Payment` statechart uses all three statechart concepts: a hierarchical `Act
 stateDiagram-v2
     accTitle: Example 63: Statechart — Combining Hierarchical + Parallel + History
     accDescr: State diagram with 13 items: start or end, Active, Disbursing, TransferPending, NotifyQueued, TransferConfirmed, NotifyDelivered, TemporarilyFailed, Completed, Reversed, Completed completed, TemporarilyFailed failed, and 1 more. Relationships: start or end to Active; start or end to TransferPending; start or end to NotifyQueued; TransferPending to TransferConfirmed: bank_ack; NotifyQueued to NotifyDelivered: notify_ok; Disbursing to TemporarilyFailed: any_failure; TemporarilyFailed to Disbursing: retry (restores [H]); Active to Completed: both_regions_done; Active to Reversed: recall.
-    direction LR
+    direction TB
     [*] --> Active
     state Active {
         [H] --> Disbursing

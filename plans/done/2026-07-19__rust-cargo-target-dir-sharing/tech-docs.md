@@ -112,7 +112,7 @@ sequenceDiagram
 ```
 
 Worktree provisioning already runs `npm install` + `npm run doctor -- --fix` in the root worktree
-per [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)
+per [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
 [Repo-grounded], and `npm run doctor -- --fix` forwards `--fix` to the Rust doctor
 [Repo-grounded — `package.json` `doctor` script is `cargo run … -- doctor`, so `-- --fix` appends
 `--fix`]. So no wiring change is needed: the doctor's existing entry point covers both the repo-init
@@ -406,7 +406,7 @@ then `doctor --fix` discards that plain target and symlinks it; subsequent build
 
 Unlike the earlier `scripts/`-based draft, this plan **creates observable new behavior in
 `apps/rhino-cli/**` source\*\*, so the Specs & Gherkin two-path completeness rule applies
-[Repo-grounded — [Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md)].
+[Repo-grounded — [Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)].
 The plan therefore carries:
 
 - A new `.feature` file `specs/apps/rhino/behavior/rhino-cli/gherkin/system/cargo-target-share.feature`

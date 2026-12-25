@@ -11,7 +11,7 @@ scale with the same parameter.
 shared target directory, so new worktrees build into crate-local `target/` directories and the
 contention below no longer arises. This idea matters again only if upstream Rhino reintroduces a
 shared target or cache; see
-[Shared Cargo Target Directories](../../../repo-governance/development/workflow/reproducible-environments/shared-cargo-target-directories.md).
+[Shared Cargo Target Directories](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/reproducible-environments/shared-cargo-target-directories.md).
 
 > Surfaced 2026-08-06 during `optimize-cis` execution.
 
@@ -66,7 +66,7 @@ more.
 - **`sccache`** — the standard answer to "share compilation results without sharing a build
   directory". Content-addressed, no exclusive lock, works across worktrees by construction. Not
   currently used anywhere in this repo.
-- **[Parallel-by-Default](../../../repo-governance/development/practice/parallel-by-default.md)** —
+- **[Parallel-by-Default](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/parallel-by-default.md)** —
   the practice this contends with directly: it mandates fanning out independent work, and a shared
   build lock silently serializes exactly that.
 

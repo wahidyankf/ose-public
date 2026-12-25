@@ -389,7 +389,7 @@ Deleting a node from a BST has three distinct cases: a leaf (just remove it), a 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 67: Delete a Node from a BST -- All Three Cases
     accDescr: Graph with 4 nodes and 3 connections. Nodes: delete(2): two children, successor = 3 (min of right subtree), 2s value replaced by 3 original node 3 removed (leaf case), delete(3): one child (left=1) splices 1 up into 3s place. Connections: delete(2): two children to successor = 3 (min of right subtree), successor = 3 (min of right subtree) to 2s value replaced by 3 original node 3 removed (leaf case), 2s value replaced by 3 original node 3 removed (leaf case) to delete(3): one child (left=1) splices 1 up into 3s place.
     A["delete#40;2#41;: two<br/>children"]:::blue
@@ -522,7 +522,7 @@ Inorder traversal (Example 49) is naturally recursive, but any recursion can be 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 68: Iterative Inorder Traversal with an Explicit Stack
     accDescr: Graph with 4 nodes and 3 connections. Nodes: push 5, 2, 1 stack: [5,2,1], pop 1, visit 1 stack: [5,2], pop 2, visit 2 push 3, pop 3, visit 3 stack: [5]. Connections: push 5, 2, 1 stack: [5,2,1] to pop 1, visit 1 stack: [5,2], pop 1, visit 1 stack: [5,2] to pop 2, visit 2 push 3, pop 2, visit 2 push 3 to pop 3, visit 3 stack: [5].
     A["push 5, 2, 1<br/>stack: #91;5,2,1#93;"]:::blue
@@ -872,7 +872,7 @@ Dijkstra's algorithm generalizes BFS's unweighted shortest path (Example 59) to 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 71: Dijkstras Shortest Paths with a Min-Heap
     accDescr: Graph with 4 nodes and 5 connections. Nodes: a dist 0, c dist 1, b dist 3, d dist 4. Connections: a dist 0 to c dist 1 (weight 1), a dist 0 to b dist 3 (weight 4), c dist 1 to b dist 3 (weight 2), c dist 1 to d dist 4 (weight 5), b dist 3 to d dist 4 (weight 1).
     A["a<br/>dist 0"]:::blue
@@ -989,7 +989,7 @@ Kahn's algorithm topologically sorts a directed acyclic graph (DAG) by repeatedl
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 72: Topological Sort via Kahns Algorithm
     accDescr: Graph with 6 nodes and 5 connections. Nodes: shirt, socks, underwear, pants, jacket, shoes. Connections: shirt to jacket, socks to shoes, underwear to pants, pants to jacket, pants to shoes.
     A[shirt]:::blue
@@ -1101,7 +1101,7 @@ Detecting a cycle in a **directed** graph needs more than a plain visited set (w
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 73: Detect a Cycle in a Directed Graph via DFS Coloring
     accDescr: Graph with 4 nodes and 3 connections. Nodes: a: WHITE to GRAY, b: WHITE to GRAY, c: WHITE to GRAY, c sees a is GRAY cycle detected. Connections: a: WHITE to GRAY to b: WHITE to GRAY, b: WHITE to GRAY to c: WHITE to GRAY, c: WHITE to GRAY to c sees a is GRAY cycle detected.
     A["a: WHITE to GRAY"]:::blue
@@ -1197,7 +1197,7 @@ Merging k sorted linked lists into one sorted list uses a min-heap seeded with e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 74: Merge k Sorted Linked Lists with a Heap
     accDescr: Graph with 5 nodes and 4 connections. Nodes: list_a head: 1, list_b head: 1, list_c head: 2, min-heap pops smallest, merged: 1,1,2.... Connections: list_a head: 1 to min-heap pops smallest, list_b head: 1 to min-heap pops smallest, list_c head: 2 to min-heap pops smallest, min-heap pops smallest to merged: 1,1,2....
     A["list_a head: 1"]:::blue
@@ -1320,7 +1320,7 @@ Quickselect finds the kth smallest element without fully sorting the collection:
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 75: Kth Smallest via Quickselect
     accDescr: Graph with 4 nodes and 3 connections. Nodes: pivot = 4, less has 3 items k=2 fits inside, equal + greater discarded entirely, recurse into less only answer: 3. Connections: pivot = 4 to less has 3 items k=2 fits inside, less has 3 items k=2 fits inside to equal + greater discarded entirely, equal + greater discarded entirely to recurse into less only answer: 3.
     A["pivot = 4"]:::blue
@@ -1403,7 +1403,7 @@ On a **sorted** array, finding a pair summing to a target can be done with two p
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 76: Two-Pointer Pair Sum on a Sorted Array
     accDescr: Graph with 3 nodes and 2 connections. Nodes: left=1 right=11 sum=12 too high, left=1 right=8 sum=9 too low, left=2 right=8 sum=10 match. Connections: left=1 right=11 sum=12 too high to left=1 right=8 sum=9 too low, left=1 right=8 sum=9 too low to left=2 right=8 sum=10 match.
     A["left=1 right=11<br/>sum=12 too high"]:::blue
@@ -1489,7 +1489,7 @@ Finding the longest substring without repeating characters uses a variable-size 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 77: Longest Substring Without Repeating Characters
     accDescr: Graph with 4 nodes and 3 connections. Nodes: window: a b c len 3, all unique, next char a: repeat shrink from left, window: b c a len 3 again, best length stays 3. Connections: window: a b c len 3, all unique to next char a: repeat shrink from left, next char a: repeat shrink from left to window: b c a len 3 again, window: b c a len 3 again to best length stays 3.
     A["window: a b c<br/>len 3, all unique"]:::blue
@@ -1567,7 +1567,7 @@ An LRU (least-recently-used) cache needs O(1) `get` and `put`, including O(1) ev
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 78: LRU Cache from Scratch -- Dict + Doubly Linked List
     accDescr: Graph with 5 nodes and 5 connections. Nodes: dict: keys 1, 3, head (MRU end), node 3, node 1, tail (LRU end). Connections: dict: keys 1, 3 to node 3, dict: keys 1, 3 to node 1, head (MRU end) to node 3, node 3 to node 1, node 1 to tail (LRU end).
     Dict["dict: keys 1, 3"]:::blue

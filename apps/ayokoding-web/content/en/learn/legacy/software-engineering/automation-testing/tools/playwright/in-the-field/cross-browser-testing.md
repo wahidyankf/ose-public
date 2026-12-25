@@ -436,7 +436,7 @@ CI_BUILD_ID=local
 ## Cross-Browser Testing Progression Architecture
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Cross-Browser Testing Progression Architecture
     accDescr: Graph with 16 nodes and 21 connections. Nodes: Local Browser Versions, Chromium 125, Firefox 124, WebKit Safari 17, Test Results, Cloud Infrastructure, Chrome Win 11, Firefox macOS, Safari macOS, Edge Win 11, Mobile Safari iOS, Chrome Android, and 4 more. Connections: Local Browser Versions to Chromium 125 (Sequential Execution), Local Browser Versions to Firefox 124 (Sequential Execution), Local Browser Versions to WebKit Safari 17 (Sequential Execution), Chromium 125 to Test Results, Firefox 124 to Test Results, WebKit Safari 17 to Test Results, Cloud Infrastructure to Chrome Win 11 (Parallel), Cloud Infrastructure to Firefox macOS (Parallel), Cloud Infrastructure to Safari macOS (Parallel), Cloud Infrastructure to Edge Win 11 (Parallel), Cloud Infrastructure to Mobile Safari iOS (Parallel), Cloud Infrastructure to Chrome Android (Parallel), and 9 more.
     subgraph "Standard: Playwright Projects"

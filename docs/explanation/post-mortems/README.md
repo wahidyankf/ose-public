@@ -17,7 +17,7 @@ created: 2026-06-05
 
 ## What is a Post-Mortem?
 
-Per the [Diátaxis framework](../../../repo-governance/conventions/structure/diataxis-framework.md), post-mortems are **understanding-oriented** (explanation): they answer "why did this happen?" rather than "how do I do X?". They are written **blameless** — focused on systems and contributing factors, never individuals.
+Per the [Diátaxis framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md), post-mortems are **understanding-oriented** (explanation): they answer "why did this happen?" rather than "how do I do X?". They are written **blameless** — focused on systems and contributing factors, never individuals.
 
 Post-mortems serve two purposes:
 
@@ -26,11 +26,11 @@ Post-mortems serve two purposes:
 
 ## Authoritative Standard
 
-The full rules — mandatory sections, severity scale, action-item tracking, `doc_status` lifecycle, naming, and the no-secrets requirement — live in the [Post-Mortem Convention](../../../repo-governance/conventions/structure/post-mortems.md). This page is the practical working surface: a copy-paste template and the index. When the two disagree, the convention wins.
+The full rules — mandatory sections, severity scale, action-item tracking, `doc_status` lifecycle, naming, and the no-secrets requirement — live in the [Post-Mortem Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md). This page is the practical working surface: a copy-paste template and the index. When the two disagree, the convention wins.
 
 ## Template
 
-Copy this skeleton when starting a new post-mortem. Section order is mandatory; sections marked _(optional)_ may be dropped for low-severity incidents. See the [Post-Mortem Convention](../../../repo-governance/conventions/structure/post-mortems.md) for what each section must contain, and the [worked example](./2026-05-03-amazonq-bindings-prettier-parity-guard-break.md) — the Amazon Q bindings Prettier parity-guard break post-mortem.
+Copy this skeleton when starting a new post-mortem. Section order is mandatory; sections marked _(optional)_ may be dropped for low-severity incidents. See the [Post-Mortem Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md) for what each section must contain, and the [worked example](./2026-05-03-amazonq-bindings-prettier-parity-guard-break.md) — the Amazon Q bindings Prettier parity-guard break post-mortem.
 
 ```markdown
 ---
@@ -130,10 +130,10 @@ Never paste secrets or credential material — see no-secrets rule. -->
 - **Layout**: flat directory — no subdirectories inside `docs/explanation/post-mortems/`. Revisit folder grouping (e.g., by year) only if volume grows.
 - **Timing**: write promptly while details are fresh (within a few days of the incident).
 - **`doc_status`**: `draft` → `reviewed` → `closed`. Advance to `closed` only once all P0 action items resolve. This is the document lifecycle, distinct from the incident `Status` field in the metadata table.
-- **No secrets**: never commit real tokens, passwords, API keys, connection strings, or other sensitive values to any git-tracked file. Use placeholders per the [No Secrets in Git](../../../repo-governance/conventions/security/no-secrets-in-committed-files.md) convention, and state where the real value lives. This applies without exception to timelines, log excerpts, and configuration references in post-mortems.
-- **Blameless tone**: describe systems, conditions, and decisions — not individuals. See the blameless principle in the [Post-Mortem Convention](../../../repo-governance/conventions/structure/post-mortems.md).
+- **No secrets**: never commit real tokens, passwords, API keys, connection strings, or other sensitive values to any git-tracked file. Use placeholders per the [No Secrets in Git](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/no-secrets-in-committed-files.md) convention, and state where the real value lives. This applies without exception to timelines, log excerpts, and configuration references in post-mortems.
+- **Blameless tone**: describe systems, conditions, and decisions — not individuals. See the blameless principle in the [Post-Mortem Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md).
 
 ## Index
 
-- **[Calculator on the former ayokoding Next.js site — Bland, Buggy UI Shipped Past Green Gates](./2026-06-19-ui-design-parity-shipped-past-green-gates.md) — A user-facing calculator was validated to zero findings, archived to `plans/done/`, and deployed bland, off-design, and carrying two calculation bugs while every automated gate was green. Root cause: the done/archival criterion had no production visual or value-bearing sign-off. Fixed and codified as the [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md) (14 rules).** (2026-06-19, Sev-3)
+- **[Calculator on the former ayokoding Next.js site — Bland, Buggy UI Shipped Past Green Gates](./2026-06-19-ui-design-parity-shipped-past-green-gates.md) — A user-facing calculator was validated to zero findings, archived to `plans/done/`, and deployed bland, off-design, and carrying two calculation bugs while every automated gate was green. Root cause: the done/archival criterion had no production visual or value-bearing sign-off. Fixed and codified as the [User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md) (14 rules).** (2026-06-19, Sev-3)
 - [Amazon Q Bindings Prettier Parity Guard Break](./2026-05-03-amazonq-bindings-prettier-parity-guard-break.md) — Prettier's post-tool hook reformatted emitter-generated `.amazonq/**` binding artifacts, breaking the `validate:cross-vendor-parity` byte-equality guard on every Edit operation. Fixed by adding emitter-generated paths to `.prettierignore`. (2026-05-03, Sev-3)

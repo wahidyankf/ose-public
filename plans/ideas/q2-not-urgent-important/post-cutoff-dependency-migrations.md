@@ -21,7 +21,7 @@ was eligible after ~2026-05-23) and should be picked up before they fall further
 ## Prior art / precedents
 
 - **Dependency Bump Stability & Safety Policy** — the repo's Path A/B/C soak-window gate each deferred
-  bump is re-evaluated against. [dependency-bump-policy](../../../repo-governance/development/workflow/dependency-bump-policy.md)
+  bump is re-evaluated against. [dependency-bump-policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 - **Renovate** — established tool that automates exactly this "track deferred bumps, promote as they
   clear" problem via scheduled PRs. [docs.renovatebot.com](https://docs.renovatebot.com/)
 - **Dependabot** — GitHub's automated version-update tool for keeping pending dependency upgrades

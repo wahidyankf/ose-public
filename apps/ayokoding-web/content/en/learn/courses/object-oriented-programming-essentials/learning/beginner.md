@@ -17,7 +17,7 @@ The smallest possible class is just a name and a body of `pass` -- Python still 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 1: Define a Minimal Class
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: class Dog: a template, not an object, Dog() constructs an instance. Connections: class Dog: a template, not an object to Dog() constructs an instance (call like a function).
     A["class Dog:<br/>a template, not an<br/>object"]:::blue
@@ -363,7 +363,7 @@ A method can reassign `self`'s own fields, permanently changing the object it wa
 
 ```mermaid
 %% Color Palette: Teal #029E73, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 6: A Method That Mutates Instance State
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: d.name==Rex before rename(), d.rename(Max) mutates self.name in place, d.name==Max SAME object, new state. Connections: d.name==Rex before rename() to d.rename(Max) mutates self.name in place, d.rename(Max) mutates self.name in place to d.name==Max SAME object, new state.
     A["d.name=='Rex'<br/>before rename()"]:::teal
@@ -656,7 +656,7 @@ _ex-10 &middot; exercises co-03_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 10: Identity with is
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: d1, d2, one Dog object in memory. Connections: d1 to one Dog object in memory (same reference), d2 to one Dog object in memory (same reference).
     d1["d1"]:::blue
@@ -808,7 +808,7 @@ Overriding `__eq__` lets a class define what "equal" means in terms of its own f
 
 ```mermaid
 %% Color Palette: Purple #CC78BC, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 12: Define eq for Value Comparison
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: a = Dog(Rex) b = Dog(Rex), a is b ==> False (different objects), a == b ==> True (__eq__ compares fields). Connections: a = Dog(Rex) b = Dog(Rex) to a is b ==> False (different objects), a = Dog(Rex) b = Dog(Rex) to a == b ==> True (__eq__ compares fields).
     A["a = Dog('Rex')<br/>b = Dog('Rex')"]:::purple
@@ -1477,7 +1477,7 @@ _ex-20 &middot; exercises co-06_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 20: A Basic Dataclass
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: field declarations x: int, y: int, @dataclass reads the declarations, generates __init__, __repr__, __eq__. Connections: field declarations x: int, y: int to @dataclass reads the declarations, @dataclass reads the declarations to generates __init__, __repr__, __eq__.
     F["field declarations<br/>x: int, y: int"]:::blue
@@ -1767,7 +1767,7 @@ A plain mutable default (`tags: list[str] = []`) is forbidden outright by `@data
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 24: defaultfactory for a Mutable Default
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: a = Item(), b = Item(), list() called for a, list() called for b. Connections: a = Item() to list() called for a, b = Item() to list() called for b.
     A["a #61; Item#40;#41;"]:::orange
@@ -1947,7 +1947,7 @@ Two classes with no shared base at all can still be used interchangeably by any 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 26: A Duck-Typed area Preview
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Circle (no shared base), Square (no shared base), describe(shape) calls shape.area(). Connections: Circle (no shared base) to describe(shape) calls shape.area() (has area()), Square (no shared base) to describe(shape) calls shape.area() (has area()).
     C["Circle<br/>#40;no shared<br/>base#41;"]:::blue

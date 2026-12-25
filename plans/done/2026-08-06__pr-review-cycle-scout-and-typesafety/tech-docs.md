@@ -108,7 +108,7 @@ Thresholds and tier semantics are **unchanged** from the pre-plan D12 — only t
   explicitly: **this doubles the opus-tier call count per cycle** (scout + synthesis-maker, both
   opus, versus one opus call before). The nine sonnet-tier specialists are unaffected. This is
   recorded here, not silently absorbed, so the
-  [Cost and Latency Budgeting](../../../repo-governance/development/quality/pr-review-disciplines.md#cost-and-latency-budgeting)
+  [Cost and Latency Budgeting](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#cost-and-latency-budgeting)
   future-work section has the real shape to react to next time it is revisited.
 - **DD-2: New grey-zone ruling (g) — "Compiles vs. is sound."** Added to
   `pr-review-disciplines.md`'s Six Grey-Zone Rulings (becoming seven), it reads: a change that fails
@@ -165,7 +165,7 @@ Thresholds and tier semantics are **unchanged** from the pre-plan D12 — only t
   already accepts it. This mirrors the SUPPRESS-block shape every other specialist already carries.
 - **DD-9: Naming.** `pr-review-scout-maker` (scope `pr`, qualifier `review-scout`, role `maker`) and
   `pr-review-types-maker` (scope `pr`, qualifier `review-types`, role `maker`) both conform to the
-  [Agent Naming Convention](../../../repo-governance/conventions/structure/agent-naming.md)'s
+  [Agent Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/agent-naming.md)'s
   `<scope>(-<qualifier>)*-<role>` structure, matching the existing `pr-review-<discipline>-maker`
   family shape exactly. "Scout" is chosen over "triage" because it is the maintainer's own word for
   the role (see the original request) and reads unambiguously as "goes first, reports back" rather
@@ -183,7 +183,7 @@ Thresholds and tier semantics are **unchanged** from the pre-plan D12 — only t
   monitoring data, with one hard condition: the filter **must be re-derived fresh every cycle** from
   that cycle's own current diff, never cached from a prior cycle, since the fixer's own pushed commits
   between cycles can change the diff's file-type composition. Implemented as a `full`-tier-only
-  addendum to D12 (see [`pr-review-scout-maker.md`](../../../.claude/agents/pr-review/pr-review-scout-maker.md#risk-tier-classification--specialist-set-selection-d12)):
+  addendum to D12 (see [`pr-review-scout-maker.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/agents/pr-review/pr-review-scout-maker.md#risk-tier-classification--specialist-set-selection-d12)):
   only `pr-review-types-maker` and `pr-review-integrity-maker` are ever skipped, and only when their
   own declared artifact class is verifiably absent from the current cycle's diff; the other seven
   specialists are never skipped by file type, since their charters — as this very cycle proved — reason
@@ -196,7 +196,7 @@ Thresholds and tier semantics are **unchanged** from the pre-plan D12 — only t
   turn as DD-10.** After seeing DD-10's own analysis (which specialists found what), the maintainer
   asked that this data not stay a one-off manual read of agent transcripts — it should be durably
   captured in every posted review, since it is exactly the raw material the
-  [Post-Cutover Monitoring Plan](../../../repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
+  [Post-Cutover Monitoring Plan](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md#post-cutover-monitoring-plan)
   already names as a goal ("per-discipline acceptance rate") but had no mechanism to actually record.
   `pr-review-synthesis-maker.md`'s Consolidated Review Header gains a `**Per-specialist raw
   findings**` field (raw count per fanned-out specialist, including zero-finding specialists and
@@ -426,7 +426,7 @@ Product-Level Risks section already flags as worth avoiding during forward deliv
 ## Related Documentation
 
 - [README.md](./README.md), [brd.md](./brd.md), [prd.md](./prd.md), [delivery.md](./delivery.md)
-- [PR Reviewer-Discipline Convention](../../../repo-governance/development/quality/pr-review-disciplines.md)
-- [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
-- [Agent Naming Convention](../../../repo-governance/conventions/structure/agent-naming.md)
-- [Model Selection](../../../repo-governance/development/agents/model-selection.md)
+- [PR Reviewer-Discipline Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/pr-review-disciplines.md)
+- [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
+- [Agent Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/agent-naming.md)
+- [Model Selection](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md)

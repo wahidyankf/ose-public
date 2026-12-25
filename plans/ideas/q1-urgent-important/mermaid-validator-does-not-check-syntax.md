@@ -81,7 +81,7 @@ Three independent forces make this the moment:
 
 - Ask the upstream RHINO owner for a **parse** stage in the existing validator, distinct from its current
   style/accessibility rules, so the two failure classes stay separately reportable; whether and when to file it,
-  and the latest-trunk check that [Upstream Tool Defects](../../../repo-governance/development/workflow/upstream-tool-defects.md)
+  and the latest-trunk check that [Upstream Tool Defects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/upstream-tool-defects.md)
   asks for first, are owner decisions.
 - Use the real parser rather than reimplementing one — `mermaid` is already a dependency, so a
   syntax check need not invent grammar knowledge that will drift from upstream.

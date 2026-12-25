@@ -17,7 +17,7 @@ capstone is where they all run together in one real config.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Bootstrap vim.pack. add(pinned), Config tree lua/options, lua/keymaps, Python IDE LSP + Treesitter, Own plugin lua/plugins/ greet.lua, Healthcheck :checkhealth, zero missing dep. Connections: Bootstrap vim.pack. add(pinned) to Config tree lua/options, lua/keymaps, Config tree lua/options, lua/keymaps to Python IDE LSP + Treesitter, Python IDE LSP + Treesitter to Own plugin lua/plugins/ greet.lua, Own plugin lua/plugins/ greet.lua to Healthcheck :checkhealth, zero missing dep.
     A["Bootstrap<br/>vim.pack.<br/>add#40;pinned#41;"]:::blue

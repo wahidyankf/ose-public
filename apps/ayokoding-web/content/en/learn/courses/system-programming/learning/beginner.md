@@ -21,7 +21,7 @@ from its own directory.
 | 25 dynamic-array-append; 26 dynamic-array-free                                   | growable owned storage                     |
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: malloc, initialize, use, free. Connections: malloc to initialize, initialize to use, use to free.
   A[malloc] --> B[initialize] --> C[use] --> D[free]
@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: old allocation, temporary realloc result, success swaps owner. Connections: old allocation to temporary realloc result, temporary realloc result to success swaps owner.
   A[old allocation] --> R[temporary realloc<br/>result] --> S[success swaps owner]
@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: pointer, element 0, element 1 at + sizeof T. Connections: pointer to element 0, element 0 to element 1 at + sizeof T.
   P[pointer] --> E[element 0] --> N[element 1 at +<br/>sizeof T]
@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: struct fields, padding may appear, sizeof struct. Connections: struct fields to padding may appear, padding may appear to sizeof struct.
   S[struct fields] --> P[padding may appear] --> Z[sizeof struct]

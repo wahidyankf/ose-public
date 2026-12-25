@@ -945,7 +945,7 @@ PR at the end of Phase 1, per the grouped-cohort delivery mode above), applying 
 ## Phase 6: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — passed: the rule-15 entry points to
       its durable README rule and is terminally routed inline; the remaining observations are

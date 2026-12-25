@@ -282,7 +282,7 @@ infrastructure work. The live-proof plan likewise appears in before- and after-g
 %% Color palette: Blue #0173B2, Teal #029E73, Black #000000, White #FFFFFF
 %% Blue marks planned work; teal marks work in progress. Hexagons identify infrastructure steps.
 %% Emoji statuses are also explained in the text legend below.
-flowchart LR
+flowchart TD
     accTitle: RegTech plan order around go-live
     accDescr: This plan snapshot marks each item as planned or in progress. Solid arrows mean the target waits for the source. A dotted arrow marks a preferred order that does not block. The login web plan, login release plan, and hardening plan feed stabilization. The login release plan and the before-go-live stage of the live-proof plan feed go-live; the release plan has a dotted preferred-order edge to that first proof stage. Go-live leads to the after-go-live proof stage, then to MVP switch removal.
     HYG["🔜 ose-port-<br/>hygiene"]:::backlog

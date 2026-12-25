@@ -14,6 +14,8 @@ created: 2025-12-18
 # How to Add a Programming Language
 
 > **Note**: This guide was written when ayokoding-web was a Hugo static site. ayokoding-web has since been rewritten as a Go and htmx application. The content structure and tutorial standards remain applicable, but Hugo-specific instructions (frontmatter weights, `_index.md` navigation files, Hugo build commands, Hextra shortcodes) no longer apply. Content now lives at `apps/ayokoding-web/content/`.
+>
+> **Note**: The agents this guide names are defined in a command center, not in this repository.
 
 **Step-by-step guide for adding a new programming language to ayokoding-web following the Programming Language Content Standard.**
 
@@ -26,8 +28,8 @@ Before starting, ensure you have:
 - [ ] **Deep expertise** in the target language (5+ years experience recommended)
 - [ ] **Access to repository** with write permissions to `apps/ayokoding-web/`
 - [ ] **Familiarity with conventions**:
-  - [Programming Language Content Standard](../../repo-governance/conventions/tutorials/programming-language-content.md)
-  - [Content Quality Principles](../../repo-governance/conventions/writing/quality.md)
+  - [Programming Language Content Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/tutorials/programming-language-content.md)
+  - [Content Quality Principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/quality.md)
 - [ ] **AI agents available**:
   - `apps-ayokoding-web-general-maker` (general content creation)
   - `apps-ayokoding-web-by-example-maker` (by-example tutorial creation)
@@ -790,7 +792,7 @@ Before starting, ensure you have:
 
 **Issue:** apps-ayokoding-web-general-checker reports content convention violations
 
-**Solution:** Review [Programming Language Content Standard](../../repo-governance/conventions/tutorials/programming-language-content.md) and fix violations. Common issues:
+**Solution:** Review [Programming Language Content Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/tutorials/programming-language-content.md) and fix violations. Common issues:
 
 - Missing frontmatter fields
 - Incorrect weight values (use level-based system with correct levels)
@@ -896,8 +898,8 @@ Use this final checklist to verify completion:
 
 ## Related Documentation
 
-- [Programming Language Content Standard](../../repo-governance/conventions/tutorials/programming-language-content.md) - Complete standard definition
-- [Content Quality Principles](../../repo-governance/conventions/writing/quality.md) - Quality requirements
-- [Tutorial Naming Convention](../../repo-governance/conventions/tutorials/naming.md) - Tutorial level definitions
-- [Factual Validation Convention](../../repo-governance/conventions/writing/factual-validation.md) - Fact-checking methodology
-- [Color Accessibility Convention](../../repo-governance/conventions/formatting/color-accessibility.md) - Approved color palette
+- [Programming Language Content Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/tutorials/programming-language-content.md) - Complete standard definition
+- [Content Quality Principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/quality.md) - Quality requirements
+- [Tutorial Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/tutorials/naming.md) - Tutorial level definitions
+- [Factual Validation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/factual-validation.md) - Fact-checking methodology
+- [Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md) - Approved color palette

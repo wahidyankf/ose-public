@@ -229,7 +229,7 @@ test("navigation with waiting", async ({ page }) => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 4: Basic Locators - getByRole
     accDescr: Graph with 5 nodes and 4 connections. Nodes: page.getByRole( button, name: Submit ), DOM Query (on action/assertion), Scan ARIA roles in DOM tree, Match accessible name / aria-label, Locator Object (lazy, re-queryable). Connections: page.getByRole( button, name: Submit ) to DOM Query (on action/assertion), DOM Query (on action/assertion) to Scan ARIA roles in DOM tree, Scan ARIA roles in DOM tree to Match accessible name / aria-label, Match accessible name / aria-label to Locator Object (lazy, re-queryable).
     Code["page.getByRole(<br/>'button', { name:<br/>'Submit' })"] --> Query["DOM Query<br/>(on<br/>action/assertion)"]
@@ -715,7 +715,7 @@ Playwright tests run in Chromium by default, but you can test across Chrome, Fir
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 10: Multiple Browser Testing
     accDescr: Graph with 6 nodes and 7 connections. Nodes: playwright.config.ts projects: [chromium, firefox, webkit], Test Runner, Worker 1 Chromium, Worker 2 Firefox, Worker 3 WebKit, Aggregated Test Results. Connections: playwright.config.ts projects: [chromium, firefox, webkit] to Test Runner, Test Runner to Worker 1 Chromium, Test Runner to Worker 2 Firefox, Test Runner to Worker 3 WebKit, Worker 1 Chromium to Aggregated Test Results, Worker 2 Firefox to Aggregated Test Results, Worker 3 WebKit to Aggregated Test Results.
     Config["playwright.config.ts<br/>projects: [chromium,<br/>firefox, webkit]"] --> Runner["Test Runner"]
@@ -1046,7 +1046,7 @@ Chaining locators narrows search scope to specific page regions, preventing fals
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 16: Chaining Locators for Scoped Searches
     accDescr: Graph with 7 nodes and 6 connections. Nodes: page, page.locator(nav. navbar), nav. getByRole(link), nav. getByRole(button), page.locator(. sidebar), sidebar. locator(section). first(), section. getByRole(heading). Connections: page to page.locator(nav. navbar), page.locator(nav. navbar) to nav. getByRole(link), page.locator(nav. navbar) to nav. getByRole(button), page to page.locator(. sidebar), page.locator(. sidebar) to sidebar. locator(section). first(), sidebar. locator(section). first() to section. getByRole(heading).
     Page["page"] --> Nav["page.locator('nav.<br/>navbar')"]
@@ -2036,7 +2036,7 @@ Understanding auto-waiting prevents confusion about when and how long Playwright
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 29: Auto-Waiting Behavior Deep Dive
     accDescr: Graph with 6 nodes and 3 connections. Nodes: Actions (click, fill, etc.), Retries every 100ms up to action timeout (30s default), Assertions (expect(). toBeVisible()), Retries every 100ms up to assertion timeout (5s default), State Checks (isVisible(), isEnabled()), Returns current state immediately. Connections: Actions (click, fill, etc.) to Retries every 100ms up to action timeout (30s default) (auto-wait for actionability), Assertions (expect(). toBeVisible()) to Retries every 100ms up to assertion timeout (5s default) (auto-retry condition check), State Checks (isVisible(), isEnabled()) to Returns current state immediately (NO auto-wait).
     Actions["Actions<br/>(click, fill, etc.)"] -->|"auto-wait for<br/>actionability"| ActionWait["Retries every 100ms<br/>up to action timeout<br/>(30s default)"]

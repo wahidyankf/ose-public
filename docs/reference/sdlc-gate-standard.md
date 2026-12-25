@@ -30,13 +30,10 @@ independent, neither is the source of the other's gates, and each evolves its ow
 list` does not filter by surface. Run a declared surface with `./rhino gate run --surface <name>`.
 
 The supported repository-level checks include `./rhino repo-config validate`, `./rhino gate
-validate`, `./rhino harness adapters generate`, `./rhino harness adapters validate`, `./rhino env
-validate`, `./rhino governance vendor validate`, `./rhino governance word-budget validate`, and
+validate`, `./rhino env validate`, `./rhino governance word-budget validate`, and
 `./rhino md internal-link validate`. Word-budget validation is the gate `word-budget`; internal-link
 validation is the gate `md-internal-link`, beside `md-readme-index`. All three run on the pull-request
 surface.
-Generated adapters are routes to canonical `AGENTS.md`,
-`agents/`, and `.agents/skills/`; never hand-edit a generated adapter.
 
 [Lifecycle Stages](#lifecycle-stages) restates the registry's current surfaces; every later
 section is a historical record, not a source of commands or current ownership claims.
@@ -45,7 +42,7 @@ section is a historical record, not a source of commands or current ownership cl
 
 This section restates each stage's declared gates as of the pinned RHINO. The registry is normative:
 when this section and `./rhino gate list` disagree, the registry wins, and
-[Git Hook Lifecycle](../../repo-governance/development/workflow/git-hook-lifecycle.md) owns the hook
+[Git Hook Lifecycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-hook-lifecycle.md) owns the hook
 mechanics.
 
 | Stage              | Surface                                 | Trigger                       |
@@ -115,8 +112,7 @@ Locally, each hook runs its gates in registry order and stops at the first failu
 | 1   | `tracked-paths` | Git index paths    | Refuses a secret, machine-local file, or generated agent adapter by its path; reads no content.     |
 | 2   | `format-staged` | affected file-type | Formats staged files by extension and applies the formatted bytes to the index (a `mutation` gate). |
 
-Pre-commit is the fast stage. Its only check is the staged-path guard, and it runs no `test:quick`. The public-safety tree screen, the configuration,
-harness, vendor, quality-gate, and environment checks, the Markdown and governance validators, the emoji convention,
+Pre-commit is the fast stage. Its only check is the staged-path guard, and it runs no `test:quick`. The public-safety tree screen, the configuration and environment checks, the Markdown validators, the emoji convention,
 and the tool linters all run on the pull-request surface. Per-project `typecheck`, `lint`, and `test:quick` run in the
 PR workflow's language jobs, never in a hook.
 
@@ -130,7 +126,7 @@ behavioural rule, not a mechanical gate. **No AI agent may set or modify git use
 writes to the local repo config by default inside a worktree), `--global`/`--system` identity, or
 edit a `[user]` section in `.git/config`. Commit identity always comes from the developer's own global
 config (`~/.gitconfig`, optionally via `includeIf "gitdir:…"` for per-tree identities). This mirrors
-the [no-real-.env agent guardrail](../../repo-governance/conventions/security/secrets-and-env-standards.md).
+the [no-real-.env agent guardrail](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md).
 This rule governs interactive agents working in a developer's repo/worktree — it does not forbid a CI
 workflow from configuring a service-account/bot identity in its own YAML (for example, the
 `github-actions[bot]` identity used by the PR-gate format-commit-back).
@@ -144,7 +140,7 @@ workflow from configuring a service-account/bot identity in its own YAML (for ex
 | 1   | `commit-message` | other | Runs Commitlint (`scripts/check-commit-message.sh`, with the `commitlint` key in `package.json`) on the message against Conventional Commits. The pull-request gate lints each commit in the range through `commit-range-message`. |
 
 The message-safety screen, `public-safety-commit-message`, runs on the pull-request surface. Review checks each commit's
-composition, per [Commit Messages](../../repo-governance/development/workflow/commit-messages.md).
+composition, per [Commit Messages](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md).
 
 ### Stage 3: pre-push
 
@@ -156,8 +152,7 @@ push on a finding.
 | 1   | `public-safety-range` | other | Screens every commit in the pushed range (ids, messages, names, and each commit's additions). The range comes from the push updates, falling back to `refs/remotes/origin/main`. |
 
 Pre-push runs no `test:quick`, no Markdown lint, no tree screen, no environment check, and none of `md internal-link
-validate`, `md readme-index validate`, `governance vendor validate`, `harness adapters validate`, or `governance
-word-budget validate`. Those run on the pull-request surface.
+validate`, `md readme-index validate`, or `governance word-budget validate`. Those run on the pull-request surface.
 
 Project BDD coverage runs inside `test:quick` through static targets:
 

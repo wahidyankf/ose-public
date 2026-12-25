@@ -14,10 +14,10 @@
 
 All implementation happens inside this worktree, provisioned from the latest `origin/main`. After
 `git worktree add`, run `npm install` AND `npm run doctor -- --fix` (see
-[Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)).
+[Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)).
 The path and naming follow the
-[Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention § Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+[Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention § Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 > **plan-execution Step-0 hard gate**: execution enters this declared worktree by default —
 > provisioning it from the latest `origin/main` when missing, syncing it with `origin/main` before
@@ -907,7 +907,7 @@ Phase 0 note).
 ## Phase 5: Knowledge Capture (before archival)
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch it automatically next time; discard the rest with a one-line reason — acceptance: every entry

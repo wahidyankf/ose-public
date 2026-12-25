@@ -14,7 +14,7 @@ belong here.
 - [`format-staged`](./format-staged) — The `format-staged` gate's command. Rhino hands it the
   staged (pre-commit) or changed (pull-request) paths, and it picks each path's formatter by
   extension; see
-  [Formatting and File-Type Linting](../repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md).
+  [Formatting and File-Type Linting](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md).
 - [`format-elixir.sh`](./format-elixir.sh) — Runs `mix format` from the nearest `mix.exs`
   ancestor of each file. Use when formatting or checking `*.{ex,exs}`; `mix format` resolves
   `.formatter.exs` and `import_deps` relative to the current directory, so it must `cd` into
@@ -67,7 +67,7 @@ The staged gate retains the other existing language formatters.
 
 Every other formatter in the map accepts bare file-path arguments and is called directly by
 `scripts/format-staged` — see
-[Formatting and File-Type Linting](../repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md)
+[Formatting and File-Type Linting](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/formatting-and-file-type-linting.md)
 for the canonical `extension → formatter` map. Add a wrapper only when the tool itself makes the
 direct call impossible, and say why in a comment at the top of the script, as both files here
 do. Scripts are formatted by `shfmt` at pre-commit and linted by `shellcheck --severity=warning` on the

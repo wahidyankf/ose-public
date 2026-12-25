@@ -53,7 +53,7 @@ correct failure-domain placement.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC; labels, not colors, carry meaning.
-flowchart LR
+flowchart TD
     accTitle: Acceptance criteria
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Golden image contract, Cloud-init guest intent, Reviewed IaC plan, Backup and restore evidence. Connections: Golden image contract to Cloud-init guest intent, Cloud-init guest intent to Reviewed IaC plan, Reviewed IaC plan to Backup and restore evidence.
     I["Golden image<br/>contract"]:::blue --> C["Cloud-init guest<br/>intent"]:::orange

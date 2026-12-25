@@ -230,7 +230,7 @@ An `event` trigger keeps a plugin installed but completely unloaded until that s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 34: Lazy-Load a Plugin by Event
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Startup loaded = 1 (lazy.nvim only), InsertEnter fires FIRST time, plenary.nvim loads loaded = 2. Connections: Startup loaded = 1 (lazy.nvim only) to InsertEnter fires FIRST time (idle, unloaded), InsertEnter fires FIRST time to plenary.nvim loads loaded = 2.
     A["Startup<br/>loaded = 1<br/>(lazy.nvim only)"]:::blue
@@ -309,7 +309,7 @@ _ex-36 &middot; exercises co-10, co-11_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 36: Enable an LSP Server
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: vim.pack.add nvim-lspconfig, vim.lsp.enable(lua_ ls) config turned ON, Matching .lua file opened, lua_ls process attaches vim.lsp.get_ clients() > 0. Connections: vim.pack.add nvim-lspconfig to vim.lsp.enable(lua_ ls) config turned ON, vim.lsp.enable(lua_ ls) config turned ON to Matching .lua file opened, Matching .lua file opened to lua_ls process attaches vim.lsp.get_ clients() > 0.
     A["vim.pack.add<br/>nvim-lspconfig"]:::blue
@@ -388,7 +388,7 @@ A file at `~/.config/nvim/lsp/<name>.lua` returning a config table is auto-disco
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 38: LSP Config from the lsp/ Directory
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: lsp/pyright.lua on runtimepath returns a config table, vim.lsp. enable(pyright), Neovim auto-discovers lsp/pyright.lua vim.lsp.config. pyright populated. Connections: lsp/pyright.lua on runtimepath returns a config table to vim.lsp. enable(pyright), vim.lsp. enable(pyright) to Neovim auto-discovers lsp/pyright.lua vim.lsp.config. pyright populated.
     A["lsp/pyright.lua on<br/>runtimepath<br/>returns a config<br/>table"]:::blue
@@ -499,7 +499,7 @@ Neovim 0.11+ ships `grn` (rename) bound globally the instant any server attaches
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 40: Verify the Default grn LSP Keymap
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: lua_ls attaches zero custom keymaps, grn already bound Neovim core default (co-13), Press grn dispatches to vim.lsp.buf.rename(). Connections: lua_ls attaches zero custom keymaps to grn already bound Neovim core default (co-13), grn already bound Neovim core default (co-13) to Press grn dispatches to vim.lsp.buf.rename().
     A["lua_ls attaches<br/>zero custom keymaps"]:::blue
@@ -862,7 +862,7 @@ Once a parser is installed, a `FileType` autocommand calling `vim.treesitter.sta
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 49: Manually Start Treesitter for a Non-Bundled Language
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: Bundled parser (Lua, co-16) ftplugin/lua.lua auto-starts, Non-bundled parser (Python) NO ftplugin/python.lua exists, FileType autocmd vim.treesitter. start(0, python), Highlighter active for .py. Connections: Bundled parser (Lua, co-16) ftplugin/lua.lua auto-starts to FileType autocmd vim.treesitter. start(0, python), FileType autocmd vim.treesitter. start(0, python) to Highlighter active for .py.
     A["Bundled parser (Lua,<br/>co-16)<br/>ftplugin/lua.lua<br/>auto-starts"]:::blue
@@ -1089,7 +1089,7 @@ _ex-55 &middot; exercises co-07, co-18_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 55: Module setup Merge Pattern
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: defaults greeting = Hello, width = 80, opts (callers call) greeting = Hi there, vim.tbl_deep_ extend(force, ...), M.options greeting = Hi there, width = 80. Connections: defaults greeting = Hello, width = 80 to vim.tbl_deep_ extend(force, ...), opts (callers call) greeting = Hi there to vim.tbl_deep_ extend(force, ...), vim.tbl_deep_ extend(force, ...) to M.options greeting = Hi there, width = 80.
     A["defaults<br/>{ greeting =<br/>'Hello', width = 80<br/>}"]:::blue

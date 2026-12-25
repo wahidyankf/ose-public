@@ -271,7 +271,7 @@ flowchart LR
   originally introduced the `opencode-go/minimax-m2.7` + `opencode-go/glm-5` mapping this plan
   supersedes.
 - `docs/reference/ai-model-benchmarks.md` — the canonical benchmark reference this plan refreshes.
-- [AI Agent Model Selection Convention](../../../repo-governance/development/agents/model-selection.md)
-- [Governance Vendor-Independence Convention](../../../repo-governance/conventions/structure/governance-vendor-independence.md)
+- [AI Agent Model Selection Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md)
+- [Governance Vendor-Independence Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md)
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

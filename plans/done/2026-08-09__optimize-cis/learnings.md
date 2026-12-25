@@ -18,7 +18,7 @@
   Same family as the recorded `grep -L`, `ls`-is-eza, and RTK-output-transform traps: a builtin
   quietly transforms the thing being measured and a false zero reads as a pass.
 
-**Terminal state**: ROUTED INLINE to [Trustworthy Measurement](../../../repo-governance/development/practice/trustworthy-measurement.md) §1 — a new practice doc created by this triage, registered in both the practice and development indexes.
+**Terminal state**: ROUTED INLINE to [Trustworthy Measurement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement.md) §1 — a new practice doc created by this triage, registered in both the practice and development indexes.
 
 ## Learning: cross-worktree cargo build-lock contention costs more than the disk it saves
 
@@ -70,7 +70,7 @@
   fire on the very next push, immediately, before any cross-repo work has happened — it is a
   same-repo self-consistency check, not a signal that propagation is already done or overdue.
 
-**Terminal state**: ROUTED INLINE to [plan-multi-repo-parity-planning-and-execution](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md), as an explicit note that the gate fires on the first push, is a same-repo self-consistency check, and that regenerating the manifest does not discharge the propagation obligation.
+**Terminal state**: ROUTED INLINE to [plan-multi-repo-parity-planning-and-execution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md), as an explicit note that the gate fires on the first push, is a same-repo self-consistency check, and that regenerating the manifest does not discharge the propagation obligation.
 
 ## Learning: isolated single-shot benchmarks overstated a batched-execution saving by ~4x
 
@@ -95,7 +95,7 @@
   benchmark does not necessarily predict its saving inside a batched/child-process execution model —
   measure the actual integrated path before hard-gating a phase on the isolated number.
 
-**Terminal state**: ROUTED INLINE to [Trustworthy Measurement](../../../repo-governance/development/practice/trustworthy-measurement.md) §2, with this exact 4x overstatement as the worked example. The `DD-10`-class candidate it mentions (replacing the outer `npx --no -- lint-staged` spawn with a direct `node_modules/.bin` call) is recorded in [`results.md`](./results.md) under M1's accepted-as-is disposition rather than filed separately — it is one line of a larger structural question about what pre-commit does.
+**Terminal state**: ROUTED INLINE to [Trustworthy Measurement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement.md) §2, with this exact 4x overstatement as the worked example. The `DD-10`-class candidate it mentions (replacing the outer `npx --no -- lint-staged` spawn with a direct `node_modules/.bin` call) is recorded in [`results.md`](./results.md) under M1's accepted-as-is disposition rather than filed separately — it is one line of a larger structural question about what pre-commit does.
 
 ## Learning: a new gate-emission.feature scenario needs step bindings in TWO places, every time
 
@@ -179,7 +179,7 @@
   tools. Any future fetch-depth or similar shallow-clone optimization in this repo's CI should trace
   the full call chain of what a job actually invokes, not just its literal `run:` lines.
 
-**Terminal state**: DISCARDED as a standalone rule — it is the specific case of a general principle already stated in [Trustworthy Measurement](../../../repo-governance/development/practice/trustworthy-measurement.md) §3 (establish what actually holds the property before applying the remedy) and in the CI-blocker Step 7 addition (verify by observing the consumer, not by re-reading intent). A third near-duplicate rule would dilute both rather than add coverage.
+**Terminal state**: DISCARDED as a standalone rule — it is the specific case of a general principle already stated in [Trustworthy Measurement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement.md) §3 (establish what actually holds the property before applying the remedy) and in the CI-blocker Step 7 addition (verify by observing the consumer, not by re-reading intent). A third near-duplicate rule would dilute both rather than add coverage.
 
 ## Learning: `gate list --by-group`'s hand-wired exclusion and `gate run --group`'s membership must be the same filter, not two independent implementations of "which gates belong to this group"
 
@@ -230,7 +230,7 @@
   toolchain names the script genuinely requests, so any future drift between "what we pre-install"
   and "what the tool asks for" fails locally instead of after ~50 minutes of CI.
 
-**Terminal state**: ROUTED INLINE to [CI Blocker Resolution](../../../repo-governance/development/quality/ci-blocker-resolution.md) as a new Step 7 — audit the mitigation when one already exists and the symptom persists, verify by observing the consumer's actual invocation, and watch for silent no-ops (the `grep -rhoP` BSD-portability defect) in the mitigation itself.
+**Terminal state**: ROUTED INLINE to [CI Blocker Resolution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md) as a new Step 7 — audit the mitigation when one already exists and the symptom persists, verify by observing the consumer's actual invocation, and watch for silent no-ops (the `grep -rhoP` BSD-portability defect) in the mitigation itself.
 
 ## Learning: A wall-clock target can only be moved by the critical path, so check which job actually holds it before applying the remedy the plan prescribes
 
@@ -252,7 +252,7 @@
   where M4 rose — the two metrics were never going to move together, and a plan that treats both as
   symptoms of one cause will mis-diagnose whichever one it reads second.
 
-**Terminal state**: ROUTED INLINE to [Trustworthy Measurement](../../../repo-governance/development/practice/trustworthy-measurement.md) §3 and §4 — wall-clock in a fan-out DAG is a max, sum-type and max-type metrics do not move together, and a remedy authored before anyone saw a timeline is a hypothesis.
+**Terminal state**: ROUTED INLINE to [Trustworthy Measurement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement.md) §3 and §4 — wall-clock in a fan-out DAG is a max, sum-type and max-type metrics do not move together, and a remedy authored before anyone saw a timeline is a hypothesis.
 
 ## Learning: sharing one build directory across worktrees converts a disk problem into a serialization problem
 
@@ -299,7 +299,7 @@
   really asserting membership of, and derive that set from the same source of truth the production
   code reads.
 
-**Terminal state**: ROUTED INLINE to [Regression Test Mandate](../../../repo-governance/development/quality/regression-test-mandate.md) as a new subsection — never guard coverage with a hardcoded count; derive the set from the same source of truth the production code reads.
+**Terminal state**: ROUTED INLINE to [Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md) as a new subsection — never guard coverage with a hardcoded count; derive the set from the same source of truth the production code reads.
 
 ## Learning: a pinned toolchain without declared components is a race, not a pin
 
@@ -342,7 +342,7 @@
   failing unit by its status marker before reading any output, and treat "log ends mid-stream" as a
   statement about flush order rather than about the process.
 
-**Terminal state**: ROUTED INLINE to [CI Monitoring](../../../repo-governance/development/workflow/ci-monitoring.md) as a new section — locate the failing task by its `##[group]❌` status marker before reading any output, and treat a mid-stream log ending as a statement about flush order rather than about the process.
+**Terminal state**: ROUTED INLINE to [CI Monitoring](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md) as a new section — locate the failing task by its `##[group]❌` status marker before reading any output, and treat a mid-stream log ending as a statement about flush order rather than about the process.
 
 ## Learning: cgroup delegation is a precondition for `systemd --user` in CI
 

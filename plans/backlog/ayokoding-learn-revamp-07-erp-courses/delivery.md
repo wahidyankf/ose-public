@@ -26,12 +26,12 @@ Authored 2026-10-09.
   from fresh `origin/main` with
   `rtk git worktree add -b ayokoding-learn-revamp-07-erp-courses-base worktrees/ayokoding-learn-revamp-07-erp-courses origin/main`,
   initializes it per
-  [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md),
+  [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md),
   writes the immutable identity and the first inventory row into this section, replaces
   `Provisioning status: pending` with `Provisioning status: provisioned` in the same plan update, and
   syncs with `origin/main` before any delivery packet starts.
 - **Cleanup:** after the PR merges, the worktree and its branches come down through
-  [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+  [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
   (see Plan Archival).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 - **Never leave the worktree:** every command runs from the worktree root. Do not `cd` out of it; a
@@ -44,7 +44,7 @@ The PR opens as a draft at the first checkpoint push (after wave 3). It needs th
 current-head/base `Quality gate` from `.github/workflows/pr-quality-gate.yml` and an exact-head posted
 `pr-leak-review` `pass` (`leak-review` status). Broad semantic PR review is not run unless the user
 asks for it. `[AI]` merges once the hardened merge preconditions (a)–(e) of the
-[PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold. The plan
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold. The plan
 folder moves to `plans/done/` inside this same PR, before the merge (archival-in-PR).
 
 ### Delivery Unit
@@ -63,7 +63,7 @@ are natural pauses inside the one branch; no phase is merged on its own.
 > Phase 0) and only then promote. A gate verdict of `BLOCKED` stops execution before any promotion.
 
 - [ ] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-07-erp-courses/` to
       `plans/in-progress/ayokoding-learn-revamp-07-erp-courses/` plus the `plans/backlog/README.md`
       and `plans/in-progress/README.md` index updates, landed on `origin/main` through its own PR.
@@ -625,7 +625,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-foundations-and-history` exits 0 on the final text, with the
@@ -732,7 +732,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-conceptual-data-model` exits 0 on the final text, with the Measure
@@ -835,7 +835,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-module-map-and-architecture` exits 0 on the final text, with the
@@ -898,7 +898,7 @@ step names.
       most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-bom-and-routing-architecture` exits 0 on the final text, with the
@@ -927,7 +927,7 @@ step names.
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
-      Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
+      Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
       `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
@@ -1013,7 +1013,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-document-lifecycle-and-state-machines` exits 0 on the final text,
@@ -1084,7 +1084,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-numbering-sequences-and-uom-conversion` exits 0 on the final text,
@@ -1148,7 +1148,7 @@ step names.
       most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-extension-and-customization` exits 0 on the final text, with the
@@ -1244,7 +1244,7 @@ step names.
       exit 0 (at most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-posting-rules-and-account-determination` exits 0 on the final
@@ -1313,7 +1313,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK human-capital-management-and-hire-to-retire` exits 0 on the final
@@ -1382,7 +1382,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-security-and-controls` exits 0 on the final text, with the Measure
@@ -1482,7 +1482,7 @@ step names.
       most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-subledger-to-gl-architecture` exits 0 on the final text, with the
@@ -1553,7 +1553,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-audit-trail-and-change-tracking` exits 0 on the final text, with
@@ -1618,7 +1618,7 @@ step names.
       repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-integration-patterns` exits 0 on the final text, with the Measure
@@ -1653,7 +1653,7 @@ step names.
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
-      Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
+      Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
       `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
@@ -1735,7 +1735,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-fiscal-calendar-and-period-close` exits 0 on the final text, with
@@ -1794,7 +1794,7 @@ step names.
       repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK procure-to-pay-systems` exits 0 on the final text, with the Measure
@@ -1852,7 +1852,7 @@ step names.
       repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK order-to-cash-systems` exits 0 on the final text, with the Measure
@@ -1946,7 +1946,7 @@ step names.
       exit 0 (at most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-procurement-and-fulfillment-exceptions` exits 0 on the final text,
@@ -2010,7 +2010,7 @@ step names.
       repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK record-to-report-systems` exits 0 on the final text, with the Measure
@@ -2071,7 +2071,7 @@ step names.
       (at most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK inventory-and-warehouse-management` exits 0 on the final text, with
@@ -2170,7 +2170,7 @@ step names.
       most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-inventory-costing-methods` exits 0 on the final text, with the
@@ -2234,7 +2234,7 @@ step names.
       0 (at most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-inventory-integrity-and-concurrency` exits 0 on the final text,
@@ -2300,7 +2300,7 @@ step names.
       2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK production-planning-and-mrp` exits 0 on the final text, with the
@@ -2328,7 +2328,7 @@ step names.
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
-      Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
+      Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
       `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
@@ -2410,7 +2410,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK demand-and-supply-planning` exits 0 on the final text, with the
@@ -2472,7 +2472,7 @@ step names.
       most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-availability-and-reservations` exits 0 on the final text, with the
@@ -2534,7 +2534,7 @@ step names.
       most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK quality-management-and-inspection` exits 0 on the final text, with the
@@ -2629,7 +2629,7 @@ step names.
       (at most 2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK multi-company-and-multi-currency-erp` exits 0 on the final text, with
@@ -2694,7 +2694,7 @@ step names.
       2 repair attempts, per the Loop).
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK erp-analytics-and-reporting` exits 0 on the final text, with the
@@ -2804,7 +2804,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK sharia-compliant-erp-design` exits 0 on the final text, with the
@@ -2830,7 +2830,7 @@ step names.
       at most 100 characters per slug. Acceptance: the commit exists and `rtk git status --short` is clean for
       those paths.
 - [ ] [AI] **Checkpoint push.** Run the push leak review for the outgoing range per [PR Leak Review, Push
-      Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
+      Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md); push the branch;
       open the draft PR on the first checkpoint (title
       `docs(ayokoding-web): write the ERP courses and restructure the ERP paths`, body a short scope note and
       a link to this plan; the full body is written in Phase 7) and record its number; poll
@@ -2911,7 +2911,7 @@ step names.
       SH1 to SH4 hold before the Mode gate runs.
 - [ ] [AI] **Mode gate.** `tutorial-by-example-quality-gate`, subject `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK islamic-contract-based-transaction-flows` exits 0 on the final text,
@@ -2984,7 +2984,7 @@ step names.
       `max-cycles` 2. Acceptance: `PASS` or `PASS_WITH_FINDINGS` with no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Content gate.**
-      [content-quality-gate](../../../repo-governance/workflows/quality/content-quality-gate.md) over the
+      [content-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/content-quality-gate.md) over the
       published pages of `<dir>`, `mode` `normal`, `max-cycles` 2. Acceptance: no open blocking row; otherwise
       `BLOCKED`.
 - [ ] [AI] **Harness green.** `EX-CHECK zakat-and-sharia-compliance-modules` exits 0 on the final text, with
@@ -3295,11 +3295,11 @@ After each item run `TYPECHECK` and the tests named.
 
 ### UI Quality Gate and Rule-15 Retest
 
-- [ ] [AI] Run the [UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md)
+- [ ] [AI] Run the [UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md)
       against `<local dev origin>` for the two ERP path pages and the skills hub in `en` and `id`,
       `max-cycles` 2. Append each finding as an unchecked checkbox in the follow-ups section below and fix it
       with a regression test.
-- [ ] [AI] Run [UX Review Fix Planning](../../../repo-governance/workflows/quality/ux-review-fix-planning.md)
+- [ ] [AI] Run [UX Review Fix Planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ux-review-fix-planning.md)
       with `output-mode: delivery` and this plan's path: `swe-web-tester` (exploratory charter),
       `swe-usability-tester`, and `swe-web-tester` (design charter) against the running site in `en` and
       `id`. Each finding is appended to
@@ -3313,11 +3313,11 @@ After each item run `TYPECHECK` and the tests named.
       copy its reason to `<plan>/evidence/phase-5-manual.md` ("no procedure or schema changes; the payload
       shape of `coursePaths.getRouteData` is unchanged") and tick this item and the next two as not
       applicable. If it says `applies`, do the next two.
-- [ ] [AI] Run the [API HTTP Quality Gate](../../../repo-governance/workflows/quality/api-http-quality-gate.md)
+- [ ] [AI] Run the [API HTTP Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/api-http-quality-gate.md)
       with `subject` = `<local dev origin>/api/trpc` (procedure `coursePaths.getRouteData`, both
       locales), `mode` `normal`, `max-cycles` 2. Append each finding to the follow-ups section and fix it.
 - [ ] [AI] Run the rule-16 retest per
-      [Rule-16 API Retest](../../../repo-governance/workflows/plan/plan-execution/037-finalization-rule16-api-retest.md):
+      [Rule-16 API Retest](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution/037-finalization-rule16-api-retest.md):
       `swe-api-tester` (exploratory charter) with `output-mode: delivery` and this plan's path. Findings land
       in [Rule-16 API Exploratory-Test Retest Follow-Ups](#rule-16-api-exploratory-test-retest-follow-ups) as
       `AET-###` checkboxes; fix each with a regression test.
@@ -3342,8 +3342,8 @@ After each item run `TYPECHECK` and the tests named.
 ## Phase 6: Rule Impact and Docs Propagation
 
 - **Input:** [tech-docs/011](./tech-docs/011-rule-and-docs-impact.md);
-  [Rules Propagation](../../../repo-governance/workflows/quality/rules-propagation.md) and
-  [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md).
+  [Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md) and
+  [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md).
 - **Outcome:** the one rule edit (PM2) lives in its canonical home with its enforcement proven both ways;
   the retirement is complete; generated harness routes are regenerated; the READMEs describe the new model;
   the C4 page is reconciled.
@@ -3383,7 +3383,7 @@ After each item run `TYPECHECK` and the tests named.
       record the generated paths from `rtk git status --short` (expected: the mirrored copy of the edited
       reference file, or none).
 - [ ] [AI] **8. Verify:** run the
-      [Rules Quality Gate](../../../repo-governance/workflows/quality/rules-quality-gate.md) on the changed
+      [Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) on the changed
       rule surfaces (`max-cycles` 2). Acceptance: no open blocking finding; `LINT-MD` exits 0.
 - [ ] [AI] **9. Hand delivery to the caller:** reconcile the placement record with `rtk git status --short`
       (every changed path accounted for) and record the propagation `status` (`landed`) with each item's home
@@ -3464,7 +3464,7 @@ After each item run `TYPECHECK` and the tests named.
 - [ ] [AI] `rtk git status --short`: confirm `.serena/project.yml` is
       neither staged nor modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Read the commits locally with git: the range is far larger than GitHub's diff view can show.
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and update the draft PR opened at the first checkpoint: set the title
@@ -3481,7 +3481,7 @@ After each item run `TYPECHECK` and the tests named.
       current head and base, including the checks the gate runs for the changed course folders. On failure, read the failing log
       (`rtk gh run view <run-id> --log-failed`), fix the root cause, run the push leak review, push, and poll
       again. A shard that times out is the case probe P8 warned about: stop and report to the user.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for the exact
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for the exact
       current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful `leak-review`
       status on that head. Any new push needs a new pass.
 
@@ -3572,7 +3572,7 @@ After each item run `TYPECHECK` and the tests named.
       push, and poll every 2 minutes until the new head has a green `Quality gate` and a new `leak-review`
       `pass`.
 - [ ] [AI] Flip the PR to ready (`rtk gh pr ready <number>`) and confirm the five preconditions in
-      [Before Merging](../../../repo-governance/development/workflow/pr-merge-protocol/before-merging.md):
+      [Before Merging](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol/before-merging.md):
       (a) `Quality gate` green for the exact current head and base; (b) every pushed commit passed the push
       leak review and the current head has a `pass` record with `leak-review` `success`; (c) the branch is
       current with `main` and has no conflict; (d) every review conversation is resolved or dismissed by the
@@ -3592,7 +3592,7 @@ After each item run `TYPECHECK` and the tests named.
       rule 14 as a new fix delivery.
 - [ ] Classify every Delivery Branch Inventory entry as delivered, unused, or retained/escalated.
 - [ ] Remove the worktree per
-      [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md), after
+      [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md), after
       the checks in
       `repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md`:
       `rtk git worktree remove worktrees/ayokoding-learn-revamp-07-erp-courses`.

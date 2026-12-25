@@ -28,7 +28,7 @@ Entry shape:
 - **Triage (terminal — routed inline, docs)**: KEEP. Routed to two durable homes, both already
   landed by this plan: (1) the descriptive home — the convention's `## Corpus Census and Section
   Tiering` and `### Grandfathered Format Cohort` sections in
-  [`repo-governance/conventions/structure/learning-plan-syllabus.md`](../../../repo-governance/conventions/structure/learning-plan-syllabus.md)
+  [`repo-governance/conventions/structure/learning-plan-syllabus.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md)
   record this exact 17-file ordered-list / omitted-`Short summary` cohort and freeze the census that
   exposed it; (2) the automated-catch home — a deterministic `rhino-cli md syllabus validate` is the
   surface that would catch a future silent fork, deliberately deferred until the format settles and

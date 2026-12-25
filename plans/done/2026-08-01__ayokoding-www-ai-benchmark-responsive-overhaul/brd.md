@@ -146,7 +146,7 @@ table inside a 721px wrapper, with roughly 58% of the table's width hidden behin
 scroll — `(1700 - 721) / 1700 ≈ 57.6%`, derived from the `md` figure, not the `lg` one.
 
 This is a **fix-caused regression** and therefore lands with a reproducing test per the
-[Regression Test Mandate](../../../repo-governance/development/quality/regression-test-mandate.md).
+[Regression Test Mandate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/regression-test-mandate.md).
 
 ![Desktop at 1440px, the table bleeding past the viewport edge](./assets/diagnosis-1440px-horizontal-overflow.png)
 

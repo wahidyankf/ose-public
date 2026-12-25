@@ -3223,7 +3223,7 @@ mod tests {
 ### Example 50: Full intermediate flow recap — CQRS + query facade + notifier
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Example 50: Full intermediate flow recap — CQRS + query facade + notifier
     accDescr: Flowchart with 14 nodes and 14 connections. Nodes: HTTP POST primary adapter, IssuePOCommand Service command side, PurchaseOrderWriter output port, PostgresPurchase OrderRepo write adapter, SupplierRepository output port, PostgresSupplierRepo read adapter, EventPublisher output port, NATSEventPublisher adapter, HTTP GET primary adapter, FindPurchaseOrders QueryService query side, PurchaseOrderReader output port, PostgresPurchase OrderReadRepo read adapter, and 2 more. Connections: HTTP POST primary adapter to IssuePOCommand Service command side (IssueCommand), IssuePOCommand Service command side to PurchaseOrderWriter output port (Save(po)), PurchaseOrderWriter output port to PostgresPurchase OrderRepo write adapter, IssuePOCommand Service command side to SupplierRepository output port (FindByID(supplier ID)), SupplierRepository output port to PostgresSupplierRepo read adapter, IssuePOCommand Service command side to EventPublisher output port (Publish(event)), EventPublisher output port to NATSEventPublisher adapter, IssuePOCommand Service command side to SupplierNotifierPort output port (Notify Approved(supplier)), SupplierNotifierPort output port to EmailNotifier adapter, IssuePOCommand Service command side to HTTP POST primary adapter (PurchaseOrderID), HTTP GET primary adapter to FindPurchaseOrders QueryService query side (FindByStatusQuery), FindPurchaseOrders QueryService query side to PurchaseOrderReader output port (FindBy Status(status,page)), and 2 more.
     A["HTTP POST<br/>primary adapter"]:::blue

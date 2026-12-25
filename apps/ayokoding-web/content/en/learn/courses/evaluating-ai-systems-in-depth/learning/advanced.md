@@ -17,7 +17,7 @@ Evaluating an agent means evaluating more than its final answer -- the full sequ
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 35: Trajectory Capture
     accDescr: Graph with 4 nodes and 3 connections. Nodes: search_ticket, get_ticket, update_priority, Final answer. Connections: search_ticket to get_ticket, get_ticket to update_priority, update_priority to Final answer.
     A["search_ticket"]:::blue --> B["get_ticket"]:::orange
@@ -912,7 +912,7 @@ A fast, deterministic tier runs on every commit, while a slower, judge-using tie
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 47: Tiered Suites
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Every commit, Fast tier (deterministic only), Pre-merge, Judged tier (LLM judge). Connections: Every commit to Fast tier (deterministic only), Pre-merge to Fast tier (deterministic only), Pre-merge to Judged tier (LLM judge).
     A["Every commit"]:::blue --> B["Fast tier<br/>(deterministic only)"]:::teal
@@ -1063,7 +1063,7 @@ A CI failure with no matching taxonomy mode is a genuinely NEW pattern -- this e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 49: Failures Route Back to Error Analysis
     accDescr: Graph with 4 nodes and 4 connections. Nodes: CI gate catches failure, Error analysis (co-01), Taxonomy grows, New criterion added to suite. Connections: CI gate catches failure to Error analysis (co-01), Error analysis (co-01) to Taxonomy grows, Taxonomy grows to New criterion added to suite, New criterion added to suite to CI gate catches failure.
     A["CI gate<br/>catches failure"]:::orange --> B["Error analysis<br/>(co-01)"]:::blue
@@ -1472,7 +1472,7 @@ A schema-validated handoff payload between an orchestrator and a subagent can lo
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Validates the same handoff payload on both sides of a subagent boundary to localize where a field was lost
-graph LR
+graph TD
     accTitle: Example 66: Subagent Handoff Schema Mismatch
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Orchestrator sends 3 fields incl. requested_by valid: True, Handoff boundary (transport), Subagent receives ticket_id, priority valid: False, missing = requested_by failure localized to handoff. Connections: Orchestrator sends 3 fields incl. requested_by valid: True to Handoff boundary (transport), Handoff boundary (transport) to Subagent receives ticket_id, priority valid: False, Subagent receives ticket_id, priority valid: False to missing = requested_by failure localized to handoff.
     A["Orchestrator sends<br/>3 fields incl.<br/>requested_by<br/>valid: True"]:::blue
@@ -2434,7 +2434,7 @@ This closing example runs trajectory scoring, a validated judge, and a noise-awa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 80: End-to-End Mini Dry Run of the Whole Pipeline
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Trajectory scoring, Combined verdict, Judge on final answer, Noise-aware CI gate. Connections: Trajectory scoring to Combined verdict, Judge on final answer to Combined verdict, Combined verdict to Noise-aware CI gate.
     A["Trajectory<br/>scoring"]:::blue --> D["Combined<br/>verdict"]:::teal

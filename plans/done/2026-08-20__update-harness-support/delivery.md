@@ -12,13 +12,13 @@ Worktree path: `worktrees/update-harness-support/`
 Phase 0 **locates and reuses** it; it does NOT create one. Do not run `claude --worktree` or
 `git worktree add` for this plan.
 
-Per the [Worktree Cap HARD RULE](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule),
+Per the [Worktree Cap HARD RULE](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule),
 this plan is capped at one worktree per repository and reuses it for the whole plan. Cleanup is
 immediate: the worktree is removed the moment this plan is done using this repository, at Plan
 Archival.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -1687,7 +1687,7 @@ is the worst outcome, so each states the class plainly.
       reports `false`, where it reported `true` from Phase 0 onward.
 - [x] [AI] Run the [Cross-Repo Parity Ritual](#cross-repo-parity-ritual) once, in full — acceptance:
       every item in that section is ticked and exactly one the private sibling PR exists.
-- [x] [AI] Run the [PR-Review Maker→Fixer Cycle](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+- [x] [AI] Run the [PR-Review Maker→Fixer Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
       as a **single block covering the whole PR** — drive to the earliest clean code M/H/C result
       within the seven-cycle maximum — acceptance: a cycle completes with zero MEDIUM-or-above code
       findings across the full diff, not per phase.

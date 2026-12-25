@@ -244,7 +244,7 @@ A Service provides a stable network identity (IP + DNS name) for a set of pods. 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 6: Expose a Deployment with a Service
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Client, Service ClusterIP 10.43.x.123:80 selector: app=web, Pod 1 10.42.x.5:80, Pod 2 10.42.x.6:80. Connections: Client to Service ClusterIP 10.43.x.123:80 selector: app=web (stable IP), Service ClusterIP 10.43.x.123:80 selector: app=web to Pod 1 10.42.x.5:80 (iptables DNAT), Service ClusterIP 10.43.x.123:80 selector: app=web to Pod 2 10.42.x.6:80 (iptables DNAT).
     C["Client"]
@@ -714,7 +714,7 @@ Joining a worker node to an existing K3s cluster requires the server's URL and n
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 14: Add and Verify a Worker Node Join
     accDescr: Graph with 3 nodes and 3 connections. Nodes: Worker Node K3S_URL + K3S_TOKEN, K3s Server API :6443 node-token, k3s-agent.service starts on worker. Connections: Worker Node K3S_URL + K3S_TOKEN to k3s-agent.service starts on worker (curl install script), k3s-agent.service starts on worker to K3s Server API :6443 node-token (authenticate with token), K3s Server API :6443 node-token to k3s-agent.service starts on worker (register node).
     W["Worker Node<br/>K3S_URL + K3S_TOKEN"]
@@ -779,7 +779,7 @@ sudo systemctl status k3s-agent
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 15: Port-Forward to a Pod or Service
     accDescr: Graph with 4 nodes and 3 connections. Nodes: curl localhost:8080, kubectl port-forward (local process), K3s API Server :6443, Pod port 80. Connections: curl localhost:8080 to kubectl port-forward (local process) (TCP :8080), kubectl port-forward (local process) to K3s API Server :6443 (tunnel via kubeconfig), K3s API Server :6443 to Pod port 80 (kubelet proxy).
     CURL["curl localhost:8080"]
@@ -934,7 +934,7 @@ K3s ships Traefik as the default ingress controller. A standard Kubernetes `Ingr
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 17: Basic Ingress with Traefik
     accDescr: Graph with 5 nodes and 4 connections. Nodes: curl client Host: hello.example.com, Traefik Node port 80, Ingress rule hello.example.com → hello-svc, Service: hello-svc port 80, Pod: hello-app port 5678. Connections: curl client Host: hello.example.com to Traefik Node port 80 (HTTP :80), Traefik Node port 80 to Ingress rule hello.example.com → hello-svc (matches Ingress rule), Ingress rule hello.example.com → hello-svc to Service: hello-svc port 80 (routes to), Service: hello-svc port 80 to Pod: hello-app port 5678 (forwards to).
     CLI["curl client<br/>Host:<br/>hello.example.com"]

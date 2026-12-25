@@ -38,7 +38,7 @@ Per-checkbox ticks are deliberately **not** applied wholesale below — the unde
 for Phases 0-4 remain as authored, since re-deriving true per-bullet completion for ~180 historical
 checkboxes from a 25-commit range carries real risk of a false tick. The phase-level evidence above,
 plus each phase's own **Gate** (already falsifiable, already re-run live where cited), is the
-authoritative resume signal — the exact escape the [Resume Reconciliation](../../../repo-governance/workflows/plan/plan-execution.md#resume-reconciliation-disk-is-truth)
+authoritative resume signal — the exact escape the [Resume Reconciliation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#resume-reconciliation-disk-is-truth)
 convention describes for a stale checklist with strong indirect completion evidence.
 
 ## Blocking Preconditions
@@ -148,22 +148,22 @@ repo only. Phases 6 and 7 execute in a different repo than the one holding this 
 requires `cd ~/ose-projects/<repo>` first. `ose-primer` and `<sibling>`'s topology (bare
 repo with linked worktrees, vs. a normal working tree) is not assumed here and drifts over time —
 verify it live per the
-[Bare-Repo Base-Worktree Landing Method's Verify Topology First step](../../../repo-governance/development/workflow/bare-repo-landing-method.md#verify-topology-first)
+[Bare-Repo Base-Worktree Landing Method's Verify Topology First step](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md#verify-topology-first)
 (`git worktree list`, or — after `cd`-ing into the repo —
 `git config --file "$(git rev-parse --git-common-dir)/config" core.bare`) before choosing a git
 method there. **Never** `git rev-parse --is-bare-repository`: that command is explicitly forbidden
 for this question because it false-negatives from inside a linked worktree.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 > **Worktree Cap conformance note (added when the rule landed, corrected on re-review):** this plan
 > already declared **one worktree per repo** (four repos, four rows in the table above — not "a
 > single, plan-wide worktree") before the
-> [Worktree Cap](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
+> [Worktree Cap](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
 > rule landed, and is compliant with it: never more than one worktree open per repository. It was
 > **not** compliant with
-> [Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule):
+> [Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule):
 > Phase 8 (retiring `beaver-nest`) and Phases 9-10 (Knowledge Capture and Plan Archival in
 > `ose-public`) both described a direct push to a protected `main` under the retired
 > Plan-Docs-Only Carve-Out. Corrected below — Phase 8 now routes through a `beaver-nest` PR (added
@@ -174,7 +174,7 @@ See [Worktree Path Convention](../../../repo-governance/conventions/structure/wo
 ## Delivery Mode: worktree-to-pr
 
 The repo default, and the only available mode here: per
-[Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule),
+[Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule),
 `ose-public`'s `main` is branch-protected against direct pushes — including for repository admins —
 so `worktree-to-origin-main` and `main-to-origin-main` have no path here for **any** plan,
 regardless of what file types it touches. This holds independent of the change set's own mix of
@@ -188,7 +188,7 @@ worktree/PR churn — see [tech-docs.md D12](./tech-docs.md#design-decisions)). 
 close their own single-phase delivery unit in `ose-primer` and the private sibling respectively and open one
 PR each. Phase 8 produces changes only in `beaver-nest` — a markdown-only README edit — and opens no
 `ose-public` PR, but per
-[Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
+[Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
 `beaver-nest` is one of the three repos where every plan uses `worktree-to-pr` with no exception, so
 the README edit lands via its own `beaver-nest` PR (worktree row added above), reviewed and merged
 before the archive flip — never a direct push, regardless of whether `beaver-nest`'s branch
@@ -208,7 +208,7 @@ dropped, from four PRs sharing it sequentially to two.
 **Archival-in-PR applies to `ose-public` only.** `ose-primer` and the private sibling carry no `plans/`
 entry for this work, so their PRs contain no plan-folder content. This is the ordinary cross-repo
 carve-out from the
-[Archival-in-PR rule](../../../repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential).
+[Archival-in-PR rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#8-finalization-and-archival-sequential).
 
 ## Parallelization Model
 
@@ -220,13 +220,13 @@ carve-out from the
 - Phase 4 → 5: the sweep asserts a three-repo family, which is only true once the product has landed.
 - Phase 5 → 6 → 7: **byte-identity serialization**. All three repos must converge on the identical
   `apps/rhino-cli/src/application/parity.rs` content and a matching `parity-manifest.sha256`.
-  [`multi-plans-execution.md:207`](../../../repo-governance/workflows/plan/multi-plans-execution.md)
+  [`multi-plans-execution.md:207`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/multi-plans-execution.md)
   states this boundary "cannot tolerate two concurrent divergent edits", so these three are ordered,
   not parallel.
 - Phase 7 → 8: archiving is safe only once no surviving repo still references the fourth.
 
 **Chosen N = 1** — lowered from the [Agent Workflow Orchestration
-Convention](../../../repo-governance/development/agents/agent-workflow-orchestration.md)'s default
+Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/agent-workflow-orchestration.md)'s default
 N=3. This is not a capacity judgment: the DAG has **no independent nodes to fan out**. Every phase
 is blocked by its predecessor, so additional background agents would idle. The main thread executes
 the spine directly.
@@ -803,7 +803,7 @@ to close this behavior, since it already shipped via `optimize-cis`.
 
 ### Post-Push Verification
 
-- [x] [AI] Monitor the PR's check run per the [CI Monitoring Convention](../../../repo-governance/development/workflow/ci-monitoring.md) — `ScheduleWakeup(120s)`, then a single `gh pr checks --json bucket,name,state --jq '[.[] | select(.bucket != "pass")]'` per wakeup (never `--watch`) — repeat until the filtered output is `[]`
+- [x] [AI] Monitor the PR's check run per the [CI Monitoring Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md) — `ScheduleWakeup(120s)`, then a single `gh pr checks --json bucket,name,state --jq '[.[] | select(.bucket != "pass")]'` per wakeup (never `--watch`) — repeat until the filtered output is `[]`
 - [x] [AI] Verify all CI checks pass, including `rhino-cli-parity-audit.yml`
 - [x] [AI] If any CI check fails, fix immediately and push a follow-up commit
 - [x] [AI] Do NOT proceed until CI is green
@@ -850,10 +850,10 @@ to close this behavior, since it already shipped via `optimize-cis`.
       via **normal exit**, not `escalated`: all 9 review threads (6 fixed, 3 reasoned-defer) were
       resolved by the fixer, none left as a stalled discussion, satisfying the
       cycle-exhaustion-escalation carve-out in
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md#loop-exit-and-escalation-rules).
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md#loop-exit-and-escalation-rules).
       Post-fixer, 0 CRITICAL/HIGH remained outstanding. Every inline comment has a reply.
 
-- [x] [AI] `gh pr ready` then merge — acceptance: all five [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) preconditions (a)-(e) hold and the PR is merged by `[AI]`
+- [x] [AI] `gh pr ready` then merge — acceptance: all five [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) preconditions (a)-(e) hold and the PR is merged by `[AI]`
 
       **Date**: 2026-08-11. **Status**: Done. Verified live: (a) loop complete at N=7, no `escalated`
       exit; (b) 0 CRITICAL/HIGH outstanding post-fixer; (c) branch 0 commits behind `origin/main`;
@@ -882,7 +882,7 @@ Identical in substance to Phase 5, adapted to this repo's own footprint. `ose-pr
 
 - [ ] [AI] Change into the repo and verify topology — command: `cd ~/ose-projects/ose-primer && git config --file "$(git rev-parse --git-common-dir)/config" core.bare`
       — acceptance: the output (`true`, or empty/`false`) records whether the bare-repo git method applies, per the
-      [Bare-Repo Base-Worktree Landing Method](../../../repo-governance/development/workflow/bare-repo-landing-method.md#scriptable-form--the-corebare-read) —
+      [Bare-Repo Base-Worktree Landing Method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md#scriptable-form--the-corebare-read) —
       never `git rev-parse --is-bare-repository`, the explicitly forbidden command for this question
 - [ ] [AI] Provision the worktree — command: `claude --worktree beaver-nest-repo-consolidation`
       — acceptance: the worktree exists off the latest `origin/main`
@@ -925,7 +925,7 @@ Identical in substance to Phase 5, adapted to this repo's own footprint. `ose-pr
 ### Post-Push Verification
 
 - [ ] [AI] Commit and push to origin `beaver-nest-repo-consolidation-sweep`, then open the draft PR
-- [ ] [AI] Monitor the PR's check run per the [CI Monitoring Convention](../../../repo-governance/development/workflow/ci-monitoring.md) — `ScheduleWakeup(120s)`, then a single `gh pr checks --json bucket,name,state --jq '[.[] | select(.bucket != "pass")]'` per wakeup (never `--watch`) — repeat until the filtered output is `[]`
+- [ ] [AI] Monitor the PR's check run per the [CI Monitoring Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md) — `ScheduleWakeup(120s)`, then a single `gh pr checks --json bucket,name,state --jq '[.[] | select(.bucket != "pass")]'` per wakeup (never `--watch`) — repeat until the filtered output is `[]`
 - [ ] [AI] Verify all CI checks pass; fix and push a follow-up commit on any failure
 - [ ] [AI] Do NOT proceed until CI is green
 
@@ -947,7 +947,7 @@ Identical in substance to Phase 5, adapted to this repo's own footprint. `ose-pr
 
 - [ ] [AI] Change into the repo and verify topology — command: `cd ~/ose-projects/<sibling> && git config --file "$(git rev-parse --git-common-dir)/config" core.bare`
       — acceptance: the output (`true`, or empty/`false`) records whether the bare-repo git method applies, per the
-      [Bare-Repo Base-Worktree Landing Method](../../../repo-governance/development/workflow/bare-repo-landing-method.md#scriptable-form--the-corebare-read) —
+      [Bare-Repo Base-Worktree Landing Method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md#scriptable-form--the-corebare-read) —
       never `git rev-parse --is-bare-repository`, the explicitly forbidden command for this question
 - [ ] [AI] Provision the worktree — command: `claude --worktree beaver-nest-repo-consolidation`
       — acceptance: the worktree exists off the latest `origin/main`
@@ -986,7 +986,7 @@ Identical in substance to Phase 5, adapted to this repo's own footprint. `ose-pr
 ### Post-Push Verification
 
 - [ ] [AI] Commit and push to origin `beaver-nest-repo-consolidation-sweep`, then open the draft PR
-- [ ] [AI] Monitor the PR's check run per the [CI Monitoring Convention](../../../repo-governance/development/workflow/ci-monitoring.md) — `ScheduleWakeup(120s)`, then a single `gh pr checks --json bucket,name,state --jq '[.[] | select(.bucket != "pass")]'` per wakeup (never `--watch`) — repeat until the filtered output is `[]`
+- [ ] [AI] Monitor the PR's check run per the [CI Monitoring Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md) — `ScheduleWakeup(120s)`, then a single `gh pr checks --json bucket,name,state --jq '[.[] | select(.bucket != "pass")]'` per wakeup (never `--watch`) — repeat until the filtered output is `[]`
 - [ ] [AI] Verify all CI checks pass; fix and push a follow-up commit on any failure
 - [ ] [AI] Do NOT proceed until CI is green
 
@@ -1014,7 +1014,7 @@ Identical in substance to Phase 5, adapted to this repo's own footprint. `ose-pr
 ## Phase 8: Retire the `beaver-nest` Repository (delivery boundary — PR #4)
 
 Changes land only in `beaver-nest`, via that repo's own PR — never a direct push. Per
-[Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule),
+[Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule),
 `beaver-nest` is one of the three repos where every plan uses `worktree-to-pr` with no exception,
 regardless of whether its branch protection is confirmed active at execution time. Archiving is
 reversible via `gh repo unarchive` [Web-cited, GitHub Docs, accessed 2026-08-06].
@@ -1039,7 +1039,7 @@ reversible via `gh repo unarchive` [Web-cited, GitHub Docs, accessed 2026-08-06]
 - [ ] [AI] Open the PR — command: `gh pr create --repo wahidyankf/beaver-nest --base main --head beaver-nest-repo-consolidation-retire --title "docs(readme): retirement notice ahead of archival" --body "Final change before this repo archives — product now lives in ose-public."`
       — acceptance: `gh pr list --repo wahidyankf/beaver-nest --head beaver-nest-repo-consolidation-retire --json number` returns one open PR
 - [ ] [AI] Run the PR-Review Maker→Fixer Cycle against the `beaver-nest` PR per the
-      [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+      [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
       — acceptance: up to 7 cycles, early-exiting once a cycle finds 0 CRITICAL/HIGH/MEDIUM
       (plan-local deviation — see [tech-docs.md D13](./tech-docs.md#design-decisions)); 0 CRITICAL/HIGH
       outstanding, CI green, all threads answered/resolved
@@ -1080,7 +1080,7 @@ own — Phase 10 below is this unit's delivery boundary.
 - [ ] [AI] Branch off the latest `origin/main` inside the existing `ose-public` worktree — command: `git -C worktrees/beaver-nest-repo-consolidation fetch origin && git -C worktrees/beaver-nest-repo-consolidation checkout -b beaver-nest-repo-consolidation-archival origin/main`
       — acceptance: `git -C worktrees/beaver-nest-repo-consolidation status -sb` shows the new branch tracking `origin/main`
 - [ ] [AI] Triage every entry in `plans/in-progress/beaver-nest-repo-consolidation/learnings.md`
-      through the [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)'s
+      through the [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)'s
       routing matrix — each surviving learning routes to exactly one durable home
       — command: `grep -c '^## Learning:' worktrees/beaver-nest-repo-consolidation/plans/in-progress/beaver-nest-repo-consolidation/learnings.md`
       — acceptance: every counted entry has a recorded terminal state, or the explicit escape
@@ -1112,7 +1112,7 @@ own — Phase 10 below is this unit's delivery boundary.
 ## Phase 10: Plan Archival, PR, and Cleanup (delivery boundary — PR #5)
 
 This unit's delivery boundary. Per
-[Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
+[Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
 the retired Plan-Docs-Only Carve-Out no longer applies to `ose-public` — every plan there uses
 `worktree-to-pr`, with no exception — so the archival commit lands via this phase's own PR, the
 plan's final `ose-public` PR, rather than a direct push. This corrects
@@ -1142,7 +1142,7 @@ not "push directly."
 - [ ] [AI] Open the PR — command: `gh pr create --repo wahidyankf/ose-public --base main --head beaver-nest-repo-consolidation-archival --title "docs(plans): knowledge capture and archival for beaver-nest-repo-consolidation" --body "Final unit of this plan — knowledge capture plus plan archival."`
       — acceptance: `gh pr list --repo wahidyankf/ose-public --head beaver-nest-repo-consolidation-archival --json number` returns one open PR
 - [ ] [AI] Run the PR-Review Maker→Fixer Cycle against this PR per the
-      [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+      [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
       — acceptance: up to 7 cycles, early-exiting once a cycle finds 0 CRITICAL/HIGH/MEDIUM
       (plan-local deviation — see [tech-docs.md D13](./tech-docs.md#design-decisions)); 0 CRITICAL/HIGH
       outstanding, CI green, all threads answered/resolved
@@ -1195,7 +1195,7 @@ not "push directly."
 - [brd.md](./brd.md) — business rationale, baseline, prior art
 - [prd.md](./prd.md) — user stories and Gherkin acceptance criteria
 - [tech-docs.md](./tech-docs.md) — architecture, file-impact analysis, rollback
-- [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md)
-- [PR Review Quality Gate](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
-- [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
-- [CI Monitoring](../../../repo-governance/development/workflow/ci-monitoring.md)
+- [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md)
+- [PR Review Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
+- [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
+- [CI Monitoring](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md)

@@ -403,7 +403,7 @@ Contract testing verifies service integrations match expected contracts without 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 64: Contract Testing for Microservices
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Consumer Service, Consumer Contract, Provider Service, Provider Verification. Connections: Consumer Service to Consumer Contract (defines), Consumer Contract to Provider Service (verified against), Provider Service to Provider Verification (validated by), Provider Verification to Consumer Service (CI gate).
     A[Consumer Service]
@@ -572,7 +572,7 @@ Event sourcing stores state changes as events. TDD for event sourcing tests even
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 66: Testing Event Sourcing Systems
     accDescr: Graph with 4 nodes and 3 connections. Nodes: AccountCreated, MoneyDeposited(100), MoneyWithdrawn(30), Rebuilt State: Balance=70. Connections: AccountCreated to MoneyDeposited(100) (apply), MoneyDeposited(100) to MoneyWithdrawn(30) (apply), MoneyWithdrawn(30) to Rebuilt State: Balance=70 (fold all events).
     A["AccountCreated"]
@@ -1936,7 +1936,7 @@ Continuous deployment requires high confidence in automated tests. TDD enables s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 81: TDD in Continuous Deployment
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Code Commit, Unit + Integration Tests, Canary Deploy 1, Full Deploy 100. Connections: Code Commit to Unit + Integration Tests, Unit + Integration Tests to Canary Deploy 1, Canary Deploy 1 to Full Deploy 100.
     A[Code Commit]

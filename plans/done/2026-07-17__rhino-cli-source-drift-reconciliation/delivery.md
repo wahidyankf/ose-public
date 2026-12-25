@@ -14,9 +14,9 @@
 three repos. Because rhino-cli is byte-identical, the reconciliation runs as one leg per repo
 (`ose-public`, `ose-primer`, `ose-infra`). Provision each from the latest `origin/main`; after
 `git worktree add`, run `npm install` AND `npm run doctor -- --fix` per
-[Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md).
-Paths follow the [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md)
-and [Plans Organization Convention § Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+[Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md).
+Paths follow the [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md)
+and [Plans Organization Convention § Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 Optional manual pre-provisioning (run from each repo's root — `ose-public`, `ose-primer`, and
 `ose-infra` in turn):
@@ -31,9 +31,9 @@ Per-repo `worktree-to-pr`: each repo lands the reconciliation via a draft PR fro
 branch, running the `pr-review-maker` → `pr-review-fixer` cycle before merge. The single canonical
 reconciled source lands identically in all three; only `repo-config.yml` data (and any values moved
 into it) is repo-specific. Executed per repo via the
-[plan-multi-repo-parity-planning-and-execution workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
+[plan-multi-repo-parity-planning-and-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution.md)
 (the _executing_ composite — each repo resolves its own `worktree-to-pr` leg). The **planning-only**
-[plan-multi-repo-parity-planning workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+[plan-multi-repo-parity-planning workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 is NOT the execution mechanism `[Repo-grounded]`.
 
 ### Multi-Repo rhino-cli Delivery (hard rule)
@@ -497,13 +497,13 @@ stateDiagram-v2
 ## Phase 5: Knowledge Capture + Archival (inside the `ose-public` PR, pre-merge)
 
 > Both subsections land as commits **inside** the `ose-public` delivering PR, before its merge, per
-> the [PR Review Quality Gate](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+> the [PR Review Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
 > done-definition (archival-in-PR).
 
 ### Knowledge Capture
 
 > Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch it automatically next time; discard the rest with a one-line reason

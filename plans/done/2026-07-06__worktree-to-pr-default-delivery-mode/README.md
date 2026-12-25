@@ -16,9 +16,9 @@ override precedence.
 Today the repositories document a single implicit delivery posture: work happens in a git worktree
 (or the `main` checkout) and commits push **directly to `origin main`** with no pull request unless
 one is explicitly requested. This is captured across
-[`trunk-based-development.md`](../../../repo-governance/development/workflow/trunk-based-development.md)
-[Repo-grounded], [`git-push-default.md`](../../../repo-governance/development/workflow/git-push-default.md)
-[Repo-grounded], and the [plan-execution workflow](../../../repo-governance/workflows/plan/plan-execution.md)
+[`trunk-based-development.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/trunk-based-development.md)
+[Repo-grounded], [`git-push-default.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-default.md)
+[Repo-grounded], and the [plan-execution workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md)
 Step 0 [Repo-grounded].
 
 This plan makes **worktree → PR** the default while keeping direct-push available as an explicitly

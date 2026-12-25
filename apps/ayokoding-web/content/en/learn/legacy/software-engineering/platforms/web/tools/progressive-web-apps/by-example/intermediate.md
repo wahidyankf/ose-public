@@ -435,7 +435,7 @@ registerRoute(
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 35: Workbox BroadcastUpdatePlugin — Notify Clients When Cache Updates
   accDescr: Graph with 10 nodes and 9 connections. Nodes: Request /api/articles, StaleWhileRevalidate returns cached response, User sees stale data instantly, Network fetch in background, Response headers changed?, Update cache, BroadcastChannel workbox-updates, All open tabs receive message, Show New content available toast, No broadcast Cache unchanged. Connections: Request /api/articles to StaleWhileRevalidate returns cached response, StaleWhileRevalidate returns cached response to User sees stale data instantly, Request /api/articles to Network fetch in background, Network fetch in background to Response headers changed?, Response headers changed? to Update cache (ETag/Last-Modified different), Update cache to BroadcastChannel workbox-updates, BroadcastChannel workbox-updates to All open tabs receive message, All open tabs receive message to Show New content available toast, Response headers changed? to No broadcast Cache unchanged (Same headers).
   A["Request<br/>/api/articles"] --> B["StaleWhileRevalidate<br/>returns cached<br/>response"]
@@ -1825,7 +1825,7 @@ App shortcuts create contextual quick-action entries in the app's right-click me
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 51: App Shortcuts in the Manifest
   accDescr: Graph with 8 nodes and 9 connections. Nodes: manifest.json shortcuts array, OS reads on install, Android: long-press icon, Windows: right-click taskbar, macOS: right-click dock, Shortcut menu appears New Task /Schedule / Settings, User taps shortcut, PWA opens at shortcut URL e.g. /tasks/new. Connections: manifest.json shortcuts array to OS reads on install, OS reads on install to Android: long-press icon, OS reads on install to Windows: right-click taskbar, OS reads on install to macOS: right-click dock, Android: long-press icon to Shortcut menu appears New Task /Schedule / Settings, Windows: right-click taskbar to Shortcut menu appears New Task /Schedule / Settings, macOS: right-click dock to Shortcut menu appears New Task /Schedule / Settings, Shortcut menu appears New Task /Schedule / Settings to User taps shortcut, User taps shortcut to PWA opens at shortcut URL e.g. /tasks/new.
   A["manifest.json<br/>shortcuts array"] --> B["OS reads on install"]

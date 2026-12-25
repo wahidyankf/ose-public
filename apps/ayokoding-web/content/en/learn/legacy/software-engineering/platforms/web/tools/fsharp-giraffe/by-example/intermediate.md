@@ -27,7 +27,7 @@ The `>=>` operator (Kleisli composition for `HttpHandler`) chains two handlers s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 28: The Fish Operator >=> in Depth
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Handler A runs first, Handler B runs second, Skip B return None, Continue pipeline, Return None. Connections: Handler A runs first to Handler B runs second (Some ctx), Handler A runs first to Skip B return None (None), Handler B runs second to Continue pipeline (Some ctx), Handler B runs second to Return None (None).
     A["Handler A<br/>runs first"] -->|"Some ctx"| B["Handler B<br/>runs second"]

@@ -248,7 +248,7 @@ Demonstrates handling optional dependencies that may not be present.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 6 connections. Nodes: Spring Container, @Autowired (required=true) Mandatory Dep, @Autowired (required=false) Optional Dep, null injected (graceful skip), Target Bean. Connections: Spring Container to @Autowired (required=true) Mandatory Dep (required bean present), Spring Container to @Autowired (required=false) Optional Dep (optional bean present), Spring Container to null injected (graceful skip) (optional bean absent), @Autowired (required=true) Mandatory Dep to Target Bean (injected), @Autowired (required=false) Optional Dep to Target Bean (injected if found), null injected (graceful skip) to Target Bean (null value).
     A["Spring Container"] -->|"required bean<br/>present"| B["@Autowired<br/>(required=true)<br/>Mandatory Dep"]
@@ -1879,7 +1879,7 @@ class OrderService {  # => Defines OrderService class
 **Transaction Propagation Comparison**:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: => Specialized @Component for business logic layer
     accDescr: Graph with 10 nodes and 7 connections. Nodes: Outer Transaction exists?, Join existing transaction, Create new transaction, Method called, Suspend current transaction, Create NEW independent transaction, Commit/rollback independently, Transaction exists?, Join existing, Throw Exception. Connections: Outer Transaction exists? to Join existing transaction (Yes), Outer Transaction exists? to Create new transaction (No), Method called to Suspend current transaction, Suspend current transaction to Create NEW independent transaction, Create NEW independent transaction to Commit/rollback independently, Transaction exists? to Join existing (Yes), Transaction exists? to Throw Exception (No).
     subgraph REQUIRED [REQUIRED - Join or<br/>Create]

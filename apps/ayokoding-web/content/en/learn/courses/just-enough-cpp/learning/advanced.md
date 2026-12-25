@@ -8,7 +8,7 @@ weight: 30
 Examples 51–75 consolidate the bounded modern-C++ surface: CMake targets, reusable templates, ownership graphs, error modeling, and a small warning/test/sanitizer-ready CLI. They remain C++17 and standard-library only.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: flowchart diagram
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: C++ header, C++ source, linked target, C ABI header. Connections: C++ header to C++ source, C++ source to linked target, C ABI header to C++ source.
   H["C++ header"] --> C["C++ source"] --> L["linked target"]

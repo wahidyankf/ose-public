@@ -123,6 +123,6 @@ All Gherkin specs and API contracts live under `specs/` and are consumed via
 
 - [Monorepo Structure Reference](./monorepo-structure.md) - Folder organization and file formats
 - [Nx Configuration Reference](./nx-configuration.md) - Workspace configuration options
-- [Nx Target Standards](../../repo-governance/development/infra/nx-targets.md) - Canonical target names and caching rules
-- [Behaviour-Driven Development](../../repo-governance/development/behaviour-driven-development.md) - Unit, integration, and E2E testing requirements
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) - Canonical target names and caching rules
+- [Behaviour-Driven Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) - Unit, integration, and E2E testing requirements
 - [Code Coverage Reference](./code-coverage.md) - Coverage measurement and tools

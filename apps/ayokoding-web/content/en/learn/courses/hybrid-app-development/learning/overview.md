@@ -59,7 +59,7 @@ Use this course to decide which state a widget owns, which state the app owns, h
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Architecture flow
     accDescr: Flowchart with 4 nodes and 5 connections. Nodes: Widget tree, User event, State owner, Service or platform edge. Connections: Widget tree to User event, User event to State owner, State owner to Service or platform edge, Service or platform edge to State owner, State owner to Widget tree.
     A[Widget tree]:::blue --> B{User event}:::orange

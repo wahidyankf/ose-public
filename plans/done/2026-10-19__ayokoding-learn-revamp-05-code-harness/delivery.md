@@ -50,9 +50,9 @@ user rejects it, Phase 2 removes `windows` from the closed reason list and Phase
   intentionally omitted until Step 0 creates them.
 - **Step 0 obligation (blocking):** Phase 0's first outcome:
   - provisions the execution worktree from fresh `origin/main` per the
-    [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md);
+    [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md);
   - initializes it per
-    [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md);
+    [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md);
   - writes the immutable identity and the first inventory row into this section;
   - replaces `Provisioning status: pending` with `Provisioning status: provisioned`;
   - syncs with `origin/main`.
@@ -60,7 +60,7 @@ user rejects it, Phase 2 removes `windows` from the closed reason list and Phase
   No implementation step may start while the status is pending.
 
 - **Cleanup:** after the PR merges, the worktree, its branches, and this plan's scratch come down
-  through [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
+  through [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md)
   (Phase 10).
 - **Worktree cap:** one worktree for this plan in this repository, reused by every phase.
 
@@ -246,7 +246,7 @@ No file under `apps/ayokoding-www/content/` or `apps/ayokoding-www/src/` changes
 ### Before Phase 0: Promotion
 
 - [ ] [AI] Promote the plan per
-      [Starting and Completing Work](../../../repo-governance/conventions/structure/plans/starting-and-completing-work.md):
+      [Starting and Completing Work](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/starting-and-completing-work.md):
       a pure move of `plans/backlog/ayokoding-learn-revamp-05-code-harness/` to
       `plans/in-progress/ayokoding-learn-revamp-05-code-harness/` plus the `plans/backlog/README.md`
       and `plans/in-progress/README.md` index updates, landed on `origin/main` through its own PR.
@@ -1081,8 +1081,8 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 
 - **Input:**
   - [tech-docs/011](./tech-docs/011-rule-and-docs-impact.md);
-  - [Rules Propagation](../../../repo-governance/workflows/quality/rules-propagation.md);
-  - [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md);
+  - [Rules Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md);
+  - [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md);
   - the Phase 0 overlap record.
 - **Outcome:**
   - HC1–HC8 live in their canonical homes, with recorded enforcement;
@@ -1121,10 +1121,10 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
   - any rule plans 01–04 landed in the same skill.
 
   Acceptance: the record states no contradiction, or routes one per
-  [Statement and Conflict](../../../repo-governance/workflows/quality/rules-propagation/001-statement-and-conflict.md).
+  [Statement and Conflict](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/001-statement-and-conflict.md).
 
 - [ ] [AI] **Placement:** per
-      [Placement](../../../repo-governance/workflows/quality/rules-propagation/002-placement.md),
+      [Placement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/002-placement.md),
       confirm or replace the homes in tech-docs/011. Record any eviction a full surface needs.
 - [ ] [AI] **Canonical edits:**
   - create `.agents/skills/apps-ayokoding-www-developing-content/reference/code-example-harness.md`
@@ -1147,7 +1147,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 - [ ] [AI] **Binding generation:** run `ADAPTERS-GEN`, then `ADAPTERS-VALIDATE`. Acceptance: both exit
       0; record the generated paths from `rtk git status --short`.
 - [ ] [AI] **Propagation verification:** per
-      [Enforcement and Verification](../../../repo-governance/workflows/quality/rules-propagation/003-enforcement-and-verification.md):
+      [Enforcement and Verification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation/003-enforcement-and-verification.md):
   - regenerate derived surfaces (done above);
   - run `LINT-MD` and `CLI-QUICK`, judged by exit code;
   - read the changed rule text once for closure;
@@ -1157,7 +1157,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
   Acceptance: all exit 0 and no path is unexplained.
 
 - [ ] [AI] **Rules Quality Gate:** run the
-      [Rules Quality Gate](../../../repo-governance/workflows/quality/rules-quality-gate.md) on the
+      [Rules Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-quality-gate.md) on the
       changed rule surfaces (at most 2 cycles). Acceptance: no open blocking finding. A rule still
       failing after cycle 2 is `BLOCKED` and reported.
 - [ ] [AI] **Final status:** record the propagation `status` (`landed`), with each rule's home and
@@ -1165,7 +1165,7 @@ Phase 0 opens no PR. Its evidence rides the delivery PR.
 
 ### Docs Propagation
 
-- [ ] [AI] Run [Docs Propagation](../../../repo-governance/workflows/quality/docs-propagation.md) for
+- [ ] [AI] Run [Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md) for
       the branch's change. At minimum, edit every file in the Docs Propagation table of
       tech-docs/011. Then search `docs/` and `apps/*/README.md` for statements this plan made
       stale ("no gate runs tutorial code", "ayokoding-cli" as Rust). Acceptance: `status` recorded;
@@ -1326,7 +1326,7 @@ content changes, and the Vercel build branch is untouched.
 - [ ] [AI] Run `rtk git status --short`. Confirm that `apps/ayokoding-www/next-env.d.ts` and
       `.serena/project.yml` are not staged or modified; restore them if they are.
 - [ ] [AI] Run the push leak review for the outgoing range per
-      [PR Leak Review — Push Review](../../../repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
+      [PR Leak Review — Push Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review/002-push-review.md).
       Acceptance: no finding (a finding blocks the push until the history is cleaned).
 - [ ] [AI] Push the branch and open a PR against `main` with
       `gh pr create --base main --title "feat(ayokoding-cli): add the course code harness" --body-file <file>`.
@@ -1347,14 +1347,14 @@ content changes, and the Vercel build branch is untouched.
       Acceptance: the `Quality gate` from `.github/workflows/pr-quality-gate.yml` is green for the
       exact current head and base, including the new examples jobs, which find 0 opted-in courses.
       On failure: fix the root cause, commit, rerun the push leak review, push, and poll again.
-- [ ] [AI] Run [PR Leak Review](../../../repo-governance/workflows/quality/pr-leak-review.md) for
+- [ ] [AI] Run [PR Leak Review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/pr-leak-review.md) for
       the exact current head. Acceptance: one posted `ose-pr-leak-review:v1` `pass` and a successful
       `leak-review` status on that head. Any new push needs a new pass.
 
 ### Merge and Post-Merge Check
 
 - [ ] [AI] Merge the PR once the hardened preconditions of the
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) hold
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) hold
       (exact-head CI green, leak-review pass, surface gates done). Record the merge commit and the
       reviewed 40-character head SHA in the Delivery Branch Inventory (`delivered`).
 - [ ] [AI] Confirm post-merge CI on `origin/main` is green (poll every 2 minutes).
@@ -1369,7 +1369,7 @@ content changes, and the Vercel build branch is untouched.
 - [ ] [AI] Classify every Delivery Branch Inventory entry as delivered, unused, or
       retained/escalated; an ambiguous entry is escalated, never deleted.
 - [ ] [AI] Remove the worktree per
-      [Dev Artifact Clean-Up](../../../repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
+      [Dev Artifact Clean-Up](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/maintenance/dev-artifact-clean-up.md),
       after the checks in
       `repo-governance/development/workflow/worktree-and-artifact-cleanup/mandatory-pre-removal-checks.md`:
       `rtk git worktree remove worktrees/ayokoding-learn-revamp-05-code-harness`.

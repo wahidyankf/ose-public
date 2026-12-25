@@ -589,7 +589,7 @@ main = do
 An **input port** is the entry point into the application. Any adapter (HTTP handler, CLI parser, message consumer) that wants to trigger the `SubmitPurchaseOrder` workflow calls through this port. In functional languages, an input port is expressed as a function type — a named type alias or type synonym describing the exact shape a caller must satisfy, with no interface, no abstract class, and no inheritance required.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 3: Input Port as a Function Type Alias
     accDescr: Graph with 5 nodes and 4 connections. Nodes: HTTP Adapter POST /purchase-orders, CLI Adapter ./submit-po, Test xUnit / Expecto, SubmitPurchaseOrder UseCase function type alias, submitPurchaseOrder (implementation). Connections: HTTP Adapter POST /purchase-orders to SubmitPurchaseOrder UseCase function type alias (calls port), CLI Adapter ./submit-po to SubmitPurchaseOrder UseCase function type alias (calls port), Test xUnit / Expecto to SubmitPurchaseOrder UseCase function type alias (calls port), SubmitPurchaseOrder UseCase function type alias to submitPurchaseOrder (implementation) (satisfied by).
     HTTP["HTTP Adapter<br/>POST<br/>/purchase-orders"]

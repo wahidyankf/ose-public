@@ -13,14 +13,14 @@
 > worktrees (`beaver-nest-app-setup`, `beaver-nest-app-setup-backend`,
 > `beaver-nest-app-setup-client-runtime`) across its delivery units. All three were already
 > provisioned (`git worktree add` steps checked `[x]`) before the
-> [Worktree Cap](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
+> [Worktree Cap](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
 > and
-> [Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
+> [Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
 > rules landed — grandfathered as historical record, not rewritten. No new worktree provisioning
 > remains pending in this plan.
 
 Use three sequential worktree-to-PR delivery units. Each PR targets `main`, follows the
-[PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md), and runs the
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md), and runs the
 default three-cycle PR-Review Maker→Fixer quality gate. Phase 0 is setup only and never opens a PR.
 
 **CI scope note**: every CI-verification step below is scoped to a named/branch/PR-event workflow

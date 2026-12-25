@@ -110,7 +110,7 @@ Since React Native 0.82, the **legacy bridge is permanently removed**. Every exa
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: New Architecture: Why It Matters
   accDescr: Graph with 5 nodes and 4 connections. Nodes: JavaScript Thread React /Business Logic, Native Thread iOS / Android, Renderer Yoga / CSS Flexbox, Native Modules Camera, Storage, GPS, TypeScript Spec Build-time generation. Connections: JavaScript Thread React /Business Logic to Native Thread iOS / Android (JSI - direct C++ refs), Native Thread iOS / Android to Renderer Yoga / CSS Flexbox (Fabric - sync layout), JavaScript Thread React /Business Logic to Native Modules Camera, Storage, GPS (TurboModules - lazy load), Native Modules Camera, Storage, GPS to TypeScript Spec Build-time generation (Codegen - type-safe glue).
   JS["JavaScript Thread<br/>React /Business<br/>Logic"] -->|JSI - direct C++<br/>refs| Native["Native Thread<br/>iOS / Android"]

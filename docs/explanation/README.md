@@ -17,23 +17,16 @@ Start here when you are deciding whether an approach fits the product, orienting
 
 ## Is explanation the right kind of documentation?
 
-Explanation is for the **why** behind the work. It complements the other documentation types in the [Diátaxis framework](../../repo-governance/conventions/structure/diataxis-framework.md):
+Explanation is for the **why** behind the work. It complements the other documentation types in the [Diátaxis framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md):
 
 - **Tutorials** help you learn by doing.
 - **How-to guides** help you complete a specific task.
 - **Reference** documents state exact facts, interfaces, and rules.
 - **Explanation** connects the context, alternatives, trade-offs, and decisions.
 
-For a first view of how the repository is organized and governed, begin with [Rules](../../repo-governance/README.md). For the reasoning behind its layers and how they fit together, continue to [Repository Governance Architecture](../../repo-governance/repository-governance-architecture.md).
+For a first view of how the repository is organized and governed, begin with [Rules](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/README.md). For the reasoning behind its layers and how they fit together, continue to [Repository Governance Architecture](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/repository-governance-architecture.md).
 
 ## Explore by question
-
-### How does the repository make decisions and keep work consistent?
-
-The governance material explains the shared foundation for product, engineering, and automation work. It covers the six-layer architecture—Vision, Principles, Conventions, Development, Agents, and Workflows—and the relationship between those layers.
-
-- [Rules](../../repo-governance/README.md) — Orientation to the governance system, its layers, and its decision aids.
-- [Repository Governance Architecture](../../repo-governance/repository-governance-architecture.md) — A deeper account of the architecture, including traceability, use, and verification.
 
 ### How is the software designed and built?
 
@@ -54,7 +47,7 @@ Decision logs record the context, options, and conclusions behind past changes t
 
 ### What can we learn from a problem after it has been resolved?
 
-- [Post-Mortems](./post-mortems/) — Blameless retrospectives for incidents and regressions, plus the writing template and [Post-Mortem Convention](../../repo-governance/conventions/structure/post-mortems.md).
+- [Post-Mortems](./post-mortems/) — Blameless retrospectives for incidents and regressions, plus the writing template and [Post-Mortem Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/post-mortems.md).
 - [Standardize Secrets and Env — Parity Decisions (2026-06-10)](./standardize-secrets-and-env-parity-decisions.md) — >-
 
 ## Growing areas

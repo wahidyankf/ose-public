@@ -646,7 +646,7 @@ Holding `self._items: list[int]` as a private collaborator, instead of subclassi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 66: Refactoring Stack to Composition
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: Stack has-a self._items: list[int], push()/ pop()/ peek() only insert() no longer exists. Connections: Stack has-a self._items: list[int] to push()/ pop()/ peek() only insert() no longer exists.
     A["Stack<br/>has-a self._items:<br/>list#91;int#93;"]:::blue
@@ -760,7 +760,7 @@ _ex-67 &middot; exercises co-13_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 67: A Service Delegates to a Logger Collaborator
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Service has-a self._logger, PrintLogger writes to console, SilentLogger writes nothing. Connections: Service has-a self._logger to PrintLogger writes to console (holds either), Service has-a self._logger to SilentLogger writes nothing (or swapped for).
     Svc["Service<br/>has-a self._logger"]:::blue
@@ -952,7 +952,7 @@ _ex-69 &middot; exercises co-13, co-10_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 69: A Swappable Pricing Strategy via Composition
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Order(pricing) has-a pricing strategy, RegularPricing total() = subtotal, DiscountPricing total() = subtotal * 0.9. Connections: Order(pricing) has-a pricing strategy to RegularPricing total() = subtotal (strategy = Regular Pricing()), Order(pricing) has-a pricing strategy to DiscountPricing total() = subtotal * 0.9 (strategy swapped to).
     O["Order#40;pricing#41;<br/>has-a pricing<br/>strategy"]:::blue
@@ -1155,7 +1155,7 @@ _ex-71 &middot; exercises co-02, co-17_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Example 71: An Order Enforcing Legal Status Transitions
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: pending, shipped, delivered, cancelled. Connections: pending to shipped, shipped to delivered, pending to cancelled, shipped to cancelled.
     A["pending"]:::blue --> B["shipped"]:::orange
@@ -1352,7 +1352,7 @@ A frozen dataclass's generated `__eq__` and `__hash__` work together automatical
 
 ```mermaid
 %% Color Palette: Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 73: Value Objects Deduplicate Inside a Set
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Money(10), Money(10), Money(20) three constructed objects, set(...) buckets by __hash__, checks __eq__, Money(10), Money(20) duplicate collapsed. Connections: Money(10), Money(10), Money(20) three constructed objects to set(...) buckets by __hash__, checks __eq__, set(...) buckets by __hash__, checks __eq__ to Money(10), Money(20) duplicate collapsed.
     In["{Money(10),<br/>Money(10),<br/>Money(20)}<br/>three constructed<br/>objects"]:::orange
@@ -1707,7 +1707,7 @@ Moving an invariant check out of `BankAccount` and into a dedicated `Validator` 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 77: An Invariant Still Holds After a Composition Refactor
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: BankAccount checks the invariant itself, BankAccount has-a Validator, Validator runs the SAME rule. Connections: BankAccount checks the invariant itself to BankAccount has-a Validator (refactor), BankAccount has-a Validator to Validator runs the SAME rule.
     Before["BankAccount<br/>checks the invariant<br/>itself"]:::blue

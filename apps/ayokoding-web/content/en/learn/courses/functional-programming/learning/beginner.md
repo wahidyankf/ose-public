@@ -512,7 +512,7 @@ older version is still completely intact.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 7: A Persistent Cons-List Prepend
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: version_b head=2, version_a head=1, None empty list. Connections: version_b head=2 to version_a head=1 (tail), version_a head=1 to None empty list (tail).
     B["version_b<br/>head=2"]:::orange -->|tail| A["version_a<br/>head=1"]:::blue
@@ -833,7 +833,7 @@ independent closure remembering its own `n`.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 11: A Function Returning a Closure
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: multiplier(3), closure remembers n=3, 12. Connections: multiplier(3) to closure remembers n=3 (returns), closure remembers n=3 to 12 (call(4)).
     M["multiplier#40;3#41;"]:::blue -->|returns| C["closure<br/>remembers n=3"]:::orange
@@ -1405,7 +1405,7 @@ computes exactly `f(g(x))`.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 19: A compose Helper
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: x = 3, 4, 8. Connections: x = 3 to 4 (g = add_one), 4 to 8 (f = double).
     X["x = 3"]:::blue -->|"g = add_one"| G["4"]:::orange
@@ -1729,7 +1729,7 @@ confirms the underlying source resumes right where `islice` stopped.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 23: islice Over an Infinite count
     accDescr: Flowchart with 2 nodes and 1 connections. Nodes: count(0, 2) infinite: 0, 2, 4, ..., [0, 2, 4, 6, 8]. Connections: count(0, 2) infinite: 0, 2, 4, ... to [0, 2, 4, 6, 8] (islice(..., 5)).
     S["count#40;0, 2#41;<br/>infinite: 0, 2, 4,<br/>..."]:::blue -->|"islice#40;...,<br/>5#41;"| F["[0, 2, 4, 6, 8]"]:::orange
@@ -1881,7 +1881,7 @@ recursive Fibonacci and confirms `cache_info()` shows a hit on the second identi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 25: @lrucache on a Recursive fib
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: fib(30) first call, 832040 cached, fib(30) second call. Connections: fib(30) first call to 832040 cached (cache MISS full recursion), fib(30) second call to 832040 cached (cache HIT no recursion).
     A["fib#40;30#41;<br/>first call"]:::blue -->|"cache MISS<br/>full recursion"| B["832040<br/>cached"]:::orange

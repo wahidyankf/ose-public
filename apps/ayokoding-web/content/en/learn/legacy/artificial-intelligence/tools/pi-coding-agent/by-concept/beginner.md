@@ -89,7 +89,7 @@ operating system without wrapping it in abstractions that obscure what is actual
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Section 2: The Four Primitive Tools
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Read Read file contents, Write Create or overwrite file, Edit Diff-based partial edit, Bash Execute shell command, File System, Shell / OS. Connections: Read Read file contents to File System (reads from), Write Create or overwrite file to File System (writes to), Edit Diff-based partial edit to File System (patches), Bash Execute shell command to Shell / OS (executes via), Shell / OS to Bash Execute shell command (stdout / stderr).
     READ["Read<br/>Read file contents"]:::blue
@@ -1187,7 +1187,7 @@ not more, not less.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Section 16: Basic Context Engineering
     accDescr: Graph with 6 nodes and 5 connections. Nodes: System prompt (25 lines or SYSTEM.md), AGENTS.md (project context), Conversation history (all previous turns), Injected skills (per-turn, relevant only), Current user message, Context window (sent to LLM each turn). Connections: System prompt (25 lines or SYSTEM.md) to Context window (sent to LLM each turn) (always present), AGENTS.md (project context) to Context window (sent to LLM each turn) (always present), Conversation history (all previous turns) to Context window (sent to LLM each turn) (grows each turn), Injected skills (per-turn, relevant only) to Context window (sent to LLM each turn) (selective injection), Current user message to Context window (sent to LLM each turn) (new each turn).
     SYSTEM["System prompt<br/>(25 lines or<br/>SYSTEM.md)"]:::blue

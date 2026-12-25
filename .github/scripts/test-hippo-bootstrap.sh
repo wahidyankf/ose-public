@@ -11,15 +11,6 @@ jq -e '.schemaVersion == 1 and .source == "ose-public"' "$repository_root/hippo.
 grep -Eq '^version=v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' "$repository_root/hippo.lock"
 grep -Eq '^commit=[0-9a-f]{40}$' "$repository_root/hippo.lock"
 grep -Fq -- '--path-format=absolute --git-common-dir' "$repository_root/hippo"
-resource_rule="$repository_root/repo-governance/development/practice/resource-aware-development/recovery-and-safe-retry.md"
-grep -Fqi 'exit `124`' "$resource_rule"
-grep -Fq 'never-started' "$resource_rule"
-grep -Fqi 'exit `125`' "$resource_rule"
-grep -Fq 'never retried' "$resource_rule"
-grep -Fq 'protocol-mismatch' "$resource_rule"
-grep -Fq 'repository at the commit in `hippo.lock`' "$resource_rule"
-evidence_rule="$repository_root/repo-governance/development/practice/resource-aware-development/consumer-integrity-state-and-evidence.md"
-grep -Fq '30 days' "$evidence_rule"
 # Keep every tracked active example compatible with schema 3 and prevent the
 # self-contention caused by wrapping an already-guarded package script.
 # Parked plans/backlog records are not live guidance (like plans/done

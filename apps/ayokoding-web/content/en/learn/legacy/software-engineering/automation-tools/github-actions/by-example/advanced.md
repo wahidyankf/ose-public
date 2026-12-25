@@ -13,7 +13,7 @@ A reusable workflow is a separate `.yml` file that other workflows call via `wor
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 58: Reusable Workflow with Inputs, Outputs, and Secrets
     accDescr: Graph with 4 nodes and 6 connections. Nodes: Caller Workflow caller.yml, Reusable Workflow reusable-build.yml, Outputs artifact-url, Secrets NPM_TOKEN. Connections: Caller Workflow caller.yml to Reusable Workflow reusable-build.yml (uses: ./.github/ workflows/ reusable-build.yml), Caller Workflow caller.yml to Reusable Workflow reusable-build.yml (with: inputs), Caller Workflow caller.yml to Secrets NPM_TOKEN (secrets: inherit), Secrets NPM_TOKEN to Reusable Workflow reusable-build.yml (passed to), Reusable Workflow reusable-build.yml to Outputs artifact-url (outputs), Outputs artifact-url to Caller Workflow caller.yml (available to).
     A["Caller Workflow<br/>caller.yml"]

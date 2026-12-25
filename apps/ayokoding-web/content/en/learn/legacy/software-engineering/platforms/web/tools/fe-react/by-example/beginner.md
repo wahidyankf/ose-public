@@ -348,7 +348,7 @@ State stores component data that changes over time. `useState` returns current v
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 6: useState Hook with TypeScript
     accDescr: Graph with 4 nodes and 3 connections. Nodes: useState(0) count = 0, Re-render count = 1, Re-render count = 2, User clicks button. Connections: useState(0) count = 0 to Re-render count = 1 (setCount(1)), Re-render count = 1 to Re-render count = 2 (setCount(2)), User clicks button to useState(0) count = 0 (handleIncrement()).
     A["useState(0)<br/> count = 0"] -->|"setCount(1)"| B["Re-render<br/> count = 1"]
@@ -582,7 +582,7 @@ Arrays in state require creating new arrays for updates. Use array methods that 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 9: State with Arrays
     accDescr: Graph with 5 nodes and 6 connections. Nodes: todos: [Pray Fajr, Read Quran], [...todos, newTodo] new array, todos.map(...) new array, todos.filter(...) new array, React re-render DOM updated. Connections: todos: [Pray Fajr, Read Quran] to [...todos, newTodo] new array (addTodo(text)), todos: [Pray Fajr, Read Quran] to todos.map(...) new array (toggleTodo(id)), todos: [Pray Fajr, Read Quran] to todos.filter(...) new array (deleteTodo(id)), [...todos, newTodo] new array to React re-render DOM updated, todos.map(...) new array to React re-render DOM updated, todos.filter(...) new array to React re-render DOM updated.
     A["todos: [Pray Fajr,<br/>Read Quran]"] -->|"addTodo(text)"| B["[...todos, newTodo]<br/>new array"]

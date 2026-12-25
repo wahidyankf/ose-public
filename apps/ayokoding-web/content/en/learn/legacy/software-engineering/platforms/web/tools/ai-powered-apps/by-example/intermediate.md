@@ -395,7 +395,7 @@ The fundamental RAG loop: embed the user's query, retrieve semantically similar 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 34: Basic RAG Pipeline — Embed, Retrieve, Inject
   accDescr: Graph with 7 nodes and 6 connections. Nodes: User Query, embed(query), Vector DB similarity search, Top-K Documents, Inject into system prompt, generateText(), Grounded Answer. Connections: User Query to embed(query), embed(query) to Vector DB similarity search, Vector DB similarity search to Top-K Documents, Top-K Documents to Inject into system prompt, Inject into system prompt to generateText(), generateText() to Grounded Answer.
   A["User Query"] --> B["embed#40;query#41;"]

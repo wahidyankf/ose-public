@@ -54,15 +54,15 @@ Phase 0's gate is green.
 Plan-document authoring and promotion likewise happen on local `main`; from Phase 1 onward,
 execution-time delivery ticks go in the relevant worktree copy.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
 Each unit works in its own worktree; a draft PR opens against `main` once that unit has committed
 work; the PR-Review Maker→Fixer Cycle (3 sequential CI-gated cycles) runs before merge; `[AI]`
 merges once the hardened preconditions hold. See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
 
 ## Parallelization Model
 
@@ -1327,7 +1327,7 @@ Independent of Units 1 and 2.
     component (no `"use client"`; imports `env` and fetches) and keeps it. Falsifiable both ways:
     **9 before, 1 after**.
   - Behaviour-preserving deletion, so no Gherkin is owed for this step — see the change-type matrix
-    in [feature-change-completeness.md](../../../repo-governance/development/quality/feature-change-completeness.md).
+    in [feature-change-completeness.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md).
   - Acceptance: the route table is unchanged (all still `○`), proving the directives were inert.
 - [ ] `[AI]` **RED** — assert the health-check page is non-indexable.
   - File: `apps/organiclever-app-web/src/app/system/status/be/metadata.unit.test.ts` (new)

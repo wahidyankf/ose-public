@@ -877,7 +877,7 @@ When `__index` is a table instead of a function, a failed lookup redirects to th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 54: Metatable index as a Table -- Inheritance-Style Fallback
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: t empty table, ts metatable __index = defaults, defaults inherited_field = .... Connections: t empty table to ts metatable __index = defaults (t.inherited_field: missing, so check), ts metatable __index = defaults to defaults inherited_field = ... (redirects the lookup to), defaults inherited_field = ... to t empty table (value found here, returned to caller).
     T["t #123;#125;<br/>empty table"]:::blue
@@ -994,7 +994,7 @@ _ex-57 &middot; exercises co-14_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 57: Modules -- require Returns and Caches the Modules Table
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: require( mymodule) first call, mymodule.lua runs once, returns a table, package.loaded caches the return value, require( mymodule) second call. Connections: require( mymodule) first call to mymodule.lua runs once, returns a table (not cached yet, runs the file), mymodule.lua runs once, returns a table to package.loaded caches the return value (caches the result), require( mymodule) second call to package.loaded caches the return value (already cached, file NOT re-run), package.loaded caches the return value to require( mymodule) first call (returns the SAME table both times).
     R1["require#40;<br/>mymodule#41;<br/>first call"]:::blue

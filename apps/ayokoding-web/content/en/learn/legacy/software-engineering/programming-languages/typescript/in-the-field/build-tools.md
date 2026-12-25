@@ -538,7 +538,7 @@ module.exports = {
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Build Tool Progression Diagram
     accDescr: Graph with 4 nodes and 3 connections. Nodes: tsc, esbuild, Vite, Webpack. Connections: tsc to esbuild (Limitations), esbuild to Vite (Need HMR), esbuild to Webpack (Need plugins).
     A[tsc] -->|Limitations| B[esbuild]

@@ -306,7 +306,7 @@ Option-based computation expressions enable safe chaining of operations that mig
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 36: Option Computation - Railway-Oriented Programming
     accDescr: Graph with 7 nodes and 9 connections. Nodes: Input strings, Parse OK?, tryParseInt 2, None (short-circuit), tryParseInt 3, tryDivide, Some result. Connections: Input strings to Parse OK? (tryParseInt), Parse OK? to tryParseInt 2 (Some value), Parse OK? to None (short-circuit) (None), tryParseInt 2 to tryParseInt 3 (Some value), tryParseInt 2 to None (short-circuit) (None), tryParseInt 3 to tryDivide (Some value), tryParseInt 3 to None (short-circuit) (None), tryDivide to Some result (Some result), tryDivide to None (short-circuit) (None (div/0)).
     A["Input strings"] -->|"tryParseInt"| B{"Parse OK?"}

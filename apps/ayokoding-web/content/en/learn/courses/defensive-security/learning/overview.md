@@ -135,7 +135,7 @@ and hardening (`co-26`–`co-30`), CSF functions and purple-team coverage (`co-3
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Lab map
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Synthetic events, Normalize and inspect, Portable Sigma decision, Contain, recover, harden. Connections: Synthetic events to Normalize and inspect, Normalize and inspect to Portable Sigma decision, Portable Sigma decision to Contain, recover, harden.
     A["Synthetic events"]:::blue --> B["Normalize and<br/>inspect"]:::orange

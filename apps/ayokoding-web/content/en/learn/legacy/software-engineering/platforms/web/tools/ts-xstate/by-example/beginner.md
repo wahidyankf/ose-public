@@ -17,7 +17,7 @@ tags: ["xstate", "typescript", "state-machines", "tutorial", "by-example", "begi
 stateDiagram-v2
   accTitle: Example 1: createMachine — Blueprint for a State Machine
   accDescr: State diagram with 7 items: start or end, Red, Green, Yellow, Red blue, Green teal, Yellow orange. Relationships: start or end to Red; Red to Green: NEXT; Green to Yellow: NEXT; Yellow to Red: NEXT.
-  direction LR
+  direction TB
   [*] --> Red
   Red --> Green : NEXT
   Green --> Yellow : NEXT
@@ -129,7 +129,7 @@ States are the named nodes in a state machine graph. Each state name represents 
 stateDiagram-v2
   accTitle: Example 3: States — Exhaustive Named Nodes
   accDescr: State diagram with 7 items: start or end, locked, unlocked, opened, locked blue, unlocked teal, opened orange. Relationships: start or end to locked; locked to unlocked: UNLOCK; unlocked to locked: LOCK; unlocked to opened: OPEN; opened to unlocked: CLOSE.
-  direction LR
+  direction TB
   [*] --> locked
   locked --> unlocked : UNLOCK
   unlocked --> locked : LOCK
@@ -326,7 +326,7 @@ Guards are predicate functions attached to transitions. When a transition has a 
 stateDiagram-v2
   accTitle: Example 6: Guards — Gating Transitions with Predicates
   accDescr: State diagram with 5 items: start or end, locked, unlocked, locked blue, unlocked teal. Relationships: start or end to locked; locked to unlocked: UNLOCK [key correct]; unlocked to locked: LOCK.
-  direction LR
+  direction TB
   [*] --> locked
   locked --> unlocked : UNLOCK [key correct]
   unlocked --> locked : LOCK
@@ -744,7 +744,7 @@ Entry actions run every time a state is entered; exit actions run every time a s
 stateDiagram-v2
   accTitle: Example 11: Entry and Exit Actions
   accDescr: State diagram with 9 items: start or end, idle, loading, success, error, idle blue, loading orange, success teal, error purple. Relationships: start or end to idle; idle to loading: FETCH; loading to success: LOADED; loading to error: FAILED.
-  direction LR
+  direction TB
   [*] --> idle
   idle --> loading : FETCH
   loading --> success : LOADED
@@ -1154,7 +1154,7 @@ actor.stop();
 stateDiagram-v2
   accTitle: Example 16: invoke with fromPromise — Async Operations
   accDescr: State diagram with 9 items: start or end, idle, loading, loaded, failed, idle blue, loading orange, loaded teal, failed purple. Relationships: start or end to idle; idle to loading: FETCH; loading to loaded: onDone; loading to failed: onError; loaded to idle: RESET.
-  direction LR
+  direction TB
   [*] --> idle
   idle --> loading : FETCH
   loading --> loaded : onDone
@@ -1257,7 +1257,7 @@ actor.stop();
 stateDiagram-v2
   accTitle: Example 17: invoke with fromCallback — Push-Based Sources
   accDescr: State diagram with 7 items: start or end, disconnected, connecting, connected, disconnected blue, connecting orange, connected teal. Relationships: start or end to disconnected; disconnected to connecting: CONNECT; connecting to connected: CONNECTED; connected to disconnected: DISCONNECT.
-  direction LR
+  direction TB
   [*] --> disconnected
   disconnected --> connecting : CONNECT
   connecting --> connected : CONNECTED
@@ -1553,7 +1553,7 @@ A machine can invoke another machine as a child actor. The parent machine enters
 stateDiagram-v2
   accTitle: Example 20: invoke — Child Machines and Machine Output
   accDescr: State diagram with 9 items: start or end, idle, running, q1, q2, done, idle blue, running orange, done teal. Relationships: start or end to idle; idle to running: START; start or end to q1; q1 to q2: ANSWER; q2 to start or end: ANSWER; running to done: onDone.
-  direction LR
+  direction TB
   [*] --> idle
   idle --> running : START
   state running {
@@ -1713,7 +1713,7 @@ Compound states contain their own sub-machines. A compound state has an `initial
 stateDiagram-v2
   accTitle: Example 21: Compound States — Nested State Hierarchy
   accDescr: State diagram with 8 items: start or end, out, auth, dash, settings, out blue, dash teal, settings orange. Relationships: start or end to out; start or end to dash; dash to settings: GO_SETTINGS; settings to dash: GO_DASH; out to auth: LOGIN; auth to out: LOGOUT.
-  direction LR
+  direction TB
   [*] --> out
   state auth {
     [*] --> dash
@@ -1803,7 +1803,7 @@ Parallel states (`type: 'parallel'`) run multiple independent sub-machines simul
 stateDiagram-v2
   accTitle: Example 22: Parallel States — Independent Concurrent Regions
   accDescr: State diagram with 12 items: player, pb, start or end, paused, playing, vol, unmuted, muted, paused blue, playing teal, unmuted teal, muted orange. Relationships: start or end to paused; paused to playing: PLAY; playing to paused: PAUSE; start or end to unmuted; unmuted to muted: MUTE; muted to unmuted: UNMUTE.
-  direction LR
+  direction TB
   state player {
     state pb {
       [*] --> paused
@@ -1987,7 +1987,7 @@ A final state (`type: 'final'`) signals that a machine has completed its work. W
 stateDiagram-v2
   accTitle: Example 24: Final States — Machine Completion and Output
   accDescr: State diagram with 7 items: start or end, pending, approved, rejected, pending blue, approved teal, rejected orange. Relationships: start or end to pending; pending to approved: APPROVE; pending to rejected: REJECT; approved to start or end; rejected to start or end.
-  direction LR
+  direction TB
   [*] --> pending
   pending --> approved : APPROVE
   pending --> rejected : REJECT
@@ -2084,7 +2084,7 @@ actor.stop();
 stateDiagram-v2
   accTitle: Example 25: after — Managed Delayed Transitions
   accDescr: State diagram with 7 items: start or end, idle, editing, saving, idle blue, editing teal, saving orange. Relationships: start or end to idle; idle to editing: EDIT; editing to saving: after 2000ms; editing to saving: SAVE; saving to idle: done.
-  direction LR
+  direction TB
   [*] --> idle
   idle --> editing : EDIT
   editing --> saving : after 2000ms

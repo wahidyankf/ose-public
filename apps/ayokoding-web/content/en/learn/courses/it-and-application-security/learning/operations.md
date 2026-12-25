@@ -152,7 +152,7 @@ an owner and documented disposition. (co-12)
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Worked Example 48: Place secure-SDLC gates
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Change, Secret and dependency checks, Tests and SAST, Deploy review. Connections: Change to Secret and dependency checks, Secret and dependency checks to Tests and SAST, Tests and SAST to Deploy review.
     A["Change"]:::blue --> B["Secret and<br/>dependency checks"]:::orange --> C["Tests and SAST"]:::teal --> D["Deploy review"]:::purple

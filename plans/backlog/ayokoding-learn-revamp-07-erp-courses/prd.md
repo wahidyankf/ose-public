@@ -309,7 +309,7 @@ drawn. The reasons are recorded in [D17](./tech-docs/009-decision-records.md#d17
 The changed pages are checked by the manual matrix in
 [tech-docs/008](./tech-docs/008-testing-and-verification.md#manual-verification-matrix) (rows M1 to M12 on
 the local dev port, `en` and `id`, desktop and phone width), the
-[UI Web Quality Gate](../../../repo-governance/workflows/quality/ui-web-quality-gate.md), and the UX review
+[UI Web Quality Gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/ui-web-quality-gate.md), and the UX review
 triad (rule 15) on the two ERP path pages and the skills hub. If a reviewer finds a layout problem that needs a
 new design, the fix is a new delivery, not part of this plan.
 

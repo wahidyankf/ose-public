@@ -30,7 +30,7 @@ Writing tests after code can make intent hard to recover, while product context 
 Both practices emphasize writing tests before implementation. In OSE, every testable application,
 library, and executable tool uses BDD to state observable behaviour in canonical Gherkin, while TDD
 drives the mandatory Unit implementation and each applicable higher-layer adapter. The normative
-contract is the [canonical BDD standard](../../../../repo-governance/development/behaviour-driven-development.md).
+contract is the [canonical BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md).
 
 ## Quick Decision: How BDD and TDD Combine
 
@@ -248,13 +248,13 @@ The open-sharia-enterprise project applies both TDD and BDD:
 
 - [Domain-Driven Design](../architecture/domain-driven-design-ddd/README.md) - TDD/BDD test domain models
 - [C4 Architecture Model](../architecture/c4-architecture-model/README.md) - Document tested components
-- [Functional Programming](../../../../repo-governance/development/pattern/functional-programming.md) - Pure functions enable easier testing
+- [Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md) - Pure functions enable easier testing
 
 ## Related Documentation
 
 - **[Software Design Index](../README.md)** - Parent software design documentation
 - **[Architecture](../architecture/README.md)** - C4 and DDD documentation
 - **[Explanation Documentation Index](../../README.md)** - All conceptual documentation
-- **[Functional Programming Principles](../../../../repo-governance/development/pattern/functional-programming.md)** - FP practices in this repository
-- **[Implementation Workflow](../../../../repo-governance/development/workflow/implementation.md)** - TDD in development process
-- **[Code Quality Standards](../../../../repo-governance/development/quality/code.md)** - Testing requirements
+- **[Functional Programming Principles](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP practices in this repository
+- **[Implementation Workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/implementation.md)** - TDD in development process
+- **[Code Quality Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md)** - Testing requirements

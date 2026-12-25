@@ -61,19 +61,6 @@ test("pins the package manager and runtime without Volta", () => {
   assert.match(read("pnpm-workspace.yaml"), /minimumReleaseAge:\s*10080/u);
 });
 
-test("launches MCP servers through pinned pnpm dlx and finds Node through mise", () => {
-  assert.match(
-    read(".codex/config.toml"),
-    /\[mcp_servers\.nx-mcp\]\ncommand = "pnpm"\nargs = \["dlx", "nx-mcp@0\.25\.4", "--minimal"\]/u,
-  );
-  const opencode = requireObject(JSON.parse(read(".opencode/opencode.json")));
-  const playwright = requireObject(requireObject(opencode.mcp).playwright);
-  assert.deepEqual(playwright.command, ["pnpm", "dlx", "@playwright/mcp@0.0.87"]);
-  const router = read("scripts/agent-policy-router.sh");
-  assert.doesNotMatch(router, /volta/iu);
-  assert.match(router, /\$\{HOME\}\/\.local\/share\/mise\/shims\/node/u);
-});
-
 test("runs every lint category at error with type-aware checks", () => {
   const config = requireObject(JSON.parse(read(".oxlintrc.json").replaceAll(/^\s*\/\/.*$/gmu, "")));
   const categories = requireObject(config.categories);

@@ -1401,7 +1401,7 @@ A decorator wraps an existing adapter and adds retry logic without modifying the
 
 ```mermaid
 %% Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 61: RetryingBankingAdapter — retry decorator for BankingPort
     accDescr: Graph with 4 nodes and 3 connections. Nodes: DisbursementService (application), RetryingBanking Adapter (decorator), RestBankingAdapter (real adapter), Bank REST API (external). Connections: DisbursementService (application) to RetryingBanking Adapter (decorator) (BankingPort. disburse), RetryingBanking Adapter (decorator) to RestBankingAdapter (real adapter) (delegate with retry), RestBankingAdapter (real adapter) to Bank REST API (external) (HTTP POST).
     SVC["DisbursementService<br/>#40;application#41;"]:::teal

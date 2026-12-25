@@ -36,9 +36,9 @@ per-course/cohort/stage worktrees nor per-phase branches. Remove it only after t
 
 > **Worktree Cap conformance note (added when the rule landed):** this plan already declared a
 > single, plan-wide worktree before the
-> [Worktree Cap](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
+> [Worktree Cap](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule)
 > and
-> [Per-Repository Delivery Mode Restrictions](../../../repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
+> [Per-Repository Delivery Mode Restrictions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/per-repository-delivery-mode-restrictions.md#per-repository-delivery-mode-restrictions-hard-rule)
 > rules landed. Reviewed against both — already compliant, no change required.
 
 ## Delivery Mode: worktree-to-pr
@@ -152,7 +152,7 @@ and a string form silently short-circuits to a single false-passing iteration.
       Falsifiable both ways: before the push lands, the first query returns 0 and the second
       returns 1. Execution never runs out of `plans/backlog/` — this push is a mandatory
       precondition, not a courtesy. See
-      [plan-execution → Execute Plan from Backlog](../../../repo-governance/workflows/plan/plan-execution/example-usage-and-iteration-example.md#execute-plan-from-backlog).
+      [plan-execution → Execute Plan from Backlog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution/example-usage-and-iteration-example.md#execute-plan-from-backlog).
 - [x] [AI] Confirm the worktree is provisioned and current: `git worktree list | grep -F "ayokoding-learning-path-14-skills-accounting-foundations"` exits 0.
 - [x] [AI] Install dependencies: `npm install`.
 - [x] [AI] Run doctor to verify tooling: `npm run doctor -- --fix`.
@@ -197,7 +197,7 @@ and a string form silently short-circuits to a single false-passing iteration.
 - [x] [AI] Create `"${SPEC}"` and `"${SPECPATHS}"` _(new directories)_ — acceptance: both
       `test -d` exit 0.
 - [x] [AI] Create `"${SPEC}README.md"` and `"${SPECPATHS}README.md"` _(new files)_ per the
-      [Learning-Plan Syllabus Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md) —
+      [Learning-Plan Syllabus Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md) —
       acceptance: both `test -f` exit 0.
 - [x] [AI] Create `"${PLANDIR}syllabus/README.md"` _(new file)_ with the corpus overview and the
       `**Custodian**: ayokoding-learning-path-14-skills-accounting-foundations` line — acceptance:
@@ -208,7 +208,7 @@ and a string form silently short-circuits to a single false-passing iteration.
 
 - [x] [AI] Author `"${SPEC}<course-id>.md"` for each of the 11 courses in `ACCT_P14`, following the
       REQUIRED + RECOMMENDED template from the
-      [Learning-Plan Syllabus Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md#copy-paste-course-template) —
+      [Learning-Plan Syllabus Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md#copy-paste-course-template) —
       acceptance: `for c in "${ACCT_P14[@]}"; do test -f "${SPEC}$c.md" || echo "MISSING $c"; done | wc -l`
       returns **0**.
   - _Suggested executor: `apps-ayokoding-www-general-maker`_
@@ -853,7 +853,7 @@ Apply the seven-step per-course convention to each course; each course is its ow
 ## Phase 7: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface
       would catch this automatically next time; discard the rest with a one-line reason.
@@ -866,7 +866,7 @@ Apply the seven-step per-course convention to each course; each course is its ow
       two-pagers FIRST for a brief already covering the same problem or area — fold the learning into
       that brief instead of creating a new file; only create a new `plans/ideas/<slug>.md` when the
       scan confirms no existing brief overlaps (see
-      [Integrate Before You Add](../../../repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#integrate-before-you-add-no-duplicate-two-pagers))
+      [Integrate Before You Add](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/ideas-folder-overview-rationale-and-file-layout.md#integrate-before-you-add-no-duplicate-two-pagers))
       — acceptance: the entry's routing line names either the folded-into brief or confirms the
       overlap scan found nothing.
 - [x] [AI] If no generalizable learning surfaced, record `No generalizable learnings — <reason>` in

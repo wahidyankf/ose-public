@@ -5,7 +5,7 @@
 `custodied-by:ayokoding-learning-path-02-schema-and-prerequisite-dag` — this plan **reads** the shared
 course corpus custodied by plan 02 but never edits, copies, or forks any file under it. Any needed
 change to that corpus is routed to plan 02's own `delivery.md` as a change request, per the
-[Learning-Plan Syllabus Convention §Custody Rule](../../../repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
+[Learning-Plan Syllabus Convention §Custody Rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/custody-rule.md#custody-rule).
 
 ## Overview
 
@@ -145,7 +145,7 @@ flowchart LR
 **Accessibility note.** Verdict is carried by node **shape** (hexagon = rejected, stadium = adopted)
 and by literal terminal labels (`FAILS` / `SCHEDULABLE`), never by fill colour alone. Fills use the
 verified accessible palette per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ### What the invariant permits and forbids, concretely
 
@@ -279,7 +279,7 @@ where the maker-checker-fixer pipeline above must catch it:
   already model (e.g. `syllabus/courses/actor-model-concurrency.md`'s hexdocs citations) — never a
   paraphrase-by-substitution of the official docs' own sentences.
 - **Figures, diagrams and screenshots.** Any diagram in a course body is authored (Mermaid, per the
-  [Diagrams convention](../../../repo-governance/conventions/formatting/diagrams.md)), never a
+  [Diagrams convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams.md)), never a
   screenshot or image lifted from a vendor or project site.
 - **Book and course structure.** A course's own module/example progression is authored from the
   `syllabus/courses/<course-id>.md` spec's `co-NN` concept order, never from reproducing a well-known
@@ -891,7 +891,7 @@ target.
 ## UI-gate and API-gate posture (R9)
 
 Both postures are declared explicitly. Per the
-[api-quality-gate workflow](../../../repo-governance/workflows/api/api-quality-gate.md)'s
+[api-quality-gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/api/api-quality-gate.md)'s
 §Relationship to Other Gates, a plan bearing neither surface **is not thereby exempt** — exemption
 belongs only to a plan with no reachable behavioural delta at all, and it must be stated here.
 
@@ -961,7 +961,7 @@ Screen 4's funnel is owned by
 
 ### Specs & Gherkin (app-code) exemption
 
-The [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+The [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 binds app/lib code changes to companion `specs/` Gherkin. This plan changes **no app or lib code** —
 it adds content under `apps/ayokoding-www/content/`, which the source plan explicitly classifies as
 "largely content (exempt from `specs:coverage`)". The `course-paths` feature's Gherkin companion is
@@ -975,7 +975,7 @@ regression against the existing feature tree.
 
 ### TDD exemption (this plan ships no application code)
 
-The [Test-Driven Development Convention](../../../repo-governance/development/workflow/test-driven-development.md)
+The [Test-Driven Development Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md)
 mandates an explicit RED → GREEN → REFACTOR three-substep shape for every **code**-delivery step.
 This plan has none. Its delivery steps produce prose, worked examples, and colocated runnable `code/`
 samples that are **course material**, not application code: they ship no importable module, no test

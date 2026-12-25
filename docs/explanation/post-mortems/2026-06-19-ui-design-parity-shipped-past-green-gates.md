@@ -99,7 +99,7 @@ mandatory manual visual verification (workflow Step 2d) against the `assets/` mo
   with Playwright per breakpoint/locale.
 - **Open root-cause fix (tracked in Action Items):** codify the missing gates as durable rules so
   the class of defect cannot recur — delivered as the
-  [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md)
+  [User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md)
   (fourteen rules), propagated across the governance + agent surface in all three sibling repos.
 
 ## Action Items
@@ -122,7 +122,7 @@ mandatory manual visual verification (workflow Step 2d) against the `assets/` mo
 ## Lessons Learned
 
 The full set of fourteen generalizable lessons is codified in the
-[User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md).
+[User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md).
 The headline insights:
 
 - **Green gates are necessary, not sufficient.** For user-facing work, "zero findings + CI green" is
@@ -134,7 +134,7 @@ The headline insights:
 
 ## References
 
-- [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md) — the fourteen durable rules this incident produced.
-- [Manual Behavioural Verification Convention](../../../repo-governance/development/quality/manual-behavioural-verification.md) — the verification baseline the convention hardens.
-- [Plan Execution Workflow](../../../repo-governance/workflows/plan/plan-execution.md) — finalization/archival gate.
+- [User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md) — the fourteen durable rules this incident produced.
+- [Manual Behavioural Verification Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/manual-behavioural-verification.md) — the verification baseline the convention hardens.
+- [Plan Execution Workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md) — finalization/archival gate.
 - Plan: the former ayokoding Next.js site's salary-savings calculator plan (under `plans/in-progress/` when this was written; delivery log §7.6–§7.7 record the fixes and lessons as-built).

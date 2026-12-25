@@ -18,7 +18,7 @@ hardened code (it fails) -- with genuine, captured `curl` output for both.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Fix SQL injection, Step 2 Argon2id auth, Step 3 Allow-list + escaping + headers, Step 4 Secrets in env + pip-audit. Connections: Step 1 Fix SQL injection to Step 2 Argon2id auth, Step 2 Argon2id auth to Step 3 Allow-list + escaping + headers, Step 3 Allow-list + escaping + headers to Step 4 Secrets in env + pip-audit.
     A["Step 1<br/>Fix SQL injection"]:::blue

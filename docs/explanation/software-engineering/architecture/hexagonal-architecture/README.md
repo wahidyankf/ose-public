@@ -34,7 +34,7 @@ These are **OSE Platform-specific standards**, not an introduction to Hexagonal 
 
 **What this documentation does NOT cover**: hexagonal architecture concepts, port/adapter theory, general DI patterns (those are in ayokoding-web).
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
 ## OSE Platform Hexagonal Architecture Standards (Authoritative)
 
@@ -108,9 +108,9 @@ Each bounded context hexagon corresponds to a C4 Container. Ports correspond to 
 
 ## Principles Implemented/Respected
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)**: Port interfaces make every dependency contract explicit and visible at the boundary of the hexagon.
-- **[Pure Functions Over Side Effects](../../../../../repo-governance/principles/software-engineering/pure-functions.md)**: Domain core MUST be pure; all effects are pushed to adapters outside the hexagon.
-- **[Immutability Over Mutability](../../../../../repo-governance/principles/software-engineering/immutability.md)**: Domain objects passed through ports MUST be immutable value types.
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)**: Port interfaces make every dependency contract explicit and visible at the boundary of the hexagon.
+- **[Pure Functions Over Side Effects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)**: Domain core MUST be pure; all effects are pushed to adapters outside the hexagon.
+- **[Immutability Over Mutability](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)**: Domain objects passed through ports MUST be immutable value types.
 
 ## Related Documentation
 

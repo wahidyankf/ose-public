@@ -218,7 +218,7 @@ category of the `repo-governance audit` orchestrator**, alongside `layer-coheren
   counts** — it defers to the deterministic finding and judges only qualitative bloat the
   mechanical gate cannot, recommending progressive disclosure as the fix.
 
-This is the canonical [deterministic-vs-AI split](../../../repo-governance/conventions/structure/deterministic-vs-ai-validation-split.md):
+This is the canonical [deterministic-vs-AI split](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/deterministic-vs-ai-validation-split.md):
 the byte ceilings are mechanical (deterministic tier); "is this prose bloated even though it
 fits?" is judgement (AI tier). Net: the same finding is computed once, by `rhino-cli`, and
 reused by the pre-push hook, the PR gate, the quality-gate workflow, and the AI checker.
@@ -244,7 +244,7 @@ Per the [propagate-via-maker memory], the convention is authored by `repo-rules-
 
 The size budget protects instruction adherence; a careless "fix" can defeat its own purpose.
 So the convention names exactly **one sanctioned remediation — [Progressive
-Disclosure](../../../repo-governance/principles/content/progressive-disclosure.md)** — and
+Disclosure](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/progressive-disclosure.md)** — and
 forbids the three anti-fixes:
 
 | Reaction to a failing gate                                                                                                         | Verdict         | Why                                                                                                                   |
@@ -283,7 +283,7 @@ flowchart TD
 ```
 
 Accessible-palette note: render with the repo's color-blind-safe Mermaid theme per the
-[diagrams convention](../../../repo-governance/conventions/formatting/diagrams.md).
+[diagrams convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams.md).
 
 ## 8. Risks & mitigations
 
@@ -306,7 +306,7 @@ truncation; Windsurf/Devin 12,000-char hard cap; Copilot soft "≤2 pages" (4k c
 The per-harness claims marked `[Judgment call: see §9]` in the budget table above are derived
 from this survey. Full inline citations with URLs and excerpts are deferred to the convention
 doc authored in Phase 4; until then these entries carry the `[Judgment call]` label per the
-[Plan Anti-Hallucination Convention](../../../repo-governance/development/quality/plan-anti-hallucination.md).
+[Plan Anti-Hallucination Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/plan-anti-hallucination.md).
 
 ## 10. Multi-repo execution
 

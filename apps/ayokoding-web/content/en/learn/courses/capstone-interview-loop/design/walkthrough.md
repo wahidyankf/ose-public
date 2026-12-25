@@ -26,7 +26,7 @@ need a clear degraded mode. These are interview assumptions, not a production sp
 ## Diagram
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Diagram
   accDescr: Flowchart with 5 nodes and 6 connections. Nodes: Client, Stateless API, Read cache, Durable note store, Expiry worker. Connections: Client to Stateless API, Stateless API to Read cache (cache hit), Stateless API to Durable note store (cache miss), Durable note store to Stateless API, Stateless API to Client, Expiry worker to Durable note store.
   C[Client] --> A[Stateless API]

@@ -46,7 +46,7 @@ mode. There is no PR and no human-merge gate — work lands directly on `main`.
 `main-to-origin-main`; content is already on `origin/main` and is not retroactively changed.
 
 **Phases 4-109 (active)**: one shared worktree for the rest of the plan, per the standard
-[Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md):
+[Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md):
 
 Worktree path: `worktrees/fundamentally-strong-software-engineer/`
 
@@ -57,7 +57,7 @@ branch, and opens **its own draft PR**. The worktree is reused across phases —
 branches, many PRs — instead of provisioning a fresh worktree per phase. See Parallelization Model below
 for how this still allows several phases to be in flight concurrently.
 
-See [Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
+See [Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
 
 ## Parallelization Model (Phases 4-109)
 
@@ -70,9 +70,9 @@ through review at once), not in N simultaneous local checkouts.
 **N is not fixed by this plan.** How many phases are pipelined/in-review at once is chosen at execution
 time, bounded by whatever subagent/PR-review concurrency policy is in force when the plan runs
 (currently the repo-wide cap in
-[Agent Workflow Orchestration](../../../repo-governance/development/agents/agent-workflow-orchestration.md),
-the [Subagent Orchestration Convention](../../../repo-governance/development/agents/subagent-orchestration.md),
-and the [Parallel-by-Default Practice](../../../repo-governance/development/practice/parallel-by-default.md)),
+[Agent Workflow Orchestration](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/agent-workflow-orchestration.md),
+the [Subagent Orchestration Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/subagent-orchestration.md),
+and the [Parallel-by-Default Practice](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/parallel-by-default.md)),
 unless the user explicitly raises that cap for this plan's run.
 
 **What's safe to pipeline**: per-topic phases within the same pass are mutually independent content-wise
@@ -108,7 +108,7 @@ above) on its own branch, opens a **draft PR** against `main`, runs the **PR-Rev
 to `prod-ayokoding-www` immediately after every merge.
 
 > **DEVIATION FROM STANDING POLICY**: the repo's
-> [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+> [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
 > requires a `[HUMAN]` to merge every PR with explicit per-instance approval, with no blanket
 > pre-authorization and no exceptions. For **this plan only**, the user explicitly instructed
 > (2026-07-14, in-session) that `[AI]` merges automatically once the 3-cycle review and all quality
@@ -394,14 +394,14 @@ its full spec in the anchoring `syllabus/<NN>-*.md` file:
 - [x] **[AI] Per-format agent trios + quality gates** — For each learning format this section uses that lacks
       a dedicated trio, create a `maker`/`checker`/`fixer` agent set plus a quality-gate workflow, mirroring
       the existing `apps-ayokoding-www-by-example-{maker,checker,fixer}` +
-      [`ayokoding-web-swe-by-example-quality-gate.md`](../../../repo-governance/workflows/ayokoding-web/ayokoding-web-swe-by-example-quality-gate.md).
+      [`ayokoding-web-swe-by-example-quality-gate.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ayokoding-web/ayokoding-web-swe-by-example-quality-gate.md).
       Create under `.claude/agents/`: `apps-ayokoding-www-annotated-concept-{maker,checker,fixer}`
       (concept-centric, 45-60 worked examples + accessible Mermaid diagrams; the **leadership no-code ‡**
       variant is a validated **sub-mode** — 20-30 scenarios, zero code — not a separate trio, per the
       3-format decision) and `apps-ayokoding-www-primer-{maker,checker,fixer}` ("Just Enough X" language/tool
       on-ramps). Add workflows `ayokoding-web-annotated-concept-quality-gate.md` and
       `ayokoding-web-primer-quality-gate.md` under `repo-governance/workflows/ayokoding-web/`. Register all six
-      agents in the [agent catalog](../../../.claude/agents/README.md) + `AGENTS.md`, then run
+      agents in the [agent catalog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/.claude/agents/README.md) + `AGENTS.md`, then run
       `npm run generate:bindings` to sync `.opencode/` + `.amazonq/`. **Acceptance**: `git status` shows the 6
       new agent files + 2 new workflow files; `npm run generate:bindings` exits 0 and
       `nx run rhino-cli:validate:sync` passes; By Example keeps its existing trio unchanged. - _Date: 2026-07-13. Status: done. Files changed: 6 new `.claude/agents/`
@@ -1161,7 +1161,7 @@ Junction: Topics 01–03 (nvim + lua + extending). Apply the Inter-Topic Capston
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -1169,7 +1169,7 @@ Junction: Topics 01–03 (nvim + lua + extending). Apply the Inter-Topic Capston
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -1332,7 +1332,7 @@ Row: Primer · Python · topic wt 140 · Learn 104 / Drill 204 · **primer**. Te
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -1340,7 +1340,7 @@ Row: Primer · Python · topic wt 140 · Learn 104 / Drill 204 · **primer**. Te
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -1499,7 +1499,7 @@ Row: Primer · Bash/shell † · topic wt 150 · Learn 105 / Drill 205 · **prim
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -1507,7 +1507,7 @@ Row: Primer · Bash/shell † · topic wt 150 · Learn 105 / Drill 205 · **prim
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -1665,7 +1665,7 @@ Row: By Example · Git † · topic wt 160 · Learn 106 / Drill 206 · **subject
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -1673,7 +1673,7 @@ Row: By Example · Git † · topic wt 160 · Learn 106 / Drill 206 · **subject
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -1824,7 +1824,7 @@ Row: By Example · Python · topic wt 170 · Learn 107 / Drill 207 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -1832,7 +1832,7 @@ Row: By Example · Python · topic wt 170 · Learn 107 / Drill 207 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -1976,7 +1976,7 @@ Row: By Example · Python · topic wt 180 · Learn 108 / Drill 208 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -1984,7 +1984,7 @@ Row: By Example · Python · topic wt 180 · Learn 108 / Drill 208 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -2074,7 +2074,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 190 · Learn 109 / Drill 209 �
       [#36](https://github.com/wahidyankf/ose-public/pull/36).
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -2084,7 +2084,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 190 · Learn 109 / Drill 209 �
       flipped ready via `gh pr ready 36`; CI green (`mergeStateStatus: CLEAN`).
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -2239,7 +2239,7 @@ Row: By Example · SQL + Python † (SQLite) · topic wt 200 · Learn 110 / Dril
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -2247,7 +2247,7 @@ Row: By Example · SQL + Python † (SQLite) · topic wt 200 · Learn 110 / Dril
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -2401,7 +2401,7 @@ Row: By Example · Python (PostgreSQL) · topic wt 210 · Learn 111 / Drill 211 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -2409,7 +2409,7 @@ Row: By Example · Python (PostgreSQL) · topic wt 210 · Learn 111 / Drill 211 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -2564,7 +2564,7 @@ Row: By Example · Python · topic wt 220 · Learn 112 / Drill 212 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -2572,7 +2572,7 @@ Row: By Example · Python · topic wt 220 · Learn 112 / Drill 212 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -2730,7 +2730,7 @@ Row: Primer · TypeScript † · topic wt 230 · Learn 113 / Drill 213 · **prim
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -2738,7 +2738,7 @@ Row: Primer · TypeScript † · topic wt 230 · Learn 113 / Drill 213 · **prim
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -2896,7 +2896,7 @@ Row: By Example · TypeScript † · topic wt 240 · Learn 114 / Drill 214 · **
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -2904,7 +2904,7 @@ Row: By Example · TypeScript † · topic wt 240 · Learn 114 / Drill 214 · **
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -3072,7 +3072,7 @@ Row: By Example · Python + TS · topic wt 250 · Learn 115 / Drill 215 · **sub
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -3080,7 +3080,7 @@ Row: By Example · Python + TS · topic wt 250 · Learn 115 / Drill 215 · **sub
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -3233,7 +3233,7 @@ Row: By Example · Python + native † · topic wt 260 · Learn 116 / Drill 216 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -3241,7 +3241,7 @@ Row: By Example · Python + native † · topic wt 260 · Learn 116 / Drill 216 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -3439,7 +3439,7 @@ Row: By Example · Python · topic wt 270 · Learn 117 / Drill 217 · **subject*
       validation, README audit, agent-duplication check); draft PR #50 opened against `main`, CI green.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -3461,7 +3461,7 @@ Row: By Example · Python · topic wt 270 · Learn 117 / Drill 217 · **subject*
       fixes were pushed and CI was green.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -3569,7 +3569,7 @@ Junction: Topics 04–17 (build → store → test → secure). Inter-Topic Caps
       against `main`, CI running._
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -3596,7 +3596,7 @@ Junction: Topics 04–17 (build → store → test → secure). Inter-Topic Caps
       this phase touches neither)._
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -3686,7 +3686,7 @@ Junction: Frontend (14) + Backend (11) + SQL (10). Inter-Topic Capstone Phase Te
       CI running._
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -3707,7 +3707,7 @@ Junction: Frontend (14) + Backend (11) + SQL (10). Inter-Topic Capstone Phase Te
       correctly skipping throughout)._
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -3842,7 +3842,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 280 · Learn 118 / Drill 218 �
       no code in those languages touched)._
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -3865,7 +3865,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 280 · Learn 118 / Drill 218 �
       ready via `gh pr ready 54` once cycle 3's fix was pushed and CI was confirmed green (17/17 checks)._
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -4049,7 +4049,7 @@ Row: Annotated-concept · Python \* · topic wt 290 · Learn 119 / Drill 219 · 
       opened against `main`._
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -4083,7 +4083,7 @@ Row: Annotated-concept · Python \* · topic wt 290 · Learn 119 / Drill 219 · 
       ready via `gh pr ready 55` once cycle 3's fix was pushed and CI was confirmed green (18/18 checks)._
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -4334,7 +4334,7 @@ Row: By Example · C † · topic wt 300 · Learn 120 / Drill 220 · **subject**
       green._
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -4346,7 +4346,7 @@ Row: By Example · C † · topic wt 300 · Learn 120 / Drill 220 · **subject**
       review thread, 0 unresolved. PR flipped ready-for-review via `gh pr ready 57`._
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -4528,7 +4528,7 @@ Row: By Example · Python · topic wt 310 · Learn 121 / Drill 221 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -4536,7 +4536,7 @@ Row: By Example · Python · topic wt 310 · Learn 121 / Drill 221 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -4690,7 +4690,7 @@ Row: By Example · Python \*\* · topic wt 320 · Learn 122 / Drill 222 · **sub
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -4698,7 +4698,7 @@ Row: By Example · Python \*\* · topic wt 320 · Learn 122 / Drill 222 · **sub
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -4855,7 +4855,7 @@ Row: By Example · Python · topic wt 330 · Learn 123 / Drill 223 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -4863,7 +4863,7 @@ Row: By Example · Python · topic wt 330 · Learn 123 / Drill 223 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5032,7 +5032,7 @@ Row: By Example · Python · topic wt 340 · Learn 124 / Drill 224 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5040,7 +5040,7 @@ Row: By Example · Python · topic wt 340 · Learn 124 / Drill 224 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5197,7 +5197,7 @@ Row: By Example · Python · topic wt 350 · Learn 125 / Drill 225 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5205,7 +5205,7 @@ Row: By Example · Python · topic wt 350 · Learn 125 / Drill 225 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5367,7 +5367,7 @@ Row: By Example · SQL + Python † (PostgreSQL) · topic wt 360 · Learn 126 / 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5375,7 +5375,7 @@ Row: By Example · SQL + Python † (PostgreSQL) · topic wt 360 · Learn 126 / 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5529,7 +5529,7 @@ Row: By Example · Python † · topic wt 370 · Learn 127 / Drill 227 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5537,7 +5537,7 @@ Row: By Example · Python † · topic wt 370 · Learn 127 / Drill 227 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5689,7 +5689,7 @@ Row: By Example · Python † · topic wt 380 · Learn 128 / Drill 228 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5697,7 +5697,7 @@ Row: By Example · Python † · topic wt 380 · Learn 128 / Drill 228 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5836,7 +5836,7 @@ Row: Annotated-concept · Python \* · topic wt 390 · Learn 129 / Drill 229 · 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5844,7 +5844,7 @@ Row: Annotated-concept · Python \* · topic wt 390 · Learn 129 / Drill 229 · 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -5968,7 +5968,7 @@ Row: Annotated-concept · Python \* · topic wt 400 · Learn 130 / Drill 230 · 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -5976,7 +5976,7 @@ Row: Annotated-concept · Python \* · topic wt 400 · Learn 130 / Drill 230 · 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6105,7 +6105,7 @@ Row: Annotated-concept · ‡ polyglot · topic wt 410 · Learn 131 / Drill 231 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6113,7 +6113,7 @@ Row: Annotated-concept · ‡ polyglot · topic wt 410 · Learn 131 / Drill 231 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6219,7 +6219,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 420 · Learn 132 / Drill 232 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6227,7 +6227,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 420 · Learn 132 / Drill 232 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6324,7 +6324,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 430 · Learn 133 / Drill 233 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6332,7 +6332,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 430 · Learn 133 / Drill 233 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6376,7 +6376,7 @@ Junction: Topics 19–33 (CS depth + OO design + FP + concurrency + advanced SQL
       draft PR open carrying this phase's commit; CI running on the PR.
 - [x] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6384,7 +6384,7 @@ Junction: Topics 19–33 (CS depth + OO design + FP + concurrency + advanced SQL
       marked ready for review; all CI checks green; no unresolved review threads.
 - [x] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6565,7 +6565,7 @@ Row: By Example · Python † · topic wt 440 · Learn 134 / Drill 234 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6573,7 +6573,7 @@ Row: By Example · Python † · topic wt 440 · Learn 134 / Drill 234 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6726,7 +6726,7 @@ Row: By Example · Cypher + Python † · topic wt 450 · Learn 135 / Drill 235 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6734,7 +6734,7 @@ Row: By Example · Cypher + Python † · topic wt 450 · Learn 135 / Drill 235 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -6889,7 +6889,7 @@ Row: By Example · Python † · topic wt 460 · Learn 136 / Drill 236 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -6897,7 +6897,7 @@ Row: By Example · Python † · topic wt 460 · Learn 136 / Drill 236 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7017,7 +7017,7 @@ Row: Annotated-concept · Python · topic wt 470 · Learn 137 / Drill 237 · **s
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -7025,7 +7025,7 @@ Row: Annotated-concept · Python · topic wt 470 · Learn 137 / Drill 237 · **s
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7188,7 +7188,7 @@ Row: By Example · Python † · topic wt 480 · Learn 138 / Drill 238 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -7196,7 +7196,7 @@ Row: By Example · Python † · topic wt 480 · Learn 138 / Drill 238 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7363,7 +7363,7 @@ Row: By Example · Python · topic wt 490 · Learn 139 / Drill 239 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -7371,7 +7371,7 @@ Row: By Example · Python · topic wt 490 · Learn 139 / Drill 239 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7528,7 +7528,7 @@ Row: By Example · Python † · topic wt 500 · Learn 140 / Drill 240 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -7536,7 +7536,7 @@ Row: By Example · Python † · topic wt 500 · Learn 140 / Drill 240 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7697,7 +7697,7 @@ Row: By Example · Python † · topic wt 510 · Learn 141 / Drill 241 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -7705,7 +7705,7 @@ Row: By Example · Python † · topic wt 510 · Learn 141 / Drill 241 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7831,7 +7831,7 @@ Row: Annotated-concept · Python \* · topic wt 520 · Learn 142 / Drill 242 · 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -7839,7 +7839,7 @@ Row: Annotated-concept · Python \* · topic wt 520 · Learn 142 / Drill 242 · 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -7998,7 +7998,7 @@ Row: By Example · Python · topic wt 530 · Learn 143 / Drill 243 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8006,7 +8006,7 @@ Row: By Example · Python · topic wt 530 · Learn 143 / Drill 243 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -8136,7 +8136,7 @@ Row: Annotated-concept · Python \* · topic wt 540 · Learn 144 / Drill 244 · 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8144,7 +8144,7 @@ Row: Annotated-concept · Python \* · topic wt 540 · Learn 144 / Drill 244 · 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -8304,7 +8304,7 @@ Row: By Example · Python · topic wt 550 · Learn 145 / Drill 245 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8312,7 +8312,7 @@ Row: By Example · Python · topic wt 550 · Learn 145 / Drill 245 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -8483,7 +8483,7 @@ Row: By Example · Python † · topic wt 560 · Learn 146 / Drill 246 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8491,7 +8491,7 @@ Row: By Example · Python † · topic wt 560 · Learn 146 / Drill 246 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -8655,7 +8655,7 @@ Row: By Example · TypeScript † · topic wt 570 · Learn 147 / Drill 247 · **
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8663,7 +8663,7 @@ Row: By Example · TypeScript † · topic wt 570 · Learn 147 / Drill 247 · **
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -8822,7 +8822,7 @@ Row: By Example · TypeScript † · topic wt 580 · Learn 148 / Drill 248 · **
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8830,7 +8830,7 @@ Row: By Example · TypeScript † · topic wt 580 · Learn 148 / Drill 248 · **
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -8961,7 +8961,7 @@ Row: Annotated-concept · ‡ HTML † · topic wt 590 · Learn 149 / Drill 249 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -8969,7 +8969,7 @@ Row: Annotated-concept · ‡ HTML † · topic wt 590 · Learn 149 / Drill 249 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -9137,7 +9137,7 @@ Row: By Example · YAML/CLI † · topic wt 600 · Learn 150 / Drill 250 · **su
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -9145,7 +9145,7 @@ Row: By Example · YAML/CLI † · topic wt 600 · Learn 150 / Drill 250 · **su
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -9280,7 +9280,7 @@ Row: Annotated-concept · HCL/YAML † · topic wt 610 · Learn 151 / Drill 251 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -9288,7 +9288,7 @@ Row: Annotated-concept · HCL/YAML † · topic wt 610 · Learn 151 / Drill 251 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -9451,7 +9451,7 @@ Row: By Example · HCL/YAML/shell † · topic wt 620 · Learn 152 / Drill 252 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -9459,7 +9459,7 @@ Row: By Example · HCL/YAML/shell † · topic wt 620 · Learn 152 / Drill 252 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -9624,7 +9624,7 @@ Row: By Example · YAML/CLI † · topic wt 630 · Learn 153 / Drill 253 · **su
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -9632,7 +9632,7 @@ Row: By Example · YAML/CLI † · topic wt 630 · Learn 153 / Drill 253 · **su
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -9794,7 +9794,7 @@ Row: By Example · multi-tool † · topic wt 640 · Learn 154 / Drill 254 · **
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -9802,7 +9802,7 @@ Row: By Example · multi-tool † · topic wt 640 · Learn 154 / Drill 254 · **
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -9969,7 +9969,7 @@ Row: By Example · YAML + Python † · topic wt 650 · Learn 155 / Drill 255 ·
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -9977,7 +9977,7 @@ Row: By Example · YAML + Python † · topic wt 650 · Learn 155 / Drill 255 ·
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -10137,7 +10137,7 @@ Row: By Example · Python · topic wt 660 · Learn 156 / Drill 256 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -10145,7 +10145,7 @@ Row: By Example · Python · topic wt 660 · Learn 156 / Drill 256 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -10306,7 +10306,7 @@ Row: By Example · Python † · topic wt 670 · Learn 157 / Drill 257 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -10314,7 +10314,7 @@ Row: By Example · Python † · topic wt 670 · Learn 157 / Drill 257 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -10446,7 +10446,7 @@ Row: Annotated-concept · Python \* · topic wt 680 · Learn 158 / Drill 258 · 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -10454,7 +10454,7 @@ Row: Annotated-concept · Python \* · topic wt 680 · Learn 158 / Drill 258 · 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -10614,7 +10614,7 @@ Row: By Example · Python + shell † · topic wt 690 · Learn 159 / Drill 259 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -10622,7 +10622,7 @@ Row: By Example · Python + shell † · topic wt 690 · Learn 159 / Drill 259 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -10785,7 +10785,7 @@ Row: By Example · Python + shell † · topic wt 700 · Learn 160 / Drill 260 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -10793,7 +10793,7 @@ Row: By Example · Python + shell † · topic wt 700 · Learn 160 / Drill 260 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -10956,7 +10956,7 @@ Row: By Example · Python † · topic wt 710 · Learn 161 / Drill 261 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -10964,7 +10964,7 @@ Row: By Example · Python † · topic wt 710 · Learn 161 / Drill 261 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11012,7 +11012,7 @@ for build grouping (see tech-docs DD-38).
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11020,7 +11020,7 @@ for build grouping (see tech-docs DD-38).
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11064,7 +11064,7 @@ Junction: Backend at Scale (39) + Security Essentials (17) + IT Security (58). I
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11072,7 +11072,7 @@ Junction: Backend at Scale (39) + Security Essentials (17) + IT Security (58). I
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11116,7 +11116,7 @@ Junction: Data Engineering (37) + SQL/NoSQL (10/34) + a RAG interface (56). Inte
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11124,7 +11124,7 @@ Junction: Data Engineering (37) + SQL/NoSQL (10/34) + a RAG interface (56). Inte
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11231,7 +11231,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 720 · Learn 162 / Drill 262 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11239,7 +11239,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 720 · Learn 162 / Drill 262 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11392,7 +11392,7 @@ Row: By Example · Python † · topic wt 730 · Learn 163 / Drill 263 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11400,7 +11400,7 @@ Row: By Example · Python † · topic wt 730 · Learn 163 / Drill 263 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11557,7 +11557,7 @@ Row: Primer · Go † · topic wt 740 · Learn 164 / Drill 264 · **primer**. Te
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11565,7 +11565,7 @@ Row: Primer · Go † · topic wt 740 · Learn 164 / Drill 264 · **primer**. Te
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11718,7 +11718,7 @@ Row: By Example · Go † · topic wt 750 · Learn 165 / Drill 265 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11726,7 +11726,7 @@ Row: By Example · Go † · topic wt 750 · Learn 165 / Drill 265 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -11879,7 +11879,7 @@ Row: Primer · Elixir † · topic wt 760 · Learn 166 / Drill 266 · **primer**
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -11887,7 +11887,7 @@ Row: Primer · Elixir † · topic wt 760 · Learn 166 / Drill 266 · **primer**
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -12040,7 +12040,7 @@ Row: By Example · Elixir † · topic wt 770 · Learn 167 / Drill 267 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -12048,7 +12048,7 @@ Row: By Example · Elixir † · topic wt 770 · Learn 167 / Drill 267 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -12201,7 +12201,7 @@ Row: Primer · Kotlin † · topic wt 780 · Learn 168 / Drill 268 · **primer**
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -12209,7 +12209,7 @@ Row: Primer · Kotlin † · topic wt 780 · Learn 168 / Drill 268 · **primer**
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -12366,7 +12366,7 @@ Row: By Example · Kotlin † · topic wt 790 · Learn 169 / Drill 269 · **subj
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -12374,7 +12374,7 @@ Row: By Example · Kotlin † · topic wt 790 · Learn 169 / Drill 269 · **subj
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -12529,7 +12529,7 @@ Row: Primer · Swift † · topic wt 800 · Learn 170 / Drill 270 · **primer**.
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -12537,7 +12537,7 @@ Row: Primer · Swift † · topic wt 800 · Learn 170 / Drill 270 · **primer**.
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -12694,7 +12694,7 @@ Row: By Example · Swift † · topic wt 810 · Learn 171 / Drill 271 · **subje
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -12702,7 +12702,7 @@ Row: By Example · Swift † · topic wt 810 · Learn 171 / Drill 271 · **subje
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -12855,7 +12855,7 @@ Row: Primer · Dart † · topic wt 820 · Learn 172 / Drill 272 · **primer**. 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -12863,7 +12863,7 @@ Row: Primer · Dart † · topic wt 820 · Learn 172 / Drill 272 · **primer**. 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -13020,7 +13020,7 @@ Row: By Example · Dart † · topic wt 830 · Learn 173 / Drill 273 · **subjec
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -13028,7 +13028,7 @@ Row: By Example · Dart † · topic wt 830 · Learn 173 / Drill 273 · **subjec
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -13181,7 +13181,7 @@ Row: Primer · C# † · topic wt 840 · Learn 174 / Drill 274 · **primer**. Te
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -13189,7 +13189,7 @@ Row: Primer · C# † · topic wt 840 · Learn 174 / Drill 274 · **primer**. Te
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -13346,7 +13346,7 @@ Row: By Example · C# † · topic wt 850 · Learn 175 / Drill 275 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -13354,7 +13354,7 @@ Row: By Example · C# † · topic wt 850 · Learn 175 / Drill 275 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -13511,7 +13511,7 @@ Row: By Example · Python · topic wt 860 · Learn 176 / Drill 276 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -13519,7 +13519,7 @@ Row: By Example · Python · topic wt 860 · Learn 176 / Drill 276 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -13676,7 +13676,7 @@ Row: By Example · Go + Rust † · topic wt 870 · Learn 177 / Drill 277 · **s
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -13684,7 +13684,7 @@ Row: By Example · Go + Rust † · topic wt 870 · Learn 177 / Drill 277 · **s
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -13837,7 +13837,7 @@ Row: Primer · C † · topic wt 880 · Learn 178 / Drill 278 · **primer**. Tem
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -13845,7 +13845,7 @@ Row: Primer · C † · topic wt 880 · Learn 178 / Drill 278 · **primer**. Tem
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -14002,7 +14002,7 @@ Row: By Example · C + shell † · topic wt 890 · Learn 179 / Drill 279 · **s
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -14010,7 +14010,7 @@ Row: By Example · C + shell † · topic wt 890 · Learn 179 / Drill 279 · **s
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -14169,7 +14169,7 @@ Row: By Example · C + PowerShell † · topic wt 900 · Learn 180 / Drill 280 �
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -14177,7 +14177,7 @@ Row: By Example · C + PowerShell † · topic wt 900 · Learn 180 / Drill 280 �
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -14337,7 +14337,7 @@ Row: By Example · C † · topic wt 910 · Learn 181 / Drill 281 · **subject**
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -14345,7 +14345,7 @@ Row: By Example · C † · topic wt 910 · Learn 181 / Drill 281 · **subject**
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -14501,7 +14501,7 @@ Row: Primer · Rust † · topic wt 920 · Learn 182 / Drill 282 · **primer**. 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -14509,7 +14509,7 @@ Row: Primer · Rust † · topic wt 920 · Learn 182 / Drill 282 · **primer**. 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -14669,7 +14669,7 @@ Row: By Example · Rust † · topic wt 930 · Learn 183 / Drill 283 · **subjec
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -14677,7 +14677,7 @@ Row: By Example · Rust † · topic wt 930 · Learn 183 / Drill 283 · **subjec
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -14837,7 +14837,7 @@ Row: Primer · Java † · topic wt 940 · Learn 184 / Drill 284 · **primer**. 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -14845,7 +14845,7 @@ Row: Primer · Java † · topic wt 940 · Learn 184 / Drill 284 · **primer**. 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15005,7 +15005,7 @@ Row: By Example · Java † · topic wt 950 · Learn 185 / Drill 285 · **subjec
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15013,7 +15013,7 @@ Row: By Example · Java † · topic wt 950 · Learn 185 / Drill 285 · **subjec
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15173,7 +15173,7 @@ Row: By Example · Scheme + Clojure † · topic wt 960 · Learn 186 / Drill 286
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15181,7 +15181,7 @@ Row: By Example · Scheme + Clojure † · topic wt 960 · Learn 186 / Drill 286
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15335,7 +15335,7 @@ Row: Primer · F# † · topic wt 970 · Learn 187 / Drill 287 · **primer**. Te
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15343,7 +15343,7 @@ Row: Primer · F# † · topic wt 970 · Learn 187 / Drill 287 · **primer**. Te
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15501,7 +15501,7 @@ Row: By Example · OCaml + Haskell + F# † · topic wt 980 · Learn 188 / Drill
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15509,7 +15509,7 @@ Row: By Example · OCaml + Haskell + F# † · topic wt 980 · Learn 188 / Drill
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15667,7 +15667,7 @@ Row: By Example · F# † · topic wt 990 · Learn 189 / Drill 289 · **subject*
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15675,7 +15675,7 @@ Row: By Example · F# † · topic wt 990 · Learn 189 / Drill 289 · **subject*
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15719,7 +15719,7 @@ Junction: Topics 64–89 (Go/Elixir concurrency + native app domains + C/OS/syst
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15727,7 +15727,7 @@ Junction: Topics 64–89 (Go/Elixir concurrency + native app domains + C/OS/syst
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15771,7 +15771,7 @@ Junction: CSP/Go (65) + Actor/Elixir (67) — the same problem solved two ways. 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15779,7 +15779,7 @@ Junction: CSP/Go (65) + Actor/Elixir (67) — the same problem solved two ways. 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -15941,7 +15941,7 @@ Row: By Example · Python † · topic wt 1000 · Learn 190 / Drill 290 · **sub
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -15949,7 +15949,7 @@ Row: By Example · Python † · topic wt 1000 · Learn 190 / Drill 290 · **sub
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16107,7 +16107,7 @@ Row: By Example · Python † · topic wt 1010 · Learn 191 / Drill 291 · **sub
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16115,7 +16115,7 @@ Row: By Example · Python † · topic wt 1010 · Learn 191 / Drill 291 · **sub
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16273,7 +16273,7 @@ Row: By Example · Go † · topic wt 1020 · Learn 192 / Drill 292 · **subject
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16281,7 +16281,7 @@ Row: By Example · Go † · topic wt 1020 · Learn 192 / Drill 292 · **subject
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16377,7 +16377,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 1030 · Learn 193 / Drill 293 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16385,7 +16385,7 @@ Row: Annotated-concept · ‡ no-code · topic wt 1030 · Learn 193 / Drill 293 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16517,7 +16517,7 @@ Row: Annotated-concept · Python \* · topic wt 1040 · Learn 194 / Drill 294 ·
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16525,7 +16525,7 @@ Row: Annotated-concept · Python \* · topic wt 1040 · Learn 194 / Drill 294 ·
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16572,7 +16572,7 @@ Junction: whole journey — Topics 90–94 (internals build-your-own + platform 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16580,7 +16580,7 @@ Junction: whole journey — Topics 90–94 (internals build-your-own + platform 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16655,7 +16655,7 @@ Junction: whole journey — Topics 90–94 (internals build-your-own + platform 
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16663,7 +16663,7 @@ Junction: whole journey — Topics 90–94 (internals build-your-own + platform 
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16692,13 +16692,13 @@ Junction: whole journey — Topics 90–94 (internals build-your-own + platform 
       links differently), and `browser_console_messages` to confirm zero errors.
       Capture one `browser_take_screenshot` per page verified, save each to
       `evidence/phase-106-<page-slug>-en-1280px.png` (per the
-      [Evidence Capture Convention](../../../repo-governance/development/quality/evidence-capture.md)), and
+      [Evidence Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/evidence-capture.md)), and
       reference each screenshot inline here. **Acceptance**: four pages render; `<details>` toggles;
       Previous/Next links navigate to the correct destination; the section-index page's in-body link
       resolves correctly; zero console errors; four screenshots exist under `evidence/` and are referenced
       here.
 - [ ] **[AI]** Rule-15 three-tester retest (per
-      [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md)
+      [User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md)
       Rule 15 — a large set of new browser-rendered pages + 2 nav entries is a user-facing feature change,
       not exempt): with the app running, invoke `web-exploratory-tester`, `web-usability-tester`, and
       `web-design-tester`, each with `output-mode: delivery` and this plan's `plan-path`, against the
@@ -16731,7 +16731,7 @@ Archival)_
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16739,7 +16739,7 @@ Archival)_
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16787,7 +16787,7 @@ Archival)_
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16795,7 +16795,7 @@ Archival)_
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16848,7 +16848,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16856,7 +16856,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16877,7 +16877,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
 ## Phase 109 — Knowledge Capture
 
 - [ ] **[AI]** Triage [learnings.md](./learnings.md) per the
-      [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md):
+      [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md):
       apply the secret/sensitivity gate (sanitize or discard anything containing a secret, credential,
       token, or private hostname) and the repo-relevance gate (infra-private content never routes into this
       public repo) to every surviving entry, then route each to a durable home (convention, agent, skill,
@@ -16906,7 +16906,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16914,7 +16914,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16947,7 +16947,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       draft PR open carrying this phase's commit; CI running on the PR.
 - [ ] **[AI]** Run the **PR-Review Maker→Fixer Cycle** (`pr-review-maker` / `pr-review-fixer`, 3
       sequential CI-gated cycles per
-      [pr-review-quality-gate.md](../../../repo-governance/workflows/pr/pr-review-quality-gate.md))
+      [pr-review-quality-gate.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md))
       against the open PR, then flip it from draft to ready for review (`gh pr ready`) once the
       done-definition is met (review cycles complete, every inline comment addressed, all quality gates
       green locally and in CI). This wait happens **in parallel with authoring the next phase** (see
@@ -16955,7 +16955,7 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
       marked ready for review; all CI checks green; no unresolved review threads.
 - [ ] **[AI]** Merge the PR once all quality gates are green (typecheck, lint, test:quick,
       specs:coverage, CI, the 3-cycle review). **DEVIATION FROM STANDING POLICY**: the repo's
-      [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) normally
+      [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) normally
       requires per-instance `[HUMAN]` approval before every merge, with no blanket carve-out. For this
       plan only, the user explicitly instructed (2026-07-14, in-session) that `[AI]` merges automatically
       once the quality gate passes, to keep phases flowing without a manual click every time — a
@@ -16969,6 +16969,6 @@ branch, which Vercel watches for automatic production builds. Runs only after Ph
 
 - [ ] **[AI]** After this archival PR is merged and its deploy step above completes, remove the shared
       Phases 4-109 worktree (`git worktree remove worktrees/fundamentally-strong-software-engineer/`)
-      per the [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md)'s
+      per the [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md)'s
       prompted-cleanup step — only after confirming nothing in it is uncommitted or unpushed.
       **Acceptance**: worktree removed; `git worktree list` no longer shows it.

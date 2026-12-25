@@ -26,7 +26,7 @@ is automated -- this is what `net/http` does invisibly on every single request.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 1: Raw Server Hello
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Client dials TCP 8000, net.Listen accepts one connection, rawResponse bytes sent in wire order, conn.Close ends the reply. Connections: Client dials TCP 8000 to net.Listen accepts one connection, net.Listen accepts one connection to rawResponse bytes sent in wire order, rawResponse bytes sent in wire order to conn.Close ends the reply.
     A["Client dials<br/>TCP 8000"]:::blue
@@ -330,7 +330,7 @@ of a `ServeMux` router.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 4: Raw Read Path
     accDescr: Graph with 5 nodes and 4 connections. Nodes: request line arrives as tokens, path equals?, route a, route b, unknown route. Connections: request line arrives as tokens to path equals?, path equals? to route a (/a), path equals? to route b (/b), path equals? to unknown route (else).
     A["request line arrives<br/>as tokens"]:::blue
@@ -548,7 +548,7 @@ for everything else. This example verifies the exact numeric status with
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 6: Raw 404
     accDescr: Graph with 4 nodes and 2 connections. Nodes: GET /known, 200 OK -- found it, GET anything else, 404 Not Found -- not found. Connections: GET /known to 200 OK -- found it, GET anything else to 404 Not Found -- not found.
     A["GET /known"]:::blue --> B["200 OK --<br/>found it"]:::teal
@@ -1146,7 +1146,7 @@ hand-written -- the stdlib matches text, it never type-checks for you.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 14: Typed Path Param
     accDescr: Graph with 4 nodes and 3 connections. Nodes: GET /items/5, segment converts with Atoi?, handler runs item_id 5, 400 -- handler rejects. Connections: GET /items/5 to segment converts with Atoi?, segment converts with Atoi? to handler runs item_id 5 (yes), segment converts with Atoi? to 400 -- handler rejects (no, e.g. /items/abc).
     A["GET /items/5"]:::blue --> B{"segment converts<br/>with Atoi?"}:::orange
@@ -1370,7 +1370,7 @@ before doing any real work.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 17: JSON Request Body
     accDescr: Graph with 4 nodes and 3 connections. Nodes: curl POST JSON body, Decode into struct succeeds?, handler runs 200 plus echoed JSON, 400 invalid json body. Connections: curl POST JSON body to Decode into struct succeeds?, Decode into struct succeeds? to handler runs 200 plus echoed JSON (Yes), Decode into struct succeeds? to 400 invalid json body (No).
     A["curl POST<br/>JSON body"]:::blue
@@ -1467,7 +1467,7 @@ filtering happens by construction: the output struct simply has no field to leak
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 18: Response Struct Filters the Output
     accDescr: Graph with 4 nodes and 3 connections. Nodes: itemIn body name plus secret_note, handler decodes with itemIn, itemOut struct has name only, JSON out name ONLY. Connections: itemIn body name plus secret_note to handler decodes with itemIn, handler decodes with itemIn to itemOut struct has name only, itemOut struct has name only to JSON out name ONLY.
     A["itemIn body:<br/>name + secret_note"]:::blue --> B["handler decodes<br/>with itemIn"]:::orange
@@ -1920,7 +1920,7 @@ verifying RFC 9110's idempotency guarantee.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 24: PUT Is Idempotent
     accDescr: Graph with 5 nodes and 4 connections. Nodes: PUT /items/1 name widget, items 1 equals widget overwrite, SAME PUT again, items 1 equals widget overwrite same value, byte-identical response both times. Connections: PUT /items/1 name widget to items 1 equals widget overwrite, SAME PUT again to items 1 equals widget overwrite same value, items 1 equals widget overwrite to byte-identical response both times, items 1 equals widget overwrite same value to byte-identical response both times.
     A["PUT /items/1<br/>{name: widget}"]:::blue --> B["items[1] = widget<br/>(overwrite)"]:::teal
@@ -2195,7 +2195,7 @@ by default.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 27: Hand-Written Content-Type Rejection
     accDescr: Graph with 4 nodes and 2 connections. Nodes: POST /notes Content-Type application/json, body parsed as JSON Note validates, POST /notes Content-Type text/plain, hand-written 415 before parsing. Connections: POST /notes Content-Type application/json to body parsed as JSON Note validates, POST /notes Content-Type text/plain to hand-written 415 before parsing.
     A["POST /notes<br/>Content-Type:<br/>application/json"]:::blue --> B["body parsed as JSON,<br/>Note validates"]:::teal

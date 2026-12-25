@@ -13,7 +13,7 @@ These examples start with GNU Make's timestamp-driven dependency graph, then con
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Flow 1: Rule parts
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Prerequisite, Recipe, Target. Connections: Prerequisite to Recipe, Recipe to Target.
     A["Prerequisite"]:::blue --> B["Recipe"]:::orange --> C["Target"]:::teal
@@ -44,7 +44,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 3: Dependency order
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: main.c, main.o, app. Connections: main.c to main.o, main.o to app.
     A["main.c"]:::blue --> B["main.o"]:::orange --> C["app"]:::teal
@@ -58,7 +58,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 4: Phony command
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: make clean, .PHONY, Remove output. Connections: make clean to .PHONY, .PHONY to Remove output.
     A["make clean"]:::blue --> B[".PHONY"]:::orange --> C["Remove output"]:::teal
@@ -72,7 +72,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 5: Automatic variables
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: $< input, recipe, $@ output. Connections: $< input to recipe, recipe to $@ output.
     A["$< input"]:::blue --> B["recipe"]:::orange --> C["$@ output"]:::teal
@@ -86,7 +86,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 6: Pattern rule
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: foo.c, .o: .c, foo.o. Connections: foo.c to .o: .c, .o: .c to foo.o.
     A["foo.c"]:::blue --> B["%.o: %.c"]:::orange --> C["foo.o"]:::teal
@@ -100,7 +100,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 7: Variable timing
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: = use time, := definition time, recipe value. Connections: = use time to := definition time, := definition time to recipe value.
     A["= use time"]:::blue --> B[":= definition time"]:::orange --> C["recipe value"]:::teal
@@ -114,7 +114,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 8: Built-in inference
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: source.c, built-in rule, program. Connections: source.c to built-in rule, built-in rule to program.
     A["source.c"]:::blue --> B["built-in rule"]:::orange --> C["program"]:::teal
@@ -128,7 +128,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Flow 9: Command runner
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: just recipe, always run, named task. Connections: just recipe to always run, always run to named task.
     A["just recipe"]:::blue --> B["always run"]:::orange --> C["named task"]:::teal

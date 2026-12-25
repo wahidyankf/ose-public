@@ -202,7 +202,7 @@ Surfaced 2026-07-20 during Phase 4e, **not fixed here** — recording rather tha
 
 Phase 4e introduces "Kiro" / "Kiro CLI" into this repo's vocabulary (the Amazon Q Developer
 succession). The
-[Governance Vendor-Independence Convention](../../../repo-governance/conventions/structure/governance-vendor-independence.md)
+[Governance Vendor-Independence Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md)
 enforces vendor-neutrality in `repo-governance/**` by scanning for a fixed list of vendor terms —
 `Claude Code`, `OpenCode`, `\bCursor\b`, `\bAmazon Q\b`, `\bAntigravity\b`, and so on. **"Kiro" is
 not in that list.** A future Kiro mention leaking into governance prose would therefore pass the
@@ -681,7 +681,7 @@ control-probe requirement. Discarding the surrounding data avoids a third copy o
 
 Every entry in this file is now routed inline, filed as a backlog plan, or discarded with a reason.
 Nothing remains in an open state, and nothing that matters survives only in this file — per the
-[transient-log caveat](../../../repo-governance/development/quality/knowledge-capture.md), this file
+[transient-log caveat](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md), this file
 is safe to delete once the plan is archived.
 
 **Backlog plans filed by this triage** (five):

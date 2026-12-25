@@ -114,7 +114,7 @@ and plans 02/07. Plans 06 and 07 are uniformly bullets `[Repo-grounded]`.
 ## Design Decisions
 
 > **Provenance.** This plan was promoted by an agent that had no interactive question tool, so the
-> [Grilling-With-Options Convention](../../../repo-governance/development/workflow/grilling-with-options.md)'s
+> [Grilling-With-Options Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/grilling-with-options.md)'s
 > mandatory pre-write and post-write grills did not run when the decisions below were first written —
 > all twelve were the promoting agent's defaults. They were put to the user afterwards. `DD-07`
 > (corpus disposition), `DD-08` (custody), `DD-09`/`DD-10` (checker step at HIGH, no validator) and
@@ -340,7 +340,7 @@ siblings means `plan-maker` there emits plans that `plan-checker` here would rej
 construction, not discovered later.
 
 Propagation therefore runs as [Phase 6](./delivery.md) of this plan, following the
-[plan-multi-repo-parity-planning](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+[plan-multi-repo-parity-planning](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
 workflow, with one worktree and one PR per sibling. The `ose-public` PR merges first; the sibling PRs
 merge after it, in Phase 8.
 
@@ -351,7 +351,7 @@ is the convention and its enforcement, nothing else.
 Two constraints inherited from the siblings' topology, both verified rather than assumed: each is a
 **bare** repository (`git rev-parse --is-bare-repository` reports `true`), so every git operation runs
 through a worktree per the
-[bare-repo landing method](../../../repo-governance/development/workflow/bare-repo-landing-method.md);
+[bare-repo landing method](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/bare-repo-landing-method.md);
 and this plan's own folder is archived inside the `ose-public` PR while sibling PRs may still be open,
 a known structural limitation filed as
 [plan-archival-in-pr-multi-repo-gap](../../ideas/q2-not-urgent-important/plan-archival-in-pr-multi-repo-gap.md).
@@ -436,7 +436,7 @@ No data migration, no schema change, no deployed surface is involved.
 - [brd.md](./brd.md) — business rationale and the observable success checks
 - [prd.md](./prd.md) — personas, user stories, and the Gherkin acceptance criteria
 - [delivery.md](./delivery.md) — the phased execution checklist
-- [UI Mockups in Plan Docs](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope)
+- [UI Mockups in Plan Docs](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope)
   — the governed precedent whose shape this mirrors
 - [plan-doc-ui-mockup-convention](../../done/2026-06-16__plan-doc-ui-mockup-convention/README.md) —
   the completed plan that closed this same class of gap for UI

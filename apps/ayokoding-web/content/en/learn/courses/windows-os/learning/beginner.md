@@ -12,7 +12,7 @@ All examples are Windows-only and independent. For C sources, use cl /W4 /TC exa
 _Exercises co-01._ This small experiment isolates **Win32 Hello** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 1: Win32 Hello
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Win32 Hello, Observed state. Connections: Caller to Win32 Hello, Win32 Hello to Observed state.
   A["Caller"]:::blue --> B["Win32 Hello"]:::orange --> C["Observed state"]:::teal
@@ -42,7 +42,7 @@ _Exercises co-01._ This small experiment isolates **Get Current Process ID** and
 _Exercises co-02._ This small experiment isolates **CreateProcess Basics** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 3: CreateProcess Basics
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, CreateProcess Basics, Observed state. Connections: Caller to CreateProcess Basics, CreateProcess Basics to Observed state.
   A["Caller"]:::blue --> B["CreateProcess Basics"]:::orange --> C["Observed state"]:::teal
@@ -81,7 +81,7 @@ _Exercises co-02._ This small experiment isolates **Primary Thread Handle** and 
 _Exercises co-03._ This small experiment isolates **PROCESS_INFORMATION Handles** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 6: PROCESSINFORMATION Handles
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, PROCESS_INFORMATION Handles, Observed state. Connections: Caller to PROCESS_INFORMATION Handles, PROCESS_INFORMATION Handles to Observed state.
   A["Caller"]:::blue --> B["PROCESS_INFORMATION<br/>Handles"]:::orange --> C["Observed state"]:::teal
@@ -120,7 +120,7 @@ _Exercises co-04._ This small experiment isolates **Handle Count Observation** a
 _Exercises co-04._ This small experiment isolates **CreateThread Basics** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 9: CreateThread Basics
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, CreateThread Basics, Observed state. Connections: Caller to CreateThread Basics, CreateThread Basics to Observed state.
   A["Caller"]:::blue --> B["CreateThread Basics"]:::orange --> C["Observed state"]:::teal
@@ -159,7 +159,7 @@ _Exercises co-05._ This small experiment isolates **Multiple Threads** and leave
 _Exercises co-05._ This small experiment isolates **Get-Process** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 12: Get-Process
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Get-Process, Observed state. Connections: Caller to Get-Process, Get-Process to Observed state.
   A["Caller"]:::blue --> B["Get-Process"]:::orange --> C["Observed state"]:::teal
@@ -198,7 +198,7 @@ _Exercises co-06._ This small experiment isolates **Get-Service** and leaves no 
 _Exercises co-06._ This small experiment isolates **Task Manager Inspection** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 15: Task Manager Inspection
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Task Manager Inspection, Observed state. Connections: Caller to Task Manager Inspection, Task Manager Inspection to Observed state.
   A["Caller"]:::blue --> B["Task Manager<br/>Inspection"]:::orange --> C["Observed state"]:::teal
@@ -228,7 +228,7 @@ _Exercises co-07._ This small experiment isolates **Process Explorer Handles** a
 _Exercises co-07._ This small experiment isolates **CreateFile Opens a File** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 17: CreateFile Opens a File
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, CreateFile Opens a File, Observed state. Connections: Caller to CreateFile Opens a File, CreateFile Opens a File to Observed state.
   A["Caller"]:::blue --> B["CreateFile Opens a<br/>File"]:::orange --> C["Observed state"]:::teal
@@ -276,7 +276,7 @@ _Exercises co-08._ This small experiment isolates **WriteFile** and leaves no de
 _Exercises co-09._ This small experiment isolates **VirtualAlloc Commit** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 21: VirtualAlloc Commit
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, VirtualAlloc Commit, Observed state. Connections: Caller to VirtualAlloc Commit, VirtualAlloc Commit to Observed state.
   A["Caller"]:::blue --> B["VirtualAlloc Commit"]:::orange --> C["Observed state"]:::teal

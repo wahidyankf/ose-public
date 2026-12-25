@@ -19,7 +19,7 @@ lands its own baseline commit.
 **The private sibling** — `worktrees/repo-rules-sweep/`, provisioned in Phase 5.
 
 One worktree per repository per plan, per
-[Worktree Cap](../../../repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule).
+[Worktree Cap](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-cap.md#worktree-cap--one-worktree-per-repository-per-plan-hard-rule).
 
 ## Delivery Mode
 
@@ -35,7 +35,7 @@ PR. Two consequences bind the executor:
   is `gh pr ready 227`, not create.
 - **Every phase pushes to `worktree/optimize-gov`**, including Phase 0. The Phase 0 "pushes nothing,
   opens no PR" exemption
-  ([§Phase 0 Opens No PR](../../../repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md))
+  ([§Phase 0 Opens No PR](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/phase-0-opens-no-pr.md))
   is already discharged: the PR was opened before Phase 0 and Phase 0 opens nothing further. Pushing
   Phase 0's baseline evidence to the existing branch satisfies that convention's intent — the
   evidence lands in the first (and only) PR — while its letter, "do not open a PR for Phase 0",
@@ -49,7 +49,7 @@ in-PR archival coherent here.
 ## Autonomous Execution Contract
 
 This plan is designed to run end-to-end under
-[plan-execution](../../../repo-governance/workflows/plan/plan-execution.md) **with no human in the
+[plan-execution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md) **with no human in the
 loop**. Everything that workflow would otherwise stop and ask about is pre-resolved here. If
 execution reaches a decision this section does not cover, that is a plan defect — surface it rather
 than inventing an answer.
@@ -494,7 +494,7 @@ validate` therefore removes a **second, overlapping** check of the same duty, no
 
 ### Evidence placement: a stated rule with nothing behind it
 
-The [Evidence Capture Convention](../../../repo-governance/development/quality/evidence-capture/the-rule.md)
+The [Evidence Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/evidence-capture/the-rule.md)
 already requires file-based evidence to live in **the plan's `evidence/` subfolder**, which moves
 with the plan to `plans/done/` on archival. It was violated anyway: 24 files landed in a repo-root
 `evidence/` across two unrelated commits (`eca01f826`, `ab842ee8e`) and sat there unreferenced.
@@ -916,7 +916,7 @@ would publish a wrong list — the exact defect WS-C exists to fix.
 _Suggested executor:_ the orchestrator directly — triage is judgment, not delegation
 
 - [x] [AI] Triage every entry in `learnings.md` through the
-      [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+      [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
       routing matrix — acceptance: every entry reaches a terminal state (routed inline, filed as a
       backlog plan, or discarded with a one-line reason).
       **Result:** nine entries, nine terminal states, none discarded — every one passed the litmus.
@@ -1056,7 +1056,7 @@ it does not create it.
       acceptance: the scout's context brief names the four artifact surfaces and states the rename
       exclusion.
 - [ ] [AI] Run the PR-Review Maker→Fixer Cycle on each PR per
-      [pr-review-quality-gate](../../../repo-governance/workflows/pr/pr-review-quality-gate.md),
+      [pr-review-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md),
       supplying the per-directory rename maps as the review artifact — acceptance: N = 3 cycles
       complete on each, every thread answered, no unresolved MEDIUM-or-higher thread, and the loop
       did not exit `escalated`. An `escalated` exit blocks the merge and is a legitimate stop.
@@ -1072,7 +1072,7 @@ it does not create it.
 - [ ] [AI] Remove `worktrees/repo-rules-sweep/` in the private sibling with non-force
       `git worktree remove` — acceptance: `git worktree list` no longer shows it. **The user has
       pre-authorized this removal**; the interactive confirmation that
-      [shard 42](../../../repo-governance/workflows/plan/plan-execution/finalization-pr-merge-and-final-status.md)
+      [shard 42](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution/finalization-pr-merge-and-final-status.md)
       normally requires is granted here in writing, so do not prompt. The safety preconditions still
       apply in full: refuse if `git status --porcelain` is non-empty or the branch is not an ancestor
       of `origin/main`.

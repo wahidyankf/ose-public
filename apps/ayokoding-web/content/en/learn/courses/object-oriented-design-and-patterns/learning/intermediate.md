@@ -17,7 +17,7 @@ An abstract factory is a family of factory methods that together produce a match
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 28: An Abstract Factory for UI Widget Families
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: WidgetFactory abstract, DarkThemeFactory dark family, LightThemeFactory light family, DarkButton + DarkCheckbox, LightButton + LightCheckbox. Connections: WidgetFactory abstract to DarkThemeFactory dark family, WidgetFactory abstract to LightThemeFactory light family, DarkThemeFactory dark family to DarkButton + DarkCheckbox (produces), LightThemeFactory light family to LightButton + LightCheckbox (produces).
     F["WidgetFactory<br/>abstract"]:::blue
@@ -465,7 +465,7 @@ A virtual proxy stands in for an expensive-to-construct real subject, deferring 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 32: A Virtual Proxy Defers an Expensive Load
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: ImageProxy cheap to construct, real image loaded yet?, RealImage expensive load. Connections: ImageProxy cheap to construct to real image loaded yet?, real image loaded yet? to RealImage expensive load (no -- first render()), real image loaded yet? to ImageProxy cheap to construct (yes -- reuse cached).
     P["ImageProxy<br/>cheap to construct"]:::blue
@@ -931,7 +931,7 @@ Command reifies a request as an object with both a forward action and its revers
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 36: Command Objects with execute/undo for an Editor
     accDescr: Flowchart with 3 nodes and 3 connections. Nodes: Editor receiver, AppendCommand execute() / undo(), history stack. Connections: AppendCommand execute() / undo() to Editor receiver (execute()), AppendCommand execute() / undo() to Editor receiver (undo()), history stack to AppendCommand execute() / undo() (pop(). undo()).
     E["Editor<br/>receiver"]:::blue
@@ -1685,7 +1685,7 @@ Chain of Responsibility passes a request along a chain of handlers until one of 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 42: Escalating a Support Ticket Through a Handler Chain
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: ticket: severity, L1Handler severity <= 1, L2Handler severity <= 3, L3Handler severity <= 5, unhandled. Connections: ticket: severity to L1Handler severity <= 1, L1Handler severity <= 1 to L2Handler severity <= 3 (cant handle), L2Handler severity <= 3 to L3Handler severity <= 5 (cant handle), L3Handler severity <= 5 to unhandled (cant handle).
     T["ticket: severity"]:::blue
@@ -1952,7 +1952,7 @@ Observer lets subjects notify subscribers of change without knowing their concre
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 44: A Typed Event Bus with Unsubscribe
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: EventBus, log_handler subscribed, alert_handler unsubscribed. Connections: EventBus to log_handler subscribed (publish()), EventBus to alert_handler unsubscribed (NOT called).
     B["EventBus"]:::blue
@@ -2398,7 +2398,7 @@ GRASP's Indirection pattern inserts a mediator between two collaborators so neit
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 48: A Mediator Decouples Two Collaborators
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Participant: alice, ChatRoom mediator, Participant: bob. Connections: Participant: alice to ChatRoom mediator (send()), ChatRoom mediator to Participant: bob (relay()).
     A["Participant: alice"]:::orange
@@ -2717,7 +2717,7 @@ Decorators compose: wrapping a `BaseFetcher` in `LoggingDecorator`, then `Cachin
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 51: Stacking Retry + Cache + Log Decorators
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: RetryDecorator outermost, CachingDecorator, LoggingDecorator, BaseFetcher innermost. Connections: RetryDecorator outermost to CachingDecorator, CachingDecorator to LoggingDecorator, LoggingDecorator to BaseFetcher innermost.
     R["RetryDecorator<br/>outermost"]:::blue

@@ -17,7 +17,7 @@ Hermes Agent installs via a single `curl` command that bootstraps the entire too
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 1: Installing Hermes Agent
     accDescr: Graph with 4 nodes and 3 connections. Nodes: curl install script, Auto-install deps Python 3.11, Node v22, uv, ripgrep, ffmpeg, hermes CLI, hermes doctor. Connections: curl install script to Auto-install deps Python 3.11, Node v22, uv, ripgrep, ffmpeg (bootstrap), Auto-install deps Python 3.11, Node v22, uv, ripgrep, ffmpeg to hermes CLI (provisions), hermes CLI to hermes doctor (verify).
     A["curl install script"]
@@ -66,7 +66,7 @@ The `hermes setup` command launches an interactive wizard that configures your m
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 2: First-Time Setup Wizard
     accDescr: Graph with 5 nodes and 4 connections. Nodes: hermes setup (interactive wizard), Step 1: Provider (anthropic, openrouter, ...), Step 2: API Key (validated live), Step 3: Default Model, ~/.hermes/ config.yaml + .env. Connections: hermes setup (interactive wizard) to Step 1: Provider (anthropic, openrouter, ...), Step 1: Provider (anthropic, openrouter, ...) to Step 2: API Key (validated live), Step 2: API Key (validated live) to Step 3: Default Model, Step 3: Default Model to ~/.hermes/ config.yaml + .env.
     A["hermes setup<br/>(interactive wizard)"]
@@ -612,7 +612,7 @@ Hermes Agent provides four file tools for reading, creating, editing, and search
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 15: File Operations
     accDescr: Graph with 5 nodes and 4 connections. Nodes: read_file Read contents, write_file Create/overwrite, patch Targeted edits, search_files Find content, Agent Decision. Connections: read_file Read contents to Agent Decision (inspect), search_files Find content to Agent Decision (locate), Agent Decision to patch Targeted edits (modify), Agent Decision to write_file Create/overwrite (create).
     A["read_file<br/>Read contents"]
@@ -766,7 +766,7 @@ The vision tools let Hermes Agent analyze images and generate new ones. Vision a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 19: Vision and Image Analysis
     accDescr: Graph with 6 nodes and 4 connections. Nodes: Image / Screenshot (user provides), vision_analyze (via models native vision), Text description (text prompt), image_generate (via fal.ai), Analysis result (error, layout, content), Generated image (saved locally). Connections: Image / Screenshot (user provides) to vision_analyze (via models native vision), vision_analyze (via models native vision) to Analysis result (error, layout, content), Text description (text prompt) to image_generate (via fal.ai), image_generate (via fal.ai) to Generated image (saved locally).
     A["Image / Screenshot<br/>(user provides)"]
@@ -1148,7 +1148,7 @@ Hermes Agent provides a built-in migration tool for OpenClaw users. The `hermes 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 27: Migrating from OpenClaw
     accDescr: Graph with 3 nodes and 2 connections. Nodes: ~/.openclaw/ JSON5 config, hermes claw migrate, ~/.hermes/ YAML config. Connections: ~/.openclaw/ JSON5 config to hermes claw migrate (--dry-run (preview)), hermes claw migrate to ~/.hermes/ YAML config (converts).
     A["~/.openclaw/<br/>JSON5 config"]

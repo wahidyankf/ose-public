@@ -666,7 +666,7 @@ The `flex` utility enables flexbox layout on an element, making direct children 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 15: Flex Container Basics
   accDescr: Graph with 4 nodes and 3 connections. Nodes: flex container, child 1, child 2, child 3. Connections: flex container to child 1, flex container to child 2, flex container to child 3.
   A["flex container"]:::blue --> B["child 1"]:::orange
@@ -953,7 +953,7 @@ Tailwind uses a mobile-first responsive system. Utilities without prefixes apply
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 20: Mobile-First Responsive Prefixes
   accDescr: Graph with 5 nodes and 4 connections. Nodes: 0px Mobile base utilities, 640px sm: Small tablet, 768px md: Tablet, 1024px lg: Laptop, 1280px xl: Desktop. Connections: 0px Mobile base utilities to 640px sm: Small tablet, 640px sm: Small tablet to 768px md: Tablet, 768px md: Tablet to 1024px lg: Laptop, 1024px lg: Laptop to 1280px xl: Desktop.
   A["0px<br/>Mobile<br/>base utilities"]:::blue --> B["640px sm:<br/>Small tablet"]:::orange

@@ -331,5 +331,5 @@ Scenario: The cursor registry entry declares the generated tier and its mirror s
 - [`brd.md`](./brd.md) — the business rationale and the honest scope of the "always" claim
 - [`tech-docs.md`](./tech-docs.md) — architecture, design decisions, unknowns, per-file verdicts
 - [`delivery.md`](./delivery.md) — the phase that binds each scenario above to a TDD cycle
-- [Acceptance Criteria Convention](../../../repo-governance/development/infra/acceptance-criteria.md)
-- [Specs Directory Structure Convention](../../../repo-governance/conventions/structure/specs-directory-structure.md)
+- [Acceptance Criteria Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/acceptance-criteria.md)
+- [Specs Directory Structure Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/specs-directory-structure.md)

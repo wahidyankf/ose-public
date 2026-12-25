@@ -451,7 +451,7 @@ A macro records an arbitrary keystroke sequence into a register, and replaying i
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 74: Record and Play Macro
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: qa start recording into register a, perform an edit sequence, q stop recording, @a replay the recorded sequence. Connections: qa start recording into register a to perform an edit sequence, perform an edit sequence to q stop recording, q stop recording to @a replay the recorded sequence.
     Q["qa<br/>start recording into<br/>register a"]:::blue
@@ -695,7 +695,7 @@ _ex-79 &middot; exercises co-12_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 79: Global Delete Matching Lines
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Range default: whole buffer, /pattern/ find matching lines, command run on each match. Connections: Range default: whole buffer to /pattern/ find matching lines, /pattern/ find matching lines to command run on each match.
     Range["Range<br/>default: whole<br/>buffer"]:::blue
@@ -913,7 +913,7 @@ _ex-84 &middot; exercises co-17_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 84: Populate Quickfix Vimgrep
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: :vimgrep /pat/ **/* search across files, quickfix list populated with matches, :cnext / :cprevious jump to each match. Connections: :vimgrep /pat/ **/* search across files to quickfix list populated with matches, quickfix list populated with matches to :cnext / :cprevious jump to each match.
     VG[":vimgrep #47;pat#47;<br/>**#47;*<br/>search across files"]:::blue

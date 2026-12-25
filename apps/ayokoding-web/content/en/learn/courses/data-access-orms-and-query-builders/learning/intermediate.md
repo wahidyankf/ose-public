@@ -30,7 +30,7 @@ not yet flushed (pending), flushed and committed (persistent), and left behind o
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 29: Session States Transient Pending
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Transient constructed, no session, Pending session.add(ada), Persistent flushed + committed, Detached session closed. Connections: Transient constructed, no session to Pending session.add(ada), Pending session.add(ada) to Persistent flushed + committed, Persistent flushed + committed to Detached session closed.
     A["Transient<br/>constructed, no<br/>session"]:::blue
@@ -1227,7 +1227,7 @@ side on one page.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 40: Eager Strategy Contrast
     accDescr: Flowchart with 3 nodes and 0 connections. Nodes: selectinload() 2 queries, narrow IN list, joinedload() 1 query, wider JOIN, subqueryload() 2 queries, legacy subquery.
     A["selectinload()<br/>2 queries, narrow IN<br/>list"]:::blue
@@ -1372,7 +1372,7 @@ remain perfectly readable -- only the guarded relationship refuses to load impli
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 41: Raiseload Guard
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: select(Customer) .options( raiseload(Customer. orders)), read ada.name covered by SELECT, read ada.orders guarded relationship, OK, InvalidRequestError loud, immediate, catchable by tests. Connections: select(Customer) .options( raiseload(Customer. orders)) to read ada.name covered by SELECT, select(Customer) .options( raiseload(Customer. orders)) to read ada.orders guarded relationship, read ada.name covered by SELECT to OK, read ada.orders guarded relationship to InvalidRequestError loud, immediate, catchable by tests.
     A["select(Customer)<br/>.options(<br/>raiseload(Customer.<br/>orders))"]:::blue
@@ -1801,7 +1801,7 @@ Two connections open simultaneously (two real Postgres backend processes); once 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 45: Connection Pool Basics
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: pool: idle checkedout=0, conn1, conn2 open checkedout=2, conn1, conn2 close returned to pool, conn3 requested REUSES a pooled connection. Connections: pool: idle checkedout=0 to conn1, conn2 open checkedout=2, conn1, conn2 open checkedout=2 to conn1, conn2 close returned to pool, conn1, conn2 close returned to pool to conn3 requested REUSES a pooled connection.
     A["pool: idle<br/>checkedout=0"]:::blue
@@ -2057,7 +2057,7 @@ builds on.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 48: Alembic Init
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: alembic init scaffold env.py + versions/, alembic revision write upgrade()/ downgrade(), alembic upgrade head apply to the database. Connections: alembic init scaffold env.py + versions/ to alembic revision write upgrade()/ downgrade(), alembic revision write upgrade()/ downgrade() to alembic upgrade head apply to the database.
     A["alembic init<br/>scaffold env.py +<br/>versions/"]:::blue
@@ -2272,7 +2272,7 @@ untested guess.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 50: Alembic Upgrade Downgrade
     accDescr: Flowchart with 2 nodes and 2 connections. Nodes: empty schema base, widget table exists. Connections: empty schema base to widget table exists (command. upgrade(head)), widget table exists to empty schema base (command. downgrade(base)).
     A["empty schema<br/>base"]:::blue

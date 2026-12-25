@@ -22,7 +22,7 @@ the same team this whole topic has followed, not three artifacts invented from a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Growth plan strengths + gaps + next-level behaviors, Prioritization record options + trade-off + decision + comms, Technical strategy bets tied to product outcomes, One coherent Q3 leadership decision set. Connections: Growth plan strengths + gaps + next-level behaviors to One coherent Q3 leadership decision set, Prioritization record options + trade-off + decision + comms to One coherent Q3 leadership decision set, Technical strategy bets tied to product outcomes to One coherent Q3 leadership decision set.
     A["Growth plan<br/>strengths + gaps<br/>+ next-level<br/>behaviors"]:::blue

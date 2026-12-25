@@ -17,7 +17,7 @@ A session and a bearer token both answer the same question -- who is this caller
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 57: Sessions vs Tokens
     accDescr: Graph with 6 nodes and 4 connections. Nodes: POST login-session, sessions map, cookie, POST login-token, tokens map, header. Connections: POST login-session to sessions map, sessions map to cookie, POST login-token to tokens map, tokens map to header.
     A["POST /login-session"]:::blue --> B["sessions map<br/>gets a new entry"]:::blue
@@ -112,7 +112,7 @@ _ex-58 &middot; exercises co-17, co-18_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 58: Issue a Token
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST login username password, credentials match, 200 plus token, 401 invalid credentials. Connections: POST login to credentials match, credentials match to 200 plus token on yes, credentials match to 401 on no.
     A["POST /login<br/>{username, password}"]:::blue --> B{"credentials<br/>match?"}:::blue
@@ -204,7 +204,7 @@ A middleware wraps every request before routing decides which handler runs, whic
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 59: Token-Check Middleware
     accDescr: Graph with 6 nodes and 5 connections. Nodes: request arrives, path starts with protected, open handler, token match, 401 short-circuit, context plus next. Connections: request to path check, path check no to open handler, path check yes to token match, token match no to 401, token match yes to context plus next.
     A["request arrives"]:::blue --> B{"path starts with<br/>/protected?"}:::blue
@@ -278,7 +278,7 @@ The first of three 401 scenarios (Examples 60, 61, 62) sharing the same `require
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 60: Missing Token
     accDescr: Graph with 3 nodes and 2 connections. Nodes: request with no header, requireUser missing branch, 401 handler never runs. Connections: request to missing branch, missing branch to 401.
     A["request with NO<br/>Authorization header"]:::blue --> B["requireUser:<br/>missing branch"]:::orange
@@ -444,7 +444,7 @@ A common real-world policy: anyone can read the catalog, but only an authenticat
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 63: Protect Writes Only
     accDescr: Graph with 6 nodes and 5 connections. Nodes: GET items open, POST items, DELETE item, valid token, 401 rejected, write proceeds. Connections: GET to open, POST to valid token, DELETE to valid token, valid token no to 401, valid token yes to write proceeds.
     A["GET /items"]:::blue --> B["no guard --<br/>open to everyone"]:::blue
@@ -581,7 +581,7 @@ _ex-65 &middot; exercises co-19_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 65: Pagination limit/offset
     accDescr: Graph with 3 nodes and 2 connections. Nodes: GET tasks limit 5 offset 10, slice window, rows 11 to 15. Connections: GET to slice window, slice window to rows 11 to 15.
     A["GET /tasks?<br/>limit=5&offset=10"]:::blue --> B["slice:<br/>offset 10, end 15"]:::orange
@@ -686,7 +686,7 @@ Example 65 proved limit/offset slices the list; this proves a client can also di
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 67: Pagination Metadata
     accDescr: Graph with 5 nodes and 4 connections. Nodes: GET tasks limit 10 offset 0, total count, page slice, envelope, next link. Connections: GET to total, GET to slice, total to envelope, slice to envelope, envelope to next.
     A["GET /tasks?<br/>limit=10&offset=0"]:::blue --> B["total = 25<br/>whole table"]:::blue
@@ -739,7 +739,7 @@ Example 65's `>= 1` stopped a limit too small; this adds `maxLimit = 50` to stop
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 68: Pagination Bounds
     accDescr: Graph with 4 nodes and 3 connections. Nodes: limit 1000 too many, bound check, 422 rejected, handler runs. Connections: limit to check, check exceeds to 422, check within to handler.
     A["limit=1000<br/>too many"]:::blue --> B{"bound<br/>1..50?"}:::orange
@@ -793,7 +793,7 @@ Builds on Example 65's list endpoint by adding a narrowing dimension: `?status=d
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 69: Filter by Field
     accDescr: Graph with 3 nodes and 2 connections. Nodes: GET status done, narrow scan, matching rows. Connections: GET to scan, scan to matching rows.
     A["GET /tasks?<br/>status=done"]:::blue --> B["scan:<br/>status == done?"]:::orange
@@ -906,7 +906,7 @@ Every other pagination/filter example already parameterizes its SQL; this is the
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 71: Filter Parameterized SQL
     accDescr: Graph with 5 nodes and 3 connections. Nodes: malicious input, parameterized placeholder, one literal no injection, vulnerable twin, would alter SQL. Connections: malicious to placeholder, placeholder to literal, vulnerable twin to would alter SQL.
     A["status=done' OR<br/>'1'='1"]:::blue --> B["WHERE status = ?<br/>parameterized"]:::orange
@@ -968,7 +968,7 @@ _ex-72 &middot; exercises co-20_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 72: Sort Param
     accDescr: Graph with 4 nodes and 3 connections. Nodes: sort created_at, ascending copy, sort minus created_at, descending copy. Connections: sort asc to ascending, sort desc to descending, ascending to same 25 rows.
     A["?sort=created_at"]:::blue --> B["ascending copy<br/>id 1..25"]:::teal
@@ -1029,7 +1029,7 @@ Examples 65-72 built pagination, filtering, and sorting separately; this is the 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 73: Combined List Query
     accDescr: Graph with 5 nodes and 4 connections. Nodes: filter plus sort plus page, WHERE then ORDER then LIMIT, filtered total, page slice, next link. Connections: params to SQL order, SQL to total, SQL to slice, total plus slice to next.
     A["status+sort<br/>+limit+offset"]:::blue --> B["WHERE then<br/>ORDER BY then<br/>LIMIT OFFSET"]:::orange
@@ -1085,7 +1085,7 @@ RFC 9110 classifies PUT as idempotent, but a classification is only a promise. T
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 74: Idempotent PUT, Verified
     accDescr: Graph with 4 nodes and 3 connections. Nodes: PUT same body twice, same row replaced, count stays 1, bodies identical. Connections: PUT to replaced, replaced to count 1, replaced to identical bodies.
     A["PUT /tasks/1<br/>same body x2"]:::blue --> B["row replaced<br/>twice"]:::blue
@@ -1208,7 +1208,7 @@ Two different questions that sound similar: `/health` asks "is the process itsel
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 76: Health vs Readiness
     accDescr: Graph with 4 nodes and 2 connections. Nodes: GET health, always 200 ok, GET ready, probe TASKS_DB_PATH. Connections: GET health to always 200, GET ready to probe result.
     A["GET /health"]:::blue --> B["always 200<br/>no probe"]:::blue
@@ -1355,7 +1355,7 @@ This app itself introduces nothing new: every route reuses CRUD plus the bearer-
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 78: curl CRUD plus Auth Script
     accDescr: Graph with 6 nodes and 5 connections. Nodes: create no token 401, create token 201, open read 200, guarded PUT 200, guarded DELETE 204, read after delete 404. Connections: step1 to step2 to step3 to step4 to step5 to step6.
     A["1 create no token<br/>401"]:::orange --> B["2 create + token<br/>201 + id"]:::teal
@@ -1475,7 +1475,7 @@ This file combines every major mechanism of the advanced tier into one app: CRUD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 79: Go Integration Test
     accDescr: Graph with 4 nodes and 3 connections. Nodes: CRUD group of 4 ops, token auth group of 3 cases, pagination group window plus filter, smoke all three. Connections: CRUD to smoke, auth to smoke, pagination to smoke.
     A["CRUD group<br/>4 ops"]:::blue --> D["smoke:<br/>all three at once"]:::teal
@@ -1591,7 +1591,7 @@ The culmination of every "in-process memory is invisible to the next worker" cav
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 80: Stateless, Two Processes
     accDescr: Graph with 5 nodes and 4 connections. Nodes: worker A port 8003, worker B port 8004, shared file, write via A, read via B same row. Connections: A to shared file, B to shared file, write via A to shared file, shared file to read via B.
     A["worker A<br/>:8003"]:::blue --> C["shared file<br/>tasks.json"]:::orange

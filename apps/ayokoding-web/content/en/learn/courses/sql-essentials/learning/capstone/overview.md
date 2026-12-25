@@ -15,7 +15,7 @@ already taught, individually, somewhere in this topic's Beginner, Intermediate, 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: schema.sql + seed.sql five-table 3NF design, dal.py parameterized CRUD + report, pytest -q 10 tests, seeded fixture DB, bulk_update_prices() rolls back on CHECK failure, migrate_add_column. sql additive ALTER TABLE. Connections: schema.sql + seed.sql five-table 3NF design to dal.py parameterized CRUD + report, dal.py parameterized CRUD + report to pytest -q 10 tests, seeded fixture DB, dal.py parameterized CRUD + report to bulk_update_prices() rolls back on CHECK failure, schema.sql + seed.sql five-table 3NF design to migrate_add_column. sql additive ALTER TABLE.
     A["schema.sql +<br/>seed.sql<br/>five tables, 3NF"]:::blue

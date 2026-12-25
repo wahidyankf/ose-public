@@ -260,7 +260,7 @@ the right id only if some unit proves the right id.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Git oracle proof chain
   accDescr: A shell unit runs real Git with fixed dates and names and checks that a shared vectors file matches what Git computes. Python units read the same shared file and check that their own hash code produces the same ids. If either side drifts, a unit fails.
   G["real Git in the<br/>shell toolchain"] --> S["shell unit:<br/>compare with<br/>the file"]

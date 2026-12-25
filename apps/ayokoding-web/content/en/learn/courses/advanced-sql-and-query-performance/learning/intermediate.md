@@ -167,7 +167,7 @@ loop forever. The fix: carry the visited path in an array and refuse to revisit 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly
-flowchart LR
+flowchart TD
     accTitle: Example 30: Recursive CTE Graph Cycle
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: Jakarta, Singapore, Bangkok, Hanoi. Connections: Jakarta to Singapore, Singapore to Bangkok, Bangkok to Jakarta (cycle back), Bangkok to Hanoi.
     A["Jakarta"]:::blue --> B["Singapore"]:::orange
@@ -403,7 +403,7 @@ the whole-history running total Example 8's default frame computed.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 32: Window Moving Average
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Jan 3 window: Jan1-3, Jan 4 window: Jan2-4, Jan 5 window: Jan3-5. Connections: Jan 3 window: Jan1-3 to Jan 4 window: Jan2-4, Jan 4 window: Jan2-4 to Jan 5 window: Jan3-5.
     A["Jan 3<br/>window: Jan1-3"]:::blue --> B["Jan 4<br/>window: Jan2-4"]:::orange
@@ -845,7 +845,7 @@ in an outer query is the standard, idiomatic "top N per group" pattern.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 36: Top-N per Group
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: all 6 employees, ROW_NUMBER PARTITION BY dept, WHERE rn <= 2 4 rows survive. Connections: all 6 employees to ROW_NUMBER PARTITION BY dept, ROW_NUMBER PARTITION BY dept to WHERE rn <= 2 4 rows survive.
     A["all 6 employees"]:::blue --> B["ROW_NUMBER<br/>PARTITION BY dept"]:::orange
@@ -994,7 +994,7 @@ plain join's subquery could never reference.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 37: LATERAL Join Top-N
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: author row: Ada, LATERAL subquery WHERE author_id = Ada.id LIMIT 2, Adas top 2 books by price. Connections: author row: Ada to LATERAL subquery WHERE author_id = Ada.id LIMIT 2, LATERAL subquery WHERE author_id = Ada.id LIMIT 2 to Adas top 2 books by price.
     A["author row: Ada"]:::blue --> B["LATERAL subquery<br/>WHERE author_id =<br/>Ada.id<br/>LIMIT 2"]:::orange
@@ -1523,7 +1523,7 @@ entirely: an **Index Only Scan**.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 41: Covering Index and Index Only Scan
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: query needs isbn + price, both present IN the index?, Index Only Scan heap never touched. Connections: query needs isbn + price to both present IN the index?, both present IN the index? to Index Only Scan heap never touched (yes, via INCLUDE).
     A["query needs<br/>isbn + price"]:::blue --> B{"both present<br/>IN the index?"}:::orange
@@ -1772,7 +1772,7 @@ than a tree descent.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly
-flowchart LR
+flowchart TD
     accTitle: Example 44: Hash Index
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: WHERE email = ? equality, Index Scan hash index usable, WHERE email > ? range, Seq Scan hash index CANNOT help. Connections: WHERE email = ? equality to Index Scan hash index usable, WHERE email > ? range to Seq Scan hash index CANNOT help.
     A["WHERE email = ?<br/>equality"]:::blue --> B["Index Scan<br/>hash index usable"]:::teal
@@ -1971,7 +1971,7 @@ order, exactly the case for an append-only timestamp column.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 46: BRIN Index on Timeseries
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: 500,000 rows timestamps increasing, BRIN: 24 kB min/max per block range, B-tree: 11 MB one entry per row. Connections: 500,000 rows timestamps increasing to BRIN: 24 kB min/max per block range, 500,000 rows timestamps increasing to B-tree: 11 MB one entry per row.
     A["500,000 rows<br/>timestamps<br/>increasing"]:::blue --> B["BRIN: 24 kB<br/>min/max per block<br/>range"]:::orange
@@ -2133,7 +2133,7 @@ row versions, until a `VACUUM`/`REINDEX` cleans it up.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 48: Index Bloat, Observed
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: 152 kB fresh index, 20 UPDATE rounds on every row, 2728 kB bloated, REINDEX, 152 kB back to fresh. Connections: 152 kB fresh index to 20 UPDATE rounds on every row, 20 UPDATE rounds on every row to 2728 kB bloated, 2728 kB bloated to REINDEX, REINDEX to 152 kB back to fresh.
     A["152 kB<br/>fresh index"]:::blue --> B["20 UPDATE rounds<br/>on every row"]:::orange
@@ -2321,7 +2321,7 @@ Example 49's indexed Nested Loop.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 50: EXPLAIN Hash Join
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: publisher 500 rows, Hash: build in-memory table, book_catalog 100,000 rows, probe the hash table once per row. Connections: publisher 500 rows to Hash: build in-memory table, book_catalog 100,000 rows to probe the hash table once per row, Hash: build in-memory table to probe the hash table once per row.
     A["publisher<br/>500 rows"]:::blue --> B["Hash: build<br/>in-memory table"]:::orange

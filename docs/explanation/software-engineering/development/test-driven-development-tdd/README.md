@@ -37,7 +37,7 @@ All code developed for the OSE Platform MUST follow the TDD methodology and stan
   (isolated unit tests), and
   `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx affected -t test:quick`
   (affected projects). See
-  [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for canonical
+  [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for canonical
   target names.
 
 **PROHIBITED:**
@@ -59,21 +59,21 @@ These are **OSE Platform-specific TDD standards**, not a first lesson in unit te
 
 **What this documentation does NOT cover**: TDD fundamentals, Red-Green-Refactor basics, generic testing patterns (those are in ayokoding-web).
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
 ## Software Engineering Principles
 
 TDD standards in OSE Platform align with core software engineering principles:
 
-1. **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - Red-Green-Refactor cycle automates verification. Tests run constantly (every 1-2 minutes), replacing manual testing entirely. FIRST principles enable continuous automated testing.
+1. **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)** - Red-Green-Refactor cycle automates verification. Tests run constantly (every 1-2 minutes), replacing manual testing entirely. FIRST principles enable continuous automated testing.
 
-2. **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Test-first approach makes requirements explicit before implementation. AAA pattern (Arrange-Act-Assert) explicitly declares test structure. Test names explicitly describe expected behaviour.
+2. **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Test-first approach makes requirements explicit before implementation. AAA pattern (Arrange-Act-Assert) explicitly declares test structure. Test names explicitly describe expected behaviour.
 
-3. **[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - FIRST principles (Independent, Repeatable) ensure reproducible test execution. Deterministic tests produce same results across environments and time. No flaky tests.
+3. **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - FIRST principles (Independent, Repeatable) ensure reproducible test execution. Deterministic tests produce same results across environments and time. No flaky tests.
 
-4. **[Pure Functions Over Side Effects](../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - Pure functions are inherently testable—no mocks, no setup, no teardown. TDD drives toward pure, composable functions through test feedback.
+4. **[Pure Functions Over Side Effects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)** - Pure functions are inherently testable—no mocks, no setup, no teardown. TDD drives toward pure, composable functions through test feedback.
 
-5. **[Simplicity Over Complexity](../../../../../repo-governance/principles/general/simplicity-over-complexity.md)** - Green phase enforces simplest code to pass. Refactor phase improves design incrementally. Each cycle takes minutes—simplicity through tiny verified steps.
+5. **[Simplicity Over Complexity](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/general/simplicity-over-complexity.md)** - Green phase enforces simplest code to pass. Refactor phase improves design incrementally. Each cycle takes minutes—simplicity through tiny verified steps.
 
 ## OSE Platform TDD Standards
 
@@ -104,7 +104,7 @@ TDD standards in OSE Platform align with core software engineering principles:
 
 **[Three-Tier Testing Model](./three-tier-testing.md) — Authoritative OSE Platform definition of unit, integration, and E2E test tiers**
 
-- REQUIRED: Unit tests remain in-process and use no real filesystem, environment, process, network, clock, or random boundary; a shell script or harness plugin subject follows [Script-Subject Unit Proof](../../../../../repo-governance/development/behaviour-driven-development/script-subject-unit-proof.md) instead
+- REQUIRED: Unit tests remain in-process and use no real filesystem, environment, process, network, clock, or random boundary; a shell script or harness plugin subject follows [Script-Subject Unit Proof](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development/script-subject-unit-proof.md) instead
 - REQUIRED: Integration tests may use deterministic local resources, processes, and a review-accepted loopback socket the test owns, but no external network
 - REQUIRED: E2E tests exercise a public browser, HTTP/API, or process boundary with isolated synthetic data
 - REQUIRED: Separate unit, integration, and E2E tests by directory
@@ -270,8 +270,8 @@ Before merging code, verify:
 
 ## Principles Implemented
 
-- **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)**: By automating verification through Red-Green-Refactor cycles and continuous test execution, TDD eliminates manual testing and provides immediate feedback.
+- **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)**: By automating verification through Red-Green-Refactor cycles and continuous test execution, TDD eliminates manual testing and provides immediate feedback.
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By writing tests first, requirements become explicit specifications. AAA pattern and descriptive test names make expected behaviour clear.
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By writing tests first, requirements become explicit specifications. AAA pattern and descriptive test names make expected behaviour clear.
 
-- **[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)**: By enforcing FIRST principles (Independent, Repeatable), tests produce consistent results across environments and time, enabling reliable CI/CD pipelines.
+- **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)**: By enforcing FIRST principles (Independent, Repeatable), tests produce consistent results across environments and time, enabling reliable CI/CD pipelines.

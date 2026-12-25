@@ -1,6 +1,6 @@
 # Learnings — rhino-cli Source-Drift Reconciliation
 
-> Scaffold per the [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+> Scaffold per the [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 > Capture learnings as they surface during execution; triage each to a home (convention, doc,
 > `plans/ideas.md`) or discard in Phase 5.
 

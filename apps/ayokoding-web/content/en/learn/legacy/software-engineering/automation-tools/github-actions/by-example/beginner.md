@@ -674,7 +674,7 @@ jobs:
 `uses` invokes a reusable action by its repository reference. `actions/checkout` is the most used action — it clones the repository onto the runner so subsequent steps can access the code.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 14: The uses Step with actions/checkout
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Job starts on runner, actions/checkout runs, Repo cloned to workspace, Steps access source code. Connections: Job starts on runner to actions/checkout runs, actions/checkout runs to Repo cloned to workspace, Repo cloned to workspace to Steps access source code.
     A["Job starts on runner"]:::blue --> B["actions/checkout<br/>runs"]:::orange
@@ -1265,7 +1265,7 @@ jobs:
 By default, all jobs in a workflow run in parallel. `needs` declares a dependency: the dependent job waits until all listed jobs complete successfully.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 24: Sequential Jobs with needs
     accDescr: Graph with 3 nodes and 2 connections. Nodes: test job, deploy job, lint job. Connections: test job to deploy job (needs), lint job to deploy job (needs).
     A["test job"]:::blue -->|needs| C["deploy job"]:::teal

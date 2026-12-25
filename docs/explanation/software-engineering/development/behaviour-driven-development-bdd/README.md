@@ -20,7 +20,7 @@ created: 2026-02-09
 
 BDD gives product people, domain experts, and engineers one concrete way to discuss what a change
 should do. This guide explains how to apply the
-[canonical OSE BDD contract](../../../../../repo-governance/development/behaviour-driven-development.md);
+[canonical OSE BDD contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md);
 the governance document remains authoritative.
 
 Every testable application, library, and executable tool MUST own canonical Gherkin behaviour,
@@ -63,21 +63,21 @@ These are **OSE Platform-specific BDD standards**, not a first lesson in Gherkin
 
 **What this documentation does NOT cover**: BDD fundamentals, basic Gherkin syntax, generic collaboration techniques (those are in ayokoding-web).
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
 ## Software Engineering Principles
 
 BDD standards in OSE Platform align with core software engineering principles:
 
-1. **[Documentation First](../../../../../repo-governance/principles/content/documentation-first.md)** - Gherkin scenarios serve as executable specifications written before implementation. Living documentation stays synchronized with code through automated testing.
+1. **[Documentation First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/documentation-first.md)** - Gherkin scenarios serve as executable specifications written before implementation. Living documentation stays synchronized with code through automated testing.
 
-2. **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Given-When-Then makes preconditions, actions, and outcomes explicit. Ubiquitous language in scenarios eliminates ambiguous requirements.
+2. **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Given-When-Then makes preconditions, actions, and outcomes explicit. Ubiquitous language in scenarios eliminates ambiguous requirements.
 
-3. **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - Scenarios execute automatically in CI/CD. Living documentation updates automatically when behaviour changes.
+3. **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)** - Scenarios execute automatically in CI/CD. Living documentation updates automatically when behaviour changes.
 
-4. **[Simplicity Over Complexity](../../../../../repo-governance/principles/general/simplicity-over-complexity.md)** - Three Amigos (just 3 roles) prevents bloated meetings. 25-minute Example Mapping time-box prevents over-engineering.
+4. **[Simplicity Over Complexity](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/general/simplicity-over-complexity.md)** - Three Amigos (just 3 roles) prevents bloated meetings. 25-minute Example Mapping time-box prevents over-engineering.
 
-5. **[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Scenarios in version control ensure reproducible specifications. Deterministic Given steps produce consistent outcomes.
+5. **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - Scenarios in version control ensure reproducible specifications. Deterministic Given steps produce consistent outcomes.
 
 ## OSE Platform BDD Standards
 
@@ -227,7 +227,7 @@ specs/
 - Happy path scenarios for all user-facing features
 - Critical error scenarios (validation failures, permission denied)
 - Edge cases identified during Three Amigos sessions
-- A passing [Gherkin implementation review](../../../../../repo-governance/workflows/quality/gherkin-implementation-review.md)
+- A passing [Gherkin implementation review](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/gherkin-implementation-review.md)
   after material changes to features, bindings, exemptions, or coverage machinery
 
 **PROHIBITED:**
@@ -257,8 +257,8 @@ Before merging feature files, verify:
 
 ## Principles Implemented
 
-- **[Documentation First](../../../../../repo-governance/principles/content/documentation-first.md)**: By writing Gherkin scenarios before implementation, requirements become executable documentation that drives development and validation.
+- **[Documentation First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/content/documentation-first.md)**: By writing Gherkin scenarios before implementation, requirements become executable documentation that drives development and validation.
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By using Given-When-Then structure and ubiquitous language, scenarios make preconditions, actions, and outcomes explicit rather than assuming context.
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By using Given-When-Then structure and ubiquitous language, scenarios make preconditions, actions, and outcomes explicit rather than assuming context.
 
-- **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)**: By executing scenarios automatically in CI/CD, BDD eliminates manual acceptance testing and ensures living documentation stays current.
+- **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)**: By executing scenarios automatically in CI/CD, BDD eliminates manual acceptance testing and ensures living documentation stays current.

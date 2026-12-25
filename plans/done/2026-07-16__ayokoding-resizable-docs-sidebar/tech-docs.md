@@ -119,7 +119,7 @@ kind — neither runtime nor dev.** Every capability is built from what the repo
 
 **No `react-resizable-panels` or any substitute resizing/utility library may be added.** Because no
 dependency is introduced, the
-[Dependency Bump Stability & Safety Policy](../../../repo-governance/development/workflow/dependency-bump-policy.md)
+[Dependency Bump Stability & Safety Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 does not apply. This is enforced by an acceptance criterion (prd.md "No new dependencies" scenario)
 and a delivery gate check that diffs `package.json`, `libs/web-ui/package.json`,
 `apps/ayokoding-www/package.json`, and `package-lock.json` against `origin/main` and fails if any

@@ -6,7 +6,7 @@
 ## Exemption declarations
 
 - **Learning-bearing?** No. This plan authors no course, tutorial, or curriculum content, so the
-  [Learning-Plan `syllabus/` Folder Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md)
+  [Learning-Plan `syllabus/` Folder Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md)
   does not apply and no `syllabus/` folder is created.
 - **UI-bearing?** **Yes.** The plan adds a user-facing screen under `apps/`, so the UI design funnel
   is mandatory and is recorded in [`prd.md` §UI design funnel](./prd.md#ui-design-funnel).
@@ -183,7 +183,7 @@ flowchart LR
 ```
 
 `ai-model-benchmarks.md` is in turn the reference that
-[`model-selection.md`](../../../repo-governance/development/agents/model-selection.md) reads when
+[`model-selection.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md) reads when
 assigning agent capability tiers — so a figure corrected in `models.ts` propagates to governance
 without a second hand-maintained copy.
 

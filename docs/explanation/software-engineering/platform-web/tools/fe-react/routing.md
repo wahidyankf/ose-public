@@ -72,7 +72,7 @@ Top-level route hierarchy:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Route Hierarchy
     accDescr: BrowserRouter leads to Routes; Routes leads to Route /; Routes leads to Route /dashboard; Routes leads to Route /zakat; Routes leads to Route *; Route / leads to HomePage; Route /dashboard leads to DashboardPage; and 2 more links.
     A[BrowserRouter] --> B[Routes]
@@ -103,7 +103,7 @@ Nested dashboard routes:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Route Hierarchy 2
     accDescr: Routes leads to Route /donations; Routes leads to Route /dashboard; Route /donations leads to DonationsList; Route /dashboard leads to Nested Routes; Nested Routes leads to /dashboard/overview; Nested Routes leads to /dashboard/reports; and 1 more links.
     B[Routes] --> F[Route /donations]

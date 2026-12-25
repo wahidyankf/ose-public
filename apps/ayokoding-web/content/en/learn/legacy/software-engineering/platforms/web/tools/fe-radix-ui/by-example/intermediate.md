@@ -1891,7 +1891,7 @@ Building a multi-step wizard inside a Dialog requires coordinating step state wi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 52: Dialog Form with Multi-Step Wizard
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Step 1 Personal Info, Step 2 Preferences, Step 3 Confirmation, Done Dialog closes. Connections: Step 1 Personal Info to Step 2 Preferences, Step 2 Preferences to Step 3 Confirmation, Step 3 Confirmation to Done Dialog closes.
     Step1["Step 1<br/>Personal Info"] --> Step2["Step 2<br/>Preferences"]

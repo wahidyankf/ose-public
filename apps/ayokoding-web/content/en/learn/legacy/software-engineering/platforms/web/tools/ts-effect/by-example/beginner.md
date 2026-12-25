@@ -14,7 +14,7 @@ tags: ["effect", "typescript", "functional-programming", "tutorial", "by-example
 The `Effect<Success, Error, Requirements>` type is the foundation of the entire library. Every computation you describe in Effect produces a value of this type — it is a description of a program, not the execution of one. The three type parameters encode what the computation produces, how it can fail, and what services it needs.
 
 ```mermaid
-graph LR
+graph TD
   accTitle: Example 1: Understanding the Effect Type Signature
   accDescr: Graph with 4 nodes and 3 connections. Nodes: Effect A, E, R, A Success value, E Error type, R Requirements (services). Connections: Effect A, E, R to A Success value, Effect A, E, R to E Error type, Effect A, E, R to R Requirements (services).
   A["Effect<br/>A, E, R"] --> B["A<br/>Success value"]
@@ -301,7 +301,7 @@ Exit.match(asyncExit, {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 6: pipe and the Pipeline Pattern
   accDescr: Graph with 4 nodes and 3 connections. Nodes: value (input), intermediate value, another value, final result. Connections: value (input) to intermediate value (f1), intermediate value to another value (f2), another value to final result (f3).
   A["value<br/>(input)"] -->|"f1"| B["intermediate<br/>value"]
@@ -430,7 +430,7 @@ console.log(Effect.runSync(parsedName));
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 8: Effect.flatMap — Chaining Effects
   accDescr: Graph with 5 nodes and 3 connections. Nodes: Effect, f(A), Effect, Effect (failed), short-circuit f not called. Connections: Effect to f(A) (flatMap(f)), f(A) to Effect (returns), Effect (failed) to short-circuit f not called (flatMap(f)).
   A["Effect<A, E, R>"] -->|"flatMap(f)"| B["f(A)"]
@@ -1564,7 +1564,7 @@ const thrownError = Cause.squash(Cause.fail("an error"));
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 24: Effect.all — Sequential and Concurrent Execution
   accDescr: Graph with 5 nodes and 6 connections. Nodes: Effect.all (concurrency: unbounded), e1 ▶, e2 ▶, e3 ▶, [r1, r2, r3] when all done. Connections: Effect.all (concurrency: unbounded) to e1 ▶, Effect.all (concurrency: unbounded) to e2 ▶, Effect.all (concurrency: unbounded) to e3 ▶, e1 ▶ to [r1, r2, r3] when all done, e2 ▶ to [r1, r2, r3] when all done, e3 ▶ to [r1, r2, r3] when all done.
   A["Effect.all<br/>(concurrency:<br/>unbounded)"] --> B["e1 ▶"]

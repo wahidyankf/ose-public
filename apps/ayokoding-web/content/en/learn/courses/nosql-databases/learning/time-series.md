@@ -219,7 +219,7 @@ while recent data survives.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 83: Retention Policy Drops Old Chunks
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: add_retention_policy drop_after 30 days, run_job(), chunk DROPPED, chunk RETAINED. Connections: add_retention_policy drop_after 30 days to run_job(), run_job() to chunk DROPPED (40 days old), run_job() to chunk RETAINED (1 hour old).
     P["add_retention_policy<br/>drop_after 30 days"]:::orange
@@ -333,7 +333,7 @@ re-scanning every raw point.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 84: Continuous Aggregate Rollup
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: events_raw 500 raw rows, range query 500 rows scanned, events_hourly 5 pre-computed buckets, range query 5 rows scanned. Connections: events_raw 500 raw rows to range query 500 rows scanned (re-scan every row), events_raw 500 raw rows to events_hourly 5 pre-computed buckets (REFRESH continuous aggregate), events_hourly 5 pre-computed buckets to range query 5 rows scanned (read pre-aggregated buckets).
     R["events_raw<br/>500 raw rows"]:::orange -->|"re-scan every row"| Q1["range query<br/>500 rows scanned"]:::blue

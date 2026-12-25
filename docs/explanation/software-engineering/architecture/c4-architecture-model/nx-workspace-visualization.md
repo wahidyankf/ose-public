@@ -21,7 +21,7 @@ created: 2026-02-09
 
 **This document is OSE Platform-specific**, defining how to visualize Nx workspace structure in C4 diagrams for THIS codebase.
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md)
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md)
 
 ## Purpose
 
@@ -103,7 +103,7 @@ If an app has an Nx dependency on a library it builds (for example, `ayokoding-w
 **Current platform containers and deployment:**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Full Platform View
     accDescr: OSE Platform Web leads to Vercel Next.js hosting; AyoKoding Web leads to a VM host.
     OseWeb["OSE Platform Web<br/>[Next.js 16 App<br/>Router]<br/>Landing page"]:::blue
@@ -122,7 +122,7 @@ graph LR
 **Future containers (planned):**
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Full Platform View 2
     accDescr: Zakat Web UI Container: Next.js User interface leads to Zakat API Container: Spring Boot Zakat calculations.
     ZakatWeb["Zakat Web UI<br/>[Container: Next.js]<br/>User interface"]:::purple
@@ -180,4 +180,4 @@ Before committing an Nx workspace visualization, verify:
 
 ## Principles Implemented
 
-- **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By explicitly mapping Nx apps to C4 containers and showing project dependencies, the monorepo structure becomes visible in architecture documentation rather than hidden in `nx.json`.
+- **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)**: By explicitly mapping Nx apps to C4 containers and showing project dependencies, the monorepo structure becomes visible in architecture documentation rather than hidden in `nx.json`.

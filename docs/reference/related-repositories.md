@@ -13,7 +13,7 @@ created: 2026-04-18
 
 The **OSE Code Repositories** (`ose-projects`) are exactly the eight repositories Open Sharia
 Enterprise is built and maintained in: `ose-public`, the private sibling `ose-private`, RHINO,
-HIPPO, BeaverNest, ose-rules, py-typekit, and ex-bdd. The name labels that set so a reader can find
+HIPPO, super-agent, ose-rules, py-typekit, and ex-bdd. The name labels that set so a reader can find
 every part of the project from any one of them. It is navigation only: not a GitHub organization, not
 a parent or container repository, not a parity group, and not a shared release train — each of the
 eight versions, gates, and releases on its own schedule.
@@ -25,7 +25,7 @@ rather than treating them as interchangeable copies.
 
 This page is the descriptive catalogue. The canonical independence and consumer-boundary rules are
 governed by the
-[Related Repositories Convention](../../repo-governance/conventions/structure/related-repositories.md).
+[Related Repositories Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/related-repositories.md).
 
 | Repository                                                 | Visibility  | Role                                                             | Start there when…                                                  |
 | ---------------------------------------------------------- | ----------- | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
@@ -33,7 +33,7 @@ governed by the
 | [`ose-private`](https://github.com/wahidyankf/ose-private) | Private     | Authorized product operations and infrastructure work            | You are an authorized maintainer following its private onboarding. |
 | [RHINO](https://github.com/wahidyankf/rhino)               | Public, MIT | Upstream repository-hygiene validation, specifications, releases | You are changing RHINO behavior rather than OSE integration.       |
 | [HIPPO](https://github.com/wahidyankf/hippo)               | Public, MIT | Upstream resource coordination, specifications, releases         | You are changing HIPPO behavior rather than OSE integration.       |
-| [BeaverNest](https://github.com/wahidyankf/beaver-nest)    | Public, MIT | Independent family product and applied learning lab              | You are changing the BeaverNest product.                           |
+| [super-agent](https://github.com/wahidyankf/super-agent)   | Public, MIT | Connects people and coding agents to data sources and channels   | You are changing super-agent rather than its use.                  |
 | [py-typekit](https://github.com/wahidyankf/py-typekit)     | Public, MIT | Upstream typed-result library the retired `ferret-cli` bundled   | You are changing py-typekit rather than FERRET's use of it.        |
 | [ose-rules](https://github.com/wahidyankf/ose-rules)       | Public, MIT | Shared rules catalog, adopted here only by explicit copy         | You want to propose a rule that holds beyond this repository.      |
 | [ex-bdd](https://github.com/wahidyankf/ex-bdd)             | Public, MIT | Behaviour-driven development testing for Elixir                  | You are changing ex-bdd rather than its use.                       |
@@ -112,11 +112,11 @@ family product requires human product judgment.
 ## Independent evolution
 
 `ose-public` and its private sibling are independent. Neither is the source of the other's
-governance, agents, skills, workflows, harness bindings, CI conventions, or RHINO pin, and each may
+governance, workflows, CI conventions, or RHINO pin, and each may
 add, change, or remove any of them without consulting, mirroring, or notifying the other. No change
 in one creates a sibling obligation, plan, identity record, divergence record, or byte comparison in
 the other. The canonical statement is the
-[Related Repositories Convention](../../repo-governance/conventions/structure/related-repositories.md#independent-repositories).
+[Related Repositories Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/related-repositories.md#independent-repositories).
 
 ### What is deliberately not shared
 

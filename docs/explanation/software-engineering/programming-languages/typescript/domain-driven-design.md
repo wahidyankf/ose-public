@@ -16,7 +16,7 @@ related:
   - ./best-practices.md
   - ./type-safety.md
   - ./functional-programming.md
-  - ../../../../../repo-governance/development/pattern/functional-programming.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md
 principles:
   - explicit-over-implicit
   - immutability
@@ -1707,7 +1707,7 @@ runZakatDistributionExample().catch(console.error);
 
 - **[TypeScript Best Practices](best-practices.md)** - Coding standards
 - **[TypeScript Type Safety](type-safety.md)** - Advanced type patterns
-- **[Functional Programming Principle](../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Functional Programming Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
 
 ---
 

@@ -27,7 +27,7 @@ can ultimately produce.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 1: Spectrum: Same Query, Three Ways
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Tier 1: raw SQL string literal + DB-API, Tier 2: query builder composed Table/Field values, Tier 3: ORM object graph + Session, same rows. Connections: Tier 1: raw SQL string literal + DB-API to same rows, Tier 2: query builder composed Table/Field values to same rows, Tier 3: ORM object graph + Session to same rows.
     A["Tier 1: raw SQL<br/>string literal +<br/>DB-API"]:::blue
@@ -683,7 +683,7 @@ automatically qualifies every column with its own table name in the rendered SQL
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 9: Query Builder Join
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Query.from_ (customer_order), .join(customer, INNER) .on(customer.id == order.customer_id), rendered SQL text SELECT ... JOIN ... ON .... Connections: Query.from_ (customer_order) to .join(customer, INNER) .on(customer.id == order.customer_id), .join(customer, INNER) .on(customer.id == order.customer_id) to rendered SQL text SELECT ... JOIN ... ON ....
     A["Query.from_<br/>(customer_order)"]:::blue
@@ -1682,7 +1682,7 @@ Mapper) makes Fowler's distinction concrete: one object saves itself, the other 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 21: Active Record vs Data Mapper
     accDescr: Flowchart with 5 nodes and 3 connections. Nodes: ada = Customer(name=Ada), ada.save(), ada = Dm Customer(name=Ada), session.add(ada), session.commit(). Connections: ada = Customer(name=Ada) to ada.save(), ada = Dm Customer(name=Ada) to session.add(ada), session.add(ada) to session.commit().
     subgraph AR["Active Record<br/>(peewee)"]
@@ -2476,7 +2476,7 @@ commit and no longer pending after, making the unit of work's own bookkeeping di
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 28: Session Lifecycle Begin
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Session(engine) open, session.add(ada) ada in session.new, session.commit() ada gets a real id, session.close() connection released. Connections: Session(engine) open to session.add(ada) ada in session.new, session.add(ada) ada in session.new to session.commit() ada gets a real id, session.commit() ada gets a real id to session.close() connection released.
     A["Session(engine)<br/>open"]:::blue

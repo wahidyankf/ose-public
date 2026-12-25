@@ -122,7 +122,7 @@ Each guide follows this structure:
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example Progression
     accDescr: Graph with 2 nodes and 1 connections. Nodes: Standard Library assert module, Production Framework Jest/Vitest. Connections: Standard Library assert module to Production Framework Jest/Vitest (Limitations: No test runner No reporting).
     A["Standard Library<br/>assert module"] -->|Limitations:<br/>No test runner<br/>No reporting| B["Production Framework<br/>Jest/Vitest"]

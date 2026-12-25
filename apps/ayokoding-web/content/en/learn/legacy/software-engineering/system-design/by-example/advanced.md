@@ -3181,7 +3181,7 @@ print(f"After convergence — US: {aa_us.data['prefs:color']['value']}")
 Apache Kafka is a distributed commit log used as a message broker and event streaming platform. Producers write messages to topics, which are split into partitions for parallelism and scalability. Consumer groups read from topics with each partition assigned to exactly one consumer in the group, enabling parallel processing. Message ordering is guaranteed within a partition but not across partitions.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 72: Kafka Concepts — Topics, Partitions, Consumer Groups
     accDescr: Graph with 6 nodes and 5 connections. Nodes: Producer 1 order events, Producer 2 payment events, Topic: events 3 partitions, Consumer A Partition 0, Consumer B Partition 1, Consumer C Partition 2. Connections: Producer 1 order events to Topic: events 3 partitions (partition by key), Producer 2 payment events to Topic: events 3 partitions (partition by key), Topic: events 3 partitions to Consumer A Partition 0, Topic: events 3 partitions to Consumer B Partition 1, Topic: events 3 partitions to Consumer C Partition 2.
     P1["Producer 1<br/>order events"]

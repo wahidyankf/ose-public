@@ -74,7 +74,7 @@ in ways worth understanding before you rely on OpenClaw for sensitive workloads.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 2. Local-First Architecture
     accDescr: Graph with 6 nodes and 8 connections. Nodes: Messaging App Telegram /Slack / WhatsApp, Gateway localhost:7432 YOUR DEVICE, Agent Runtime YOUR DEVICE, Memory Store ~/.openclaw/memory YOUR DEVICE, LLM API Anthropic / OpenAI EXTERNAL, Tool Targets Calendar /Email / Shell YOUR DEVICE or LAN. Connections: Messaging App Telegram /Slack / WhatsApp to Gateway localhost:7432 YOUR DEVICE (message over internet), Gateway localhost:7432 YOUR DEVICE to Agent Runtime YOUR DEVICE, Agent Runtime YOUR DEVICE to Memory Store ~/.openclaw/memory YOUR DEVICE, Agent Runtime YOUR DEVICE to LLM API Anthropic / OpenAI EXTERNAL (API call with message only), LLM API Anthropic / OpenAI EXTERNAL to Agent Runtime YOUR DEVICE (completion), Agent Runtime YOUR DEVICE to Tool Targets Calendar /Email / Shell YOUR DEVICE or LAN, Agent Runtime YOUR DEVICE to Gateway localhost:7432 YOUR DEVICE (response), Gateway localhost:7432 YOUR DEVICE to Messaging App Telegram /Slack / WhatsApp (reply over internet).
     MSG["Messaging App<br/>Telegram /Slack /<br/>WhatsApp"]:::blue

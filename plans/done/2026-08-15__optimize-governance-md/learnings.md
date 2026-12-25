@@ -1,7 +1,7 @@
 # Learnings: Optimize Governance Markdown
 
 Captured during execution; triaged to a permanent home or explicitly discarded at Phase 17 per
-the [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+the [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 
 ## Planning-Phase Learnings
 
@@ -18,7 +18,7 @@ closed the subdirectory feature request as _not planned_
 every mirror consumer tolerates the new shape. The generator must flatten.
 
 **Candidate home**: `docs/reference/platform-bindings.md`, or the
-[Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md).
+[Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md).
 
 ### `parity manifest validate` is repo-local, not cross-repo
 

@@ -23,7 +23,7 @@ the final deployment as magic.
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% Labels and shapes communicate the flow independently of color.
-flowchart LR
+flowchart TD
     accTitle: What the capstone exercises
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Non-root image, Compose: app + DB + cache, Deployment and Service, Ingress and health. Connections: Non-root image to Compose: app + DB + cache, Compose: app + DB + cache to Deployment and Service, Deployment and Service to Ingress and health.
     A["Non-root image"]:::blue --> B["Compose: app + DB +<br/>cache"]:::orange

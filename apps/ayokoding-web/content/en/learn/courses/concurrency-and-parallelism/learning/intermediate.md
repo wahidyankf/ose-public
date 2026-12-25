@@ -1123,7 +1123,7 @@ A `queue.Queue(maxsize=N)` blocks a producer's `put()` call once the queue is fu
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 38: A Bounded Queue Applies Backpressure to a Fast Producer
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Fast Producer, Queue(maxsize=3) [item item item], Slow Consumer. Connections: Fast Producer to Queue(maxsize=3) [item item item] (put() BLOCKS when full), Queue(maxsize=3) [item item item] to Slow Consumer (get() makes room).
     P["Fast Producer"]:::blue -->|"put() BLOCKS when<br/>full"| Q["Queue(maxsize=3)<br/>[item item item]"]:::orange
@@ -1936,7 +1936,7 @@ A global counter mutated inside a `multiprocessing.Process` target function incr
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 45: A Global Mutated in a Child Process Is Invisible to the Parent
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: counter = 0, counter = 0 -> mutated to 99, Parent, Child. Connections: Parent to Child (fork/spawn: COPIES memory, does not share it), Child to Parent (child exits: mutation NEVER propagates back).
     subgraph Parent["Parent process"]
@@ -2656,7 +2656,7 @@ _ex-52 &middot; exercises co-26, co-22_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 52: An asyncio.Queue Pipeline -- Cooperative Producer/Consumer
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Producer coroutine await queue.put(i), asyncio.Queue(), Consumer coroutine await queue.get(). Connections: Producer coroutine await queue.put(i) to asyncio.Queue(), asyncio.Queue() to Consumer coroutine await queue.get().
     P["Producer coroutine<br/>await queue.put(i)"]:::blue --> Q["asyncio.Queue()"]:::orange --> C["Consumer coroutine<br/>await queue.get()"]:::teal
@@ -3068,7 +3068,7 @@ Amdahl's Law computes the theoretical CEILING on speedup from parallelizing a fr
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 56: Amdahls Law -- the Theoretical CEILING on Parallel Speedup
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: Total Work, Serial Fraction (cannot parallelize), Parallel Fraction (splits across N workers), Speedup CEILING bounded by serial fraction. Connections: Total Work to Serial Fraction (cannot parallelize), Total Work to Parallel Fraction (splits across N workers), Serial Fraction (cannot parallelize) to Speedup CEILING bounded by serial fraction, Parallel Fraction (splits across N workers) to Speedup CEILING bounded by serial fraction.
     W["Total Work"]:::blue --> S["Serial Fraction<br/>(cannot parallelize)"]:::orange
@@ -3197,7 +3197,7 @@ A large sum is split into chunks, each chunk summed independently by a separate 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 57: Map-Reduce -- Split the Work, Combine the Partial Results
     accDescr: Flowchart with 6 nodes and 7 connections. Nodes: Data, Worker 1: sum chunk 1, Worker 2: sum chunk 2, Worker 3: sum chunk 3, Reduce: combine partial sums, Final Total. Connections: Data to Worker 1: sum chunk 1, Data to Worker 2: sum chunk 2, Data to Worker 3: sum chunk 3, Worker 1: sum chunk 1 to Reduce: combine partial sums, Worker 2: sum chunk 2 to Reduce: combine partial sums, Worker 3: sum chunk 3 to Reduce: combine partial sums, Reduce: combine partial sums to Final Total.
     D["Data"]:::blue --> M1["Worker 1: sum chunk<br/>1"]:::orange

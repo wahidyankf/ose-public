@@ -163,7 +163,7 @@ flowchart LR
 a **thicker border** and by the literal text `THIS PLAN` in its label. Fills use the verified
 accessible palette (`#0173B2` blue, `#DE8F05` orange, `#029E73` teal) with black borders and
 WCAG-AA-contrasting text, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Manifest-ownership boundary
 
@@ -495,7 +495,7 @@ explicit conditional step in [delivery.md](./delivery.md), not a per-course rewr
 ## Rule-15 three-tester retest — exemption recorded
 
 **Exempt, with reasons stated (not silently omitted).** The
-[User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md)
+[User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md)
 Rule 15 mandates a near-end `web-exploratory-tester` + `web-usability-tester` + `web-design-tester`
 round for **web-UI feature-change** plans. This plan is not one:
 

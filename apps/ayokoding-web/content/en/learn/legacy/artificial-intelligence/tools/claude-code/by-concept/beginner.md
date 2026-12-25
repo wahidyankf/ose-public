@@ -151,7 +151,7 @@ guide it toward completion.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: 3. Interactive Mode
     accDescr: Graph with 5 nodes and 6 connections. Nodes: You type a message, Claude Code TUI terminal interface, Agentic Loop reason → call tool → read result, Tool Output shown in terminal, Response Claude reports result. Connections: You type a message to Claude Code TUI terminal interface (Enter), Claude Code TUI terminal interface to Agentic Loop reason → call tool → read result, Agentic Loop reason → call tool → read result to Tool Output shown in terminal, Tool Output shown in terminal to Agentic Loop reason → call tool → read result, Agentic Loop reason → call tool → read result to Response Claude reports result (task complete), Response Claude reports result to You type a message (next message).
     YOU["You<br/>type a message"]:::blue

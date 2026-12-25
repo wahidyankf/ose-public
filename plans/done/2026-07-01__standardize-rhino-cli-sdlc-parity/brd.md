@@ -12,7 +12,7 @@ truth) can be propagated to the siblings without per-repo translation friction.
 - **Cognitive load** — today the same gate has three names (`commons-quality-gate.yml` /
   `pr-quality-gate.yml`) and three invocation styles (inline shellcheck vs. an Nx-wrapped
   `rhino-cli:shell:lint` target). Every cross-repo edit forces a re-learn. [Repo-grounded]
-- **Parity-loop cost** — the [multi-repo parity workflow](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+- **Parity-loop cost** — the [multi-repo parity workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
   has to absorb structural drift on every sync. Identical mechanics make propagation near-mechanical. [Repo-grounded]
 - **Dead-command risk** — rhino-cli ships subcommands that no lifecycle automation invokes
   (e.g. `convention validate license`, `md validate frontmatter-dates`). Without a triage, nobody

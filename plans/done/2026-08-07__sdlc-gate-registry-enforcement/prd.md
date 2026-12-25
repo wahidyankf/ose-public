@@ -34,7 +34,7 @@ All requirements are numbered `R-n` and referenced by the delivery checklist. Ev
 carries at least one Gherkin scenario. These scenarios are the source for the companion
 `specs/apps/rhino/behavior/rhino-cli/gherkin/**` feature files that ship with Phase 1 — code under
 `apps/` never lands without its Gherkin, per
-[Feature-Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md).
+[Feature-Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md).
 
 ## Product Overview
 

@@ -26,7 +26,7 @@ damaging anything.
 
 The differential was checked rather than assumed: against identical source, oxlint 1.78.0 exits 0 and
 1.79.0 exits 1 on that file. `repo-rules-sweep` then pinned **1.78.0** across all call sites in `ose-public` under the
-[Code-Routing Downstream Rule](../../../repo-governance/development/quality/knowledge-capture/the-code-routing-downstream-rule.md)'s
+[Code-Routing Downstream Rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture/the-code-routing-downstream-rule.md)'s
 blocker carve-out. That pin defers the finding three ways: the render defect is still shipped, every
 subsequent oxlint improvement is now invisible, and nobody has asked what **else** among
 `project.json`, `package.json`, `.github/workflows/`, and `.husky/` resolves a version at run time.
@@ -44,12 +44,12 @@ becomes abandoned, and 1.78.0 has now been frozen since 2026-08-18.
 
 - [`repo-rules-sweep`](../../done/2026-08-18__repo-rules-sweep/README.md) — where this surfaced and
   where the 1.78.0 pin was applied; the first thing to re-read on promotion.
-- [Dependency Bump Stability & Safety Policy](../../../repo-governance/development/workflow/dependency-bump-policy.md)
+- [Dependency Bump Stability & Safety Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
   — oxlint carries no LTS line, so **Path B** (60-day soak + CVE-clean) governs any new pin; "current"
   means current-within-path, never the newest tag.
 - [post-cutoff-dependency-migrations](../q2-not-urgent-important/post-cutoff-dependency-migrations.md)
   — the related idea on version drift the repo has not yet absorbed.
-- [Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
+- [Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
   — the fix changes observable app behaviour, so it carries companion `specs/` Gherkin.
 - **Renovate / Dependabot** — the industry answer to "pinning must not mean stagnating"; a candidate
   outcome, deliberately not a premise.

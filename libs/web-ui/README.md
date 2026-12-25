@@ -79,7 +79,7 @@ changes, layout adjustments). Review the `git diff` on `.png` files before commi
 
 ## Conventions
 
-All components follow the patterns in [Component Patterns Convention](../../repo-governance/development/frontend/component-patterns.md):
+All components follow the patterns in [Component Patterns Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/frontend/component-patterns.md):
 
 - `React.ComponentProps<"element">` (not forwardRef)
 - `radix-ui` unified imports (not @radix-ui/\* individual packages)

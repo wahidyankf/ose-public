@@ -543,7 +543,7 @@ from Airflow's UI with the same confidence a manual script would need to earn fr
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
-graph LR
+graph TD
     accTitle: The orchestration DAG this band builds toward
     accDescr: Graph with 4 nodes and 4 connections. Nodes: extract co-18, quality_gate co-18, co-16, load co-18, load never runs ex-44. Connections: extract co-18 to quality_gate co-18, co-16, quality_gate co-18, co-16 to load co-18 (passed), quality_gate co-18, co-16 to load never runs ex-44 (failed, blocked), extract co-18 to extract co-18 (retry on failure).
     E["extract<br/>co-18"]:::blue --> QG["quality_gate<br/>co-18, co-16"]:::orange

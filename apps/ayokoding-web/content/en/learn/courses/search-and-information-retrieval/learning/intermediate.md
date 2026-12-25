@@ -380,7 +380,7 @@ Two documents with the _same_ term count but different lengths get different BM2
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 33: BM25 Length Normalization
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: doc length dl vs avgdl, B = (1-b) + b*(dl/avgdl), B grows with document length, longer docs score penalized in the denominator. Connections: doc length dl vs avgdl to B = (1-b) + b*(dl/avgdl), B = (1-b) + b*(dl/avgdl) to B grows with document length, B grows with document length to longer docs score penalized in the denominator.
     A["doc length dl vs<br/>avgdl"]:::blue --> B["B = (1-b) +<br/>b*(dl/avgdl)"]:::orange
@@ -1046,7 +1046,7 @@ Precision (`|rel ∩ ret| / |ret|`) and recall (`|rel ∩ ret| / |rel|`) are com
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 40: Precision/Recall Compute
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: retrieved set, intersection relevant AND retrieved, relevant set, precision = intersection / retrieved, recall = intersection / relevant. Connections: retrieved set to intersection relevant AND retrieved, relevant set to intersection relevant AND retrieved, intersection relevant AND retrieved to precision = intersection / retrieved, intersection relevant AND retrieved to recall = intersection / relevant.
     A["retrieved set"]:::blue --> C["intersection<br/>relevant AND<br/>retrieved"]:::teal
@@ -1500,7 +1500,7 @@ Average Precision (AP) for one query averages precision@k computed at every rank
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 46: Average Precision
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: ranked results, relevant at this rank?, compute precision@this-rank add to running sum, skip -- no contribution, AP = sum /relevant count. Connections: ranked results to relevant at this rank?, relevant at this rank? to compute precision@this-rank add to running sum (yes), relevant at this rank? to skip -- no contribution (no), compute precision@this-rank add to running sum to AP = sum /relevant count.
     A["ranked results"]:::blue --> B{"relevant at this<br/>rank?"}:::orange
@@ -2245,7 +2245,7 @@ A positional index stores every occurrence's _position_ within a document, not j
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 53: Positional Index Build
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: document text, tokenize track position per occurrence, term -> doc_id: [positions]. Connections: document text to tokenize track position per occurrence, tokenize track position per occurrence to term -> doc_id: [positions].
     A["document text"]:::blue --> B["tokenize<br/>track position per<br/>occurrence"]:::orange
@@ -2318,7 +2318,7 @@ A phrase query for `"quick brown"` matches only documents where the two words ap
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 54: Phrase Query
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: positions of quick, position(brown) == position(quick) + 1?, positions of brown, phrase match, not a phrase match. Connections: positions of quick to position(brown) == position(quick) + 1?, positions of brown to position(brown) == position(quick) + 1?, position(brown) == position(quick) + 1? to phrase match (yes), position(brown) == position(quick) + 1? to not a phrase match (no).
     A["positions of 'quick'"]:::blue --> C{"position(brown) ==<br/>position(quick) + 1?"}:::orange
@@ -2403,7 +2403,7 @@ A proximity query relaxes phrase matching to "within N positions of each other" 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 55: Proximity Query
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: distance between positions, distance <= max_distance?, within N -- match, beyond N -- excluded. Connections: distance between positions to distance <= max_distance?, distance <= max_distance? to within N -- match (yes), distance <= max_distance? to beyond N -- excluded (no).
     A["distance between<br/>positions"]:::blue --> B{"distance <=<br/>max_distance?"}:::orange
@@ -2489,7 +2489,7 @@ Two immutable segments -- each built once, over disjoint document ranges -- merg
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 56: Segment Merge Model
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Segment 1 docs 0-2, immutable, merge, Segment 2 docs 3-5, immutable, merged index docs 0-5. Connections: Segment 1 docs 0-2, immutable to merge, Segment 2 docs 3-5, immutable to merge, merge to merged index docs 0-5.
     A["Segment 1<br/>docs 0-2, immutable"]:::blue --> C["merge"]:::orange

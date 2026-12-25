@@ -295,7 +295,7 @@ reads members back already sorted, with no client-side sort step required.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 6: Redis Sorted Set Leaderboard
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: ZADD leaderboard:weekly 120 alice, 95 bob, 150 carol, Sorted Set ordered by score, bob 95, alice 120, carol 150 (ascending), carol 150 (top entry). Connections: ZADD leaderboard:weekly 120 alice, 95 bob, 150 carol to Sorted Set ordered by score, Sorted Set ordered by score to bob 95, alice 120, carol 150 (ascending) (ZRANGE 0 -1), Sorted Set ordered by score to carol 150 (top entry) (ZREVRANGE 0 0).
     Z["ZADD<br/>leaderboard:weekly<br/>120 alice, 95 bob,<br/>150 carol"]:::orange --> S[("Sorted Set<br/>ordered by score")]:::blue
@@ -461,7 +461,7 @@ different product.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 9: Redis as Cache vs. Store
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: Same Redis/Valkey engine, Cache mode cache:page:home, Store mode store:user:1:balance, key LOST no disk copy, key SURVIVES AOF replayed. Connections: Same Redis/Valkey engine to Cache mode cache:page:home (save appendonly no), Same Redis/Valkey engine to Store mode store:user:1:balance (appendonly yes), Cache mode cache:page:home to key LOST no disk copy (restart), Store mode store:user:1:balance to key SURVIVES AOF replayed (restart).
     E[("Same Redis/Valkey<br/>engine")]:::orange
@@ -680,7 +680,7 @@ collection, joined by a stored id).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 12: MongoDB Embedded vs. Referenced
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Embedded 1 document, 1 query, Referenced 2 collections, 2 queries, Same logical data, different read cost. Connections: Embedded 1 document, 1 query to Same logical data, different read cost, Referenced 2 collections, 2 queries to Same logical data, different read cost.
     A["Embedded<br/>1 document, 1 query"]:::blue
@@ -1484,7 +1484,7 @@ scheme, and roughly even, though not perfectly so, at this small a sample.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 21: Partition Key Hash Distribution
     accDescr: Flowchart with 10 nodes and 9 connections. Nodes: user:1, sha256(key) 4, user:2, user:3, user:4, user:5, bucket 0, bucket 1, bucket 2, bucket 3. Connections: user:1 to sha256(key) 4, user:2 to sha256(key) 4, user:3 to sha256(key) 4, user:4 to sha256(key) 4, user:5 to sha256(key) 4, sha256(key) 4 to bucket 0, sha256(key) 4 to bucket 1, sha256(key) 4 to bucket 2, sha256(key) 4 to bucket 3.
     K1["user:1"]:::orange --> H["sha256(key) % 4"]:::blue
@@ -1573,7 +1573,7 @@ consistent hashing's promise is roughly `1/N` keys move, not all of them.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 22: Consistent Hashing Ring
     accDescr: Flowchart with 4 nodes and 4 connections. Nodes: node-A, node-B, node-C, node-D. Connections: node-A to node-B, node-B to node-C, node-C to node-D, node-D to node-A (node-E inserted here).
     A(("node-A")):::blue --> B(("node-B")):::blue --> C(("node-C")):::blue --> D(("node-D")):::blue -->|"node-E inserted<br/>here"| A
@@ -1668,7 +1668,7 @@ same order the leader chose -- never a different order of their own.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73 -- color-blind friendly, WCAG AA
-flowchart LR
+flowchart TD
     accTitle: Example 23: Leader-Follower Replication, Simulated
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Leader orders: v1, v2, v3, Follower-A replicates: v1, v2, v3, Follower-B replicates: v1, v2, v3. Connections: Leader orders: v1, v2, v3 to Follower-A replicates: v1, v2, v3, Leader orders: v1, v2, v3 to Follower-B replicates: v1, v2, v3.
     L["Leader<br/>orders: v1, v2, v3"]:::blue

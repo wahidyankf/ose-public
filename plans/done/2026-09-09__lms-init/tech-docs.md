@@ -594,9 +594,9 @@ a data step.
 
 - [`prd.md`](./prd.md) — the acceptance criteria this design satisfies
 - [`delivery.md`](./delivery.md) — the ordered execution of this design
-- [BDD standard](../../../repo-governance/development/behaviour-driven-development.md) — adapters,
+- [BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) — adapters,
   boundaries, and exemptions
-- [Nx Target Standards](../../../repo-governance/development/infra/nx-targets.md) — the target
+- [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) — the target
   contract every project in §5 must satisfy
-- [Cross-Repo rhino-cli Byte-Identity Standard](../../../repo-governance/development/infra/nx-targets/cache-cross-repo-byte-identity.md)
+- [Cross-Repo rhino-cli Byte-Identity Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/cache-cross-repo-byte-identity.md)
   — the four rules DU1 operates under

@@ -158,7 +158,7 @@ The evaluator is structured as two mutually recursive functions: `eval` and `app
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Eval and Apply
     accDescr: Flowchart with 8 nodes and 8 connections. Nodes: eval(expr, env), apply(proc, args), Self-evaluating Number/Str/Bool → return as-is, Symbol → env.lookup in chain, Special form define/if/lambda/ begin → handled directly, General application → eval head + all args then call apply, Builtin → call Go fn directly, Lambda → extend closureEnv with args → eval body. Connections: eval(expr, env) to Self-evaluating Number/Str/Bool → return as-is, eval(expr, env) to Symbol → env.lookup in chain, eval(expr, env) to Special form define/if/lambda/ begin → handled directly, eval(expr, env) to General application → eval head + all args then call apply, General application → eval head + all args then call apply to apply(proc, args) (calls), Lambda → extend closureEnv with args → eval body to eval(expr, env) (calls back), apply(proc, args) to Builtin → call Go fn directly, apply(proc, args) to Lambda → extend closureEnv with args → eval body.
     EVAL["eval(expr, env)"]

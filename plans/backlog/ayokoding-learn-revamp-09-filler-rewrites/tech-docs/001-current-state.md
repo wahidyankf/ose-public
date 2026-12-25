@@ -120,7 +120,7 @@ no manifest ([008](./008-decision-records.md#d8--no-manifest-change)).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Filler guard and harness data flow
   accDescr: Course Markdown and unit code feed the filler guard, which runs in the app's unit tests together with the baseline module. The same unit code is run by the author, who checks each unit's output against its lesson. Frontmatter is read by the metadata drift test. A completion test reads the eight rewritten courses. All of these run in the pull request gate.
   C["content/en/learn/<br/>courses/&lt;slug&gt;/<br/>Markdown +<br/>frontmatter"] --> G["course-filler guard<br/>FG1 to FG6"]

@@ -228,7 +228,7 @@ surface, contradicting nothing, and carrying an enforcement disposition.
 word-budget check pass; every `RP-` step below is ticked.
 
 This phase supersedes an existing repository rule, so it **is** a
-[rules-propagation](../../../repo-governance/workflows/rules/rules-propagation.md) run, not an
+[rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-propagation.md) run, not an
 ordinary documentation edit. The workflow's ten steps are executed in full and interleaved with this
 phase's edits; `RP-8` completes in Phase 2 and `RP-9` in Phase 3, because the derived surfaces and
 the PR belong to those phases. Run at `mode: strict`.
@@ -584,7 +584,7 @@ the PR belong to those phases. Run at `mode: strict`.
 **Proof**: PR merged with green exact-head/base CI.
 
 - [x] [AI] **RP-8.3 Composed quality gate** — run
-      [rules-quality-gate](../../../repo-governance/workflows/rules/rules-quality-gate.md) at
+      [rules-quality-gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/rules/rules-quality-gate.md) at
       `mode: strict`. This is where repository-wide duplication, contradiction, and traceability
       findings surface that Phase 1's subject-scoped sweep deliberately did not look for. Fix
       findings attributable to this run's edits and re-verify; report findings that predate the run
@@ -1244,7 +1244,7 @@ Every path here is untracked and gitignored. Nothing in this phase is committed 
       the private sibling. Non-force command only. Do not run this from inside the worktree being removed;
       `cd` to the repository root first
 - [ ] [AI] Complete the canonical
-      [branch cleanup](../../../repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
+      [branch cleanup](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-and-artifact-cleanup/branch-cleanup.md)
       for **every** plan-created branch in both repositories — the plan is not clean while its
       branches survive. Per delivery unit, recheck the proof before deleting: the recorded PR reports
       `MERGED`, its head equals the inventory's reviewed-head SHA, and `origin/<branch>` equals that

@@ -16,7 +16,7 @@ full CRUD, and `rationale.md` formalizes what Example 80 already drafted and ver
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: kv.py session CRUD + TTL, doc.py 2 access patterns + index, wide.py partition + clustering feed, rationale.md CAP/PACELC + license, x3. Connections: kv.py session CRUD + TTL to doc.py 2 access patterns + index, doc.py 2 access patterns + index to wide.py partition + clustering feed, wide.py partition + clustering feed to rationale.md CAP/PACELC + license, x3.
     A["kv.py<br/>session CRUD + TTL"]:::blue

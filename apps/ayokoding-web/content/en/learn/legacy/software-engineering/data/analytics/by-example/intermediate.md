@@ -1193,7 +1193,7 @@ Pipelines chain preprocessing steps and a final estimator into a single object t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 48: scikit-learn Pipeline — Preprocessing + Model in One Object
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Raw Features mixed types, ColumnTransformer scale numeric encode categorical, LogisticRegression final estimator, Predictions probabilities. Connections: Raw Features mixed types to ColumnTransformer scale numeric encode categorical, ColumnTransformer scale numeric encode categorical to LogisticRegression final estimator, LogisticRegression final estimator to Predictions probabilities.
     A["Raw Features<br/>mixed types"] --> B["ColumnTransformer<br/>scale numeric<br/>encode categorical"]

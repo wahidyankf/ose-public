@@ -238,7 +238,7 @@ context across team members.
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Section 32: Docker Terminal Backend
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Hermes Agent (host process), Docker Container (isolated execution), /workspace (mounted volume), Host filesystem (selected directories only), Network: none (optional air-gap). Connections: Hermes Agent (host process) to Docker Container (isolated execution) (bash tool call), Docker Container (isolated execution) to /workspace (mounted volume) (reads / writes), /workspace (mounted volume) to Host filesystem (selected directories only) (volume mount), Docker Container (isolated execution) to Network: none (optional air-gap) (blocked).
     HERMES["Hermes Agent<br/>(host process)"]:::blue

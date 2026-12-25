@@ -30,7 +30,7 @@
     "affected:lint": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx affected -t lint",
     "graph": "./hippo run --class service --resource-tier standard --disk-path . -- nx graph",
     "nx": "./hippo run --class transactional --resource-tier standard --disk-path . -- nx",
-    "prepare": "husky && (bash scripts/generate-local-adapters.sh || true)",
+    "prepare": "husky",
     "postinstall": "pnpm run doctor || true",
     "doctor": ".github/scripts/run-doctor.sh",
     "nx:show": "./hippo run --class ephemeral --resource-tier light --disk-path . -- nx show",

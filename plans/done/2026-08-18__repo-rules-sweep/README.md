@@ -5,7 +5,7 @@
 A standing sweep over the repository's **repo rules** — every normative surface, not one directory:
 `repo-governance/`, `AGENTS.md`, `CLAUDE.md`, `.claude/` and its mirrors, `repo-config.yml`, and the
 enforcement machinery in `apps/rhino-cli` (see
-[glossary.md](../../../repo-governance/glossary.md)).
+[glossary.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/glossary.md)).
 
 Rules here accreted through many separate plans. Some contradict each other, some describe a practice
 the tree stopped following, some are stated in six drifted-apart places, and some enforce nothing
@@ -28,7 +28,7 @@ each workstream adds phases before Knowledge Capture, which stays terminal with 
 `repo-governance/` prefixes **2092 of 2494** markdown files across **176 numbered directories**;
 the private sibling prefixes **1704 of 2131**, plus 217 under `.claude/`. That numbering was never an
 ordering decision — it is residue from progressive-disclosure sharding under the
-[Governance Word-Budget Convention](../../../repo-governance/conventions/structure/governance-word-budget.md).
+[Governance Word-Budget Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-word-budget.md).
 `docs/` (0 of 211) and `specs/` (0 of 290) navigate fine without it: the annotated `README.md` index
 carries the order.
 
@@ -42,7 +42,7 @@ Three defects show the numbering has stopped paying for itself:
   `13-phase-11-repository-bootstrap.md` — two numbering systems in one basename, offset, drifting,
   with phase 5 skipped.
 - **The governing convention already forbids the practice.**
-  [File Naming Convention](../../../repo-governance/conventions/structure/file-naming.md) justifies
+  [File Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md) justifies
   itself as "no prefixes, abbreviations, or hierarchical encoding" while 84% of the tree it governs
   carries a prefix.
 

@@ -4,7 +4,7 @@
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Gray #808080
-flowchart LR
+flowchart TD
   accTitle: Per-course execution pipeline
   accDescr: Each course goes from its maker through a mode quality gate and a Content Quality Gate, each capped at 2 cycles, then the harness must be green before the course is marked done. A course that exhausts its cap at either gate is marked BLOCKED instead of proceeding.
   M["Maker writes<br/>the course"] --> G1{"Mode quality<br/>gate (max 2)"}

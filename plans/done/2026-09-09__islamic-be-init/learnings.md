@@ -199,12 +199,12 @@ its terminal disposition.
   Executing it measures the mechanism's actual reach, which can be larger. Worth re-reading D-9's
   cost/benefit line against what shipped rather than leaving the smaller claim standing.
 - **Disposition**: **Routed inline** to
-  [Tool Inventory](../../../repo-governance/workflows/infra/development-environment-setup/tool-inventory.md),
+  [Tool Inventory](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/infra/development-environment-setup/tool-inventory.md),
   which now records that a gate's `doctor-tools:` dependency resolves against the same closed set —
   so declaring a tool under `doctor.extra-tools` is what lets a new gate depend on an external
   binary with no `apps/rhino-cli` change. The same pass corrected three claims this plan
   falsified: that the repository declares no extra tools, that Go is not checked by Doctor, and — in
-  [Phase 4](../../../repo-governance/workflows/infra/development-environment-setup/phase-4-go-ecosystem.md)
+  [Phase 4](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/infra/development-environment-setup/phase-4-go-ecosystem.md)
   — that Go is a formatter-only dependency with no `go.mod` pinning a version. Correcting doc drift
   a delivery unit created is ordinary execution, not a deferred learning.
 
@@ -277,7 +277,7 @@ its terminal disposition.
      the corpus lands in an earlier delivery unit than the project, that link cannot be written yet.
      **The link belongs to the DU that makes it resolvable**, not to the DU that wants it.
 - **Disposition**: **Routed inline** to
-  [Delivery Checklists Express a DAG](../../../repo-governance/conventions/structure/plans/delivery-checklists-express-a-dag.md),
+  [Delivery Checklists Express a DAG](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-checklists-express-a-dag.md),
   which now states that a declaration belongs to the delivery unit that makes it resolvable, names
   both mechanisms that make a backwards edge unavoidable — an `all-file-type` gate reading the whole
   working tree, and a validator reading a declaration literally — and forbids the three silencing
@@ -297,7 +297,7 @@ its terminal disposition.
   identical in `gh run list` and mean opposite things. Only the first is actionable by the author.
   A CI poll keyed on _run status_ cannot distinguish them, because there is no run to have a status.
 - **Disposition**: **Routed inline** to
-  [Application in Plan Execution (Step 2c)](../../../repo-governance/development/workflow/ci-monitoring/application-in-plan-execution-step-2c.md),
+  [Application in Plan Execution (Step 2c)](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring/application-in-plan-execution-step-2c.md),
   which now requires asserting that a run exists for the pinned head before waiting on that run's
   conclusion, and gives the two commands that separate "conflicted, dispatches nothing" from "queued
   and slow".
@@ -360,7 +360,7 @@ its terminal disposition.
   Each silences a validator that is telling the truth. The scenarios really do need E2E proof; it
   simply arrives in DU4.
 - **Disposition**: **Routed inline**, as the second instance of the rule now stated at
-  [Delivery Checklists Express a DAG](../../../repo-governance/conventions/structure/plans/delivery-checklists-express-a-dag.md)
+  [Delivery Checklists Express a DAG](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-checklists-express-a-dag.md)
   — a declaration belongs to the delivery unit that makes it resolvable. That entry's inline note
   covers this one; recorded separately because the two instances differ in artefact (a Markdown link
   versus an adapter map) and only the pair shows the rule is not about links. The three tempting
@@ -472,7 +472,7 @@ its terminal disposition.
   "proving" it worked. A green test is a claim about the test, not about the code, until it has been
   shown to go red.
 - **Disposition**: **Split, both halves terminal.** The method half is **routed inline** to
-  [The Red-Green-Refactor Cycle](../../../repo-governance/development/workflow/test-driven-development/the-red-green-refactor-cycle.md),
+  [The Red-Green-Refactor Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development/the-red-green-refactor-cycle.md),
   which now requires a new harness to be driven red deliberately before it is trusted, and requires
   the red run to be the captured evidence rather than the green one. The port half is **reported
   without plan authorization**: `ose-be-e2e`, `organiclever-be-e2e`, and the other backend suites
@@ -503,7 +503,7 @@ its terminal disposition.
   lets `ResolvePort` be Unit-tested without touching the OS — so the scanner must meet the codebase
   where good design puts it, rather than the codebase degrading to direct calls to stay visible.
 - **Disposition**: **Routed inline** to
-  [`rhino-cli env` Toolchain](../../../repo-governance/conventions/security/secrets-and-env-standards/rhino-cli-env-toolchain.md),
+  [`rhino-cli env` Toolchain](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards/rhino-cli-env-toolchain.md),
   which now states that `env validate` is a static scanner, that the convention is to keep the key
   literal at the composition root beside the reader rather than to call the reader directly, and
   that `allowlist:` must never be used to silence a key the scanner merely cannot see. Both code
@@ -542,10 +542,10 @@ its terminal disposition.
   inputs changed between the two runs — a fresh worktree, a toolchain install, a cache wipe.
   Confirmed stable here by running the validator three times at exit zero.
 - **Disposition**: **Routed inline**, to two surfaces. The binding rule went to
-  [Flaky tests are defects](../../../repo-governance/development/workflow/test-driven-development/flaky-tests-are-defects.md),
+  [Flaky tests are defects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development/flaky-tests-are-defects.md),
   which now requires naming what changed outside Nx's declared inputs before the flake rule applies
   — the rule binds on "the same code", and a task hash does not establish that. The symptom went to
-  [What Goes Wrong Without Both Steps](../../../repo-governance/development/workflow/worktree-setup/what-goes-wrong-and-nx-node-modules-dependency.md),
+  [What Goes Wrong Without Both Steps](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup/what-goes-wrong-and-nx-node-modules-dependency.md),
   which already owned the `node_modules`/Nx-cache subject but never named the label it surfaces
   under. Neither weakens the never-retry rule: both point at a root cause instead of past one.
 
@@ -567,7 +567,7 @@ its terminal disposition.
   "outside the manifest" must be checked per file, not assumed either way.
 - **Disposition**: **Routed inline**, one half; the rest discarded as already documented. The
   paired-PR obligation and the generate-reads-the-git-index detail were both already stated at
-  [Step 4 — Execution Phase (continued)](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution/step-4-execution-phase-continued.md),
+  [Step 4 — Execution Phase (continued)](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning-and-execution/step-4-execution-phase-continued.md),
   so re-recording them would have been theatre. What was missing is now added there: byte-identity is
   a per-file fact, so a path outside the manifest must be diffed rather than assumed either way —
   the four `EnvValidate*` files were identical across repos while two `Doctor*` files beside them
@@ -595,7 +595,7 @@ its terminal disposition.
   concurrently and given no distinct working paths. Either sequence them, or hand each a
   task-unique directory.
 - **Disposition**: **Routed inline** to
-  [Anti-Patterns — Batching and Stuck-Detection Mistakes](../../../repo-governance/development/agents/subagent-orchestration/anti-patterns-batching-and-detection.md)
+  [Anti-Patterns — Batching and Stuck-Detection Mistakes](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/subagent-orchestration/anti-patterns-batching-and-detection.md)
   as a fifth anti-pattern: handing concurrent agents the same working filename. It carries both
   fixes — a task-unique path per concurrently-running agent, and read-back verification rather than
   exit-status trust for anything posted to an external system — and states why it matters more than

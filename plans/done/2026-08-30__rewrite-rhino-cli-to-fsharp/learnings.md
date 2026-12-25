@@ -193,7 +193,7 @@ self-contained publish bundles the runtime and is equally toolchain-free, per
 ### Cleanup
 
 `local-tmp/publish-spike/` was deleted once the figures above were recorded, per
-[Plans & Temporary Files](../../../AGENTS.md#plans--temporary-files) and this phase's own cleanup
+[Plans & Temporary Files](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#plans--temporary-files) and this phase's own cleanup
 acceptance criterion.
 
 **Terminal state**: Routed. The three AOT-incompatibility findings (`sprintf`/`printfn`'s

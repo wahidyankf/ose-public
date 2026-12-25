@@ -50,7 +50,7 @@ scope-creep the PR. That deferral is only sound if the follow-up actually happen
   [action.yml](../../../.github/actions/setup-rust/action.yml)
 - **CI Blocker Resolution practice** — the rule that a CI blocker gets a root-cause fix rather than
   a bypass; a standing re-run habit is the symptom this brief proposes to remove.
-  [ci-blocker-resolution](../../../repo-governance/development/quality/ci-blocker-resolution.md)
+  [ci-blocker-resolution](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/ci-blocker-resolution.md)
 - **SDLC Gate Standard** — defines the CI gate shape this repository is held to.
   [sdlc-gate-standard](../../../docs/reference/sdlc-gate-standard.md)
 - **Retry-with-backoff around network fetches in CI** — standard practice (`curl --retry`,

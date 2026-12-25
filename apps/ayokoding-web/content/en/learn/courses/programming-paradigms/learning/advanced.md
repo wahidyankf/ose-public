@@ -163,7 +163,7 @@ A small `LogicEngine` stores base `edge` facts and answers `query_path()` -- a t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 60: Mini Logic Engine
     accDescr: Graph with 4 nodes and 4 connections. Nodes: a, b, c, d. Connections: a to b (edge), b to c (edge), c to d (edge), d to a (edge (cycle back)).
     A["a"]:::blue -->|edge| B["b"]:::orange
@@ -618,7 +618,7 @@ dependency on any other node in that same wave, so the whole wave could run in p
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 63: Dataflow Scheduler
     accDescr: Graph with 4 nodes and 4 connections. Nodes: wave 1: a, wave 2: b, wave 2: c, wave 3: d. Connections: wave 1: a to wave 2: b, wave 1: a to wave 2: c, wave 2: b to wave 3: d, wave 2: c to wave 3: d.
     A["wave 1: a"]:::blue --> B["wave 2: b"]:::orange
@@ -860,7 +860,7 @@ A `CounterActor`'s private `_count` is only reachable by sending messages into i
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 65: Actor Mailbox
     accDescr: Graph with 3 nodes and 2 connections. Nodes: send(increment), mailbox: [increment, increment, decrement], private _count mutated, one message at a time. Connections: send(increment) to mailbox: [increment, increment, decrement], mailbox: [increment, increment, decrement] to private _count mutated, one message at a time (process_all()).
     S["send('increment')"]:::blue --> M["mailbox: [increment,<br/>increment,<br/>decrement]"]:::orange
@@ -1970,7 +1970,7 @@ shared target to race on at all.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 74: State Fault-Line Case Study
     accDescr: Graph with 6 nodes and 4 connections. Nodes: thread A: read 0, signal read_done, thread B: read 0, signal read_done, thread A: write 0+1=1, thread B: write 0+1=1 (LOST UPDATE). Connections: thread A: read 0 to signal read_done, thread B: read 0 to signal read_done, signal read_done to thread A: write 0+1=1, signal read_done to thread B: write 0+1=1 (LOST UPDATE).
     A["thread A: read 0"]:::blue --> B["signal read_done"]:::blue
@@ -2371,7 +2371,7 @@ at the call site.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 77: Relational Algebra Engine
     accDescr: Graph with 5 nodes and 4 connections. Nodes: employees, joined rows, departments, projected rows, final result. Connections: employees to joined rows (join(on=dept_id)), departments to joined rows (join(on=dept_id)), joined rows to projected rows (project(name, dept_name)), projected rows to final result (select(dept_ name==engineering)).
     E["employees"]:::blue -->|"join(on=dept_id)"| J["joined rows"]:::orange

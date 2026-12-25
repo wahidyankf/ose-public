@@ -26,7 +26,7 @@ what a framework like FastAPI does invisibly on every single request.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 1: Raw Server Hello
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Client sends GET /, send_ response(200) writes status line, send_header + end_headers, wfile.write( bhello) writes body. Connections: Client sends GET / to send_ response(200) writes status line, send_ response(200) writes status line to send_header + end_headers, send_header + end_headers to wfile.write( bhello) writes body.
     A["Client sends<br/>GET /"]:::blue
@@ -251,7 +251,7 @@ framework's router.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 4: Raw Read Path
     accDescr: Graph with 5 nodes and 4 connections. Nodes: self.path arrives as a plain string, self.path equals?, route a, route b, unknown route. Connections: self.path arrives as a plain string to self.path equals?, self.path equals? to route a (/a), self.path equals? to route b (/b), self.path equals? to unknown route (else).
     A["self.path arrives<br/>as a plain string"]:::blue
@@ -409,7 +409,7 @@ A raw handler decides its own status code by hand: `send_response(404)` for an u
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 6: Raw 404
     accDescr: Graph with 4 nodes and 2 connections. Nodes: GET /known, 200 OK -- found it, GET anything else, 404 Not Found -- not found. Connections: GET /known to 200 OK -- found it, GET anything else to 404 Not Found -- not found.
     A["GET /known"]:::blue --> B["200 OK --<br/>found it"]:::teal
@@ -914,7 +914,7 @@ path parameter and its type -- a non-numeric path segment fails validation autom
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 14: Typed Path Param
     accDescr: Graph with 4 nodes and 3 connections. Nodes: GET /items/5, segment parses as int?, read_item runs, item_id=5 (int), 422 -- handler never runs. Connections: GET /items/5 to segment parses as int?, segment parses as int? to read_item runs, item_id=5 (int) (yes), segment parses as int? to 422 -- handler never runs (no, e.g. /items/abc).
     A["GET /items/5"]:::blue --> B{"segment parses<br/>as int?"}:::orange
@@ -1068,7 +1068,7 @@ validate it against the model -- a malformed body never reaches the handler's ow
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 17: JSON Request Body
     accDescr: Graph with 4 nodes and 3 connections. Nodes: curl POST JSON body, Body matches Item model?, create_item() runs 200 + echoed JSON, 422 Unprocessable structured detail. Connections: curl POST JSON body to Body matches Item model?, Body matches Item model? to create_item() runs 200 + echoed JSON (Yes), Body matches Item model? to 422 Unprocessable structured detail (No).
     A["curl POST<br/>JSON body"]:::blue
@@ -1145,7 +1145,7 @@ response body if the output model omits it.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 18: responsemodel Filters the Output
     accDescr: Graph with 4 nodes and 3 connections. Nodes: ItemIn body: name + secret_note, create_item runs, validated by ItemIn, response_ model=ItemOut filters the return value, JSON out: name ONLY. Connections: ItemIn body: name + secret_note to create_item runs, validated by ItemIn, create_item runs, validated by ItemIn to response_ model=ItemOut filters the return value, response_ model=ItemOut filters the return value to JSON out: name ONLY.
     A["ItemIn body:<br/>name + secret_note"]:::blue --> B["create_item runs,<br/>validated by ItemIn"]:::orange
@@ -1493,7 +1493,7 @@ guarantee.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 24: PUT Is Idempotent
     accDescr: Graph with 5 nodes and 4 connections. Nodes: PUT /items/1 name: widget, items[1] = widget (overwrite), SAME PUT again, items[1] = widget (overwrite, same value), byte-identical response both times. Connections: PUT /items/1 name: widget to items[1] = widget (overwrite), SAME PUT again to items[1] = widget (overwrite, same value), items[1] = widget (overwrite) to byte-identical response both times, items[1] = widget (overwrite, same value) to byte-identical response both times.
     A["PUT /items/1<br/>{name: widget}"]:::blue --> B["items[1] = widget<br/>(overwrite)"]:::teal
@@ -1683,7 +1683,7 @@ in the code.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 27: FastAPIs Native Content-Type Rejection
     accDescr: Graph with 4 nodes and 2 connections. Nodes: POST /notes Content-Type: application/json, body parsed as JSON, Note validates, POST /notes Content-Type: text/plain, body never parsed as JSON -- 422, native default. Connections: POST /notes Content-Type: application/json to body parsed as JSON, Note validates, POST /notes Content-Type: text/plain to body never parsed as JSON -- 422, native default.
     A["POST /notes<br/>Content-Type:<br/>application/json"]:::blue --> B["body parsed as JSON,<br/>Note validates"]:::teal

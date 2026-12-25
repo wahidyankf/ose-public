@@ -4369,7 +4369,7 @@ public class MaxSubarrayDC {
 Backtracking builds candidates incrementally and abandons ("backtracks") a candidate the moment it cannot lead to a valid solution. Generating all permutations is the canonical backtracking example.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 45: Backtracking — Generating Permutations
     accDescr: Graph with 16 nodes and 15 connections. Nodes: Start: [], [1], [2], [3], [1,2], [1,3], [2,1], [2,3], [3,1], [3,2], [1,2,3], [1,3,2], and 4 more. Connections: Start: [] to [1], Start: [] to [2], Start: [] to [3], [1] to [1,2], [1] to [1,3], [2] to [2,1], [2] to [2,3], [3] to [3,1], [3] to [3,2], [1,2] to [1,2,3], [1,3] to [1,3,2], [2,1] to [2,1,3], and 3 more.
     S["Start: []"]
@@ -5443,7 +5443,7 @@ public class SlidingWindowVariable {
 A prefix sum array stores cumulative totals so that any range sum `sum(arr[l..r])` can be answered in O(1) after an O(n) preprocessing step. This trades O(n) preprocessing for O(1) query time, benefiting workloads with many range queries.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 50: Prefix Sum Array for Range Queries
     accDescr: Graph with 3 nodes and 2 connections. Nodes: arr: [2,4,3,7,1,5], prefix: [0,2,6,9,16,17,22], Q: sum(2,4)=17- 6=11. Connections: arr: [2,4,3,7,1,5] to prefix: [0,2,6,9,16,17,22] (build), prefix: [0,2,6,9,16,17,22] to Q: sum(2,4)=17- 6=11 (O(1) lookup).
     A["arr: [2,4,3,7,1,5]"]
@@ -5708,7 +5708,7 @@ public class PrefixSumExample {
 An adjacency list represents a graph as a dictionary mapping each node to its list of neighbours. This is space-efficient for sparse graphs (few edges relative to nodes) and enables O(1) iteration over a node's neighbours.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 51: Adjacency List Representation
     accDescr: Graph with 5 nodes and 5 connections. Nodes: A, B, C, D, E. Connections: A to B, A to C, B to D, C to D, D to E.
     A["A"] --> B["B"]

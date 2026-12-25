@@ -109,7 +109,7 @@ test ran and passed".**
 
 - [Dependency: enforce-identical-rhino-cli-gherkin](../../done/2026-07-04__enforce-identical-rhino-cli-gherkin/README.md)
 - `repo-config.yml` `coverage.projects` — the per-project tier registry this plan drives
-- [Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
-- [nx-targets reference](../../../repo-governance/development/infra/nx-targets.md)
+- [Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
+- [nx-targets reference](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

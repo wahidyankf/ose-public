@@ -16,7 +16,7 @@ Spring Framework powers millions of enterprise applications worldwide, but produ
 Every guide in this series follows a three-stage progression:
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Spring Core First Principle
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Java Standard Library Manual Implementation, Spring Core IoC + DI, Spring Ecosystem Data, Security, Web. Connections: Java Standard Library Manual Implementation to Spring Core IoC + DI (Limitations), Spring Core IoC + DI to Spring Ecosystem Data, Security, Web (Extensions).
     A[Java Standard<br/>Library<br/>Manual<br/>Implementation] -->|Limitations| B[Spring Core<br/>IoC + DI]

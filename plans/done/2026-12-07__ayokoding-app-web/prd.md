@@ -250,7 +250,7 @@ Scenario: The HTTP suite checks a configured server read-only
 
 This is a behavior- and appearance-preserving implementation rewrite. It adds no product screen,
 control, layout choice, or visual redesign. The pure-refactor exemption in
-[UI Mockups Scope](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#scope)
+[UI Mockups Scope](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#scope)
 applies: do not invent divergent product designs or manufacture alternative mockups.
 
 The existing app is the reference for landing, content reader, catalog, path landing, Learn home,

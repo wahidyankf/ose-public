@@ -167,7 +167,7 @@ Online migration moves a running VM between cluster nodes without downtime. It r
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 32: Perform Live Online VM Migration Between Nodes
     accDescr: Graph with 3 nodes and 4 connections. Nodes: pve01 VM 100 running, pve02 (destination), pve02 VM 100 running. Connections: pve01 VM 100 running to pve02 (destination) (1. Pre-copy dirty pages (VM still running)), pve01 VM 100 running to pve02 (destination) (2. Final sync (<100ms pause)), pve02 (destination) to pve02 VM 100 running (3. VM resumes on pve02), pve01 VM 100 running to pve02 VM 100 running (Shared Ceph/NFS disk (no disk copy needed)).
     A["pve01<br/>VM 100 running"] -->|"1. Pre-copy dirty<br/>pages<br/>(VM still running)"| B["pve02<br/>(destination)"]
@@ -1182,7 +1182,7 @@ Proxmox Backup Server provides incremental, deduplicated backups with significan
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 48: Integrate Proxmox Backup Server
     accDescr: Graph with 4 nodes and 4 connections. Nodes: PVE Node vzdump client, PBS 4.2 Server :8007, Datastore Deduplication + Verify, Tape / S3 Offsite copy. Connections: PVE Node vzdump client to PBS 4.2 Server :8007 (Incremental chunks (only changed blocks)), PBS 4.2 Server :8007 to Datastore Deduplication + Verify, Datastore Deduplication + Verify to Tape / S3 Offsite copy, PVE Node vzdump client to PBS 4.2 Server :8007 (API token auth).
     A["PVE Node<br/>vzdump client"] -->|"Incremental chunks<br/>(only changed<br/>blocks)"| B["PBS 4.2 Server<br/>:8007"]

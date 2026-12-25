@@ -240,7 +240,7 @@ export async function streamOpenAI(prompt: string): Promise<void> {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 6: Chat UI with useChat Hook in Next.js App Router
   accDescr: Graph with 7 nodes and 6 connections. Nodes: User types message, useChat handleSubmit, POST /api/chat Route Handler, streamText + toDataStreamResponse, SSE stream to browser, useChat updates messages state, React re-renders chat UI. Connections: User types message to useChat handleSubmit, useChat handleSubmit to POST /api/chat Route Handler, POST /api/chat Route Handler to streamText + toDataStreamResponse, streamText + toDataStreamResponse to SSE stream to browser, SSE stream to browser to useChat updates messages state, useChat updates messages state to React re-renders chat UI.
   A["User types<br/>message"] --> B["useChat<br/>handleSubmit"]

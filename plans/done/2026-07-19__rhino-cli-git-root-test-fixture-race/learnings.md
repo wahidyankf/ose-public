@@ -93,7 +93,7 @@ Each surviving entry is routed to exactly one durable home:
 
 - **Entries 1 + 4 (exit-status blindness; exit-status necessary-but-not-sufficient → defense-in-depth
   isolation)** → durable home: the new
-  [Git Fixture Isolation Convention](../../../repo-governance/development/quality/git-fixture-isolation.md)
+  [Git Fixture Isolation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/git-fixture-isolation.md)
   (six mandatory layers), landed in this plan's own PR as its governance deliverable. `GIT_WORK_TREE`
   is documented there (and corrected above at step 2) as deliberately-unset.
 - **Entry 2 (`[user] Test <test@test.com>` local-config corruption is the bug's live footprint)** →

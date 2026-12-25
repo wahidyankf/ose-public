@@ -1331,7 +1331,7 @@ vetted extensions with install-in-one-click support from the Pi TUI (`/ext insta
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Section 40: Future of Pi
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Pi v0.75.4 (current), MCP Integration (protocol compatibility), Extension Registry (extensions.pi.dev), GUI Mode (exploration), pi-agent-core v2 (async streaming API). Connections: Pi v0.75.4 (current) to MCP Integration (protocol compatibility) (active discussion), Pi v0.75.4 (current) to Extension Registry (extensions.pi.dev) (near-term), Pi v0.75.4 (current) to GUI Mode (exploration) (long-term exploration), Pi v0.75.4 (current) to pi-agent-core v2 (async streaming API) (planned).
     CURRENT["Pi v0.75.4<br/>(current)"]:::blue

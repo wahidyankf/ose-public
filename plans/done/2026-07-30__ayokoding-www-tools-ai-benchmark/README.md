@@ -93,7 +93,7 @@ dataset, and the React shell only renders and wires URL state.
   the FCIS + static-data precedent this page copies.
 - [AI Model Benchmarks Reference](../../../docs/reference/ai-model-benchmarks.md) — the existing
   governance-scoped benchmark doc this plan converts into a derived artifact.
-- [Model Selection](../../../repo-governance/development/agents/model-selection.md) — the governance
+- [Model Selection](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/model-selection.md) — the governance
   consumer of that reference.
 
 > Home prefix normalised: absolute home-directory paths in this plan's files were rewritten to a portable form (such as `~/`, `$HOME/`, or a `<placeholder>`), so captured output here is not byte-verbatim.

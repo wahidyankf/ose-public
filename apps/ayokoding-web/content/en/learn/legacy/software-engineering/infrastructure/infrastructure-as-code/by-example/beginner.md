@@ -185,7 +185,7 @@ resource "aws_s3_bucket" "logs" {
 `terraform init` is the first command you run in any new Terraform workspace. It downloads provider plugins, sets up the backend, and creates a lock file that records the exact provider versions resolved.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 5: Terraform Init and the Lock File
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Working Directory main.tf, terraform init, .terraform/ providers/, .terraform.lock.hcl exact versions. Connections: Working Directory main.tf to terraform init (run), terraform init to .terraform/ providers/ (downloads), terraform init to .terraform.lock.hcl exact versions (creates).
     A["Working Directory<br/>main.tf"]
@@ -287,7 +287,7 @@ resource "aws_instance" "web_server" {
 Resource references allow one resource to read attributes from another. Terraform uses these references to automatically determine the order in which resources must be created, establishing implicit dependencies.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 7: Resource References and Interpolation
     accDescr: Graph with 2 nodes and 1 connections. Nodes: aws_vpc.main creates VPC, aws_subnet.public reads vpc_id. Connections: aws_vpc.main creates VPC to aws_subnet.public reads vpc_id (vpc_id attribute).
     A["aws_vpc.main<br/>creates VPC"]
@@ -685,7 +685,7 @@ output "db_password_reminder" {
 Data sources allow Terraform to read information from existing infrastructure or external sources without managing that infrastructure. They fetch read-only data to use in your configuration.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 15: Data Sources
     accDescr: Graph with 4 nodes and 3 connections. Nodes: data source block data.aws_ami.latest, AWS API describe-images, Existing AMI ami-0abc123, resource aws_instance.web. Connections: data source block data.aws_ami.latest to AWS API describe-images (queries), AWS API describe-images to Existing AMI ami-0abc123 (returns), Existing AMI ami-0abc123 to resource aws_instance.web (value used by).
     A["data source block<br/>data.aws_ami.latest"]
@@ -1328,7 +1328,7 @@ resource "aws_instance" "env" {
 Ansible is an agentless configuration management tool that uses YAML playbooks to describe automation tasks. Where Terraform provisions infrastructure, Ansible configures the software and settings on that infrastructure.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 27: Ansible Playbook Structure
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Ansible Control Node your workstation, Inventory hosts.ini, Playbook site.yml, Managed Host web-server-01. Connections: Ansible Control Node your workstation to Inventory hosts.ini (reads), Ansible Control Node your workstation to Playbook site.yml (executes), Playbook site.yml to Managed Host web-server-01 (connects via SSH).
     A["Ansible Control Node<br/>your workstation"]

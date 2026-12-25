@@ -25,15 +25,15 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 `origin/main` when missing, syncs with `origin/main` before implementing, and prompts before
 deleting the worktree after the plan is archived and pushed.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
 Work happens in the worktree above; a draft PR opens against `main` once Phase 1 has committed
 work; the PR-Review Maker→Fixer Cycle (3 sequential CI-gated cycles) runs before merge; `[AI]`
 merges once the hardened preconditions hold. See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
 
 ## Parallelization Model
 
@@ -1011,7 +1011,7 @@ archival first, merge last).
 
 > This phase pushes, opens the PR for review, and runs the PR-Review Maker→Fixer Cycle — it does
 > **not** merge. Archival (Phase 9) commits land on this SAME PR branch before the merge; see the
-> [Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)'s
+> [Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)'s
 > Archival-in-PR requirement.
 
 ### Post-Push CI Verification
@@ -1026,7 +1026,7 @@ archival first, merge last).
 
 - [x] [AI] Monitor the PR's GitHub Actions check run: `gh pr checks ayokoding-www-ai-benchmark-merged-chart --watch=false`
       polled every 2 minutes (never tight-loop, never `gh run watch`) per
-      [CI Monitoring Convention](../../../repo-governance/development/workflow/ci-monitoring.md)
+      [CI Monitoring Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/ci-monitoring.md)
 
   > **Date**: 2026-07-30. **Status**: DONE. **Files changed**: none (verification step). **Notes**:
   > monitored via `ScheduleWakeup`-paced polling (2-4 min intervals) per the CI Monitoring
@@ -1588,7 +1588,7 @@ behavior, and `how-to-read.tsx` are unchanged by this plan and were not re-audit
 ## Phase 8: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 > **Non-boundary phase** — this phase's commit lands on the SAME PR branch above; it opens no new
 > PR and does not push on its own (Phase 9 pushes it together with the archival commit).
 

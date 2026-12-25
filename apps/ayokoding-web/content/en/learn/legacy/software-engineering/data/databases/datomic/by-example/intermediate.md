@@ -188,7 +188,7 @@ Define custom aggregates beyond built-in `count`, `sum`, etc. Implement domain-s
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 33: Custom Aggregate Functions
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Datomic Query :find (std-dev ?age), Query Engine collects all ?age values, Collection [30 28 32 ...], Custom Aggregate std-dev function, Result: 2.449.... Connections: Datomic Query :find (std-dev ?age) to Query Engine collects all ?age values, Query Engine collects all ?age values to Collection [30 28 32 ...], Collection [30 28 32 ...] to Custom Aggregate std-dev function, Custom Aggregate std-dev function to Result: 2.449....
     A["Datomic Query<br/>:find (std-dev ?age)"] --> B["Query Engine<br/>collects all ?age<br/>values"]
@@ -375,7 +375,7 @@ Index-range queries efficiently find datoms within value ranges. Essential for n
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 35: Index Range Queries
     accDescr: Graph with 5 nodes and 4 connections. Nodes: AVET Index :person/age sorted by value, Range [28, 32], Datom: e=101 a=:age v=28 t=Tx1, Datom: e=102 a=:age v=30 t=Tx2, Datom: e=103 a=:age v=32 t=Tx3. Connections: AVET Index :person/age sorted by value to Range [28, 32], Range [28, 32] to Datom: e=101 a=:age v=28 t=Tx1, Range [28, 32] to Datom: e=102 a=:age v=30 t=Tx2, Range [28, 32] to Datom: e=103 a=:age v=32 t=Tx3.
     A["AVET Index<br/>:person/age sorted<br/>by value"] --> B["Range [28, 32]"]
@@ -779,7 +779,7 @@ alice.get(":person/age");
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 40: with for Speculative Transactions
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Current DB (production), Speculative DB (in-memory only), Results from speculative state, Production data unchanged. Connections: Current DB (production) to Speculative DB (in-memory only) (d/with tx-data), Speculative DB (in-memory only) to Results from speculative state (Query), Current DB (production) to Production data unchanged (NOT affected).
     A["Current DB<br/>(production)"] -->|"d/with tx-data"| B["Speculative DB<br/>(in-memory only)"]
@@ -1251,7 +1251,7 @@ Combine cardinality-many with ref attributes to model many-to-many relationships
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 46: Cardinality-Many Refs for Many-to-Many
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Project A, Person Alice, Person Bob, Project B, Person Carol. Connections: Project A to Person Alice (:project/members (cardinality/many ref)), Project A to Person Bob (:project/members), Project B to Person Alice (:project/members), Project B to Person Bob (:project/members), Project B to Person Carol (:project/members).
     A["Project A"] -->|":project/members<br/>(cardinality/many<br/>ref)"| B["Person Alice"]
@@ -1609,7 +1609,7 @@ Compare database states at different times using multiple database inputs.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 50: Querying Across Time with Multiple Database Values
     accDescr: Graph with 5 nodes and 4 connections. Nodes: DB at T1 (last week), Datalog Query :in $db1 $db2, DB at T2 (now), Entities in T2 but not T1, Changed values between T1 and T2. Connections: DB at T1 (last week) to Datalog Query :in $db1 $db2, DB at T2 (now) to Datalog Query :in $db1 $db2, Datalog Query :in $db1 $db2 to Entities in T2 but not T1, Datalog Query :in $db1 $db2 to Changed values between T1 and T2.
     A["DB at T1<br/>(last week)"] --> C["Datalog Query<br/>:in $db1 $db2"]
@@ -2456,7 +2456,7 @@ Build domain-specific indexes incrementally using transaction listeners (Datomic
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 59: Incremental Index Building
     accDescr: Graph with 5 nodes and 4 connections. Nodes: New Transaction (basis-t N), Check basis-t vs checkpoint, Process changes since checkpoint, Update index (search/cache), Save checkpoint basis-t = N. Connections: New Transaction (basis-t N) to Check basis-t vs checkpoint, Check basis-t vs checkpoint to Process changes since checkpoint (New datoms), Process changes since checkpoint to Update index (search/cache), Update index (search/cache) to Save checkpoint basis-t = N.
     A["New Transaction<br/>(basis-t N)"] --> B["Check basis-t<br/>vs checkpoint"]

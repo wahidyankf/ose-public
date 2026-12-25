@@ -42,8 +42,8 @@ Every phase branches from the **latest `origin/main`** inside this worktree
 (`git fetch origin && git checkout main && git pull && git checkout -b ayokoding-learning-path-01-url-restructure/<phase-slug>`),
 authors its work there, commits, pushes that branch, and opens **its own draft PR**.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -52,11 +52,11 @@ Each phase works in this worktree on its **own branch**, opens a **draft PR** ag
 flips the PR to ready, and `[AI]` **merges it automatically once all quality gates are green** — then
 `[AI]` **deploys `ayokoding-www` to `prod-ayokoding-www` after every merge** (this plan ships to
 ayokoding.com). See
-[Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
-and the [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md).
+[Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+and the [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md).
 
 > **DN-11 DECIDED — `[AI]` auto-merge (now the repo default)**: the repo's
-> [PR Merge Protocol](../../../repo-governance/development/workflow/pr-merge-protocol.md) has `[AI]`
+> [PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) has `[AI]`
 > merge the PR **by default** once its five hardened preconditions hold; a `[HUMAN]` merge gate is an
 > explicit per-plan opt-in, and this plan does not opt in. When DN-11 was first recorded the protocol
 > still defaulted to a `[HUMAN]` merge, so the maintainer authorized `[AI]` merge for this plan
@@ -791,7 +791,7 @@ above).
   > `content-namespace-redirects.feature` (filename kept; see
   > [Naming decisions](./tech-docs.md#naming-decisions-so-sibling-plans-are-not-silently-broken)) in
   > one cycle — the aggregate-BDD-binder exception in the
-  > [Gherkin-Tagged Delivery Steps rule](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
+  > [Gherkin-Tagged Delivery Steps rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
   > applies, so the tag lists every scenario it binds rather than splitting into five separate RED
   > cycles. Invert each scenario's Given/When/Then to assert a stale `/c/`-prefixed bookmark 308s to
   > the bare URL, not the reverse.
@@ -1096,7 +1096,7 @@ above).
   > **Why this step carries a two-scenario `;`-list tag.** §3.2 is mechanical `git mv` work and this
   > checkbox is deliberately **not** a `**RED**` step — the RED/GREEN/REFACTOR cycles for both
   > behaviours live in §3.0, §3.1 and §3.3. The
-  > [Gherkin-Tagged Delivery Steps rule](../../../repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
+  > [Gherkin-Tagged Delivery Steps rule](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development.md#gherkin-tagged-delivery-steps)
   > scopes its one-scenario-per-tag requirement to behaviour **RED** steps, so this step is outside
   > that requirement rather than an exception to it. The tag is retained here only to keep the
   > regeneration traceable to the behaviours it preserves. The double-counting note in
@@ -1681,7 +1681,7 @@ above).
 - [x] [AI] `courses/` holds 37 course directories + `_index.md`, all named in `REHOMED_COURSE_SLUGS`.
       **Done 2026-07-23**: `ls courses | wc -l` = 38; 37 dirs ↔ 37 `REHOMED_COURSE_SLUGS` two-way match.
 - [x] [AI] **UI Quality Gate (R9)** — run
-      [`ui-quality-gate`](../../../repo-governance/workflows/ui/ui-quality-gate.md) (`swe-ui-checker`
+      [`ui-quality-gate`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ui/ui-quality-gate.md) (`swe-ui-checker`
       → `swe-ui-fixer`, `mode=strict`) over the component source DD-48 edits. This plan is **not**
       UI-gate-exempt: DD-48 modifies `breadcrumb.tsx`, `browse-index.tsx`, and three route
       `page.tsx` files, and `swe-ui-checker` audits `.tsx` source statically. — acceptance: the gate
@@ -1946,7 +1946,7 @@ evidence is not lost; per Rule-15 they are not this plan's merge blockers.
 ## Phase 7: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [x] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason — acceptance: every
@@ -2052,7 +2052,7 @@ evidence is not lost; per Rule-15 they are not this plan's merge blockers.
 - [x] [AI] **Move to `plans/done/`, resolving the current stage folder first** — this plan starts in
       `plans/backlog/` and this checklist carries no explicit backlog→in-progress promotion step (the
       plan-execution workflow may execute directly from either stage, per
-      [plan-execution.md §Execute Plan from Backlog](../../../repo-governance/workflows/plan/plan-execution.md#execute-plan-from-backlog)):
+      [plan-execution.md §Execute Plan from Backlog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-execution.md#execute-plan-from-backlog)):
       `SRC=plans/backlog/ayokoding-learning-path-01-url-restructure; test -d plans/in-progress/ayokoding-learning-path-01-url-restructure && SRC=plans/in-progress/ayokoding-learning-path-01-url-restructure; git mv "$SRC" plans/done/YYYY-MM-DD__ayokoding-learning-path-01-url-restructure/`
       using today's completion date (the `assets/` and `evidence/` subfolders move with it) —
       acceptance: the folder resolves under `plans/done/` and no longer under `plans/backlog/` or

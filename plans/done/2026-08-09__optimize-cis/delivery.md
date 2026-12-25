@@ -19,15 +19,15 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 repository per plan and reused across every delivery unit landed there — is removed immediately once
 the plan is done using this repo, not deferred to archival.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Delivery Mode: worktree-to-pr
 
 Mandatory in `ose-public` — `main` is branch-protected including for admins, so no direct-push mode
 has an executable path here. Exactly one PR per repo (three total) stays open across every phase
 that touches it and runs the
-[PR-Review Maker→Fixer Cycle](../../../repo-governance/workflows/pr/pr-review-quality-gate.md),
+[PR-Review Maker→Fixer Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md),
 run under this plan's explicit, maintainer-authorized deviation from that workflow's standing
 fixed-3-cycle/escalate default — **iteratively until clean, capped at 10 cycles** — before merge;
 see §Delivery Boundaries for the deviation's exact terms. `[AI]` merges once the five hardened
@@ -70,7 +70,7 @@ during Phase 10's review cycles — see the third, 2026-08-09-dated deviation be
 plan-attributable PR ledger in `baseline/pr-numbers.md`.)
 
 **This plan authors an explicit, maintainer-authorized deviation from the
-[Plans Organization Convention §PRs Open at Delivery Boundaries](../../../repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-rules.md#prs-open-at-delivery-boundaries-not-every-phase-hard-rule)
+[Plans Organization Convention §PRs Open at Delivery Boundaries](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/prs-open-at-delivery-boundaries-rules.md#prs-open-at-delivery-boundaries-not-every-phase-hard-rule)
 HARD RULE**, whose standing shape is one branch → one PR → one delivery unit, opened and merged at
 that unit's own boundary, never held open across later units merely to batch them. This plan does
 not change that convention, and no other plan inherits the deviation below.
@@ -98,7 +98,7 @@ given 2026-08-08.
 | **propagation and close** |  10–12 | Cross-repo parity, measurement rollup, Knowledge Capture, and archival — all pushed to the same open PR |
 
 **This plan authors an explicit, maintainer-authorized deviation from the standing
-[PR-Review Maker→Fixer Cycle](../../../repo-governance/workflows/pr/pr-review-quality-gate.md)
+[PR-Review Maker→Fixer Cycle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md)
 default for the three PRs it opens.** The governance workflow's standing behavior is a **fixed
 3-cycle** loop with no early exit, that **escalates rather than merges** when cycles exhaust with
 unresolved findings — `output.final-status: escalated`, and the caller "MUST NOT proceed to the
@@ -372,7 +372,7 @@ independent measurement pass.
 - [x] [AI] Regenerate the derived artifacts: `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- gate emit && npm run generate:bindings`
       — acceptance: `.husky/pre-commit`, `.husky/pre-push`, `.husky/commit-msg`, and the `lint-staged` block in `package.json` contain no `cargo run` substring; `npm run validate:sync` exits 0.
   - **Date**: 2026-08-09. **Status**: Done. **Files Changed**: `.husky/pre-commit`, `.husky/pre-push`, `.husky/commit-msg`, `package.json` (lint-staged block, via `gate emit --surface=pre-commit`), `.amazonq/rules/00-agents-md.md`, `.amazonq/cli-agents/ose-default.json` (via `generate:bindings`). **Notes**: **corrected another plan-authoring gap** — `gate emit --surface=<s>` only supports `pre-commit` (errors "currently supports only surface pre-commit" for the other 3); it regenerates only the `lint-staged` block in `package.json`, not the `.husky/*` files themselves. `.husky/pre-commit`/`pre-push`/`commit-msg` are hand-authored static dispatch shims (no Rust codepath writes them — confirmed via grep), each with one bootstrap line invoking `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml -- gate run --surface=<s>` to launch rhino-cli itself; this line is outside `GateKind::RhinoCli` rendering (it's not a registry-declared gate command) and so was untouched by the emit.rs change in items 1-3. Hand-edited all 3 to invoke `apps/rhino-cli/scripts/rhino-bin.sh` directly instead, matching DD-1's intent (every `cargo run --release --quiet --manifest-path apps/rhino-cli/Cargo.toml --` invocation site, not just declared-gate commands, goes through the shim). Verified: `shellcheck --severity=warning` and `shfmt -d` both exit 0 on all 3; `grep -c "cargo run --release"` returns 0 for all 3 hook files and the lint-staged block; `npm run validate:sync` — 95/95 checks passed, exit 0. `package.json`'s 8 top-level `npm run` script definitions (e.g. `generate:bindings`, `doctor`) still contain `cargo run --release` — out of scope per the acceptance clause's literal wording ("the lint-staged block"), and out of scope for DD-1 (those are direct developer/CI invocations, not gate-declared or hook-dispatch commands); left unchanged.
-  - _These generated files land in the SAME commit as `emit.rs`. See [File-Touch Discipline](../../../repo-governance/development/practice/file-touch-discipline.md)._
+  - _These generated files land in the SAME commit as `emit.rs`. See [File-Touch Discipline](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/file-touch-discipline.md)._
 
 ### Phase 2 Gate
 

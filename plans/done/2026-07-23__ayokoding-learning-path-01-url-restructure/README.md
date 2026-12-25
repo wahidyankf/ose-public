@@ -168,7 +168,7 @@ shape (rectangle / stadium / hexagon) **and** by the three labelled subgraph con
 carried by line style (solid = hard blocking edge; dotted = transitive artefact need already
 satisfied by a solid path) **and** by the edge labels. Fills use the verified accessible palette with
 black borders and WCAG-AA-contrasting text, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## Implementation Sequence and Prerequisites
 

@@ -31,7 +31,7 @@ Phase 1 is different. It's about solidifying infrastructure and gaining developm
 
 ```mermaid
 %% Color Palette: Blue #0173B2 (weeks 1-8), Teal #029E73 (weeks 9-10), Orange #DE8F05 (weeks 11-12)
-graph LR
+graph TD
     accTitle: Why This Milestone Matters
     accDescr: Weeks 1-8: Foundation 437 commits leads to Weeks 9-10: Infrastructure Maturity; Weeks 9-10: Infrastructure Maturity leads to Weeks 11-12: Final Sprint 431 commits.
     W18["Weeks 1-8:<br/>Foundation<br/>437 commits"]:::w18

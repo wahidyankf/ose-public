@@ -13,7 +13,7 @@ units reuse this one worktree and switch branches only at declared delivery boun
 
 If it must be provisioned manually from a fresh primary checkout, use
 `claude --worktree beaver-flutter`; then run `npm install` and `npm run doctor -- --fix` before
-Phase 0. The worktree path follows the [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md).
+Phase 0. The worktree path follows the [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md).
 
 ## Delivery Mode: worktree-to-pr
 
@@ -583,7 +583,7 @@ phase._
   - **Status**: Done
   - **Files Changed**: `plans/in-progress/beaver-flutter/evidence/{phase-2-api-readiness.md,phase-2-api-diagnostics-ready.md,phase-2-api-diagnostics-unavailable.md}`, `plans/in-progress/beaver-flutter/delivery.md`
   - **Notes**: A free isolated loopback port was used because 19320 was already held by an unrelated local process. Live ready responses are 200 with `Cache-Control: no-store`; the hosted disposable corrupt-SQLite proof passes all 13 scenarios and asserts the exact closed 503 body with no sensitive detail or validator.
-- [x] [AI] Run the static [UI quality gate](../../../repo-governance/workflows/ui/ui-quality-gate.md) and [API quality gate](../../../repo-governance/workflows/api/api-quality-gate.md) against the P2 diff; complete their maker→checker→fixer cycles and save reports below `generated-reports/` — acceptance: both gates report no blocking findings and their evidence links to the responsive screenshots and sanitized API captures.
+- [x] [AI] Run the static [UI quality gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ui/ui-quality-gate.md) and [API quality gate](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/api/api-quality-gate.md) against the P2 diff; complete their maker→checker→fixer cycles and save reports below `generated-reports/` — acceptance: both gates report no blocking findings and their evidence links to the responsive screenshots and sanitized API captures.
   - **Date**: 2026-08-13
   - **Status**: Done
   - **Files Changed**: `generated-reports/{swe-ui__p2-final__2026-08-13--12-50__audit.md,api-quality__p2-final__2026-08-13--12-50__audit.md}`

@@ -193,7 +193,7 @@ A Value Object has no identity. Two `Money` instances with the same amount and c
 
 ```mermaid
 %% Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 2: Value Object — immutable Money
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Money (Value Object), amount: BigDecimal, currency: ISO 4217, add(Money) → Money, multiply(int) → Money. Connections: Money (Value Object) to amount: BigDecimal, Money (Value Object) to currency: ISO 4217, Money (Value Object) to add(Money) → Money, Money (Value Object) to multiply(int) → Money.
     A["Money #40;Value<br/>Object#41;"]:::blue
@@ -2109,7 +2109,7 @@ An Entity has a unique identity that persists across state changes. Two `LineIte
 
 ```mermaid
 %% Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 11: Entity vs Value Object — identity matters
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Entity: LineItem, id: LineItemId (identity), skuCode: SkuCode (VO), quantity: Quantity (VO), unitPrice: Money (VO). Connections: Entity: LineItem to id: LineItemId (identity), Entity: LineItem to skuCode: SkuCode (VO), Entity: LineItem to quantity: Quantity (VO), Entity: LineItem to unitPrice: Money (VO).
     A["Entity: LineItem"]:::blue

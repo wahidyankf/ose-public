@@ -1012,7 +1012,7 @@ target codebase uses.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 53: A remotebrowser Shaped Fan Out and Aggregate
     accDescr: Graph with 5 nodes and 4 connections. Nodes: GET /fanout, gather 8 calls, semaphore caps CONCURRENCY at 4, aggregate successes, total, succeeded, results. Connections: GET /fanout to gather 8 calls, gather 8 calls to semaphore caps CONCURRENCY at 4, semaphore caps CONCURRENCY at 4 to aggregate successes, aggregate successes to total, succeeded, results.
     A["GET /fanout"]:::blue --> B["gather 8 calls"]:::orange

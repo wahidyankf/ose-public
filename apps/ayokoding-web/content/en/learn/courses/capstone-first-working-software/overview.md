@@ -41,7 +41,7 @@ pyramid (topic 15), and the argon2id/injection-safety/headers/env-secrets harden
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Scaffold: schema + setup.sh + health, Step 2 Domain model + parameterized CRUD, Step 3 Auth + validation + headers + secrets, Step 4 Unit + property + integration tests. Connections: Step 1 Scaffold: schema + setup.sh + health to Step 2 Domain model + parameterized CRUD, Step 2 Domain model + parameterized CRUD to Step 3 Auth + validation + headers + secrets, Step 3 Auth + validation + headers + secrets to Step 4 Unit + property + integration tests.
     A["Step 1<br/>Scaffold: schema +<br/>setup.sh + health"]:::blue

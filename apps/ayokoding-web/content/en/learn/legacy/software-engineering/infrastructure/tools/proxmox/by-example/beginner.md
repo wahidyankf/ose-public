@@ -514,7 +514,7 @@ VM disks can grow but cannot shrink without risk. `qm disk resize` extends the b
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 12: Resize a VM Disk
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Step 1: Hypervisor qm disk resize +20G (block device grows), Step 2: Guest growpart /dev/sda 3 (partition extends), Step 3: Guest pvresize + lvextend (LVM expands), Step 4: Guest resize2fs (filesystem fills LV). Connections: Step 1: Hypervisor qm disk resize +20G (block device grows) to Step 2: Guest growpart /dev/sda 3 (partition extends), Step 2: Guest growpart /dev/sda 3 (partition extends) to Step 3: Guest pvresize + lvextend (LVM expands), Step 3: Guest pvresize + lvextend (LVM expands) to Step 4: Guest resize2fs (filesystem fills LV).
     A["Step 1: Hypervisor<br/>qm disk resize +20G<br/>(block device grows)"] --> B["Step 2: Guest<br/>growpart /dev/sda 3<br/>(partition extends)"]

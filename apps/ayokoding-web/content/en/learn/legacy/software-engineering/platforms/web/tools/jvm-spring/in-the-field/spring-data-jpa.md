@@ -442,7 +442,7 @@ public class ZakatAccountService {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 12 nodes and 9 connections. Nodes: Manual EntityManager 50 Lines per Entity, Repetitive CRUD, String Queries, setFirstResult/ setMaxResults, Spring Data JPA Interface Only, Generated CRUD, Type-Safe Methods, Page/Slice Support, Custom Queries @Query, Custom Logic, Database-Specific, DTO Mapping. Connections: Manual EntityManager 50 Lines per Entity to Repetitive CRUD (Boilerplate), Manual EntityManager 50 Lines per Entity to String Queries (Manual JPQL), Manual EntityManager 50 Lines per Entity to setFirstResult/ setMaxResults (Manual Pagination), Spring Data JPA Interface Only to Generated CRUD (Zero Implementation), Spring Data JPA Interface Only to Type-Safe Methods (Derived Queries), Spring Data JPA Interface Only to Page/Slice Support (Built-in Pagination), Custom Queries @Query to Custom Logic (Complex JPQL), Custom Queries @Query to Database-Specific (Native SQL), Custom Queries @Query to DTO Mapping (Projections).
     A[Manual EntityManager<br/>50 Lines per Entity] -->|Boilerplate| B[Repetitive CRUD]

@@ -15,7 +15,7 @@ this assumption explicit, and two rules are now out of step with how work actual
    ([`AGENTS.md`](../../../AGENTS.md) §Agent Workflow Orchestration lines 264-266).
 2. There is a `git-push-safety.md` convention for **remote** destructive operations (force-push,
    `--no-verify`) [Repo-grounded]
-   ([`repo-governance/development/workflow/git-push-safety.md`](../../../repo-governance/development/workflow/git-push-safety.md)),
+   ([`repo-governance/development/workflow/git-push-safety.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-safety.md)),
    but **no** governance forbidding **local** destructive git operations that can wipe out a
    concurrent agent's or engineer's uncommitted work on the shared machine, and **no** disk-hygiene
    rule requiring a plan to clean up the worktrees and build artifacts it created.

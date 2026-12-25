@@ -1,7 +1,7 @@
 # Syllabus Courses — Audit of Product, Security, and AI
 
 One brief per course, 45 in all. Each brief follows the
-[copy-paste course template](../../../../../repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md)
+[copy-paste course template](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus/copy-paste-course-template.md)
 and adds plan-specific sections the executor needs:
 
 - `## Mode and targets` — the mode, the reason it stays, the mode-convention fit, and a table of today's measured

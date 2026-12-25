@@ -25,8 +25,8 @@ worktree after the plan is archived and pushed. Phases 3 (`ose-primer`) and 4 (`
 each sibling repo's own tree on `main` (Trunk Based Development); where a hook-safety check needs a
 worktree, use that repo's `worktrees/<name>/` convention.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ---
 
@@ -864,7 +864,7 @@ work touches their validators).
   - **Done 2026-07-04.** Added the Gherkin tree path to the `## rhino-cli Byte-Identity Boundary` prose's
     file list, alongside `src/`, `Cargo.toml`, `Cargo.lock`, `project.json`, `LICENSE`.
 - [x] [AI] Add a verification step to
-      [`repo-governance/workflows/plan/plan-multi-repo-parity-planning.md`](../../../repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
+      [`repo-governance/workflows/plan/plan-multi-repo-parity-planning.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/plan/plan-multi-repo-parity-planning.md)
       that diffs the Gherkin tree md5-manifest across the three repos. Acceptance: the step is present with an explicit command.
   - _Suggested executor: `repo-workflow-maker`_
   - **Done 2026-07-04.** Added a "rhino-cli byte-identity check" bullet + explicit 3-repo `md5`-diff
@@ -1064,7 +1064,7 @@ work touches their validators).
       306 cucumber scenarios / 1308 steps, 0 `✘` failures, 0 skipped.
 - [x] [AI] Per repo: `nx affected -t typecheck,lint,test:quick,test:specs --base=origin/main` — exits 0
       (the real aggregate spec-coverage target is `test:specs`, not `specs:coverage` — see
-      [nx-targets.md](../../../repo-governance/development/infra/nx-targets.md); verify the
+      [nx-targets.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md); verify the
       project-appropriate real target set per repo if `ose-primer`/`ose-infra` differ).
       **Done 2026-07-04.** Since each repo had already been pushed to `origin/main` incrementally per
       phase, `nx affected --base=origin/main` was a post-push no-op; ran

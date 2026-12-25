@@ -65,16 +65,16 @@ only source.
   [learnings](../../done/2026-09-17__ose-id-init-01-foundation/learnings.md)
 - **Integration test target contract** — defines the layer boundary that decides which of these
   properties belong to Integration helpers and which to E2E ones.
-  [mandatory-targets-integration-tests](../../../repo-governance/development/infra/nx-targets/mandatory-targets-integration-tests.md)
+  [mandatory-targets-integration-tests](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets/mandatory-targets-integration-tests.md)
 - **Flaky tests are defects** — the rule that forbids the cheap alternatives (retry the test, sleep,
   widen, skip) and therefore forces root-cause patterns like these.
-  [flaky-tests-are-defects](../../../repo-governance/development/workflow/test-driven-development/flaky-tests-are-defects.md)
+  [flaky-tests-are-defects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/test-driven-development/flaky-tests-are-defects.md)
 - **Trustworthy measurement** — the practice behind "a readiness check that passed proves the check
   passed, not that the next action will succeed".
-  [trustworthy-measurement](../../../repo-governance/development/practice/trustworthy-measurement.md)
+  [trustworthy-measurement](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement.md)
 - **Rules propagation workflow** — the required route for a new durable page under
   `repo-governance/development/`.
-  [rules-propagation](../../../repo-governance/workflows/quality/rules-propagation.md)
+  [rules-propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/rules-propagation.md)
 
 ## Proposed direction (sketch)
 

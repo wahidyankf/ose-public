@@ -327,7 +327,7 @@ Combining a `FileType` autocommand with `opts.buffer` scopes a keymap to only th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 11: Buffer-Local Keymap via FileType Autocmd
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Before :help q has NO mapping anywhere, :help opens FileType=help fires, q mapped, buffer = args.buf ONLY in this help buffer. Connections: Before :help q has NO mapping anywhere to :help opens FileType=help fires, :help opens FileType=help fires to q mapped, buffer = args.buf ONLY in this help buffer.
     A["Before :help<br/>q has NO mapping<br/>anywhere"]:::blue
@@ -552,7 +552,7 @@ A `FileType` autocommand paired with `vim.opt_local` lets one filetype override 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 17: Filetype-Local Option
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: vim.o.wrap = false GLOBAL baseline, off everywhere, FileType=markdown fires, vim.opt_local.wrap = true THIS buffer only. Connections: vim.o.wrap = false GLOBAL baseline, off everywhere to FileType=markdown fires, FileType=markdown fires to vim.opt_local.wrap = true THIS buffer only.
     A["vim.o.wrap = false<br/>GLOBAL baseline, off<br/>everywhere"]:::blue
@@ -711,7 +711,7 @@ Because `require()` caches a module in `package.loaded`, editing a required file
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 21: Reload a Module
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Module edited on disk shiftwidth 2 -> 4, require(config. options) ALONE: still cached, still 2, package.loaded[...] = nil THEN require() again: 4. Connections: Module edited on disk shiftwidth 2 -> 4 to require(config. options) ALONE: still cached, still 2, Module edited on disk shiftwidth 2 -> 4 to package.loaded[...] = nil THEN require() again: 4.
     A["Module edited on<br/>disk<br/>shiftwidth 2 -> 4"]:::blue
@@ -828,7 +828,7 @@ _ex-24 &middot; exercises co-03_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 24: Scoped Variable Independence
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: vim.g.my_setting = 1 vim.b.my_setting = 2 (one.txt), Switch to two.txt a FRESH buffer, vim.g.my_setting still 1 vim.b.my_setting is nil. Connections: vim.g.my_setting = 1 vim.b.my_setting = 2 (one.txt) to Switch to two.txt a FRESH buffer, Switch to two.txt a FRESH buffer to vim.g.my_setting still 1 vim.b.my_setting is nil.
     A["vim.g.my_setting = 1<br/>vim.b.my_setting = 2<br/>(one.txt)"]:::blue

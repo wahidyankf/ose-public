@@ -820,7 +820,7 @@ Ecto schemas define your database structure. Migrations create and modify databa
 
 ```mermaid
 %% Ecto schema to database mapping
-graph LR
+graph TD
     accTitle: Example 11: Schema and Migrations
     accDescr: Graph with 9 nodes and 1 connections. Nodes: A, schema, field, B, C, posts, title, D, priv. Connections: B to C (mix ecto.migrate).
     A["Elixir Struct

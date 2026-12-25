@@ -26,7 +26,7 @@ prints a measured work comparison. All source is strict TypeScript and has no `a
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Run it
   accDescr: Flowchart with 4 nodes and 4 connections. Nodes: Counter and list state, VDOM render / patch, Signal effect, Observable output. Connections: Counter and list state to VDOM render / patch, Counter and list state to Signal effect, VDOM render / patch to Observable output, Signal effect to Observable output.
   A["Counter and list<br/>state"]:::blue --> B["VDOM render / patch"]:::orange

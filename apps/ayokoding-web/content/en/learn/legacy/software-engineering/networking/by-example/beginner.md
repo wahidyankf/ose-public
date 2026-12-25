@@ -141,7 +141,7 @@ The TCP/IP model collapses the OSI seven layers into four practical layers used 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 3: TCP/IP Model vs OSI Model
     accDescr: Graph with 11 nodes and 7 connections. Nodes: 7: Application, 6: Presentation, 5: Session, 4: Transport, 3: Network, 2: Data Link, 1: Physical, Application HTTP, DNS, SMTP, TLS, Transport TCP, UDP, Internet IP, ICMP, Network Access Ethernet, Wi-Fi. Connections: 7: Application to Application HTTP, DNS, SMTP, TLS, 6: Presentation to Application HTTP, DNS, SMTP, TLS, 5: Session to Application HTTP, DNS, SMTP, TLS, 4: Transport to Transport TCP, UDP, 3: Network to Internet IP, ICMP, 2: Data Link to Network Access Ethernet, Wi-Fi, 1: Physical to Network Access Ethernet, Wi-Fi.
     subgraph OSI["OSI Model (7 layers)"]

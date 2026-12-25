@@ -57,13 +57,13 @@ All React applications MUST follow the patterns and practices documented here:
 
 ## Software Engineering Principles
 
-React usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](../../../../../../repo-governance/principles/software-engineering/README.md):
+React usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/README.md):
 
-1. **[Automation Over Manual](../../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - React automates through Fast Refresh, Oxlint rules, automated testing, build optimization
-2. **[Explicit Over Implicit](../../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - React enforces through explicit props typing, clear component contracts, TypeScript integration
-3. **[Immutability Over Mutability](../../../../../../repo-governance/principles/software-engineering/immutability.md)** - React requires immutable state updates, pure components, functional updates
-4. **[Pure Functions Over Side Effects](../../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - React encourages pure rendering logic, effects isolation in useEffect, functional components
-5. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - React enables through mise pins, pnpm-lock.yaml, deterministic builds, snapshot testing
+1. **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)** - React automates through Fast Refresh, Oxlint rules, automated testing, build optimization
+2. **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - React enforces through explicit props typing, clear component contracts, TypeScript integration
+3. **[Immutability Over Mutability](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)** - React requires immutable state updates, pure components, functional updates
+4. **[Pure Functions Over Side Effects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)** - React encourages pure rendering logic, effects isolation in useEffect, functional components
+5. **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - React enables through mise pins, pnpm-lock.yaml, deterministic builds, snapshot testing
 
 **See Also**: [Functional Programming](functional-programming.md) — for FP patterns with React.
 
@@ -230,7 +230,7 @@ Core documentation sections:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-flowchart LR
+flowchart TD
     accTitle: Documentation Organization
     accDescr: React Documentation leads to Core Patterns; React Documentation leads to Architecture; React Documentation leads to Advanced Topics; React Documentation leads to Integration; Core Patterns leads to Idioms; Core Patterns leads to Best Practices; and 5 more links.
     A["React Documentation"]:::blue
@@ -266,7 +266,7 @@ Advanced and specialized documentation sections:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-flowchart LR
+flowchart TD
     accTitle: Documentation Organization 2
     accDescr: React Documentation leads to Advanced Topics; React Documentation leads to Integration; React Documentation leads to Specialized; Advanced Topics leads to Performance; Advanced Topics leads to Testing; Advanced Topics leads to Accessibility; and 9 more links.
     A["React Documentation"]:::blue
@@ -1452,13 +1452,13 @@ export const Button: React.FC<ButtonProps> = ({
 
 - **[Test-Driven Development](../../../development/test-driven-development-tdd/README.md)** - TDD with React
 - **[Behaviour-Driven Development](../../../development/behaviour-driven-development-bdd/README.md)** - BDD with React Testing Library
-- **[Functional Programming](../../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
 
 ### Code Quality
 
-- **[Code Quality Standards](../../../../../../repo-governance/development/quality/code.md)** - Quality requirements
-- **[Implementation Workflow](../../../../../../repo-governance/development/workflow/implementation.md)** - Development process
-- **[Commit Messages](../../../../../../repo-governance/development/workflow/commit-messages.md)** - Conventional Commits
+- **[Code Quality Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md)** - Quality requirements
+- **[Implementation Workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/implementation.md)** - Development process
+- **[Commit Messages](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md)** - Conventional Commits
 
 ## React Ecosystem
 
@@ -1963,9 +1963,9 @@ useEffect(() => {
 
 ### Platform-Specific Documentation
 
-- **[Functional Programming](../../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
 - **[Software Design](../../README.md)** - Architecture patterns
-- **[Content Quality Standards](../../../../../../repo-governance/conventions/writing/quality.md)** - Accessibility requirements
+- **[Content Quality Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/quality.md)** - Accessibility requirements
 
 ## React vs Other Frontend Libraries
 
@@ -1983,5 +1983,5 @@ useEffect(() => {
 
 - **[Libraries and Frameworks Index](../README.md)** - Parent frameworks documentation
 - **[Software Design](../../README.md)** - Architecture and development practices
-- **[Functional Programming](../../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
-- **[Accessibility Standards](../../../../../../repo-governance/conventions/writing/quality.md)** - WCAG guidelines
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Accessibility Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/quality.md)** - WCAG guidelines

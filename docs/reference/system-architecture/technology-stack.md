@@ -88,7 +88,7 @@ See [Vercel's supported Node.js versions](https://vercel.com/docs/functions/runt
 
 - **Monorepo Structure**: [docs/reference/monorepo-structure.md](../monorepo-structure.md)
 - **Adding New Apps**: [docs/how-to/add-new-app.md](../../how-to/add-new-app.md)
-- **Git Workflow**: [repo-governance/development/workflow/commit-messages.md](../../../repo-governance/development/workflow/commit-messages.md)
-- **Markdown Quality**: [repo-governance/development/quality/markdown.md](../../../repo-governance/development/quality/markdown.md)
-- **Trunk-Based Development**: [repo-governance/development/workflow/trunk-based-development.md](../../../repo-governance/development/workflow/trunk-based-development.md)
-- **Repository Architecture**: [repo-governance/repository-governance-architecture.md](../../../repo-governance/repository-governance-architecture.md)
+- **Git Workflow**: [repo-governance/development/workflow/commit-messages.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md)
+- **Markdown Quality**: [repo-governance/development/quality/markdown.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/markdown.md)
+- **Trunk-Based Development**: [repo-governance/development/workflow/trunk-based-development.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/trunk-based-development.md)
+- **Repository Architecture**: [repo-governance/repository-governance-architecture.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/repository-governance-architecture.md)

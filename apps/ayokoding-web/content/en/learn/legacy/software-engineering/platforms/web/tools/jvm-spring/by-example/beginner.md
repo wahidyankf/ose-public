@@ -496,7 +496,7 @@ Demonstrates automatic bean discovery using `@Component` and `@ComponentScan`.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 2 connections. Nodes: A, QardHassanCalculator, B, C, Application Code. Connections: B to C (auto-registers), C to Application Code (getBean()).
     A["@ComponentScan
@@ -803,7 +803,7 @@ Demonstrates specifying custom names for beans instead of defaults.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 4 connections. Nodes: @Bean(name=myCalc) Factory Method, B, bean, @Bean( name=calc, calculator) Aliases, Application Code. Connections: @Bean(name=myCalc) Factory Method to B (registers with name), @Bean( name=calc, calculator) Aliases to B (registers with aliases), B to Application Code (getBean(myCalc)), B to Application Code (get Bean(calculator)).
     A["@Bean(name='myCalc')<br/>Factory Method"] -->|"registers with<br/>name"| B["Spring Container

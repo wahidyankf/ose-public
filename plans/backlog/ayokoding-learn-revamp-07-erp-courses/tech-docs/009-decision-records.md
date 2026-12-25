@@ -18,7 +18,7 @@ decisions 39 and 42 and the one-plan-one-PR rule); the others are this plan's de
   sequencing decision; the later DAG decision permits parallel plans after the Go rewrite when no declared edge connects
   them, with merged-main reconciliation for shared content.
 - **Prior art:** the repository's DAG-first rule orders dependent work by explicit edges, not by hope
-  ([operating budgets](../../../../repo-governance/development/agents/agent-workflow-orchestration/operating-budgets-dag-first-and-background-slot.md));
+  ([operating budgets](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/agent-workflow-orchestration/operating-budgets-dag-first-and-background-slot.md));
   the series README orders the 14 plans the same way.
 - **Evidence:** plan 02 hands this plan the mechanism removal; plan 04 owns the flat mode this plan removes;
   plan 05 provides the harness; plan 03 provides the metadata and the drift test; plan 06 provides the accounting
@@ -38,7 +38,7 @@ decisions 39 and 42 and the one-plan-one-PR rule); the others are this plan's de
   would need 75 or more runnable examples and would be padded.
 - **Alternative 2 — everything Annotated-Concept.** Rejected: process and costing courses are learned by running
   scenarios, and the By Example gate's density and part rules give them a stricter, better-checked shape.
-- **Prior art:** the repository's tutorial kinds ([Tutorial Types](../../../../repo-governance/conventions/tutorials/naming.md)).
+- **Prior art:** the repository's tutorial kinds ([Tutorial Types](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/tutorials/naming.md)).
   The completed `sql-essentials` and `api-design` courses are By Example for the same reason.
 - **Evidence:** the Why-this-mode paragraph in each course spec; the By Example peers measured in
   [001](./001-current-state-and-architecture.md#current-state-measured-2026-10-09-at-originmain-bb7f90137).
@@ -139,7 +139,7 @@ decisions 39 and 42 and the one-plan-one-PR rule); the others are this plan's de
   slots idle, but overlap makes the ledger and the resume rules harder to follow for a saving of a few idle
   slots.
 - **Prior art:** the repository's DAG-first orchestration rule
-  ([operating budgets](../../../../repo-governance/development/agents/agent-workflow-orchestration/operating-budgets-dag-first-and-background-slot.md)).
+  ([operating budgets](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/agents/agent-workflow-orchestration/operating-budgets-dag-first-and-background-slot.md)).
 - **Evidence:** `validate()` in the plan generator checks that every course follows its in-plan prerequisites and
   that no wave exceeds three.
 - **Trade-offs:** two waves with one course each.
@@ -154,7 +154,7 @@ decisions 39 and 42 and the one-plan-one-PR rule); the others are this plan's de
 - **Alternative 1 — the repository gate default (a higher cycle cap).** Rejected by the user.
 - **Alternative 2 — unbounded fix loops until green.** Rejected: it hides cost and risks never finishing.
 - **Prior art:** the repository's quality-gate contract (bounded cycles, a frozen ledger, one writer, an advisory
-  verdict) ([contract](../../../../repo-governance/development/workflow/quality-gate-contract/README.md)).
+  verdict) ([contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/quality-gate-contract/README.md)).
 - **Evidence:** the gate input `max-cycles` accepts 1, 2, or 3.
 - **Trade-offs:** a harder course may end `BLOCKED` where a third cycle might have rescued it. Blocked courses
   are reported and decided by the user (D9).

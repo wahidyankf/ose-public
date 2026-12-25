@@ -3,7 +3,7 @@
 Transient running log of generalizable learnings accrued during execution. Append the moment an
 executor notices something worth keeping — do not reconstruct from memory afterward. This file is
 drained by the Phase 6 Knowledge Capture step before archival and is never the system of record; see
-the [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md).
+the [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md).
 
 ## Authoring-time note (recorded at plan creation, 2026-08-01)
 

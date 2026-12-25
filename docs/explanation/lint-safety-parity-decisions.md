@@ -173,5 +173,5 @@ inline at the point of suppression.
 ## Related
 
 - Plan: `plans/done/2026-06-12__lint-safety-parity/`
-- Convention: [Cross-Language Lint Strictness](../../repo-governance/development/quality/cross-language-lint-strictness.md)
+- Convention: [Cross-Language Lint Strictness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/cross-language-lint-strictness.md)
 - Sibling precedent: [Gherkin Step-Keyword Cardinality — Parity Decisions](./gherkin-step-keyword-cardinality-parity-decisions.md)

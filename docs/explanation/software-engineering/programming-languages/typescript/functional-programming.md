@@ -12,7 +12,7 @@ tags:
 related:
   - ./best-practices.md
   - ./idioms.md
-  - ../../../../../repo-governance/development/pattern/functional-programming.md
+  - https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md
 principles:
   - immutability
   - pure-functions
@@ -157,7 +157,7 @@ graph TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Compose and Pipe Functions
     accDescr: Input x leads to gx; gx leads to fgx; fgx leads to Result; Input x leads to fx; fx leads to gfx; gfx leads to Result.
     subgraph Compose ["compose f, g<br/>right to left"]
@@ -243,7 +243,7 @@ function mapEither<L, R, S>(either: Either<L, R>, fn: (value: R) => S): Either<L
 ## Related Documentation
 
 - **[TypeScript Best Practices](best-practices.md)** - Coding standards
-- **[Functional Programming Principle](../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Functional Programming Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
 
 ---
 

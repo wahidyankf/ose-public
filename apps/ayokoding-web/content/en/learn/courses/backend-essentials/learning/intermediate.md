@@ -17,7 +17,7 @@ Pydantic validates a request body against `TaskCreate` before the handler functi
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 29: A Missing Required Field Fails Validation
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST /tasks body:, title present in body?, 422 -- create_task never runs, create_task runs, 201 Created. Connections: POST /tasks body: to title present in body?, title present in body? to 422 -- create_task never runs (no), title present in body? to create_task runs, 201 Created (yes).
     A["POST /tasks<br/>body: {}"]:::blue --> B{"title present<br/>in body?"}:::orange
@@ -301,7 +301,7 @@ _ex-33 &middot; exercises co-11_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 33: A Domain Exception Maps to an HTTP Response
     accDescr: Graph with 3 nodes and 2 connections. Nodes: handler raises TaskNotFoundError, FastAPI catches it, looks up the registered handler, handler returns 404 JSONResponse. Connections: handler raises TaskNotFoundError to FastAPI catches it, looks up the registered handler, FastAPI catches it, looks up the registered handler to handler returns 404 JSONResponse.
     A["handler raises<br/>TaskNotFoundError"]:::blue
@@ -502,7 +502,7 @@ _ex-35 &middot; exercises co-14, co-24_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 35: A Repository Module Opens SQLite and Runs a Query
     accDescr: Graph with 3 nodes and 2 connections. Nodes: app.py (handler), repository.py (connect + query), tasks.db. Connections: app.py (handler) to repository.py (connect + query) (calls), repository.py (connect + query) to tasks.db (reads/writes).
     A["app.py<br/>(handler)"]:::blue
@@ -743,7 +743,7 @@ The first letter of CRUD: `POST /tasks` validates the body with `TaskCreate`, th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 37: CRUD -- Create a Task
     accDescr: Graph with 4 nodes and 3 connections. Nodes: POST /tasks title: ..., handler calls repository.create_ task, parameterized INSERT into tasks.db, 201 + the new row, server-assigned id. Connections: POST /tasks title: ... to handler calls repository.create_ task, handler calls repository.create_ task to parameterized INSERT into tasks.db, parameterized INSERT into tasks.db to 201 + the new row, server-assigned id.
     A["POST /tasks<br/>{title: ...}"]:::blue --> B["handler calls<br/>repository.create_<br/>task"]:::orange
@@ -1116,7 +1116,7 @@ _ex-40 &middot; exercises co-14, co-02_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 40: CRUD -- Update a Task
     accDescr: Graph with 4 nodes and 3 connections. Nodes: PUT /tasks/id full replacement body, row with this id exists?, 404 -- PUT never creates, UPDATE ... WHERE id = ?, 200 + fresh row. Connections: PUT /tasks/id full replacement body to row with this id exists?, row with this id exists? to 404 -- PUT never creates (no), row with this id exists? to UPDATE ... WHERE id = ?, 200 + fresh row (yes).
     A["PUT /tasks/id<br/>full replacement<br/>body"]:::blue --> B{"row with<br/>this id exists?"}:::orange
@@ -1378,7 +1378,7 @@ This example combines the DB-backed `update_task`/`delete_task` from Examples 40
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 42: Update or Delete Against a Missing Id Returns a 404 Envelope
     accDescr: Graph with 3 nodes and 2 connections. Nodes: GET /tasks/999 (never created), repository SELECT returns no row, handler raises 404, structured envelope. Connections: GET /tasks/999 (never created) to repository SELECT returns no row, repository SELECT returns no row to handler raises 404, structured envelope.
     A["GET /tasks/999<br/>(never created)"]:::blue --> B["repository SELECT<br/>returns no row"]:::orange
@@ -1666,7 +1666,7 @@ _ex-44 &middot; exercises co-15_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 44: An Additive ALTER TABLE + Backfill Migration
     accDescr: Graph with 4 nodes and 3 connections. Nodes: v1 schema (id, title), seed one row BEFORE migrating, ALTER TABLE ADD COLUMN priority, UPDATE ... WHERE priority IS NULL. Connections: v1 schema (id, title) to seed one row BEFORE migrating, seed one row BEFORE migrating to ALTER TABLE ADD COLUMN priority, ALTER TABLE ADD COLUMN priority to UPDATE ... WHERE priority IS NULL.
     A["v1 schema<br/>(id, title)"]:::blue
@@ -2038,7 +2038,7 @@ _ex-47 &middot; exercises co-23, co-14_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 47: FastAPIs Depends Supplies the DB Connection
     accDescr: Graph with 4 nodes and 3 connections. Nodes: request arrives, FastAPI runs get_connection() up to yield, handler runs, receives the connection, response sent, finally: connection.close(). Connections: request arrives to FastAPI runs get_connection() up to yield, FastAPI runs get_connection() up to yield to handler runs, receives the connection, handler runs, receives the connection to response sent, finally: connection.close().
     A["request arrives"]:::blue
@@ -2170,7 +2170,7 @@ A `BaseHTTPMiddleware` subclass's `dispatch()` method runs `call_next(request)` 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 48: Middleware Stamps Every Response with X-Request-Id
     accDescr: Graph with 4 nodes and 3 connections. Nodes: request arrives, call_next() runs routing + handler, middleware stamps a FRESH uuid4() on the response, unconditionally -- any incoming X-Request-Id header is ignored, response returned to the client. Connections: request arrives to call_next() runs routing + handler, call_next() runs routing + handler to middleware stamps a FRESH uuid4() on the response, unconditionally -- any incoming X-Request-Id header is ignored, middleware stamps a FRESH uuid4() on the response, unconditionally -- any incoming X-Request-Id header is ignored to response returned to the client.
     A["request arrives"]:::blue --> B["call_next() runs<br/>routing + handler"]:::orange
@@ -2361,7 +2361,7 @@ _ex-50 &middot; exercises co-16_
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 50: Middleware Measures Request Duration
     accDescr: Graph with 4 nodes and 3 connections. Nodes: request arrives, start = perf_counter(), call_next() -- handler runs, duration = perf_counter() - start, X-Process-Time header set on the response. Connections: request arrives, start = perf_counter() to call_next() -- handler runs, call_next() -- handler runs to duration = perf_counter() - start, duration = perf_counter() - start to X-Process-Time header set on the response.
     A["request arrives,<br/>start =<br/>perf_counter()"]:::blue --> B["call_next() --<br/>handler runs"]:::orange
@@ -2673,7 +2673,7 @@ FastAPI does NOT enforce `Accept` header negotiation out of the box -- this exam
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 54: Hand-Written Accept Header Negotiation
     accDescr: Graph with 4 nodes and 3 connections. Nodes: GET /tasks/1 Accept: text/plain, hand-written dependency checks Accept, 406 -- hand-written, not a framework default, 200 + JSON body, same as always. Connections: GET /tasks/1 Accept: text/plain to hand-written dependency checks Accept, hand-written dependency checks Accept to 406 -- hand-written, not a framework default (json excluded), hand-written dependency checks Accept to 200 + JSON body, same as always (application/json).
     A["GET /tasks/1<br/>Accept: text/plain"]:::blue --> B{"hand-written<br/>dependency checks<br/>Accept"}:::orange
@@ -2887,7 +2887,7 @@ A `@pytest.fixture()` yields a `TestClient` wrapped in `with TestClient(app) as 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 56: pytest + FastAPIs TestClient, Explicitly
     accDescr: Graph with 8 nodes and 3 connections. Nodes: A, client, B, yields, C, against, D, runs. Connections: A to B, B to C, C to D.
     A["pytest calls the

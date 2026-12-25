@@ -25,7 +25,7 @@ or any registration step -- pytest's discovery rule alone is enough (co-02).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 1: First Passing Test
     accDescr: Graph with 3 nodes and 2 connections. Nodes: test_example.py matches test_*.py, test_adds matches test_*, pytest runs it, reports pass/fail. Connections: test_example.py matches test_*.py to test_adds matches test_*, test_adds matches test_* to pytest runs it, reports pass/fail.
     A["test_example.py<br/>matches test_*.py"]:::blue --> B["test_adds<br/>matches test_*"]:::orange
@@ -147,7 +147,7 @@ convention, not a pytest feature -- nothing here is pytest-specific syntax (co-0
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 3: Arrange-Act-Assert
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Arrange build inputs, Act call the unit, Assert compare result. Connections: Arrange build inputs to Act call the unit, Act call the unit to Assert compare result.
     A["Arrange<br/>build inputs"]:::blue --> B["Act<br/>call the unit"]:::orange
@@ -594,7 +594,7 @@ value in (co-05).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 11: A Simple Fixture
     accDescr: Graph with 3 nodes and 2 connections. Nodes: @pytest.fixture def sample_user, parameter name sample_user, pytest calls the fixture, injects result. Connections: @pytest.fixture def sample_user to parameter name sample_user, parameter name sample_user to pytest calls the fixture, injects result.
     A["@pytest.fixture<br/>def sample_user"]:::blue --> B["parameter name<br/>sample_user"]:::orange
@@ -993,7 +993,7 @@ executes the decorated function's body, reporting it as `skipped` before a singl
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 17: Mark a Test skip
     accDescr: Graph with 3 nodes and 2 connections. Nodes: @pytest.mark.skip, pytest sees the marker BEFORE running the body, reported: skipped body never executes. Connections: @pytest.mark.skip to pytest sees the marker BEFORE running the body, pytest sees the marker BEFORE running the body to reported: skipped body never executes.
     A["@pytest.mark.skip"]:::blue --> B["pytest sees the<br/>marker<br/>BEFORE running the<br/>body"]:::orange
@@ -1396,7 +1396,7 @@ defined nowhere in this file -- the test is genuinely red, failing with a real, 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 23: TDD Step 1 -- Red
     accDescr: Graph with 3 nodes and 3 connections. Nodes: RED Example 23, GREEN Example 24, REFACTOR Example 25. Connections: RED Example 23 to GREEN Example 24, GREEN Example 24 to REFACTOR Example 25, REFACTOR Example 25 to RED Example 23 (next feature).
     A["RED<br/>Example 23"]:::orange --> B["GREEN<br/>Example 24"]:::teal

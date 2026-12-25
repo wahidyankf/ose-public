@@ -75,7 +75,7 @@ What each choice brings with it:
 ```mermaid
 %% Color Palette: Teal #029E73, Orange #DE8F05, Purple #CC78BC
 %% LR keeps this two-level fan-out shallow; depth is the checked axis in LR and is 2 here.
-graph LR
+graph TD
     accTitle: Data Fetching Strategy Decision Tree 2
     accDescr: TanStack Query leads to Query Basics; TanStack Query leads to Mutations; TanStack Query leads to Optimistic Updates; useEffect + fetch leads to Loading States; useEffect + fetch leads to Error Handling; and 2 more links.
     D[TanStack Query] --> H[Query Basics]

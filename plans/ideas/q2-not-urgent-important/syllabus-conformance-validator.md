@@ -2,7 +2,7 @@
 
 > **Stable v0.4 routing:** References below to the retired in-tree Rhino implementation are historical evidence only. ose-public has no product source at that location; promote any still-relevant product work to the upstream Rhino repository and use its current stable commands.
 
-One-line summary: the [Learning-Plan Syllabus Convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md)
+One-line summary: the [Learning-Plan Syllabus Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md)
 now specifies a per-course file shape and ships a runnable `grep` **conformance recipe**, but nothing
 in the toolchain enforces it — a deterministic `./rhino md syllabus validate` subcommand should
 follow the now-settled format.

@@ -977,7 +977,7 @@ setInterval(() => {
 ## Performance Optimization
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Performance Optimization
     accDescr: TS Performance leads to Compilation Speed; TS Performance leads to Runtime Performance; TS Performance leads to Bundle Size; TS Performance leads to Type Checking; Compilation Speed leads to Project References Incremental; and 11 more links.
     A[TS Performance] --> B[Compilation Speed]

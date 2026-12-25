@@ -32,7 +32,7 @@ and every operation later queries a subset of them.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 57: Defining a GraphQL Schema and Types
     accDescr: Graph with 7 nodes and 6 connections. Nodes: Query, Article, Scalar, Scalar, Author, Scalar, Scalar. Connections: Query to Article (article id: ID!), Article to Scalar (id: ID!), Article to Scalar (title: String!), Article to Author (author: Author!), Author to Scalar (id: ID!), Author to Scalar (name: String!).
     Q[Query] -->|article id: ID!| A[Article]
@@ -196,7 +196,7 @@ example puts both side by side against the identical record.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 59: The Same Data via REST vs GraphQL
     accDescr: Graph with 5 nodes and 3 connections. Nodes: GET /articles/1, ALL 4 fields (fixed shape), query id title, ONLY 2 fields (client-selected), Over-fetched: body, views. Connections: GET /articles/1 to ALL 4 fields (fixed shape), query id title to ONLY 2 fields (client-selected), ALL 4 fields (fixed shape) to Over-fetched: body, views (2 fields wasted).
     subgraph REST
@@ -365,7 +365,7 @@ measures the author lookups alone and reads N -> 1 rather than (N+1) -> 2.
 
 ```mermaid
 %% Color Palette: Teal #029E73, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 61: An N+1 Resolver, Then a DataLoader Batch
     accDescr: Graph with 10 nodes and 11 connections. Nodes: 3 articles, query articles: 1, fetch author a1: 1, fetch author a2: 1, fetch author a1 AGAIN: 1, 4 queries total, 3 articles, query articles: 1, batch-fetch authors: 1, 2 queries total. Connections: 3 articles to query articles: 1, 3 articles to fetch author a1: 1, 3 articles to fetch author a2: 1, 3 articles to fetch author a1 AGAIN: 1, fetch author a1: 1 to 4 queries total, fetch author a2: 1 to 4 queries total, fetch author a1 AGAIN: 1 to 4 queries total, 3 articles to query articles: 1, 3 articles to batch-fetch authors: 1, query articles: 1 to 2 queries total, batch-fetch authors: 1 to 2 queries total.
     subgraph "Naive (N+1)"
@@ -610,7 +610,7 @@ plain in-process call rather than an actual network round trip.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 64: A Unary RPC
     accDescr: Graph with 6 nodes and 3 connections. Nodes: 1 request, 1 response, 1 request, N responses, N requests, N responses, interleaved. Connections: 1 request to 1 response, 1 request to N responses, N requests to N responses, interleaved.
     subgraph "Example 64: Unary"
@@ -1118,7 +1118,7 @@ later WRITTEN TO MATCH it, not the other way around.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 70: Writing the OpenAPI Spec Before Any Code
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Example 70: Write spec FIRST, Example 71: Write handler TO MATCH, Example 72: Assert live response conforms. Connections: Example 70: Write spec FIRST to Example 71: Write handler TO MATCH, Example 71: Write handler TO MATCH to Example 72: Assert live response conforms.
     A["Example 70:<br/>Write spec FIRST"] --> B["Example 71:<br/>Write handler TO<br/>MATCH"]
@@ -1686,7 +1686,7 @@ links in a browser instead of typing every URL from memory.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 77: A Client That Follows Links Instead of Hardcoded URLs
     accDescr: Graph with 3 nodes and 2 connections. Nodes: / (hardcoded root), /articles/1, /authors/7. Connections: / (hardcoded root) to /articles/1 (follow _links.articles), /articles/1 to /authors/7 (follow _links.author).
     A["/ (hardcoded root)"] -->|follow<br/>_links.articles| B["/articles/1"]

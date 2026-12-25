@@ -710,7 +710,7 @@ public class ZakatValidationService {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 12 nodes and 9 connections. Nodes: Manual Validation if-else Checks, Repetitive, Inconsistent, Mixed Concerns, Bean Validation @Valid Annotations, Declarative, Before Method, Same Errors, Custom Validators Business Rules, Complex Rules, Field Relationships, Context-Aware. Connections: Manual Validation if-else Checks to Repetitive (50+ Lines/Method), Manual Validation if-else Checks to Inconsistent (Duplicated Logic), Manual Validation if-else Checks to Mixed Concerns (Coupled), Bean Validation @Valid Annotations to Declarative (3 Lines/Field), Bean Validation @Valid Annotations to Before Method (Automatic), Bean Validation @Valid Annotations to Same Errors (Consistent), Custom Validators Business Rules to Complex Rules (ConstraintValidator), Custom Validators Business Rules to Field Relationships (Class-Level), Custom Validators Business Rules to Context-Aware (Validation Groups).
     A[Manual Validation<br/>if-else Checks] -->|50+ Lines/Method| B[Repetitive]

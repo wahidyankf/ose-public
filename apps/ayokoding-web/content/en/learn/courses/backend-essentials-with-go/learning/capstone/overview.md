@@ -16,7 +16,7 @@ service.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Liveness and readiness, Step 2 Full CRUD round trip, Step 3 Token-check middleware, Step 4 Pagination filtering sorting. Connections: Step 1 Liveness and readiness to Step 2 Full CRUD round trip, Step 2 Full CRUD round trip to Step 3 Token-check middleware, Step 3 Token-check middleware to Step 4 Pagination filtering sorting.
     A["Step 1<br/>Liveness + readiness"]:::blue

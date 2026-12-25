@@ -1,4 +1,1 @@
-{
-  "extends": "./tsconfig.scripts.json",
-  "files": ["scripts/agent-policy-client.ts"]
-}
+{ "extends": "./tsconfig.scripts.json" }

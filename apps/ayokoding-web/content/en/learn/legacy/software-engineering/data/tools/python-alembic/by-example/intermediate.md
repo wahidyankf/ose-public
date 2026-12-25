@@ -34,7 +34,7 @@ These examples assume you understand beginner concepts (initialization, basic DD
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Autogenerate diff flow
-graph LR
+graph TD
     accTitle: Example 31: Autogenerate with --autogenerate
     accDescr: Graph with 4 nodes and 3 connections. Nodes: SQLAlchemy Models, Autogenerate Differ, Live Database, Generated upgrade/downgrade. Connections: SQLAlchemy Models to Autogenerate Differ (Base.metadata), Live Database to Autogenerate Differ (INFORMATION_SCHEMA), Autogenerate Differ to Generated upgrade/downgrade (computes diff).
     A[SQLAlchemy Models] -->|Base.metadata| B[Autogenerate Differ]

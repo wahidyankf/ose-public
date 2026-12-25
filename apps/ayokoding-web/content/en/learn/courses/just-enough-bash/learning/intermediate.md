@@ -1093,7 +1093,7 @@ blocks from Examples 41-52, composed into one pipeline.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Example 53: A Multi-Stage find | grep | awk | sort Pipeline
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: find logs -name *.log locate every log file, xargs grep ERROR keep only ERROR lines, awk print $3 extract the service name, sort -u de-duplicate, alphabetize. Connections: find logs -name *.log locate every log file to xargs grep ERROR keep only ERROR lines, xargs grep ERROR keep only ERROR lines to awk print $3 extract the service name, awk print $3 extract the service name to sort -u de-duplicate, alphabetize.
     A["find logs -name<br/>'*.log'<br/>locate every log<br/>file"]:::blue

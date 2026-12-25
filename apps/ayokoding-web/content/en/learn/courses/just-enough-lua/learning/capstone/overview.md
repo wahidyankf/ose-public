@@ -16,7 +16,7 @@ Beginner, Intermediate, or Advanced tiers of this primer.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: store.lua module returns new = ..., new() closure get/set share one store table, defaults + __index metatable fallback, main.lua set/get, ipairs/pairs, pcall(get_ required) nil, err printed cleanly. Connections: store.lua module returns new = ... to new() closure get/set share one store table, new() closure get/set share one store table to defaults + __index metatable fallback, defaults + __index metatable fallback to main.lua set/get, ipairs/pairs, main.lua set/get, ipairs/pairs to pcall(get_ required) nil, err printed cleanly.
     A["store.lua module<br/>returns #123;new =<br/>...#125;"]:::blue

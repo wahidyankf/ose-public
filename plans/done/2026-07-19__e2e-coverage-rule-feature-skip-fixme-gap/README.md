@@ -22,7 +22,7 @@ hard-capped) `pr-review-maker` pass — 2 MEDIUM findings, confirmed dormant (ze
 this repo use `@skip`/`@fixme`/`@only` today) but structurally real. Deferred per the user's explicit
 "cap total review cycles at 7, document cycle-7 findings but do not act on them further" decision.
 Filed per the
-[Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 code-routing rule.
 
 ## Scope
@@ -55,7 +55,7 @@ code-routing rule.
 
 ## Related
 
-- [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)
+- [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)
 - PR #66 (`ose-public`) cycle-7 review comments (`apps/rhino-cli/src/application/e2e_coverage/parser.rs:136`
   and `tech-docs.md:169` in the archived plan) — full technical verification against
   `node_modules/playwright-bdd/dist/**` source is recorded there.

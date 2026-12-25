@@ -23,7 +23,7 @@ progress (co-16, co-17) [x] settings and SQLite persistence (co-19, co-20) [x] h
 (co-26).
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: The capstone: Windows Tasks
     accDescr: Flowchart with 5 nodes and 4 connections. Nodes: XAML view, TaskViewModel, SQLite repository, JSON settings, xUnit tests. Connections: XAML view to TaskViewModel, TaskViewModel to SQLite repository, TaskViewModel to JSON settings, TaskViewModel to xUnit tests.
     A["XAML view"]:::blue --> B["TaskViewModel"]:::orange

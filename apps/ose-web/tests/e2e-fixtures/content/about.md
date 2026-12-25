@@ -26,7 +26,7 @@ More soon.
 ## Diagram
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Visitor path to the Platform
   accDescr: A visitor reaches the Platform through the site.
   classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF

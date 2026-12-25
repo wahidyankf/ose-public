@@ -17,7 +17,7 @@ Git performs a three-way merge when two branches have diverged from a common anc
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 29: Three-Way Merge
     accDescr: Graph with 4 nodes and 4 connections. Nodes: Common Ancestor commit C1, feature branch commit C2, main branch commit C3, Merge Commit C4 = merge C2+C3. Connections: Common Ancestor commit C1 to feature branch commit C2, Common Ancestor commit C1 to main branch commit C3, feature branch commit C2 to Merge Commit C4 = merge C2+C3, main branch commit C3 to Merge Commit C4 = merge C2+C3.
     A["Common Ancestor<br/>commit C1"]
@@ -137,7 +137,7 @@ git status                                # => Output: nothing to commit, workin
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 31: git rebase
     accDescr: Graph with 3 nodes and 2 connections. Nodes: main: C1→C2→C3, feature before C1→C2→F1→F2, feature after rebase C1→C2→C3→F1→F2. Connections: main: C1→C2→C3 to feature before C1→C2→F1→F2 (git rebase main), feature before C1→C2→F1→F2 to feature after rebase C1→C2→C3→F1→F2.
     A["main: C1→C2→C3"]
@@ -345,7 +345,7 @@ Git tags mark specific commits as significant, typically for release versions. L
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 35: git tag
     accDescr: Graph with 3 nodes and 2 connections. Nodes: Commit C1, Lightweight Tag v1.0 → pointer only, Annotated Tag v2.0 → tag object +message +tagger. Connections: Commit C1 to Lightweight Tag v1.0 → pointer only, Commit C1 to Annotated Tag v2.0 → tag object +message +tagger.
     A["Commit C1"]
@@ -500,7 +500,7 @@ git branch -a                             # => Only live remote branches appear 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 38: git cherry-pick
     accDescr: Graph with 3 nodes and 2 connections. Nodes: feature branch C1→C2→C3(bugfix)→C4, main branch M1→M2, main after cherry-pick M1→M2→C3(bugfix copy). Connections: feature branch C1→C2→C3(bugfix)→C4 to main branch M1→M2 (cherry-pick C3), main branch M1→M2 to main after cherry-pick M1→M2→C3(bugfix copy).
     A["feature branch<br/>C1→C2→C3(bugfix)→C4"]
@@ -1243,7 +1243,7 @@ A tracking branch is a local branch that has an upstream relationship with a rem
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 52: Tracking Branches and Upstream Configuration
     accDescr: Graph with 3 nodes and 4 connections. Nodes: Local: main, Remote-tracking: origin/main, Remote: origin main branch. Connections: Local: main to Remote-tracking: origin/main (tracks (upstream)), Remote-tracking: origin/main to Remote: origin main branch (reflects), Remote: origin main branch to Remote-tracking: origin/main (git fetch), Local: main to Remote: origin main branch (git push).
     A["Local: main"]
@@ -1407,7 +1407,7 @@ git diff --ignore-space-at-eol            # => Ignores trailing whitespace only
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 55: git bisect
     accDescr: Graph with 5 nodes and 7 connections. Nodes: Start: bad=HEAD good=v1.0, Test midpoint commit M, M is bad: search earlier half, M is good: search later half, First bad commit found. Connections: Start: bad=HEAD good=v1.0 to Test midpoint commit M, Test midpoint commit M to M is bad: search earlier half (bug present), Test midpoint commit M to M is good: search later half (bug absent), M is bad: search earlier half to Test midpoint commit M, M is good: search later half to Test midpoint commit M, M is bad: search earlier half to First bad commit found, M is good: search later half to First bad commit found.
     A["Start: bad=HEAD<br/>good=v1.0"]

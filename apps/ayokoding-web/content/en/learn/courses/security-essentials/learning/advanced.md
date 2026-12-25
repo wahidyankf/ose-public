@@ -349,7 +349,7 @@ HTTP on the main thread.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 52: HSTS and the HTTP → HTTPS Redirect
     accDescr: Graph with 5 nodes and 4 connections. Nodes: browser request http://…, HTTP app port 5052, browser retries over HTTPS, HTTPS app port 5053, browser remembers: HTTPS-only for 1 year. Connections: browser request http://… to HTTP app port 5052, HTTP app port 5052 to browser retries over HTTPS (301 + Location: https://…), browser retries over HTTPS to HTTPS app port 5053, HTTPS app port 5053 to browser remembers: HTTPS-only for 1 year (Strict-Transport- Security header attached).
     A["browser request<br/>http://…"]:::blue --> B["HTTP app<br/>port 5052"]:::orange
@@ -2033,7 +2033,7 @@ minted, bounding the blast radius to the current access token's short remaining 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 65: A Token Revocation Strategy
     accDescr: Graph with 5 nodes and 4 connections. Nodes: POST /login, access_token (JWT, 5min) + refresh_token (opaque), POST /refresh with refresh_token, new access_token, 401 rejected. Connections: POST /login to access_token (JWT, 5min) + refresh_token (opaque), access_token (JWT, 5min) + refresh_token (opaque) to POST /refresh with refresh_token, POST /refresh with refresh_token to new access_token (not revoked), POST /refresh with refresh_token to 401 rejected (POST /admin/revoke then /refresh again).
     A["POST /login"]:::blue --> B["access_token (JWT,<br/>5min)<br/>+ refresh_token<br/>(opaque)"]:::orange
@@ -2194,7 +2194,7 @@ resource_ is being accessed.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 66: RBAC vs. ABAC Authorization
     accDescr: Graph with 5 nodes and 4 connections. Nodes: bob (editor) requests doc-1 (owned by alice), RBAC: role == editor/admin?, ABAC: owner == bob OR role == admin?, ALLOWED, DENIED. Connections: bob (editor) requests doc-1 (owned by alice) to RBAC: role == editor/admin?, bob (editor) requests doc-1 (owned by alice) to ABAC: owner == bob OR role == admin?, RBAC: role == editor/admin? to ALLOWED (yes), ABAC: owner == bob OR role == admin? to DENIED (no).
     A["bob (editor)<br/>requests doc-1<br/>(owned by alice)"]:::blue --> B{"RBAC:<br/>role ==<br/>editor/admin?"}:::orange
@@ -3113,7 +3113,7 @@ production) restores a single, correctly-enforced global limit.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 73: Distributed Rate Limiting
     accDescr: Graph with 5 nodes and 4 connections. Nodes: client requests (10 total), worker 1 local limiter, worker 2 local limiter, 5 allowed, 5 allowed (10 total -- BUG). Connections: client requests (10 total) to worker 1 local limiter, client requests (10 total) to worker 2 local limiter, worker 1 local limiter to 5 allowed (own count: 5/5), worker 2 local limiter to 5 allowed (10 total -- BUG) (own count: 5/5).
     C1["client requests<br/>(10 total)"]:::blue --> W1["worker 1<br/>local limiter"]:::orange
@@ -3226,7 +3226,7 @@ that point forward, and `verify()` pinpoints the exact index that was tampered w
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 74: Audit Log Integrity via Hash Chaining
     accDescr: Graph with 5 nodes and 4 connections. Nodes: entry 0 hash: 917e30..., entry 1 prev=917e30 hash: ae145f..., entry 2 prev=ae145f hash: 46d811..., entry 3 prev=46d811 hash: bcec0b..., verify() detects break at index 2. Connections: entry 0 hash: 917e30... to entry 1 prev=917e30 hash: ae145f..., entry 1 prev=917e30 hash: ae145f... to entry 2 prev=ae145f hash: 46d811..., entry 2 prev=ae145f hash: 46d811... to entry 3 prev=46d811 hash: bcec0b..., entry 2 prev=ae145f hash: 46d811... to verify() detects break at index 2 (content edited, hash NOT recomputed).
     E0["entry 0<br/>hash: 917e30..."]:::blue --> E1["entry 1<br/>prev=917e30<br/>hash: ae145f..."]:::blue

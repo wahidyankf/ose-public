@@ -23,8 +23,8 @@ The plan-execution Step 0 gate enters this worktree by default: it auto-provisio
 the worktree after the plan is archived and pushed. Propagation phases (6, 7) provision their own
 per-repo worktrees in `ose-primer` and `ose-infra`.
 
-See [Worktree Path Convention](../../../repo-governance/conventions/structure/worktree-path.md) and
-[Plans Organization Convention §Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
+See [Worktree Path Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/worktree-path.md) and
+[Plans Organization Convention §Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md#worktree-specification).
 
 ## Parallelization Model
 
@@ -390,7 +390,7 @@ until this plan's PR merges. See DD-10's bootstrap-timing paragraph for the full
       `agent-workflow-orchestration.md`: sharpen that the **PR** (not just the worktree) is the
       independent merge point — N parallel units → N PRs that review/gate/merge independently without
       blocking each other; each DAG leaf producing changes gets its own worktree + PR — cross-link
-      [Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+      [Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
       — acceptance: rationale names the PR as the enabler; link resolves
   - **Date**: 2026-07-20 — **Status**: DONE
   - **Files Changed**: `repo-governance/development/agents/agent-workflow-orchestration.md`
@@ -1496,7 +1496,7 @@ until this plan's PR merges. See DD-10's bootstrap-timing paragraph for the full
     checker/fixer clone of `ui-quality-gate.md`; it is a tester-driven loop. Citing a non-existent
     agent is anti-pattern AP-7.
   - _Naming_: follows the
-    [Workflow Naming Convention](../../../repo-governance/conventions/structure/workflow-naming.md)
+    [Workflow Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/workflow-naming.md)
 - [x] [AI] Create `repo-governance/workflows/api/README.md` _New file_ mirroring
       `repo-governance/workflows/ui/README.md`: frontmatter (`title: "API Workflows"`, `description`,
       `category: explanation`, `subcategory: workflows/api`, `tags`, `created`), an "Available
@@ -1733,7 +1733,7 @@ until this plan's PR merges. See DD-10's bootstrap-timing paragraph for the full
       top-level working tree, so `git -C ~/ose-projects/ose-primer status` fails with
       `fatal: this operation must be run in a work tree`. All file work happens inside a worktree.
       If this prints `false`, the topology changed — STOP and re-derive the commands below rather
-      than assuming. See [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)
+      than assuming. See [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
       §Sibling-Repo Relative Paths From Inside a Worktree, which records a real prior incident of
       silent stale-content propagation in a structurally identical tri-repo plan.
 - [ ] [AI] Fetch and provision the worktree at the repo-local `worktrees/<name>/` path:
@@ -1824,7 +1824,7 @@ until this plan's PR merges. See DD-10's bootstrap-timing paragraph for the full
       `fatal: this operation must be run in a work tree`. All file work happens inside a worktree.
       Note this repo's topology has CHANGED before (it was non-bare on 2026-07-02), so treat the
       check as live state — if it prints `false`, STOP and re-derive the commands below.
-      See [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)
+      See [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)
       §Sibling-Repo Relative Paths From Inside a Worktree.
 - [ ] [AI] Fetch and provision the worktree at the repo-local `worktrees/<name>/` path:
       `git -C ~/ose-projects/ose-infra fetch origin main` then
@@ -1903,7 +1903,7 @@ until this plan's PR merges. See DD-10's bootstrap-timing paragraph for the full
 ## Phase 8: Knowledge Capture
 
 > _Triage every surviving `learnings.md` entry before archival. See the
-> [Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md)._
+> [Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md)._
 
 - [ ] [AI] Apply the litmus test to every `learnings.md` entry — keep only if a durable surface would
       catch this automatically next time; discard the rest with a one-line reason — acceptance: every entry has a route or a discard reason

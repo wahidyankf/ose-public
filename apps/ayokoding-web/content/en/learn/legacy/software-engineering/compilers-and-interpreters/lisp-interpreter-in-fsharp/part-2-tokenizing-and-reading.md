@@ -67,7 +67,7 @@ atom    ::= number | string | boolean | symbol
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: CS Concept: Context-Free Grammars
     accDescr: Flowchart with 7 nodes and 7 connections. Nodes: s-expr, atom, list ( s-expr* ), number, symbol, string, boolean. Connections: s-expr to atom (is either), s-expr to list ( s-expr* ) (or), list ( s-expr* ) to s-expr (contains zero or more), atom to number, atom to symbol, atom to string, atom to boolean.
     SE["s-expr"]
@@ -121,7 +121,7 @@ and LispVal =
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-graph LR
+graph TD
     accTitle: The LispVal Type
     accDescr: Graph with 9 nodes and 8 connections. Nodes: LispVal discriminated union, Number of float e.g. Number 42.0, Str of string e.g. Str hello, Bool of bool Bool true /Bool false, Symbol of string e.g. Symbol x, List of LispVal list e.g. List [Symbol + Number 1], Lambda of string list × LispVal × Env params · body · captured env, Builtin of (LispVal list → LispVal) F function directly, Nil empty list (). Connections: LispVal discriminated union to Number of float e.g. Number 42.0, LispVal discriminated union to Str of string e.g. Str hello, LispVal discriminated union to Bool of bool Bool true /Bool false, LispVal discriminated union to Symbol of string e.g. Symbol x, LispVal discriminated union to List of LispVal list e.g. List [Symbol + Number 1], LispVal discriminated union to Lambda of string list × LispVal × Env params · body · captured env, LispVal discriminated union to Builtin of (LispVal list → LispVal) F function directly, LispVal discriminated union to Nil empty list ().
     LV["LispVal<br/>discriminated union"]
@@ -323,7 +323,7 @@ After Part 2, we can transform any valid Scheme expression from text into a stru
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
 %% Parses: (if (> x 0) x (- 0 x))
-graph LR
+graph TD
     accTitle: What We Have
     accDescr: Graph with 11 nodes and 10 connections. Nodes: List, Symbol: if, List - test, Symbol: gt, Symbol: x, Number: 0, Symbol: x, List - alternate, Symbol: minus, Number: 0, Symbol: x. Connections: List to Symbol: if, List to List - test, List to Symbol: x, List to List - alternate, List - test to Symbol: gt, List - test to Symbol: x, List - test to Number: 0, List - alternate to Symbol: minus, List - alternate to Number: 0, List - alternate to Symbol: x.
     root["List"]

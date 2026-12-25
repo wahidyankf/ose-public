@@ -591,7 +591,7 @@ course this one hands off to.
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
-graph LR
+graph TD
     accTitle: Worked Example 43: Where the Light Eval Gate Sits
     accDescr: Graph with 6 nodes and 7 connections. Nodes: First Working Model Call creating-ai-powered- apps, Light Eval Gate this course, co-09, Prompt Changes measured against the gate, Retrieval Added measured against the SAME gate, Agents Added measured against the SAME gate, Deep Evals deep course, co-12. Connections: First Working Model Call creating-ai-powered- apps to Light Eval Gate this course, co-09, Light Eval Gate this course, co-09 to Prompt Changes measured against the gate, Light Eval Gate this course, co-09 to Retrieval Added measured against the SAME gate, Light Eval Gate this course, co-09 to Agents Added measured against the SAME gate, Prompt Changes measured against the gate to Deep Evals deep course, co-12, Retrieval Added measured against the SAME gate to Deep Evals deep course, co-12, Agents Added measured against the SAME gate to Deep Evals deep course, co-12.
     M["First Working Model<br/>Call<br/>creating-ai-powered-<br/>apps"]:::brown

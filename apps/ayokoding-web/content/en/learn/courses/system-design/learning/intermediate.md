@@ -233,7 +233,7 @@ with the side effect. An in-memory set demonstrates the rule but not crash-safe 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Worked Example 38: Trace an edge-cache hit
     accDescr: Flowchart with 3 nodes and 4 connections. Nodes: User, Edge cache, Origin. Connections: User to Edge cache, Edge cache to User (hit), Edge cache to Origin (miss), Origin to Edge cache.
     U["User"]:::blue --> E{"Edge cache"}:::orange

@@ -48,7 +48,7 @@ Presentational and container component types:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Component Types
     accDescr: React Components leads to Presentational; React Components leads to Container; Presentational leads to Pure UI; Presentational leads to No Business Logic; Presentational leads to Receives Props; Container leads to State Management; and 2 more links.
     A[React Components] --> B[Presentational]
@@ -77,7 +77,7 @@ Custom hooks component type:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-graph LR
+graph TD
     accTitle: Component Types 2
     accDescr: React Components leads to Custom Hooks; Custom Hooks leads to Reusable Logic; Custom Hooks leads to State + Effects; Custom Hooks leads to No UI.
     A[React Components] --> D[Custom Hooks]

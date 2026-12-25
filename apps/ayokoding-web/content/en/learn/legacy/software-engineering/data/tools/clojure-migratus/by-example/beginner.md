@@ -73,7 +73,7 @@ Every Migratus migration consists of two SQL files: an `.up.sql` file that appli
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Migration pair relationship
-graph LR
+graph TD
     accTitle: Example 2: First Migration Pair
     accDescr: Graph with 3 nodes and 2 connections. Nodes: 001-create-users.up. sql, Database, 001-create-users. down.sql. Connections: 001-create-users.up. sql to Database (applies), 001-create-users. down.sql to Database (reverts).
     A[001-create-users.up.<br/>sql] -->|applies| B[(Database)]

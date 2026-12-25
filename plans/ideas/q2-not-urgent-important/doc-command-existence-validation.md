@@ -48,14 +48,14 @@ family already establishes the exact pattern to extend.
 
 - **rhino-cli `md * validate` family** — the existing link/heading/mermaid validators this new
   `md commands validate` extends.
-  [markdown quality](../../../repo-governance/development/quality/markdown.md)
+  [markdown quality](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/markdown.md)
 - **Rust doctests** — prior art for verifying documentation claims (code examples) against the real
   system, the same principle applied to cited commands.
   [doctests](https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html)
 - **markdownlint** — established mechanical validation of documentation against declared rules.
   [markdownlint](https://github.com/DavidAnson/markdownlint)
 - **Nx targets reference** — the canonical target doc that itself drifted, motivating a check
-  against the running project graph. [nx-targets](../../../repo-governance/development/infra/nx-targets.md)
+  against the running project graph. [nx-targets](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
 
 ## Proposed direction (sketch)
 

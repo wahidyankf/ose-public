@@ -120,7 +120,7 @@ replaces it with a diagram and a one-line caption.
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
 %% Shipment-event processing flow
-graph LR
+graph TD
     accTitle: Worked Scenario 21: Diagram Beats Prose
     accDescr: Graph with 9 nodes and 8 connections. Nodes: Order Service, Shipment API, Shipment DB, Event Bus, Notification Worker, NotifyGate, Customer, ParcelLink, Carrier Adapter. Connections: Order Service to Shipment API, Shipment API to Shipment DB, Shipment API to Event Bus, Event Bus to Notification Worker, Notification Worker to NotifyGate, NotifyGate to Customer, ParcelLink to Carrier Adapter, Carrier Adapter to Event Bus.
     Order["Order Service"]:::blue --> API["Shipment API"]:::blue

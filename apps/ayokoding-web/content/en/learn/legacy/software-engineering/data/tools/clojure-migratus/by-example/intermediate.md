@@ -147,7 +147,7 @@ DROP INDEX CONCURRENTLY IF EXISTS idx_products_name;
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
 %% Rollback: reverts one migration
-graph LR
+graph TD
     accTitle: Example 33: Rollback Command
     accDescr: Graph with 3 nodes and 3 connections. Nodes: schema_migrations table, Migration N, Database reverted. Connections: schema_migrations table to Migration N (find max applied id), Migration N to Database reverted (execute N.down.sql), Database reverted to schema_migrations table (delete row id=N).
     A[schema_migrations<br/>table] -->|find max applied id| B[Migration N]

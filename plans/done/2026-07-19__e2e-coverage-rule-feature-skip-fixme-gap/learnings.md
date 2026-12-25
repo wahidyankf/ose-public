@@ -10,5 +10,5 @@ of the existing `e2e-coverage` gap detector — lifting `@skip`/`@fixme` special
 `Scenario Outline` level to also cover `Rule:`/`Feature:`-level tags one AST level up — delivered
 under the established TDD + 3-repo byte-identity workflow with no new cross-cutting insight. Merged
 via PR #76 (`e21f7a212`, 2026-07-19). Per the
-[Knowledge Capture Convention](../../../repo-governance/development/quality/knowledge-capture.md),
+[Knowledge Capture Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/knowledge-capture.md),
 this explicit "none" record is the terminal KC state for this plan.

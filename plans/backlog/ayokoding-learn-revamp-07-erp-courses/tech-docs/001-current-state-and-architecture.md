@@ -81,7 +81,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Gray #808080
-flowchart LR
+flowchart TD
   accTitle: Pending-restructure mechanism removal
   accDescr: Plan 02 adds the marker field, the allowlist module, the marker rule R9, the flat render branches, and the marker scenarios. Plan 04 adds a flat roadmap mode. Plan 06 removes the accounting entries. This plan deletes everything that remains, in the same PR that fills the ERP courses and restructures the ERP paths.
   P02["plan 02 adds<br/>marker, allowlist,<br/>R9, flat branches,<br/>scenarios"] --> P06["plan 06 removes<br/>the two accounting<br/>entries"]

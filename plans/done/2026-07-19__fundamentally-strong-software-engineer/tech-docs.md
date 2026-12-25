@@ -507,7 +507,7 @@ No `apps/ayokoding-www/src/` files, no `project.json`, no new npm packages.
   permits it; ISO 27001 and SOC 2 TSC are named landscape context only, never reproduced (teachability
   test, not a cost test). [User decision]
 - **DD-22: the `specs` Gherkin-_authoring_ requirement does not apply to this plan.** Per the
-  [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md),
+  [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md),
   the Gherkin-companion requirement binds code changes under `apps/`/`libs/`; this plan touches zero
   files under `apps/ayokoding-www/src/` and adds no `project.json` targets — it is pure markdown
   content under `apps/ayokoding-www/content/`, so no new `.feature` files are authored. The
@@ -516,7 +516,7 @@ No `apps/ayokoding-www/src/` files, no `project.json`, no new npm packages.
   from executing the gate. [Repo-grounded — Feature Change Completeness Convention]
 - **DD-23: CVE-clean, current-version dependencies (HARD RULE).** Every tool/library/language version
   named in the content is the current stable release at authoring time and CVE-clean per the
-  [Dependency Bump Policy](../../../repo-governance/development/workflow/dependency-bump-policy.md)
+  [Dependency Bump Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
   sources (NVD, GitHub Advisories, Snyk, vendor pages, CISA KEV), verified by the DD-28 web-researcher
   sweep. Content never pins a reader to a version with a known unpatched CVE. [User decision]
 - **DD-24: Colocated runnable code as page bundles.** Every topic's runnable sources live in a
@@ -649,7 +649,7 @@ Each of the section's three learning formats gets its **own** `maker`/`checker`/
 quality-gate workflow, mirroring the existing By Example set — rather than routing concept/primer topics
 through the generic `general` agents. Formats and their trios: **By Example** (pre-existing:
 `apps-ayokoding-www-by-example-{maker,checker,fixer}` +
-[`ayokoding-web-swe-by-example-quality-gate`](../../../repo-governance/workflows/ayokoding-web/ayokoding-web-swe-by-example-quality-gate.md));
+[`ayokoding-web-swe-by-example-quality-gate`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ayokoding-web/ayokoding-web-swe-by-example-quality-gate.md));
 **Annotated-concept** (new trio + `ayokoding-web-annotated-concept-quality-gate`) — the **leadership
 no-code `‡`** variant is a validated **sub-mode** of this trio (20-30 scenarios, zero code), not a
 separate fourth trio (3-format decision); **Primer** (new trio + `ayokoding-web-primer-quality-gate`) for
@@ -751,7 +751,7 @@ non-Python-subject sense — both senses are documented in the prd primary-langu
 - Research: `web-researcher` (accuracy sweep, DD-28; also the facts-checker's delegate).
 - Skills: `docs-creating-by-example-tutorials`, `docs-creating-accessible-diagrams`,
   `apps-ayokoding-www-developing-content`.
-- Workflow: [`ayokoding-web-general-quality-gate`](../../../repo-governance/workflows/ayokoding-web/ayokoding-web-general-quality-gate.md)
+- Workflow: [`ayokoding-web-general-quality-gate`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/ayokoding-web/ayokoding-web-general-quality-gate.md)
   (per-topic + final, double-zero, strict), plus the per-format quality gates (DD-37):
   `ayokoding-web-swe-by-example-quality-gate` (existing), and the new
   `ayokoding-web-annotated-concept-quality-gate` + `ayokoding-web-primer-quality-gate` (created in Phase 0).
@@ -777,6 +777,6 @@ the two `_index.md` nav edits. No data migration, no build-config change, no run
   browser-rendered pages (94 topic folders × learning subtree + drill page + intra-topic capstone,
   10 inter-topic capstones, plus section landing/overview) plus 2 nav entries to the live
   ayokoding-www site, which is a user-facing feature change under
-  [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md)
+  [User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md)
   Rule 15 — content-only is not itself an exemption from Rule 15. See the finalization retest step in
   [delivery.md](./delivery.md).

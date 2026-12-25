@@ -134,7 +134,7 @@ Concretely, an agent MUST NOT run `git config --local user.name`/`user.email`, M
 inside a worktree), MUST NOT set the `--global`/`--system` identity, and MUST NOT edit a `[user]`
 section in `.git/config`. Commit identity always comes from the **developer's own global config**
 (`~/.gitconfig`, optionally via `includeIf "gitdir:…"` for per-tree identities). This mirrors the
-existing [no-real-`.env` agent guardrail](../../../repo-governance/conventions/security/secrets-and-env-standards.md).
+existing [no-real-`.env` agent guardrail](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md).
 **Scope:** this governs interactive agents working in a developer's repo/worktree — it does **_not_**
 forbid a CI workflow from configuring a service-account/bot identity in its own YAML (e.g. the
 `github-actions[bot]` identity used by the PR-gate format-commit-back). The rule is published in
@@ -722,7 +722,7 @@ is now the decision of record, not a recommendation. [Judgment call]
 
 This subsection extends the standard from target **names** to target **contents** and the testing
 architecture every project follows. It **revises** parts of
-[nx-targets.md](../../../repo-governance/development/infra/nx-targets.md) (which today says "expose
+[nx-targets.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) (which today says "expose
 only the targets you need" and treats no-op targets as anti-patterns); the revision is deliberate, to
 make `nx affected -t <target>` cover every project uniformly with no special-casing. [Judgment call]
 
@@ -777,7 +777,7 @@ project with both real suites, the `test:unit` and `test:integration` source glo
 
 **Three test levels consume the same Gherkin** — `test:unit`, `test:integration`, and `test:e2e`
 all consume the **same** feature files (driven by the same `@tag`, per
-[bdd-spec-test-mapping](../../../repo-governance/development/infra/bdd-spec-test-mapping.md)) from:
+[bdd-spec-test-mapping](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/bdd-spec-test-mapping.md)) from:
 
 - **apps** (domain-keyed, one tree per `apps/<domain>-*` family): `specs/apps/<domain>/behavior/<surface>/gherkin/**/*.feature` — each project consumes only its own `<surface>` (`be`, `app-web`, `platform-web`, …)
 - **libs** (per-project): `specs/libs/<lib>/behavior/gherkin/**/*.feature` — the `behavior/` wrapper now matches apps (identical structure); a lib's scenarios are its own, not family-shared
@@ -912,8 +912,8 @@ flowchart TD
 ## 5. Nx Target-Name Standard (Targets Invoked by Hooks/CI)
 
 The canonical naming scheme already lives in
-[repo-governance/development/infra/nx-targets.md](../../../repo-governance/development/infra/nx-targets.md)
-and [nx-target-naming.md](../../../repo-governance/development/infra/nx-target-naming.md): a
+[repo-governance/development/infra/nx-targets.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
+and [nx-target-naming.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-target-naming.md): a
 **lifecycle scheme** (`build`, `typecheck`, `lint`, `test:unit`, `test:integration`, `test:e2e`,
 `test:quick`, `format`, `format:check`, …) and the **`{domain}:{work}` scheme** for
 governance/validation targets (`specs:structure-validation`, `links:validation`, `env:validation`, …).

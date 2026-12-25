@@ -46,9 +46,9 @@ a migration guide, costs more than writing it down while it is in front of us.
 
 ## Prior art / precedents
 
-- **[Platform Bindings Catalog](../../../docs/reference/platform-bindings.md)** — the OpenCode row
+- **[Platform Bindings Catalog](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/docs/reference/platform-bindings.md)** — the OpenCode row
   and the Tool Translation section that state the v1 facts this migration would supersede.
-- **[Multi-Harness Binding Convention](../../../repo-governance/conventions/structure/multi-harness-binding.md)** —
+- **[Multi-Harness Binding Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/multi-harness-binding.md)** —
   Rules 4-5 (mechanical generation, parity guard) and Rule 9 (divergence triage) are the machinery a
   version bump would run through.
 - **[harness-converter-preserve-agent-mode](./harness-converter-preserve-agent-mode.md)** — the

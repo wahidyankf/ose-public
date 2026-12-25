@@ -16,7 +16,7 @@ This section covers intermediate system design concepts through 29 annotated exa
 Pub/sub decouples producers from consumers: a producer publishes a message to a topic, and all subscribers to that topic receive a copy independently. This differs from point-to-point queues where exactly one consumer receives each message. Pub/sub enables fan-out — one event notifying many downstream services simultaneously.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 29: Publish-Subscribe Pattern with Message Queue
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Producer OrderService, Topic order.created, Subscriber EmailService, Subscriber InventoryService, Subscriber AnalyticsService. Connections: Producer OrderService to Topic order.created (publish), Topic order.created to Subscriber EmailService (fan-out copy), Topic order.created to Subscriber InventoryService (fan-out copy), Topic order.created to Subscriber AnalyticsService (fan-out copy).
     P["Producer<br/>OrderService"]:::blue
@@ -1856,7 +1856,7 @@ print(f"  {moved}/{len(keys)} keys remapped (~{moved/len(keys)*100:.0f}%, expect
 The token bucket algorithm maintains a bucket that fills with tokens at a fixed rate. Each request consumes one token. If the bucket is empty, the request is rejected or queued. The bucket has a maximum capacity, allowing short bursts above the sustained rate — a key distinction from fixed-window rate limiting.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 36: Token Bucket Rate Limiter
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Incoming Requests, Token Bucket capacity=10 rate=5/sec, Allowed Requests, Rejected Requests (429). Connections: Incoming Requests to Token Bucket capacity=10 rate=5/sec (consume token), Token Bucket capacity=10 rate=5/sec to Allowed Requests (token available), Token Bucket capacity=10 rate=5/sec to Rejected Requests (429) (bucket empty).
     Req["Incoming<br/>Requests"]:::blue
@@ -2291,7 +2291,7 @@ print(f"  Bypass attempt: {'BYPASSED (bad)' if allowed else 'BLOCKED (correct)'}
 The circuit breaker pattern wraps external calls and tracks failures. After a failure threshold is reached, the circuit "opens" and rejects requests immediately without attempting the call — protecting the downstream service from overload. After a timeout, it enters "half-open" state to probe recovery.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 38: Circuit Breaker with Three States
     accDescr: Graph with 3 nodes and 4 connections. Nodes: CLOSED Normal operation, OPEN Fast fail (reject all), HALF-OPEN Probe recovery. Connections: CLOSED Normal operation to OPEN Fast fail (reject all) (failures >= threshold), OPEN Fast fail (reject all) to HALF-OPEN Probe recovery (timeout elapsed), HALF-OPEN Probe recovery to CLOSED Normal operation (probe succeeds), HALF-OPEN Probe recovery to OPEN Fast fail (reject all) (probe fails).
     Closed["CLOSED<br/>Normal operation"]:::teal

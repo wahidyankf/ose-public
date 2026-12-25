@@ -13,7 +13,7 @@ created: 2026-02-09
 ## Prerequisite Knowledge
 
 Complete the AyoKoding TDD learning path, then read the canonical
-[Behaviour-Driven Development standard](../../../../../repo-governance/development/behaviour-driven-development.md).
+[Behaviour-Driven Development standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md).
 
 ## Boundary
 
@@ -41,7 +41,7 @@ did not start is E2E, because the test observes a public boundary it does not ow
 Every applicable Integration scenario maps the owner's canonical `behaviours/` corpus to substantive
 `test:integration` proof. `test:behaviour:coverage` validates that mapping statically and never
 executes tests. A genuine boundary mismatch may use `@integration-exempt` only under the canonical
-[coverage and exemption contract](../../../../../repo-governance/development/behaviour-driven-development/coverage-exemptions-and-execution.md).
+[coverage and exemption contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development/coverage-exemptions-and-execution.md).
 
 Run impacted Integration tests during development and review. Integration runtime runs in the pull-request
 gate as `test:integration` for affected projects. Never place it in pre-commit, pre-push, or `test:quick`.

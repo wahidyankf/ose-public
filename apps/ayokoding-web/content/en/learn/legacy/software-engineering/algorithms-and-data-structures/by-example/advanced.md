@@ -163,7 +163,7 @@ Tabulation builds the solution table iteratively from the smallest subproblems u
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 59: Tabulation — Bottom-Up Knapsack
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Items + Capacity, dp table n x W+1, Maximum Value, Selected Items. Connections: Items + Capacity to dp table n x W+1 (fill table row by row), dp table n x W+1 to Maximum Value (read dp[n][W]), dp table n x W+1 to Selected Items (backtrack through table).
     A["Items + Capacity"] -->|fill table row by<br/>row| B["dp table n x W+1"]
@@ -586,7 +586,7 @@ LIS finds the length of the longest strictly increasing subsequence in an array.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 61: Longest Increasing Subsequence
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Input Array, Tails Array patience sort piles, Replace or Append, LIS Length. Connections: Input Array to Tails Array patience sort piles (process each element), Tails Array patience sort piles to Replace or Append (binary search for position), Replace or Append to LIS Length (length of tails array).
     A["Input Array"] -->|process each element| B["Tails Array<br/>patience sort piles"]
@@ -938,7 +938,7 @@ Dijkstra's algorithm finds the shortest path from a source vertex to all other v
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 63: Dijkstras Shortest Path
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Source Node dist=0, Min-Heap priority queue, Current Node, Neighbor v, Shortest Distances. Connections: Source Node dist=0 to Min-Heap priority queue (relax neighbors), Min-Heap priority queue to Current Node (pop smallest dist), Current Node to Neighbor v (update dist[v] if shorter), Neighbor v to Min-Heap priority queue (push updated dist), Current Node to Shortest Distances (all nodes settled).
     A["Source Node<br/>dist=0"] -->|relax neighbors| B["Min-Heap<br/>priority queue"]
@@ -1693,7 +1693,7 @@ Topological sort orders vertices of a directed acyclic graph (DAG) so that for e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 66: Topological Sort
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Compute In-Degrees, Queue, Add to Result, Check Neighbor In-Degree, Result or Cycle Detected. Connections: Compute In-Degrees to Queue (nodes with in-degree=0), Queue to Add to Result (process node), Add to Result to Check Neighbor In-Degree (decrement neighbor in-degrees), Check Neighbor In-Degree to Queue (in-degree becomes 0), Add to Result to Result or Cycle Detected (queue empty).
     A["Compute In-Degrees"] -->|nodes with<br/>in-degree=0| B["Queue"]
@@ -3547,7 +3547,7 @@ The Knuth-Morris-Pratt (KMP) algorithm finds all occurrences of a pattern in a t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 74: KMP String Search
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Pattern, LPS Array longest proper prefix-suffix, Text, KMP Search, Record position. Connections: Pattern to LPS Array longest proper prefix-suffix (build failure function), Text to KMP Search (slide with LPS on mismatch), LPS Array longest proper prefix-suffix to KMP Search, KMP Search to Record position (match found), KMP Search to KMP Search (shift by LPS[j-1]).
     A["Pattern"] -->|build failure<br/>function| B["LPS Array<br/>longest proper<br/>prefix-suffix"]
@@ -4317,7 +4317,7 @@ A monotonic stack maintains elements in monotone order (increasing or decreasing
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 78: Monotonic Stack — Next Greater Element
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Input Array, Monotonic Stack decreasing order, Pop: stack tops NGE is current element, Push current, NGE Result Array. Connections: Input Array to Monotonic Stack decreasing order (push to stack), Monotonic Stack decreasing order to Pop: stack tops NGE is current element (current > stack top), Monotonic Stack decreasing order to Push current (current <= stack top), Pop: stack tops NGE is current element to NGE Result Array (all elements popped).
     A["Input Array"] -->|push to stack| B["Monotonic Stack<br/>decreasing order"]
@@ -4637,7 +4637,7 @@ Radix sort sorts integers by processing individual digits from least significant
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 80: Radix Sort — Non-Comparative Linear Sort
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Input Array, Pass 1 sort by ones, Pass 2 sort by tens, Pass 3 sort by hundreds, Sorted Array. Connections: Input Array to Pass 1 sort by ones (sort by digit 0 LSD), Pass 1 sort by ones to Pass 2 sort by tens (sort by digit 1), Pass 2 sort by tens to Pass 3 sort by hundreds (sort by digit 2), Pass 3 sort by hundreds to Sorted Array (all digits processed).
     A["Input Array"] -->|sort by digit 0 LSD| B["Pass 1<br/>sort by ones"]
@@ -5583,7 +5583,7 @@ A\* combines Dijkstra's guaranteed shortest path with a heuristic estimate to th
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 85: A Search — Heuristic Pathfinding
     accDescr: Graph with 5 nodes and 5 connections. Nodes: Start Node f=g+h, Open Set min-heap by f, Update g-scores, Push to Open Set with new f, Reconstruct Path. Connections: Start Node f=g+h to Open Set min-heap by f (pop min f), Open Set min-heap by f to Update g-scores (explore neighbors), Update g-scores to Push to Open Set with new f (compute h heuristic), Push to Open Set with new f to Reconstruct Path (goal reached), Push to Open Set with new f to Open Set min-heap by f (not goal).
     A["Start Node<br/>f=g+h"] -->|pop min f| B["Open Set<br/>min-heap by f"]

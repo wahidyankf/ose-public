@@ -706,7 +706,7 @@ public class GlobalExceptionHandler {
 ## Progression Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Progression Diagram
     accDescr: Graph with 12 nodes and 9 connections. Nodes: Manual Try-Catch ServletException, Repetitive, Inconsistent, Mixed Concerns, @ExceptionHandler Controller-Level, Per Controller, Clean Methods, ErrorResponse, @ControllerAdvice Global Handlers, All Controllers, Consistency, Observability. Connections: Manual Try-Catch ServletException to Repetitive (50+ Lines/Method), Manual Try-Catch ServletException to Inconsistent (Duplicated Logic), Manual Try-Catch ServletException to Mixed Concerns (Coupled), @ExceptionHandler Controller-Level to Per Controller (Centralized), @ExceptionHandler Controller-Level to Clean Methods (Reusable), @ExceptionHandler Controller-Level to ErrorResponse (Type-Safe), @ControllerAdvice Global Handlers to All Controllers (Global), @ControllerAdvice Global Handlers to Consistency (Single Source), @ControllerAdvice Global Handlers to Observability (Metrics + Logging).
     A[Manual Try-Catch<br/>ServletException] -->|50+ Lines/Method| B[Repetitive]

@@ -195,7 +195,7 @@ is parameterized and awaited, and the schema is created idempotently inside the 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-graph LR
+graph TD
     accTitle: Example 22: A CRUD Create and Read Round Trip
     accDescr: Graph with 5 nodes and 4 connections. Nodes: POST /notes NoteIn body, INSERT row, 201 + Note, GET /notes/1, SELECT by id. Connections: POST /notes NoteIn body to INSERT row, INSERT row to 201 + Note, GET /notes/1 to SELECT by id, SELECT by id to 201 + Note.
     A["POST /notes<br/>NoteIn body"]:::blue --> B["INSERT row"]:::orange

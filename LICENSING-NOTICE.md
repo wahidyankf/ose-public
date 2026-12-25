@@ -12,7 +12,7 @@ per-directory LICENSE files currently contain identical MIT text; the override m
 preserved so future maintainers can relicense specific subdirectories independently if needed.
 E2E test suites (`apps/*-e2e/`) do not carry per-directory LICENSE files and fall back to the
 root LICENSE. See
-[Licensing Convention](./repo-governance/conventions/structure/licensing.md) for the complete
+[Licensing Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/licensing.md) for the complete
 exemption list.
 
 ## What This Means

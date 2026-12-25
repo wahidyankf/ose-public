@@ -39,4 +39,4 @@ Templates in this directory can be used as:
 ## Related Documentation
 
 - [Rust Programming Language Overview](../README.md) - Language documentation index
-- [File Naming Convention](../../../../../../repo-governance/conventions/structure/file-naming.md) - Naming patterns
+- [File Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md) - Naming patterns

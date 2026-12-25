@@ -37,7 +37,7 @@ By the end of this tutorial, you will have touchpoints for:
 ## Learning Path
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Learning Path
     accDescr: Graph with 13 nodes and 21 connections. Nodes: Quick Start: Clojure, Data Structures, Functions, Immutability, Sequences, Destructuring, Namespaces, Macros, State Management, Concurrency, Java Interop, Beginner Tutorial, and 1 more. Connections: Quick Start: Clojure to Data Structures, Quick Start: Clojure to Functions, Quick Start: Clojure to Immutability, Quick Start: Clojure to Sequences, Quick Start: Clojure to Destructuring, Quick Start: Clojure to Namespaces, Quick Start: Clojure to Macros, Quick Start: Clojure to State Management, Quick Start: Clojure to Concurrency, Quick Start: Clojure to Java Interop, Data Structures to Beginner Tutorial, Functions to Beginner Tutorial, and 9 more.
     A[Quick Start: Clojure] --> B[Data Structures]

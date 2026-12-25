@@ -57,7 +57,7 @@ The baseline bloat comes from unstripped debug builds, the whole dependency tree
   [`tech-docs.md` RA-1](./tech-docs.md#rejected-alternatives)). The logic now lives entirely inside
   `rhino-cli doctor`.
 - Any `package.json` edit — worktree provisioning already runs `npm run doctor -- --fix`
-  [Repo-grounded — [Worktree Toolchain Initialization](../../../repo-governance/development/workflow/worktree-setup.md)],
+  [Repo-grounded — [Worktree Toolchain Initialization](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/worktree-setup.md)],
   which reaches the doctor's `--fix` path with no wiring change.
 - Wiring `cargo-sweep` installation into `rhino-cli doctor`'s tool list — cleanup stays
   documented/manual.

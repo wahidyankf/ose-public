@@ -48,7 +48,7 @@ fallback branch. (co-01)
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
     accTitle: Worked Example 3: Draw defense in depth
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Untrusted request, Validation, Authorization, Audit and alert. Connections: Untrusted request to Validation, Validation to Authorization, Authorization to Audit and alert.
     A["Untrusted request"]:::orange --> B["Validation"]:::blue --> C["Authorization"]:::teal --> D["Audit and alert"]:::purple

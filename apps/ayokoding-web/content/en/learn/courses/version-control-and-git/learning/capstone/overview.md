@@ -17,7 +17,7 @@ would target.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Goal
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Step 1 Hunk-staged commit history, Step 2 Branch + forced conflict + merge, Step 3 Interactive rebase + reflog recovery, Step 4 Pre-commit hook + PR merge + push. Connections: Step 1 Hunk-staged commit history to Step 2 Branch + forced conflict + merge, Step 2 Branch + forced conflict + merge to Step 3 Interactive rebase + reflog recovery, Step 3 Interactive rebase + reflog recovery to Step 4 Pre-commit hook + PR merge + push.
     A["Step 1<br/>Hunk-staged commit<br/>history"]:::blue

@@ -151,7 +151,7 @@ Every S-expression is a tree. `(+ (* 2 3) (- 5 1))` parses into:
 
 ```mermaid
 %% Color palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161, Gray #808080
-graph LR
+graph TD
     accTitle: S-Expressions as Trees
     accDescr: Graph with 10 nodes and 9 connections. Nodes: List, Symbol +, List, List, Symbol *, Number 2, Number 3, Symbol -, Number 5, Number 1. Connections: List to Symbol +, List to List, List to List, List to Symbol *, List to Number 2, List to Number 3, List to Symbol -, List to Number 5, List to Number 1.
     root["List"]

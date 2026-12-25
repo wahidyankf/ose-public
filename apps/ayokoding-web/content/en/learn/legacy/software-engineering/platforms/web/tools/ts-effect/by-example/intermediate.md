@@ -27,7 +27,7 @@ A scoped Layer acquires a resource when the layer is built and releases it when 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 28: Scoped Layers — Resource Lifecycle Management
   accDescr: Graph with 4 nodes and 3 connections. Nodes: Layer.scoped (acquire), Resource in use, release (always runs), Error or interrupt. Connections: Layer.scoped (acquire) to Resource in use (resource open), Resource in use to release (always runs) (Scope closes), Error or interrupt to release (always runs) (Scope closes).
   A["Layer.scoped<br/>(acquire)"] -->|"resource open"| B["Resource<br/>in use"]
@@ -290,7 +290,7 @@ Effect.runPromise(parallel).then((results) => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 31: Fiber — Forking and Joining
   accDescr: Graph with 4 nodes and 4 connections. Nodes: parent fiber, child fiber (runs concurrently), parent work, child result (await at join point). Connections: parent fiber to child fiber (runs concurrently) (Fiber.fork), parent fiber to parent work (continues), child fiber (runs concurrently) to child result (await at join point) (Fiber.join), parent work to child result (await at join point).
   A["parent fiber"] -->|"Fiber.fork"| B["child fiber<br/>(runs concurrently)"]
@@ -461,7 +461,7 @@ const structuredProgram = Effect.scoped(
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 33: Schedule Basics — recurs, spaced, exponential
   accDescr: Graph with 6 nodes and 5 connections. Nodes: effect fails, retry 1, retry 2, retry 3, propagate failure, success. Connections: effect fails to retry 1 (Schedule.recurs(3)), retry 1 to retry 2 (still fails), retry 2 to retry 3 (still fails), retry 3 to propagate failure (still fails), retry 2 to success (succeeds).
   A["effect<br/>fails"] -->|"Schedule.recurs(3)"| B["retry 1"]
@@ -669,7 +669,7 @@ Effect.runSync(program);
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 36: Queue — Concurrent Message Passing
   accDescr: Graph with 4 nodes and 3 connections. Nodes: Producer fiber, Queue (bounded/unbounded), Consumer fiber, Producer 2. Connections: Producer fiber to Queue (bounded/unbounded) (Queue.offer), Queue (bounded/unbounded) to Consumer fiber (Queue.take (blocks if empty)), Producer 2 to Queue (bounded/unbounded) (Queue.offer).
   A["Producer<br/>fiber"] -->|"Queue.offer"| B["Queue<br/>(bounded/unbounded)"]
@@ -755,7 +755,7 @@ const slidingQueue = Queue.sliding<number>(100);
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 37: PubSub — Broadcast Messaging
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Publisher fiber, PubSub (topic), Subscriber 1 Queue, Subscriber 2 Queue, Subscriber 3 Queue. Connections: Publisher fiber to PubSub (topic) (PubSub.publish), PubSub (topic) to Subscriber 1 Queue (broadcast), PubSub (topic) to Subscriber 2 Queue (broadcast), PubSub (topic) to Subscriber 3 Queue (broadcast).
   A["Publisher<br/>fiber"] -->|"PubSub.publish"| B["PubSub<br/>(topic)"]
@@ -1333,7 +1333,7 @@ console.log(Chunk.toArray(doubled));
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 45: Stream — Creating and Running Streams
   accDescr: Graph with 5 nodes and 4 connections. Nodes: Stream.make or Stream.fromIterable, element 1, element 2, element N, final result. Connections: Stream.make or Stream.fromIterable to element 1 (lazy pull), element 1 to element 2, element 2 to element N, element N to final result (Stream.runCollect or runFold).
   A["Stream.make<br/>or<br/>Stream.fromIterable"] -->|"lazy pull"| B["element 1"]
@@ -1417,7 +1417,7 @@ Stream transformations build data pipelines over sequences. Like Effect's `map` 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 46: Stream Transformations — map, filter, flatMap
   accDescr: Graph with 4 nodes and 3 connections. Nodes: Stream<A>, Stream<B>, Stream<B> (subset), Stream<C> (flattened). Connections: Stream<A> to Stream<B> (Stream.map(f)), Stream<B> to Stream<B> (subset) (Stream.filter(p)), Stream<B> (subset) to Stream<C> (flattened) (Stream.flatMap(g)).
   A["Stream&lt;A&gt;"] -->|"Stream.map(f)"| B["Stream&lt;B&gt;"]
@@ -2036,7 +2036,7 @@ const withTimeout = Effect.race(
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 55: Effect.acquireUseRelease — Safe Resource Patterns
   accDescr: Graph with 4 nodes and 4 connections. Nodes: acquire (open resource), use(resource) (your logic), release(resource) (guaranteed cleanup), release not called. Connections: acquire (open resource) to use(resource) (your logic) (success), use(resource) (your logic) to release(resource) (guaranteed cleanup) (always), acquire (open resource) to release not called (acquire fails), use(resource) (your logic) to release(resource) (guaranteed cleanup) (use fails or interrupt).
   A["acquire<br/>(open resource)"] -->|"success"| B["use(resource)<br/>(your logic)"]

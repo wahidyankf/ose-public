@@ -629,7 +629,7 @@ Use unstable_cache to cache expensive operations with custom keys and revalidati
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 57: Custom Cache with unstablecache
   accDescr: Graph with 7 nodes and 7 connections. Nodes: Request, Cache hit?, Return cached data, Run expensive query, Store in cache, revalidateTag, Invalidate cache entry. Connections: Request to Cache hit?, Cache hit? to Return cached data (Yes), Cache hit? to Run expensive query (No), Run expensive query to Store in cache, Store in cache to Return cached data, revalidateTag to Invalidate cache entry, Invalidate cache entry to Cache hit?.
   A[Request] --> B{Cache hit?}
@@ -829,7 +829,7 @@ Use dynamic rendering modes to opt out of static generation for specific pages. 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 59: Force Dynamic Rendering
   accDescr: Graph with 6 nodes and 3 connections. Nodes: Build time render, Per-request render, Always from cache, cookies/headers, force-dynamic, force-static. Connections: cookies/headers to Per-request render (auto-detects), force-dynamic to Per-request render, force-static to Build time render.
   subgraph Static["Static (default)"]
@@ -1145,7 +1145,7 @@ Generate dynamic OpenGraph images for social media sharing. Perfect for blog pos
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 63: Dynamic OpenGraph Images
   accDescr: Graph with 6 nodes and 5 connections. Nodes: Social share, GET /api/og?title=..., ImageResponse JSX, PNG image generated, Cached at edge CDN, Social preview rendered. Connections: Social share to GET /api/og?title=..., GET /api/og?title=... to ImageResponse JSX, ImageResponse JSX to PNG image generated, PNG image generated to Cached at edge CDN, Cached at edge CDN to Social preview rendered.
   A[Social share] --> B[GET<br/>/api/og?title=...]
@@ -1716,7 +1716,7 @@ Combine static shell with dynamic content for best of both worlds. Static parts 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 69: Partial Prerendering Pattern
   accDescr: Graph with 6 nodes and 5 connections. Nodes: Header, Navigation, Footer, User Cart, Recommendations, Complete Page. Connections: Header to Complete Page, Navigation to Complete Page, Footer to Complete Page, User Cart to Complete Page, Recommendations to Complete Page.
   subgraph Static["Static (CDN cached)"]
@@ -1836,7 +1836,7 @@ Chain multiple middleware functions for composable request processing. Cleaner t
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 70: Middleware Chaining Pattern
   accDescr: Graph with 7 nodes and 6 connections. Nodes: Request, Auth Check, Rate Limit Check, 401 Redirect, Add Headers, 429 Too Many Requests, Route Handler. Connections: Request to Auth Check, Auth Check to Rate Limit Check (pass), Auth Check to 401 Redirect (fail), Rate Limit Check to Add Headers (pass), Rate Limit Check to 429 Too Many Requests (fail), Add Headers to Route Handler.
   A[Request] --> B[Auth Check]
@@ -1960,7 +1960,7 @@ Implement multi-step form wizard using Server Actions and session storage. Maint
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
   accTitle: Example 71: Multi-Step Form with Server Actions
   accDescr: Graph with 5 nodes and 6 connections. Nodes: Step 1: Personal Info, Step 2: Donation Amount, Step 3: Payment Method, Server Action: process, Success Page. Connections: Step 1: Personal Info to Step 2: Donation Amount (Next), Step 2: Donation Amount to Step 3: Payment Method (Next), Step 3: Payment Method to Server Action: process (Submit), Server Action: process to Success Page, Step 2: Donation Amount to Step 1: Personal Info (Back), Step 3: Payment Method to Step 2: Donation Amount (Back).
   A[Step 1: Personal<br/>Info] -->|Next| B[Step 2: Donation<br/>Amount]

@@ -254,7 +254,7 @@ Sometimes you need to mock some exports while keeping others real. `vi.importAct
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 34: Mocking Module Factories with Partial Mocking
     accDescr: Graph with 6 nodes and 5 connections. Nodes: vi. importActual(), Real Module Exports, Spread ...actual, vi.fn(), Mock Override, Partial Mock Real + Mock. Connections: vi. importActual() to Real Module Exports, Real Module Exports to Spread ...actual, vi.fn() to Mock Override, Spread ...actual to Partial Mock Real + Mock, Mock Override to Partial Mock Real + Mock.
     A["vi.<br/>importActual#40;#41;"] --> B["Real Module Exports"]
@@ -1498,7 +1498,7 @@ describe("reporter demonstration", () => {
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 50: Concurrent Tests
     accDescr: Graph with 4 nodes and 3 connections. Nodes: describe.concurrent, Test 1 (parallel), Test 2 (parallel), Test 3 (parallel). Connections: describe.concurrent to Test 1 (parallel), describe.concurrent to Test 2 (parallel), describe.concurrent to Test 3 (parallel).
     A["describe.concurrent"] --> B["Test 1<br/>#40;parallel#41;"]
@@ -1577,7 +1577,7 @@ Vitest provides `expectTypeOf` for testing TypeScript types at compile time. The
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 51: expectTypeOf - Compile-Time Type Assertions
     accDescr: Graph with 6 nodes and 5 connections. Nodes: expectType Of(value), Compile-Time Type Check, toBeString(), toBeNumber(), toEqualType Of<T>(), toHave Property(). Connections: expectType Of(value) to Compile-Time Type Check, Compile-Time Type Check to toBeString(), Compile-Time Type Check to toBeNumber(), Compile-Time Type Check to toEqualType Of<T>(), Compile-Time Type Check to toHave Property().
     A["expectType<br/>Of#40;value#41;"] --> B["Compile-Time<br/>Type Check"]

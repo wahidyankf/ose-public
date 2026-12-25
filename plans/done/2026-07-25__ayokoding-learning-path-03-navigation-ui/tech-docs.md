@@ -566,7 +566,7 @@ Four rules make the fixtures trustworthy rather than a self-fulfilling stub:
   `assets/src/<same-stem>.html`; the eight pre-existing files were renamed into the scheme and every
   `![]()` reference updated; four new stems (`category-landing-option-{a,b}`,
   `arc-landing-option-{a,b}`) were added for the two new screen types. `.png` only, per the
-  [UI Mockups convention](../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope).
+  [UI Mockups convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#ui-mockups-in-plan-docs-principles-in-practice-and-scope).
   Delivery enumerates the renders **one checkbox per asset** — a coarse "render all mockups" step can
   be ticked with most of the set missing.
 
@@ -827,7 +827,7 @@ attribute. See [brd.md §Business-Scope Non-Goals](./brd.md#business-scope-non-g
 ## UI-gate and API-gate posture (R9)
 
 Both postures are declared explicitly. Per the
-[api-quality-gate workflow](../../../repo-governance/workflows/api/api-quality-gate.md)'s
+[api-quality-gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/api/api-quality-gate.md)'s
 §Relationship to Other Gates, a plan bearing neither surface **is not thereby exempt** — exemption
 belongs only to a plan with no reachable behavioural delta at all, and it must be stated here. This
 plan is the special case among the programme's seven sibling plans: it bears the UI surface, so it
@@ -874,6 +874,6 @@ workflow's §Relationship to Other Gates calls exemption-eligible.
 
 **Rule-16 API exploratory retest — not applicable.** No REST or GraphQL endpoint changes;
 `api-exploratory-tester` has nothing to exercise. (Recorded per
-[Manual Verification & CI Blockers](../../../AGENTS.md#manual-verification--ci-blockers), matching the
+[Manual Verification & CI Blockers](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#manual-verification--ci-blockers), matching the
 "recorded as a decision, not an oversight" pattern already used for Phase 5's "Manual API verification
 is not applicable" note.)

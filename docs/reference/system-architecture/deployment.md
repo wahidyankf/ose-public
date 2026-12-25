@@ -16,7 +16,7 @@ Deployment architecture, environment branches, and Vercel configuration for the 
 ## Deployment Diagram
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Deployment Diagram
     accDescr: main branch Trunk-Based Dev leads to prod-organiclever-www Deploy Only via Merge/Push; and 6 more links.
     subgraph "Source Control"

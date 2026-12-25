@@ -8,7 +8,7 @@ This is a **governance/documentation** change plus one **CI-config** change. It 
 `.github/workflows/main-ci.yml` in all three repos. It ships **no** application or library code, so:
 
 - **Specs & Gherkin Delivery is exempt** — no observable behavior in `apps/`/`libs/`/`specs/` changes.
-  Stated here per the [Feature Change Completeness Convention](../../../repo-governance/development/quality/feature-change-completeness.md)
+  Stated here per the [Feature Change Completeness Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
   two-paths rule. [Repo-grounded]
 - **UI-design-funnel is exempt** — no user-facing screens or components under `apps/`/`libs/`.
 - **Manual UI/API verification is exempt** — no UI or API surface touched.
@@ -58,7 +58,7 @@ worktree — is the parallelism enabler. N parallel units become **N PRs that re
 INDEPENDENTLY** without blocking each other; that independent-merge property is precisely why the
 default is worktree-**to-PR**. Each DAG leaf that produces changes gets its own worktree + PR.
 Strengthen the rationale in the orchestration surface and cross-link the
-[Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode) section. [Repo-grounded]
+[Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode) section. [Repo-grounded]
 
 ### Delta 3 — same-machine, concurrent-actors assumption (NEW explicit)
 
@@ -157,7 +157,7 @@ no tool-specific command spellings):
 
 Prefer additive/non-destructive operations; **stage explicit paths only** (see the whole-tree-staging
 rule below); operate only within your **own** worktree. Cross-links the existing
-[Git Push Safety Convention](../../../repo-governance/development/workflow/git-push-safety.md) as the
+[Git Push Safety Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-safety.md) as the
 remote-side companion (this new rule owns the local/shared-machine side) and the stage-explicit-paths
 guidance.
 
@@ -263,7 +263,7 @@ each worktree removal:
   each repo's own environment-branch set rather than assuming this exact pattern is universal).
 - **Jurisdiction note**: `git push origin --delete <branch>` is remote-ref deletion, not
   history-rewriting force-push; it is deliberately **outside** the
-  [Git Push Safety Convention](../../../repo-governance/development/workflow/git-push-safety.md)'s
+  [Git Push Safety Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/git-push-safety.md)'s
   explicit-per-instance-approval gate (which is scoped to `--force`/`--force-with-lease`/`--no-verify`
   only — see its Covered Operations table), and is instead safety-gated by **this convention's own**
   merged-check requirement above. This is the single authority for remote branch deletion; Delta 4's
@@ -338,7 +338,7 @@ fans out to, capped at N. Concretely:
 
 Home: the DAG rule lands in `agent-workflow-orchestration.md` and `parallel-by-default.md` (general
 norm), with the delivery-checklist expression documented in the
-[Plans Organization Convention](../../../repo-governance/conventions/structure/plans.md). [Repo-grounded]
+[Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md). [Repo-grounded]
 
 ### Delta 7 — background-slot preference + bounded status cadence (NEW)
 
@@ -354,7 +354,7 @@ Two orchestration-behavior rules folded into the same surfaces (`parallel-by-def
 - **Status-update cadence**: while there are active/open task-list items, the orchestrator gives the
   user a progress update every **3-5 minutes — not faster** (informed without spam; no
   update-storming on every micro-event). Tie this to the
-  [Task List Discipline](../../../repo-governance/development/practice/task-list-discipline.md) convention. [Repo-grounded]
+  [Task List Discipline](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/task-list-discipline.md) convention. [Repo-grounded]
 
 ### Delta 8 — PR merge preconditions (NEW hardened done-gate)
 
@@ -371,7 +371,7 @@ with `origin/main` before merge" clause and clause **(e)** are both **NEW**.
 > 5/6/7 merge checkboxes use the identical lettering. Any future edit must change both together — an
 > earlier revision let this list run (a)-(d) while `delivery.md` ran (a)-(e), so both cited "Delta 8"
 > while disagreeing on what (b), (c), and (d) meant. Encode into the
-> [PR Review Quality Gate workflow](../../../repo-governance/workflows/pr/pr-review-quality-gate.md) and
+> [PR Review Quality Gate workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/pr/pr-review-quality-gate.md) and
 > the Delivery Mode **done-definition** (`AGENTS.md` §Git Workflow §Delivery Mode + the Plans
 > Convention). Cross-links `git-push-safety.md` and the new `no-destructive-git-operations.md` for the
 > non-destructive update requirement. [Repo-grounded — the workflow file exists]
@@ -481,7 +481,7 @@ plan conventions:
   DAG-governs-fan-out principle, Delta 6/DD-7).
 
 Home: the plan-planning workflow (`repo-governance/workflows/plan/plan-planning.md`), the
-[Plans Organization Convention](../../../repo-governance/conventions/structure/plans.md), and the
+[Plans Organization Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans.md), and the
 Delivery-Mode/worktree guidance; cross-linked from the N+1 orchestration surface. [Repo-grounded]
 
 ### Delta 11 — surface-conditional UI / API tester gates (NEW rule + NEW `workflows/api/` dir)
@@ -517,7 +517,7 @@ The brief described `repo-governance/workflows/ui/ui-quality-gate.md` as the
   to zero findings (`max-iterations` default 7, `mode` default `strict`). It never opens a browser.
 - **The tester triad** lives in **`web/web-ux-test-fixing-planning.md`** (`Default 1`, the three
   testers run SEQUENTIALLY) — the _running-UI_ gate, already bound as Rule 15 of the
-  [User-Facing Delivery Hardening Convention](../../../repo-governance/development/quality/user-facing-delivery-hardening.md).
+  [User-Facing Delivery Hardening Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/user-facing-delivery-hardening.md).
 
 Both are genuine UI gates at different layers, so the rule requires **both** for a UI-bearing plan:
 `ui-quality-gate.md` for the static component layer, `web-ux-test-fixing-planning.md` for the running
@@ -565,7 +565,7 @@ This plan therefore **creates two new files**:
 
 **Executor**: `repo-workflow-maker` (workflow authoring is its remit), validated by
 `repo-workflow-checker` [Repo-grounded — both agent files exist]. The
-[Workflow Naming Convention](../../../repo-governance/conventions/structure/workflow-naming.md)
+[Workflow Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/workflow-naming.md)
 applies to the new file names.
 
 **Wiring**: the conditional rule is stated in `plan/plan-execution.md` and `plan/plan-planning.md`
@@ -596,7 +596,7 @@ another per-plan exception.
   (Delta 10). With phases landing continuously, a human merge gate per phase would serialize the whole
   point of incremental delivery back onto one person's availability.
 
-**Surfaces**: [Plans Organization Convention §Delivery Mode](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
+**Surfaces**: [Plans Organization Convention §Delivery Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)
 (the definitional home of the `[HUMAN]`-merge default), `pr/pr-review-quality-gate.md` (the merge-gate
 done-definition), `plan/plan-execution.md` + `plan/plan-planning.md`, and every `*-to-pr` reference
 that currently hardcodes `[HUMAN]` merge. Propagated to all three repos in Phases 6/7.
@@ -782,7 +782,7 @@ stateDiagram-v2
 
 The N+1 / DAG / worktree model **can** be stated vendor-neutrally and capability-gated (confirmed by a
 `web-researcher` survey of 11 harnesses). Per the
-[Governance Vendor-Independence Convention](../../../repo-governance/conventions/structure/governance-vendor-independence.md),
+[Governance Vendor-Independence Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/governance-vendor-independence.md),
 the governance **prose** carries **no vendor names and no hardcoded numeric caps** — if a numeric
 ceiling is ever needed it belongs in a platform-binding file, not in `repo-governance/`.
 
@@ -881,7 +881,7 @@ verbatim excerpts in the "Currency gap to flag" paragraph above.
   gates green) — this is a recurring, explicitly-authorized exception across this maintainer's plans,
   not a one-off invention for this plan. Authorizing context: explicit maintainer instruction at
   this plan's authoring time. Scope: this deviation is per-plan, not a rule change — it does NOT
-  amend the [Delivery Mode convention](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)'s
+  amend the [Delivery Mode convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode)'s
   `[HUMAN]`-merge default for `*-to-pr` plans generally; other plans still require `[HUMAN]` merge
   unless they carry the same explicit authorization. Applies to: the merge checkboxes in `delivery.md`
   Phase 5, Phase 6, and Phase 7 (each cross-references DD-10), and the `## Delivery Mode:
@@ -904,7 +904,7 @@ verbatim excerpts in the "Currency gap to flag" paragraph above.
   execution" note in `delivery.md`'s `## Delivery Mode` section). Authorizing context: this is an
   architectural consequence of this specific plan's tri-repo shape, not a general precedent — a
   single-repo `*-to-pr` plan MUST still fold its archival step into the delivering PR per the
-  [Delivery Mode convention](../../../repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
+  [Delivery Mode convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/delivery-mode-the-four-modes.md#delivery-mode).
   Applies to: `delivery.md`'s Plan Archival section (cross-references DD-11) and the "Plan-doc
   authoring vs plan execution" note.
 

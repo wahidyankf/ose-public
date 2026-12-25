@@ -51,7 +51,7 @@ This tutorial targets the current major versions as of 2026. Understanding break
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Version Landscape
     accDescr: Graph with 4 nodes and 0 connections. Nodes: pandas 3.0.2 CoW enforced New string dtype, numpy 2.4.4 np.float64 not np.float_ np.nan not np.NaN, scikit-learn 1.8.0 set_output pandas HistGradientBoosting, polars 1.40.1 group_by not groupby Lazy evaluation.
     A["pandas 3.0.2<br/>CoW enforced<br/>New string dtype"]

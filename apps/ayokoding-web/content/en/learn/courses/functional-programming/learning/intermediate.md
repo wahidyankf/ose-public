@@ -121,7 +121,7 @@ than traversing to count nodes.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 30: O Sharing on a Persistent Linked List
     accDescr: Flowchart with 3 nodes and 2 connections. Nodes: version_b head=2, length=2, version_a head=1, length=1, None empty list. Connections: version_b head=2, length=2 to version_a head=1, length=1 (tail), version_a head=1, length=1 to None empty list (tail).
     B["version_b<br/>head=2, length=2"]:::orange -->|tail| A["version_a<br/>head=1, length=1"]:::blue
@@ -467,7 +467,7 @@ applying the rightmost function first to match ordinary mathematical composition
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 34: compose Folds a List of Functions
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: x = 3, add_one(x) = 4, double(4) = 8, square(8) = 64. Connections: x = 3 to add_one(x) = 4, add_one(x) = 4 to double(4) = 8, double(4) = 8 to square(8) = 64.
     X["x = 3"]:::blue --> A["add_one#40;x#41;<br/>= 4"]:::orange
@@ -726,7 +726,7 @@ total -- and confirms the three-stage pipeline matches an equivalent single comp
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 37: Chaining map, filter, and reduce
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: orders 6 values, map(doubled) 6 values, filter(>20) 3 values, reduce(sum) 110. Connections: orders 6 values to map(doubled) 6 values, map(doubled) 6 values to filter(>20) 3 values, filter(>20) 3 values to reduce(sum) 110.
     O["orders<br/>6 values"]:::blue --> M["map#40;doubled#41;<br/>6 values"]:::orange
@@ -811,7 +811,7 @@ touched to satisfy three `next()` calls.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 38: A Lazy map/filter Pipeline Pulled by next
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: logged_ source() range 1..999, map(n * 2), filter(n 4 == 0), 4, 8, 12. Connections: logged_ source() range 1..999 to map(n * 2) (pulled one at a time), map(n * 2) to filter(n 4 == 0) (pulled one at a time), filter(n 4 == 0) to 4, 8, 12 (next() x3).
     Src["logged_<br/>source#40;#41;<br/>range 1..999"]:::blue -->|pulled one at a time| Map["map#40;n * 2#41;"]:::orange
@@ -1723,7 +1723,7 @@ method, and confirms `map` transforms a present value but is a safe no-op on an 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 48: A Hand-Rolled Some/Nothing With map
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: Some(5), Some(6), Nothing(), Nothing(). Connections: Some(5) to Some(6) (map(+1)), Nothing() to Nothing() (map(+1) skipped).
     S["Some#40;5#41;"]:::blue -->|map#40;+1#41;| S2["Some#40;6#41;"]:::blue
@@ -1830,7 +1830,7 @@ attempting the second lookup.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Gray #808080
-flowchart LR
+flowchart TD
     accTitle: Example 49: Chaining Option-Returning Lookups
     accDescr: Flowchart with 5 nodes and 3 connections. Nodes: find users, ana, find cities, jakarta, hit, find users, budi, miss. Connections: find users, ana to find cities, jakarta (Some(jakarta)), find cities, jakarta to hit (Some(Jakarta, Indonesia)), find users, budi to miss (Nothing() short-circuits).
     U["find users, 'ana'"]:::blue -->|"Some('jakarta')"| C["find cities,<br/>'jakarta'"]:::orange
@@ -1944,7 +1944,7 @@ a caller can inspect which one it got with a plain `isinstance` check, no `try`/
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 50: A Hand-Rolled Ok/Err Result Type
     accDescr: Flowchart with 4 nodes and 2 connections. Nodes: divide(10, 2), Ok(5.0), divide(10, 0), Err(division by zero). Connections: divide(10, 2) to Ok(5.0) (success), divide(10, 0) to Err(division by zero) (failure).
     D1["divide#40;10, 2#41;"]:::blue -->|success| Ok1["Ok#40;5.0#41;"]:::blue
@@ -2160,7 +2160,7 @@ means the second is never even attempted.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-flowchart LR
+flowchart TD
     accTitle: Example 52: A Validation Pipeline Threading Result
     accDescr: Flowchart with 6 nodes and 5 connections. Nodes: validate_form, validate_name, validate_age, failure track, success, failure track. Connections: validate_form to validate_name, validate_name to validate_age (Ok), validate_name to failure track (Err), validate_age to success (Ok), validate_age to failure track (Err).
     Start["validate_form"]:::blue --> N["validate_name"]:::blue
@@ -2286,7 +2286,7 @@ not the SAME object.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 53: The Functor Identity Law by Example
     accDescr: Flowchart with 2 nodes and 2 connections. Nodes: Box(42), Box(42). Connections: Box(42) to Box(42) (map(identity)), Box(42) to Box(42) (equals).
     B["Box#40;42#41;"]:::blue -->|map#40;identity#41;| B2["Box#40;42#41;"]:::teal
@@ -2479,7 +2479,7 @@ short-circuiting to `Nothing` the instant either one is absent.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 55: map2 Combines Two Options
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Some(2), map2(add), Some(3), Some(5). Connections: Some(2) to map2(add), Some(3) to map2(add), map2(add) to Some(5).
     A["Some#40;2#41;"]:::blue --> M["map2#40;add#41;"]:::teal
@@ -2590,7 +2590,7 @@ FIRST bind, because 7 is odd).
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
     accTitle: Example 56: bind/flatmap Chaining Result Steps
     accDescr: Flowchart with 5 nodes and 3 connections. Nodes: Ok(8), Ok(4.0), Ok(4.0), Ok(7), Err(7 is odd). Connections: Ok(8) to Ok(4.0) (bind(half)), Ok(4.0) to Ok(4.0) (bind(to_ positive)), Ok(7) to Err(7 is odd) (bind(half) fails: odd).
     O8["Ok#40;8#41;"]:::blue -->|bind#40;half#41;| O4["Ok#40;4.0#41;"]:::teal

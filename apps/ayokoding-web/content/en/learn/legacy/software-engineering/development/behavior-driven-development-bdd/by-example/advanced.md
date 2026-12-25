@@ -1284,7 +1284,7 @@ BDD anti-patterns produce brittle, hard-to-maintain scenarios. This example demo
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 7 nodes and 9 connections. Nodes: Anti-Pattern, Type, Refactor: Declarative Steps, Refactor: Business Language, Refactor: Single Behavior, Refactor: Background or Hooks, Maintainable Scenarios. Connections: Anti-Pattern to Type, Type to Refactor: Declarative Steps (Imperative Steps), Type to Refactor: Business Language (UI Details in Gherkin), Type to Refactor: Single Behavior (Multiple Actions per Scenario), Type to Refactor: Background or Hooks (Technical Setup Exposed), Refactor: Declarative Steps to Maintainable Scenarios, Refactor: Business Language to Maintainable Scenarios, Refactor: Single Behavior to Maintainable Scenarios, Refactor: Background or Hooks to Maintainable Scenarios.
     A[Anti-Pattern] --> B{Type}
@@ -3469,7 +3469,7 @@ Blue-green deployment runs two identical production environments. BDD scenarios 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 9 nodes and 8 connections. Nodes: Load Balancer, Blue: Production v1, Green: New v2, BDD Tests, Green Passes?, Switch Traffic, Keep Blue Active, Green: 100 traffic, Blue: Standby or Decommission. Connections: Load Balancer to Blue: Production v1 (100 traffic), Load Balancer to Green: New v2 (0 traffic), BDD Tests to Green: New v2, BDD Tests to Green Passes?, Green Passes? to Switch Traffic (Yes), Green Passes? to Keep Blue Active (No), Switch Traffic to Green: 100 traffic, Switch Traffic to Blue: Standby or Decommission.
     A[Load Balancer] -->|100% traffic| B[Blue: Production v1]
@@ -4684,7 +4684,7 @@ Organizations need metrics to justify BDD investment. This example demonstrates 
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 11 nodes and 16 connections. Nodes: BDD Investment, Costs, Benefits, Training Hours, Tooling Costs, Maintenance Overhead, Defects Prevented, Reduced Rework Cost, Faster Onboarding, Living Documentation Value, ROI Calculation. Connections: BDD Investment to Costs, BDD Investment to Benefits, Costs to Training Hours, Costs to Tooling Costs, Costs to Maintenance Overhead, Benefits to Defects Prevented, Benefits to Reduced Rework Cost, Benefits to Faster Onboarding, Benefits to Living Documentation Value, Defects Prevented to ROI Calculation, Reduced Rework Cost to ROI Calculation, Faster Onboarding to ROI Calculation, and 4 more.
     A[BDD Investment] --> B[Costs]

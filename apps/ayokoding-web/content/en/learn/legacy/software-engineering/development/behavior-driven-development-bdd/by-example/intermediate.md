@@ -1513,7 +1513,7 @@ BDD scenarios integrate into CI/CD pipelines for automated quality gates on ever
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 8 nodes and 8 connections. Nodes: Git Push, CI Trigger, Install + Smoke Tests, Smoke Pass?, Fail Build, Run Regression Suite, All Pass?, Deploy + Reports. Connections: Git Push to CI Trigger, CI Trigger to Install + Smoke Tests, Install + Smoke Tests to Smoke Pass?, Smoke Pass? to Fail Build (No), Smoke Pass? to Run Regression Suite (Yes), Run Regression Suite to All Pass?, All Pass? to Fail Build (No), All Pass? to Deploy + Reports (Yes).
     A[Git Push] --> B[CI Trigger]
@@ -7144,7 +7144,7 @@ BDD scenarios verify API contracts between consumers and providers using Pact, e
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-graph LR
+graph TD
     accTitle: Diagram
     accDescr: Graph with 5 nodes and 4 connections. Nodes: Consumer Test Generate Contract, Pact Broker, Provider Verification, Deploy Check, Build Fails. Connections: Consumer Test Generate Contract to Pact Broker, Pact Broker to Provider Verification, Provider Verification to Deploy Check (Pass), Provider Verification to Build Fails (Fail).
     A["Consumer Test<br/>Generate Contract"] --> B[Pact Broker]

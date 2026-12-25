@@ -7,7 +7,7 @@ protocol grants. A current row alone is not enough to explain who created or cha
 deletion would erase evidence needed to investigate security and authorization events. Therefore every
 persisted table delivered by the OSE ID plan family carries the same audit envelope and rejects hard
 delete. This plan specializes the repository-wide
-[`database-audit-trail`](../../../../repo-governance/development/pattern/database-audit-trail.md)
+[`database-audit-trail`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/database-audit-trail.md)
 contract for identity data; it does not redefine that canonical rule.
 
 The six columns record the current row's creation, latest mutation, and deletion disposition. They do

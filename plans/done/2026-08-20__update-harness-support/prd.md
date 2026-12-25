@@ -507,5 +507,5 @@ Feature: rhino-cli changes land as one paired cross-repo merge
 - [brd.md](./brd.md) — the business goals these requirements serve
 - [tech-docs.md](./tech-docs.md) — the design decisions and file-impact analysis
 - [delivery.md](./delivery.md) — the phased execution checklist
-- [Acceptance Criteria Convention](../../../repo-governance/development/infra/acceptance-criteria.md) —
+- [Acceptance Criteria Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/acceptance-criteria.md) —
   the Step-Keyword Cardinality rule every scenario above obeys

@@ -427,7 +427,7 @@ A history pseudo-state re-enters the most recently active substate when returnin
 stateDiagram-v2
     accTitle: Example 53: History Pseudo-State
     accDescr: State diagram with 7 items: Active, start or end, Submitted, ApprovalPending, Issued, Negotiating, Cancelled. Relationships: start or end to Submitted; Submitted to ApprovalPending: request_approval; ApprovalPending to Issued: approve; Active to Negotiating: pause; Negotiating to Active: resume [H*]; Active to Cancelled: cancel.
-    direction LR
+    direction TB
     state Active {
         [*] --> Submitted
         Submitted --> ApprovalPending : request_approval
@@ -716,7 +716,7 @@ func main() {
 Without hierarchy, every global event (`cancel`) must enumerate every source state explicitly. With 10 active substates, that means 10 transition entries for one logical event — O(n) growth as substates are added.
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Example 55: Limitations of Flat FSMs
     accDescr: Graph with 11 nodes and 9 connections. Nodes: S1, Cancelled, S2, S3, S4, S5, Active Superstate, Cancelled, S1, S2, S3. Connections: S1 to Cancelled (cancel), S2 to Cancelled (cancel), S3 to Cancelled (cancel), S4 to Cancelled (cancel), S5 to Cancelled (cancel), Active Superstate to Cancelled (cancel), Active Superstate to S1, Active Superstate to S2, Active Superstate to S3.
     subgraph Flat["Flat FSM (10 cancel<br/>arrows)"]
@@ -841,7 +841,7 @@ Parallel regions model two independent concurrent state machines on the same agg
 stateDiagram-v2
     accTitle: Example 56: Parallel Regions — Concept
     accDescr: State diagram with 8 items: PO, Approval Region, Draft, Submitted, Issued, Document Region, Unattached, Attached. Relationships: Draft to Submitted: submit; Submitted to Issued: approve; Unattached to Attached: attach_document.
-    direction LR
+    direction TB
     state PO {
         state "Approval Region" as AR {
             Draft --> Submitted : submit
@@ -1658,7 +1658,7 @@ When the three-way match fails, the saga must compensate — undo completed step
 stateDiagram-v2
     accTitle: Example 62: Saga Compensation Transitions
     accDescr: State diagram with 4 items: MatchFailed, Compensating, Compensated, start or end. Relationships: MatchFailed to Compensating: compensate; Compensating to Compensated: compensation_done; Compensated to start or end.
-    direction LR
+    direction TB
     MatchFailed --> Compensating : compensate
     Compensating --> Compensated : compensation_done
     note right of Compensating : Reverting invoice to Submitted\nNotifying supplier
@@ -1796,7 +1796,7 @@ Sagas waiting for external events must have deadlines — a GRN that never arriv
 stateDiagram-v2
     accTitle: Example 63: Saga Timeout Transitions
     accDescr: State diagram with 3 items: WaitingGRN, MatchFailed, MatchPending. Relationships: WaitingGRN to MatchFailed: timeout [elapsed > 72h]; WaitingGRN to MatchPending: grn_received.
-    direction LR
+    direction TB
     WaitingGRN --> MatchFailed : timeout [elapsed > 72h]
     WaitingGRN --> MatchPending : grn_received
     note right of WaitingGRN : deadline stored on saga\npolling worker calls check_timeout()
@@ -2135,7 +2135,7 @@ When the three-way match engine returns a transient error (network timeout, temp
 stateDiagram-v2
     accTitle: Example 65: Saga Retry on Transient Failure
     accDescr: State diagram with 3 items: MatchPending, MatchFailed, MatchComplete. Relationships: MatchPending to MatchPending: retry [count < max_retries]; MatchPending to MatchFailed: match_failed [max retries]; MatchPending to MatchComplete: match_passed.
-    direction LR
+    direction TB
     MatchPending --> MatchPending : retry [count < max_retries]
     MatchPending --> MatchFailed : match_failed [max retries]
     MatchPending --> MatchComplete : match_passed
@@ -2283,7 +2283,7 @@ Rust typestate cannot be directly serialized — `PhantomData<S>` carries no run
 classDiagram
     accTitle: Example 66: FSM State Persistence — Storing Typestate
     accDescr: Class diagram with 3 items: POStateTag, PORecord, PO_Draft. Relationships: PORecord to POStateTag: contains; PO_Draft to PORecord: to_record(); PORecord to PO_Draft: from_record() dispatch.
-    direction LR
+    direction TB
     class POStateTag {
         +Draft
         +Submitted
@@ -3025,7 +3025,7 @@ Miro Samek's QP/C framework is the canonical C implementation of UML Hierarchica
 stateDiagram-v2
     accTitle: Example 71: Samek Statecharts in C — Basics
     accDescr: State diagram with 5 items: start or end, PO_draft, PO_submitted, PO_issued, PO_cancelled. Relationships: start or end to PO_draft: QActive_start; PO_draft to PO_submitted: SUBMIT_SIG [lineItemCount > 0]; PO_submitted to PO_issued: APPROVE_SIG; PO_draft to PO_cancelled: CANCEL_SIG.
-    direction LR
+    direction TB
     [*] --> PO_draft : QActive_start
     PO_draft --> PO_submitted : SUBMIT_SIG [lineItemCount > 0]
     PO_submitted --> PO_issued : APPROVE_SIG

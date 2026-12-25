@@ -20,7 +20,7 @@ The earlier Next.js site is removed. The app reads its Markdown, manifests and p
 
 The module follows a hexagonal layout with a light domain model. Each package under `cmd` and `internal`
 belongs to one layer, and dependencies point inward. It applies the repository's
-[Hexagonal Architecture](../../../../repo-governance/development/pattern/hexagonal-architecture.md) pattern with two
+[Hexagonal Architecture](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/hexagonal-architecture.md) pattern with two
 departures: a light domain model without bounded contexts, and outbound adapters under `adapters/out` rather than an
 Infrastructure layer.
 
@@ -54,7 +54,7 @@ editor flags a breach as it is typed; `tests/architecture` stays the authority.
 
 ```mermaid
 %% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
-flowchart LR
+flowchart TD
     accTitle: Hexagonal layers of the Go web app
     accDescr: The commands use the inbound adapters and the wiring. The wiring composes the inbound and outbound adapters. Both kinds of adapter depend on the application and the domain, and the application depends on the domain. The domain depends on nothing outside itself.
     CMD[["Commands"]] --> IN["Inbound adapters"]
@@ -102,7 +102,7 @@ requests only. Two redirect starts that the old site also ended in a 404 are lis
 
 ```mermaid
 %% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
-flowchart LR
+flowchart TD
     accTitle: Parity tools development boundary
     accDescr: The repository owner runs the parity tools. The tools read the saved sitemap, the redirect export, and the route tree, and write the URL inventory. They also send one request per inventory URL to the new app on a local port.
     OWNER(["Repository owner"]) -->|runs the commands| PARITY[["Parity tools<br/>cmd/parity"]]
@@ -137,7 +137,7 @@ store loads once at start, so a restart changes every validator.
 
 ```mermaid
 %% Color palette: Blue #0173B2, Teal #029E73, Gray #808080. Text is white on blue and black on teal and gray.
-flowchart LR
+flowchart TD
     accTitle: Site origin and discovery boundary
     accDescr: The launcher reads the site origin from a flag or environment variable, or uses the public default. The server builds the sitemap, feed, robots sitemap line, and canonical links from that origin and the content tree. A crawler or a reader receives those documents.
     OWNER(["Operator or test"]) -->|sets origin| LAUNCH[["Launcher<br/>ResolveConfig"]]

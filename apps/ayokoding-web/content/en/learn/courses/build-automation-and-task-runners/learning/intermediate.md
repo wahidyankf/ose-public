@@ -14,7 +14,7 @@ composition. Run each command in its linked, dedicated artifact directory.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 10: Recipe lookup
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: just recipe, lookup, shell command. Connections: just recipe to lookup, lookup to shell command.
   A["just recipe"]:::blue --> B["lookup"]:::orange --> C["shell command"]:::teal
@@ -28,7 +28,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 11: Recipe prerequisite
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: build, prepare, build action. Connections: build to prepare, prepare to build action.
   A["build"]:::blue --> B["prepare"]:::orange --> C["build action"]:::teal
@@ -42,7 +42,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 12: Parameter binding
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: argument, recipe parameter, command value. Connections: argument to recipe parameter, recipe parameter to command value.
   A["argument"]:::blue --> B["recipe parameter"]:::orange --> C["command value"]:::teal
@@ -56,7 +56,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Flow 13: Hook order
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: prebuild, build, postbuild, result. Connections: prebuild to build, build to postbuild, postbuild to result.
   A["prebuild"]:::blue --> B["build"]:::orange --> C["postbuild"]:::teal --> D["result"]:::purple
@@ -352,7 +352,7 @@ Keep composition and lifecycle order explicit so a failure identifies the respon
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Flow 14: npm hook order
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: prebuild, build, postbuild, result. Connections: prebuild to build, build to postbuild, postbuild to result.
   A["prebuild"]:::blue --> B["build"]:::orange --> C["postbuild"]:::teal --> D["result"]:::purple
@@ -367,7 +367,7 @@ flowchart LR
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 15: Script composition
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: verify, lint and test, result. Connections: verify to lint and test, lint and test to result.
   A["verify"]:::blue --> B["lint and test"]:::orange --> C["result"]:::teal
@@ -399,7 +399,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
-flowchart LR
+flowchart TD
   accTitle: Flow 17: Freshness comparison
   accDescr: Flowchart with 4 nodes and 3 connections. Nodes: Make mtime, execution choice, hash input, just action. Connections: Make mtime to execution choice, hash input to execution choice, just action to execution choice.
   A["Make mtime"]:::blue --> D["execution choice"]:::purple
@@ -433,7 +433,7 @@ flowchart TD
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73
-flowchart LR
+flowchart TD
   accTitle: Flow 19: Hermetic boundary
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: declared inputs, isolated action, repeatable output. Connections: declared inputs to isolated action, isolated action to repeatable output.
   A["declared inputs"]:::blue --> B["isolated action"]:::orange --> C["repeatable output"]:::teal

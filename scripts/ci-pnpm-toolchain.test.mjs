@@ -106,10 +106,6 @@ test("the pull-request gate runs the dependency audit that rule 5 requires", () 
   assert.match(entry, /\{ literal: audit \}/u);
   assert.match(entry, /\{ literal: --audit-level=low \}/u);
   assert.match(entry, /run-on:\n {8}pull-request:/u);
-  assert.match(
-    read("repo-governance/conventions/structure/javascript-toolchain/001-package-manager-and-node.md"),
-    /\*\*5\.\*\* The pull-request gate runs `pnpm audit --audit-level=low`/u,
-  );
 });
 
 test("each library that imports its own package name declares it as a workspace dev dependency", () => {

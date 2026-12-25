@@ -37,8 +37,8 @@ the project or preparing a fork, please:
 
 1. Read this contributing guide completely
 2. Review our [documentation](./docs/README.md)
-3. Understand our [commit message conventions](./repo-governance/development/workflow/commit-messages.md)
-4. Familiarize yourself with [Trunk Based Development](./repo-governance/development/workflow/trunk-based-development.md)
+3. Understand our [commit message conventions](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md)
+4. Familiarize yourself with [Trunk Based Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/trunk-based-development.md)
 
 ## Development Setup
 
@@ -132,7 +132,7 @@ For detailed information, see:
 
 ### Internal AI-Assisted Delivery
 
-The repository uses [Trunk Based Development](./repo-governance/development/workflow/trunk-based-development.md).
+The repository uses [Trunk Based Development](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/trunk-based-development.md).
 For internal AI-assisted plan work, the repo-wide default delivery mode is `worktree-to-pr`:
 
 1. Work happens on a short-lived plan branch in a disposable Git worktree.
@@ -143,7 +143,7 @@ For internal AI-assisted plan work, the repo-wide default delivery mode is `work
    default unless the plan explicitly requires a human merge gate.
 
 This is an internal delivery process, not an invitation to submit external pull requests. The
-[PR Merge Protocol](./repo-governance/development/workflow/pr-merge-protocol.md) defines the
+[PR Merge Protocol](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/pr-merge-protocol.md) defines the
 required review, quality, branch-freshness, and testing conditions for a merge.
 
 ### Working in Your Fork
@@ -246,7 +246,7 @@ refactor(utils): simplify date formatting logic
 
 No hook or CI step checks this format; reviewers do. the `commitlint` key in `package.json` lets you check a message
 on demand, and its header limit is 100 characters, not 50. Treat 50 as the target you write to and
-100 as the hard ceiling. For complete details, see [Commit Message Convention](./repo-governance/development/workflow/commit-messages.md).
+100 as the hard ceiling. For complete details, see [Commit Message Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/commit-messages.md).
 
 ### Commit Granularity
 
@@ -259,15 +259,15 @@ on demand, and its header limit is 100 characters, not 50. Treat 50 as the targe
 **Good example**:
 
 ```bash
-git commit -m "feat(agents): add docs-link-checker agent"
-git commit -m "docs(agents): update agent index with new agent"
+git commit -m "feat(docs): add link checker guide"
+git commit -m "docs(docs): update reference index"
 git commit -m "fix(docs): correct frontmatter date format"
 ```
 
 **Bad example**:
 
 ```bash
-git commit -m "feat: add agent, update docs, fix dates"  # Too many changes in one commit
+git commit -m "feat: add page, update docs, fix dates"  # Too many changes in one commit
 ```
 
 ### Code Style
@@ -281,7 +281,7 @@ git commit -m "feat: add agent, update docs, fix dates"  # Too many changes in o
 
 - **Apps**: `[domain]-[type]` (e.g., `api-gateway`, `admin-dashboard`)
 - **Libs**: `ts-[name]` (e.g., `ts-utils`, `ts-components`)
-- **Documentation**: Follow [File Naming Convention](./repo-governance/conventions/structure/file-naming.md)
+- **Documentation**: Follow [File Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md)
 
 ## Testing
 
@@ -305,7 +305,7 @@ pnpm exec nx run [project-name]:test:quick
 pnpm exec nx run [project-name]:test:unit
 ```
 
-**See**: [Nx Target Standards](./repo-governance/development/infra/nx-targets.md) for canonical target names, test composition rules, and the full execution model.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for canonical target names, test composition rules, and the full execution model.
 
 ### Test Requirements
 
@@ -360,7 +360,7 @@ When opening an issue, include:
   where the problem is visual
 
 Why each field is shaped this way, and how a report becomes a fix, is in the
-[Bug Reports convention](./repo-governance/conventions/writing/bug-reports.md).
+[Bug Reports convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/bug-reports.md).
 
 ## Product Feedback
 
@@ -375,7 +375,7 @@ When maintaining a fork or doing internal work:
 - **Update docs** if your changes affect user-facing behaviour
 - **Follow Diátaxis**: a documentation taxonomy that sorts every page into one of four categories —
   tutorial, how-to, reference, or explanation. Write each page as exactly one of them.
-- **Follow conventions**: See [Documentation Standards](./repo-governance/conventions/README.md)
+- **Follow conventions**: See [Documentation Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/README.md)
 
 ### Documentation Structure
 
@@ -435,7 +435,7 @@ pnpm exec nx build [project-name]
 pnpm exec nx dev [app-name]
 ```
 
-**See**: [Nx Target Standards](./repo-governance/development/infra/nx-targets.md) for all canonical target names.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for all canonical target names.
 
 ---
 

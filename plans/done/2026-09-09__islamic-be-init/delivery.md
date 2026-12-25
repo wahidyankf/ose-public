@@ -210,7 +210,7 @@ baseline.
   - `rtk git rev-parse --show-toplevel` resolves to a path whose final two segments are
     `worktrees/ose-islamic`, matching the amended declared route. Recorded as a
     repository-relative route rather than the absolute path, per the
-    [no-machine-specific-commits](../../../repo-governance/development/quality/no-machine-specific-commits.md)
+    [no-machine-specific-commits](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/no-machine-specific-commits.md)
     rule.
 - [x] [AI] Record the worktree identity from disk rather than provisioning a second one. Run
       `rtk git worktree list --porcelain` and write the actual route and branch into the Provisioned
@@ -1392,5 +1392,5 @@ Opens a PR only if a learning routes to a durable home in this repository.
 
 - [README.md](./README.md) — plan overview and scope.
 - [tech-docs.md](./tech-docs.md) — architecture, decisions, and file-impact analysis.
-- [Worktree Specification](../../../repo-governance/conventions/structure/plans/worktree-specification.md)
-- [Cross-Repository Parity Identity](../../../repo-governance/development/workflow/cross-repository-parity-identity.md)
+- [Worktree Specification](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/plans/worktree-specification.md)
+- [Cross-Repository Parity Identity](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/cross-repository-parity-identity.md)

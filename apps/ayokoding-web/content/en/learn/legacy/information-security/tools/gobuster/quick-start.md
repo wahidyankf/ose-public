@@ -188,7 +188,7 @@ Finished
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC, Brown #CA9161
-flowchart LR
+flowchart TD
     accTitle: Understanding the Output
     accDescr: Flowchart with 9 nodes and 6 connections. Nodes: Path: /admin, Status: 301, Redirect to /admin/, Path: /images, Status: 301, Redirect to /images/, Path: /login, Status: 200, Page Found. Connections: Path: /admin to Status: 301, Status: 301 to Redirect to /admin/, Path: /images to Status: 301, Status: 301 to Redirect to /images/, Path: /login to Status: 200, Status: 200 to Page Found.
     A["Path: /admin"] --> B["Status: 301"]

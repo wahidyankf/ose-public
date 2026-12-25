@@ -195,7 +195,7 @@ authoring reloads stay observable. A caching reverse proxy or CDN in front of th
 ### Design parity method (G8, owner decision 1)
 
 The target is the old site's rendering, not a redesign; the pure-refactor exemption in
-[UI Mockups Scope](../../../../repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#scope)
+[UI Mockups Scope](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/ui-mockups-principles-and-scope.md#scope)
 still applies, so no design-funnel mockups are produced. The proof is a harness that renders both sites
 side by side from the same real corpus and compares them.
 

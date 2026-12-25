@@ -5,7 +5,7 @@ The behavioural corpus for [ts-env-loader](../../../libs/ts-env-loader/README.md
 
 A library owns exactly one surface, so the three corpus entries sit directly under the library
 root rather than under an owner directory — see
-[Logical Owner Corpus](../../../repo-governance/conventions/structure/specs-directory-structure/logical-owner-corpus.md).
+[Logical Owner Corpus](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/specs-directory-structure/logical-owner-corpus.md).
 
 ## Structure
 

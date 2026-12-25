@@ -36,7 +36,7 @@ skill area.
 %% Color Palette: Blue #0173B2, Orange #DE8F05
 %% Nimbus Notification Service dependency graph, durations in working days.
 %% Orange nodes and the thicker labelled edges mark the critical path.
-graph LR
+graph TD
     accTitle: 2. Dependency graph and critical path
     accDescr: Graph with 9 nodes and 9 connections. Nodes: 1.1 Email adapter 3d, 1.2 SMS adapter 3d, 1.3 Push adapter 2d, 2.1 Request API 3d (critical), 2.2 Template engine 4d (critical), 2.3 Status tracking + retry 3d, 3.1 Integration test suite 5d (critical), 3.2 Rate-limit/load test 3d (critical), 3.3 Observability dashboard 2d (critical). Connections: 2.1 Request API 3d (critical) to 2.2 Template engine 4d (critical) (critical), 2.1 Request API 3d (critical) to 2.3 Status tracking + retry 3d, 2.2 Template engine 4d (critical) to 3.1 Integration test suite 5d (critical) (critical), 2.3 Status tracking + retry 3d to 3.1 Integration test suite 5d (critical), 1.1 Email adapter 3d to 3.1 Integration test suite 5d (critical), 1.2 SMS adapter 3d to 3.1 Integration test suite 5d (critical), 1.3 Push adapter 2d to 3.1 Integration test suite 5d (critical), 3.1 Integration test suite 5d (critical) to 3.2 Rate-limit/load test 3d (critical) (critical), 3.2 Rate-limit/load test 3d (critical) to 3.3 Observability dashboard 2d (critical) (critical).
     A1["1.1 Email adapter<br/>3d"]:::blue

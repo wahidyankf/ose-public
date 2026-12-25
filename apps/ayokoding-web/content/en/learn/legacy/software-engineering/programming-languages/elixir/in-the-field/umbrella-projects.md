@@ -402,7 +402,7 @@ end
 Dependency graph enforces architectural layers:
 
 ```mermaid
-flowchart BT
+flowchart TD
     accTitle: Umbrella dependency direction
     accDescr {
         The web, workers, and admin apps each depend on core.

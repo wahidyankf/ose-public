@@ -180,7 +180,7 @@ Mandated tech-docs/011 sentence + ownership row byte-exact in all four files.
 ## 7. Docs half (docs-fixer, 2026-10-18)
 
 Input: delivery.md Phase 7 Docs Propagation section; the
-[Docs Propagation](../../../../repo-governance/workflows/quality/docs-propagation.md) workflow;
+[Docs Propagation](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/workflows/quality/docs-propagation.md) workflow;
 tech-docs/011 Docs Propagation table. Ownership: `docs/**`, stale-statement fixes only in
 `apps/ayokoding-www/README.md` and `apps/ayokoding-cli/README.md`, plus this append. This run
 touched nothing outside that set (other worktree modifications predate it: rules-maker paths,

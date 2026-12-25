@@ -100,7 +100,7 @@ hits. `apps/ayokoding-www/generated/search-data.json` is gitignored and rebuilt 
   (`sortTreeByWeight` in `src/features/content/core/tree-builder.ts`), so Overview appears after
   Paths, Courses, and Legacy.
 - The repository's level-based weight convention
-  ([navigation-weight-values.md](../../../repo-governance/conventions/tutorials/programming-language-structure/navigation-weight-values.md))
+  ([navigation-weight-values.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/tutorials/programming-language-structure/navigation-weight-values.md))
   says a folder at level N uses weights from the 10^(N-1) range, and its children use the next
   range. `content/en/learn/_index.md` has `weight: 10` (level 2), so its children are level 3 and
   should use weights from 100 upward. The values 90, 95, and 96 break that rule; `overview.md` at 100
@@ -157,7 +157,7 @@ What these sections contain today:
   touched.
 
 The repository rule
-[confidence-classification-and-handling-uncertainty.md](../../../repo-governance/conventions/writing/factual-validation/confidence-classification-and-handling-uncertainty.md)
+[confidence-classification-and-handling-uncertainty.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/writing/factual-validation/confidence-classification-and-handling-uncertainty.md)
 says "Never present unverified info as verified". So removing a tag from an unconfirmed claim is
 only allowed when the sentence says the uncertainty in plain words. The plan-syllabus convention
 (`repo-governance/conventions/structure/learning-plan-syllabus/`) requires `## Accuracy notes` in
@@ -603,7 +603,7 @@ and when to revisit it.
 ## 7. Testing Strategy
 
 The repository's
-[BDD contract](../../../repo-governance/development/behaviour-driven-development.md) applies:
+[BDD contract](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) applies:
 Gherkin first, a Unit binding always, an E2E binding for browser-visible behaviour, and static
 coverage checks in `test:quick`.
 
@@ -658,7 +658,7 @@ the revert. There is no data migration and no state to restore.
 
 ## 9. Not a Learning-Bearing Plan
 
-The [learning-plan syllabus convention](../../../repo-governance/conventions/structure/learning-plan-syllabus.md)
+The [learning-plan syllabus convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/learning-plan-syllabus.md)
 binds plans that author or restructure course content. This plan only lightly corrects an existing
 corpus: it removes numbers from titles and turns internal notes into a References section without
 adding or restructuring lessons. So it is exempt and carries no `syllabus/` record.

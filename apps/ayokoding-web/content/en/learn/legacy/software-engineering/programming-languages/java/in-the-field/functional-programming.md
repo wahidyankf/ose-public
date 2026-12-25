@@ -224,7 +224,7 @@ words.stream()
 ### Stream Pipeline Structure
 
 ```mermaid
-graph LR
+graph TD
     accTitle: Stream Pipeline Structure
     accDescr: Graph with 4 nodes and 3 connections. Nodes: Source Collection, Intermediate filter/map/sorted, Terminal collect/reduce/ forEach, Result. Connections: Source Collection to Intermediate filter/map/sorted, Intermediate filter/map/sorted to Terminal collect/reduce/ forEach, Terminal collect/reduce/ forEach to Result.
     Source["Source<br/>Collection"] --> Intermediate["Intermediate<br/>filter/map/sorted"]

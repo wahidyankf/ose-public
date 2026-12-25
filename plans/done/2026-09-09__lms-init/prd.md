@@ -220,7 +220,7 @@ Every item below is deliberately excluded. None is deferred work this plan promi
 - **LMS domain** — courses, lessons, enrolments, assessments, progress, certificates, learners.
 - **Persistence** — no database, no migrations, no `db/` folder, no PostgreSQL port allocation.
 - **Integration test adapter** — the service owns no local resource boundary, so per the
-  [BDD standard](../../../repo-governance/development/behaviour-driven-development.md) an
+  [BDD standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/behaviour-driven-development.md) an
   Integration adapter is inapplicable and its targets are omitted rather than stubbed.
 - **Deployment** — no `Dockerfile`, no `docker-compose`, no `infra/` entry, no environment branch,
   no build-and-deploy workflow, no `publish-images.yml` registration.

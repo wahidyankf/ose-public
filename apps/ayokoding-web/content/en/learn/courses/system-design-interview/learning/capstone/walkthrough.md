@@ -25,7 +25,7 @@ capacity and queue lag alerts. Retention and payload size remain explicit assump
 
 ```mermaid
 %% Constructed reminder-service walkthrough; labels describe responsibilities, not vendor products.
-flowchart LR
+flowchart TD
     accTitle: High-level flow
     accDescr: Flowchart with 8 nodes and 7 connections. Nodes: Client, Reminder API, Appointment and reminder state, Durable scheduled work, Delivery worker, Notification provider, Delivery attempt record, Read model for status. Connections: Client to Reminder API, Reminder API to Appointment and reminder state, Reminder API to Durable scheduled work, Durable scheduled work to Delivery worker, Delivery worker to Notification provider, Delivery worker to Delivery attempt record, Appointment and reminder state to Read model for status.
     A[Client] --> B[Reminder API]

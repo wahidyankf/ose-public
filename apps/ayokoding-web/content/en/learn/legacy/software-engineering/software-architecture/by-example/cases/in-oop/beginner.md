@@ -146,7 +146,7 @@ export class GoodsReceiptService {
 The hexagonal pattern enforces the boundary by making each context own its `domain`, `application`, `infrastructure`, and `presentation` packages, and only exposing types through interfaces declared in the `application` package. No class in `receiving.domain` imports anything from `purchasing.infrastructure` — it talks to the purchasing context through a port interface declared in `receiving.application`.
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 7 nodes and 2 connections. Nodes: domain/ (PO, POId records), application/ (PurchaseOrder Repository port), infrastructure/ (JdbcPurchaseOrder Repository), presentation/ (@RestController), domain/ (GRN, GRNId records), application/ (POQueryPort interface), infrastructure/ (PurchaseOrderQuery Acl). Connections: application/ (POQueryPort interface) to application/ (PurchaseOrder Repository port) (consumes port only), infrastructure/ (PurchaseOrderQuery Acl) to infrastructure/ (JdbcPurchaseOrder Repository) (calls HTTP / DB).
     subgraph ctx["purchasing context"]
@@ -1566,7 +1566,7 @@ export interface PurchaseOrderRepository {
 In all four stacks the output port interface is declared in the `application` package and its implementation — a repository adapter class — lives in `infrastructure`. The DI container wires them via constructor injection. No field injection or service-locator lookups:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Production Framework
     accDescr: Flowchart with 4 nodes and 3 connections. Nodes: IssuePurchaseOrder Service (application package), PurchaseOrder Repository (application package), JdbcPurchaseOrder Repository @Repository (infrastructure), InMemoryPORepository (test). Connections: IssuePurchaseOrder Service (application package) to PurchaseOrder Repository (application package) (declares dependency on), PurchaseOrder Repository (application package) to JdbcPurchaseOrder Repository @Repository (infrastructure) (satisfied by), PurchaseOrder Repository (application package) to InMemoryPORepository (test) (satisfied by in tests).
     svc["IssuePurchaseOrder<br/>Service<br/>(application<br/>package)"]:::orange

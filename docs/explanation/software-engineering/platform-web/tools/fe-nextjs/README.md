@@ -57,13 +57,13 @@ All Next.js applications MUST follow the patterns and practices documented here:
 
 ## Software Engineering Principles
 
-Next.js usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](../../../../../../repo-governance/principles/software-engineering/README.md):
+Next.js usage in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/README.md):
 
-1. **[Automation Over Manual](../../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - Next.js automates through Fast Refresh, automatic code splitting, image optimization, font optimization
-2. **[Explicit Over Implicit](../../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Next.js enforces through file-system routing, explicit data fetching, clear rendering strategies
-3. **[Immutability Over Mutability](../../../../../../repo-governance/principles/software-engineering/immutability.md)** - Use immutable state updates, Server Components (read-only), pure server functions
-4. **[Pure Functions Over Side Effects](../../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - Server Components are pure, Server Actions handle side effects, functional core patterns
-5. **[Reproducibility First](../../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - Next.js enables through mise pins, pnpm-lock.yaml, consistent builds, predictable caching
+1. **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)** - Next.js automates through Fast Refresh, automatic code splitting, image optimization, font optimization
+2. **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - Next.js enforces through file-system routing, explicit data fetching, clear rendering strategies
+3. **[Immutability Over Mutability](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)** - Use immutable state updates, Server Components (read-only), pure server functions
+4. **[Pure Functions Over Side Effects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)** - Server Components are pure, Server Actions handle side effects, functional core patterns
+5. **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - Next.js enables through mise pins, pnpm-lock.yaml, consistent builds, predictable caching
 
 **See Also**: [Functional Programming](functional-programming.md) — for FP patterns with Next.js.
 
@@ -236,7 +236,7 @@ Core documentation sections:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-flowchart LR
+flowchart TD
     accTitle: Documentation Organization
     accDescr: Next.js Documentation leads to Core Patterns; Next.js Documentation leads to Architecture; Core Patterns leads to Idioms; Core Patterns leads to Best Practices; Core Patterns leads to Anti-Patterns; Architecture leads to App Router; and 3 more links.
     A["Next.js<br/>Documentation"]:::blue
@@ -266,7 +266,7 @@ Advanced, integration, and template documentation sections:
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Purple #CC78BC
 %% All colors are color-blind friendly and meet WCAG AA contrast standards
 
-flowchart LR
+flowchart TD
     accTitle: Documentation Organization 2
     accDescr: Next.js Documentation leads to Advanced Topics; Next.js Documentation leads to Integration; Next.js Documentation leads to Templates; Advanced Topics leads to Rendering; Advanced Topics leads to API Routes; Advanced Topics leads to Middleware; and 9 more links.
     A["Next.js<br/>Documentation"]:::blue
@@ -1377,12 +1377,12 @@ export const config = {
 ### Development Practices
 
 - **[Test-Driven Development](../../../development/test-driven-development-tdd/README.md)** - TDD workflows
-- **[Functional Programming](../../../../../../repo-governance/development/pattern/functional-programming.md)** - FP principles
+- **[Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)** - FP principles
 
 ### Code Quality
 
-- **[Code Quality Standards](../../../../../../repo-governance/development/quality/code.md)** - Quality requirements
-- **[Implementation Workflow](../../../../../../repo-governance/development/workflow/implementation.md)** - Development process
+- **[Code Quality Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/code.md)** - Quality requirements
+- **[Implementation Workflow](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/implementation.md)** - Development process
 
 ## Next.js Ecosystem
 

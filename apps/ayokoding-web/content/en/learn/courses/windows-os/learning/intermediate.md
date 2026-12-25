@@ -12,7 +12,7 @@ All examples are Windows-only and independent. For C sources, use cl /W4 /TC exa
 _Exercises co-11._ This small experiment isolates **Create a Mutex** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 27: Create a Mutex
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Create a Mutex, Observed state. Connections: Caller to Create a Mutex, Create a Mutex to Observed state.
   A["Caller"]:::blue --> B["Create a Mutex"]:::orange --> C["Observed state"]:::teal
@@ -42,7 +42,7 @@ _Exercises co-11._ This small experiment isolates **Lock and Release a Mutex** a
 _Exercises co-12._ This small experiment isolates **Two Threads with a Mutex** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 29: Two Threads with a Mutex
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Two Threads with a Mutex, Observed state. Connections: Caller to Two Threads with a Mutex, Two Threads with a Mutex to Observed state.
   A["Caller"]:::blue --> B["Two Threads with a<br/>Mutex"]:::orange --> C["Observed state"]:::teal
@@ -72,7 +72,7 @@ _Exercises co-12._ This small experiment isolates **Named Mutex Across Processes
 _Exercises co-12._ This small experiment isolates **Initialize a Critical Section** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 31: Initialize a Critical Section
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Initialize a Critical Section, Observed state. Connections: Caller to Initialize a Critical Section, Initialize a Critical Section to Observed state.
   A["Caller"]:::blue --> B["Initialize a<br/>Critical Section"]:::orange --> C["Observed state"]:::teal
@@ -102,7 +102,7 @@ _Exercises co-13._ This small experiment isolates **Critical Section or Mutex** 
 _Exercises co-13._ This small experiment isolates **Create an Event** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 33: Create an Event
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Create an Event, Observed state. Connections: Caller to Create an Event, Create an Event to Observed state.
   A["Caller"]:::blue --> B["Create an Event"]:::orange --> C["Observed state"]:::teal
@@ -141,7 +141,7 @@ _Exercises co-14._ This small experiment isolates **Manual-Reset Event** and lea
 _Exercises co-14._ This small experiment isolates **Wait for Multiple Objects** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 36: Wait for Multiple Objects
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Wait for Multiple Objects, Observed state. Connections: Caller to Wait for Multiple Objects, Wait for Multiple Objects to Observed state.
   A["Caller"]:::blue --> B["Wait for Multiple<br/>Objects"]:::orange --> C["Observed state"]:::teal
@@ -162,7 +162,7 @@ flowchart LR
 _Exercises co-15._ This small experiment isolates **Reserve Then Commit** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 37: Reserve Then Commit
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Reserve Then Commit, Observed state. Connections: Caller to Reserve Then Commit, Reserve Then Commit to Observed state.
   A["Caller"]:::blue --> B["Reserve Then Commit"]:::orange --> C["Observed state"]:::teal
@@ -210,7 +210,7 @@ _Exercises co-16._ This small experiment isolates **Inspect a Working Set** and 
 _Exercises co-16._ This small experiment isolates **Overlapped Read** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 41: Overlapped Read
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Overlapped Read, Observed state. Connections: Caller to Overlapped Read, Overlapped Read to Observed state.
   A["Caller"]:::blue --> B["Overlapped Read"]:::orange --> C["Observed state"]:::teal
@@ -231,7 +231,7 @@ flowchart LR
 _Exercises co-17._ This small experiment isolates **Synchronous and Overlapped I/O** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 42: Synchronous and Overlapped I/O
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Synchronous and Overlapped I/O, Observed state. Connections: Caller to Synchronous and Overlapped I/O, Synchronous and Overlapped I/O to Observed state.
   A["Caller"]:::blue --> B["Synchronous and<br/>Overlapped I/O"]:::orange --> C["Observed state"]:::teal
@@ -270,7 +270,7 @@ _Exercises co-17._ This small experiment isolates **NTFS Attributes** and leaves
 _Exercises co-18._ This small experiment isolates **CreateProcess Command Line** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 45: CreateProcess Command Line
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, CreateProcess Command Line, Observed state. Connections: Caller to CreateProcess Command Line, CreateProcess Command Line to Observed state.
   A["Caller"]:::blue --> B["CreateProcess<br/>Command Line"]:::orange --> C["Observed state"]:::teal
@@ -309,7 +309,7 @@ _Exercises co-19._ This small experiment isolates **Inspect a File Handle** and 
 _Exercises co-19._ This small experiment isolates **Thread Priority** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 48: Thread Priority
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, Thread Priority, Observed state. Connections: Caller to Thread Priority, Thread Priority to Observed state.
   A["Caller"]:::blue --> B["Thread Priority"]:::orange --> C["Observed state"]:::teal
@@ -357,7 +357,7 @@ _Exercises co-20._ This small experiment isolates **Query a Service** and leaves
 _Exercises co-20._ This small experiment isolates **DuplicateHandle** and leaves no dependency on a preceding example.
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Example 52: DuplicateHandle
   accDescr: Flowchart with 3 nodes and 2 connections. Nodes: Caller, DuplicateHandle, Observed state. Connections: Caller to DuplicateHandle, DuplicateHandle to Observed state.
   A["Caller"]:::blue --> B["DuplicateHandle"]:::orange --> C["Observed state"]:::teal

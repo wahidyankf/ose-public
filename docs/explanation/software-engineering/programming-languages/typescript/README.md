@@ -60,7 +60,7 @@ These are **OSE Platform-specific style guides**, not a first lesson in TypeScri
 
 **What this documentation does NOT cover**: TypeScript syntax, language fundamentals, generic patterns (those are in ayokoding-web).
 
-**See**: [Programming Language Documentation Separation Convention](../../../../../repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
+**See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
 ## Coding Standards
 
@@ -82,17 +82,17 @@ All TypeScript code MUST follow the standards documented here:
 - **Testing Standards**: See [Test-Driven Development](test-driven-development.md) — TDD practices and testing frameworks for TypeScript
 - **Security Practices**: See [Security](security.md) — defense-in-depth security for TypeScript applications
 
-**Related**: [Functional Programming](../../../../../repo-governance/development/pattern/functional-programming.md) - Cross-language FP principles
+**Related**: [Functional Programming](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md) - Cross-language FP principles
 
 ## Software Engineering Principles
 
-TypeScript development in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](../../../../../repo-governance/principles/software-engineering/README.md):
+TypeScript development in this platform follows the software engineering principles from [repo-governance/principles/software-engineering/](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/README.md):
 
-1. **[Automation Over Manual](../../../../../repo-governance/principles/software-engineering/automation-over-manual.md)** - TypeScript automates through Oxlint, Oxfmt, Husky hooks, automated testing with Jest/Vitest, and CI/CD pipelines
-2. **[Explicit Over Implicit](../../../../../repo-governance/principles/software-engineering/explicit-over-implicit.md)** - TypeScript enforces through explicit typing, no `any` types, explicit error handling with Result pattern, clear function signatures
-3. **[Immutability Over Mutability](../../../../../repo-governance/principles/software-engineering/immutability.md)** - TypeScript encourages immutable patterns through `readonly`, `const`, frozen objects, and functional programming patterns
-4. **[Pure Functions Over Side Effects](../../../../../repo-governance/principles/software-engineering/pure-functions.md)** - TypeScript supports through first-class functions, arrow functions, functional core/imperative shell architecture
-5. **[Reproducibility First](../../../../../repo-governance/principles/software-engineering/reproducibility.md)** - TypeScript enables through mise pins, pnpm-lock.yaml, strict tsconfig, deterministic builds
+1. **[Automation Over Manual](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/automation-over-manual.md)** - TypeScript automates through Oxlint, Oxfmt, Husky hooks, automated testing with Jest/Vitest, and CI/CD pipelines
+2. **[Explicit Over Implicit](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/explicit-over-implicit.md)** - TypeScript enforces through explicit typing, no `any` types, explicit error handling with Result pattern, clear function signatures
+3. **[Immutability Over Mutability](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/immutability.md)** - TypeScript encourages immutable patterns through `readonly`, `const`, frozen objects, and functional programming patterns
+4. **[Pure Functions Over Side Effects](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/pure-functions.md)** - TypeScript supports through first-class functions, arrow functions, functional core/imperative shell architecture
+5. **[Reproducibility First](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)** - TypeScript enables through mise pins, pnpm-lock.yaml, strict tsconfig, deterministic builds
 
 **See Also**: [Functional Programming](functional-programming.md) — pure functions patterns, [Best Practices](best-practices.md) — explicit coding standards, [Type Safety](type-safety.md) — immutable type patterns.
 
@@ -742,7 +742,7 @@ class ZakatCalculator {
 ./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx graph
 ```
 
-**See**: [Nx Target Standards](../../../../../repo-governance/development/infra/nx-targets.md) for canonical target names.
+**See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for canonical target names.
 
 ## Reproducible TypeScript Development
 
@@ -769,7 +769,7 @@ mise exec -- pnpm --version
 
 `pnpm-lock.yaml` records the resolved dependency graph, including transitive dependencies and package integrity
 information. The workspace sets `minimumReleaseAge: 10080`, which is seven days. Follow the
-[Dependency Bump Stability Policy](../../../../../repo-governance/development/workflow/dependency-bump-policy.md)
+[Dependency Bump Stability Policy](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/workflow/dependency-bump-policy.md)
 for the additional review and soak requirements that apply to ordinary dependencies.
 
 ```bash
@@ -789,7 +789,7 @@ with `pnpm install --frozen-lockfile`. The application determines its build and 
 
 Use committed example files to declare environment variable names and placeholders. Keep deployment values in the
 approved external storage defined by the repository's
-[Secrets and Environment Standards](../../../../../repo-governance/conventions/security/secrets-and-env-standards.md).
+[Secrets and Environment Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/security/secrets-and-env-standards.md).
 Run the checks from the root after activating the mise tools.
 
 ```bash
@@ -829,7 +829,7 @@ The [pull-request workflow](../../../../../.github/workflows/pr-quality-gate.yml
 including `js-lint`, `js-typecheck`, `js-audit` and `format-check`. The formatting check only verifies files.
 A nonzero check exit blocks the merge.
 
-See the [Reproducibility First principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md).
+See the [Reproducibility First principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md).
 
 ## Cross-Language Comparisons
 
@@ -1246,10 +1246,10 @@ Exact versions are declared in the repository's tool configuration and manifest.
 
 ### OSE Platform Conventions
 
-- [File Naming Convention](../../../../../repo-governance/conventions/structure/file-naming.md)
-- [Diátaxis Framework](../../../../../repo-governance/conventions/structure/diataxis-framework.md)
-- [Functional Programming Principle](../../../../../repo-governance/development/pattern/functional-programming.md)
-- [Reproducibility Principle](../../../../../repo-governance/principles/software-engineering/reproducibility.md)
+- [File Naming Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/file-naming.md)
+- [Diátaxis Framework](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/diataxis-framework.md)
+- [Functional Programming Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/pattern/functional-programming.md)
+- [Reproducibility Principle](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/principles/software-engineering/reproducibility.md)
 
 ### Related Stack Documentation
 
@@ -1285,7 +1285,7 @@ Exact versions are declared in the repository's tool configuration and manifest.
 ## TypeScript Type System
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: TypeScript Type System
     accDescr: TypeScript Types leads to Primitive Types; TypeScript Types leads to Object Types; TypeScript Types leads to Advanced Types; TypeScript Types leads to Utility Types; Primitive Types leads to string number boolean; and 15 more links.
     A[TypeScript Types] --> B[Primitive Types]

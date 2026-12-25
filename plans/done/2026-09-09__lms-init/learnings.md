@@ -10,13 +10,13 @@
   The gate then passed, but the rendered diagram visibly clipped every label past roughly 27
   characters.
 - **Observation**: the binding rule is
-  [Rule 3](../../../repo-governance/conventions/formatting/diagrams/common-syntax-errors-label-constraints-rule-3-line-length.md)
+  [Rule 3](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/common-syntax-errors-label-constraints-rule-3-line-length.md)
   — **20** characters per `<br/>` segment. The gate's default `--max-label-len` is **30**, which
   that document describes as "Mermaid's `wrappingWidth` baseline" and explicitly pairs with the
   advice to "use `--max-label-len 20` for stricter validation". So a green default-threshold run
   proves the diagram is under the backstop, not under the rule. The repository already documents
   this in three places, including a dedicated
-  [render-fidelity caveat](../../../repo-governance/conventions/formatting/diagrams/mermaid-render-fidelity-caveat.md)
+  [render-fidelity caveat](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/diagrams/mermaid-render-fidelity-caveat.md)
   stating that a green validate is "necessary, not sufficient".
 - **Why it might generalize**: an author who meets the number the gate prints, rather than the
   number the convention states, ships a clipped diagram with a green gate. The failure mode is
@@ -38,7 +38,7 @@
   private-worktree provisioning step. They had been written as fully-resolved absolute paths so the
   commands would be copyable verbatim.
 - **What happened**: the paths violate
-  [what-counts-as-machine-specific-information.md](../../../repo-governance/development/quality/no-machine-specific-commits/what-counts-as-machine-specific-information.md)
+  [what-counts-as-machine-specific-information.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/no-machine-specific-commits/what-counts-as-machine-specific-information.md)
   §Formal Plan Delivery Documents, which names `plans/**/delivery.md` explicitly and requires a
   worktree be identified only by its repository-relative route. The same section states that the
   required PR leak review inspects the changed delivery document for exactly this. The fix resolves
@@ -65,7 +65,7 @@
   in `worktrees/lms-init`. The pull is structural, not careless: the ritual asks for notes that are
   repo-grounded and quote what was actually run, and the most direct way to evidence "I confirmed
   the location" is to paste the resolved path. But the portability rule in
-  [what-counts-as-machine-specific-information.md](../../../repo-governance/development/quality/no-machine-specific-commits/what-counts-as-machine-specific-information.md)
+  [what-counts-as-machine-specific-information.md](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/no-machine-specific-commits/what-counts-as-machine-specific-information.md)
   §Formal Plan Delivery Documents scopes to the whole committed document, notes included — and the
   leak review inspects the complete changed file, not only the prose an author considers "content".
 - **Why it might generalize**: the two obligations pull in opposite directions at exactly the
@@ -142,7 +142,7 @@
   result is not evidence for a file the target's inputs do not declare, and that a verification run
   must either disable the cache or assert the absence of a cache-hit line; or fix the affected
   targets' `inputs` so the relevant files are declared.
-- **Terminal state**: Routed inline to [`trustworthy-measurement/rule-1-prove-the-command-ran.md`](../../../repo-governance/development/practice/trustworthy-measurement/rule-1-prove-the-command-ran.md). This is an elaboration of the rule already on that page rather than a new rule — Rule 1's subject is proving the command ran, and a cache hit means it did not — so it sits alongside the shell builtin-transform traps as the same false zero one layer up. The learning proved itself again during this plan's own Phase 4 gate, which first exited 0 with 84 of 84 tasks served from cache and had to be re-run uncached before it counted.
+- **Terminal state**: Routed inline to [`trustworthy-measurement/rule-1-prove-the-command-ran.md`](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/practice/trustworthy-measurement/rule-1-prove-the-command-ran.md). This is an elaboration of the rule already on that page rather than a new rule — Rule 1's subject is proving the command ran, and a cache hit means it did not — so it sits alongside the shell builtin-transform traps as the same false zero one layer up. The learning proved itself again during this plan's own Phase 4 gate, which first exited 0 with 84 of 84 tasks served from cache and had to be re-run uncached before it counted.
 
 ## Learning: a manual sanitization step with no gate leaks on its second chance, not its first
 

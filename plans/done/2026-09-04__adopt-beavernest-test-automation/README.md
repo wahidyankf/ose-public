@@ -143,9 +143,9 @@ this plan—are recorded in [Technical Decisions](./tech-docs/current-state-and-
 
 ## Related Repository Sources
 
-- [OSE Three-Level Testing Standard](../../../repo-governance/development/quality/three-level-testing-standard.md)
-- [OSE Nx Target Standards](../../../repo-governance/development/infra/nx-targets.md)
-- [OSE Feature Change Completeness](../../../repo-governance/development/quality/feature-change-completeness.md)
+- [OSE Three-Level Testing Standard](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/three-level-testing-standard.md)
+- [OSE Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)
+- [OSE Feature Change Completeness](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/quality/feature-change-completeness.md)
 - [BeaverNest BDD contract](https://github.com/wahidyankf/beaver-nest/blob/main/repo-governance/development/behaviour-driven-development.md)
 - [BeaverNest architecture specification](https://github.com/wahidyankf/beaver-nest/blob/main/repo-governance/development/architecture-specifications.md)
 - [BeaverNest Bnest spec entry](https://github.com/wahidyankf/beaver-nest/tree/main/specs/apps/bnest/app)

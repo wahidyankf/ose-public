@@ -67,7 +67,7 @@ a **dashed border** to flag its backlog (not-yet-started) status — the plan fo
 [Depends-on](#depends-on) below) but has not begun execution — distinct from the done/in-progress
 solid nodes. Fills use the verified accessible palette (`#029E73` teal, `#DE8F05`
 orange, `#CA9161` tan) with black borders and WCAG-AA-contrasting text, per the
-[Color Accessibility Convention](../../../repo-governance/conventions/formatting/color-accessibility.md).
+[Color Accessibility Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/formatting/color-accessibility.md).
 
 ## The manifest ownership invariant — THIS BAND IS THE SPECIAL CASE
 

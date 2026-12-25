@@ -44,4 +44,4 @@ Apps are independently runnable projects. They can use shared code from [`libs/`
 - `[domain]-be` is a product backend.
 - `*-e2e` is an end-to-end test project for a named surface.
 
-For the workspace-wide structure and standard targets, see the [monorepo structure reference](../docs/reference/monorepo-structure.md) and [Nx targets reference](../repo-governance/development/infra/nx-targets.md). To create a new app, follow [Add a new app](../docs/how-to/add-new-app.md).
+For the workspace-wide structure and standard targets, see the [monorepo structure reference](../docs/reference/monorepo-structure.md) and [Nx targets reference](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md). To create a new app, follow [Add a new app](../docs/how-to/add-new-app.md).

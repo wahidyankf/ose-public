@@ -17,7 +17,7 @@ The `supplier` bounded context manages vendor master data. Its output port, `Sup
 
 ```mermaid
 %% Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 21: SupplierRepository output port
     accDescr: Graph with 4 nodes and 3 connections. Nodes: SupplierApplication Service (application zone), SupplierRepository (output port interface), InMemorySupplier Repository (test adapter), PgSupplierRepository (production adapter). Connections: SupplierApplication Service (application zone) to SupplierRepository (output port interface) (calls), InMemorySupplier Repository (test adapter) to SupplierRepository (output port interface) (implements), PgSupplierRepository (production adapter) to SupplierRepository (output port interface) (implements).
     APP["SupplierApplication<br/>Service<br/>#40;application<br/>zone#41;"]:::teal
@@ -2468,7 +2468,7 @@ When the `purchasing` context calls the `supplier` context, it must not let the 
 
 ```mermaid
 %% Palette: Blue #0173B2, Teal #029E73, Orange #DE8F05, Purple #CC78BC
-graph LR
+graph TD
     accTitle: Example 31: Anti-corruption layer — translating supplier context types into purchasing
     accDescr: Graph with 4 nodes and 4 connections. Nodes: PurchasingContext (domain types), SupplierACL (anti-corruption layer), SupplierContext (supplier domain types), SupplierRepository (output port). Connections: PurchasingContext (domain types) to SupplierACL (anti-corruption layer) (calls), SupplierACL (anti-corruption layer) to SupplierRepository (output port) (translates + calls), SupplierRepository (output port) to SupplierACL (anti-corruption layer) (returns Supplier), SupplierACL (anti-corruption layer) to PurchasingContext (domain types) (returns SupplierSummary).
     PUR["PurchasingContext<br/>#40;domain types#41;"]:::blue

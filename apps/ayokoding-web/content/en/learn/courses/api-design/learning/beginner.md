@@ -162,7 +162,7 @@ status codes) can rely on the same vocabulary instead of re-deriving it per endp
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05
-graph LR
+graph TD
     accTitle: Example 3: Mapping CRUD onto HTTP Methods
     accDescr: Graph with 10 nodes and 5 connections. Nodes: Create, POST, Read, GET, Update (replace), PUT, Update (partial), PATCH, Delete, DELETE. Connections: Create to POST (maps to), Read to GET (maps to), Update (replace) to PUT (maps to), Update (partial) to PATCH (maps to), Delete to DELETE (maps to).
     A[Create] -->|maps to| B[POST]
@@ -584,7 +584,7 @@ the ladder's own criteria.
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Orange #DE8F05, Teal #029E73, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 9: Classify Three APIs by Richardson Maturity Model Level
     accDescr: Graph with 4 nodes and 3 connections. Nodes: L0: POX one RPC endpoint, L1: Resources + resource URIs, L2: HTTP Verbs+Status + verbs/status codes, L3: Hypermedia + _links. Connections: L0: POX one RPC endpoint to L1: Resources + resource URIs, L1: Resources + resource URIs to L2: HTTP Verbs+Status + verbs/status codes, L2: HTTP Verbs+Status + verbs/status codes to L3: Hypermedia + _links.
     L0["L0: POX<br/>one RPC endpoint"] --> L1["L1: Resources<br/>+ resource URIs"]
@@ -1670,7 +1670,7 @@ makes visible with a counted "fetch."
 
 ```mermaid
 %% Color Palette: Blue #0173B2, Teal #029E73, Brown #CA9161
-graph LR
+graph TD
     accTitle: Example 23: Offset/Limit Pagination
     accDescr: Graph with 4 nodes and 2 connections. Nodes: skip 3 (discarded reads), take 3 (returned), seek directly to cursor, take next N (returned). Connections: skip 3 (discarded reads) to take 3 (returned), seek directly to cursor to take next N (returned).
     subgraph "Offset pagination (Example 23)"

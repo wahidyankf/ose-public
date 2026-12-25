@@ -1,7 +1,7 @@
 // The measured text in this home wraps where the browser's resolved font sets it. The app ships no text font: its stack is
 // ui-sans-serif, system-ui, sans-serif, so the font is whatever the host's fontconfig names for "sans". The scenarios that
 // count the lines of a course title (AYB-114) or compare the tops of three fields (AYB-102) were calibrated on the font
-// the browsers install with `npx playwright install-deps` (WenQuanYi Zen Hei, a Playwright dependency). A host that also
+// the browsers install with `pnpm exec playwright install-deps` (WenQuanYi Zen Hei, a Playwright dependency). A host that also
 // carries DejaVu Sans, as the GitHub-hosted ubuntu runner does, resolves "sans" to the wider DejaVu Sans, and the
 // title "Build Automation and Task Runners" then wraps to two lines at 1280 and 375 pixels where the scenario expects one.
 //

@@ -24,8 +24,8 @@ project_name: "ose-public"
 # Note:
 #   - For C, use cpp
 #   - For JavaScript, use typescript
-#   - For Angular projects, use angular (subsumes typescript+html; requires `npm install` in the project root)
-#   - For Svelte projects, use svelte (subsumes typescript/javascript for .svelte projects; requires npm)
+#   - For Angular projects, use angular (subsumes typescript+html; requires `pnpm install` in the project root)
+#   - For Svelte projects, use svelte (subsumes typescript/javascript for .svelte projects; requires pnpm)
 #   - For Deno projects, use deno (serves the same .ts/.js files as typescript; requires the deno CLI on PATH)
 #   - For SCSS / Sass / plain CSS, use scss (some-sass-language-server handles all three)
 #   - For Free Pascal/Lazarus, use pascal
@@ -174,7 +174,7 @@ initial_prompt: ""
 # serena waits for the command to exit: a non-zero exit code is logged as an error but does not
 # abort activation. a per-project timeout (activation_command_timeout, default 180s) is the safety
 # backstop for non-terminating commands; on expiry the process is killed and activation continues.
-# example: activation_command: "npx nx run-many -t build"
+# example: activation_command: "pnpm exec nx run-many -t build"
 activation_command:
 
 # maximum time in seconds to wait for activation_command to complete before killing it (default 180s).

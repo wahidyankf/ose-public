@@ -152,8 +152,7 @@ push on a finding.
 | 1   | `public-safety-range` | other | Screens every commit in the pushed range (ids, messages, names, and each commit's additions). The range comes from the push updates, falling back to `refs/remotes/origin/main`. |
 
 Pre-push runs no `test:quick`, no Markdown lint, no tree screen, no environment check, and none of `md internal-link
-validate`, `md readme-index validate`, `governance vendor validate`, `harness adapters validate`, or `governance
-word-budget validate`. Those run on the pull-request surface.
+validate`, `md readme-index validate`, or `governance word-budget validate`. Those run on the pull-request surface.
 
 Project BDD coverage runs inside `test:quick` through static targets:
 

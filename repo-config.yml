@@ -165,7 +165,6 @@ policies:
         - "**/SECURITY.md"
         - "**/*__linkedin__*.md"
         - "**/pull_request_template.md"
-    # Owner: repo-governance/conventions/structure/governance-readme-completeness.md.
     # Every tree sets require-direct-children, so its root README must link every direct child file
     # and subdirectory; a subdirectory counts only when linked as ./<dir>/. `annotations` is
     # deliberately not set: it checks declared file and text pairs, not that each link is annotated.
@@ -459,8 +458,7 @@ gates:
               range: explicit
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
     # The history screen: every commit a push publishes, and every commit in a pull
-    # request's base..head range, contributes its own additions, names, and message
-    # (repo-governance/workflows/quality/pr-leak-review/003-enforcement.md).
+    # request's base..head range, contributes its own additions, names, and message.
     - id: public-safety-range
       type: check
       inputs:
@@ -847,7 +845,6 @@ gates:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
 
 extensions:
-  # Owner: repo-governance/development/quality/stacks/repository-adapter.md
   software-development:
     projects:
       ayokoding-web:

@@ -133,7 +133,7 @@ all four selected the recommended option:
    workflow against itself, dogfooding the new scout+types pipeline shape in that repo before it
    becomes the standing shape for every future `*-to-pr` PR there. Four repos, four worktrees, four
    PRs — strict 1-PR-↔-1-worktree per [AGENTS.md §Delivery
-   Mode](../../../AGENTS.md#delivery-mode), since the four repo tracks are fully independent of each
+   Mode](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#delivery-mode), since the four repo tracks are fully independent of each
    other (none blocks or depends on another).
 2. **Scout placement**: `pr-review-scout-maker` **replaces** `pr-review-synthesis-maker`'s D12/D13
    pre-fan-out duties outright (not an advisory-only first opinion `pr-review-synthesis-maker` can
@@ -188,7 +188,7 @@ in `ose-public`'s primary checkout, per the established plan-docs-on-main practi
 lives only in `ose-public` (the other three repos have no `plans/` entry for this work); only the
 plan's own _execution_ phases (Phase 1 onward per track, see [delivery.md](./delivery.md)) happen in
 each repo's worktree. Because the plan folder lives in `ose-public` only, the
-[Archival-in-PR HARD RULE](../../../AGENTS.md#delivery-mode) applies to `ose-public`'s own delivering
+[Archival-in-PR HARD RULE](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#delivery-mode) applies to `ose-public`'s own delivering
 PR (archival lands inside that PR before merge); the other three repos' PRs carry no `plans/` content
 at all and so have no archival step of their own — this is the ordinary cross-repo carve-out from that
 same rule, not a special case invented for this plan.

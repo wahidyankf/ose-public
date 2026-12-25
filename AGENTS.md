@@ -39,8 +39,8 @@ Run the pull-request gate locally before you push. Its checks are declared in `r
 - Never set or change a git identity.
 - Never commit to a `prod-*` or `stag-*` branch.
 - Never bypass a hook or a gate: no `--no-verify`, no lint suppression, no weakened threshold, no skipped test.
-- Public repository rules: committed files hold no machine paths, host names, private addresses, or personal data. Prefer a tailnet or DNS name where one exists.
-- Add a dependency only when it is unavoidable. It must be at least 7 days old, free of known CVEs, and reported in the change.
+- Public repository rules: committed files hold no machine paths, host names, private addresses, or personal data.
+- Add a dependency only when it is unavoidable. Pin it exactly and report it in the change. Never take a release that is 14 days old or younger, or that has a known CVE. A version bump takes the latest LTS patch, or else the newest CVE-clean release at least 60 days old. Record an exception in the [security waiver register](docs/reference/security-waivers.md).
 
 ## Live Deploys
 

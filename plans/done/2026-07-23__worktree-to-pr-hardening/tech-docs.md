@@ -106,7 +106,7 @@ it:
 - **Maintainer-ratified as D15 (formal decision, not a self-declaration)**: a strict reading of
   archival-in-PR would ask for the `git mv` inside Phase 8's PR regardless of the two pending
   downstream propagations. This plan's author recommended declining that literal reading in favor of
-  the DAG pattern [AGENTS.md §Agent Workflow Orchestration](../../../AGENTS.md#agent-workflow-orchestration)
+  the DAG pattern [AGENTS.md §Agent Workflow Orchestration](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#agent-workflow-orchestration)
   already names for exactly this shape — **"cleanup is the terminal node"** — where Phases 9/10
   (the two independent downstream propagation branches) must both complete before the shared plan
   folder's own archival cleanup can run truthfully. The maintainer put this fork to the same grilling

@@ -518,7 +518,7 @@ per [DD-4](./tech-docs.md#dd-4--namespace-waves-ordered-by-risk-gate-last).
 >
 > The publish-mode spike itself produces **no** reviewable change: it is throwaway and lives under
 > `local-tmp/`, which is swept freely per
-> [Plans & Temporary Files](../../../AGENTS.md#plans--temporary-files). Its findings fold into
+> [Plans & Temporary Files](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#plans--temporary-files). Its findings fold into
 > Phase 2.
 >
 > This is **not** a decision point about whether to rewrite. It selects **which** publish mode the

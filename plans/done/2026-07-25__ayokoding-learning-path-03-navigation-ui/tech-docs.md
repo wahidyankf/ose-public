@@ -874,6 +874,6 @@ workflow's §Relationship to Other Gates calls exemption-eligible.
 
 **Rule-16 API exploratory retest — not applicable.** No REST or GraphQL endpoint changes;
 `api-exploratory-tester` has nothing to exercise. (Recorded per
-[Manual Verification & CI Blockers](../../../AGENTS.md#manual-verification--ci-blockers), matching the
+[Manual Verification & CI Blockers](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/AGENTS.md#manual-verification--ci-blockers), matching the
 "recorded as a decision, not an oversight" pattern already used for Phase 5's "Manual API verification
 is not applicable" note.)

@@ -23,3 +23,8 @@ notice — the push is not routine, even though no destructive flag was used:
    item). A bypassed required status check is exactly that case, discovered after the fact instead of
    before it.
 4. Never treat "the push succeeded" as evidence the bypassed check would have passed.
+
+Bypassing a code-owner approval rule to merge the owner's own pull request is expected, not a finding or an incident,
+when the rule requires one code-owner approval, the repository owner is its only bypass actor, and an agent merges under
+the owner's identity and authorization. Everything else keeps its current handling, including a bypassed required status
+check, a direct push to `main`, a force push, a hook skip, and a bypass on a pull request from another account.

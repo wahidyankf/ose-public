@@ -32,8 +32,9 @@ defines.
 
 Each remote-backed repository has a protection rule on its default branch at the hosting service that requires the
 `quality-gate` check to pass before merge and refuses force-push. A route that pushes straight to the default branch
-names the administrator role as its only bypass actor; every other rule has none. Each rule is an outward-facing
-setting, applied only after the owner confirms it, for one repository or as a standing confirmation.
+names the administrator role as its only bypass actor. A code-owner review rule exempts only the code owner, because an
+author cannot approve their own pull request. Every other rule has none. Each rule is an outward-facing setting, applied
+only after the owner confirms it, for one repository or as a standing confirmation.
 
 ## C23 Diagrams
 

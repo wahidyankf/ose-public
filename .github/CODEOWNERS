@@ -1,0 +1,6 @@
+# Every path in this repository is owned by its maintainer.
+#
+# The `code-owner-review` ruleset on `main` requires this owner's approval before
+# anyone else can merge. It exempts the owner, because an author cannot approve
+# their own pull request.
+* @wahidyankf

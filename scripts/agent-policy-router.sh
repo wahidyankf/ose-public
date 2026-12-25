@@ -3,12 +3,12 @@
 set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 node_binary=$(command -v node || true)
-for candidate in "${HOME}/.volta/bin/node" "${HOME}/.local/bin/node" /opt/homebrew/bin/node /usr/local/bin/node; do
+for candidate in "${HOME}/.local/share/mise/shims/node" "${HOME}/.local/bin/node" /opt/homebrew/bin/node /usr/local/bin/node; do
 	if [[ -n $node_binary ]]; then break; fi
 	if [[ -x $candidate ]]; then node_binary="$candidate"; fi
 done
 if [[ -z $node_binary ]]; then
-	printf '%s\n' 'Repository policy requires Node on PATH, Volta, local bin or Homebrew.' >&2
+	printf '%s\n' 'Repository policy requires Node on PATH, mise, local bin or Homebrew.' >&2
 	exit 1
 fi
 # Existing repository evaluators also need Git and jq when invoked from a GUI.

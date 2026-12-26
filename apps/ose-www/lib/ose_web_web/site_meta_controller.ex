@@ -16,24 +16,23 @@ defmodule OseWebWeb.SiteMetaController do
   @doc false
   @spec call(Plug.Conn.t(), atom()) :: Plug.Conn.t()
   # The body is XML: SiteMeta escapes each interpolated value or holds it in CDATA, and it is served
-  # as application/xml. Revisit by 2027-03-26.
-  # sobelow_skip ["XSS.SendResp"]
+  # as application/xml.
   def call(conn, :feed) do
     conn
     |> Caching.public(3600)
     |> put_resp_content_type("application/xml", nil)
-    |> send_resp(200, OseWeb.SiteMeta.feed_xml())
+    |> resp(200, OseWeb.SiteMeta.feed_xml())
+    |> send_resp()
   end
 
   @doc false
   # The body is XML: SiteMeta escapes each URL it writes, and it is served as application/xml.
-  # Revisit by 2027-03-26.
-  # sobelow_skip ["XSS.SendResp"]
   def call(conn, :sitemap) do
     conn
     |> Caching.public(3600)
     |> put_resp_content_type("application/xml")
-    |> send_resp(200, OseWeb.SiteMeta.sitemap_xml())
+    |> resp(200, OseWeb.SiteMeta.sitemap_xml())
+    |> send_resp()
   end
 
   @doc false

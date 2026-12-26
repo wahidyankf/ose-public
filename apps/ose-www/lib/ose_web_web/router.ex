@@ -11,11 +11,24 @@ defmodule OseWebWeb.Router do
   @spec graphql_enabled?() :: boolean()
   def graphql_enabled?, do: @graphql_enabled
 
-  # The security headers come from OseWebWeb.SecurityHeaders in the endpoint, which sets the full set on
-  # every response, including assets and error pages that skip this pipeline. A second header set here
-  # would drift from it, so sobelow's pipeline rule is a deliberate design contradiction. See the waiver
-  # register, docs/reference/security-waivers.md.
-  # sobelow_skip ["Config.Headers"]
+  # The endpoint's OseWebWeb.SecurityHeaders plug sets this set on every response. Sobelow reads only this
+  # file, so the browser pipeline repeats the set as a literal map. The unit test "the browser pipeline
+  # carries the same header set as the endpoint plug" fails if the two differ. Phoenix's defaults also add
+  # x-permitted-cross-domain-policies: none, which the set does not carry.
+  @browser_security_headers %{
+    "content-security-policy" =>
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
+    "referrer-policy" => "strict-origin-when-cross-origin",
+    "strict-transport-security" => "max-age=63072000",
+    "x-content-type-options" => "nosniff",
+    "x-frame-options" => "SAMEORIGIN",
+    "x-xss-protection" => "1; mode=block"
+  }
+
+  @doc "The header map the browser pipeline passes to put_secure_browser_headers."
+  @spec browser_security_headers() :: %{String.t() => String.t()}
+  def browser_security_headers, do: @browser_security_headers
+
   pipeline :browser do
     plug(:accepts, ["html"])
     plug(:fetch_session)
@@ -23,6 +36,7 @@ defmodule OseWebWeb.Router do
     plug(:put_root_layout, html: {OseWebWeb.Layouts, :root})
     plug(:put_canonical)
     plug(:protect_from_forgery)
+    plug(:put_secure_browser_headers, @browser_security_headers)
   end
 
   pipeline :api do

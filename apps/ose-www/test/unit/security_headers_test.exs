@@ -37,6 +37,10 @@ defmodule OseWebWeb.SecurityHeadersTest do
     assert length(SecurityHeaders.headers()) == 6
   end
 
+  test "the browser pipeline carries the same header set as the endpoint plug" do
+    assert OseWebWeb.Router.browser_security_headers() == Map.new(SecurityHeaders.headers())
+  end
+
   # @scenario specs/apps/ose/www/behaviours/backend/security/security-headers.feature: Pages carry the security headers
   test "pages carry the security headers" do
     assert_headers(applied("/about"))

@@ -106,7 +106,7 @@ jobs:
           RHINO_HEAD: ${{ github.event.pull_request.head.sha }}
           RHINO_GATE_SURFACE: pull-request
           GATE_ENTRIES: >-
-            public-safety-tree public-safety-commit-message commit-message commit-range-message public-safety-range tracked-paths machine-local-tooling scheduled-workflow-contracts format-staged repo-config js-toolchain js-toolchain-tests oxfmt-safe-tests js-lint js-typecheck js-audit js-project-typecheck js-ose-www-typecheck markdownlint md-mermaid md-mermaid-repository md-readme-index md-internal-link word-budget md-heading-hierarchy md-naming md-frontmatter convention-emoji shellcheck hadolint actionlint formatter-versions python-format python-lint python-security-lint python-typecheck python-tests pip-audit semgrep-rules-test semgrep go-vulncheck go-gosec mix-hex-audit mix-deps-audit sobelow
+            public-safety-tree public-safety-commit-message commit-message commit-range-message public-safety-range tracked-paths machine-local-tooling scheduled-workflow-contracts format-staged repo-config js-toolchain js-toolchain-tests gate-contract-tests oxfmt-safe-tests js-lint js-typecheck js-audit js-project-typecheck js-ose-www-typecheck markdownlint md-mermaid md-mermaid-repository md-readme-index md-internal-link word-budget md-heading-hierarchy md-naming md-frontmatter convention-emoji shellcheck hadolint actionlint formatter-versions python-format python-lint python-security-lint python-typecheck python-tests pip-audit semgrep-rules-test semgrep go-vulncheck go-gosec mix-hex-audit mix-deps-audit sobelow
         run: |
           set -euo pipefail
           read -r -a ids <<< "$GATE_ENTRIES"

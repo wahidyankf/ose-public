@@ -35,6 +35,7 @@ test location means this repository keeps no test of that check; the check's rul
 | `env-validate`                 | pull-request             | global        | `./rhino env validate`                                             | see the test location column notes                                 |
 | `js-toolchain`                 | pull-request             | global        | `node scripts/check-js-toolchain.mjs`                              | see the test location column notes                                 |
 | `js-toolchain-tests`           | pull-request             | global        | `node --test scripts/check-js-toolchain.test.mjs`                  | see the test location column notes                                 |
+| `gate-contract-tests`          | pull-request             | global        | `node --test scripts/lint-gates.test.mjs`                          | scripts/lint-gates.test.mjs                                        |
 | `oxfmt-safe-tests`             | pull-request             | global        | `node --test (oxfmt-safe suites), then python3 -I -B test`         | scripts/oxfmt-safe-*.test.mjs, scripts/test_oxfmt_safe_exchange.py |
 | `js-lint`                      | pull-request             | global        | `pnpm exec oxlint --deny-warnings --type-aware (repository)`       | see the test location column notes                                 |
 | `js-typecheck`                 | pull-request             | global        | `pnpm exec tsc -p tsconfig.scripts.json --pretty false`            | see the test location column notes                                 |
@@ -73,13 +74,13 @@ test location means this repository keeps no test of that check; the check's rul
 ## Pull-Request Jobs
 
 The `repository-policy` job replays every pull-request entry above except `behaviour-coverage` and `env-validate`, in
-declaration order, from one list in `pr-quality-gate.yml`. The contract test `lint-gates.test.mjs` fails when that list
+declaration order, from one list in `pr-quality-gate.yml`. The `gate-contract-tests` entry runs the contract test `lint-gates.test.mjs`, which fails when that list
 drifts from the registry. The other jobs run the two entries they own, the Nx lanes, and the image and consumer checks.
 
 | Job                                                                                    | Runs                                                                                 | Failure handling                                                                                        |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `detect`                                                                               | the affected projects, by language lane                                              | fails the aggregate; a language lane never starts without it                                            |
-| `repository-policy`                                                                    | the 45 registry entries listed in its workflow                                       | a failed entry fails the job and the aggregate                                                          |
+| `repository-policy`                                                                    | the 46 registry entries listed in its workflow                                       | a failed entry fails the job and the aggregate                                                          |
 | `behaviour-coverage`                                                                   | the `behaviour-coverage` entry, over the whole specs corpus                          | fails the aggregate                                                                                     |
 | `validate-env`                                                                         | the `env-validate` entry, from `validate-env.yml` (reusable, also on push to `main`) | fails the aggregate                                                                                     |
 | `hippo-consumer-smoke`                                                                 | `hippo-consumer-smoke.yml` (reusable) on Ubuntu and macOS                            | fails the aggregate                                                                                     |

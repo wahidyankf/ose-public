@@ -574,6 +574,16 @@ gates:
       run-on:
         pull-request:
           reason: "Exercise the JavaScript toolchain validator's positive and negative cases."
+    - id: gate-contract-tests
+      type: check
+      command:
+        executable: node
+        args:
+          - { literal: --test }
+          - { literal: scripts/lint-gates.test.mjs }
+      run-on:
+        pull-request:
+          reason: "Enforce the gate registry contract: the lint selectors, the lint-tool install order, and the pull-request list that repository-policy replays."
     - id: oxfmt-safe-tests
       type: check
       command:

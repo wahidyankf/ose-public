@@ -102,12 +102,6 @@ is recorded in `pyproject.toml` beside its `override-dependencies` entry.
   `ose_web/content/adapters/file_store.ex` (the default reader). Reason: the markdown is repository content, and no
   request reaches it. `read_contained` is a lexical check on expanded path strings, not a realpath check, so a symlink
   inside the content directory that points outside it is still read. Revisit: 2027-03-26.
-- **Sobelow `Config.Headers` (`apps/ose-www/lib/ose_web_web/router.ex`, `:browser` pipeline).** Finding: the pipeline
-  does not call `put_secure_browser_headers`. Reason: the endpoint plug `OseWebWeb.SecurityHeaders` sets the full header
-  set on every response, including assets and error pages that skip the pipeline. Phoenix's plug also adds
-  `x-permitted-cross-domain-policies: none`, which that set does not carry. Passing the set as `Map.new(...)` makes
-  Sobelow report `Config.CSP` (Low), because it reads only a literal header map in the router. The skip stays until the
-  owner chooses a fix. Revisit: 2027-03-26.
 - **Sobelow `Config.HTTPS` (`apps/ose-www/.sobelow-conf`).** Finding: the HTTPS check. Reason: TLS ends at the edge,
   and a `force_ssl` redirect inside the release would loop. Revisit: 2027-03-26.
 - **Ruff `S603` (`scripts/retire_ci_node_npm.py`, line 37).** Finding: a subprocess call. Reason: the argument list has

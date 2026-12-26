@@ -103,7 +103,7 @@ transfer creates no sync or automatic propagation obligation.
 It carries no OSE-local Rhino source, so there is no source-boundary relationship to cover.
 
 If you are looking for BeaverNest code, issues, or plans, go to that repository. Anything still
-naming BeaverNest here is a historical record — an archived plan under [`plans/done/`](../../plans/done/README.md)
+naming BeaverNest here is a historical record — an archived plan under [`plans/done/`](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/README.md)
 or a published update post — not live work.
 
 This routing is **unenforced by decision**: determining whether proposed work belongs to the

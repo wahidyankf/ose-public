@@ -44,7 +44,7 @@ source before a real deployment: [Kubernetes](https://kubernetes.io/docs/home/),
 [MetalLB](https://metallb.io/), [Longhorn](https://longhorn.io/docs/),
 [cert-manager](https://cert-manager.io/docs/), [Argo CD](https://argo-cd.readthedocs.io/),
 [Flux](https://fluxcd.io/), and [Velero](https://velero.io/docs/). The original operational scope and
-concept mapping are preserved in the [course syllabus](../../../../../../../plans/done/2026-07-24__ayokoding-learning-path-02-schema-and-prerequisite-dag/syllabus/courses/self-managed-kubernetes-and-gitops.md).
+concept mapping are preserved in the [course syllabus](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-07-24__ayokoding-learning-path-02-schema-and-prerequisite-dag/syllabus/courses/self-managed-kubernetes-and-gitops.md).
 
 ## How the course is organized
 

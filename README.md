@@ -53,7 +53,7 @@ The current product and public surfaces are:
 Priorities reflect user value, evidence, risk, dependencies, and capacity. Initiatives need discovery,
 validation, and appropriate product, Shariah, security, and operational readiness checks.
 
-See the [plans index](./plans/README.md) for planned and active work, and the
+Project Plans for planned and active work live outside this repository. See the
 [application map](./docs/reference/system-architecture/applications.md) for current software responsibilities.
 
 ### Where the work lives
@@ -67,7 +67,6 @@ deployable applications and shared libraries while Nx coordinates their developm
 | [`libs/`](./libs/README.md)   | Shared code used by applications                                           |
 | [`docs/`](./docs/README.md)   | Tutorials, how-to guides, technical reference, and explanations            |
 | [`specs/`](./specs/README.md) | Product and behaviour specifications                                       |
-| [`plans/`](./plans/README.md) | Current and completed planning records                                     |
 
 ## 🧰 Run OSE locally
 

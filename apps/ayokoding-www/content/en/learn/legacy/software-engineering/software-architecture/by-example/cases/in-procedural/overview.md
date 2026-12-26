@@ -20,7 +20,7 @@ tags:
 
 **You have finished the by-example tracks for C4, DDD, Hexagonal Architecture, and FSM in the procedural track. Now the question is: how do they all wire together in a real production Go or Rust codebase that ships?** This case answers that question using Go / chi / database/sql (canonical, with [Three Dots Labs](https://threedots.tech/post/ddd-cqrs-clean-architecture-combined/) as the reference architecture and [Boyle's _Domain-Driven Design with Golang_](https://www.oreilly.com/library/view/domain-driven-design-with/9781804613450/) as the book-length anchor) and Rust / axum / sqlx / tokio variants, running against the same hypothetical Procure-to-Pay procurement platform backend.
 
-This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full guide content rolls out under the [architecture-procedural-track plan](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full guide content rolls out under the architecture-procedural-track plan.
 
 ## How Procedural Wiring Differs From OOP and FP Cases
 
@@ -99,4 +99,4 @@ Comparing the three side-by-side is the fastest way to see what changes when you
 
 ## Rollout Plan
 
-Full beginner / intermediate / advanced guide authoring tracks under [`plans/in-progress/architecture-procedural-track/`](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+Full beginner / intermediate / advanced guide authoring tracks under the architecture-procedural-track plan.

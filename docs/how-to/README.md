@@ -23,7 +23,7 @@ teach a journey, while how-to guides help you solve one specific problem.
 - [Add a new app](./add-new-app.md) or [add a new library](./add-new-lib.md) — extend an existing
   authorized product area.
 - [Organize your work](./organize-work.md) — decide whether a lasting explanation belongs in `docs/`
-  or a delivery record belongs in `plans/`.
+  or a Project Plan belongs outside this repository.
 - [Fix bugs with regression tests](./fix-bugs-with-regression-tests.md) — turn a report into a
   repeatable check before changing implementation.
 

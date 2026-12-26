@@ -170,7 +170,7 @@ The build target creates the local Next.js output.
 ## Choose your next step
 
 You now have a working public-site development loop. To understand the product direction, read the
-[product overview](../../README.md#-understand-the-product) and [plans index](../../plans/README.md).
+[product overview](../../README.md#-understand-the-product).
 To explore this website's architecture and available development
 targets, continue with the [organiclever-www README](../../apps/organiclever-www/README.md). The OSE
 Platform website itself is the Phoenix app [ose-www](../../apps/ose-www/README.md).

@@ -9,7 +9,7 @@ tags: ["hexagonal-architecture", "ports-and-adapters", "tutorial", "by-example",
 
 **Hexagonal Architecture is the architecture topic with the strongest fit for Go on this site.** Alistair Cockburn's original 2005 definition is explicitly language-agnostic — ports are interfaces, adapters are implementations, the domain depends on nothing. Go's structural typing (a type satisfies an interface by having the methods, with no `implements` declaration) is arguably a _better_ fit for hexagonal than Java's nominal `implements` because adding a new adapter requires only matching the method set — there is no declaration coupling to the port.
 
-This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full beginner / intermediate / advanced example content rolls out under the [architecture-procedural-track plan](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full beginner / intermediate / advanced example content rolls out under the architecture-procedural-track plan.
 
 ## Why Procedural Wins at Hexagonal
 
@@ -77,7 +77,7 @@ Same `procurement-platform-be` Procure-to-Pay domain as the OOP and FP tracks. T
 
 ## Rollout Plan
 
-Full beginner / intermediate / advanced example content authoring tracks under [`plans/in-progress/architecture-procedural-track/`](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+Full beginner / intermediate / advanced example content authoring tracks under the architecture-procedural-track plan.
 
 ## Structure of Each Example (Planned)
 

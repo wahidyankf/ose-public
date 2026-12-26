@@ -28,7 +28,6 @@ open-sharia-enterprise/
 ├── apps/                      # Deployable applications (Nx monorepo)
 ├── libs/                      # Reusable libraries (Nx monorepo, flat structure)
 ├── docs/                      # Documentation (Diátaxis framework)
-├── plans/                     # Project planning documents
 ├── infra/                     # Infrastructure configurations
 │   └── dev/                  # Local development Compose files per service (run with Podman Compose)
 │       └── [service]/        # docker-compose.yml for local dev environment

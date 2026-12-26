@@ -7,7 +7,7 @@ import (
 )
 
 // The expected values below are the earlier TypeScript site's own results, recorded by running its functions in
-// plans/in-progress/ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.md. They are not hand arithmetic.
+// https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.md. They are not hand arithmetic.
 
 // TestAnnualGross checks AnnualGross against the old grossMonthlyToAnnual, including a negative monthly value.
 func TestAnnualGross(t *testing.T) {

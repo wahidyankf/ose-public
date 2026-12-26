@@ -5,7 +5,7 @@ defmodule OseWeb.MixProject do
     [
       app: :ose_web,
       version: "0.1.0",
-      elixir: "~> 1.18",
+      elixir: "== 1.20.5",
       elixirc_paths: elixirc_paths(Mix.env()),
       test_ignore_filters: [
         ~r/test\/support/
@@ -71,24 +71,24 @@ defmodule OseWeb.MixProject do
 
   defp deps do
     [
-      {:phoenix, "~> 1.8"},
-      {:phoenix_live_view, "~> 1.2"},
-      {:bandit, "~> 1.5"},
-      {:jason, "~> 1.4"},
-      {:absinthe, "~> 1.12"},
-      {:absinthe_plug, "~> 1.5"},
-      {:earmark, "~> 1.4"},
-      {:yaml_elixir, "~> 2.9"},
+      {:phoenix, "== 1.8.18"},
+      {:phoenix_live_view, "== 1.2.18"},
+      {:bandit, "== 1.15.0"},
+      {:jason, "== 1.4.5"},
+      {:absinthe, "== 1.14.2"},
+      {:absinthe_plug, "== 1.6.1"},
+      {:earmark, "== 1.4.50"},
+      {:yaml_elixir, "== 2.13.0"},
       # Pinned to the exact boundary release this hexagonal layout is verified with.
       {:boundary, "== 0.11.0", runtime: false},
-      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:lazy_html, ">= 0.1.0", only: :test},
-      # Dialyzer, and the advisory audit behind `mix deps.audit`. Each is pinned
-      # to the oldest release that works on this toolchain; erlex is dialyxir's
-      # only dependency and is pinned here so the lock cannot float past it.
-      {:dialyxir, "== 1.4.5", only: [:dev, :test], runtime: false},
-      {:erlex, "== 0.2.7", only: [:dev, :test], runtime: false},
-      {:mix_audit, "== 2.1.5", only: [:dev, :test], runtime: false}
+      {:credo, "== 1.7.19", only: [:dev, :test], runtime: false},
+      {:lazy_html, "== 0.1.16", only: :test},
+      # Dialyzer, the static security scan, and the advisory audit behind `mix deps.audit`. Each is pinned
+      # exactly; erlex is dialyxir's only dependency and is pinned here so the lock cannot float past it.
+      {:dialyxir, "== 1.4.9", only: [:dev, :test], runtime: false},
+      {:erlex, "== 0.2.9", only: [:dev, :test], runtime: false},
+      {:mix_audit, "== 2.1.5", only: [:dev, :test], runtime: false},
+      {:sobelow, "== 0.16.0", only: [:dev, :test], runtime: false}
     ]
   end
 end

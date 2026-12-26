@@ -16,7 +16,9 @@ defmodule OseWebWeb.ContentChromeTest do
   alias OseWebWeb.PageLive
 
   defp render(assigns) do
-    assigns |> PageLive.render() |> rendered_to_string()
+    assigns
+    |> PageLive.render()
+    |> rendered_to_string()
   end
 
   defp about(attrs \\ []) do
@@ -152,7 +154,7 @@ defmodule OseWebWeb.ContentChromeTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: The table of contents lists the second to fourth level headings
   test "the table of contents lists the headings of the page" do
-    html = "## Mission\n\n### Scope\n" |> FrontMatter.render_html()
+    html = FrontMatter.render_html("## Mission\n\n### Scope\n")
     page = about(html: html, toc: FrontMatter.toc(html))
     rendered = render(%{live_action: :about, page: page})
 
@@ -164,7 +166,7 @@ defmodule OseWebWeb.ContentChromeTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: Every table of contents link points to a heading anchor on the page
   test "every table of contents link points to a heading anchor on the page" do
-    html = "## Mission\n\n## Mission\n\n### Scope\n" |> FrontMatter.render_html()
+    html = FrontMatter.render_html("## Mission\n\n## Mission\n\n### Scope\n")
     page = about(html: html, toc: FrontMatter.toc(html))
     rendered = render(%{live_action: :about, page: page})
 

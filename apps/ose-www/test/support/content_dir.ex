@@ -70,19 +70,38 @@ defmodule OseWeb.Test.ContentDir do
   @spec write() :: Path.t()
   def write do
     dir = Path.join(System.tmp_dir!(), "ose-www-content-#{:erlang.unique_integer([:positive])}")
-    File.mkdir_p!(Path.join(dir, "updates"))
-    File.write!(Path.join(dir, "about.md"), @about)
-    File.write!(Path.join(dir, "updates/2026-02-08-phase-0.md"), @phase0)
-    File.write!(Path.join(dir, "updates/2026-02-06-phase-2.md"), @phase2)
-    File.write!(Path.join(dir, "updates/2026-02-04-phase-1.md"), @phase1)
-    File.write!(Path.join(dir, "updates/2026-02-09-draft.md"), @draft)
+
+    dir
+    |> Path.join("updates")
+    |> File.mkdir_p!()
+
+    dir
+    |> Path.join("about.md")
+    |> File.write!(@about)
+
+    dir
+    |> Path.join("updates/2026-02-08-phase-0.md")
+    |> File.write!(@phase0)
+
+    dir
+    |> Path.join("updates/2026-02-06-phase-2.md")
+    |> File.write!(@phase2)
+
+    dir
+    |> Path.join("updates/2026-02-04-phase-1.md")
+    |> File.write!(@phase1)
+
+    dir
+    |> Path.join("updates/2026-02-09-draft.md")
+    |> File.write!(@draft)
+
     dir
   end
 
   @doc "Removes a directory this module created."
   @spec remove(Path.t()) :: :ok
   def remove(dir) do
-    _removed = File.rm_rf!(dir)
+    _ = File.rm_rf!(dir)
     :ok
   end
 end

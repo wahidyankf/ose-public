@@ -11,7 +11,11 @@ defmodule OseWebWeb.DiagramsIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/diagrams/diagrams.feature: Mermaid diagrams render as pictures on the About page
   test "the about page loads the self-hosted mermaid scripts and the init script is served" do
-    html = get(build_conn(), "/about") |> html_response(200)
+    html =
+      build_conn()
+      |> get("/about")
+      |> html_response(200)
+
     assert html =~ ~s(src="/js/mermaid.min.js")
 
     init = get(build_conn(), "/js/mermaid-init.js")

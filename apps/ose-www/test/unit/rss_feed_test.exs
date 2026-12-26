@@ -50,7 +50,12 @@ defmodule OseWeb.RssFeedTest do
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: Feed lists an item for every update
   test "feed lists one item per update", %{source: source} do
     xml = SiteMeta.feed_xml(source)
-    count = xml |> String.split("<item>") |> length() |> Kernel.-(1)
+
+    count =
+      xml
+      |> String.split("<item>")
+      |> length()
+      |> Kernel.-(1)
 
     assert count == 3
   end
@@ -60,7 +65,8 @@ defmodule OseWeb.RssFeedTest do
     xml = SiteMeta.feed_xml(source)
 
     links =
-      Regex.scan(~r/<link>(.*?)<\/link>/, xml, capture: :all_but_first)
+      ~r/<link>(.*?)<\/link>/
+      |> Regex.scan(xml, capture: :all_but_first)
       |> List.flatten()
 
     assert [_ | _] = links
@@ -72,7 +78,10 @@ defmodule OseWeb.RssFeedTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: RSS feed entries contain required fields
   test "entries carry title, date, link, and description", %{source: source} do
-    entry = source |> SiteMeta.feed_xml() |> entry_for("Phase 2 End")
+    entry =
+      source
+      |> SiteMeta.feed_xml()
+      |> entry_for("Phase 2 End")
 
     assert entry =~ ~r/<pubDate>.+<\/pubDate>/
     assert entry =~ "<link>#{SiteMeta.site_url()}/updates/2026-02-06-phase-2/</link>"
@@ -84,7 +93,8 @@ defmodule OseWeb.RssFeedTest do
     xml = SiteMeta.feed_xml(source)
 
     urls =
-      Regex.scan(~r/<(link|guid)>(.*?)<\/(link|guid)>/, xml, capture: :all_but_first)
+      ~r/<(link|guid)>(.*?)<\/(link|guid)>/
+      |> Regex.scan(xml, capture: :all_but_first)
       |> Enum.map(&Enum.at(&1, 1))
 
     item_urls = Enum.reject(urls, &(&1 == "#{SiteMeta.site_url()}/updates/"))
@@ -95,7 +105,10 @@ defmodule OseWeb.RssFeedTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: Feed item descriptions carry the full update summary
   test "feed item descriptions carry the full summary", %{source: source} do
-    entry = source |> SiteMeta.feed_xml() |> entry_for("Phase 0 End")
+    entry =
+      source
+      |> SiteMeta.feed_xml()
+      |> entry_for("Phase 0 End")
 
     assert entry =~ "<description><![CDATA[#{@long_summary}]]></description>"
     assert String.length(@long_summary) > 160
@@ -114,14 +127,18 @@ defmodule OseWeb.RssFeedTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: Feed dates use the reference GMT format
   test "feed dates use the reference GMT format", %{source: source} do
-    entry = source |> SiteMeta.feed_xml() |> entry_for("Phase 2 End")
+    entry =
+      source
+      |> SiteMeta.feed_xml()
+      |> entry_for("Phase 2 End")
 
     assert entry =~ "<pubDate>Fri, 06 Feb 2026 00:00:00 GMT</pubDate>"
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: The feed is served as application/xml like the reference feed
   test "the feed is served as application/xml" do
-    conn = SiteMetaController.call(Plug.Test.conn(:get, "/feed.xml"), :feed)
+    request = Plug.Test.conn(:get, "/feed.xml")
+    conn = SiteMetaController.call(request, :feed)
 
     assert Plug.Conn.get_resp_header(conn, "content-type") == ["application/xml"]
   end

@@ -26,7 +26,10 @@ defmodule OseWeb.ContentRetrievalTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Updates are listed newest first
   test "lists updates sorted by date descending", %{store: store} do
-    slugs = store |> Content.list_updates(false) |> Enum.map(& &1.slug)
+    slugs =
+      store
+      |> Content.list_updates(false)
+      |> Enum.map(& &1.slug)
 
     assert slugs == ["2026-02-06-phase-2", "2026-02-04-phase-1"]
   end
@@ -43,7 +46,10 @@ defmodule OseWeb.ContentRetrievalTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Draft pages are excluded from listings
   test "excludes draft pages unless shown", %{store: store} do
-    slugs = store |> Content.list_updates(false) |> Enum.map(& &1.slug)
+    slugs =
+      store
+      |> Content.list_updates(false)
+      |> Enum.map(& &1.slug)
 
     refute "2026-02-09-draft" in slugs
   end
@@ -55,7 +61,10 @@ defmodule OseWeb.ContentRetrievalTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Setting OSE_WEB_SHOW_DRAFTS to true includes draft pages in listings
   test "includes draft pages when shown", %{store: store} do
-    slugs = store |> Content.list_updates(true) |> Enum.map(& &1.slug)
+    slugs =
+      store
+      |> Content.list_updates(true)
+      |> Enum.map(& &1.slug)
 
     assert "2026-02-09-draft" in slugs
   end

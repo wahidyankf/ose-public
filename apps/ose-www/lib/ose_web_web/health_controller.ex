@@ -16,7 +16,9 @@ defmodule OseWebWeb.HealthController do
   @doc false
   @spec call(Plug.Conn.t(), atom()) :: Plug.Conn.t()
   def call(conn, :index) do
-    conn |> put_resp_content_type("application/json") |> json(%{status: "ok"})
+    conn
+    |> put_resp_content_type("application/json")
+    |> json(%{status: "ok"})
   end
 
   def call(conn, :ready), do: respond_ready(conn, OseWeb.Content.snapshot())
@@ -27,7 +29,9 @@ defmodule OseWebWeb.HealthController do
     if OseWeb.Content.snapshot_ready?(snapshot) do
       json(conn, %{status: "ready"})
     else
-      conn |> put_status(503) |> json(%{status: "unavailable"})
+      conn
+      |> put_status(503)
+      |> json(%{status: "unavailable"})
     end
   end
 end

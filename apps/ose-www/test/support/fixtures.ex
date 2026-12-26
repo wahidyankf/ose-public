@@ -66,6 +66,8 @@ defmodule OseWeb.Test.Fixtures do
   @doc "Published updates only, newest first."
   @spec published_updates() :: [Page.t()]
   def published_updates do
-    updates() |> Enum.reject(& &1.draft) |> Enum.sort_by(&DateTime.to_unix(&1.date), :desc)
+    updates()
+    |> Enum.reject(& &1.draft)
+    |> Enum.sort_by(&DateTime.to_unix(&1.date), :desc)
   end
 end

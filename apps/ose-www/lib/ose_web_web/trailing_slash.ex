@@ -13,7 +13,7 @@ defmodule OseWebWeb.TrailingSlash do
 
   @doc false
   @spec call(Plug.Conn.t(), keyword()) :: Plug.Conn.t()
-  def call(%Plug.Conn{method: method, request_path: "/" <> _ = path} = conn, _opts)
+  def call(%Plug.Conn{method: method, request_path: "/" <> _ = path} = conn, _)
       when method in ["GET", "HEAD"] and path != "/" do
     if String.ends_with?(path, "/") do
       bare = String.trim_trailing(path, "/")
@@ -28,5 +28,5 @@ defmodule OseWebWeb.TrailingSlash do
     end
   end
 
-  def call(conn, _opts), do: conn
+  def call(conn, _), do: conn
 end

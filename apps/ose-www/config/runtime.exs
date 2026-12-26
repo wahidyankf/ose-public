@@ -11,9 +11,12 @@ if config_env() == :prod do
     {:error, message} -> raise message
   end
 
-  secret_key_base = unwrap.(OseWeb.RuntimeSettings.secret_key_base(env))
-  port = unwrap.(OseWeb.RuntimeSettings.port(env))
-  site = unwrap.(OseWeb.RuntimeSettings.site_url(env))
+  raw_secret = OseWeb.RuntimeSettings.secret_key_base(env)
+  secret_key_base = unwrap.(raw_secret)
+  raw_port = OseWeb.RuntimeSettings.port(env)
+  port = unwrap.(raw_port)
+  raw_site = OseWeb.RuntimeSettings.site_url(env)
+  site = unwrap.(raw_site)
 
   config :ose_web, OseWebWeb.Endpoint,
     url: [host: site.host, scheme: site.scheme, port: site.port],

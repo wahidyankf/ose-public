@@ -20,7 +20,10 @@ defmodule OseWeb.Search.Domain.Query do
   @doc "Entries matching `query`, at most `limit`, in listing order."
   @spec run([entry()], String.t(), pos_integer()) :: [result()]
   def run(entries, query, limit) do
-    needle = query |> String.trim() |> String.downcase()
+    needle =
+      query
+      |> String.trim()
+      |> String.downcase()
 
     entries
     |> Enum.filter(&matches?(&1, needle))
@@ -28,7 +31,7 @@ defmodule OseWeb.Search.Domain.Query do
     |> Enum.take(limit)
   end
 
-  defp matches?(_entry, ""), do: false
+  defp matches?(_, ""), do: false
 
   defp matches?(entry, needle) do
     [entry.title, entry.summary, entry.text]

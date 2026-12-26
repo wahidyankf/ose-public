@@ -34,7 +34,8 @@ defmodule OseWeb.SearchQueryTest do
   end
 
   test "undated pages sink last in listings" do
-    alias OseWeb.Content.Domain.{Page, Policy}
+    alias OseWeb.Content.Domain.Page
+    alias OseWeb.Content.Domain.Policy
 
     dated = %Page{slug: "d", title: "D", date: ~U[2026-01-01 00:00:00Z], html: "", update: true}
     undated = %Page{slug: "u", title: "U", date: nil, html: "", update: true}

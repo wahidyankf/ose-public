@@ -56,5 +56,5 @@ defmodule OseWebWeb.Router do
     get("/robots.txt", SiteMetaController, :robots)
   end
 
-  defp put_canonical(conn, _opts), do: Plug.Conn.assign(conn, :canonical_path, conn.request_path)
+  defp put_canonical(conn, _), do: Plug.Conn.assign(conn, :canonical_path, conn.request_path)
 end

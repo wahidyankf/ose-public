@@ -26,18 +26,26 @@ defmodule OseWeb.SiteMeta do
 
   @doc "The configured adapter for the SiteMeta update-source port."
   @spec adapter() :: module()
-  def adapter, do: :ose_web |> Application.fetch_env!(__MODULE__) |> Keyword.fetch!(:page_source)
+  def adapter do
+    :ose_web
+    |> Application.fetch_env!(__MODULE__)
+    |> Keyword.fetch!(:page_source)
+  end
 
   @doc "RSS 2.0 feed XML for published updates."
   @spec feed_xml(PageSource.handle()) :: String.t()
   def feed_xml(source \\ %{adapter: adapter()}) do
-    Feed.build(PageSource.all_updates(source), site_url())
+    source
+    |> PageSource.all_updates()
+    |> Feed.build(site_url())
   end
 
   @doc "Sitemap XML covering the landing, about, and update pages."
   @spec sitemap_xml(PageSource.handle()) :: String.t()
   def sitemap_xml(source \\ %{adapter: adapter()}) do
-    Seo.sitemap(PageSource.all_updates(source), site_url())
+    source
+    |> PageSource.all_updates()
+    |> Seo.sitemap(site_url())
   end
 
   @doc "The browser title for a page named `name`, or the site name alone for the home page."

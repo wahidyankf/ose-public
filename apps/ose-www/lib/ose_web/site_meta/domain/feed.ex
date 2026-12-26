@@ -51,7 +51,11 @@ defmodule OseWeb.SiteMeta.Domain.Feed do
         "      <link>#{url}</link>",
         "      <guid>#{url}</guid>"
       ] ++
-        pub_date_line(entry.date) ++ description_line(entry.description) ++ ["    </item>"]
+        Enum.concat([
+          pub_date_line(entry.date),
+          description_line(entry.description),
+          ["    </item>"]
+        ])
 
     Enum.join(lines, "\n")
   end
@@ -69,13 +73,21 @@ defmodule OseWeb.SiteMeta.Domain.Feed do
   defp pub_date(%DateTime{} = date) do
     days = ~w(Mon Tue Wed Thu Fri Sat Sun)
     months = ~w(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
-    weekday = date |> DateTime.to_date() |> Date.day_of_week()
+
+    weekday =
+      date
+      |> DateTime.to_date()
+      |> Date.day_of_week()
 
     "#{Enum.at(days, weekday - 1)}, #{pad(date.day)} #{Enum.at(months, date.month - 1)} " <>
       "#{date.year} #{pad(date.hour)}:#{pad(date.minute)}:#{pad(date.second)} GMT"
   end
 
-  defp pad(number), do: number |> Integer.to_string() |> String.pad_leading(2, "0")
+  defp pad(number) do
+    number
+    |> Integer.to_string()
+    |> String.pad_leading(2, "0")
+  end
 
   # A CDATA section cannot contain its own terminator, so it is split around it.
   defp cdata(text), do: "<![CDATA[" <> String.replace(text, "]]>", "]]]]><![CDATA[>") <> "]]>"

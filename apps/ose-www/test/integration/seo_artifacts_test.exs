@@ -7,11 +7,15 @@ defmodule OseWebWeb.SeoArtifactsIntegrationTest do
 
   import Phoenix.ConnTest
 
-  @endpoint OseWebWeb.Endpoint
-
   alias OseWeb.Content.Adapters.SnapshotStore
 
-  defp sitemap, do: get(build_conn(), "/sitemap.xml") |> Map.fetch!(:resp_body)
+  @endpoint OseWebWeb.Endpoint
+
+  defp sitemap do
+    build_conn()
+    |> get("/sitemap.xml")
+    |> Map.fetch!(:resp_body)
+  end
 
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: The sitemap lists the updates listing page
   test "the sitemap lists the updates listing page" do
@@ -28,7 +32,10 @@ defmodule OseWebWeb.SeoArtifactsIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Sitemap URLs have no trailing slash
   test "no sitemap url ends with a slash" do
-    locs = Regex.scan(~r{<loc>(.*?)</loc>}, sitemap(), capture: :all_but_first) |> List.flatten()
+    locs =
+      ~r{<loc>(.*?)</loc>}
+      |> Regex.scan(sitemap(), capture: :all_but_first)
+      |> List.flatten()
 
     assert locs != []
     for loc <- locs, do: refute(String.ends_with?(loc, "/"))
@@ -37,14 +44,22 @@ defmodule OseWebWeb.SeoArtifactsIntegrationTest do
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: The sitemap and robots responses are cacheable
   test "the sitemap and robots responses carry a cache lifetime" do
     for path <- ["/sitemap.xml", "/robots.txt"] do
-      assert [cache] = Plug.Conn.get_resp_header(get(build_conn(), path), "cache-control")
+      assert [cache] =
+               build_conn()
+               |> get(path)
+               |> Plug.Conn.get_resp_header("cache-control")
+
       assert cache =~ "max-age=3600"
     end
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: The feed response is cacheable
   test "the feed response carries a cache lifetime" do
-    assert [cache] = Plug.Conn.get_resp_header(get(build_conn(), "/feed.xml"), "cache-control")
+    assert [cache] =
+             build_conn()
+             |> get("/feed.xml")
+             |> Plug.Conn.get_resp_header("cache-control")
+
     assert cache =~ "max-age=3600"
   end
 

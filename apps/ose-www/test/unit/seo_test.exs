@@ -58,7 +58,8 @@ defmodule OseWeb.SeoTest do
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Sitemap URLs have no trailing slash
   test "no sitemap url ends with a slash", %{source: source} do
     locs =
-      Regex.scan(~r{<loc>(.*?)</loc>}, SiteMeta.sitemap_xml(source), capture: :all_but_first)
+      ~r{<loc>(.*?)</loc>}
+      |> Regex.scan(SiteMeta.sitemap_xml(source), capture: :all_but_first)
       |> List.flatten()
 
     assert length(locs) == 6

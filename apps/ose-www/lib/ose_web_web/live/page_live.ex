@@ -40,20 +40,20 @@ defmodule OseWebWeb.PageLive do
           title: String.t(),
           description: String.t()
         }
-  def meta(:home, _page),
+  def meta(:home, _),
     do: %{title: SiteMeta.page_title(nil), description: SiteMeta.site_description()}
 
   def meta(:about, page), do: named_meta(page, "About")
 
-  def meta(:updates, _page),
+  def meta(:updates, _),
     do: %{title: SiteMeta.page_title("Updates"), description: @updates_description}
 
   def meta(:update, page), do: named_meta(page, "Update")
 
-  def meta(:search, _page),
+  def meta(:search, _),
     do: %{title: SiteMeta.page_title("Search"), description: SiteMeta.site_description()}
 
-  defp named_meta(%{} = page, _fallback_name) do
+  defp named_meta(%{} = page, _) do
     %{title: SiteMeta.page_title(page.title), description: described(page)}
   end
 
@@ -91,7 +91,7 @@ defmodule OseWebWeb.PageLive do
           [OseWeb.Search.result()]
   def search_results(query, limit \\ 10, source \\ nil)
 
-  def search_results("", _limit, _source), do: []
+  def search_results("", _, _), do: []
 
   def search_results(query, limit, nil) do
     OseWeb.Search.search(query, limit)
@@ -101,22 +101,29 @@ defmodule OseWebWeb.PageLive do
     OseWeb.Search.search(query, limit, source)
   end
 
-  @impl true
-  def mount(params, _session, socket) do
+  @impl Phoenix.LiveView
+  def mount(params, _, socket) do
     {:ok, assign_action(socket.assigns.live_action, params, socket)}
   end
 
-  defp assign_action(:home, _params, socket) do
-    socket |> assign(Map.to_list(home_data())) |> assign_meta(:home, nil)
+  defp assign_action(:home, _, socket) do
+    socket
+    |> assign(Map.to_list(home_data()))
+    |> assign_meta(:home, nil)
   end
 
-  defp assign_action(:about, _params, socket) do
+  defp assign_action(:about, _, socket) do
     page = about_page()
-    socket |> assign(page: page) |> assign_meta(:about, page)
+
+    socket
+    |> assign(page: page)
+    |> assign_meta(:about, page)
   end
 
-  defp assign_action(:updates, _params, socket) do
-    socket |> assign(updates: updates_list()) |> assign_meta(:updates, nil)
+  defp assign_action(:updates, _, socket) do
+    socket
+    |> assign(updates: updates_list())
+    |> assign_meta(:updates, nil)
   end
 
   defp assign_action(:update, %{"slug" => slug}, socket) do
@@ -133,8 +140,10 @@ defmodule OseWebWeb.PageLive do
     end
   end
 
-  defp assign_action(:search, _params, socket) do
-    socket |> assign(query: "", results: []) |> assign_meta(:search, nil)
+  defp assign_action(:search, _, socket) do
+    socket
+    |> assign(query: "", results: [])
+    |> assign_meta(:search, nil)
   end
 
   defp assign_meta(socket, action, page) do
@@ -142,16 +151,16 @@ defmodule OseWebWeb.PageLive do
     assign(socket, page_title: title, meta_description: description)
   end
 
-  @impl true
-  def handle_params(%{"q" => query}, _uri, %{assigns: %{live_action: :search}} = socket) do
+  @impl Phoenix.LiveView
+  def handle_params(%{"q" => query}, _, %{assigns: %{live_action: :search}} = socket) do
     {:noreply, assign(socket, query: query, results: search_results(query))}
   end
 
-  def handle_params(_params, _uri, socket) do
+  def handle_params(_, _, socket) do
     {:noreply, socket}
   end
 
-  @impl true
+  @impl Phoenix.LiveView
   def render(%{live_action: :home} = assigns) do
     ~H"""
     <section class="landing">

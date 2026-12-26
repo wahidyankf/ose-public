@@ -11,7 +11,11 @@ defmodule OseWebWeb.SecurityHeadersTest do
   alias OseWebWeb.SecurityHeaders
 
   defp applied(path) do
-    conn(:get, path) |> SecurityHeaders.call([]) |> put_status(200)
+    request = conn(:get, path)
+
+    request
+    |> SecurityHeaders.call([])
+    |> put_status(200)
   end
 
   defp assert_headers(conn) do

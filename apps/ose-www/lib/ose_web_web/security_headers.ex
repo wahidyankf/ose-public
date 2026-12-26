@@ -31,7 +31,7 @@ defmodule OseWebWeb.SecurityHeaders do
 
   @doc false
   @spec call(Plug.Conn.t(), keyword()) :: Plug.Conn.t()
-  def call(conn, _opts) do
+  def call(conn, _) do
     Enum.reduce(@headers, conn, fn {name, value}, acc -> put_resp_header(acc, name, value) end)
   end
 end

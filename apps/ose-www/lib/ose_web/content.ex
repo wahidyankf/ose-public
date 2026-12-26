@@ -33,7 +33,11 @@ defmodule OseWeb.Content do
 
   @doc "The configured adapter for the Content store port."
   @spec adapter() :: module()
-  def adapter, do: :ose_web |> Application.fetch_env!(__MODULE__) |> Keyword.fetch!(:store)
+  def adapter do
+    :ose_web
+    |> Application.fetch_env!(__MODULE__)
+    |> Keyword.fetch!(:store)
+  end
 
   @doc "A store handle over the content the running application serves."
   @spec store() :: Store.handle()
@@ -62,7 +66,9 @@ defmodule OseWeb.Content do
   @doc "The older and newer updates beside `slug` in listing order, as `{older, newer}`."
   @spec neighbours(String.t(), store_handle(), boolean()) :: {page() | nil, page() | nil}
   def neighbours(slug, store \\ store(), show_drafts? \\ show_drafts?()) do
-    store |> list_updates(show_drafts?) |> Policy.neighbours(slug)
+    store
+    |> list_updates(show_drafts?)
+    |> Policy.neighbours(slug)
   end
 
   @doc "A date in long form, such as \"February 8, 2026\"; nil for no date."
@@ -82,7 +88,9 @@ defmodule OseWeb.Content do
   def snapshot_ready?(snapshot \\ snapshot()), do: snapshot_adapter().ready?(snapshot)
 
   defp snapshot_adapter do
-    :ose_web |> Application.fetch_env!(__MODULE__) |> Keyword.fetch!(:snapshot)
+    :ose_web
+    |> Application.fetch_env!(__MODULE__)
+    |> Keyword.fetch!(:snapshot)
   end
 
   @doc "True when the `OSE_WEB_SHOW_DRAFTS` environment variable is `\"true\"`."

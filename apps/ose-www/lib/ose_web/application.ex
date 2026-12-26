@@ -8,11 +8,11 @@ defmodule OseWeb.Application do
     type: :strict,
     deps: [OseWebWeb, OseWeb.Content, Phoenix.PubSub, Supervisor]
 
-  @impl true
-  def start(_type, _args) do
+  @impl Application
+  def start(_, _) do
     # Content is read once here (C-11); readiness reports 503 until it has an
     # about page and at least one update.
-    _snapshot = OseWeb.Content.load_snapshot()
+    _ = OseWeb.Content.load_snapshot()
 
     children = [
       {Phoenix.PubSub, name: OseWeb.PubSub},
@@ -23,8 +23,8 @@ defmodule OseWeb.Application do
     Supervisor.start_link(children, opts)
   end
 
-  @impl true
-  def config_change(changed, _new, removed) do
+  @impl Application
+  def config_change(changed, _, removed) do
     OseWebWeb.Endpoint.config_change(changed, removed)
     :ok
   end

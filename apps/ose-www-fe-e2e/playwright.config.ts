@@ -35,7 +35,7 @@ export default defineConfig({
     externalBaseUrl !== undefined && externalBaseUrl !== ""
       ? undefined
       : {
-          command: "mix deps.get && MIX_ENV=e2e mix phx.server",
+          command: "MIX_ENV=e2e mix phx.server",
           url: localBaseUrl,
           reuseExistingServer: true,
           timeout: 180_000,

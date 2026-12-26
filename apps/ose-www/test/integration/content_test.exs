@@ -68,7 +68,7 @@ defmodule OseWeb.ContentIntegrationTest do
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Updates are listed newest first
   test "lists disk updates newest first" do
     assert ["2026-02-08-phase-0", "2026-02-06-phase-2", "2026-02-04-phase-1"] =
-             Content.list_updates() |> Enum.map(& &1.slug)
+             Enum.map(Content.list_updates(), & &1.slug)
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Each update shows title, date, summary, and tags
@@ -83,7 +83,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Draft pages are excluded from listings
   test "excludes draft pages unless the environment shows them" do
-    slugs = Content.list_updates() |> Enum.map(& &1.slug)
+    slugs = Enum.map(Content.list_updates(), & &1.slug)
 
     refute "2026-02-09-draft" in slugs
   end
@@ -95,7 +95,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The About page renders at /about with its title and content
   test "about page renders its title and headings" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~ "<h1>About OSE Platform</h1>"
     assert html =~ "Mission"
@@ -104,7 +104,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first
   test "updates page lists published updates newest first" do
-    {:ok, _view, html} = live(build_conn(), "/updates")
+    {:ok, _, html} = live(build_conn(), "/updates")
 
     assert html =~ "Phase 0 End"
     assert html =~ "Phase 2 End"
@@ -127,7 +127,7 @@ defmodule OseWeb.ContentIntegrationTest do
     System.put_env("OSE_WEB_SHOW_DRAFTS", "true")
 
     try do
-      assert "2026-02-09-draft" in (Content.list_updates() |> Enum.map(& &1.slug))
+      assert "2026-02-09-draft" in Enum.map(Content.list_updates(), & &1.slug)
     after
       System.delete_env("OSE_WEB_SHOW_DRAFTS")
     end
@@ -139,7 +139,7 @@ defmodule OseWeb.ContentIntegrationTest do
     Application.delete_env(:ose_web, :content_dir)
 
     try do
-      slugs = Content.list_updates() |> Enum.map(& &1.slug)
+      slugs = Enum.map(Content.list_updates(), & &1.slug)
 
       assert "2026-02-08-phase-0" in slugs
     after
@@ -150,19 +150,18 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
   test "a section index file in updates is not listed or served", %{dir: dir} do
-    File.write!(
-      Path.join(dir, "updates/_index.md"),
-      "---\ntitle: Section Index Marker\n---\n# Section Index Marker\n"
-    )
+    dir
+    |> Path.join("updates/_index.md")
+    |> File.write!("---\ntitle: Section Index Marker\n---\n# Section Index Marker\n")
 
-    {:ok, _view, html} = live(build_conn(), "/updates")
+    {:ok, _, html} = live(build_conn(), "/updates")
     refute html =~ "Section Index Marker"
     assert_raise OseWebWeb.NotFoundError, fn -> live(build_conn(), "/updates/_index") end
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The About page shows each heading once
   test "the about page shows each heading once" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert length(Regex.scan(~r/<h2 id="mission">Mission<\/h2>/, html)) == 1
     assert length(Regex.scan(~r/<h2 id="principles">Principles<\/h2>/, html)) == 1
@@ -170,7 +169,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
   test "about headings carry anchor ids" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~ ~s(id="mission")
     assert html =~ ~s(id="principles")
@@ -178,7 +177,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: A heading whose text ends in a hash keeps the hash
   test "about page keeps the hash of a heading that ends in one" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~
              ~s(<h2 id="backend-languages-f--java--rust--f">Backend Languages: F# → Java → Rust → F#</h2>)
@@ -186,13 +185,17 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Apostrophes in page text stay ASCII as on the reference site
   test "about page renders apostrophes as ASCII" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~ "What&#39;s Next"
     refute html =~ "’"
   end
 
-  defp page_html(path), do: build_conn() |> get(path) |> html_response(200)
+  defp page_html(path) do
+    build_conn()
+    |> get(path)
+    |> html_response(200)
+  end
 
   defp title_of(html) do
     [title] = Regex.run(~r/<title>([^<]*)<\/title>/, html, capture: :all_but_first)
@@ -239,7 +242,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: The about page shows a breadcrumb that starts at Home
   test "about page breadcrumb starts at Home" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~ ~s(<li><a href="/">Home</a></li>)
 
@@ -249,28 +252,28 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: An update page shows a breadcrumb through Updates
   test "update page breadcrumb runs through Updates" do
-    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+    {:ok, _, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
 
     assert html =~ ~s(<li><a href="/">Home</a></li><li><a href="/updates">Updates</a></li>)
   end
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: Pages show a reading time in whole minutes
   test "about page shows its reading time" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~ "1 min read"
   end
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: An update page shows its date in long form
   test "update page shows its date in long form" do
-    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+    {:ok, _, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
 
     assert html =~ ~s(datetime="2026-02-08T00:00:00Z">February 8, 2026</time>)
   end
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: An update page shows its tags as badges
   test "update page shows its tags as badges" do
-    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+    {:ok, _, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
 
     assert html =~ ~s(<ul class="tags" aria-label="Tags">)
     assert html =~ "<li>compliance</li>"
@@ -278,7 +281,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: An update page links to the previous and next updates
   test "update page links to the older and newer updates" do
-    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-06-phase-2")
+    {:ok, _, html} = live(build_conn(), "/updates/2026-02-06-phase-2")
 
     assert html =~ ~s(rel="prev" href="/updates/2026-02-04-phase-1">Phase 1 End</a>)
     assert html =~ ~s(rel="next" href="/updates/2026-02-08-phase-0">Phase 0 End</a>)
@@ -286,7 +289,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: The updates listing is titled Project Updates with an introduction
   test "updates listing is titled Project Updates" do
-    {:ok, _view, html} = live(build_conn(), "/updates")
+    {:ok, _, html} = live(build_conn(), "/updates")
 
     assert html =~ "<h1>Project Updates</h1>"
 
@@ -296,7 +299,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: The table of contents lists the second to fourth level headings
   test "about page table of contents lists its h2 headings" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
 
     assert html =~ "<h3>Table of Contents</h3>"
     assert html =~ ~s(<a href="#mission">Mission</a>)
@@ -306,7 +309,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: Every table of contents link points to a heading anchor on the page
   test "every about page table of contents link points to a heading anchor" do
-    {:ok, _view, html} = live(build_conn(), "/about")
+    {:ok, _, html} = live(build_conn(), "/about")
     anchors = Regex.scan(~r/<a href="#([^"]+)">/, html, capture: :all_but_first)
 
     assert anchors != []
@@ -318,7 +321,7 @@ defmodule OseWeb.ContentIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/content-pages/content-page-chrome.feature: A page without second to fourth level headings has no table of contents
   test "update page without h2 to h4 headings has no table of contents" do
-    {:ok, _view, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
+    {:ok, _, html} = live(build_conn(), "/updates/2026-02-08-phase-0")
 
     refute html =~ "Table of Contents"
   end

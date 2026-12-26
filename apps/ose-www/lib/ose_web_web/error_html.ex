@@ -8,10 +8,10 @@ defmodule OseWebWeb.ErrorHTML do
 
   @doc "The error page body for `template`, inside the root layout."
   @spec render(String.t(), map()) :: Phoenix.LiveView.Rendered.t()
-  def render("404.html", _assigns),
+  def render("404.html", _),
     do: page("Not Found", "The page you asked for does not exist.")
 
-  def render("500.html", _assigns),
+  def render("500.html", _),
     do: page("Internal Server Error", "Something went wrong. Try again later.")
 
   defp page(title, message) do

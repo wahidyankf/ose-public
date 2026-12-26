@@ -18,7 +18,9 @@ defmodule OseWeb.SnapshotPublicationTest do
   test "load publishes the snapshot, clear empties it, and restore publishes it again" do
     files = %{"/c/about.md" => "---\ntitle: About\n---\n# About\n"}
 
-    snapshot = SnapshotStore.load!(FileStore.new("/c", FakeFileSystem.io(files)))
+    io = FakeFileSystem.io(files)
+    store = FileStore.new("/c", io)
+    snapshot = SnapshotStore.load!(store)
 
     assert snapshot.about.title == "About"
     assert SnapshotStore.current() == snapshot
@@ -41,7 +43,8 @@ defmodule OseWeb.SnapshotPublicationTest do
 
   test "the readiness action answers from the published snapshot" do
     SnapshotStore.clear()
-    conn = Plug.Test.conn(:get, "/readyz") |> OseWebWeb.HealthController.call(:ready)
+    request = Plug.Test.conn(:get, "/readyz")
+    conn = OseWebWeb.HealthController.call(request, :ready)
 
     assert conn.status == 503
   end

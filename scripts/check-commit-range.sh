@@ -10,13 +10,13 @@ set -euo pipefail
 
 # Command substitution, not a process substitution, so an unknown base or head stops the script instead of passing an
 # empty range.
-commits=$(git rev-list --no-merges "$COMMIT_RANGE_BASE..$COMMIT_RANGE_HEAD")
+commits=$(git rev-list --no-merges "${COMMIT_RANGE_BASE}..${COMMIT_RANGE_HEAD}")
 status=0
 while IFS= read -r commit; do
-	[ -n "$commit" ] || continue
-	if ! git log -1 --format=%B "$commit" | pnpm exec commitlint; then
-		echo "commit $commit has a message that fails Commitlint" >&2
+	[[ -n "${commit}" ]] || continue
+	if ! git log -1 --format=%B "${commit}" | pnpm exec commitlint; then
+		echo "commit ${commit} has a message that fails Commitlint" >&2
 		status=1
 	fi
-done <<<"$commits"
-exit "$status"
+done <<<"${commits}"
+exit "${status}"

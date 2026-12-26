@@ -1,6 +1,5 @@
 # Documentation
 docs/
-plans/
 *.md
 
 # Worktrees. A git worktree is a full second copy of the tree, so every

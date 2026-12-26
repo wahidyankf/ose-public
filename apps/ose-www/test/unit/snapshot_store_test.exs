@@ -20,7 +20,8 @@ defmodule OseWeb.SnapshotStoreTest do
       FakeFileSystem.io(%{"/c/about.md" => @about, "/c/updates/2026-02-04-phase-1.md" => @phase1})
 
     io = %{base | read: fn path -> :counters.add(counter, 1, 1) && base.read.(path) end}
-    snapshot = SnapshotStore.build(FileStore.new("/c", io))
+    store = FileStore.new("/c", io)
+    snapshot = SnapshotStore.build(store)
     reads_at_boot = :counters.get(counter, 1)
 
     handle = SnapshotStore.handle(snapshot)

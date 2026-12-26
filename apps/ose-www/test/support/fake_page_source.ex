@@ -48,6 +48,6 @@ defmodule OseWeb.Test.FakePageSource do
     ]
   end
 
-  @impl true
+  @impl OseWeb.Search.Ports.PageSource
   def all_pages(%{pages: pages}), do: pages
 end

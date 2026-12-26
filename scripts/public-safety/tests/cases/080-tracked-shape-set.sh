@@ -12,52 +12,56 @@
 # letter or a digit, while still producing a real hostname at run time. The
 # first draft used `box-$n.local`, and the gate blocked its own test file --
 # which is the behaviour working, not failing.
+# run.sh exports these before it sources this case; a missing one fails here, not mid-assertion.
+CASE_TMP=${CASE_TMP:?run.sh exports CASE_TMP}
+PREFLIGHT=${PREFLIGHT:?run.sh exports PREFLIGHT}
+
 run() {
 	local out rc probe
-	local user="synthetic-user-$RANDOM"
+	local user="synthetic-user-${RANDOM}"
 	local octet=$((RANDOM % 200 + 1))
 
 	probe_blocks() {
 		# probe_blocks <expected-class> <value>
 		local want=$1 value=$2
-		printf 'notes referencing %s in passing\n' "$value" >"$CASE_TMP/probe.txt"
-		out=$("$PREFLIGHT" --surface logs --file "$CASE_TMP/probe.txt" 2>&1)
+		printf 'notes referencing %s in passing\n' "${value}" >"${CASE_TMP}/probe.txt"
+		out=$("${PREFLIGHT}" --surface logs --file "${CASE_TMP}/probe.txt" 2>&1)
 		rc=$?
-		assert_exit 1 "$rc" "exit code for a $want shape" || return 1
-		assert_contains "$want" "$out" "diagnostic for a $want shape" || return 1
-		assert_absent "$value" "$out" "diagnostic for a $want shape" || return 1
+		assert_exit 1 "${rc}" "exit code for a ${want} shape" || return 1
+		assert_contains "${want}" "${out}" "diagnostic for a ${want} shape" || return 1
+		assert_absent "${value}" "${out}" "diagnostic for a ${want} shape" || return 1
 	}
 
-	probe="/Users/$user/notes/"
-	probe_blocks maintainer-path "$probe" || return 1
+	probe="/Users/${user}/notes/"
+	probe_blocks maintainer-path "${probe}" || return 1
 
-	probe="/home/$user/notes/"
-	probe_blocks maintainer-path "$probe" || return 1
+	probe="/home/${user}/notes/"
+	probe_blocks maintainer-path "${probe}" || return 1
 
-	probe="10.$octet.0.$octet"
-	probe_blocks internal-address "$probe" || return 1
+	probe="10.${octet}.0.${octet}"
+	probe_blocks internal-address "${probe}" || return 1
 
-	probe="192.168.$octet.$octet"
-	probe_blocks internal-address "$probe" || return 1
+	probe="192.168.${octet}.${octet}"
+	probe_blocks internal-address "${probe}" || return 1
 
-	probe="172.$((RANDOM % 16 + 16)).$octet.$octet"
-	probe_blocks internal-address "$probe" || return 1
+	probe="172.$((RANDOM % 16 + 16)).${octet}.${octet}"
+	probe_blocks internal-address "${probe}" || return 1
 
-	probe="100.$((RANDOM % 64 + 64)).$octet.$octet"
-	probe_blocks internal-address "$probe" || return 1
+	probe="100.$((RANDOM % 64 + 64)).${octet}.${octet}"
+	probe_blocks internal-address "${probe}" || return 1
 
 	probe="box$((octet)).local"
-	probe_blocks internal-hostname "$probe" || return 1
+	probe_blocks internal-hostname "${probe}" || return 1
 
 	probe="box$((octet)).internal"
-	probe_blocks internal-hostname "$probe" || return 1
+	probe_blocks internal-hostname "${probe}" || return 1
 
 	# A machine addressed through more than one label is still a machine on
 	# someone's LAN, and publishing the deeper name publishes the same topology
 	# as publishing the flat one. This probe is what stops an anchor from being
 	# bought by narrowing the shape until only the flattest name is caught.
 	probe="box$((octet)).rack$((octet)).internal"
-	probe_blocks internal-hostname "$probe" || return 1
+	probe_blocks internal-hostname "${probe}" || return 1
 
 	# The shapes must also leave ordinary text alone. A screen that blocks
 	# everything is as useless as one that blocks nothing, and it is the one
@@ -75,8 +79,8 @@ run() {
 		# ever loses its anchor again, the gate blocks this file, and the
 		# blocked file is the report.
 		printf 'Local overrides live in .env.local, which the ignore list already covers.\n'
-	} >"$CASE_TMP/ordinary.txt"
-	out=$("$PREFLIGHT" --surface logs --file "$CASE_TMP/ordinary.txt" 2>&1)
+	} >"${CASE_TMP}/ordinary.txt"
+	out=$("${PREFLIGHT}" --surface logs --file "${CASE_TMP}/ordinary.txt" 2>&1)
 	rc=$?
-	assert_exit 0 "$rc" "exit code for ordinary content under the tracked shape set" || return 1
+	assert_exit 0 "${rc}" "exit code for ordinary content under the tracked shape set" || return 1
 }

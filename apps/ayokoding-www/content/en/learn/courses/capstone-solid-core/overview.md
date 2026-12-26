@@ -19,7 +19,7 @@ Every endpoint's OBSERVABLE BEHAVIOR stays identical to Pass 1's; what changes i
 underneath it.
 
 **Prerequisites** -- restated from this capstone's anchoring spec in
-[`syllabus/33-engineering-management.md`](https://github.com/wahidyankf/ose-public/blob/main/plans/in-progress/fundamentally-strong-software-engineer/syllabus/33-engineering-management.md):
+[`syllabus/33-engineering-management.md`](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-07-19__fundamentally-strong-software-engineer/syllabus/33-engineering-management.md):
 
 - **Starting point**: [Capstone · First Working Software](../capstone-first-working-software/overview.md)
   -- this capstone's `code/` is a re-engineering of that one, not a new app.

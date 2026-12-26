@@ -8,7 +8,7 @@
     "test:report": "playwright show-report"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^5.1.4"
+    "@vitejs/plugin-react": "5.2.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.1",

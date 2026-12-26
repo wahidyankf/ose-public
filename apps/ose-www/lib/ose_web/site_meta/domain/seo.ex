@@ -5,6 +5,8 @@ defmodule OseWeb.SiteMeta.Domain.Seo do
   bare (no trailing slash), and each update carries its date as `lastmod`.
   """
 
+  alias OseWeb.SiteMeta.Domain.Xml
+
   @type update :: %{required(:slug) => String.t(), required(:date) => DateTime.t() | nil}
 
   @site_name "OSE Platform"
@@ -42,11 +44,17 @@ defmodule OseWeb.SiteMeta.Domain.Seo do
   end
 
   defp url(site_url, path, date) do
-    "<url><loc>#{site_url}#{path}</loc>#{lastmod(date)}</url>"
+    "<url><loc>#{Xml.escape("#{site_url}#{path}")}</loc>#{lastmod(date)}</url>"
   end
 
-  defp lastmod(%DateTime{} = date),
-    do: "<lastmod>#{date |> DateTime.to_date() |> Date.to_iso8601()}</lastmod>"
+  defp lastmod(%DateTime{} = date) do
+    iso_date =
+      date
+      |> DateTime.to_date()
+      |> Date.to_iso8601()
+
+    "<lastmod>#{iso_date}</lastmod>"
+  end
 
   defp lastmod(_), do: ""
 end

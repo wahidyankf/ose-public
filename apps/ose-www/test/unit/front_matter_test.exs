@@ -33,25 +33,44 @@ defmodule OseWeb.FrontMatterTest do
   test "the table of contents keeps the second to fourth level headings only" do
     html = FrontMatter.render_html("# Title\n\n## Two\n\n##### Five\n\n### Three\n")
 
-    assert Enum.map(FrontMatter.toc(html), & &1.text) == ["Two", "Three"]
+    texts =
+      html
+      |> FrontMatter.toc()
+      |> Enum.map(& &1.text)
+
+    assert texts == ["Two", "Three"]
   end
 
   test "headings inside fenced code are not in the table of contents" do
     html = FrontMatter.render_html("```\n## Not a heading\n```\n\n## Real\n")
 
-    assert Enum.map(FrontMatter.toc(html), & &1.id) == ["real"]
+    ids =
+      html
+      |> FrontMatter.toc()
+      |> Enum.map(& &1.id)
+
+    assert ids == ["real"]
   end
 
   test "repeated headings get distinct table of contents ids" do
     html = FrontMatter.render_html("## Notes\n\n## Notes\n")
 
-    assert Enum.map(FrontMatter.toc(html), & &1.id) == ["notes", "notes-1"]
+    notes_ids =
+      html
+      |> FrontMatter.toc()
+      |> Enum.map(& &1.id)
+
+    assert notes_ids == ["notes", "notes-1"]
   end
 
   test "reading time is at least one minute and rounds up at 200 words" do
     assert FrontMatter.reading_time("") == 1
-    assert FrontMatter.reading_time(String.duplicate("word ", 200)) == 1
-    assert FrontMatter.reading_time(String.duplicate("word ", 201)) == 2
+    words_200 = String.duplicate("word ", 200)
+
+    assert FrontMatter.reading_time(words_200) == 1
+    words_201 = String.duplicate("word ", 201)
+
+    assert FrontMatter.reading_time(words_201) == 2
   end
 
   test "renders markdown to html" do

@@ -23,7 +23,7 @@ defmodule OseWeb.Content.Adapters.FileStore do
           regular?: (Path.t() -> boolean())
         }
 
-  @impl true
+  @impl OseWeb.Content.Ports.Store
   def list_updates(store) do
     store
     |> updates_dir()
@@ -32,21 +32,28 @@ defmodule OseWeb.Content.Adapters.FileStore do
     |> Enum.reject(&is_nil/1)
   end
 
-  @impl true
+  @impl OseWeb.Content.Ports.Store
   def get_page(store, slug) do
     dir = content_dir(store)
     top_level = Path.join(dir, slug <> ".md")
 
-    if io(store).regular?.(top_level),
+    if valid_slug?(slug) and io(store).regular?.(top_level),
       do: read_page(store, top_level, slug, false),
       else: find_update(store, slug)
   end
 
   @doc "A handle over the content directory the application serves."
   @spec new(String.t() | nil, io()) :: OseWeb.Content.Ports.Store.handle()
+  # Every default read goes through read_contained. That check is lexical: it compares the expanded path
+  # string with the expanded content directory. It does not resolve symlinks, so a link inside the content
+  # directory that points outside it is still read. Revisit by 2027-03-26.
+  # sobelow_skip ["Traversal.FileModule"]
   def new(dir \\ nil, io \\ %{read: &File.read/1, list: &File.ls/1, regular?: &File.regular?/1}) do
     %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
   end
+
+  # A slug is a file name, never a path: only plain names are probed under the content directory.
+  defp valid_slug?(slug), do: Regex.match?(~r/\A[a-z0-9][a-z0-9_-]*\z/i, slug)
 
   defp find_update(store, slug) do
     store
@@ -59,25 +66,47 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp io(%{io: io}), do: io
 
+  # A lexical containment check, not a realpath check: the expanded path must lie under the expanded
+  # content directory. Symlinks are not resolved, so a link inside the directory that points outside it
+  # is not refused.
+  defp read_contained(store, path) do
+    dir =
+      store
+      |> content_dir()
+      |> Path.expand()
+
+    expanded = Path.expand(path)
+    inside? = Path.relative_to(expanded, dir) != expanded
+
+    if inside?,
+      do: io(store).read.(path),
+      else: {:error, :outside_content_dir}
+  end
+
   defp content_dir(%{dir: dir}) when is_binary(dir), do: dir
 
-  defp content_dir(_store) do
+  defp content_dir(_) do
     System.get_env("OSE_WEB_CONTENT_DIR") ||
       Application.get_env(:ose_web, :content_dir, default_content_dir())
   end
 
   defp default_content_dir do
-    :ose_web |> :code.priv_dir() |> Path.join("content")
+    :ose_web
+    |> :code.priv_dir()
+    |> Path.join("content")
   end
 
-  defp updates_dir(store), do: Path.join(content_dir(store), "updates")
+  defp updates_dir(store) do
+    store
+    |> content_dir()
+    |> Path.join("updates")
+  end
 
   defp markdown_files(dir, io) do
     case io.list.(dir) do
       {:ok, names} ->
         names
-        |> Enum.filter(&String.ends_with?(&1, ".md"))
-        |> Enum.reject(&String.starts_with?(&1, "_"))
+        |> Enum.filter(&(String.ends_with?(&1, ".md") and not String.starts_with?(&1, "_")))
         |> Enum.map(&Path.join(dir, &1))
         |> Enum.sort()
 
@@ -91,27 +120,31 @@ defmodule OseWeb.Content.Adapters.FileStore do
   end
 
   defp read_page(store, path, slug, update?) do
-    with {:ok, text} <- io(store).read.(path),
+    with {:ok, text} <- read_contained(store, path),
          {:ok, meta, body} <- FrontMatter.parse(text) do
-      html = FrontMatter.render_html(body)
-
-      %Page{
-        slug: slug,
-        title: meta["title"] || slug,
-        date: parse_date(meta["date"]),
-        summary: meta["summary"],
-        description: meta["description"],
-        tags: List.wrap(meta["tags"]),
-        draft: meta["draft"] == true,
-        html: html,
-        headings: FrontMatter.heading_texts(html),
-        toc: FrontMatter.toc(html),
-        reading_time: FrontMatter.reading_time(body),
-        update: update?
-      }
+      build_page(meta, body, slug, update?)
     else
       _ -> nil
     end
+  end
+
+  defp build_page(meta, body, slug, update?) do
+    html = FrontMatter.render_html(body)
+
+    %Page{
+      slug: slug,
+      title: meta["title"] || slug,
+      date: parse_date(meta["date"]),
+      summary: meta["summary"],
+      description: meta["description"],
+      tags: List.wrap(meta["tags"]),
+      draft: meta["draft"] == true,
+      html: html,
+      headings: FrontMatter.heading_texts(html),
+      toc: FrontMatter.toc(html),
+      reading_time: FrontMatter.reading_time(body),
+      update: update?
+    }
   end
 
   defp parse_date(binary) when is_binary(binary) do

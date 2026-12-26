@@ -10,9 +10,10 @@ defmodule OseWeb.SiteMeta.Adapters.ContentSource do
 
   @behaviour OseWeb.SiteMeta.Ports.PageSource
 
-  @impl true
-  def all_updates(_source) do
-    OseWeb.Content.list_updates() |> Enum.map(&to_entry/1)
+  @impl OseWeb.SiteMeta.Ports.PageSource
+  def all_updates(_) do
+    updates = OseWeb.Content.list_updates()
+    Enum.map(updates, &to_entry/1)
   end
 
   defp to_entry(page) do
@@ -22,12 +23,17 @@ defmodule OseWeb.SiteMeta.Adapters.ContentSource do
   defp description_of(%{summary: summary}) when is_binary(summary) and summary != "", do: summary
 
   defp description_of(%{html: html}) when is_binary(html) do
-    html |> strip_tags() |> String.slice(0, 160)
+    html
+    |> strip_tags()
+    |> String.slice(0, 160)
   end
 
   defp description_of(_), do: ""
 
   defp strip_tags(html) do
-    html |> String.replace(~r/<[^>]*>/, " ") |> String.replace(~r/\s+/, " ") |> String.trim()
+    html
+    |> String.replace(~r/<[^>]*>/, " ")
+    |> String.replace(~r/\s+/, " ")
+    |> String.trim()
   end
 end

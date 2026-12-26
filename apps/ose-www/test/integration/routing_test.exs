@@ -27,7 +27,10 @@ defmodule OseWebWeb.RoutingIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/routing/routing.feature: The canonical link names the bare URL of the page
   test "the about page names its bare url as the canonical link" do
-    html = get(build_conn(), "/about") |> html_response(200)
+    html =
+      build_conn()
+      |> get("/about")
+      |> html_response(200)
 
     assert html =~ ~s(<link rel="canonical" href="#{OseWeb.SiteMeta.site_url()}/about")
   end

@@ -33,7 +33,10 @@
         "{projectRoot}/assets/js/**/*",
         "{workspaceRoot}/libs/ayokoding-data/data/**/*"
       ],
-      "outputs": ["{projectRoot}/internal/adapters/in/web/assets/dist"]
+      "outputs": [
+        "{projectRoot}/internal/adapters/in/web/assets/dist",
+        "{projectRoot}/internal/adapters/out/shareddata/data"
+      ]
     },
     "dev": {
       "executor": "nx:run-commands",
@@ -62,12 +65,36 @@
         "{projectRoot}/go.sum",
         "{projectRoot}/assets/js/**/*",
         "{projectRoot}/.golangci.yml"
+      ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "lint:gosec": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go tool golangci-lint run --enable-only=gosec ./cmd/... ./internal/... ./tests/...",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/.golangci.yml"
+      ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
       ]
     },
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "go build ./cmd/... ./internal/... ./tests/... && go vet ./cmd/... ./internal/... ./tests/...",
+        "command": "go build ./cmd/... ./internal/... ./tests/... && go vet ./cmd/... ./internal/... ./tests/... && go test -tags integration -run '^$' ./cmd/... ./internal/... ./tests/... && go test -tags e2e -run '^$' ./cmd/... ./internal/... ./tests/...",
         "cwd": "apps/ayokoding-www"
       },
       "cache": true,
@@ -93,6 +120,19 @@
         "{projectRoot}/internal/adapters/in/web/templates/**/*",
         "{projectRoot}/internal/adapters/in/web/assets/**/*"
       ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "deps:audit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go tool govulncheck ./...",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": false,
       "dependsOn": [
         {
           "target": "build:assets"

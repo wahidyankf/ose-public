@@ -28,7 +28,11 @@ defmodule OseWeb.Search do
 
   @doc "The configured adapter for the Search page-source port."
   @spec adapter() :: module()
-  def adapter, do: :ose_web |> Application.fetch_env!(__MODULE__) |> Keyword.fetch!(:page_source)
+  def adapter do
+    :ose_web
+    |> Application.fetch_env!(__MODULE__)
+    |> Keyword.fetch!(:page_source)
+  end
 
   @doc "A page-source handle over the configured adapter."
   @spec default_source() :: source()
@@ -37,6 +41,8 @@ defmodule OseWeb.Search do
   @doc "Pages matching `query`, at most `limit`, in listing order."
   @spec search(String.t(), pos_integer(), source()) :: [result()]
   def search(query, limit \\ 10, source \\ default_source()) do
-    Query.run(PageSource.all_pages(source), query, limit)
+    source
+    |> PageSource.all_pages()
+    |> Query.run(query, limit)
   end
 end

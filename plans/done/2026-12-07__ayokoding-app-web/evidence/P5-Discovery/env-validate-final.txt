@@ -1,1 +1,0 @@
-[environment-validate] checked 5 declared files, no findings

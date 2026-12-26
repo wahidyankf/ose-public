@@ -12,7 +12,7 @@
 `apps/ayokoding-www`: a Go standard-library server with `html/template` pages and htmx fragment
 endpoints. It replaced the earlier Next.js implementation, which has been removed from the repository.
 
-The [rewrite plan](../../../../plans/done/2026-12-07__ayokoding-app-web/README.md) owns the proposed
+The [rewrite plan](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-12-07__ayokoding-app-web/README.md) owns the proposed
 architecture, implementation checklist, complete source-scenario inventory, and parity evidence.
 These features state durable acceptance contracts; they do not claim that the future application,
 its test bindings, or a successful runtime check already exists.

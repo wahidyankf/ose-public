@@ -134,16 +134,16 @@ test("the OrganicLever AMD64 image is built, smoked, and scanned in the read-onl
   const verify = readRepo("scripts/verify-organiclever-image.sh");
   assert.match(verify, /podman build --layers --format docker --platform linux\/amd64/u);
   assert.match(verify, /podman run --detach --network none/u);
-  assert.ok(verify.includes("! $started =~ ^[a-f0-9]{64}$"));
-  assert.ok(verify.includes("! $uid =~ ^[1-9][0-9]*$"));
-  assert.match(verify, /podman save --format docker-archive --output "\$archive" "\$tag"/u);
-  assert.match(verify, /sha256sum --check "\$checksum_file"\ntar -xzf/u);
-  assert.match(verify, /image --input "\$archive" --scanners vuln --pkg-types os,library/u);
-  assert.match(verify, /env -i HOME="\$work\/scanner-home"/u);
-  assert.match(verify, /--config "\$work\/scanner\.yaml"/u);
-  assert.match(verify, /--ignorefile "\$ignore_file" --show-suppressed/u);
+  assert.ok(verify.includes(`! \${started} =~ ^[a-f0-9]{64}$`));
+  assert.ok(verify.includes(`! \${uid} =~ ^[1-9][0-9]*$`));
+  assert.match(verify, /podman save --format docker-archive --output "\$\{archive\}" "\$\{tag\}"/u);
+  assert.match(verify, /sha256sum --check "\$\{checksum_file\}"\ntar -xzf/u);
+  assert.match(verify, /image --input "\$\{archive\}" --scanners vuln --pkg-types os,library/u);
+  assert.match(verify, /env -i HOME="\$\{work\}\/scanner-home"/u);
+  assert.match(verify, /--config "\$\{work\}\/scanner\.yaml"/u);
+  assert.match(verify, /--ignorefile "\$\{ignore_file\}" --show-suppressed/u);
   assert.match(verify, /--severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL/u);
-  assert.match(verify, /jq -e -f "\$scan_filter" "\$work\/trivy\.json"/u);
+  assert.match(verify, /jq -e -f "\$\{scan_filter\}" "\$\{work\}\/trivy\.json"/u);
   assert.match(
     readRepo("scripts/organiclever-image-scan.jq"),
     /\(\.ExperimentalModifiedFindings \/\/ \[\]\) \| all\(\.Status == "ignored"\)/u,

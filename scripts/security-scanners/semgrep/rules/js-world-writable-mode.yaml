@@ -1,0 +1,20 @@
+rules:
+  - id: js-world-writable-mode
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      This mode lets any local user write the file or directory. Use 0o600, 0o640, or 0o755 at most.
+    metadata:
+      cwe: "CWE-732: Incorrect Permission Assignment for Critical Resource"
+    patterns:
+      - pattern-either:
+          - pattern: $FS.chmod($P, $MODE)
+          - pattern: $FS.chmodSync($P, $MODE)
+          - pattern: chmod($P, $MODE)
+          - pattern: chmodSync($P, $MODE)
+          - pattern: "{..., mode: $MODE, ...}"
+      # Only octal forms are read: a leading 0 (the legacy 0NNN form) or the 0o prefix, then digits, ending in a digit
+      # with the world-write bit (2). A bare decimal such as 256 is not octal (it is 0o400), so it is not read.
+      - metavariable-regex:
+          metavariable: $MODE
+          regex: ^0[oO]?[0-7]*[2367]$

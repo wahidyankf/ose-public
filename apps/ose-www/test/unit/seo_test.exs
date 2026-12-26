@@ -7,6 +7,7 @@ defmodule OseWeb.SeoTest do
   use ExUnit.Case, async: true
 
   alias OseWeb.SiteMeta
+  alias OseWeb.SiteMeta.Domain.Seo
   alias OseWeb.Test.FakeUpdateSource
   alias OseWeb.Test.Fixtures
   alias OseWebWeb.PageLive
@@ -58,11 +59,24 @@ defmodule OseWeb.SeoTest do
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Sitemap URLs have no trailing slash
   test "no sitemap url ends with a slash", %{source: source} do
     locs =
-      Regex.scan(~r{<loc>(.*?)</loc>}, SiteMeta.sitemap_xml(source), capture: :all_but_first)
+      ~r{<loc>(.*?)</loc>}
+      |> Regex.scan(SiteMeta.sitemap_xml(source), capture: :all_but_first)
       |> List.flatten()
 
     assert length(locs) == 6
     for loc <- locs, do: refute(String.ends_with?(loc, "/"))
+  end
+
+  # Regression: the sitemap writes its URLs into XML, so markup in a slug or the site origin must be escaped.
+  test "sitemap escapes markup in its urls" do
+    xml =
+      Seo.sitemap(
+        [%{slug: "a&b", date: nil}],
+        "https://example.test/?x=1&y=2"
+      )
+
+    assert xml =~ "<loc>https://example.test/?x=1&amp;y=2/updates/a&amp;b</loc>"
+    refute xml =~ "a&b<"
   end
 
   @home_description "Open-source platform for Sharia-compliant enterprise solutions. Starting with Indonesian regulations, expanding to ERP, fintech, and global markets."

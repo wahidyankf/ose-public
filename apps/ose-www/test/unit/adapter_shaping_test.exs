@@ -17,7 +17,7 @@ defmodule OseWeb.AdapterShapingTest do
     @spec new() :: map()
     def new, do: %{adapter: __MODULE__}
 
-    @impl true
+    @impl OseWeb.Content.Ports.Store
     def list_updates(_) do
       [
         %Page{
@@ -45,7 +45,7 @@ defmodule OseWeb.AdapterShapingTest do
       ]
     end
 
-    @impl true
+    @impl OseWeb.Content.Ports.Store
     def get_page(_, _), do: nil
   end
 

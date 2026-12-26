@@ -92,12 +92,7 @@
     ],
     "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }]
   },
-  "ignorePatterns": [
-    "apps/ayokoding-www/content/*/learn/courses/**",
-    "plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/webkit-focus-probe.cjs",
-    "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.mjs",
-    "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Harness/e2e-304-probe.js"
-  ],
+  "ignorePatterns": ["apps/ayokoding-www/content/*/learn/courses/**", "scripts/security-scanners/semgrep/tests/**"],
   "overrides": [
     {
       // Type-only and value imports from the same package stay distinct under the consistent type-import rule.

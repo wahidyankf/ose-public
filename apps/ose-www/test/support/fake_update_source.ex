@@ -39,6 +39,6 @@ defmodule OseWeb.Test.FakeUpdateSource do
     }
   end
 
-  @impl true
+  @impl OseWeb.SiteMeta.Ports.PageSource
   def all_updates(%{pages: pages}), do: pages
 end

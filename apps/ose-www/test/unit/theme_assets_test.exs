@@ -12,7 +12,10 @@ defmodule OseWebWeb.ThemeAssetsTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/site-chrome/theme-toggle.feature: A chosen dark theme persists across reload
   test "the theme script keeps the choice under the theme key with light, dark, and system values" do
-    script = File.read!(static_file("js/theme.js"))
+    script =
+      "js/theme.js"
+      |> static_file()
+      |> File.read!()
 
     assert script =~ ~s("theme")
     assert script =~ "localStorage"
@@ -27,7 +30,10 @@ defmodule OseWebWeb.ThemeAssetsTest do
   # @scenario specs/apps/ose/www/behaviours/frontend/site-chrome/theme-toggle.feature: A chosen light theme overrides a dark system colour scheme and persists across reload
   # @scenario specs/apps/ose/www/behaviours/frontend/site-chrome/theme-toggle.feature: A visitor without a saved choice follows the system colour scheme
   test "the stylesheet follows prefers-color-scheme unless a light choice is saved" do
-    css = File.read!(static_file("css/site.css"))
+    css =
+      "css/site.css"
+      |> static_file()
+      |> File.read!()
 
     assert css =~ "@media (prefers-color-scheme: dark)"
     assert css =~ ":root:not([data-theme=\"light\"])"
@@ -37,7 +43,10 @@ defmodule OseWebWeb.ThemeAssetsTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/search/search-dialog.feature: Arrow keys move through the results and Enter opens the chosen page
   test "the search script moves between results with the arrow keys and opens the first on Enter" do
-    script = File.read!(static_file("js/search.js"))
+    script =
+      "js/search.js"
+      |> static_file()
+      |> File.read!()
 
     assert script =~ ~s(event.key === "ArrowDown")
     assert script =~ ~s(event.key === "ArrowUp")

@@ -15,7 +15,7 @@ to it over CORS-safe, cross-origin `fetch` -- no mock server, no in-memory stub 
 either side.
 
 **Prerequisites** -- restated from this capstone's anchoring spec in
-[`syllabus/17-security-essentials.md`](https://github.com/wahidyankf/ose-public/blob/main/plans/in-progress/fundamentally-strong-software-engineer/syllabus/17-security-essentials.md):
+[`syllabus/17-security-essentials.md`](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-07-19__fundamentally-strong-software-engineer/syllabus/17-security-essentials.md):
 
 - **Prior topics**: [10 SQL Essentials](../sql-essentials/learning/overview.md) (the normalized
   schema + parameterized DAL this backend reuses the pattern from),

@@ -1,0 +1,13 @@
+rules:
+  - id: js-umask-zero
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      A umask of zero masks no permission bits, so every file and directory the process creates is writable by others.
+    metadata:
+      cwe: "CWE-732: Incorrect Permission Assignment for Critical Resource"
+    patterns:
+      - pattern: process.umask($MODE)
+      - metavariable-regex:
+          metavariable: $MODE
+          regex: ^0?[oO]?0*$

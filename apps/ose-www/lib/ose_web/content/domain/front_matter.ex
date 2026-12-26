@@ -55,7 +55,7 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   @doc "Gives every h1 to h6 element an id derived from its text, unique within the document."
   @spec add_heading_ids(String.t()) :: String.t()
   def add_heading_ids(html) do
-    {pieces, _seen} =
+    {pieces, _} =
       html
       |> then(&Regex.split(@heading, &1, include_captures: true))
       |> Enum.map_reduce(%{}, &identify_heading/2)
@@ -65,7 +65,7 @@ defmodule OseWeb.Content.Domain.FrontMatter do
 
   defp identify_heading(piece, seen) do
     case Regex.run(@heading, piece) do
-      [_whole, level, inner] ->
+      [_, level, inner] ->
         {id, seen} = unique_id(anchor(text_of(inner)), seen)
         inner = String.trim(inner)
         {~s(<h#{level} id="#{id}">#{inner}</h#{level}>), seen}
@@ -99,7 +99,10 @@ defmodule OseWeb.Content.Domain.FrontMatter do
     if Map.has_key?(seen, candidate) do
       next_free(base, count + 1, seen)
     else
-      {candidate, seen |> Map.put(base, count + 1) |> Map.put(candidate, 0)}
+      {candidate,
+       seen
+       |> Map.put(base, count + 1)
+       |> Map.put(candidate, 0)}
     end
   end
 
@@ -124,7 +127,7 @@ defmodule OseWeb.Content.Domain.FrontMatter do
 
   defp protect_line(line, nil) do
     case Regex.run(@fence_open, line) do
-      [_whole, fence] -> {line, fence}
+      [_, fence] -> {line, fence}
       nil -> {protect_heading(line), nil}
     end
   end
@@ -141,7 +144,7 @@ defmodule OseWeb.Content.Domain.FrontMatter do
 
   defp protect_heading(line) do
     case Regex.run(@atx_closing_run, line) do
-      [_whole, head, run] -> head <> String.duplicate(@hash_placeholder, String.length(run))
+      [_, head, run] -> head <> String.duplicate(@hash_placeholder, String.length(run))
       nil -> line
     end
   end
@@ -161,16 +164,28 @@ defmodule OseWeb.Content.Domain.FrontMatter do
 
   @doc "The plain text of every heading of rendered HTML, in order."
   @spec heading_texts(String.t()) :: [String.t()]
-  def heading_texts(html), do: html |> heading_entries() |> Enum.map(& &1.text)
+  def heading_texts(html) do
+    html
+    |> heading_entries()
+    |> Enum.map(& &1.text)
+  end
 
   @doc "The table of contents: the second to fourth level headings of rendered HTML."
   @spec toc(String.t()) :: [heading()]
-  def toc(html), do: html |> heading_entries() |> Enum.filter(&(&1.level in 2..4))
+  def toc(html) do
+    html
+    |> heading_entries()
+    |> Enum.filter(&(&1.level in 2..4))
+  end
 
   @doc "Whole minutes to read the body at 200 words a minute, and at least one."
   @spec reading_time(String.t()) :: pos_integer()
   def reading_time(body) do
-    words = body |> String.split(~r/\s+/, trim: true) |> length()
+    words =
+      body
+      |> String.split(~r/\s+/, trim: true)
+      |> length()
+
     max(1, div(words + 199, 200))
   end
 end

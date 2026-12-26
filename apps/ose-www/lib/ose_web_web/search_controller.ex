@@ -31,5 +31,5 @@ defmodule OseWebWeb.SearchController do
   end
 
   defp query_param(%{params: %{"q" => query}}) when is_binary(query), do: query
-  defp query_param(_conn), do: ""
+  defp query_param(_), do: ""
 end

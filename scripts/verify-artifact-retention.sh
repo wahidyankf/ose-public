@@ -11,19 +11,19 @@ set -euo pipefail
 list="$(mktemp)"
 trap 'rm -f "$list"' EXIT
 
-if [ "$#" -eq 0 ]; then
+if [[ "$#" -eq 0 ]]; then
 	find .github/workflows -maxdepth 1 -type f \
-		\( -name '*.yml' -o -name '*.yaml' \) | sort >"$list"
+		\( -name '*.yml' -o -name '*.yaml' \) | sort >"${list}"
 else
-	printf '%s\n' "$@" >"$list"
+	printf '%s\n' "$@" >"${list}"
 fi
 
 status=0
 while IFS= read -r file; do
-	[ -n "$file" ] || continue
-	[ -f "$file" ] || continue
+	[[ -n "${file}" ]] || continue
+	[[ -f "${file}" ]] || continue
 
-	if ! awk -v FILE="$file" '
+	if ! awk -v FILE="${file}" '
 		{ line[NR] = $0 }
 		END {
 			nb = 0
@@ -69,15 +69,15 @@ while IFS= read -r file; do
 			}
 			exit bad
 		}
-	' "$file"; then
+	' "${file}"; then
 		status=1
 	fi
-done <"$list"
+done <"${list}"
 
-if [ "$status" -ne 0 ]; then
+if [[ "${status}" -ne 0 ]]; then
 	printf '%s\n' \
 		"Every actions/upload-artifact step must declare retention-days." \
 		"Without it the step inherits the repository default (90 days on a new repo)." >&2
 fi
 
-exit "$status"
+exit "${status}"

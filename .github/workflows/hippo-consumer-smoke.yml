@@ -1,23 +1,10 @@
 name: HIPPO Consumer Smoke
 
 on:
-  # A Linux-only retention defect once reached main through a green pull request
-  # because this suite ran on no pull-request surface at all. The path filter
-  # keeps unrelated pull requests free of the job while every change to the
-  # consumer boundary is proved on both operating systems before it merges.
-  pull_request:
-    paths:
-      - hippo
-      - hippo.lock
-      - hippo.identity.json
-      - hippo.local.json.example
-      - .github/scripts/test-hippo-bootstrap.sh
-      - .github/scripts/test-hippo-consumer.sh
-      - .github/workflows/hippo-consumer-smoke.yml
-      # The consumer contract asserts against these two files, so a change to
-      # either can break it while touching nothing in the list above. One did.
-      - .github/workflows/pr-quality-gate.yml
-      - .github/actions/setup-go/action.yml
+  # Called by pr-quality-gate.yml on every pull request, so the consumer contract is proved on both operating systems
+  # before it merges. A Linux-only retention defect once reached main through a green pull request because this suite
+  # ran on no pull-request surface at all.
+  workflow_call:
   schedule:
     - cron: "0 6,18 * * *"
   workflow_dispatch:

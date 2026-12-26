@@ -39,7 +39,7 @@
         "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
         "cwd": "{projectRoot}"
       },
-      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/tsconfig.json"]
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json", "{projectRoot}/src/**/*", "{projectRoot}/tsconfig.json"]
     },
     "test:unit": {
       "executor": "nx:run-commands",
@@ -51,7 +51,7 @@
         "{projectRoot}/tests/unit/**/*"
       ],
       "options": {
-        "command": "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\\b(it|test|describe)\\.(skip|only|todo)\\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
+        "command": "if grep -rn -E --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist --exclude-dir=coverage --exclude-dir=storybook-static '\\b(it|test|describe)\\.(skip|only|todo)\\(' .; then echo 'ERROR: .skip()/.only()/.todo() found in test files above - remove before merging'; exit 1; fi && pnpm exec vitest run --coverage --coverage.thresholds.lines=99 --coverage.thresholds.functions=99 --coverage.thresholds.branches=99 --coverage.thresholds.statements=99",
         "cwd": "apps/organiclever-www"
       },
       "outputs": ["{projectRoot}/coverage"]

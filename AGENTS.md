@@ -8,7 +8,7 @@ open-sharia-enterprise is a pre-alpha, Sharia-compliant enterprise platform. It 
 
 This repository, ose-public, is one of eight ose-projects repositories: hippo, ose-public, ose-private, rhino, ose-rules, py-typekit, ex-bdd, and super-agent. The grouping is a navigation label only. The repositories share no code, release, or parent.
 
-Layout: `apps/` holds deployable applications, `libs/` holds libraries, `specs/` holds Gherkin specifications, C4 diagrams, and OpenAPI contracts, `docs/` holds documentation, `scripts/` holds gate scripts, `infra/` holds local development infrastructure, and `plans/` holds planning documents.
+Layout: `apps/` holds deployable applications, `libs/` holds libraries, `specs/` holds Gherkin specifications, C4 diagrams, and OpenAPI contracts, `docs/` holds documentation, `scripts/` holds gate scripts, `infra/` holds local development infrastructure. Project Plans live outside this repository.
 
 ## Install, Build, Test, Lint
 
@@ -59,7 +59,7 @@ A merge reaches production. The scheduled deploy workflows (`*-deploy-prod.yml` 
 - Work in a task worktree at `worktrees/<task>` inside this repository. Do not create sibling worktree directories.
 - Commit with Conventional Commits: an imperative subject with no final period.
 - Commit, push, or open a pull request only when the task asks for it.
-- A pull request needs the green `Quality gate` check, which is the aggregate job of `pr-quality-gate.yml`. Its branch must be up to date with `main`, and every review conversation must be resolved.
+- A pull request needs the green `quality-gate` check, which is the aggregate job of `pr-quality-gate.yml`. Its branch must be up to date with `main`, and every review conversation must be resolved.
 - Run the outbound leak screen, `scripts/public-safety/outbound-preflight.sh`. It must exit `0`. No waiver is allowed.
 - Before every push and every merge, a leak review of the exact head commit must pass. The review runs from a command center outside this repository. A new head needs a new review.
 - An agent merges only a pull request that has been ready for review for at least 30 minutes.

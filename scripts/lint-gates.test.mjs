@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
+import { load as loadYaml } from "js-yaml";
 import test from "node:test";
 
 // The three lint gates receive every staged or changed path from Rhino and must pick out their own
@@ -86,9 +87,11 @@ test("lint-shell fails on a warning-level finding in a selected *.sh path", () =
   });
 });
 
-test("lint-shell passes a script whose only findings are below the warning threshold", () => {
+test("lint-shell fails a script whose only findings are below the warning threshold", () => {
   withWorkspace({ "tools/info.sh": shellInfoOnly }, (root) => {
-    assert.equal(run(lintShell, root, ["tools/info.sh"]).status, 0);
+    const result = run(lintShell, root, ["tools/info.sh"]);
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /SC2086/u);
   });
 });
 
@@ -271,4 +274,96 @@ test("pull-request gates declare regular-files inputs, with the actionlint delet
     config.includes("Known gap: regular-files drops deleted paths"),
     "repo-config.yml no longer records the actionlint regular-files deletion-only gap",
   );
+});
+
+// The pull-request registry runs in two places. The repository-policy job replays every entry in one list, and two
+// entries own a job of their own. The list must name each other entry exactly once, and the aggregate quality-gate job
+// must need every other job of the workflow, so no check is dropped, run twice, or left unneeded. Its check name must be
+// exactly quality-gate, the name the ruleset requires.
+/**
+ * @param {unknown} node
+ * @returns {node is Record<string, unknown>}
+ */
+const isRecord = (node) => typeof node === "object" && node !== null && !Array.isArray(node);
+/**
+ * Orders two names by their locale collation, for comparing two lists of ids.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+const byName = (a, b) => a.localeCompare(b);
+test("the pull-request registry runs once across repository-policy and its own jobs, and quality-gate needs every job", () => {
+  /** @type {string[]} */
+  const surface = [];
+  /** @param {unknown} node */
+  const visit = (node) => {
+    if (Array.isArray(node)) {
+      for (const child of node) {
+        visit(child);
+      }
+    } else if (isRecord(node)) {
+      const runOn = node["run-on"];
+      if (typeof node.id === "string" && isRecord(runOn) && "pull-request" in runOn) {
+        surface.push(node.id);
+      }
+      for (const child of Object.values(node)) {
+        visit(child);
+      }
+    }
+  };
+  const registry = loadYaml(readFileSync("repo-config.yml", "utf8"));
+  visit(isRecord(registry) && isRecord(registry.gates) ? registry.gates.entries : undefined);
+  const owned = ["behaviour-coverage", "env-validate"];
+  const workflow = readFileSync(".github/workflows/pr-quality-gate.yml", "utf8");
+
+  const listed =
+    /GATE_ENTRIES: >-\n(?<entries>(?:[ ]{12}\S.*\n)+)/u.exec(workflow)?.groups?.entries?.trim().split(/\s+/u) ?? [];
+  assert.equal(new Set(listed).size, listed.length, "the repository-policy list names an entry twice");
+  assert.deepEqual(
+    [...listed].toSorted(byName),
+    surface.filter((id) => !owned.includes(id)).toSorted(byName),
+    "the repository-policy list must name every pull-request entry except the two that own a job",
+  );
+  for (const id of owned) {
+    assert.ok(surface.includes(id), `${id} is not a pull-request entry`);
+  }
+  assert.match(workflow, /--entry behaviour-coverage/u);
+  assert.match(workflow, /uses: \.\/\.github\/workflows\/validate-env\.yml/u);
+
+  const jobs = [...workflow.matchAll(/^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/gmu)].map((match) => match.groups?.job ?? "");
+  // The quality-gate job is the last job of the file, so its section runs to the end.
+  const aggregate = workflow.slice(workflow.indexOf("\n  quality-gate:\n"));
+  assert.match(aggregate, /^ {4}name: quality-gate$/mu, "the aggregate job must be named exactly quality-gate");
+  const needs =
+    /^ {4}needs:\n {6}\[\n(?<list>[\s\S]*?)\n {6}\]/mu
+      .exec(aggregate)
+      ?.groups?.list?.split(/[\s,]+/u)
+      .filter(Boolean) ?? [];
+  assert.deepEqual(
+    [...needs].toSorted(byName),
+    jobs.filter((job) => job !== "quality-gate").toSorted(byName),
+    "quality-gate must need every other job of the workflow, and no other",
+  );
+});
+
+// The Hex dependency fetch must run before the lifecycle surface. The mix-hex-audit, mix-deps-audit and sobelow gates
+// read the locked dependencies, and a fresh runner has none until the fetch step has run.
+test("the repository-policy job fetches the locked Hex dependencies before the lifecycle surface reads them", () => {
+  const workflow = readFileSync(".github/workflows/pr-quality-gate.yml", "utf8");
+  const job = [];
+  let current = null;
+  for (const line of workflow.split("\n")) {
+    const header = /^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/u.exec(line)?.groups?.job;
+    if (header !== undefined) {
+      current = header;
+    }
+    if (current === "repository-policy") {
+      job.push(line);
+    }
+  }
+  const fetch = job.findIndex((line) => line.includes("name: Fetch the locked Hex dependencies"));
+  const surface = job.findIndex((line) => line.includes("name: Verify the declared lifecycle surface"));
+  assert.notEqual(fetch, -1, "the repository-policy job never fetches the locked Hex dependencies");
+  assert.notEqual(surface, -1, "the repository-policy job no longer verifies the lifecycle surface");
+  assert.ok(fetch < surface, "the Hex dependency fetch must run before the lifecycle surface that audits them");
 });

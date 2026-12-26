@@ -100,6 +100,12 @@
         "cwd": "libs/ts-web-ui"
       },
       "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/pnpm-lock.yaml",
+        "{workspaceRoot}/specs/libs/ts-web-ui/behaviours/**/*.feature",
+        "{workspaceRoot}/libs/ts-web-ui-token/src/**/*"
+      ],
       "outputs": ["{projectRoot}/tests/e2e/test-results"]
     },
     "test:behaviour:coverage": {

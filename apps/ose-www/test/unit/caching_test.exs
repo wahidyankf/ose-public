@@ -12,14 +12,16 @@ defmodule OseWebWeb.CachingTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: The feed response is cacheable
   test "the feed response carries a public max-age" do
-    conn = conn(:get, "/feed.xml") |> Caching.public(3600)
+    request = conn(:get, "/feed.xml")
+    conn = Caching.public(request, 3600)
     assert get_resp_header(conn, "cache-control") == ["public, max-age=3600"]
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: The sitemap and robots responses are cacheable
   test "the sitemap and robots responses carry a public max-age" do
     for path <- ["/sitemap.xml", "/robots.txt"] do
-      conn = conn(:get, path) |> Caching.public(3600)
+      request = conn(:get, path)
+      conn = Caching.public(request, 3600)
       assert get_resp_header(conn, "cache-control") == ["public, max-age=3600"]
     end
   end

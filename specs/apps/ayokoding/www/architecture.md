@@ -79,8 +79,8 @@ flowchart TD
 with a reason for each. `nolintlint` requires a linter name and a reason on every `//nolint` comment, and each
 exclusion names its paths and says why. The `lint` target runs the formatter check, golangci-lint, NilAway, `shfmt`
 over `scripts`, and oxlint over `assets/js`.
-`govulncheck` is a module tool, but no gate runs it: the [SDLC gate standard](../../../../docs/reference/sdlc-gate-standard.md)
-keeps dependency audits on a schedule, outside every gate surface.
+`govulncheck` is a module tool, and the `go-vulncheck` gate of the pull-request surface runs it over the module on every
+pull request, as the [gate inventory](../../../../docs/reference/gate-inventory.md) records.
 
 ### Parity tools
 
@@ -153,7 +153,7 @@ flowchart TD
 
 ## Design location
 
-The [rewrite plan](../../../../plans/done/2026-12-07__ayokoding-app-web/README.md) carries the
+The [rewrite plan](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-12-07__ayokoding-app-web/README.md) carries the
 accepted Go components, interfaces, dependency choices, diagrams, local commands, and recovery
 steps. The [behaviors](./behaviours/README.md) in this corpus are the accepted outcomes that
 implementation proves through godog, Vitest, and Playwright adapters.

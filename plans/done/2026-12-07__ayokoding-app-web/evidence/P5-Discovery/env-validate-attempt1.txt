@@ -1,1 +1,0 @@
-[environment-validate] apps/ayokoding-web/internal/web/config.go: read-but-undeclared (AYOKODING_WEB_SITE_URL)

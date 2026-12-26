@@ -19,44 +19,45 @@ build_paths=()
 snapshot_root=$(pwd -P)
 # The snapshot is an index copy of this repository, so its own .mise.toml is the reviewed toolchain pin. Trust that one
 # path so the mise node shim resolves inside the snapshot; mise keeps its default trust rules for every other path.
-export MISE_TRUSTED_CONFIG_PATHS="$snapshot_root${MISE_TRUSTED_CONFIG_PATHS:+:$MISE_TRUSTED_CONFIG_PATHS}"
+export MISE_TRUSTED_CONFIG_PATHS="${snapshot_root}${MISE_TRUSTED_CONFIG_PATHS:+:${MISE_TRUSTED_CONFIG_PATHS}}"
 
 for path in "$@"; do
 	# Deleted paths are intentional in an index snapshot and have no bytes to format.
-	[[ -f "$path" ]] || continue
+	[[ -f "${path}" ]] || continue
 
-	case "$path" in
+	case "${path}" in
 	# Teaching code under course content remains byte-identical; the course prose is formatted.
 	apps/ayokoding-www/content/*/code/*) ;;
 	# Course content outside code is prose: only its Markdown is formatted, and every other file stays as authored.
 	apps/ayokoding-www/content/*)
-		if [[ "$path" == *.md || "$path" == *.mdx ]]; then
-			oxfmt_paths+=("$path")
+		if [[ "${path}" == *.md || "${path}" == *.mdx ]]; then
+			oxfmt_paths+=("${path}")
 		fi
 		;;
 	*.md | *.mdx | *.js | *.jsx | *.ts | *.tsx | *.mjs | *.cjs | *.mts | *.cts | *.json | *.jsonc | *.json5 | *.json.example | *.yml | *.yaml | *.toml | *.css | *.scss | *.less | *.html | *.vue | *.svelte | *.astro | *.graphql | *.gql)
-		oxfmt_paths+=("$path")
+		oxfmt_paths+=("${path}")
 		;;
-	*.sql) sql_paths+=("$path") ;;
-	*.rs) rust_paths+=("$path") ;;
-	*.py) python_paths+=("$path") ;;
-	*.go) go_paths+=("$path") ;;
-	*.ex | *.exs) elixir_paths+=("$path") ;;
-	*.dart) dart_paths+=("$path") ;;
-	*.sh) shell_paths+=("$path") ;;
-	*.tf) tofu_paths+=("$path") ;;
-	*.lua) lua_paths+=("$path") ;;
-	*.c | *.h) c_paths+=("$path") ;;
-	BUILD | BUILD.bazel | *.bzl) build_paths+=("$path") ;;
+	*.sql) sql_paths+=("${path}") ;;
+	*.rs) rust_paths+=("${path}") ;;
+	*.py) python_paths+=("${path}") ;;
+	*.go) go_paths+=("${path}") ;;
+	*.ex | *.exs) elixir_paths+=("${path}") ;;
+	*.dart) dart_paths+=("${path}") ;;
+	*.sh) shell_paths+=("${path}") ;;
+	*.tf) tofu_paths+=("${path}") ;;
+	*.lua) lua_paths+=("${path}") ;;
+	*.c | *.h) c_paths+=("${path}") ;;
+	BUILD | BUILD.bazel | *.bzl) build_paths+=("${path}") ;;
+	*) ;;
 	esac
 done
 
 if ((${#oxfmt_paths[@]} > 0)); then
-	node "$snapshot_root/scripts/format-oxfmt.mjs" staged -- "${oxfmt_paths[@]}"
+	node "${snapshot_root}/scripts/format-oxfmt.mjs" staged -- "${oxfmt_paths[@]}"
 fi
 if ((${#sql_paths[@]} > 0)); then
 	for path in "${sql_paths[@]}"; do
-		sql-formatter --fix -- "$path"
+		sql-formatter --fix -- "${path}"
 	done
 fi
 ((${#rust_paths[@]} == 0)) || rustfmt --edition 2024 "${rust_paths[@]}"

@@ -4,7 +4,7 @@ inputs:
   go-version:
     description: "Go toolchain version; stays equal to the `go` directive of apps/ayokoding-www/go.mod"
     required: false
-    default: "1.26.1"
+    default: "1.27.5"
   cache-dependency-path:
     description: "go.sum used as the module-cache key; empty leaves the setup-go cache off"
     required: false
@@ -12,7 +12,7 @@ inputs:
   golangci-lint-version:
     description: "golangci-lint version used by the Go quality job"
     required: false
-    default: "v2.11.3"
+    default: "v2.16.0"
   shfmt-version:
     description: "shfmt version used by the declared shell formatter"
     required: false

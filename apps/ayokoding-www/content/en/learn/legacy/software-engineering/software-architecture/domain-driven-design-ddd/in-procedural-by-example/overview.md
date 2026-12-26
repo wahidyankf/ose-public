@@ -9,7 +9,7 @@ tags: ["ddd", "domain-driven-design", "tutorial", "by-example", "procedural", "g
 
 **Want to apply DDD without classes, inheritance, or aggregate root encapsulation patterns?** This tutorial teaches DDD tactical and strategic patterns under the assumptions Go and Rust make: composition + structural typing + explicit data flow, no inheritance hierarchies, and (in Rust) ownership-encoded aggregate invariants.
 
-This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full beginner / intermediate / advanced example content rolls out under the [architecture-procedural-track plan](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full beginner / intermediate / advanced example content rolls out under the architecture-procedural-track plan.
 
 ## Why a Procedural DDD Track
 
@@ -67,7 +67,7 @@ Same `procurement-platform-be` Procure-to-Pay domain as the OOP and FP tracks (p
 
 ## Rollout Plan
 
-Full beginner / intermediate / advanced example content authoring tracks under [`plans/in-progress/architecture-procedural-track/`](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+Full beginner / intermediate / advanced example content authoring tracks under the architecture-procedural-track plan.
 
 ## Structure of Each Example (Planned)
 

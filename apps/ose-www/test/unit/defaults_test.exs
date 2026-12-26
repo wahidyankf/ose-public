@@ -88,20 +88,24 @@ defmodule OseWeb.DefaultsTest do
   test "site meta controller serves feed, sitemap, and robots" do
     alias OseWebWeb.SiteMetaController
 
+    feed_request = conn(:get, "/feed.xml")
+
     assert %{status: 200, resp_body: feed} =
-             conn(:get, "/feed.xml") |> SiteMetaController.call(SiteMetaController.init(:feed))
+             SiteMetaController.call(feed_request, SiteMetaController.init(:feed))
 
     assert feed =~ "Phase 2 End"
 
+    sitemap_request = conn(:get, "/sitemap.xml")
+
     assert %{status: 200, resp_body: sitemap} =
-             conn(:get, "/sitemap.xml")
-             |> SiteMetaController.call(SiteMetaController.init(:sitemap))
+             SiteMetaController.call(sitemap_request, SiteMetaController.init(:sitemap))
 
     assert sitemap =~ "/about"
 
+    robots_request = conn(:get, "/robots.txt")
+
     assert %{status: 200, resp_body: robots} =
-             conn(:get, "/robots.txt")
-             |> SiteMetaController.call(SiteMetaController.init(:robots))
+             SiteMetaController.call(robots_request, SiteMetaController.init(:robots))
 
     assert robots =~ "User-agent: *"
   end
@@ -123,7 +127,7 @@ defmodule OseWeb.DefaultsTest do
              "2026-02-04-phase-1"
            ]
 
-    assert PageLive.updates_list() |> Enum.map(& &1.slug) == [
+    assert Enum.map(PageLive.updates_list(), & &1.slug) == [
              "2026-02-06-phase-2",
              "2026-02-04-phase-1"
            ]
@@ -153,7 +157,8 @@ defmodule OseWeb.DefaultsTest do
   end
 
   test "search live handles params through the default source" do
-    assert PageLive.search_results("enterprise") |> Enum.any?(&(&1.slug == "2026-02-06-phase-2"))
+    results = PageLive.search_results("enterprise")
+    assert Enum.any?(results, &(&1.slug == "2026-02-06-phase-2"))
     assert PageLive.search_results("") == []
 
     assert {:noreply, socket} =

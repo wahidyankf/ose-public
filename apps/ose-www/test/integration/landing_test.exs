@@ -10,7 +10,11 @@ defmodule OseWeb.LandingIntegrationTest do
 
   @endpoint OseWebWeb.Endpoint
 
-  defp home_html, do: build_conn() |> get("/") |> html_response(200)
+  defp home_html do
+    build_conn()
+    |> get("/")
+    |> html_response(200)
+  end
 
   # @scenario specs/apps/ose/www/behaviours/frontend/landing/landing-page.feature: The landing page is served at / with the site title
   test "landing page serves at / with the site title" do

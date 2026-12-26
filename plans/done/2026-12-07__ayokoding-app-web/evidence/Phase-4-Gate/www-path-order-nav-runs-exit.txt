@@ -1,3 +1,0 @@
-run-1-exit=1
-run-2-exit=1
-run-3-exit=1

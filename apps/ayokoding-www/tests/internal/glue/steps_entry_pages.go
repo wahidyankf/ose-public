@@ -132,7 +132,8 @@ func (w *World) entrySections(locale string) ([]entrySection, error) {
 		if source.locale != locale || !isIndex || strings.Contains(slug, "/") {
 			continue
 		}
-		found = append(found, ordered{entrySection: entrySection{slug: slug, title: source.title}, weight: source.weight})
+		section := entrySection{slug: slug, title: source.title}
+		found = append(found, ordered{entrySection: section, weight: source.weight})
 	}
 	sort.SliceStable(found, func(i, j int) bool {
 		if found[i].weight != found[j].weight {

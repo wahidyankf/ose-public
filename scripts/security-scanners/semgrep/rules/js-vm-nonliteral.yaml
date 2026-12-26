@@ -1,0 +1,20 @@
+rules:
+  - id: js-vm-nonliteral
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      The vm module runs code it is given, and it is not a sandbox. Run only literal source here.
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+    patterns:
+      - pattern-either:
+          - pattern: vm.runInNewContext($CODE, ...)
+          - pattern: vm.runInThisContext($CODE, ...)
+          - pattern: vm.runInContext($CODE, ...)
+          - pattern: new vm.Script($CODE, ...)
+          - pattern: runInNewContext($CODE, ...)
+          - pattern: runInThisContext($CODE, ...)
+          - pattern: runInContext($CODE, ...)
+      - metavariable-regex:
+          metavariable: $CODE
+          regex: ^[^"']

@@ -1,4 +1,4 @@
-/* NO @import url(google fonts) — fonts are loaded via next/font/google */
+/* NO @import url(google fonts) — consuming apps load their fonts from their own origin */
 
 /* ── AyoKoding reference palette (raw vars, referenced by @theme and dark block) ── */
 /* Brand: energetic educational orange/amber tones (#E69F00 family) */

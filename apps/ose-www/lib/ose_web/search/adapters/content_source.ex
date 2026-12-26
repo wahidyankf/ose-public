@@ -8,9 +8,10 @@ defmodule OseWeb.Search.Adapters.ContentSource do
 
   @behaviour OseWeb.Search.Ports.PageSource
 
-  @impl true
-  def all_pages(_source) do
-    OseWeb.Content.searchable_pages() |> Enum.map(&to_entry/1)
+  @impl OseWeb.Search.Ports.PageSource
+  def all_pages(_) do
+    pages = OseWeb.Content.searchable_pages()
+    Enum.map(pages, &to_entry/1)
   end
 
   defp to_entry(page) do
@@ -24,7 +25,10 @@ defmodule OseWeb.Search.Adapters.ContentSource do
   end
 
   defp strip_tags(html) when is_binary(html) do
-    html |> String.replace(~r/<[^>]*>/, " ") |> String.replace(~r/\s+/, " ") |> String.trim()
+    html
+    |> String.replace(~r/<[^>]*>/, " ")
+    |> String.replace(~r/\s+/, " ")
+    |> String.trim()
   end
 
   defp strip_tags(_), do: ""

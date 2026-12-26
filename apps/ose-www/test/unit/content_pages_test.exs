@@ -37,7 +37,10 @@ defmodule OseWeb.ContentPagesTest do
 
     assert page.title == "About OSE Platform"
 
-    html = %{live_action: :about, page: page} |> PageLive.render() |> rendered_to_string()
+    html =
+      %{live_action: :about, page: page}
+      |> PageLive.render()
+      |> rendered_to_string()
 
     assert html =~ "<h1>About OSE Platform</h1>"
     assert html =~ "Mission body."
@@ -51,7 +54,10 @@ defmodule OseWeb.ContentPagesTest do
 
     assert Enum.map(updates, & &1.slug) == ["2026-02-06-phase-2", "2026-02-04-phase-1"]
 
-    html = %{live_action: :updates, updates: updates} |> PageLive.render() |> rendered_to_string()
+    html =
+      %{live_action: :updates, updates: updates}
+      |> PageLive.render()
+      |> rendered_to_string()
 
     assert html =~ "Phase 2 End"
     assert html =~ "Phase 1 End"

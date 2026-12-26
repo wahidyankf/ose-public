@@ -1,0 +1,7 @@
+{
+  "include": ["scripts"],
+  "exclude": ["**/__pycache__", ".venv", "node_modules"],
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "strict",
+  "reportUnnecessaryTypeIgnoreComment": "error"
+}

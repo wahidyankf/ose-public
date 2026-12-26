@@ -1,0 +1,16 @@
+rules:
+  - id: js-unsafe-deserialization
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      This loader rebuilds objects or functions from untrusted data. Use JSON.parse, or a YAML schema that builds only
+      data.
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+    pattern-either:
+      - pattern: $S.unserialize(...)
+      - patterns:
+          - pattern: "$Y.load($DOC, {..., schema: $SCHEMA, ...})"
+          - metavariable-regex:
+              metavariable: $SCHEMA
+              regex: .*(FULL_SCHEMA|UNSAFE_SCHEMA)

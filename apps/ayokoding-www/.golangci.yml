@@ -16,7 +16,7 @@ run:
   allow-serial-runners: true
 
 formatters:
-  enable: [gofumpt, goimports]
+  enable: [gofmt, gofumpt, goimports]
   settings:
     gofumpt:
       extra:

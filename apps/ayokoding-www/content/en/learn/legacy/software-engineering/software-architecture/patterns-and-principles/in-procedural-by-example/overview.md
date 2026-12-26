@@ -10,7 +10,7 @@ tags:
 
 **Why a third track?** The OOP and FP tracks teach patterns under two assumptions that Go, Rust, and C all reject. The OOP track assumes inheritance hierarchies as the primary mechanism for polymorphism; the FP track assumes garbage-collected immutable sharing and (mostly) higher-kinded effect abstraction. None of those three assumptions fit Go (no inheritance, no HKT, mutation is normal), Rust (no inheritance, no HKT, ownership replaces GC), or C (no inheritance, no closures, no ADTs). This track teaches the same architectural patterns under the assumptions these three languages actually have: **composition, structural typing, explicit data flow, and (in Rust) ownership-encoded invariants.**
 
-This is an **in-progress track**. The overview, paradigm framing, and language reference are stable; full beginner / intermediate / advanced example content rolls out under the [architecture-procedural-track plan](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+This is an **in-progress track**. The overview, paradigm framing, and language reference are stable; full beginner / intermediate / advanced example content rolls out under the architecture-procedural-track plan.
 
 ## What "Procedural" Means Here
 
@@ -63,7 +63,7 @@ The result: a paradigm that looks _surface-similar_ to OOP (methods, interfaces,
 
 ## Rollout Plan
 
-Full beginner / intermediate / advanced example content authoring tracks under [`plans/in-progress/architecture-procedural-track/`](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track). The overview and paradigm framing on this page are stable and are the canonical reference until the example tiers land.
+Full beginner / intermediate / advanced example content authoring tracks under the architecture-procedural-track plan. The overview and paradigm framing on this page are stable and are the canonical reference until the example tiers land.
 
 ## Structure of Each Example (Planned)
 

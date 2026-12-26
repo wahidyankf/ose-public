@@ -72,7 +72,10 @@ defmodule OseWeb.FileStoreTest do
   end
 
   test "lists updates with drafts included for the facade to order", %{store: store} do
-    slugs = store |> FileStore.list_updates() |> Enum.map(& &1.slug)
+    slugs =
+      store
+      |> FileStore.list_updates()
+      |> Enum.map(& &1.slug)
 
     assert Enum.sort(slugs) == ["2026-02-04-phase-1", "2026-02-06-phase-2", "2026-02-09-draft"]
   end
@@ -110,7 +113,12 @@ defmodule OseWeb.FileStoreTest do
     store = FileStore.new("/c", FakeFileSystem.io(files))
     updates = FileStore.list_updates(store)
 
-    assert Enum.sort(Enum.map(updates, & &1.slug)) == ["dated", "plain", "soon"]
+    slugs =
+      updates
+      |> Enum.map(& &1.slug)
+      |> Enum.sort()
+
+    assert slugs == ["dated", "plain", "soon"]
 
     dated = Enum.find(updates, &(&1.slug == "dated"))
     assert %DateTime{} = dated.date
@@ -153,7 +161,44 @@ defmodule OseWeb.FileStoreTest do
 
     store = FileStore.new("/c", FakeFileSystem.io(files))
 
-    assert Enum.map(FileStore.list_updates(store), & &1.slug) == ["2026-02-04-phase-1"]
+    slugs =
+      store
+      |> FileStore.list_updates()
+      |> Enum.map(& &1.slug)
+
+    assert slugs == ["2026-02-04-phase-1"]
     assert FileStore.get_page(store, "_index") == nil
+  end
+
+  # Regression: a listed name that climbs out of the updates directory must never reach the reader.
+  test "a listed name that climbs out of the updates directory is never read" do
+    io = %{
+      list: fn _ -> {:ok, ["../../secret.md"]} end,
+      read: fn path ->
+        send(self(), {:read, path})
+        {:ok, @phase1}
+      end,
+      regular?: fn _ -> false end
+    }
+
+    store = FileStore.new("/c", io)
+
+    assert FileStore.list_updates(store) == []
+    refute_received {:read, _}
+  end
+
+  test "a slug that names a path outside the content directory is never probed" do
+    files = %{"/c/about.md" => @about, "/secret.md" => @about}
+    base = FakeFileSystem.io(files)
+
+    probe = fn path ->
+      send(self(), {:probed, path})
+      base.regular?.(path)
+    end
+
+    store = FileStore.new("/c", %{base | regular?: probe})
+
+    assert FileStore.get_page(store, "../secret") == nil
+    refute_received {:probed, _}
   end
 end

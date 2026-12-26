@@ -14,8 +14,10 @@ defmodule OseWebWeb.DiagramsTest do
     html = FrontMatter.render_html("```mermaid\nflowchart LR\n  A --> B\n```\n")
     assert html =~ ~s(class="mermaid")
 
+    root = Layouts.root(%{inner_content: "", page_title: "About"})
+
     page =
-      Layouts.root(%{inner_content: "", page_title: "About"})
+      root
       |> Safe.to_iodata()
       |> IO.iodata_to_binary()
 

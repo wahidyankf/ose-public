@@ -60,7 +60,10 @@ defmodule OseWeb.OperationsIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/operations/operations.feature: Shutdown gives in-flight requests a bounded drain window
   test "the endpoint carries the drain window" do
-    http = Application.fetch_env!(:ose_web, OseWebWeb.Endpoint) |> Keyword.fetch!(:http)
+    http =
+      :ose_web
+      |> Application.fetch_env!(OseWebWeb.Endpoint)
+      |> Keyword.fetch!(:http)
 
     assert get_in(http, [:thousand_island_options, :shutdown_timeout]) ==
              OseWeb.RuntimeSettings.drain_window_ms()

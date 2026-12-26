@@ -9,7 +9,7 @@ tags: ["fsm", "finite-state-machine", "tutorial", "by-example", "procedural", "s
 
 **FSM is the architecture topic with the widest paradigm reach on this site.** Three procedural-flavoured languages each have a **canonical native FSM idiom** with first-class published literature — none of which collapse to the OOP "state pattern" or the FP "discriminated union + pure transition function" formulations taught in the sibling tracks.
 
-This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full beginner / intermediate / advanced example content rolls out under the [architecture-procedural-track plan](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+This is an **in-progress track**. The overview and paradigm framing on this page are stable. Full beginner / intermediate / advanced example content rolls out under the architecture-procedural-track plan.
 
 ## Three Native Idioms
 
@@ -105,7 +105,7 @@ Same `procurement-platform-be` Procure-to-Pay state machines (`PurchaseOrder`, `
 
 ## Rollout Plan
 
-Full beginner / intermediate / advanced example content authoring tracks under [`plans/in-progress/architecture-procedural-track/`](https://github.com/wahidyankf/ose-public/tree/main/plans/in-progress/architecture-procedural-track).
+Full beginner / intermediate / advanced example content authoring tracks under the architecture-procedural-track plan.
 
 ## Structure of Each Example (Planned)
 

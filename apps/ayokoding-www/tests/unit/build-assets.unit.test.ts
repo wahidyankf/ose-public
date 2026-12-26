@@ -321,7 +321,10 @@ describe("project.json build:assets target", () => {
 
   it("keeps its outputs and cache, and lists the script and the datasets it copies as inputs", () => {
     expect(target.cache).toBe(true);
-    expect(target.outputs).toEqual(["{projectRoot}/internal/adapters/in/web/assets/dist"]);
+    expect(target.outputs).toEqual([
+      "{projectRoot}/internal/adapters/in/web/assets/dist",
+      "{projectRoot}/internal/adapters/out/shareddata/data",
+    ]);
     expect(target.inputs).toContain("{projectRoot}/scripts/**/*");
     expect(target.inputs).toContain("{workspaceRoot}/libs/ayokoding-data/data/**/*");
   });

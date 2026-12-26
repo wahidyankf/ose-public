@@ -11,7 +11,11 @@ defmodule OseWebWeb.SecurityHeadersTest do
   alias OseWebWeb.SecurityHeaders
 
   defp applied(path) do
-    conn(:get, path) |> SecurityHeaders.call([]) |> put_status(200)
+    request = conn(:get, path)
+
+    request
+    |> SecurityHeaders.call([])
+    |> put_status(200)
   end
 
   defp assert_headers(conn) do
@@ -31,6 +35,10 @@ defmodule OseWebWeb.SecurityHeadersTest do
 
   test "the header set holds the six security headers" do
     assert length(SecurityHeaders.headers()) == 6
+  end
+
+  test "the browser pipeline carries the same header set as the endpoint plug" do
+    assert OseWebWeb.Router.browser_security_headers() == Map.new(SecurityHeaders.headers())
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/security/security-headers.feature: Pages carry the security headers

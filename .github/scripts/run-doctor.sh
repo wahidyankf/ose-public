@@ -1,4 +1,5 @@
 #!/bin/sh
+# shellcheck shell=sh
 set -eu
 
 repository_root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -11,5 +12,5 @@ if [ "$#" -ne 0 ]; then
 	exit 2
 fi
 
-cd "$repository_root"
+cd "${repository_root}"
 exec ./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino toolchain validate

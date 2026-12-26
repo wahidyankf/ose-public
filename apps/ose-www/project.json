@@ -46,7 +46,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && mix hex.audit && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7 && pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives priv/static/js tests/unit",
+        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives priv/static/js tests/unit",
         "cwd": "apps/ose-www"
       },
       "cache": true,
@@ -63,6 +63,22 @@
         "{projectRoot}/tests/unit/**/*.ts",
         "{projectRoot}/test/support/**/*.ex"
       ]
+    },
+    "deps:audit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix hex.audit && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false
+    },
+    "sobelow": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix sobelow --router lib/ose_web_web/router.ex --exit Low --skip",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false
     },
     "build": {
       "executor": "nx:run-commands",

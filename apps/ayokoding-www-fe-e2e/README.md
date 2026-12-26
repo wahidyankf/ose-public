@@ -60,7 +60,7 @@ browser, in the e2e lane.
   and always starts its own server.
 - `retries: 0`, `trace: "retain-on-failure"`, one worker, no `test.skip`.
 - Timeouts: the test timeout is 15 s and the server-start timeout is 10 s. The measured basis is in
-  [server-start-measure.txt](../../plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
+  [server-start-measure.txt](https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/server-start-measure.txt).
 - The browsers must be installed on the host (`pnpm exec playwright install`). The repository's CI action runs the same command.
 
 ## Layout

@@ -20,7 +20,13 @@ defmodule OseWebWeb.SearchApiTest do
              first = Enum.find(results, &(&1.slug == "2026-02-06-phase-2"))
 
     assert first.href == "/updates/2026-02-06-phase-2"
-    assert Enum.sort(Map.keys(first)) == [:excerpt, :href, :slug, :title]
+
+    keys =
+      first
+      |> Map.keys()
+      |> Enum.sort()
+
+    assert keys == [:excerpt, :href, :slug, :title]
     assert first.title == "Phase 2 End"
   end
 
@@ -45,16 +51,19 @@ defmodule OseWebWeb.SearchApiTest do
   end
 
   test "call/2 answers the JSON body for the q parameter and an empty list without one" do
-    conn = conn(:get, "/api/search", %{"q" => ""}) |> SearchController.call(:index)
+    request = conn(:get, "/api/search", %{"q" => ""})
+    conn = SearchController.call(request, :index)
 
     assert conn.status == 200
     assert Plug.Conn.get_resp_header(conn, "content-type") == ["application/json; charset=utf-8"]
     assert conn.resp_body == "[]"
 
-    missing = conn(:get, "/api/search", %{}) |> SearchController.call(:index)
+    missing_request = conn(:get, "/api/search", %{})
+    missing = SearchController.call(missing_request, :index)
     assert missing.resp_body == "[]"
 
-    list_valued = conn(:get, "/api/search", %{"q" => ["a"]}) |> SearchController.call(:index)
+    list_request = conn(:get, "/api/search", %{"q" => ["a"]})
+    list_valued = SearchController.call(list_request, :index)
     assert list_valued.resp_body == "[]"
   end
 

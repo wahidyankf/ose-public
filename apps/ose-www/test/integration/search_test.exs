@@ -82,7 +82,7 @@ defmodule OseWeb.SearchIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/search/search-page.feature: The search page returns matching results
   test "search page renders matching results" do
-    {:ok, _view, html} = live(build_conn(), "/search?q=enterprise")
+    {:ok, _, html} = live(build_conn(), "/search?q=enterprise")
 
     assert html =~ "2026-02-06-phase-2"
     assert html =~ "Phase 2 End"
@@ -90,7 +90,7 @@ defmodule OseWeb.SearchIntegrationTest do
 
   # @scenario specs/apps/ose/www/behaviours/frontend/search/search-page.feature: The search page shows no results for unknown terms
   test "search page renders the empty state for unknown terms" do
-    {:ok, _view, html} = live(build_conn(), "/search?q=nonexistent-term-xyz")
+    {:ok, _, html} = live(build_conn(), "/search?q=nonexistent-term-xyz")
 
     assert html =~ "No results found."
   end
@@ -102,7 +102,12 @@ defmodule OseWeb.SearchIntegrationTest do
     assert [_ | _] = results = json_response(conn, 200)
 
     for result <- results do
-      assert Map.keys(result) |> Enum.sort() == ["excerpt", "href", "slug", "title"]
+      keys =
+        result
+        |> Map.keys()
+        |> Enum.sort()
+
+      assert keys == ["excerpt", "href", "slug", "title"]
       assert String.starts_with?(result["href"], "/")
     end
   end

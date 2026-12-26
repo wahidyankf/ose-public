@@ -6,5 +6,7 @@ runs:
     - name: Setup Rust toolchain
       uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1
       with:
+        # Pins the toolchain, and so the rustfmt it bundles, so every run formats with the same release.
+        toolchain: "1.99.1"
         components: rustfmt
         cache: false

@@ -14,15 +14,12 @@ export default defineConfig({
         "src/test/**",
       ],
       thresholds: {
-        // Only line coverage is a repository-enforced floor (AC-COVERAGE-01);
-        // the `test:unit` Nx target's `--coverage.thresholds.lines=99`
-        // flag is the source of truth and overrides this value at
-        // invocation time. Functions/branches/statements keep their
-        // pre-migration bar — raising them isn't part of this contract.
+        // Repository-enforced floor (AC-COVERAGE-01): every metric must reach 99%.
+        // Vitest fails the run when any of these four metrics falls below its floor.
         lines: 99,
-        functions: 80,
-        branches: 75,
-        statements: 80,
+        functions: 99,
+        branches: 99,
+        statements: 99,
       },
       reporter: ["text", "json-summary", "lcov"],
     },

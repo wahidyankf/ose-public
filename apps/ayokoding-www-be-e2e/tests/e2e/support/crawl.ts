@@ -95,11 +95,11 @@ export const maxRedirectHops = 5;
  */
 export const knownOldSiteDeadEnds: Record<string, string> = {
   // The earlier TypeScript site answers the identical chain with 404 at the same final address
-  // (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
+  // (evidence: https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-12-07__ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
   "/en/learn/software-engineering/infrastructure/concepts":
     "/en/learn/legacy/software-engineering/infrastructure/by-concept",
   // The earlier TypeScript site answers the identical chain with 404 at the same final address
-  // (evidence: plans/in-progress/ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
+  // (evidence: https://github.com/wahidyankf/ose-public/blob/96ce3b6fdc27a061089357314510db52be2e3ec1/plans/done/2026-12-07__ayokoding-app-web/evidence/P7-Crawl/c3-old-app-bare-roots.txt).
   "/en/learn/software-engineering/infrastructure/concepts/how-to":
     "/en/learn/legacy/software-engineering/infrastructure/by-example",
 };

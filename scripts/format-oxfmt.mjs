@@ -2,7 +2,7 @@
 // it does not refuse executable config or CSS directives (@plugin, @config), does not verify that sources are
 // unchanged before writing, and does not format a mirror with nested config disabled. The wrapper does all three:
 // oxfmt-safe-config.mjs and oxfmt-safe-css.mjs refuse those inputs, oxfmt-safe-main.mjs formats a scratch mirror,
-// and oxfmt-safe-apply.mjs with oxfmt-safe-exchange.py copies back only bytes whose sources still match.
+// and oxfmt-safe-apply.mjs with oxfmt_safe_exchange.py copies back only bytes whose sources still match.
 // Its tests run in the oxfmt-safe-tests gate.
 import { accessSync, constants, lstatSync } from "node:fs";
 import path from "node:path";

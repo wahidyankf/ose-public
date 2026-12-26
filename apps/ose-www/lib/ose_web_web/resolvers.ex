@@ -17,8 +17,10 @@ defmodule OseWebWeb.Resolvers do
 
   @doc "Resolves `updates`."
   @spec updates(map(), Absinthe.Resolution.t()) :: {:ok, [map()]}
-  def updates(_args, %{context: context}) do
-    updates = Content.list_updates(store(context), show_drafts?(context))
+  def updates(_, %{context: context}) do
+    content_store = store(context)
+    drafts = show_drafts?(context)
+    updates = Content.list_updates(content_store, drafts)
     {:ok, Enum.map(updates, &present/1)}
   end
 

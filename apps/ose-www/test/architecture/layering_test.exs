@@ -12,7 +12,9 @@ defmodule OseWeb.ArchitectureTest do
   use ExUnit.Case, async: true
 
   @lib Path.expand("../../lib", __DIR__)
+  @lib_glob Path.join(@lib, "**/*.ex")
   @app Path.expand("../..", __DIR__)
+  @unit_glob Path.join(@app, "test/unit/**/*.exs")
   @contexts ~w(Content Search SiteMeta)
   @context_dirs %{"content" => "Content", "search" => "Search", "site_meta" => "SiteMeta"}
   @part_dirs %{"domain" => :domain, "ports" => :ports, "adapters" => :adapters}
@@ -27,7 +29,7 @@ defmodule OseWeb.ArchitectureTest do
 
   test "production code keeps every layer to the references it may make" do
     violations =
-      for file <- Path.wildcard(Path.join(@lib, "**/*.ex")),
+      for file <- Path.wildcard(@lib_glob),
           violation <- violations(file, File.read!(file)),
           do: violation
 
@@ -186,7 +188,7 @@ defmodule OseWeb.ArchitectureTest do
   defp allowed?({:domain, ctx}, {:domain, ctx}), do: true
   defp allowed?({:adapters, ctx}, {kind, ctx}) when kind in [:domain, :ports, :adapters], do: true
   defp allowed?({:adapters, ctx}, {:application, other}) when other != ctx, do: true
-  defp allowed?(_from, _to), do: false
+  defp allowed?(_, _), do: false
 
   # A production file is in a layer or it is unclassified, which fails the test.
   # The shell is a named list of composition files, never a fallback.
@@ -218,7 +220,7 @@ defmodule OseWeb.ArchitectureTest do
     end
   end
 
-  defp layered(_parts), do: :unclassified
+  defp layered(_), do: :unclassified
 
   defp classify(name) do
     case String.split(name, ".") do
@@ -243,33 +245,35 @@ defmodule OseWeb.ArchitectureTest do
   end
 
   defp references(ast, aliases) do
-    {_ast, refs} =
-      Macro.prewalk(ast, [], fn
-        {:__aliases__, meta, parts} = node, acc when is_list(parts) ->
-          if Enum.all?(parts, &is_atom/1),
-            do: {node, [{:module, resolve(parts, aliases), meta[:line]} | acc]},
-            else: {node, acc}
-
-        {{:., meta, [mod, fun]}, _, _} = node, acc when is_atom(mod) and is_atom(fun) ->
-          {node, [{:module, ":" <> Atom.to_string(mod), meta[:line]} | acc]}
-
-        {{:., meta, [{:__aliases__, _, parts}, fun]}, _, _} = node, acc
-        when is_atom(fun) and is_list(parts) ->
-          if Enum.all?(parts, &is_atom/1),
-            do:
-              {node,
-               [{:call, resolve(parts, aliases) <> "." <> Atom.to_string(fun), meta[:line]} | acc]},
-            else: {node, acc}
-
-        node, acc ->
-          {node, acc}
-      end)
+    {_, refs} = Macro.prewalk(ast, [], &collect_reference(&1, &2, aliases))
 
     refs
   end
 
+  defp collect_reference({:__aliases__, meta, parts} = node, acc, aliases) when is_list(parts) do
+    if Enum.all?(parts, &is_atom/1),
+      do: {node, [{:module, resolve(parts, aliases), meta[:line]} | acc]},
+      else: {node, acc}
+  end
+
+  defp collect_reference({{:., meta, [mod, fun]}, _, _} = node, acc, _)
+       when is_atom(mod) and is_atom(fun) do
+    {node, [{:module, ":" <> Atom.to_string(mod), meta[:line]} | acc]}
+  end
+
+  defp collect_reference({{:., meta, [{:__aliases__, _, parts}, fun]}, _, _} = node, acc, aliases)
+       when is_atom(fun) and is_list(parts) do
+    if Enum.all?(parts, &is_atom/1),
+      do:
+        {node,
+         [{:call, resolve(parts, aliases) <> "." <> Atom.to_string(fun), meta[:line]} | acc]},
+      else: {node, acc}
+  end
+
+  defp collect_reference(node, acc, _), do: {node, acc}
+
   defp alias_map(ast) do
-    {_ast, map} =
+    {_, map} =
       Macro.prewalk(ast, %{}, fn
         {:alias, _, [{:__aliases__, _, parts} | opts]} = node, acc when is_list(parts) ->
           {node, Map.put(acc, alias_name(parts, opts), parts)}
@@ -289,8 +293,8 @@ defmodule OseWeb.ArchitectureTest do
     map
   end
 
-  defp alias_name(_parts, [[as: {:__aliases__, _, [name]}]]), do: name
-  defp alias_name(parts, _opts), do: List.last(parts)
+  defp alias_name(_, [[as: {:__aliases__, _, [name]}]]), do: name
+  defp alias_name(parts, _), do: List.last(parts)
 
   defp resolve([head | tail] = parts, aliases) do
     case Map.fetch(aliases, head) do
@@ -341,7 +345,7 @@ defmodule OseWeb.ArchitectureTest do
   }
 
   test "unit tests stay hermetic, except for the reasoned waivers" do
-    unit = Path.wildcard(Path.join(@app, "test/unit/**/*.exs"))
+    unit = Path.wildcard(@unit_glob)
 
     found =
       for file <- unit,
@@ -356,7 +360,7 @@ defmodule OseWeb.ArchitectureTest do
 
     stale =
       for {path, waivers} <- @hermetic_waivers,
-          {name, _reason} <- waivers,
+          {name, _} <- waivers,
           not Enum.any?(found, fn {p, n, _} -> p == path and n == name end),
           do: "#{path} waives #{name} but no longer uses it"
 
@@ -377,18 +381,18 @@ defmodule OseWeb.ArchitectureTest do
 
   defp banned?(:call, name), do: name in @hermetic_calls
   defp banned?(:module, name), do: name in @hermetic_modules
-  defp banned?(_kind, _name), do: false
+  defp banned?(_, _), do: false
 
   defp waived?(path, name) do
     @hermetic_waivers
     |> Map.get(path, [])
-    |> Enum.any?(fn {waived, _reason} -> waived == name end)
+    |> Enum.any?(fn {waived, _} -> waived == name end)
   end
 
   describe "self-check" do
     test "every production file has a layer" do
       unclassified =
-        for file <- Path.wildcard(Path.join(@lib, "**/*.ex")),
+        for file <- Path.wildcard(@lib_glob),
             layer_of(file) == :unclassified,
             do: relative(file)
 

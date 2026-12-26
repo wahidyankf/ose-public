@@ -23,10 +23,10 @@ defmodule OseWeb.Content.Adapters.SnapshotStore do
           updates: [OseWeb.Content.Domain.Page.t()]
         }
 
-  @impl true
+  @impl OseWeb.Content.Ports.Store
   def list_updates(%{snapshot: snapshot}), do: snapshot.updates
 
-  @impl true
+  @impl OseWeb.Content.Ports.Store
   def get_page(%{snapshot: snapshot}, "about"), do: snapshot.about
   def get_page(%{snapshot: snapshot}, slug), do: Enum.find(snapshot.updates, &(&1.slug == slug))
 

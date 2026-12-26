@@ -654,7 +654,6 @@ Exclude files and directories from Nx processing.
 ```
 # Documentation
 docs/
-plans/
 *.md
 
 # Git files

@@ -14,7 +14,8 @@ defmodule OseWebWeb.RoutingTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/routing/routing.feature: A trailing slash on a page URL redirects to the bare URL
   test "a trailing slash on a page url redirects to the bare url" do
-    conn = conn(:get, "/about/") |> TrailingSlash.call([])
+    request = conn(:get, "/about/")
+    conn = TrailingSlash.call(request, [])
 
     assert conn.status == 301
     assert get_resp_header(conn, "location") == ["/about"]
@@ -23,7 +24,8 @@ defmodule OseWebWeb.RoutingTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/routing/routing.feature: A trailing slash on an update URL redirects to the bare URL
   test "a trailing slash on an update url keeps the query and drops the slash" do
-    conn = conn(:get, "/updates/2026-02-08-phase-0/?page=2") |> TrailingSlash.call([])
+    request = conn(:get, "/updates/2026-02-08-phase-0/?page=2")
+    conn = TrailingSlash.call(request, [])
 
     assert conn.status == 301
     assert get_resp_header(conn, "location") == ["/updates/2026-02-08-phase-0?page=2"]
@@ -34,9 +36,12 @@ defmodule OseWebWeb.RoutingTest do
   end
 
   test "bare urls and the root pass through untouched" do
-    refute conn(:get, "/about") |> TrailingSlash.call([]) |> Map.get(:halted)
-    refute conn(:get, "/") |> TrailingSlash.call([]) |> Map.get(:halted)
-    refute conn(:post, "/about/") |> TrailingSlash.call([]) |> Map.get(:halted)
+    about_request = conn(:get, "/about")
+    refute TrailingSlash.call(about_request, []).halted
+    root_request = conn(:get, "/")
+    refute TrailingSlash.call(root_request, []).halted
+    post_request = conn(:post, "/about/")
+    refute TrailingSlash.call(post_request, []).halted
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/routing/routing.feature: The canonical link names the bare URL of the page
@@ -49,8 +54,10 @@ defmodule OseWebWeb.RoutingTest do
 
   # @scenario specs/apps/ose/www/behaviours/backend/routing/routing.feature: An unknown page renders the message inside the site layout
   test "the 404 page renders inside the site navigation" do
+    rendered = OseWebWeb.ErrorHTML.render("404.html", %{})
+
     html =
-      OseWebWeb.ErrorHTML.render("404.html", %{})
+      rendered
       |> Safe.to_iodata()
       |> IO.iodata_to_binary()
 

@@ -67,9 +67,10 @@ local-resource boundary and the dedicated project owns browser execution.
 
 ## Unit Tests, Coverage, and Lint
 
-- `test:unit` measures every file under `src/**` with Vitest v8 and fails below 99% lines. Route files
-  (`src/app/layout.tsx`, `src/app/page.tsx`) and `src/env.ts` are tested with a font and feature double and the empty
-  env schema; there are no production exclusions.
+- `test:unit` measures every file under `src/**` with Vitest v8 and fails below 99% lines, functions, branches, or
+  statements. Route files (`src/app/layout.tsx`, `src/app/page.tsx`) and `src/env.ts` are tested with a font and
+  feature double and the empty env schema; there are no production exclusions. The layout test doubles `next/font/local`
+  and checks the font files, variables, display mode, and weight ranges.
 - Coverage exclusion, category N (non-production code): `src/test/**` holds the Vitest setup and the
   `IntersectionObserver` double.
 - Unit tests under `tests/unit/**` are hermetic. `.oxlintrc.json` bans file-system, process, network, timer, clock,

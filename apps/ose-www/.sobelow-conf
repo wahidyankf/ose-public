@@ -1,0 +1,5 @@
+[
+  # TLS terminates at the edge, and a force_ssl redirect inside the release would loop.
+  # The only HTTPS check is ignored; every other check still runs.
+  ignore: ["Config.HTTPS"]
+]

@@ -149,11 +149,13 @@ Pre-push runs no `test:quick`, no Markdown lint, and no tree or environment chec
 2. `Repository policy` runs the whole `pull-request` surface with
    `./rhino gate run --surface pull-request --base <sha> --head <sha>`; `format-staged` replays the
    formatters over the changed paths and fails on any difference.
-3. One job per detected language (TypeScript, .NET, Flutter, Go, Python) runs affected
-   `typecheck`, `lint`, and `test:quick` (plus `compat:min-version` where declared).
+3. One job per detected language (TypeScript, Flutter, Go, Elixir, Python) runs affected
+   `typecheck`, `lint`, and `test:quick` (plus `compat:min-version` where declared). The TypeScript, Go,
+   Elixir, and Python integration jobs run affected `test:integration`.
 4. When OrganicLever image inputs change, `organiclever-image-amd64` builds on a verified native Linux AMD64 runner,
    checks ports 3200 and 3320, and scans the local image for vulnerabilities. The image stays on the runner.
-5. The stable `quality-gate` join fails if any required job failed.
+5. The stable `quality-gate` join needs every other job above, including the reusable `validate-env`,
+   `hippo-consumer-smoke`, and `rhino-consumer-smoke` workflows, and fails if any required job failed.
 
 **Purpose**: Full quality gate on every PR. The registry is the check-set source of truth for the
 `pull-request` surface; `gate validate` checks its composition. The workflow has no push trigger:

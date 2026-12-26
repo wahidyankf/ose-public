@@ -114,7 +114,12 @@ defmodule OseWeb.SiteMetaIntegrationTest do
   # @scenario specs/apps/ose/www/behaviours/backend/rss-feed/rss-feed.feature: Feed lists an item for every update
   test "feed lists one item per disk update" do
     conn = get(build_conn(), "/feed.xml")
-    count = conn.resp_body |> String.split("<item>") |> length() |> Kernel.-(1)
+
+    count =
+      conn.resp_body
+      |> String.split("<item>")
+      |> length()
+      |> Kernel.-(1)
 
     assert count == 3
   end
@@ -124,7 +129,8 @@ defmodule OseWeb.SiteMetaIntegrationTest do
     conn = get(build_conn(), "/feed.xml")
 
     links =
-      Regex.scan(~r/<link>(.*?)<\/link>/, conn.resp_body, capture: :all_but_first)
+      ~r/<link>(.*?)<\/link>/
+      |> Regex.scan(conn.resp_body, capture: :all_but_first)
       |> List.flatten()
 
     assert [_ | _] = links
@@ -156,6 +162,13 @@ defmodule OseWeb.SiteMetaIntegrationTest do
     for [_, url] <- Regex.scan(~r/<loc>(.*?)<\/loc>/, conn.resp_body) do
       assert url =~ "www.oseplatform.com"
     end
+  end
+
+  test "sitemap is served as application/xml over http" do
+    conn = get(build_conn(), "/sitemap.xml")
+
+    assert conn.status == 200
+    assert Plug.Conn.get_resp_header(conn, "content-type") == ["application/xml; charset=utf-8"]
   end
 
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Robots.txt allows all crawlers

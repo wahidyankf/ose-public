@@ -1,0 +1,9 @@
+rules:
+  - id: js-shell-true
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      shell: true hands the arguments to a shell, so any interpolated value becomes a command. Run the program directly.
+    metadata:
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+    pattern: "{..., shell: true, ...}"

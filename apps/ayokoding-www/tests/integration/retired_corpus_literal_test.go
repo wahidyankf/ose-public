@@ -13,12 +13,18 @@ import (
 	"testing"
 )
 
-// retiredCorpusDir is the retiring app directory. It is built by concatenation
-// so that this file names it in no string literal.
-const retiredCorpusDir = "ayokoding" + "-www"
+// retiredAppPath is the retired app directory, apps/ayokoding-web, and retiredContentPath is its
+// retired content directory, ayokoding-web/content. The live app is apps/ayokoding-www. The published
+// command name bin/ayokoding-web, its "ayokoding-web:" message prefix, and the deploy workflow file
+// names are deliberately kept, so only these two path forms are retired. Both are built by
+// concatenation so that this file names neither in a string literal.
+const (
+	retiredAppPath     = "apps/" + "ayokoding-web"
+	retiredContentPath = "ayokoding-web" + "/content"
+)
 
 // TestAppGoSourcesNameNoRetiredCorpusPath fails on any Go string literal in the
-// app that names the retired directory. Comments are not string literals and
+// app that names a retired app path. Comments are not string literals and
 // do not count.
 func TestAppGoSourcesNameNoRetiredCorpusPath(t *testing.T) {
 	t.Parallel()
@@ -35,11 +41,11 @@ func TestAppGoSourcesNameNoRetiredCorpusPath(t *testing.T) {
 		t.Fatalf("walk app sources under %s: %v", appRoot, err)
 	}
 	if len(hits) > 0 {
-		t.Errorf("%d string literal(s) name the retired corpus directory:\n%s", len(hits), strings.Join(hits, "\n"))
+		t.Errorf("%d string literal(s) name a retired app path:\n%s", len(hits), strings.Join(hits, "\n"))
 	}
 }
 
-// literalScan collects the positions of Go string literals that name the retired corpus directory.
+// literalScan collects the positions of Go string literals that name a retired app path.
 type literalScan struct {
 	appRoot string
 	skip    string
@@ -74,7 +80,7 @@ func (s *literalScan) visit(path string, entry fs.DirEntry, walkErr error) error
 	return nil
 }
 
-// record notes a string literal that names the retired corpus directory, and keeps inspecting.
+// record notes a string literal that names a retired app path, and keeps inspecting.
 func (s *literalScan) record(rel string, node ast.Node) bool {
 	lit, isLit := node.(*ast.BasicLit)
 	if !isLit || lit.Kind != token.STRING {
@@ -84,8 +90,13 @@ func (s *literalScan) record(rel string, node ast.Node) bool {
 	if unquoteErr != nil {
 		value = lit.Value
 	}
-	if strings.Contains(value, retiredCorpusDir) {
+	if namesRetiredPath(value) {
 		s.hits = append(s.hits, fmt.Sprintf("%s:%d", rel, s.fset.Position(lit.Pos()).Line))
 	}
 	return true
+}
+
+// namesRetiredPath reports whether a string literal names a retired app path.
+func namesRetiredPath(value string) bool {
+	return strings.Contains(value, retiredAppPath) || strings.Contains(value, retiredContentPath)
 }

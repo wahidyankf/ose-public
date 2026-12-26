@@ -13,7 +13,7 @@ created: 2026-06-30
 
 # SDLC Gate Standard
 
-> Historical source: the 2026-07 standardization technical record in `plans/done/`.
+> Historical source: the 2026-07 standardization technical record, kept in `plans/done/` until that folder was deleted.
 
 This document preserves the 2026-07 cross-repository standardization record. It is not the
 current executable contract: RHINO is now an independently released executable pinned by version
@@ -52,11 +52,11 @@ mechanics.
 | 3. pre-push        | `.husky/pre-push`                       | `git push`                    |
 | 4. PR quality gate | `.github/workflows/pr-quality-gate.yml` | pull request                  |
 
-A standalone `validate-env.yml` workflow runs on `pull_request` and `push:main` in parallel with the
-PR gate. No full-quality pipeline is part of the gate set; impacted `test:integration` and
-`test:e2e` run by manual selection during development/review, while complete higher-layer suites
-run only in scheduled or manually dispatched full-quality workflows. `deps:audit` remains outside
-the gate. None runs in a hook or PR gate.
+The PR gate calls the standalone `validate-env.yml` workflow and the `hippo-consumer-smoke` and
+`rhino-consumer-smoke` workflows on every pull request. `validate-env.yml` also runs on `push` to `main`.
+The PR gate's integration jobs run impacted `test:integration` targets, which include the browser
+`*-e2e` projects. Complete `test:e2e` suites run only in scheduled or manually dispatched full-quality
+workflows. `deps:audit` remains outside the gate, and no hook runs any integration or E2E suite.
 
 ### Command Scope
 
@@ -84,21 +84,21 @@ One composition rule, one formatter verification rule, and one exclusion govern 
 1. **The pull-request surface holds every local gate.** `repo-config.yml` declares
    `gates.composition.pull-request.relation: at-least`, and `./rhino gate validate` fails a local gate
    that the pull-request surface lacks; today the surface also adds
-   `md-mermaid-repository`. Inspect
+   pull-request-only gates such as `md-mermaid-repository`, `env-validate`, and `sobelow`. Inspect
    the sets with `./rhino gate list --output json`.
 
 2. **Every formatter mutation has one CI verifier.** `format-staged` declares both modes: locally it
    applies the formatted bytes to the index; on the pull-request surface it replays the formatters
    and fails if any byte would change (`ci: verify-clean`).
 
-3. **Heavy/uncacheable tiers never run in any hook or PR gate.**
-   Run impacted `test:integration` and `test:e2e` targets manually during development/review and
-   complete suites on schedule. `deps:audit` remains scheduled; none belongs to a gate surface.
+3. **Heavy/uncacheable tiers never run in any hook.**
+   The PR gate's integration jobs run impacted `test:integration` targets. `test:e2e` runs only in scheduled or
+   manually dispatched full-quality workflows, and `deps:audit` remains scheduled.
 
 **Gate rule summary**: the pull-request surface holds at least every local gate; `test:quick` runs
-only in the PR workflow's language jobs, and no hook runs it; `test:integration` and `test:e2e` run
-only through manual impacted or scheduled/manually dispatched full-quality workflows; `deps:audit`
-remains scheduled. None of the last three runs in a gate.
+only in the PR workflow's language jobs, and no hook runs it; `test:integration` runs in the PR
+integration jobs and in scheduled workflows; `test:e2e` runs only in scheduled or dispatched workflows;
+`deps:audit` remains scheduled. No hook runs any of the last three.
 
 In CI, the `Repository policy` job and the language jobs run in parallel and join at `quality-gate`.
 Locally, each hook runs its gates in registry order and stops at the first failure.
@@ -167,15 +167,20 @@ are checked by the gate `md-internal-link` on the pull-request surface.
 
 `pr-quality-gate.yml`. Language jobs run only for languages detected among the affected projects.
 
-| Job                                            | Exact command(s) CI runs                                                                                                                                                                                                                                                             | Scope             |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
-| detect                                         | `pnpm exec nx show projects --affected`, then each project's tags — derives which language jobs run. Runs no test.                                                                                                                                                                   | other             |
-| repository-policy                              | `./rhino gate run --surface pull-request --base <sha> --head <sha>` — the whole `pull-request` surface: every local gate (with `format-staged` verifying clean), the commit-message and range screens, `md-mermaid-repository`, `md-internal-link`, `md-readme-index`, and the rest. | other             |
-| language job (TypeScript, Flutter, Go, Python) | `nx affected -t typecheck,lint,test:quick` (plus `compat:min-version` where declared) — types/lint, Unit runtime, and applicable static coverage; no Integration/E2E runtime                                                                                                         | affected projects |
-| quality-gate                                   | Sentinel join — `needs: [repository-policy, typescript, flutter, go, python]`; fails if any needed job failed. Runs no other command.                                                                                                                                                | other             |
+| Job                                                    | Exact command(s) CI runs                                                                                                                                                                                                                                                             | Scope             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| detect                                                 | `pnpm exec nx show projects --affected`, then each project's tags — derives which language jobs run. Runs no test.                                                                                                                                                                   | other             |
+| repository-policy                                      | `./rhino gate run --surface pull-request --base <sha> --head <sha>` — the whole `pull-request` surface: every local gate (with `format-staged` verifying clean), the commit-message and range screens, `md-mermaid-repository`, `md-internal-link`, `md-readme-index`, and the rest. | other             |
+| language job (TypeScript, Flutter, Go, Elixir, Python) | `nx affected -t typecheck,lint,test:quick` (plus `compat:min-version` where declared) — types/lint, Unit runtime, and applicable static coverage; no Integration/E2E runtime                                                                                                         | affected projects |
+| integration job (TypeScript, Go, Elixir, Python)       | `nx affected -t test:integration` — impacted Integration runtime, including the browser `*-e2e` projects                                                                                                                                                                             | affected projects |
+| behaviour-coverage                                     | `./rhino gate run --surface pull-request --base <sha> --head <sha> --entry behaviour-coverage`                                                                                                                                                                                       | other             |
+| validate-env                                           | Reusable `validate-env.yml`, which runs the `env-validate` gate                                                                                                                                                                                                                      | other             |
+| hippo-consumer-smoke, rhino-consumer-smoke             | Reusable `hippo-consumer-smoke.yml` and `rhino-consumer-smoke.yml`, run on every pull request                                                                                                                                                                                        | other             |
+| organiclever-image-amd64                               | Builds, smokes, and scans the OrganicLever image when its inputs change                                                                                                                                                                                                              | other             |
+| quality-gate                                           | Sentinel join — `needs` every other job above; fails unless each needed job finished `success`. Runs no other command.                                                                                                                                                               | other             |
 
-All jobs except the join run in parallel. No `test:integration`/`test:e2e`: the language jobs run the
-fast set that no local hook runs.
+All jobs except the join run in parallel. The language jobs run the fast set that no local hook runs;
+the integration jobs run `test:integration`, and no PR job runs `test:e2e`.
 
 ## Target Standard
 

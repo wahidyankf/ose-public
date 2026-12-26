@@ -11,6 +11,11 @@ defmodule OseWebWeb.Router do
   @spec graphql_enabled?() :: boolean()
   def graphql_enabled?, do: @graphql_enabled
 
+  # The security headers come from OseWebWeb.SecurityHeaders in the endpoint, which sets the full set on
+  # every response, including assets and error pages that skip this pipeline. A second header set here
+  # would drift from it, so sobelow's pipeline rule is a deliberate design contradiction. See the waiver
+  # register, docs/reference/security-waivers.md.
+  # sobelow_skip ["Config.Headers"]
   pipeline :browser do
     plug(:accepts, ["html"])
     plug(:fetch_session)

@@ -75,7 +75,7 @@
     "sobelow": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mix sobelow --router OseWebWeb.Router --exit Low --skip",
+        "command": "mix sobelow --router lib/ose_web_web/router.ex --exit Low --skip",
         "cwd": "apps/ose-www"
       },
       "cache": false

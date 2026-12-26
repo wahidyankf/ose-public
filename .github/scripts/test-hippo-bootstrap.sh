@@ -14,8 +14,9 @@ grep -Eq '^commit=[0-9a-f]{40}$' "${repository_root}/hippo.lock"
 grep -Fq -- '--path-format=absolute --git-common-dir' "${repository_root}/hippo"
 # Keep every tracked active example compatible with schema 3 and prevent the
 # self-contention caused by wrapping an already-guarded package script.
-# Parked plans/backlog records are not live guidance (like plans/done
-# history), so neither scan covers them; revival re-audits the wording.
+# The plans folder was deleted, so these pathspecs match nothing today. They stay so
+# that a restored plans/done or plans/backlog archive, which is history rather than
+# live guidance, is kept out of both scans; its revival re-audits the wording.
 tier_findings=$(git -C "${repository_root}" grep -n -E \
 	'\./hippo run --class (ephemeral|service|transactional)' -- \
 	. ':(exclude)plans/done/**' ':(exclude)plans/backlog/**' ':(exclude).github/scripts/test-hippo-bootstrap.sh' |

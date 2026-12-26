@@ -351,7 +351,8 @@ toolchains:
     - { id: bash, executable: bash, probe: [--version], required: true }
     - { id: curl, executable: curl, probe: [--version], required: true }
     # rustfmt and clang-format carry exact pins; scripts/check-formatter-versions.mjs compares each probe with its
-    # `version`. setup-rust installs rustfmt from toolchain 1.99.1, and setup-lint-tools installs clang-format 21.1.8.
+    # `version` and checks that each Brewfile brew line tagged `formatter-pin` records the same version.
+    # setup-rust installs rustfmt from toolchain 1.99.1, and setup-lint-tools installs clang-format 21.1.8.
     - { id: rustfmt, executable: rustfmt, probe: [--version], required: true, version: "1.10.0" }
     - { id: ruff, executable: ruff, probe: [--version], required: true }
     - { id: mix, executable: mix, probe: [--version], required: true }
@@ -1007,7 +1008,7 @@ gates:
         executable: bash
         args:
           - { literal: -c }
-          - { literal: "cd apps/ose-www && mix sobelow --router OseWebWeb.Router --exit Low --skip" }
+          - { literal: "cd apps/ose-www && mix sobelow --router lib/ose_web_web/router.ex --exit Low --skip" }
       run-on:
         pull-request:
           reason: "Phoenix static security scan; it fails on any finding that no # sobelow_skip comment or .sobelow-conf entry accepts."

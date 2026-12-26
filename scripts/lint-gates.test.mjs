@@ -87,9 +87,11 @@ test("lint-shell fails on a warning-level finding in a selected *.sh path", () =
   });
 });
 
-test("lint-shell passes a script whose only findings are below the warning threshold", () => {
+test("lint-shell fails a script whose only findings are below the warning threshold", () => {
   withWorkspace({ "tools/info.sh": shellInfoOnly }, (root) => {
-    assert.equal(run(lintShell, root, ["tools/info.sh"]).status, 0);
+    const result = run(lintShell, root, ["tools/info.sh"]);
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /SC2086/u);
   });
 });
 

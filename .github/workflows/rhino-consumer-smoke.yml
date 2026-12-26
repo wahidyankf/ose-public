@@ -1,16 +1,10 @@
 name: RHINO Consumer Smoke
 
 on:
-  # The same boundary as the HIPPO consumer smoke: every change to the pinned
-  # RHINO bootstrap is proved on both operating systems before it merges, and
-  # the schedule re-installs the pin from an empty cache so a withdrawn or
-  # altered release asset surfaces here rather than in a contributor's hook.
-  pull_request:
-    paths:
-      - rhino
-      - rhino.lock
-      - .github/scripts/test-rhino-bootstrap.sh
-      - .github/workflows/rhino-consumer-smoke.yml
+  # Called by pr-quality-gate.yml on every pull request, so every change to the pinned RHINO bootstrap is proved on both
+  # operating systems before it merges. The schedule re-installs the pin from an empty cache, so a withdrawn or altered
+  # release asset surfaces here rather than in a contributor's hook.
+  workflow_call:
   schedule:
     - cron: "0 6,18 * * *"
   workflow_dispatch:

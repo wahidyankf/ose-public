@@ -36,11 +36,11 @@ inputs:
   ruff-version:
     description: "ruff release used by the format gate's ruff format branch and the Python lint gates; astral tags carry no v prefix"
     required: false
-    default: "0.17.3"
+    default: "0.17.6"
   ruff-sha256:
     description: "SHA-256 of that release's x86_64-unknown-linux-gnu.tar.gz asset"
     required: false
-    default: "2b0890f5a55900af741f133918c2656919bbf18c2ab7741b4ca8403a90e647a9"
+    default: "94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3"
   clang-format-version:
     description: "clang-format release used by the format gate's C and C++ branch; installed from its exact PyPI wheel"
     required: false

@@ -56,17 +56,10 @@ policies:
           enum:
             category: [tutorial, how-to, reference, explanation, software]
           forbid: [updated]
-        - glob: "plans/**/*.md"
-          require: []
-          forbid: [updated]
     heading-hierarchy:
       surfaces:
         - glob: "docs/**"
         - glob: "specs/**"
-        - glob: "plans/in-progress/**"
-        - glob: "plans/backlog/**"
-        - glob: "plans/ideas/**"
-        - glob: "plans/README.md"
         - glob: "AGENTS.md"
         - glob: "CONTRIBUTING.md"
         - glob: "LICENSING-NOTICE.md"
@@ -85,7 +78,6 @@ policies:
       max-level-jump: 1
     internal-link:
       exclude-sources:
-        - "plans/done/**"
         - "apps/ayokoding-www/content/**"
         - "apps/ose-www/priv/content/**"
     mermaid:
@@ -120,7 +112,6 @@ policies:
         - "#000000"
         - "#FFFFFF"
       exclude:
-        - "plans/done/**"
         - ".git/**"
         - "**/worktrees/**"
         - "**/node_modules/**"
@@ -845,6 +836,193 @@ gates:
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
+    # DU-28 (WKFP-GEN-PP-2026-0001): the pinned root project (pyproject.toml, uv.lock) runs every Python tool, so each
+    # Python gate runs with --locked and no other version can answer.
+    - id: formatter-versions
+      type: check
+      command:
+        executable: node
+        args:
+          - { literal: scripts/check-formatter-versions.mjs }
+      run-on:
+        pull-request:
+          reason: "Each formatter's pinned version matches the version its setup action installs."
+    - id: python-format
+      type: check
+      command:
+        executable: uv
+        args:
+          - { literal: run }
+          - { literal: --locked }
+          - { literal: ruff }
+          - { literal: format }
+          - { literal: --check }
+          - { literal: scripts }
+      run-on:
+        pull-request:
+          reason: "Every Python script under scripts/ is formatted as the pinned Ruff formats it."
+    - id: python-lint
+      type: check
+      command:
+        executable: uv
+        args:
+          - { literal: run }
+          - { literal: --locked }
+          - { literal: ruff }
+          - { literal: check }
+          - { literal: scripts }
+      run-on:
+        pull-request:
+          reason: "Every Python script under scripts/ passes the Ruff rules that ruff.toml selects."
+    - id: python-security-lint
+      type: check
+      command:
+        executable: uv
+        args:
+          - { literal: run }
+          - { literal: --locked }
+          - { literal: ruff }
+          - { literal: check }
+          - { literal: --select }
+          - { literal: S }
+          - { literal: scripts }
+      run-on:
+        pull-request:
+          reason: "Static security scan of the Python scripts with the Ruff S (bandit-derived) rules."
+    - id: python-typecheck
+      type: check
+      command:
+        executable: uv
+        args:
+          - { literal: run }
+          - { literal: --locked }
+          - { literal: pyright }
+      run-on:
+        pull-request:
+          reason: "Strict Pyright over the Python scripts, as pyrightconfig.json declares."
+    - id: python-tests
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - { literal: "set -eu; uv run --locked coverage run -m pytest; uv run --locked coverage report" }
+      run-on:
+        pull-request:
+          reason: "The Python tests under branch coverage; coverage report fails below the floor in pyproject.toml."
+    - id: pip-audit
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - {
+              literal: "set -eu; audit=$(mktemp); trap 'rm -f $audit' EXIT; uv export --locked --no-emit-project --format requirements-txt --output-file $audit > /dev/null; uv run --locked pip-audit --requirement $audit --require-hashes --disable-pip --strict",
+            }
+      run-on:
+        pull-request:
+          reason: "Blocking dependency audit of every locked Python pin against the advisory database."
+    # Static scan of the JavaScript and TypeScript sources with the local rules in scripts/security-scanners/semgrep/.
+    - id: semgrep-rules-test
+      type: check
+      command:
+        executable: uv
+        args:
+          - { literal: run }
+          - { literal: --locked }
+          - { literal: semgrep }
+          - { literal: --test }
+          - { literal: --metrics=off }
+          - { literal: --disable-version-check }
+          - { literal: --config }
+          - { literal: scripts/security-scanners/semgrep/rules }
+          - { literal: scripts/security-scanners/semgrep/tests }
+      run-on:
+        pull-request:
+          reason: "Each Semgrep rule matches its ruleid lines and none of its ok lines."
+    - id: semgrep
+      type: check
+      command:
+        executable: uv
+        args:
+          - { literal: run }
+          - { literal: --locked }
+          - { literal: semgrep }
+          - { literal: scan }
+          - { literal: --config }
+          - { literal: scripts/security-scanners/semgrep/rules }
+          - { literal: --error }
+          - { literal: --metrics=off }
+          - { literal: --disable-version-check }
+          - { literal: . }
+      run-on:
+        pull-request:
+          reason: "Static scan of the JavaScript and TypeScript sources; any finding fails the gate."
+    # Go and Elixir dependency and static scans of the two deployable applications.
+    - id: go-vulncheck
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - { literal: "cd apps/ayokoding-www && go tool govulncheck ./..." }
+      run-on:
+        pull-request:
+          reason: "Blocking Go dependency audit: govulncheck reports every reachable known vulnerability."
+    - id: go-gosec
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - {
+              literal: "cd apps/ayokoding-www && go tool golangci-lint run --enable-only=gosec ./cmd/... ./internal/... ./tests/...",
+            }
+      run-on:
+        pull-request:
+          reason: "Static Go security scan: the gosec linter, run through the pinned golangci-lint tool."
+    - id: mix-hex-audit
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - { literal: "cd apps/ose-www && mix hex.audit" }
+      run-on:
+        pull-request:
+          reason: "Blocking Elixir dependency audit: no locked package is retired on Hex."
+    - id: mix-deps-audit
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - { literal: "cd apps/ose-www && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7" }
+      run-on:
+        pull-request:
+          reason: "Blocking Elixir advisory audit; the one ignored advisory is a dated waiver in security-waivers.md."
+    - id: sobelow
+      type: check
+      command:
+        executable: bash
+        args:
+          - { literal: -c }
+          - { literal: "cd apps/ose-www && mix sobelow --router OseWebWeb.Router --exit Low --skip" }
+      run-on:
+        pull-request:
+          reason: "Phoenix static security scan; it fails on any finding that no # sobelow_skip comment or .sobelow-conf entry accepts."
+    # The behaviour corpus check runs in its own pull-request job, so a corpus failure is reported on its own.
+    - id: behaviour-coverage
+      type: check
+      command:
+        executable: ./rhino
+        args:
+          - { literal: behaviour }
+          - { literal: coverage }
+          - { literal: validate }
+      run-on:
+        pull-request:
+          reason: "Every scenario in the whole specs corpus is bound to a unit test and bound or exempt at the other levels."
 
 extensions:
   software-development:

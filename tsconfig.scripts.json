@@ -24,10 +24,7 @@
     "apps/ayokoding-www/tests/unit/**/*.ts",
     "libs/**/*.js",
     "libs/**/*.mjs",
-    "libs/**/*.cjs",
-    "plans/**/*.js",
-    "plans/**/*.mjs",
-    "plans/**/*.cjs"
+    "libs/**/*.cjs"
   ],
   "exclude": [
     "node_modules",
@@ -39,9 +36,7 @@
     "**/.next/**",
     "apps/ayokoding-www/internal/adapters/in/web/assets/dist/*.js",
     "local-tmp",
-    "worktrees",
-    "plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/webkit-focus-probe.cjs",
-    "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.mjs",
-    "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Harness/e2e-304-probe.js"
+    "scripts/security-scanners/semgrep/tests",
+    "worktrees"
   ]
 }

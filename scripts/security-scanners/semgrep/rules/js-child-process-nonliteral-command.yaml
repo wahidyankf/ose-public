@@ -1,0 +1,20 @@
+rules:
+  - id: js-child-process-nonliteral-command
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      exec and execSync pass their string to a shell. Use execFile or spawn with an argument array, and a literal
+      command.
+    metadata:
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+    patterns:
+      - pattern-either:
+          - pattern: exec($CMD, ...)
+          - pattern: execSync($CMD, ...)
+          - pattern: child_process.exec($CMD, ...)
+          - pattern: child_process.execSync($CMD, ...)
+          - pattern: cp.exec($CMD, ...)
+          - pattern: cp.execSync($CMD, ...)
+      - metavariable-regex:
+          metavariable: $CMD
+          regex: ^[^"']

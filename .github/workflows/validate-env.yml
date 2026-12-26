@@ -1,17 +1,23 @@
 name: validate-env
 
+# Called by pr-quality-gate.yml, which needs its result, and run on each push to main. Its one check is the env-validate
+# entry of the pull-request registry, so the same declaration answers here and in the repository-policy job.
 on:
-  pull_request:
-    branches: [main]
+  workflow_call:
+    inputs:
+      base-sha:
+        description: "Base commit of the pull request range"
+        required: true
+        type: string
+      head-sha:
+        description: "Head commit of the pull request range"
+        required: true
+        type: string
   push:
     branches: [main]
 
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate-env:
@@ -24,5 +30,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      # On a push to main there is no pull request, so the range is the push itself.
       - name: Validate env contract
-        run: ./hippo run --class ephemeral --resource-tier light --disk-path . -- ./rhino env validate
+        env:
+          GATE_BASE: ${{ inputs.base-sha || github.event.before }}
+          GATE_HEAD: ${{ inputs.head-sha || github.sha }}
+        run: |
+          set -euo pipefail
+          ./hippo run --class ephemeral --resource-tier light --disk-path . -- \
+            ./rhino gate run --surface pull-request --base "$GATE_BASE" --head "$GATE_HEAD" --entry env-validate

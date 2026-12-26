@@ -1,0 +1,11 @@
+rules:
+  - id: js-eval-nonliteral
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      eval runs a string as code. Pass only literal source, or parse the data with a parser that cannot execute it.
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+    patterns:
+      - pattern: eval($CODE)
+      - pattern-not: eval("...")

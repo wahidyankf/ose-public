@@ -35,6 +35,8 @@ platform, the Nx workspace, and the engineering systems that support an early pr
   stack packs each project uses, the decisions they record, and each project's README.
 - [Gate Inventory](./gate-inventory.md) — find every check, its surface, scope, command, and the level
   placement of its tests.
+- [Stack Adoption](./stack-adoption.md) — find each language's pinned tools, the gates that run them, and
+  every deviation from the shared standards, with its reason.
 - [SDLC Gate Standard](./sdlc-gate-standard.md) — understand the current gate contract and the
   historical 2026-07 standardization record.
 

@@ -91,15 +91,31 @@ jobs:
       - uses: ./.github/actions/setup-lint-tools
       # oxfmt is installed into node_modules rather than onto PATH, so the pull-request surface that
       # formats every changed path prepends its bin directory before it runs.
+      # Every pull-request registry entry runs here except the two that own a job: env-validate runs in validate-env, and
+      # behaviour-coverage in its own job. scripts/validate-pr-quality-gate.test.mjs fails when this list drifts from the
+      # registry, so no entry runs twice and none is dropped.
       - name: Verify the declared lifecycle surface
         env:
           RHINO_BASE: ${{ github.event.pull_request.base.sha }}
           RHINO_HEAD: ${{ github.event.pull_request.head.sha }}
           RHINO_GATE_SURFACE: pull-request
+          GATE_ENTRIES: >-
+            public-safety-tree public-safety-commit-message commit-message commit-range-message public-safety-range tracked-paths machine-local-tooling scheduled-workflow-contracts format-staged repo-config js-toolchain js-toolchain-tests oxfmt-safe-tests js-lint js-typecheck js-audit js-project-typecheck js-ose-www-typecheck markdownlint md-mermaid md-mermaid-repository md-readme-index md-internal-link word-budget md-heading-hierarchy md-naming md-frontmatter convention-emoji shellcheck hadolint actionlint formatter-versions python-format python-lint python-security-lint python-typecheck python-tests pip-audit semgrep-rules-test semgrep go-vulncheck go-gosec mix-hex-audit mix-deps-audit sobelow
         run: |
           set -euo pipefail
+          read -r -a ids <<< "$GATE_ENTRIES"
+          entry_args=()
+          for id in "${ids[@]}"; do
+            entry_args+=(--entry "$id")
+          done
           PATH="node_modules/.bin:$PATH" ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
-            ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD"
+            ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD" "${entry_args[@]}"
+      # The Sobelow scan and the Elixir audits read the locked Hex dependencies, which nothing fetches by itself.
+      - name: Fetch the locked Hex dependencies
+        run: |
+          set -euo pipefail
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- \
+            pnpm exec nx run ose-www:install
 
   # Every language lane below always runs and reports success when nothing is affected: the affected
   # condition sits on each step, not on the job, so a needed job is never skipped (contract C8).
@@ -342,6 +358,40 @@ jobs:
           --exclude='tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
 
+  # The behaviour corpus check runs in its own pull-request job, so a corpus failure is reported on its own. It is the
+  # one pull-request entry that the repository-policy job does not run.
+  behaviour-coverage:
+    name: Behaviour coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the behaviour corpus
+        env:
+          RHINO_BASE: ${{ github.event.pull_request.base.sha }}
+          RHINO_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ./hippo run --class ephemeral --resource-tier light --disk-path . -- \
+            ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD" --entry behaviour-coverage
+
+  # The env-contract check is the env-validate entry of the pull-request surface. Its reusable workflow runs it.
+  validate-env:
+    name: Validate env-contract surfaces (no drift)
+    uses: ./.github/workflows/validate-env.yml
+    with:
+      base-sha: ${{ github.event.pull_request.base.sha }}
+      head-sha: ${{ github.event.pull_request.head.sha }}
+
+  # The two consumer smokes are reusable workflows. Each runs on every pull request, so no needed job is ever skipped.
+  hippo-consumer-smoke:
+    uses: ./.github/workflows/hippo-consumer-smoke.yml
+
+  rhino-consumer-smoke:
+    uses: ./.github/workflows/rhino-consumer-smoke.yml
+
   organiclever-image-amd64:
     name: OrganicLever AMD64 image
     # GitHub currently serves 26.04 x64 for ubuntu-latest. Setup checks the exact runner tuple.
@@ -371,11 +421,15 @@ jobs:
           ./scripts/verify-organiclever-image.sh --verify
 
   quality-gate:
-    name: Quality gate
+    name: quality-gate
     needs:
       [
         detect,
         repository-policy,
+        behaviour-coverage,
+        validate-env,
+        hippo-consumer-smoke,
+        rhino-consumer-smoke,
         typescript,
         typescript-integration,
         flutter,
@@ -396,6 +450,10 @@ jobs:
         env:
           NEEDS_DETECT: ${{ needs.detect.result }}
           NEEDS_REPOSITORY_POLICY: ${{ needs.repository-policy.result }}
+          NEEDS_BEHAVIOUR_COVERAGE: ${{ needs.behaviour-coverage.result }}
+          NEEDS_VALIDATE_ENV: ${{ needs.validate-env.result }}
+          NEEDS_HIPPO_CONSUMER_SMOKE: ${{ needs.hippo-consumer-smoke.result }}
+          NEEDS_RHINO_CONSUMER_SMOKE: ${{ needs.rhino-consumer-smoke.result }}
           NEEDS_TYPESCRIPT: ${{ needs.typescript.result }}
           NEEDS_TYPESCRIPT_INTEGRATION: ${{ needs.typescript-integration.result }}
           NEEDS_FLUTTER: ${{ needs.flutter.result }}
@@ -420,6 +478,10 @@ jobs:
           }
           require_success detect "$NEEDS_DETECT"
           require_success repository-policy "$NEEDS_REPOSITORY_POLICY"
+          require_success behaviour-coverage "$NEEDS_BEHAVIOUR_COVERAGE"
+          require_success validate-env "$NEEDS_VALIDATE_ENV"
+          require_success hippo-consumer-smoke "$NEEDS_HIPPO_CONSUMER_SMOKE"
+          require_success rhino-consumer-smoke "$NEEDS_RHINO_CONSUMER_SMOKE"
           require_success typescript "$NEEDS_TYPESCRIPT"
           require_success typescript-integration "$NEEDS_TYPESCRIPT_INTEGRATION"
           require_success flutter "$NEEDS_FLUTTER"

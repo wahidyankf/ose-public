@@ -1,0 +1,4 @@
+# The rule test inputs are intentionally insecure: each line in them is a deliberate match for one rule and must hold its bad pattern.
+scripts/security-scanners/semgrep/tests/
+# Third-party minified bundles that the repository vendors; their upstream code is not this repository's to change.
+apps/ayokoding-www/internal/adapters/in/web/assets/vendor/

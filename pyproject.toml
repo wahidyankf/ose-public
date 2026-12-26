@@ -8,13 +8,16 @@ requires-python = "==3.14.11"
 dependencies = []
 
 [dependency-groups]
-dev = ["coverage==7.17.0", "pip-audit==2.10.1", "pyright==1.1.414", "pytest==9.2.0", "ruff==0.17.3"]
+dev = ["coverage==7.18.0", "pip-audit==2.10.1", "pyright==1.1.414", "pytest==9.2.0", "ruff==0.17.6", "semgrep==1.189.0"]
 
 [tool.uv]
 # Tools only: the project is never built or installed as a package.
 package = false
 # Resolve only releases uploaded before this fixed cutoff, which is fourteen days before the 2026-12-26 pin review.
 exclude-newer = "2026-12-12T00:00:00Z"
+# Resolver overrides, each recorded in docs/reference/security-waivers.md. semgrep 1.189.0 pins mcp to 1.29.0 and bounds wcmatch
+# below 9; pip-audit reports CVEs in both. mcp 1.30.0 (2026-09-07) and wcmatch 13.0.0 (2026-12-01) carry the fixes.
+override-dependencies = ["mcp==1.30.0", "wcmatch==13.0.0"]
 
 [tool.pytest.ini_options]
 # Every test file is named test_*.py, the pytest default, so the Python files stay importable snake_case modules.

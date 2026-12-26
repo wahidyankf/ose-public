@@ -38,10 +38,12 @@ function fixture({
       "",
     ].join("\n"),
   );
-  for (const [name, text] of [
+  /** @type {[string, string | null][]} */
+  const formatterTexts = [
     ["rustfmt", rustText],
     ["clang-format", clangText],
-  ]) {
+  ];
+  for (const [name, text] of formatterTexts) {
     if (text === null) {
       continue;
     }

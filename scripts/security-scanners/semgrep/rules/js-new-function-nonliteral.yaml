@@ -1,0 +1,15 @@
+rules:
+  - id: js-new-function-nonliteral
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      new Function compiles a string as code. Use a literal body, or a table of functions chosen by name.
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+    patterns:
+      - pattern-either:
+          - pattern: new Function($BODY)
+          - pattern: new Function($ARG, $BODY)
+      - metavariable-regex:
+          metavariable: $BODY
+          regex: ^[^"']

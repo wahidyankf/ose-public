@@ -68,6 +68,9 @@ Each deviation is dated 2026-12-26, the date this record was adopted.
   rule for `main`. Nothing is committed to them by hand.
 - **Dart.** No Dart project exists in the repository; the Dart files are course content. The flutter lane stays
   declared, and it runs only when a project tagged `lang:dart` is affected.
+- **React peer range in `libs/ts-web-ui`.** Its `peerDependencies` declare `react` and `react-dom` as
+  `^19.0.0`, the one ranged version left. A peer range states which versions a consumer may bring; the exact version
+  installed is pinned by each app and the lockfile.
 - **Hold libraries.** The FUNCTIONAL-HOLD dependency entries and the hold libraries of the plan are left to later
   steps of WKFP-GEN-PP-2026-0001. This record does not list them.
 - **Dependency waivers.** The pins younger than 60 days, and the resolver overrides that carry CVE fixes past the

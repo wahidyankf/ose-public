@@ -89,10 +89,16 @@ jobs:
       # format gate calls ruff the same way, and a missing gate binary fails rather than skips,
       # so the pinned releases are installed before the surface.
       - uses: ./.github/actions/setup-lint-tools
+      # The Sobelow scan and the Elixir audits read the locked Hex dependencies, which nothing fetches by itself.
+      - name: Fetch the locked Hex dependencies
+        run: |
+          set -euo pipefail
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- \
+            pnpm exec nx run ose-www:install
       # oxfmt is installed into node_modules rather than onto PATH, so the pull-request surface that
       # formats every changed path prepends its bin directory before it runs.
       # Every pull-request registry entry runs here except the two that own a job: env-validate runs in validate-env, and
-      # behaviour-coverage in its own job. scripts/validate-pr-quality-gate.test.mjs fails when this list drifts from the
+      # behaviour-coverage in its own job. scripts/lint-gates.test.mjs fails when this list drifts from the
       # registry, so no entry runs twice and none is dropped.
       - name: Verify the declared lifecycle surface
         env:
@@ -110,12 +116,6 @@ jobs:
           done
           PATH="node_modules/.bin:$PATH" ./hippo run --class ephemeral --resource-tier standard --disk-path . -- \
             ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD" "${entry_args[@]}"
-      # The Sobelow scan and the Elixir audits read the locked Hex dependencies, which nothing fetches by itself.
-      - name: Fetch the locked Hex dependencies
-        run: |
-          set -euo pipefail
-          ./hippo run --class transactional --resource-tier standard --disk-path . -- \
-            pnpm exec nx run ose-www:install
 
   # Every language lane below always runs and reports success when nothing is affected: the affected
   # condition sits on each step, not on the job, so a needed job is never skipped (contract C8).

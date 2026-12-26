@@ -345,3 +345,25 @@ test("the pull-request registry runs once across repository-policy and its own j
     "quality-gate must need every other job of the workflow, and no other",
   );
 });
+
+// The Hex dependency fetch must run before the lifecycle surface. The mix-hex-audit, mix-deps-audit and sobelow gates
+// read the locked dependencies, and a fresh runner has none until the fetch step has run.
+test("the repository-policy job fetches the locked Hex dependencies before the lifecycle surface reads them", () => {
+  const workflow = readFileSync(".github/workflows/pr-quality-gate.yml", "utf8");
+  const job = [];
+  let current = null;
+  for (const line of workflow.split("\n")) {
+    const header = /^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/u.exec(line)?.groups?.job;
+    if (header !== undefined) {
+      current = header;
+    }
+    if (current === "repository-policy") {
+      job.push(line);
+    }
+  }
+  const fetch = job.findIndex((line) => line.includes("name: Fetch the locked Hex dependencies"));
+  const surface = job.findIndex((line) => line.includes("name: Verify the declared lifecycle surface"));
+  assert.notEqual(fetch, -1, "the repository-policy job never fetches the locked Hex dependencies");
+  assert.notEqual(surface, -1, "the repository-policy job no longer verifies the lifecycle surface");
+  assert.ok(fetch < surface, "the Hex dependency fetch must run before the lifecycle surface that audits them");
+});

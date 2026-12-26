@@ -99,8 +99,10 @@ pnpm exec nx run ose-www-fe-e2e:test:e2e   # full corpus in a browser (developme
 No-op-free target set: `install`, `typecheck` (`mix compile --warnings-as-errors` and
 `MIX_ENV=test mix dialyzer`), `lint`, `build` (`MIX_ENV=prod mix compile` sanity), `release`
 (`MIX_ENV=prod mix release`), `test:unit`, `test:architecture`, `test:integration`,
-`test:behaviour:coverage` (shared static check), `test:quick`. There is no deploy target: moving
-the release to a host is a separate delivery unit.
+`test:behaviour:coverage` (shared static check), `test:quick`, and
+`sobelow` (uncached static security scan run with `--skip`, so the
+reasoned waivers in the code are honoured). There is no deploy target:
+moving the release to a host is a separate delivery unit.
 
 `lint` runs `mix format --check-formatted`, `mix credo --strict` (with `Specs`, `UnsafeToAtom`,
 `LeakyEnvironment`, and `MixEnv` enabled), `mix deps.unlock --check-unused`, `mix hex.audit`,

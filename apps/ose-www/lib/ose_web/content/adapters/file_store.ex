@@ -44,6 +44,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   @doc "A handle over the content directory the application serves."
   @spec new(String.t() | nil, io()) :: OseWeb.Content.Ports.Store.handle()
+  # Reads reach the default reader only through read_contained, so every path stays inside the content
+  # directory. Revisit by 2027-03-26.
+  # sobelow_skip ["Traversal.FileModule"]
   def new(dir \\ nil, io \\ %{read: &File.read/1, list: &File.ls/1, regular?: &File.regular?/1}) do
     %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
   end
@@ -61,6 +64,21 @@ defmodule OseWeb.Content.Adapters.FileStore do
   end
 
   defp io(%{io: io}), do: io
+
+  # Every read stays inside the content directory, whatever a directory listing returns.
+  defp read_contained(store, path) do
+    dir =
+      store
+      |> content_dir()
+      |> Path.expand()
+
+    expanded = Path.expand(path)
+    inside? = Path.relative_to(expanded, dir) != expanded
+
+    if inside?,
+      do: io(store).read.(path),
+      else: {:error, :outside_content_dir}
+  end
 
   defp content_dir(%{dir: dir}) when is_binary(dir), do: dir
 
@@ -99,7 +117,7 @@ defmodule OseWeb.Content.Adapters.FileStore do
   end
 
   defp read_page(store, path, slug, update?) do
-    with {:ok, text} <- io(store).read.(path),
+    with {:ok, text} <- read_contained(store, path),
          {:ok, meta, body} <- FrontMatter.parse(text) do
       build_page(meta, body, slug, update?)
     else

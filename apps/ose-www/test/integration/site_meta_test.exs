@@ -164,6 +164,13 @@ defmodule OseWeb.SiteMetaIntegrationTest do
     end
   end
 
+  test "sitemap is served as application/xml over http" do
+    conn = get(build_conn(), "/sitemap.xml")
+
+    assert conn.status == 200
+    assert Plug.Conn.get_resp_header(conn, "content-type") == ["application/xml; charset=utf-8"]
+  end
+
   # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Robots.txt allows all crawlers
   test "robots allows all agents and references the sitemap" do
     conn = get(build_conn(), "/robots.txt")

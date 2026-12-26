@@ -170,6 +170,23 @@ defmodule OseWeb.FileStoreTest do
     assert FileStore.get_page(store, "_index") == nil
   end
 
+  # Regression: a listed name that climbs out of the updates directory must never reach the reader.
+  test "a listed name that climbs out of the updates directory is never read" do
+    io = %{
+      list: fn _ -> {:ok, ["../../secret.md"]} end,
+      read: fn path ->
+        send(self(), {:read, path})
+        {:ok, @phase1}
+      end,
+      regular?: fn _ -> false end
+    }
+
+    store = FileStore.new("/c", io)
+
+    assert FileStore.list_updates(store) == []
+    refute_received {:read, _}
+  end
+
   test "a slug that names a path outside the content directory is never probed" do
     files = %{"/c/about.md" => @about, "/secret.md" => @about}
     base = FakeFileSystem.io(files)

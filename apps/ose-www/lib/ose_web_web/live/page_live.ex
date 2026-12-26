@@ -190,6 +190,9 @@ defmodule OseWebWeb.PageLive do
     """
   end
 
+  # Repository-authored markdown, rendered to HTML by design; no visitor input reaches it.
+  # Revisit by 2027-03-26.
+  # sobelow_skip ["XSS.Raw"]
   def render(%{live_action: :about} = assigns) do
     ~H"""
     <%= if @page do %>
@@ -230,6 +233,9 @@ defmodule OseWebWeb.PageLive do
     """
   end
 
+  # Repository-authored markdown, rendered to HTML by design; no visitor input reaches it.
+  # Revisit by 2027-03-26.
+  # sobelow_skip ["XSS.Raw"]
   def render(%{live_action: :update} = assigns) do
     ~H"""
     <div class="page-layout">

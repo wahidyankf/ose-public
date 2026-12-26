@@ -5,6 +5,8 @@ defmodule OseWeb.SiteMeta.Domain.Feed do
   items. Pure: the caller supplies the entries and the site origin.
   """
 
+  alias OseWeb.SiteMeta.Domain.Xml
+
   @channel_title "OSE Platform Updates"
   @channel_description "Updates on the Open Sharia Enterprise Platform development"
 
@@ -29,10 +31,10 @@ defmodule OseWeb.SiteMeta.Domain.Feed do
     <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
       <channel>
         <title>#{@channel_title}</title>
-        <link>#{escape(site_url)}/updates/</link>
+        <link>#{Xml.escape(site_url)}/updates/</link>
         <description>#{@channel_description}</description>
         <language>en</language>
-        <atom:link href="#{escape(site_url)}/feed.xml" rel="self" type="application/rss+xml"/>
+        <atom:link href="#{Xml.escape(site_url)}/feed.xml" rel="self" type="application/rss+xml"/>
     #{items}
       </channel>
     </rss>
@@ -42,7 +44,7 @@ defmodule OseWeb.SiteMeta.Domain.Feed do
   # Each item's link and guid carry the trailing slash the reference feed used. The
   # canonical bare URL answers the slash form with a permanent redirect.
   defp item(entry, site_url) do
-    url = escape("#{site_url}/updates/#{entry.slug}/")
+    url = Xml.escape("#{site_url}/updates/#{entry.slug}/")
 
     lines =
       [
@@ -91,12 +93,4 @@ defmodule OseWeb.SiteMeta.Domain.Feed do
 
   # A CDATA section cannot contain its own terminator, so it is split around it.
   defp cdata(text), do: "<![CDATA[" <> String.replace(text, "]]>", "]]]]><![CDATA[>") <> "]]>"
-
-  defp escape(text) do
-    text
-    |> String.replace("&", "&amp;")
-    |> String.replace("<", "&lt;")
-    |> String.replace(">", "&gt;")
-    |> String.replace("\"", "&quot;")
-  end
 end

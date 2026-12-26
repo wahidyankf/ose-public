@@ -30,7 +30,7 @@ teach a journey, while how-to guides help you solve one specific problem.
 ## Configuration
 
 - [Configure app environments](./configure-app-environments.md) — select the right `APP_ENV` tier
-- [How to Add a Programming Language](./add-programming-language.md) — Step-by-step guide for adding programming languages to ayokoding-web following the Programming Language Content Standard
+- [How to Add a Programming Language](./add-programming-language.md) — Step-by-step guide for adding programming languages to ayokoding-www following the Programming Language Content Standard
   and load the correct `.env.<tier>` file for local, test, staging, and production runs.
 
 External contribution intake is closed. These guides describe work in an authorized repository

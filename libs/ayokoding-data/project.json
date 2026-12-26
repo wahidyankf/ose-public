@@ -54,7 +54,7 @@
         "{projectRoot}/tests/integration/**/*",
         "{projectRoot}/vitest.integration.config.ts",
         "{workspaceRoot}/specs/libs/ayokoding-data/behaviours/**/*.feature",
-        "{workspaceRoot}/apps/ayokoding-web/scripts/build-assets.sh"
+        "{workspaceRoot}/apps/ayokoding-www/scripts/build-assets.sh"
       ]
     },
     "test:quick": {
@@ -95,7 +95,7 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ayokoding-web/content/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
         "{workspaceRoot}/apps/*/tests/**/*",
         "{workspaceRoot}/apps/*-e2e/steps/**/*",
         "{workspaceRoot}/apps/*-e2e/src/**/*",
@@ -113,7 +113,7 @@
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
-        "{workspaceRoot}/apps/ayokoding-web/content/**/*.feature",
+        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
         "{workspaceRoot}/apps/*/tests/**/*",
         "{workspaceRoot}/apps/*-e2e/steps/**/*",
         "{workspaceRoot}/apps/*-e2e/src/**/*",

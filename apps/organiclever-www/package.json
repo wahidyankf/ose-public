@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@open-sharia-enterprise/ts-env-loader": "workspace:*",
-    "@open-sharia-enterprise/web-ui": "workspace:*",
-    "@open-sharia-enterprise/web-ui-token": "workspace:*",
+    "@open-sharia-enterprise/ts-web-ui": "workspace:*",
+    "@open-sharia-enterprise/ts-web-ui-token": "workspace:*",
     "@t3-oss/env-nextjs": "0.13.11",
     "next": "16.4.5",
     "react": "19.2.6",

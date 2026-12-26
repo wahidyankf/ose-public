@@ -47,7 +47,7 @@ unless the scope says otherwise.
 | `js-lint`                      | global        | `pnpm exec oxlint with the strict type-aware profile, over the repository` |
 | `js-typecheck`                 | global        | `pnpm exec tsc -p tsconfig.scripts.json`                                   |
 | `js-project-typecheck`         | global        | `pnpm exec nx run-many -t typecheck over every TypeScript project`         |
-| `js-ose-web-typecheck`         | global        | `pnpm exec nx run ose-web:typecheck:js`                                    |
+| `js-ose-www-typecheck`         | global        | `pnpm exec nx run ose-www:typecheck:js`                                    |
 | `js-audit`                     | global        | `pnpm audit --audit-level=low`                                             |
 | `markdownlint`                 | global        | `markdownlint-cli2 **/*.md`                                                |
 | `md-mermaid`                   | changed files | `./scripts/validate-mermaid-files`                                         |
@@ -111,6 +111,6 @@ a valid exemption with a reach reason.
 
 | Item                           | Reason                                                              |
 | ------------------------------ | ------------------------------------------------------------------- |
-| e2e of `ayokoding-web-fe-e2e`  | no deployed variant exists; its integration target runs the suite   |
-| e2e of `ayokoding-web-be-e2e`  | no deployed variant exists; its test:e2e target runs the suite      |
+| e2e of `ayokoding-www-fe-e2e`  | no deployed variant exists; its integration target runs the suite   |
+| e2e of `ayokoding-www-be-e2e`  | no deployed variant exists; its test:e2e target runs the suite      |
 | network denial in `test:quick` | recorded per project in the hermetic proof until the host allows it |

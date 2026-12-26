@@ -60,11 +60,11 @@ jobs:
                 lang:python) echo "has-python=true" >> "$GITHUB_OUTPUT" ;;
               esac
             done
-            # The ose-web e2e homes boot Phoenix in their Playwright webServer. Their affected state is
+            # The ose-www e2e homes boot Phoenix in their Playwright webServer. Their affected state is
             # recorded apart from has-elixir, so the TypeScript integration lane installs Elixir for them
-            # even when apps/ose-web itself is not affected.
+            # even when apps/ose-www itself is not affected.
             case "$project" in
-              ose-web-fe-e2e|ose-web-be-e2e) echo "has-elixir-e2e=true" >> "$GITHUB_OUTPUT" ;;
+              ose-www-fe-e2e|ose-www-be-e2e) echo "has-elixir-e2e=true" >> "$GITHUB_OUTPUT" ;;
             esac
           done
 
@@ -241,13 +241,13 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node
         if: needs.detect.outputs.has-ts == 'true'
-      # The browser integration targets (ayokoding-web-fe-e2e, ose-web-*-e2e, and the other *-e2e
-      # homes) run a local server or binary. ayokoding-web and the be-e2e homes build with Go or Podman,
-      # the ose-web e2e homes boot Phoenix, so each toolchain is installed here, and Playwright installs the
+      # The browser integration targets (ayokoding-www-fe-e2e, ose-www-*-e2e, and the other *-e2e
+      # homes) run a local server or binary. ayokoding-www and the be-e2e homes build with Go or Podman,
+      # the ose-www e2e homes boot Phoenix, so each toolchain is installed here, and Playwright installs the
       # browsers its suites drive.
-      # Elixir is installed when apps/ose-web is affected (has-elixir) or when an ose-web e2e home is affected
+      # Elixir is installed when apps/ose-www is affected (has-elixir) or when an ose-www e2e home is affected
       # (has-elixir-e2e). The e2e homes match the apps/*/tests/** and apps/*-e2e/steps/** input globs, so a change to
-      # an unrelated app's tests affects them without touching apps/ose-web; with has-elixir alone, their Phoenix
+      # an unrelated app's tests affects them without touching apps/ose-www; with has-elixir alone, their Phoenix
       # webServer ran without mix.
       - uses: ./.github/actions/setup-go
         if: needs.detect.outputs.has-ts == 'true'

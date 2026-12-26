@@ -147,7 +147,7 @@ The [Nx command guide](./docs/how-to/run-nx-commands.md) explains project discov
 targets you can run.
 
 From there, read [how OSE applications fit together](./docs/reference/system-architecture/applications.md)
-or explore the [OSE Platform website](./apps/ose-web/) itself.
+or explore the [OSE Platform website](./apps/ose-www/) itself.
 
 ## Project status
 

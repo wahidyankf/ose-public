@@ -81,7 +81,7 @@ and its corresponding provenance below.
   | SWE-Atlas QnA-AA    | `claude-sonnet-5-5` | `gpt-6.1-terra` | `claude-haiku-5-5` |
   | FrontierCode-AA 2.0 | `claude-fable-5-1`  | `muse-wonder`   | `muse-spark-1.3`   |
 
-- **Re-sourcing:** `apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md`.
+- **Re-sourcing:** `apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md`.
 
 ## Cost of living — `data/cost-of-living.json`
 
@@ -98,7 +98,7 @@ and its corresponding provenance below.
 - **Confidence tiers.** `high` = primary source, `moderate` = secondary or
   corroborated, `proxy` = derived.
 - **Scope.** Tech-hub cities worldwide excluding Israel.
-- **Re-sourcing:** `apps/ayokoding-web/docs/cost-of-living-calculator/data-sourcing-prompt.md`.
+- **Re-sourcing:** `apps/ayokoding-www/docs/cost-of-living-calculator/data-sourcing-prompt.md`.
 
 ## FX — `data/fx.json`
 
@@ -132,4 +132,4 @@ and its corresponding provenance below.
 
 - Retired TypeScript adapters: the earlier TypeScript site imported these datasets through typed modules. Those
   modules are removed; the JSON files are the only source.
-- Go readers: `apps/ayokoding-web` embeds the same JSON at build time and decodes it directly.
+- Go readers: `apps/ayokoding-www` embeds the same JSON at build time and decodes it directly.

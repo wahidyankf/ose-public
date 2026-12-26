@@ -1,0 +1,121 @@
+{
+  "name": "ts-web-ui-token",
+  "sourceRoot": "libs/ts-web-ui-token/src",
+  "projectType": "library",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec tsc --noEmit",
+        "cwd": "libs/ts-web-ui-token"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives .",
+        "cwd": "libs/ts-web-ui-token"
+      }
+    },
+    "test:unit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "pnpm exec vitest run --coverage --coverage.thresholds.lines=99",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "! grep -rnE '\\.(skip|only|todo)\\(' --include='*.test.*' --include='*.steps.*' src tests/unit",
+            "forwardAllArgs": false
+          }
+        ],
+        "parallel": false,
+        "cwd": "libs/ts-web-ui-token",
+        "forwardAllArgs": false
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/tests/unit/**/*"],
+      "outputs": ["{projectRoot}/coverage"]
+    },
+    "test:integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec vitest run --config vitest.integration.config.ts",
+        "cwd": "libs/ts-web-ui-token"
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/tests/integration/**/*"]
+    },
+    "test:quick": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "pnpm exec nx run ts-web-ui-token:typecheck",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ts-web-ui-token:lint",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ts-web-ui-token:test:unit",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ts-web-ui-token:test:behaviour:coverage",
+            "forwardAllArgs": false
+          }
+        ],
+        "parallel": false,
+        "forwardAllArgs": false
+      },
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/pnpm-lock.yaml",
+        "{workspaceRoot}/specs/libs/ts-web-ui-token/behaviours/**/*.feature",
+        "{workspaceRoot}/libs/ts-web-ui-token/tests/unit/**/*.{ts,tsx,fs}",
+        "{workspaceRoot}/libs/ts-web-ui-token/vitest.config.ts",
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/*/tests/**/*",
+        "{workspaceRoot}/apps/*-e2e/steps/**/*",
+        "{workspaceRoot}/apps/*-e2e/src/**/*",
+        "{workspaceRoot}/libs/*/tests/**/*"
+      ]
+    },
+    "deps:audit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm audit --audit-level=low"
+      },
+      "cache": false
+    },
+    "test:behaviour:coverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "./rhino behaviour coverage validate",
+        "cwd": "{workspaceRoot}"
+      },
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/*/tests/**/*",
+        "{workspaceRoot}/apps/*-e2e/steps/**/*",
+        "{workspaceRoot}/apps/*-e2e/src/**/*",
+        "{workspaceRoot}/libs/*/tests/**/*"
+      ]
+    }
+  },
+  "namedInputs": {
+    "specs": ["{workspaceRoot}/specs/libs/ts-web-ui-token/behaviours/**/*.feature"]
+  },
+  "tags": ["type:lib", "lang:ts", "domain:ui"]
+}

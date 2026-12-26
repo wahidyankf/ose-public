@@ -1,6 +1,6 @@
 # OSE — Product Overview
 
-## OSE Platform Web (`ose-web`)
+## OSE Platform Web (`ose-www`)
 
 Marketing and updates site for the Open Sharia Enterprise platform. Showcases the platform
 vision, publishes development updates, and provides a searchable content library.
@@ -15,8 +15,8 @@ vision, publishes development updates, and provides a searchable content library
 Elixir Phoenix LiveView + GraphQL (Absinthe). One OTP application serves server-rendered
 LiveView pages and the GraphQL API at `/api/graphql` (development, test, and e2e builds)
 from a single Phoenix endpoint; hexagonal bounded contexts (`content`, `search`,
-`site_meta`) with file-backed stores. Corpus: `specs/apps/ose/web/`; E2E homes:
-`ose-web-be-e2e` (GraphQL HTTP), `ose-web-fe-e2e` (LiveView browser). It replaced the
+`site_meta`) with file-backed stores. Corpus: `specs/apps/ose/www/`; E2E homes:
+`ose-www-be-e2e` (GraphQL HTTP), `ose-www-fe-e2e` (LiveView browser). It replaced the
 retired Next.js site `ose-www`.
 
 ### What ships today

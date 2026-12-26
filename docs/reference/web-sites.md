@@ -13,8 +13,8 @@ created: 2026-08-14
 
 | App              | Domain                                                | Port | Prod Branch             |
 | ---------------- | ----------------------------------------------------- | ---- | ----------------------- |
-| ose-web          | [www.oseplatform.com](https://www.oseplatform.com/)   | 3210 | — (served from a VM)    |
-| ayokoding-web    | [www.ayokoding.com](https://www.ayokoding.com/)       | 3102 | —                       |
+| ose-www          | [www.oseplatform.com](https://www.oseplatform.com/)   | 3210 | — (served from a VM)    |
+| ayokoding-www    | [www.ayokoding.com](https://www.ayokoding.com/)       | 3102 | —                       |
 | organiclever-www | [www.organiclever.com](https://www.organiclever.com/) | 3200 | `prod-organiclever-www` |
 
 ## Overriding a port
@@ -25,11 +25,11 @@ than falling back silently.
 
 | App              | Variable                |
 | ---------------- | ----------------------- |
-| ose-web          | `OSE_WEB_PORT`          |
-| ayokoding-web    | `AYOKODING_WEB_PORT`    |
+| ose-www          | `OSE_WEB_PORT`          |
+| ayokoding-www    | `AYOKODING_WEB_PORT`    |
 | organiclever-www | `ORGANICLEVER_WWW_PORT` |
 
-ayokoding-web also takes a site origin, which is not a port: `AYOKODING_WEB_SITE_URL` (or `--site-url`) sets the origin
+ayokoding-www also takes a site origin, which is not a port: `AYOKODING_WEB_SITE_URL` (or `--site-url`) sets the origin
 the sitemap, feed, robots `Sitemap` line, and canonical links are built from. It defaults to
 `https://www.ayokoding.com`, and it must be an absolute http or https origin with no path, query, fragment, or user
 information. An invalid value stops startup with a message that names the setting.
@@ -77,9 +77,9 @@ tables above:
 
 | Port | Owner                                          | Use                                                                                         |
 | ---- | ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 3220 | `ose-web-fe-e2e`, `ose-web-be-e2e`             | The `ose-web` server Playwright starts for the E2E suites                                   |
-| 3191 | `ayokoding-web-be-e2e`, `ayokoding-web-fe-e2e` | The `ayokoding-web` server Playwright starts for the E2E suites; the two homes run serially |
-| 6006 | `libs/web-ui`                                  | Storybook (`storybook` target and its Playwright suite)                                     |
+| 3220 | `ose-www-fe-e2e`, `ose-www-be-e2e`             | The `ose-www` server Playwright starts for the E2E suites                                   |
+| 3191 | `ayokoding-www-be-e2e`, `ayokoding-www-fe-e2e` | The `ayokoding-www` server Playwright starts for the E2E suites; the two homes run serially |
+| 6006 | `libs/ts-web-ui`                               | Storybook (`storybook:dev` target and its Playwright suite)                                 |
 
 A port listed here is claimed the same way as an app port: pick a new one listed nowhere on this
 page.

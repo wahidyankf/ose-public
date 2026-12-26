@@ -6,7 +6,7 @@ learning the product; come here when you need to understand a capability shared 
 ## What is here
 
 - [`ayokoding-data/`](./ayokoding-data/README.md) — language-neutral AyoKoding tool datasets (JSON) with provenance and shared expectation vectors.
-- [`web-ui/`](./web-ui/README.md) — shared web interface building blocks.
+- [`ts-web-ui/`](./ts-web-ui/README.md) — shared web interface building blocks.
 
 Each library owns its own README, build targets, and tests. The current workspace structure is the
 source of truth; do not assume a planned library exists just because a naming pattern supports it.

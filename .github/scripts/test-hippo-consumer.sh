@@ -245,12 +245,12 @@ grep -F '"$bin/tofu" --version' .github/actions/setup-lint-tools/action.yml
 
 # Teaching source files are preserved and no live project owns a .NET formatter.
 format_fixture="$temporary_root/retired-dotnet-format"
-mkdir -p "$format_fixture/apps/ayokoding-web/content" "$format_fixture/bin"
-printf '%s\n' 'let value=  1' >"$format_fixture/apps/ayokoding-web/content/example.fs"
-printf '%s\n' 'let script=  2' >"$format_fixture/apps/ayokoding-web/content/example.fsx"
-printf '%s\n' 'class Example{ public int Value=3; }' >"$format_fixture/apps/ayokoding-web/content/example.cs"
+mkdir -p "$format_fixture/apps/ayokoding-www/content" "$format_fixture/bin"
+printf '%s\n' 'let value=  1' >"$format_fixture/apps/ayokoding-www/content/example.fs"
+printf '%s\n' 'let script=  2' >"$format_fixture/apps/ayokoding-www/content/example.fsx"
+printf '%s\n' 'class Example{ public int Value=3; }' >"$format_fixture/apps/ayokoding-www/content/example.cs"
 for extension in fs fsx cs; do
-	cp "$format_fixture/apps/ayokoding-web/content/example.$extension" "$format_fixture/original.$extension"
+	cp "$format_fixture/apps/ayokoding-www/content/example.$extension" "$format_fixture/original.$extension"
 done
 printf '%s\n' 'package active' >"$format_fixture/active.go"
 for retired_tool in dotnet fantomas csharpier; do
@@ -269,11 +269,11 @@ chmod +x "$format_fixture/bin/gofmt"
 (
 	cd "$format_fixture"
 	PATH="$format_fixture/bin:$PATH" FORMAT_WITNESS="$format_fixture/active-format.log" \
-		"$repository_root/scripts/format-staged" apps/ayokoding-web/content/example.fs \
-		apps/ayokoding-web/content/example.fsx apps/ayokoding-web/content/example.cs active.go
+		"$repository_root/scripts/format-staged" apps/ayokoding-www/content/example.fs \
+		apps/ayokoding-www/content/example.fsx apps/ayokoding-www/content/example.cs active.go
 )
 for extension in fs fsx cs; do
-	cmp "$format_fixture/original.$extension" "$format_fixture/apps/ayokoding-web/content/example.$extension"
+	cmp "$format_fixture/original.$extension" "$format_fixture/apps/ayokoding-www/content/example.$extension"
 done
 test "$(cat "$format_fixture/active-format.log")" = '-w active.go'
 echo "hippo consumer contract tests passed"

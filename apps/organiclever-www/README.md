@@ -29,7 +29,7 @@ No project-specific environment variables are required. The checked-in [`.env.ex
 ## Engineering shape
 
 - Next.js 16 App Router with React 19 and TypeScript.
-- Tailwind CSS v4 plus the shared `@open-sharia-enterprise/web-ui-token` colour tokens.
+- Tailwind CSS v4 plus the shared `@open-sharia-enterprise/ts-web-ui-token` colour tokens.
 - Static content only: no forms, no product state, no database layer.
 - Vercel uses `scripts/vercel-toolchain.sh` to install the pinned tools and build this app with `next build`.
   The deployment configuration considers the `prod-organiclever-www` branch.

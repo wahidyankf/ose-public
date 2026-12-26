@@ -211,7 +211,7 @@ test("the publication guard detects direct commands, registry references and pub
   ]) {
     assert.match(route, PUBLISH_ROUTE, route);
   }
-  assert.doesNotMatch("pnpm exec nx run web-ui:build-storybook", PUBLISH_ROUTE);
+  assert.doesNotMatch("pnpm exec nx run ts-web-ui:storybook:build", PUBLISH_ROUTE);
 });
 
 test("retired backend image publishing stays absent until a new route is reviewed", () => {

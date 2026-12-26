@@ -32,62 +32,62 @@ The platform consists of the following applications across its technology stacks
 
 ### Elixir Web Applications
 
-#### ose-web
+#### ose-www
 
 - **Purpose**: Public marketing website for OSE Platform, the one implementation of the site
 - **URL**: <https://www.oseplatform.com>
 - **Technology**: Elixir Phoenix LiveView (Absinthe GraphQL in development, test, and e2e builds)
 - **Deployment**: VM, released from `main` by the independent `ose-private` release pipeline, not by this repository (see [Deployment](./deployment.md))
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ose-web`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ose-web`
+- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ose-www`
+- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ose-www`
 - **Dev Port**: 3210
-- **Location**: `apps/ose-web/`
-- **Content**: Co-located at `apps/ose-web/priv/content/`
+- **Location**: `apps/ose-www/`
+- **Content**: Co-located at `apps/ose-www/priv/content/`
 
 ### Go Web Applications
 
-#### ayokoding-web
+#### ayokoding-www
 
 - **Purpose**: Educational content platform for programming, AI, and security
 - **URL**: <https://www.ayokoding.com>
 - **Technology**: Go (`net/http`, `html/template`) + htmx
 - **Languages**: Bilingual (default English)
 - **Deployment**: VM, released from `main` by the independent `ose-private` release pipeline, not by this repository (see [Deployment](./deployment.md))
-- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ayokoding-web`
-- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ayokoding-web`
+- **Build Command**: `./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx build ayokoding-www`
+- **Dev Command**: `./hippo run --class service --resource-tier standard --disk-path . -- pnpm exec nx dev ayokoding-www`
 - **Dev Port**: 3102
-- **Location**: `apps/ayokoding-web/`
-- **Content**: Co-located at `apps/ayokoding-web/content/`
+- **Location**: `apps/ayokoding-www/`
+- **Content**: Co-located at `apps/ayokoding-www/content/`
 
 ### E2E Test Suites (Playwright)
 
-#### ose-web-fe-e2e
+#### ose-www-fe-e2e
 
-- **Purpose**: Browser E2E tests for the ose-web LiveView UI
+- **Purpose**: Browser E2E tests for the ose-www LiveView UI
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web-fe-e2e:test:e2e`
-- **Location**: `apps/ose-web-fe-e2e/`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-www-fe-e2e:test:e2e`
+- **Location**: `apps/ose-www-fe-e2e/`
 
-#### ose-web-be-e2e
+#### ose-www-be-e2e
 
-- **Purpose**: HTTP-level E2E tests for the ose-web server, including its GraphQL API
+- **Purpose**: HTTP-level E2E tests for the ose-www server, including its GraphQL API
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-web-be-e2e:test:e2e`
-- **Location**: `apps/ose-web-be-e2e/`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ose-www-be-e2e:test:e2e`
+- **Location**: `apps/ose-www-be-e2e/`
 
-#### ayokoding-web-fe-e2e
+#### ayokoding-www-fe-e2e
 
-- **Purpose**: Browser E2E tests for the ayokoding-web UI
+- **Purpose**: Browser E2E tests for the ayokoding-www UI
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web-fe-e2e:test:e2e`
-- **Location**: `apps/ayokoding-web-fe-e2e/`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-www-fe-e2e:test:e2e`
+- **Location**: `apps/ayokoding-www-fe-e2e/`
 
-#### ayokoding-web-be-e2e
+#### ayokoding-www-be-e2e
 
-- **Purpose**: HTTP-level E2E tests for the ayokoding-web server, request by request
+- **Purpose**: HTTP-level E2E tests for the ayokoding-www server, request by request
 - **Technology**: Playwright
-- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-web-be-e2e:test:e2e`
-- **Location**: `apps/ayokoding-web-be-e2e/`
+- **Run Command**: `./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ayokoding-www-be-e2e:test:e2e`
+- **Location**: `apps/ayokoding-www-be-e2e/`
 
 #### organiclever-www-fe-e2e
 
@@ -110,10 +110,10 @@ and per-platform digests.
 ```mermaid
 graph TD
     accTitle: C4 Level 2: Container Diagram
-    accDescr: The Nx Workspace build orchestration manages the ose-web Phoenix app and the ayokoding-web Go app.
+    accDescr: The Nx Workspace build orchestration manages the ose-www Phoenix app and the ayokoding-www Go app.
     subgraph "Marketing & Education"
-        OSE[ose-web<br/>Phoenix App]
-        AYO[ayokoding-web<br/>Go + htmx App]
+        OSE[ose-www<br/>Phoenix App]
+        AYO[ayokoding-www<br/>Go + htmx App]
     end
 
     subgraph "Shared Infrastructure"
@@ -165,8 +165,8 @@ graph TD
 
 Marketing & Education Sites:
 
-- ose-web: Elixir Phoenix LiveView content platform, served from a VM
-- ayokoding-web: Go and htmx content platform, served from a VM
+- ose-www: Elixir Phoenix LiveView content platform, served from a VM
+- ayokoding-www: Go and htmx content platform, served from a VM
 
 Repository Tooling:
 
@@ -182,5 +182,5 @@ Repository Tooling:
 **Link Validation Pipeline:**
 
 `./rhino md internal-link validate` checks internal Markdown links across the whole repository.
-`repo-config.yml` excludes the `ose-web` and `ayokoding-web` content trees from its sources; that
+`repo-config.yml` excludes the `ose-www` and `ayokoding-www` content trees from its sources; that
 content is co-located at `apps/<site>/content/` and served by each site's application.

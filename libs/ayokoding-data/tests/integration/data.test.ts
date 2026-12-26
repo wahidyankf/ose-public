@@ -325,9 +325,9 @@ describe("closed inventory", () => {
       "libs/ayokoding-data/data/cost-of-living.json",
       "libs/ayokoding-data/data/fx.json",
       "libs/ayokoding-data/provenance.md",
-      "apps/ayokoding-web/docs/ai-benchmark/data-sourcing-prompt.md",
-      "apps/ayokoding-web/docs/cost-of-living-calculator/data-sourcing-prompt.md",
-      "apps/ayokoding-web",
+      "apps/ayokoding-www/docs/ai-benchmark/data-sourcing-prompt.md",
+      "apps/ayokoding-www/docs/cost-of-living-calculator/data-sourcing-prompt.md",
+      "apps/ayokoding-www",
     ];
     const provenance = readFileSync(provenancePath, "utf8");
     expect(provenance).toContain("data/ai-benchmark.json");

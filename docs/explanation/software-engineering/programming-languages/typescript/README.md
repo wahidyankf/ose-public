@@ -51,14 +51,14 @@ These are **OSE Platform-specific style guides**, not a first lesson in TypeScri
 
 **You MUST understand TypeScript fundamentals before using these standards:**
 
-- **[TypeScript Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/typescript/_index.md)** - Complete 0-95% language coverage
-- **[TypeScript By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/typescript/by-example/_index.md)** - 75-85 annotated code examples (beginner → advanced)
-- **[TypeScript In Practice](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/typescript/in-the-field/_index.md)** - Production patterns and design approaches
-- **[TypeScript Release Highlights](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/typescript/release-highlights/)** - TypeScript 4.x-5.x LTS feature guides
+- **[TypeScript Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/typescript/_index.md)** - Complete 0-95% language coverage
+- **[TypeScript By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/typescript/by-example/_index.md)** - 75-85 annotated code examples (beginner → advanced)
+- **[TypeScript In Practice](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/typescript/in-the-field/_index.md)** - Production patterns and design approaches
+- **[TypeScript Release Highlights](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/typescript/release-highlights/)** - TypeScript 4.x-5.x LTS feature guides
 
 **What this documentation covers**: OSE Platform naming conventions, framework choices, repository-specific patterns, how to apply TypeScript knowledge in THIS codebase.
 
-**What this documentation does NOT cover**: TypeScript syntax, language fundamentals, generic patterns (those are in ayokoding-web).
+**What this documentation does NOT cover**: TypeScript syntax, language fundamentals, generic patterns (those are in ayokoding-www).
 
 **See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
@@ -170,7 +170,7 @@ Earlier compiler releases introduced monorepo development features:
 - Improved error messages with actionable suggestions
 - Better JSDoc support for type inference
 
-**See**: [TypeScript Release Highlights](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/programming-languages/typescript/release-highlights/) on ayokoding-web — TypeScript 5.x version feature guides.
+**See**: [TypeScript Release Highlights](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/programming-languages/typescript/release-highlights/) on ayokoding-www — TypeScript 5.x version feature guides.
 
 ### Version References
 
@@ -684,15 +684,15 @@ export class CampaignController {
 
 ```
 apps/
-├── ose-web/                  # Elixir Phoenix LiveView content platform
-├── ayokoding-web/            # Go and htmx content platform (content in apps/ayokoding-web/content/)
+├── ose-www/                  # Elixir Phoenix LiveView content platform
+├── ayokoding-www/            # Go and htmx content platform (content in apps/ayokoding-www/content/)
 ├── organiclever-www/         # Next.js 16 landing website
 └── Rhino/                # F# CLI tool (repository management)
 
 libs/
 ├── ts-ui/                   # Shared TypeScript UI components
-├── web-ui/                  # Shared web UI components
-└── web-ui-token/            # Design tokens for web UI
+├── ts-web-ui/                  # Shared web UI components
+└── ts-web-ui-token/            # Design tokens for web UI
 ```
 
 **Import Pattern**:

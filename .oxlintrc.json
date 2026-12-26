@@ -93,7 +93,7 @@
     "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }]
   },
   "ignorePatterns": [
-    "apps/ayokoding-web/content/*/learn/courses/**",
+    "apps/ayokoding-www/content/*/learn/courses/**",
     "plans/done/2026-12-07__ayokoding-app-web/evidence/P3-E2E/webkit-focus-probe.cjs",
     "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Fix-Calc/old-savings-vectors.mjs",
     "plans/done/2026-12-07__ayokoding-app-web/evidence/P6-Harness/e2e-304-probe.js"
@@ -102,8 +102,8 @@
     {
       // Type-only and value imports from the same package stay distinct under the consistent type-import rule.
       "files": [
-        "libs/web-ui/tests/e2e/steps/components-visual.steps.ts",
-        "libs/web-ui/src/primitives/code-block/copy-button.tsx"
+        "libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts",
+        "libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"
       ],
       "rules": {
         "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }]
@@ -111,14 +111,14 @@
     },
     {
       // Type-only and value imports from the hue list stay distinct under the consistent type-import rule.
-      "files": ["libs/web-ui/src/components/hue-picker/hue-picker.tsx"],
+      "files": ["libs/ts-web-ui/src/components/hue-picker/hue-picker.tsx"],
       "rules": {
         "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }]
       }
     },
     {
       // The e2e probes write data attributes through the DOM dataset, which the DOM lib type declares mutable.
-      "files": ["libs/web-ui/tests/e2e/steps/web-ui.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -134,7 +134,7 @@
     },
     {
       // The harness state holds React state setters and the browser URLSearchParams, which the DOM and React lib types declare mutable.
-      "files": ["libs/web-ui/src/bdd-harness/cases.tsx"],
+      "files": ["libs/ts-web-ui/src/bdd-harness/cases.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -149,7 +149,7 @@
     },
     {
       // The calculator history stub matches the History replaceState signature, which takes a URL object.
-      "files": ["apps/ayokoding-web/assets/js/calculator-address.dom.test.ts"],
+      "files": ["apps/ayokoding-www/assets/js/calculator-address.dom.test.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [{ "from": "lib", "name": "URL" }] }]
       }
@@ -157,8 +157,8 @@
     {
       // The dialog stubs write the reset dialog returnValue, which the DOM lib type declares mutable.
       "files": [
-        "apps/ayokoding-web/assets/js/progress.dom.test.ts",
-        "apps/ayokoding-web/assets/js/learn-card-progress.dom.test.ts"
+        "apps/ayokoding-www/assets/js/progress.dom.test.ts",
+        "apps/ayokoding-www/assets/js/learn-card-progress.dom.test.ts"
       ],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
@@ -169,7 +169,7 @@
     },
     {
       // The progress island claim writes its dataset marker, which the DOM lib type declares mutable.
-      "files": ["apps/ayokoding-web/assets/js/progress.ts"],
+      "files": ["apps/ayokoding-www/assets/js/progress.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -178,7 +178,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/utils/cn.ts"],
+      "files": ["libs/ts-web-ui/src/utils/cn.ts"],
       "rules": {
         // clsx defines ClassValue as an external union with mutable collection members.
         "typescript/prefer-readonly-parameter-types": [
@@ -191,7 +191,7 @@
     },
     {
       // The clipboard hook executes in the browser.
-      "files": ["libs/web-ui/src/primitives/code-block/use-copy-to-clipboard.ts"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/use-copy-to-clipboard.ts"],
       "env": { "browser": true }
     },
 
@@ -201,9 +201,9 @@
         "libs/ts-env-loader/src/index.ts",
         "libs/ts-env-loader/src/node-tier-env-port.ts",
         "libs/ts-env-loader/src/port-resolver.ts",
-        "libs/{ts-env-loader,ayokoding-data,web-ui-token}/tests/{integration,e2e}/**/*.{ts,tsx}",
-        "libs/{ts-env-loader,ayokoding-data,web-ui-token}/vitest*.config.ts",
-        "libs/{ts-env-loader,ayokoding-data,web-ui-token}/vitest.config.ts"
+        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/tests/{integration,e2e}/**/*.{ts,tsx}",
+        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/vitest*.config.ts",
+        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/vitest.config.ts"
       ],
       "env": { "node": true, "builtin": true, "es2024": true },
       "rules": {
@@ -219,60 +219,60 @@
     {
       // (b) Framework loaders require default exports at these entry points.
       "files": [
-        "libs/{ts-env-loader,ayokoding-data,web-ui-token}/vitest*.config.ts",
-        "libs/{ts-env-loader,ayokoding-data,web-ui-token}/vitest.config.ts",
+        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/vitest*.config.ts",
+        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/vitest.config.ts",
         "apps/organiclever-www/next.config.ts",
         "apps/organiclever-www/postcss.config.mjs",
         "apps/organiclever-www/vitest.config.ts",
-        "apps/ayokoding-web/vitest.config.ts",
-        "libs/web-ui/vitest.config.ts",
+        "apps/ayokoding-www/vitest.config.ts",
+        "libs/ts-web-ui/vitest.config.ts",
         "apps/organiclever-www/src/app/page.tsx",
         "apps/organiclever-www/src/app/layout.tsx",
         "apps/organiclever-www-fe-e2e/playwright.config.ts",
-        "apps/ose-web-fe-e2e/playwright.config.ts",
-        "libs/web-ui/src/bdd-harness.stories.tsx",
-        "libs/web-ui/src/components/alert/alert.stories.tsx",
-        "libs/web-ui/src/components/app-header/app-header.stories.tsx",
-        "libs/web-ui/src/components/badge/badge.stories.tsx",
-        "libs/web-ui/src/components/button/button.stories.tsx",
-        "libs/web-ui/src/components/card/card.stories.tsx",
-        "libs/web-ui/src/components/dialog/dialog.stories.tsx",
-        "libs/web-ui/src/components/highlight-text/highlight-text.stories.tsx",
-        "libs/web-ui/src/components/hue-picker/hue-picker.stories.tsx",
-        "libs/web-ui/src/components/icon/icon.stories.tsx",
-        "libs/web-ui/src/components/info-tip/info-tip.stories.tsx",
-        "libs/web-ui/src/components/input/input.stories.tsx",
-        "libs/web-ui/src/components/label/label.stories.tsx",
-        "libs/web-ui/src/components/progress-ring/progress-ring.stories.tsx",
-        "libs/web-ui/src/components/scroll-to-top/scroll-to-top.stories.tsx",
-        "libs/web-ui/src/components/search-component/search-component.stories.tsx",
-        "libs/web-ui/src/components/sheet/sheet.stories.tsx",
-        "libs/web-ui/src/components/side-nav/side-nav.stories.tsx",
-        "libs/web-ui/src/components/stat-card/stat-card.stories.tsx",
-        "libs/web-ui/src/components/tab-bar/tab-bar.stories.tsx",
-        "libs/web-ui/src/components/textarea/textarea.stories.tsx",
-        "libs/web-ui/src/components/theme-toggle/theme-toggle.stories.tsx",
-        "libs/web-ui/src/components/toggle/toggle.stories.tsx",
-        "libs/web-ui/src/primitives/badge/badge.stories.tsx",
-        "libs/web-ui/src/primitives/button/button.stories.tsx",
-        "libs/web-ui/src/primitives/card/card.stories.tsx",
-        "libs/web-ui/src/primitives/code-block/code-block.stories.tsx",
-        "libs/web-ui/src/primitives/code-block/copy-button.stories.tsx",
-        "libs/web-ui/src/primitives/command/command.stories.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog.stories.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu.stories.tsx",
-        "libs/web-ui/src/primitives/resizable-panel/resizable-panel.stories.tsx",
-        "libs/web-ui/src/primitives/scroll-area/scroll-area.stories.tsx",
-        "libs/web-ui/src/primitives/scroll-area/scroll-area-tag-row.tsx",
-        "libs/web-ui/src/primitives/separator/separator.stories.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet.stories.tsx",
-        "libs/web-ui/src/primitives/table/table.stories.tsx",
-        "libs/web-ui/src/primitives/table/table-story-heading-row.tsx",
-        "libs/web-ui/src/primitives/table/table-story-tokyo-row.tsx",
-        "libs/web-ui/src/primitives/table/table-story-empty-row.tsx",
-        "libs/web-ui/src/primitives/table/table-story-singapore-row.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs.stories.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip.stories.tsx"
+        "apps/ose-www-fe-e2e/playwright.config.ts",
+        "libs/ts-web-ui/src/bdd-harness.stories.tsx",
+        "libs/ts-web-ui/src/components/alert/alert.stories.tsx",
+        "libs/ts-web-ui/src/components/app-header/app-header.stories.tsx",
+        "libs/ts-web-ui/src/components/badge/badge.stories.tsx",
+        "libs/ts-web-ui/src/components/button/button.stories.tsx",
+        "libs/ts-web-ui/src/components/card/card.stories.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog.stories.tsx",
+        "libs/ts-web-ui/src/components/highlight-text/highlight-text.stories.tsx",
+        "libs/ts-web-ui/src/components/hue-picker/hue-picker.stories.tsx",
+        "libs/ts-web-ui/src/components/icon/icon.stories.tsx",
+        "libs/ts-web-ui/src/components/info-tip/info-tip.stories.tsx",
+        "libs/ts-web-ui/src/components/input/input.stories.tsx",
+        "libs/ts-web-ui/src/components/label/label.stories.tsx",
+        "libs/ts-web-ui/src/components/progress-ring/progress-ring.stories.tsx",
+        "libs/ts-web-ui/src/components/scroll-to-top/scroll-to-top.stories.tsx",
+        "libs/ts-web-ui/src/components/search-component/search-component.stories.tsx",
+        "libs/ts-web-ui/src/components/sheet/sheet.stories.tsx",
+        "libs/ts-web-ui/src/components/side-nav/side-nav.stories.tsx",
+        "libs/ts-web-ui/src/components/stat-card/stat-card.stories.tsx",
+        "libs/ts-web-ui/src/components/tab-bar/tab-bar.stories.tsx",
+        "libs/ts-web-ui/src/components/textarea/textarea.stories.tsx",
+        "libs/ts-web-ui/src/components/theme-toggle/theme-toggle.stories.tsx",
+        "libs/ts-web-ui/src/components/toggle/toggle.stories.tsx",
+        "libs/ts-web-ui/src/primitives/badge/badge.stories.tsx",
+        "libs/ts-web-ui/src/primitives/button/button.stories.tsx",
+        "libs/ts-web-ui/src/primitives/card/card.stories.tsx",
+        "libs/ts-web-ui/src/primitives/code-block/code-block.stories.tsx",
+        "libs/ts-web-ui/src/primitives/code-block/copy-button.stories.tsx",
+        "libs/ts-web-ui/src/primitives/command/command.stories.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog.stories.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu.stories.tsx",
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-panel.stories.tsx",
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-area.stories.tsx",
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-area-tag-row.tsx",
+        "libs/ts-web-ui/src/primitives/separator/separator.stories.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet.stories.tsx",
+        "libs/ts-web-ui/src/primitives/table/table.stories.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-heading-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-tokyo-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-empty-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-singapore-row.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs.stories.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip.stories.tsx"
       ],
       "rules": {
         // (b) Existing scoped exception under Rule 13.
@@ -282,7 +282,7 @@
     },
     {
       // (b) The HTML layout loads these first-party assets as classic scripts.
-      "files": ["apps/ose-web/priv/static/js/search.js", "apps/ose-web/priv/static/js/theme.js"],
+      "files": ["apps/ose-www/priv/static/js/search.js", "apps/ose-www/priv/static/js/theme.js"],
       "rules": {
         // Classic script semantics preserve the layout's synchronous theme and deferred asset execution.
         "import/unambiguous": "off"
@@ -300,14 +300,14 @@
       // (c) These Node startup adapters configure their runtime process environment.
       "files": [
         "apps/organiclever-www-fe-e2e/playwright.config.ts",
-        "apps/ose-web-fe-e2e/playwright.config.ts",
-        "apps/ayokoding-web-be-e2e/playwright.fixture.config.ts",
-        "apps/ayokoding-web-be-e2e/playwright.real-corpus.config.ts",
-        "apps/ayokoding-web-be-e2e/playwright.unavailable-catalog.config.ts",
-        "apps/ayokoding-web-fe-e2e/playwright.fixture.config.ts",
-        "apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts",
-        "apps/ose-web-be-e2e/playwright.config.ts",
-        "libs/web-ui/tests/e2e/playwright.config.ts",
+        "apps/ose-www-fe-e2e/playwright.config.ts",
+        "apps/ayokoding-www-be-e2e/playwright.fixture.config.ts",
+        "apps/ayokoding-www-be-e2e/playwright.real-corpus.config.ts",
+        "apps/ayokoding-www-be-e2e/playwright.unavailable-catalog.config.ts",
+        "apps/ayokoding-www-fe-e2e/playwright.fixture.config.ts",
+        "apps/ayokoding-www-fe-e2e/playwright.real-corpus.config.ts",
+        "apps/ose-www-be-e2e/playwright.config.ts",
+        "libs/ts-web-ui/tests/e2e/playwright.config.ts",
         "scripts/next-with-port.mjs"
       ],
       "rules": {
@@ -320,7 +320,7 @@
       "files": [
         "apps/organiclever-www-fe-e2e/src/steps/accessibility.steps.ts",
         "apps/organiclever-www-fe-e2e/src/steps/home.steps.ts",
-        "apps/ose-web-fe-e2e/src/steps/backend-fixtures.steps.ts"
+        "apps/ose-www-fe-e2e/src/steps/backend-fixtures.steps.ts"
       ],
       "rules": {
         // These step bindings use Playwright's external page navigation and request context APIs.
@@ -332,8 +332,8 @@
     },
     {
       "files": [
-        "apps/ose-web-fe-e2e/src/steps/diagrams.steps.ts",
-        "apps/ose-web-fe-e2e/src/steps/search-dialog.steps.ts"
+        "apps/ose-www-fe-e2e/src/steps/diagrams.steps.ts",
+        "apps/ose-www-fe-e2e/src/steps/search-dialog.steps.ts"
       ],
       "rules": {
         // Browser navigation and request interception require Playwright's Page and Route APIs.
@@ -344,7 +344,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell-menu.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/shell-menu.steps.ts"],
       "rules": {
         // AxeBuilder and native Playwright Page matchers require the complete external Page type.
         "typescript/prefer-readonly-parameter-types": [
@@ -370,7 +370,7 @@
       }
     },
     {
-      "files": ["apps/ose-web-fe-e2e/src/steps/search.steps.ts", "apps/ose-web-fe-e2e/src/steps/landing-page.steps.ts"],
+      "files": ["apps/ose-www-fe-e2e/src/steps/search.steps.ts", "apps/ose-www-fe-e2e/src/steps/landing-page.steps.ts"],
       "rules": {
         // Search and landing steps navigate and interact with Playwright's Page API.
         "typescript/prefer-readonly-parameter-types": [
@@ -381,9 +381,9 @@
     },
     {
       "files": [
-        "apps/ose-web-fe-e2e/src/steps/backend-helpers.ts",
-        "apps/ose-web-fe-e2e/src/steps/backend-api.steps.ts",
-        "apps/ose-web-fe-e2e/src/steps/http-contract.steps.ts"
+        "apps/ose-www-fe-e2e/src/steps/backend-helpers.ts",
+        "apps/ose-www-fe-e2e/src/steps/backend-api.steps.ts",
+        "apps/ose-www-fe-e2e/src/steps/http-contract.steps.ts"
       ],
       "rules": {
         // Backend helpers and HTTP steps make requests through Playwright's APIRequestContext API.
@@ -395,8 +395,8 @@
     },
     {
       "files": [
-        "apps/ose-web-fe-e2e/src/steps/site-chrome.steps.ts",
-        "apps/ose-web-fe-e2e/src/steps/content-pages.steps.ts"
+        "apps/ose-www-fe-e2e/src/steps/site-chrome.steps.ts",
+        "apps/ose-www-fe-e2e/src/steps/content-pages.steps.ts"
       ],
       "rules": {
         // Content, header and theme steps interact with Playwright's Page and Locator APIs.
@@ -408,7 +408,7 @@
     },
     {
       // (c) Backend fixtures run in Node and read the content fixture directory.
-      "files": ["apps/ose-web-fe-e2e/src/steps/backend-fixtures.steps.ts"],
+      "files": ["apps/ose-www-fe-e2e/src/steps/backend-fixtures.steps.ts"],
       "env": { "node": true, "builtin": true, "es2024": true },
       "rules": {
         // The fixtures read only the directory entries and resolve paths in Node.
@@ -420,7 +420,7 @@
     },
     {
       // (c) HTTP contract steps inspect the Node test fixture's filesystem and environment.
-      "files": ["apps/ose-web-fe-e2e/src/steps/http-contract.steps.ts"],
+      "files": ["apps/ose-www-fe-e2e/src/steps/http-contract.steps.ts"],
       "env": { "node": true, "builtin": true, "es2024": true },
       "rules": {
         // The HTTP contract checks a fixture file's existence and resolves its path.
@@ -545,7 +545,7 @@
       }
     },
     {
-      "files": ["libs/web-ui-token/tests/unit/**/*.{ts,tsx}"],
+      "files": ["libs/ts-web-ui-token/tests/unit/**/*.{ts,tsx}"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -601,7 +601,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/**/*.{ts,tsx}"],
+      "files": ["libs/ts-web-ui/tests/unit/**/*.{ts,tsx}"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -658,8 +658,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/resizable-panel/resizable-panel.tsx",
-        "libs/web-ui/src/primitives/resizable-panel/resizable-handle.tsx"
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-panel.tsx",
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-handle.tsx"
       ],
       "rules": {
         // (b) The ARIA separator widget uses a focusable div.
@@ -860,8 +860,8 @@
       "files": [
         "apps/**/*.{tsx,jsx}",
         "libs/**/*.{tsx,jsx}",
-        "apps/ayokoding-web/assets/js/**/*.{js,ts}",
-        "apps/ose-web/priv/static/js/**/*.{js,mjs}"
+        "apps/ayokoding-www/assets/js/**/*.{js,ts}",
+        "apps/ose-www/priv/static/js/**/*.{js,mjs}"
       ],
       "env": { "browser": true, "builtin": true, "es2024": true },
       "rules": {
@@ -889,7 +889,7 @@
     },
     {
       // (b) The OSE E2E project uses Node16 CommonJS modules for its Playwright configuration.
-      "files": ["apps/ose-web-fe-e2e/playwright.config.ts"],
+      "files": ["apps/ose-www-fe-e2e/playwright.config.ts"],
       "env": { "node": true, "builtin": true, "es2024": true },
       "rules": {
         // (b) Existing scoped exception under Rule 13.
@@ -903,18 +903,18 @@
     {
       // (b) Playwright loads these exact configurations and host fixtures as CommonJS modules.
       "files": [
-        "apps/ayokoding-web-be-e2e/playwright.fixture.config.ts",
-        "apps/ayokoding-web-be-e2e/playwright.real-corpus.config.ts",
-        "apps/ayokoding-web-be-e2e/playwright.unavailable-catalog.config.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/tree.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/witness.ts",
-        "apps/ayokoding-web-fe-e2e/browser-fonts.ts",
-        "apps/ayokoding-web-fe-e2e/playwright.fixture.config.ts",
-        "apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/witness.ts",
-        "apps/ose-web-be-e2e/playwright.config.ts",
-        "libs/web-ui/tests/e2e/playwright.config.ts"
+        "apps/ayokoding-www-be-e2e/playwright.fixture.config.ts",
+        "apps/ayokoding-www-be-e2e/playwright.real-corpus.config.ts",
+        "apps/ayokoding-www-be-e2e/playwright.unavailable-catalog.config.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/tree.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/witness.ts",
+        "apps/ayokoding-www-fe-e2e/browser-fonts.ts",
+        "apps/ayokoding-www-fe-e2e/playwright.fixture.config.ts",
+        "apps/ayokoding-www-fe-e2e/playwright.real-corpus.config.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/witness.ts",
+        "apps/ose-www-be-e2e/playwright.config.ts",
+        "libs/ts-web-ui/tests/e2e/playwright.config.ts"
       ],
       "rules": {
         // (b) Existing scoped exception under Rule 13.
@@ -924,12 +924,12 @@
     },
     {
       "files": [
-        "apps/ose-web-be-e2e/src/steps/content-pages.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/health-check.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/http-contract.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/rss-feed.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/search-api.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/seo.steps.ts"
+        "apps/ose-www-be-e2e/src/steps/content-pages.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/health-check.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/http-contract.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/rss-feed.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/search-api.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/seo.steps.ts"
       ],
       "rules": {
         // Playwright BDD requires object destructuring for the fixture parameter before Gherkin arguments.
@@ -940,7 +940,7 @@
       "files": [
         "**/tests/**/*.{ts,tsx,js,jsx,mjs,cjs}",
         "**/*.{test,spec}.{ts,tsx,js,jsx,mjs,cjs}",
-        "apps/ose-web-be-e2e/src/steps/*.steps.ts"
+        "apps/ose-www-be-e2e/src/steps/*.steps.ts"
       ],
       "rules": {
         // Gherkin step and lifecycle functions are capitalized calls, while other constructors remain checked.
@@ -989,49 +989,49 @@
     },
     {
       "files": [
-        "apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/steps/content-tree-routes.steps.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/http.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/browser-progress.spec.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/design-fidelity.spec.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/content.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/courses.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/localdev.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/parity-tools.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/http.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/network.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/storage.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/theme-contrast.spec.ts",
-        "apps/ayokoding-web/assets/js/completion-on-a-real-lesson.dom.test.ts",
-        "apps/ayokoding-web/assets/js/learn-card-progress.dom.test.ts",
-        "apps/ayokoding-web/assets/js/progress.test.ts",
-        "apps/ayokoding-web/assets/js/search-dialog.dom.test.ts",
-        "apps/ose-web-be-e2e/src/steps/helpers.ts",
-        "libs/web-ui/src/bdd-harness.stories.tsx",
-        "libs/web-ui/src/components/alert/alert.tsx",
-        "libs/web-ui/src/components/alert/alert-title.tsx",
-        "libs/web-ui/src/components/alert/alert-description.tsx",
-        "libs/web-ui/src/components/badge/badge.tsx",
-        "libs/web-ui/src/components/button/button.tsx",
-        "libs/web-ui/src/components/hue-picker/hue-picker.stories.tsx",
-        "libs/web-ui/src/components/icon/icon.stories.tsx",
-        "libs/web-ui/src/components/side-nav/side-nav.tsx",
-        "libs/web-ui/src/components/tab-bar/tab-bar.stories.tsx",
-        "libs/web-ui/src/components/tab-bar/tab-bar.tsx",
-        "libs/web-ui/src/primitives/badge/badge.tsx",
-        "libs/web-ui/src/primitives/button/button.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-list.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-trigger.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-content.tsx",
-        "libs/web-ui/tests/e2e/steps/web-ui-components.steps.ts",
-        "libs/web-ui/tests/e2e/steps/web-ui.steps.ts",
-        "libs/web-ui/tests/unit/components/icon/icon.test.tsx",
-        "libs/web-ui/tests/unit/components/tab-bar/tab-bar.steps.tsx",
-        "libs/web-ui/tests/unit/components/tab-bar/tab-bar.test.tsx"
+        "apps/ayokoding-www-be-e2e/tests/e2e/crawl.spec.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/steps/content-tree-routes.steps.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/http.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/browser-progress.spec.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/design-fidelity.spec.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/content.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/courses.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/localdev.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/parity-tools.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/progress.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/tools.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/http.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/network.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/storage.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/theme-contrast.spec.ts",
+        "apps/ayokoding-www/assets/js/completion-on-a-real-lesson.dom.test.ts",
+        "apps/ayokoding-www/assets/js/learn-card-progress.dom.test.ts",
+        "apps/ayokoding-www/assets/js/progress.test.ts",
+        "apps/ayokoding-www/assets/js/search-dialog.dom.test.ts",
+        "apps/ose-www-be-e2e/src/steps/helpers.ts",
+        "libs/ts-web-ui/src/bdd-harness.stories.tsx",
+        "libs/ts-web-ui/src/components/alert/alert.tsx",
+        "libs/ts-web-ui/src/components/alert/alert-title.tsx",
+        "libs/ts-web-ui/src/components/alert/alert-description.tsx",
+        "libs/ts-web-ui/src/components/badge/badge.tsx",
+        "libs/ts-web-ui/src/components/button/button.tsx",
+        "libs/ts-web-ui/src/components/hue-picker/hue-picker.stories.tsx",
+        "libs/ts-web-ui/src/components/icon/icon.stories.tsx",
+        "libs/ts-web-ui/src/components/side-nav/side-nav.tsx",
+        "libs/ts-web-ui/src/components/tab-bar/tab-bar.stories.tsx",
+        "libs/ts-web-ui/src/components/tab-bar/tab-bar.tsx",
+        "libs/ts-web-ui/src/primitives/badge/badge.tsx",
+        "libs/ts-web-ui/src/primitives/button/button.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-list.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-content.tsx",
+        "libs/ts-web-ui/tests/e2e/steps/web-ui-components.steps.ts",
+        "libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts",
+        "libs/ts-web-ui/tests/unit/components/icon/icon.test.tsx",
+        "libs/ts-web-ui/tests/unit/components/tab-bar/tab-bar.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/tab-bar/tab-bar.test.tsx"
       ],
       "rules": {
         // Separate type and runtime imports satisfy the top-level type import rule while same-kind duplicates remain errors.
@@ -1041,27 +1041,27 @@
     {
       // These Node-hosted test runners use Node globals; browser callback globals remain checked.
       "files": [
-        "apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/fragment-evidence.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/origin.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/servers.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/tree.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/witness.ts",
-        "apps/ayokoding-web-fe-e2e/browser-fonts.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/servers.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/witness.ts",
-        "apps/ayokoding-web/tests/unit/build-assets.unit.test.ts",
-        "apps/ose-web-be-e2e/src/steps/common.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/content-api.steps.ts",
-        "apps/ose-web-be-e2e/src/steps/http-contract.steps.ts"
+        "apps/ayokoding-www-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/fragment-evidence.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/origin.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/servers.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/tree.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/witness.ts",
+        "apps/ayokoding-www-fe-e2e/browser-fonts.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/servers.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/witness.ts",
+        "apps/ayokoding-www/tests/unit/build-assets.unit.test.ts",
+        "apps/ose-www-be-e2e/src/steps/common.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/content-api.steps.ts",
+        "apps/ose-www-be-e2e/src/steps/http-contract.steps.ts"
       ],
       "env": { "node": true }
     },
     {
       "files": [
-        "libs/web-ui/src/components/alert/alert.tsx",
-        "libs/web-ui/src/components/alert/alert-title.tsx",
-        "libs/web-ui/src/components/alert/alert-description.tsx"
+        "libs/ts-web-ui/src/components/alert/alert.tsx",
+        "libs/ts-web-ui/src/components/alert/alert-title.tsx",
+        "libs/ts-web-ui/src/components/alert/alert-description.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1072,7 +1072,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/badge/badge.tsx"],
+      "files": ["libs/ts-web-ui/src/components/badge/badge.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1082,7 +1082,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/button/button.tsx"],
+      "files": ["libs/ts-web-ui/src/components/button/button.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1093,12 +1093,12 @@
     },
     {
       "files": [
-        "libs/web-ui/src/components/card/card.tsx",
-        "libs/web-ui/src/components/card/card-header.tsx",
-        "libs/web-ui/src/components/card/card-title.tsx",
-        "libs/web-ui/src/components/card/card-description.tsx",
-        "libs/web-ui/src/components/card/card-content.tsx",
-        "libs/web-ui/src/components/card/card-footer.tsx"
+        "libs/ts-web-ui/src/components/card/card.tsx",
+        "libs/ts-web-ui/src/components/card/card-header.tsx",
+        "libs/ts-web-ui/src/components/card/card-title.tsx",
+        "libs/ts-web-ui/src/components/card/card-description.tsx",
+        "libs/ts-web-ui/src/components/card/card-content.tsx",
+        "libs/ts-web-ui/src/components/card/card-footer.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1110,17 +1110,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/components/dialog/dialog.tsx",
-        "libs/web-ui/src/components/dialog/dialog-trigger.tsx",
-        "libs/web-ui/src/components/dialog/dialog-portal.tsx",
-        "libs/web-ui/src/components/dialog/dialog-close.tsx",
-        "libs/web-ui/src/components/dialog/dialog-overlay.tsx",
-        "libs/web-ui/src/components/dialog/dialog-content.tsx",
-        "libs/web-ui/src/components/dialog/dialog-content-close.tsx",
-        "libs/web-ui/src/components/dialog/dialog-header.tsx",
-        "libs/web-ui/src/components/dialog/dialog-footer.tsx",
-        "libs/web-ui/src/components/dialog/dialog-title.tsx",
-        "libs/web-ui/src/components/dialog/dialog-description.tsx"
+        "libs/ts-web-ui/src/components/dialog/dialog.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-trigger.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-portal.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-close.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-overlay.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-content.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-content-close.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-header.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-footer.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-title.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-description.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1146,7 +1146,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/input/input.tsx"],
+      "files": ["libs/ts-web-ui/src/components/input/input.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1156,7 +1156,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/label/label.tsx"],
+      "files": ["libs/ts-web-ui/src/components/label/label.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1166,7 +1166,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/textarea/textarea.tsx"],
+      "files": ["libs/ts-web-ui/src/components/textarea/textarea.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1176,7 +1176,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/badge/badge.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/badge/badge.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1186,7 +1186,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/button/button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/button/button.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1197,13 +1197,13 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/card/card.tsx",
-        "libs/web-ui/src/primitives/card/card-header.tsx",
-        "libs/web-ui/src/primitives/card/card-title.tsx",
-        "libs/web-ui/src/primitives/card/card-description.tsx",
-        "libs/web-ui/src/primitives/card/card-action.tsx",
-        "libs/web-ui/src/primitives/card/card-content.tsx",
-        "libs/web-ui/src/primitives/card/card-footer.tsx"
+        "libs/ts-web-ui/src/primitives/card/card.tsx",
+        "libs/ts-web-ui/src/primitives/card/card-header.tsx",
+        "libs/ts-web-ui/src/primitives/card/card-title.tsx",
+        "libs/ts-web-ui/src/primitives/card/card-description.tsx",
+        "libs/ts-web-ui/src/primitives/card/card-action.tsx",
+        "libs/ts-web-ui/src/primitives/card/card-content.tsx",
+        "libs/ts-web-ui/src/primitives/card/card-footer.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1214,7 +1214,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1224,7 +1224,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1235,17 +1235,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/command/command.tsx",
-        "libs/web-ui/src/primitives/command/command-dialog.tsx",
-        "libs/web-ui/src/primitives/command/command-dialog-header.tsx",
-        "libs/web-ui/src/primitives/command/command-input.tsx",
-        "libs/web-ui/src/primitives/command/command-list.tsx",
-        "libs/web-ui/src/primitives/command/command-empty.tsx",
-        "libs/web-ui/src/primitives/command/command-group.tsx",
-        "libs/web-ui/src/primitives/command/command-separator.tsx",
-        "libs/web-ui/src/primitives/command/command-item.tsx",
-        "libs/web-ui/src/primitives/command/command-shortcut.tsx",
-        "libs/web-ui/src/primitives/command/command-root.tsx"
+        "libs/ts-web-ui/src/primitives/command/command.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-dialog.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-dialog-header.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-input.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-list.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-empty.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-group.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-separator.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-item.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-shortcut.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-root.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1272,17 +1272,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dialog/dialog.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-trigger.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-portal.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-close.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-overlay.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-content.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-content-close.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-header.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-footer.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-title.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-description.tsx"
+        "libs/ts-web-ui/src/primitives/dialog/dialog.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-portal.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-close.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-overlay.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-content.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-content-close.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-header.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-footer.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-title.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-description.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1309,25 +1309,25 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-portal.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-trigger.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-content.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-group.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-checkbox-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-group.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-label.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-separator.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-shortcut.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-trigger.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-content.tsx"
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-portal.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-content.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-group.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-checkbox-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-group.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-label.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-separator.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-shortcut.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-content.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1360,8 +1360,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/resizable-panel/resizable-panel.tsx",
-        "libs/web-ui/src/primitives/resizable-panel/resizable-handle.tsx"
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-panel.tsx",
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-handle.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1373,8 +1373,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/scroll-area/scroll-area.tsx",
-        "libs/web-ui/src/primitives/scroll-area/scroll-bar.tsx"
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-area.tsx",
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-bar.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1390,7 +1390,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/separator/separator.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/separator/separator.tsx"],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
         "react/jsx-props-no-spreading": [
@@ -1406,17 +1406,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/sheet/sheet.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-trigger.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-close.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-portal.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-overlay.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-content.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-content-close.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-header.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-footer.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-title.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-description.tsx"
+        "libs/ts-web-ui/src/primitives/sheet/sheet.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-close.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-portal.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-overlay.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-content.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-content-close.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-header.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-footer.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-title.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-description.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1443,13 +1443,13 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/table/table.tsx",
-        "libs/web-ui/src/primitives/table/table-header.tsx",
-        "libs/web-ui/src/primitives/table/table-body.tsx",
-        "libs/web-ui/src/primitives/table/table-row.tsx",
-        "libs/web-ui/src/primitives/table/table-head.tsx",
-        "libs/web-ui/src/primitives/table/table-cell.tsx",
-        "libs/web-ui/src/primitives/table/table-caption.tsx"
+        "libs/ts-web-ui/src/primitives/table/table.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-header.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-body.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-head.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-cell.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-caption.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1466,10 +1466,10 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/tabs/tabs.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-list.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-trigger.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-content.tsx"
+        "libs/ts-web-ui/src/primitives/tabs/tabs.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-list.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-content.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1486,10 +1486,10 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/tooltip/tooltip.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip-root.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip-trigger.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip-content.tsx"
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip-root.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip-content.tsx"
       ],
       "rules": {
         // Component Patterns require forwarding the declared native or framework props through this wrapper.
@@ -1510,7 +1510,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/bdd-harness.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/bdd-harness.stories.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1520,7 +1520,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/button/button.tsx"],
+      "files": ["libs/ts-web-ui/src/components/button/button.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1530,7 +1530,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card.stories.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1541,17 +1541,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/components/dialog/dialog.tsx",
-        "libs/web-ui/src/components/dialog/dialog-trigger.tsx",
-        "libs/web-ui/src/components/dialog/dialog-portal.tsx",
-        "libs/web-ui/src/components/dialog/dialog-close.tsx",
-        "libs/web-ui/src/components/dialog/dialog-overlay.tsx",
-        "libs/web-ui/src/components/dialog/dialog-content.tsx",
-        "libs/web-ui/src/components/dialog/dialog-content-close.tsx",
-        "libs/web-ui/src/components/dialog/dialog-header.tsx",
-        "libs/web-ui/src/components/dialog/dialog-footer.tsx",
-        "libs/web-ui/src/components/dialog/dialog-title.tsx",
-        "libs/web-ui/src/components/dialog/dialog-description.tsx"
+        "libs/ts-web-ui/src/components/dialog/dialog.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-trigger.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-portal.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-close.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-overlay.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-content.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-content-close.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-header.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-footer.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-title.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-description.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1576,7 +1576,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/info-tip/info-tip.tsx"],
+      "files": ["libs/ts-web-ui/src/components/info-tip/info-tip.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1586,7 +1586,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/label/label.tsx"],
+      "files": ["libs/ts-web-ui/src/components/label/label.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1596,7 +1596,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/sheet/sheet.tsx", "libs/web-ui/src/components/sheet/sheet-panel.tsx"],
+      "files": ["libs/ts-web-ui/src/components/sheet/sheet.tsx", "libs/ts-web-ui/src/components/sheet/sheet-panel.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1611,7 +1611,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/badge/badge.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/badge/badge.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1621,7 +1621,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/button/button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/button/button.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1631,7 +1631,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card.stories.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1641,7 +1641,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1651,7 +1651,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1661,7 +1661,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command.stories.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1680,17 +1680,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/command/command.tsx",
-        "libs/web-ui/src/primitives/command/command-dialog.tsx",
-        "libs/web-ui/src/primitives/command/command-dialog-header.tsx",
-        "libs/web-ui/src/primitives/command/command-input.tsx",
-        "libs/web-ui/src/primitives/command/command-list.tsx",
-        "libs/web-ui/src/primitives/command/command-empty.tsx",
-        "libs/web-ui/src/primitives/command/command-group.tsx",
-        "libs/web-ui/src/primitives/command/command-separator.tsx",
-        "libs/web-ui/src/primitives/command/command-item.tsx",
-        "libs/web-ui/src/primitives/command/command-shortcut.tsx",
-        "libs/web-ui/src/primitives/command/command-root.tsx"
+        "libs/ts-web-ui/src/primitives/command/command.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-dialog.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-dialog-header.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-input.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-list.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-empty.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-group.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-separator.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-item.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-shortcut.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-root.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1722,17 +1722,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dialog/dialog.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-trigger.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-portal.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-close.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-overlay.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-content.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-content-close.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-header.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-footer.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-title.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-description.tsx"
+        "libs/ts-web-ui/src/primitives/dialog/dialog.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-portal.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-close.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-overlay.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-content.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-content-close.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-header.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-footer.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-title.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-description.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1758,8 +1758,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu.stories.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-story-account-menu-content.tsx"
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu.stories.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-story-account-menu-content.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1771,23 +1771,23 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-portal.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-trigger.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-content.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-group.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-checkbox-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-group.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-label.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-separator.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-shortcut.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-trigger.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-content.tsx"
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-portal.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-content.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-group.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-checkbox-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-group.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-label.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-separator.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-shortcut.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-content.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1819,8 +1819,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/scroll-area/scroll-area.stories.tsx",
-        "libs/web-ui/src/primitives/scroll-area/scroll-area-tag-row.tsx"
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-area.stories.tsx",
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-area-tag-row.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1832,8 +1832,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/scroll-area/scroll-area.tsx",
-        "libs/web-ui/src/primitives/scroll-area/scroll-bar.tsx"
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-area.tsx",
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-bar.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1857,7 +1857,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/separator/separator.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/separator/separator.stories.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1867,7 +1867,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/separator/separator.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/separator/separator.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1878,17 +1878,17 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/sheet/sheet.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-trigger.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-close.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-portal.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-overlay.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-content.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-content-close.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-header.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-footer.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-title.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-description.tsx"
+        "libs/ts-web-ui/src/primitives/sheet/sheet.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-close.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-portal.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-overlay.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-content.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-content-close.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-header.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-footer.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-title.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-description.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1915,11 +1915,11 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/table/table.stories.tsx",
-        "libs/web-ui/src/primitives/table/table-story-heading-row.tsx",
-        "libs/web-ui/src/primitives/table/table-story-tokyo-row.tsx",
-        "libs/web-ui/src/primitives/table/table-story-empty-row.tsx",
-        "libs/web-ui/src/primitives/table/table-story-singapore-row.tsx"
+        "libs/ts-web-ui/src/primitives/table/table.stories.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-heading-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-tokyo-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-empty-row.tsx",
+        "libs/ts-web-ui/src/primitives/table/table-story-singapore-row.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1930,7 +1930,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs.stories.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1941,10 +1941,10 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/tabs/tabs.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-list.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-trigger.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs-content.tsx"
+        "libs/ts-web-ui/src/primitives/tabs/tabs.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-list.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs-content.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1969,10 +1969,10 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/tooltip/tooltip.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip-root.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip-trigger.tsx",
-        "libs/web-ui/src/primitives/tooltip/tooltip-content.tsx"
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip-root.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip-trigger.tsx",
+        "libs/ts-web-ui/src/primitives/tooltip/tooltip-content.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -1988,7 +1988,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/badge/badge.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/badge/badge.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -1998,7 +1998,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/button/button.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/button/button.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2008,7 +2008,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/card/card.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/card/card.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2018,7 +2018,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/icon/icon.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/icon/icon.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2028,7 +2028,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/input/input.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/input/input.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2038,7 +2038,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/label/label.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/label/label.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2048,7 +2048,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/scroll-to-top/scroll-to-top.unit.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/scroll-to-top/scroll-to-top.unit.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2058,7 +2058,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/search-component/search-component.unit.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/search-component/search-component.unit.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2068,7 +2068,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/textarea/textarea.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/textarea/textarea.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2078,7 +2078,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/components/theme-toggle/theme-toggle.unit.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/components/theme-toggle/theme-toggle.unit.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2088,7 +2088,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/code-block/code-block.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/code-block/code-block.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2098,7 +2098,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/code-block/copy-button.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/code-block/copy-button.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2108,7 +2108,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/scroll-area/scroll-area.scenario.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/scroll-area/scroll-area.scenario.test.tsx"],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
         "react/forbid-component-props": [
@@ -2119,11 +2119,11 @@
     },
     {
       "files": [
-        "libs/web-ui/tests/unit/primitives/table/table.test.tsx",
-        "libs/web-ui/tests/unit/primitives/table/table-test-custom-heading-row.tsx",
-        "libs/web-ui/tests/unit/primitives/table/table-test-custom-heading-section.tsx",
-        "libs/web-ui/tests/unit/primitives/table/table-test-custom-body-section.tsx",
-        "libs/web-ui/tests/unit/primitives/table/table-test-custom-data-row.tsx"
+        "libs/ts-web-ui/tests/unit/primitives/table/table.test.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/table/table-test-custom-heading-row.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/table/table-test-custom-heading-section.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/table/table-test-custom-body-section.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/table/table-test-custom-data-row.tsx"
       ],
       "rules": {
         // Component Patterns require the declared className consumer override API; style remains forbidden.
@@ -2143,13 +2143,13 @@
     },
     {
       "files": [
-        "apps/ayokoding-web-be-e2e/tests/e2e/steps/entry-pages-http.steps.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/tree.ts",
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/witness.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/steps/entry-pages.steps.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/witness.ts",
-        "apps/ose-web-be-e2e/src/steps/http-contract.steps.ts"
+        "apps/ayokoding-www-be-e2e/tests/e2e/steps/entry-pages-http.steps.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/steps/url-compatibility.steps.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/tree.ts",
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/witness.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/steps/entry-pages.steps.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/witness.ts",
+        "apps/ose-www-be-e2e/src/steps/http-contract.steps.ts"
       ],
       "rules": {
         // Node-hosted Playwright fixtures read test inputs and resolve their local paths.
@@ -2158,27 +2158,27 @@
     },
     {
       "files": [
-        "libs/web-ui/tests/unit/components/alert/alert.steps.tsx",
-        "libs/web-ui/tests/unit/components/app-header/app-header.steps.tsx",
-        "libs/web-ui/tests/unit/components/badge/badge.steps.tsx",
-        "libs/web-ui/tests/unit/components/button/button.steps.tsx",
-        "libs/web-ui/tests/unit/components/card/card.steps.tsx",
-        "libs/web-ui/tests/unit/components/dialog/dialog.steps.tsx",
-        "libs/web-ui/tests/unit/components/hue-picker/hue-picker.steps.tsx",
-        "libs/web-ui/tests/unit/components/icon/icon.steps.tsx",
-        "libs/web-ui/tests/unit/components/info-tip/info-tip.steps.tsx",
-        "libs/web-ui/tests/unit/components/input/input.steps.tsx",
-        "libs/web-ui/tests/unit/components/label/label.steps.tsx",
-        "libs/web-ui/tests/unit/components/progress-ring/progress-ring.steps.tsx",
-        "libs/web-ui/tests/unit/components/sheet/sheet.steps.tsx",
-        "libs/web-ui/tests/unit/components/side-nav/side-nav.steps.tsx",
-        "libs/web-ui/tests/unit/components/stat-card/stat-card.steps.tsx",
-        "libs/web-ui/tests/unit/components/tab-bar/tab-bar.steps.tsx",
-        "libs/web-ui/tests/unit/components/textarea/textarea.steps.tsx",
-        "libs/web-ui/tests/unit/components/toggle/toggle.steps.tsx",
-        "libs/web-ui/tests/unit/primitives/code-block/code-block.steps.tsx",
-        "libs/web-ui/tests/unit/primitives/code-block/copy-button.steps.tsx",
-        "libs/web-ui/tests/unit/primitives/resizable-panel/resizable-panel.steps.tsx"
+        "libs/ts-web-ui/tests/unit/components/alert/alert.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/app-header/app-header.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/badge/badge.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/button/button.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/card/card.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/dialog/dialog.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/hue-picker/hue-picker.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/icon/icon.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/info-tip/info-tip.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/input/input.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/label/label.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/progress-ring/progress-ring.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/sheet/sheet.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/side-nav/side-nav.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/stat-card/stat-card.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/tab-bar/tab-bar.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/textarea/textarea.steps.tsx",
+        "libs/ts-web-ui/tests/unit/components/toggle/toggle.steps.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/code-block/code-block.steps.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/code-block/copy-button.steps.tsx",
+        "libs/ts-web-ui/tests/unit/primitives/resizable-panel/resizable-panel.steps.tsx"
       ],
       "rules": {
         // Vitest resolves Gherkin feature files in Node before running jsdom scenarios.
@@ -2186,7 +2186,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-be-e2e/tests/e2e/support/servers.ts"],
+      "files": ["apps/ayokoding-www-be-e2e/tests/e2e/support/servers.ts"],
       "rules": {
         // The HTTP test host starts the local server and checks its loopback port.
         "import/no-nodejs-modules": ["error", { "allow": ["node:child_process", "node:fs", "node:net", "node:path"] }]
@@ -2194,8 +2194,8 @@
     },
     {
       "files": [
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/fragment-evidence.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/hashes.ts"
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/fragment-evidence.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/hashes.ts"
       ],
       "rules": {
         // Node-hosted fixtures hash and read local evidence files.
@@ -2203,35 +2203,35 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/parity-tools.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/parity-tools.steps.ts"],
       "rules": {
         // Node-hosted parity steps run the local command and manage screenshot fixtures.
         "import/no-nodejs-modules": ["error", { "allow": ["node:child_process", "node:fs", "node:os", "node:path"] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/browser-fonts.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/browser-fonts.ts"],
       "rules": {
         // The Playwright launch configuration resolves its font configuration in Node.
         "import/no-nodejs-modules": ["error", { "allow": ["node:path"] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/browser-fonts.test.mjs"],
+      "files": ["apps/ayokoding-www-fe-e2e/browser-fonts.test.mjs"],
       "rules": {
         // The font configuration check runs under node --test in test:quick, on the Node host.
         "import/no-nodejs-modules": ["error", { "allow": ["node:assert", "node:fs/promises", "node:test"] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/localdev.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/localdev.steps.ts"],
       "rules": {
         // Local-development steps create and inspect a temporary fixture in the Node test host.
         "import/no-nodejs-modules": ["error", { "allow": ["node:fs", "node:os", "node:path"] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/support/servers.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/support/servers.ts"],
       "rules": {
         // The Node-hosted browser test fixture launches local servers and probes loopback listeners.
         "import/no-nodejs-modules": [
@@ -2241,7 +2241,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web/tests/unit/build-assets.unit.test.ts"],
+      "files": ["apps/ayokoding-www/tests/unit/build-assets.unit.test.ts"],
       "rules": {
         // The Node unit test runs the asset build script and inspects its temporary fixture.
         "import/no-nodejs-modules": [
@@ -2251,21 +2251,21 @@
       }
     },
     {
-      "files": ["apps/ose-web-be-e2e/src/steps/common.steps.ts", "apps/ose-web-be-e2e/src/steps/content-api.steps.ts"],
+      "files": ["apps/ose-www-be-e2e/src/steps/common.steps.ts", "apps/ose-www-be-e2e/src/steps/content-api.steps.ts"],
       "rules": {
         // HTTP step fixtures read source metadata through Node filesystem and path APIs.
         "import/no-nodejs-modules": ["error", { "allow": ["node:fs/promises", "node:path"] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-be-e2e/tests/e2e/crawl.spec.ts"],
+      "files": ["apps/ayokoding-www-be-e2e/tests/e2e/crawl.spec.ts"],
       "rules": {
         // The crawler spec owns a loopback HTTP stub.
         "import/no-nodejs-modules": ["error", { "allow": ["node:http"] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/design-fidelity.spec.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/design-fidelity.spec.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2275,7 +2275,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/courses.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/courses.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2301,14 +2301,14 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/entry-pages.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/entry-pages.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [{ "from": "lib", "name": ["Element"] }] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/parity-tools.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/parity-tools.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2318,7 +2318,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/search.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/search.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2328,7 +2328,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/shell.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/shell.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2354,7 +2354,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/tools.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/tools.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2380,7 +2380,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/support/contrast.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/support/contrast.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2390,14 +2390,14 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/theme-contrast.spec.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/theme-contrast.spec.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [{ "from": "lib", "name": ["Element"] }] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web/assets/js/completion-on-a-real-lesson.dom.test.ts"],
+      "files": ["apps/ayokoding-www/assets/js/completion-on-a-real-lesson.dom.test.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2407,7 +2407,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web/assets/js/progress.ts"],
+      "files": ["apps/ayokoding-www/assets/js/progress.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2434,7 +2434,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web/assets/js/shell.ts"],
+      "files": ["apps/ayokoding-www/assets/js/shell.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2451,7 +2451,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web/assets/js/swap-focus.ts"],
+      "files": ["apps/ayokoding-www/assets/js/swap-focus.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2461,7 +2461,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/bdd-harness.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/bdd-harness.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2476,7 +2476,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/alert/alert-description.tsx"],
+      "files": ["libs/ts-web-ui/src/components/alert/alert-description.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2503,7 +2503,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/alert/alert-title.tsx"],
+      "files": ["libs/ts-web-ui/src/components/alert/alert-title.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2530,7 +2530,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/alert/alert.tsx"],
+      "files": ["libs/ts-web-ui/src/components/alert/alert.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2557,7 +2557,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/app-header/app-header.tsx"],
+      "files": ["libs/ts-web-ui/src/components/app-header/app-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2567,7 +2567,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/badge/badge.tsx"],
+      "files": ["libs/ts-web-ui/src/components/badge/badge.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2594,7 +2594,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/button/button.tsx"],
+      "files": ["libs/ts-web-ui/src/components/button/button.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2621,7 +2621,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card-content.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card-content.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2648,7 +2648,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card-description.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card-description.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2675,7 +2675,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card-footer.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card-footer.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2702,7 +2702,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card-header.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2729,7 +2729,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card-title.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card-title.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2756,7 +2756,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/card/card.tsx"],
+      "files": ["libs/ts-web-ui/src/components/card/card.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2783,7 +2783,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-close.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-close.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2800,8 +2800,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/components/dialog/dialog-content.tsx",
-        "libs/web-ui/src/components/dialog/dialog-content-close.tsx"
+        "libs/ts-web-ui/src/components/dialog/dialog-content.tsx",
+        "libs/ts-web-ui/src/components/dialog/dialog-content-close.tsx"
       ],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
@@ -2818,7 +2818,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-description.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-description.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2834,7 +2834,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-footer.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-footer.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2861,7 +2861,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-header.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2888,7 +2888,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-overlay.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-overlay.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2904,7 +2904,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-portal.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-portal.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2920,7 +2920,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-title.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-title.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2936,7 +2936,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2952,7 +2952,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/dialog/dialog.tsx"],
+      "files": ["libs/ts-web-ui/src/components/dialog/dialog.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2968,7 +2968,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/icon/icon.tsx"],
+      "files": ["libs/ts-web-ui/src/components/icon/icon.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -2983,7 +2983,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/input/input.tsx"],
+      "files": ["libs/ts-web-ui/src/components/input/input.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3010,7 +3010,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/label/label.tsx"],
+      "files": ["libs/ts-web-ui/src/components/label/label.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3026,7 +3026,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/sheet/sheet.tsx", "libs/web-ui/src/components/sheet/sheet-panel.tsx"],
+      "files": ["libs/ts-web-ui/src/components/sheet/sheet.tsx", "libs/ts-web-ui/src/components/sheet/sheet-panel.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3041,7 +3041,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/textarea/textarea.tsx"],
+      "files": ["libs/ts-web-ui/src/components/textarea/textarea.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3068,7 +3068,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/badge/badge.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/badge/badge.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3095,7 +3095,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/button/button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/button/button.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3122,7 +3122,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card-action.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card-action.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3149,7 +3149,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card-content.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card-content.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3176,7 +3176,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card-description.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card-description.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3203,7 +3203,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card-footer.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card-footer.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3230,7 +3230,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card-header.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3257,7 +3257,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card-title.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card-title.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3284,7 +3284,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/card/card.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/card/card.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3311,7 +3311,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3331,7 +3331,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3358,7 +3358,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3377,7 +3377,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3405,8 +3405,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/command/command-dialog.tsx",
-        "libs/web-ui/src/primitives/command/command-dialog-header.tsx"
+        "libs/ts-web-ui/src/primitives/command/command-dialog.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-dialog-header.tsx"
       ],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
@@ -3422,7 +3422,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-empty.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-empty.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3450,7 +3450,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-group.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-group.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3478,7 +3478,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-input.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-input.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3506,7 +3506,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-item.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-item.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3534,7 +3534,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-list.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-list.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3562,7 +3562,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-root.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-root.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3577,7 +3577,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-separator.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-separator.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3605,7 +3605,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-shortcut.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-shortcut.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3632,7 +3632,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-close.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-close.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3649,8 +3649,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dialog/dialog-content.tsx",
-        "libs/web-ui/src/primitives/dialog/dialog-content-close.tsx"
+        "libs/ts-web-ui/src/primitives/dialog/dialog-content.tsx",
+        "libs/ts-web-ui/src/primitives/dialog/dialog-content-close.tsx"
       ],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
@@ -3667,7 +3667,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-description.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-description.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3683,7 +3683,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-footer.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-footer.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3710,7 +3710,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-header.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3737,7 +3737,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-overlay.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-overlay.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3753,7 +3753,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-portal.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-portal.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3769,7 +3769,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-title.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-title.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3785,7 +3785,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3801,7 +3801,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dialog/dialog.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dialog/dialog.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3818,8 +3818,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-checkbox-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx"
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-checkbox-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-check-mark.tsx"
       ],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
@@ -3840,7 +3840,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-content.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-content.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3856,7 +3856,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-group.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-group.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3872,7 +3872,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-item.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-item.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3888,7 +3888,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-label.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-label.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3904,7 +3904,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-portal.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-portal.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3920,7 +3920,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-group.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-group.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3941,8 +3941,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-item.tsx",
-        "libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx"
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-item.tsx",
+        "libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-radio-mark.tsx"
       ],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
@@ -3959,7 +3959,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-separator.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-separator.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -3975,7 +3975,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-shortcut.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-shortcut.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4002,7 +4002,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-content.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-content.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4022,7 +4022,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4042,7 +4042,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-sub.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-sub.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4058,7 +4058,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4074,7 +4074,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/dropdown-menu/dropdown-menu.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/dropdown-menu/dropdown-menu.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4090,7 +4090,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/resizable-panel/resizable-handle.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/resizable-panel/resizable-handle.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4105,7 +4105,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/resizable-panel/resizable-panel.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/resizable-panel/resizable-panel.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4132,7 +4132,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/scroll-area/scroll-area.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/scroll-area/scroll-area.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4148,7 +4148,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/scroll-area/scroll-bar.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/scroll-area/scroll-bar.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4168,7 +4168,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/separator/separator.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/separator/separator.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4184,7 +4184,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-close.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-close.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4201,8 +4201,8 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/sheet/sheet-content.tsx",
-        "libs/web-ui/src/primitives/sheet/sheet-content-close.tsx"
+        "libs/ts-web-ui/src/primitives/sheet/sheet-content.tsx",
+        "libs/ts-web-ui/src/primitives/sheet/sheet-content-close.tsx"
       ],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
@@ -4219,7 +4219,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-description.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-description.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4235,7 +4235,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-footer.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-footer.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4262,7 +4262,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-header.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4289,7 +4289,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-overlay.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-overlay.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4305,7 +4305,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-portal.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-portal.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4321,7 +4321,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-title.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-title.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4337,7 +4337,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4353,7 +4353,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/sheet/sheet.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/sheet/sheet.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4369,7 +4369,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table-body.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table-body.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4396,7 +4396,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table-caption.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table-caption.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4423,7 +4423,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table-cell.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table-cell.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4450,7 +4450,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table-head.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table-head.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4477,7 +4477,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table-header.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table-header.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4504,7 +4504,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table-row.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table-row.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4531,7 +4531,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/table/table.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/table/table.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4558,7 +4558,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs-content.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs-content.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4574,7 +4574,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs-list.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs-list.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4590,7 +4590,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4606,7 +4606,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4622,7 +4622,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tooltip/tooltip-content.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tooltip/tooltip-content.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4638,7 +4638,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tooltip/tooltip-root.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tooltip/tooltip-root.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4654,7 +4654,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tooltip/tooltip-trigger.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tooltip/tooltip-trigger.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4670,7 +4670,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tooltip/tooltip.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tooltip/tooltip.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4686,7 +4686,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/e2e/steps/components-visual.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4702,7 +4702,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/e2e/steps/web-ui.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4728,7 +4728,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/code-block/copy-button.steps.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/code-block/copy-button.steps.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4738,7 +4738,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/dropdown-menu/dropdown-menu.scenario.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/dropdown-menu/dropdown-menu.scenario.test.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4753,7 +4753,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/resizable-panel/resizable-panel.steps.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/resizable-panel/resizable-panel.steps.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4763,7 +4763,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/resizable-panel/resizable-panel.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/resizable-panel/resizable-panel.test.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4774,9 +4774,9 @@
     },
     {
       "files": [
-        "apps/ayokoding-web-be-e2e/tests/e2e/support/env.ts",
-        "apps/ayokoding-web-fe-e2e/tests/e2e/support/env.ts",
-        "apps/ose-web-be-e2e/src/steps/env.ts"
+        "apps/ayokoding-www-be-e2e/tests/e2e/support/env.ts",
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/env.ts",
+        "apps/ose-www-be-e2e/src/steps/env.ts"
       ],
       "env": { "node": true },
       "rules": {
@@ -4786,21 +4786,21 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/playwright.fixture.config.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/playwright.fixture.config.ts"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/playwright.real-corpus.config.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/playwright.real-corpus.config.ts"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [] }]
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/progress.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/progress.steps.ts"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4815,7 +4815,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-web-fe-e2e/tests/e2e/steps/routes.steps.ts"],
+      "files": ["apps/ayokoding-www-fe-e2e/tests/e2e/steps/routes.steps.ts"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4830,28 +4830,28 @@
       }
     },
     {
-      "files": ["libs/web-ui/.storybook/main.ts"],
+      "files": ["libs/ts-web-ui/.storybook/main.ts"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [] }]
       }
     },
     {
-      "files": ["libs/web-ui/src/components/alert/alert.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/components/alert/alert.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [] }]
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, DOM, and Playwright declare these types as mutable; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": ["error", { "allow": [] }]
       }
     },
     {
-      "files": ["libs/web-ui/.storybook/main.ts"],
+      "files": ["libs/ts-web-ui/.storybook/main.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4881,7 +4881,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/bdd-harness/bdd-harness.tsx"],
+      "files": ["libs/ts-web-ui/src/bdd-harness/bdd-harness.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4911,7 +4911,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/alert/alert.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/components/alert/alert.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4941,7 +4941,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/badge/badge.tsx"],
+      "files": ["libs/ts-web-ui/src/components/badge/badge.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4971,7 +4971,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/icon/icon.tsx"],
+      "files": ["libs/ts-web-ui/src/components/icon/icon.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5001,7 +5001,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5031,7 +5031,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5061,7 +5061,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5091,7 +5091,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5121,7 +5121,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-dialog.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-dialog.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5151,7 +5151,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-input.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-input.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5181,7 +5181,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-root.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-root.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5211,7 +5211,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-separator.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-separator.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5241,7 +5241,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/resizable-panel/resizable-handle.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/resizable-panel/resizable-handle.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5271,7 +5271,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/resizable-panel/resizable-panel.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/resizable-panel/resizable-panel.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5301,7 +5301,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/scroll-area/scroll-bar.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/scroll-area/scroll-bar.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5331,7 +5331,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/tabs/tabs.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/tabs/tabs.stories.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5361,7 +5361,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/e2e/steps/components-visual.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5391,7 +5391,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/e2e/steps/web-ui.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts"],
       "rules": {
         // The e2e probes write data attributes through the DOM dataset, which the DOM lib type declares mutable.
         "typescript/prefer-readonly-parameter-types": [
@@ -5407,7 +5407,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/primitives/code-block/copy-button.steps.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/primitives/code-block/copy-button.steps.tsx"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5438,11 +5438,11 @@
     },
     {
       "files": [
-        "libs/web-ui/src/primitives/command/command-root.tsx",
-        "libs/web-ui/src/primitives/command/command-input.tsx",
-        "libs/web-ui/src/primitives/command/command-separator.tsx",
-        "libs/web-ui/src/primitives/scroll-area/scroll-bar.tsx",
-        "libs/web-ui/src/primitives/tabs/tabs.stories.tsx"
+        "libs/ts-web-ui/src/primitives/command/command-root.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-input.tsx",
+        "libs/ts-web-ui/src/primitives/command/command-separator.tsx",
+        "libs/ts-web-ui/src/primitives/scroll-area/scroll-bar.tsx",
+        "libs/ts-web-ui/src/primitives/tabs/tabs.stories.tsx"
       ],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
@@ -5453,10 +5453,10 @@
     },
     {
       "files": [
-        "libs/web-ui/src/components/badge/badge.tsx",
-        "libs/web-ui/src/primitives/code-block/code-block.tsx",
-        "libs/web-ui/src/primitives/resizable-panel/resizable-handle.tsx",
-        "libs/web-ui/src/primitives/resizable-panel/resizable-panel.tsx"
+        "libs/ts-web-ui/src/components/badge/badge.tsx",
+        "libs/ts-web-ui/src/primitives/code-block/code-block.tsx",
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-handle.tsx",
+        "libs/ts-web-ui/src/primitives/resizable-panel/resizable-panel.tsx"
       ],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
@@ -5466,7 +5466,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/code-block.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/code-block.stories.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5481,7 +5481,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5490,7 +5490,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/code-block/copy-button.stories.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/code-block/copy-button.stories.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5504,7 +5504,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/bdd-harness/cases.tsx"],
+      "files": ["libs/ts-web-ui/src/bdd-harness/cases.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5519,9 +5519,9 @@
     },
     {
       "files": [
-        "libs/web-ui/src/bdd-harness/cases-widgets.tsx",
-        "libs/web-ui/src/bdd-harness/cases-composites.tsx",
-        "libs/web-ui/src/bdd-harness/bdd-harness.tsx"
+        "libs/ts-web-ui/src/bdd-harness/cases-widgets.tsx",
+        "libs/ts-web-ui/src/bdd-harness/cases-composites.tsx",
+        "libs/ts-web-ui/src/bdd-harness/bdd-harness.tsx"
       ],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
@@ -5531,7 +5531,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/unit/stories/story-render.test.tsx"],
+      "files": ["libs/ts-web-ui/tests/unit/stories/story-render.test.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5545,7 +5545,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/tests/e2e/steps/components-visual.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5554,7 +5554,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/primitives/command/command-dialog.tsx"],
+      "files": ["libs/ts-web-ui/src/primitives/command/command-dialog.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5563,7 +5563,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/.storybook/main.ts"],
+      "files": ["libs/ts-web-ui/.storybook/main.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -5572,7 +5572,7 @@
       }
     },
     {
-      "files": ["libs/web-ui/src/components/icon/icon.tsx"],
+      "files": ["libs/ts-web-ui/src/components/icon/icon.tsx"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",

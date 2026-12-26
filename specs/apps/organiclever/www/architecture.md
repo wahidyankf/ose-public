@@ -16,10 +16,10 @@ tracking anything.
 ```mermaid
 flowchart TD
     accTitle: System Context
-    accDescr: Visitor desktop, tablet, mobile leads to OrganicLever Web; OrganicLever Web leads to Vercel Edge Network; OrganicLever Web leads to web-ui and web-ui-token.
+    accDescr: Visitor desktop, tablet, mobile leads to OrganicLever Web; OrganicLever Web leads to Vercel Edge Network; OrganicLever Web leads to ts-web-ui and ts-web-ui-token.
     VISITOR[Visitor<br/>desktop, tablet,<br/>mobile] --> WWW[OrganicLever Web]
     WWW --> VERCEL[Vercel Edge Network]
-    WWW --> UI[web-ui and<br/>web-ui-token]
+    WWW --> UI[ts-web-ui and<br/>ts-web-ui-token]
     classDef default fill:#0173B2,stroke:#000000,color:#FFFFFF
 ```
 
@@ -40,7 +40,7 @@ One flat feature context under `src/features/`:
 | --------------- | ----------------------------------------- |
 | `home`          | coming-soon headline, paused-product note |
 
-Presentation reuses the shared `@open-sharia-enterprise/web-ui-token` colour tokens
+Presentation reuses the shared `@open-sharia-enterprise/ts-web-ui-token` colour tokens
 where trivial, so a visual change still belongs to the design system rather than to
 this app unless it is genuinely placeholder-specific.
 

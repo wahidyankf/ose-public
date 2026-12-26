@@ -10,7 +10,7 @@ authoring guidance.
 > **Plain-language summary**: This document records the architectural decisions made
 > during the `standardize-app-spec-trees` plan (2026-06-11). It explains why the spec
 > tree surface-naming convention changed from bare slugs (`be/`, `web/`, `cli/`) to
-> flat product-surface compound names (`ayokoding-web/`, `organiclever-www/`, etc.),
+> flat product-surface compound names (`ayokoding-www/`, `organiclever-www/`, etc.),
 > why `ose-app` and `ose-platform` spec trees were merged into a single `ose/` tree,
 > and why `build-tools` was renamed to `ayokoding-build-tools` rather than retired.
 
@@ -40,16 +40,16 @@ identifier (e.g. `organiclever`, `ayokoding`, `ose`).
 
 **Why**:
 
-- **Unambiguous at any depth**: `specs/apps/ayokoding/behavior/ayokoding-web/gherkin/`
+- **Unambiguous at any depth**: `specs/apps/ayokoding/behavior/ayokoding-www/gherkin/`
   is self-identifying. A developer who lands there via search knows the product without
   reading parent directories.
 - **Single naming rule, zero exceptions**: Every behaviour directory follows the same
   `<product>-<surface>` pattern regardless of whether it is a backend, frontend, CLI,
   or build-time surface. No special cases for single-surface apps.
 - **Consistent with existing compound naming**: The Nx project convention already uses
-  compound names (`ayokoding-web`, `organiclever-www`). Spec tree paths that mirror
+  compound names (`ayokoding-www`, `organiclever-www`). Spec tree paths that mirror
   those names are easier to cross-reference from project README files and step files.
-- **grep locality**: Searching for `ayokoding-web` uniquely identifies both the Nx
+- **grep locality**: Searching for `ayokoding-www` uniquely identifies both the Nx
   project and its spec path. Searching for `be/` matched dozens of unrelated paths.
 
 **Alternatives rejected**:
@@ -112,7 +112,7 @@ into another surface.
   coverage. Retiring it would leave those feature files without a home.
 - **Follows the `<product>-<surface>` rule**: `build-tools` is a surface type (CLI
   tooling), `ayokoding` is the product. The compound form `ayokoding-build-tools`
-  satisfies the same naming convention as `ayokoding-web` and `ayokoding-be`.
+  satisfies the same naming convention as `ayokoding-www` and `ayokoding-be`.
 - **Distinguishable from other surfaces**: `ayokoding-build-tools` covers content-pipeline
   tooling with its own feature set, distinct from the web and backend surfaces. Keeping it
   separate prevents feature file confusion.

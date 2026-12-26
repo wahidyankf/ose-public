@@ -55,8 +55,8 @@ const supported = (filename) => extensions.has(path.extname(filename)) || filena
  */
 function excludedPath(filename) {
   return (
-    (filename.startsWith("apps/ayokoding-web/content/") && filename.includes("/code/")) ||
-    (filename.startsWith("apps/ayokoding-web/content/") && !/\.mdx?$/u.test(filename)) ||
+    (filename.startsWith("apps/ayokoding-www/content/") && filename.includes("/code/")) ||
+    (filename.startsWith("apps/ayokoding-www/content/") && !/\.mdx?$/u.test(filename)) ||
     filename
       .split("/")
       .some(
@@ -169,10 +169,13 @@ export async function formatSafe({ root, toolRoot, paths, check = false, whole =
     const tailwind = realpathSync(copyPinnedTailwind(tools, input));
     const mappings = {
       tailwindcss: { root: tailwind, path: "index.css" },
-      "@open-sharia-enterprise/web-ui-token/src/tokens.css": { root: source, path: "libs/web-ui-token/src/tokens.css" },
-      "@open-sharia-enterprise/web-ui-token/src/organiclever.css": {
+      "@open-sharia-enterprise/ts-web-ui-token/src/tokens.css": {
         root: source,
-        path: "libs/web-ui-token/src/organiclever.css",
+        path: "libs/ts-web-ui-token/src/tokens.css",
+      },
+      "@open-sharia-enterprise/ts-web-ui-token/src/organiclever.css": {
+        root: source,
+        path: "libs/ts-web-ui-token/src/organiclever.css",
       },
     };
     const stylesheets = await rewriteSorting(config, source, css, mappings, tools);

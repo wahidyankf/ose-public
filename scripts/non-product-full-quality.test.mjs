@@ -1,31 +1,31 @@
-// Contract for the non-product full-quality workflow. Its jobs run ose-web nx targets on a fresh checkout, where
-// apps/ose-web/deps does not exist, because setup-elixir keeps third-party sources out of its cache. So each job that can
-// reach ose-web runs the ose-web:install target inside ./hippo run before its first such command. The e2e job's two
-// ose-web Playwright web servers also run `mix deps.get` before they start Phoenix; the install step still runs first.
+// Contract for the non-product full-quality workflow. Its jobs run ose-www nx targets on a fresh checkout, where
+// apps/ose-www/deps does not exist, because setup-elixir keeps third-party sources out of its cache. So each job that can
+// reach ose-www runs the ose-www:install target inside ./hippo run before its first such command. The e2e job's two
+// ose-www Playwright web servers also run `mix deps.get` before they start Phoenix; the install step still runs first.
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import { commandsOf, jobIds, readWorkflow, requireJob, runScripts } from "./scheduled-deploy-workflow.mjs";
 
 const WORKFLOW = ".github/workflows/non-product-full-quality.yml";
-const INSTALL = /\brun ose-web:install(?:\s|$)/u;
+const INSTALL = /\brun ose-www:install(?:\s|$)/u;
 const INSTALL_STEP = [
-  "      - name: Install the ose-web dependencies",
+  "      - name: Install the ose-www dependencies",
   "        run: >-",
-  "          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install",
+  "          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-www:install",
   "",
 ].join("\n");
 
 /**
- * Whether one shell command can run an ose-web target. It fails closed: an nx command reaches ose-web unless it runs
- * one named project outside ose-web, or names a project list with no ose-web and no glob pattern.
+ * Whether one shell command can run an ose-www target. It fails closed: an nx command reaches ose-www unless it runs
+ * one named project outside ose-www, or names a project list with no ose-www and no glob pattern.
  * @param {string} command - one shell command from a run step
- * @returns {boolean} true when the command can run an ose-web target
+ * @returns {boolean} true when the command can run an ose-www target
  */
 function reachesOseWeb(command) {
   if (INSTALL.test(command) || !/(?:^|\s)nx\s/u.test(command)) {
     return false;
   }
-  if (/(?<![\w-])ose-web/u.test(command)) {
+  if (/(?<![\w-])ose-www/u.test(command)) {
     return true;
   }
   if (/\bnx\s+run\s+[^\s:]+:/u.test(command)) {
@@ -39,9 +39,9 @@ function reachesOseWeb(command) {
 }
 
 /**
- * The jobs that can reach ose-web, and a problem for each whose install is missing, late, or outside ./hippo run.
+ * The jobs that can reach ose-www, and a problem for each whose install is missing, late, or outside ./hippo run.
  * @param {string} text - the workflow text to review
- * @returns {{ checked: string[], problems: string[] }} the jobs that reach ose-web, and the problems found
+ * @returns {{ checked: string[], problems: string[] }} the jobs that reach ose-www, and the problems found
  */
 export function reviewOseWebJobs(text) {
   const checked = [];
@@ -56,9 +56,9 @@ export function reviewOseWebJobs(text) {
     const install = commands.findIndex((command) => INSTALL.test(command));
     const installCommand = commands[install] ?? "";
     if (install === -1 || install > reaching) {
-      problems.push(`${id}: ose-web:install does not run before its first ose-web command`);
+      problems.push(`${id}: ose-www:install does not run before its first ose-www command`);
     } else if (!installCommand.includes("./hippo run")) {
-      problems.push(`${id}: ose-web:install runs outside ./hippo run`);
+      problems.push(`${id}: ose-www:install runs outside ./hippo run`);
     }
   }
   return { checked, problems };
@@ -74,7 +74,7 @@ function probe(run, options = {}) {
   const {
     install = true,
     installAfter = false,
-    installCommand = "./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install",
+    installCommand = "./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-www:install",
   } = options;
   const installStep = `      - name: Install\n        run: ${installCommand}\n`;
   const runStep = `      - name: Run\n        run: ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec ${run}\n`;
@@ -86,23 +86,26 @@ function probe(run, options = {}) {
 }
 
 const REACHING = [
-  "nx run ose-web:test:quick",
-  "nx run-many -t test:quick --projects ose-web",
-  "nx run-many -t test:quick --projects=ose-web-fe-e2e",
+  "nx run ose-www:test:quick",
+  "nx run-many -t test:quick --projects ose-www",
+  "nx run-many -t test:quick --projects=ose-www-fe-e2e",
   "nx run-many -t test:quick --projects='ose*'",
   "nx run-many -t test:quick --projects 'ose*'",
   "nx affected -t test:quick",
   "nx run-many -t test:quick",
 ];
-const NOT_REACHING = ["nx run ts-env-loader:test:quick", "nx run-many -t test:quick --projects=ts-env-loader,web-ui"];
+const NOT_REACHING = [
+  "nx run ts-env-loader:test:quick",
+  "nx run-many -t test:quick --projects=ts-env-loader,ts-web-ui",
+];
 
-test("every job that can reach ose-web installs its dependencies first, inside ./hippo run", () => {
+test("every job that can reach ose-www installs its dependencies first, inside ./hippo run", () => {
   const { checked, problems } = reviewOseWebJobs(readWorkflow(WORKFLOW));
   assert.deepEqual(problems, []);
   assert.deepEqual(checked, ["unit-and-static", "integration", "e2e"]);
 });
 
-test("every command shape that can reach ose-web needs the install before it", () => {
+test("every command shape that can reach ose-www needs the install before it", () => {
   for (const run of REACHING) {
     const bare = reviewOseWebJobs(probe(run, { install: false }));
     assert.deepEqual(bare.checked, ["job"], `not checked: ${run}`);
@@ -111,18 +114,18 @@ test("every command shape that can reach ose-web needs the install before it", (
   }
 });
 
-test("a command that names only projects outside ose-web needs no install", () => {
+test("a command that names only projects outside ose-www needs no install", () => {
   for (const run of NOT_REACHING) {
     assert.deepEqual(reviewOseWebJobs(probe(run, { install: false })), { checked: [], problems: [] }, run);
   }
 });
 
-test("the install must run before the first ose-web command and inside ./hippo run", () => {
-  const late = reviewOseWebJobs(probe("nx run ose-web:test:quick", { installAfter: true }));
+test("the install must run before the first ose-www command and inside ./hippo run", () => {
+  const late = reviewOseWebJobs(probe("nx run ose-www:test:quick", { installAfter: true }));
   assert.equal(late.problems.length, 1);
   assert.match(late.problems.join("\n"), /does not run before/u);
   const outside = reviewOseWebJobs(
-    probe("nx run ose-web:test:quick", { installCommand: "pnpm exec nx run ose-web:install" }),
+    probe("nx run ose-www:test:quick", { installCommand: "pnpm exec nx run ose-www:install" }),
   );
   assert.match(outside.problems.join("\n"), /outside \.\/hippo run/u);
 });
@@ -130,8 +133,8 @@ test("the install must run before the first ose-web command and inside ./hippo r
 test("the checker flags mutants of the real workflow", () => {
   const text = readWorkflow(WORKFLOW);
   const outside = text.replaceAll(
-    "./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install",
-    "pnpm exec nx run ose-web:install",
+    "./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-www:install",
+    "pnpm exec nx run ose-www:install",
   );
   assert.notEqual(outside, text);
   assert.ok(reviewOseWebJobs(outside).problems.length > 0, "an install outside ./hippo run must be flagged");
@@ -143,7 +146,7 @@ test("the checker flags mutants of the real workflow", () => {
 
 // The Playwright browsers must be installed before a job runs a browser project's integration or e2e target.
 const PLAYWRIGHT_SETUP = /^\s*-\s+uses:\s+\.\/\.github\/actions\/setup-playwright\s*$/u;
-const BROWSER_PROJECTS = new Set(["ayokoding-web-fe-e2e", "ose-web-fe-e2e"]);
+const BROWSER_PROJECTS = new Set(["ayokoding-www-fe-e2e", "ose-www-fe-e2e"]);
 
 /**
  * The jobs that run a browser project's integration or e2e target, and a problem for each that sets up Playwright after

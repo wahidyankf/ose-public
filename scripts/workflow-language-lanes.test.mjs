@@ -214,8 +214,8 @@ test("the quality gate triggers on pull requests only and never branches on a pu
   assert.deepEqual(problems, [], `${WORKFLOW}:\n${problems.join("\n")}`);
 });
 
-// The detect step decides which lanes run. The ose-web e2e homes boot Phoenix through their Playwright
-// webServer, and they become affected without apps/ose-web changing, so their affected state must
+// The detect step decides which lanes run. The ose-www e2e homes boot Phoenix through their Playwright
+// webServer, and they become affected without apps/ose-www changing, so their affected state must
 // reach the TypeScript integration lane as its own output: has-elixir alone misses them.
 /**
  * @param {string} workflow
@@ -279,10 +279,10 @@ function lastValue(outputLines, key) {
     .at(-1);
 }
 
-test("detect sets has-elixir-e2e only when an ose-web e2e home is affected", () => {
-  assert.equal(lastValue(runDetect("ayokoding-web-be-e2e ose-web-fe-e2e"), "has-elixir-e2e"), "true");
-  assert.equal(lastValue(runDetect("ose-web-be-e2e"), "has-elixir-e2e"), "true");
-  assert.equal(lastValue(runDetect("ayokoding-web-be-e2e"), "has-elixir-e2e"), "false");
+test("detect sets has-elixir-e2e only when an ose-www e2e home is affected", () => {
+  assert.equal(lastValue(runDetect("ayokoding-www-be-e2e ose-www-fe-e2e"), "has-elixir-e2e"), "true");
+  assert.equal(lastValue(runDetect("ose-www-be-e2e"), "has-elixir-e2e"), "true");
+  assert.equal(lastValue(runDetect("ayokoding-www-be-e2e"), "has-elixir-e2e"), "false");
   assert.equal(lastValue(runDetect(""), "has-elixir-e2e"), "false");
 });
 

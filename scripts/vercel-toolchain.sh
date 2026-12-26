@@ -34,7 +34,7 @@ test "$("$scratch/mise" exec -- pnpm --version)" = 12.29.0
 case "${1:-}" in
 install) "$scratch/mise" exec -- pnpm install --frozen-lockfile --ignore-scripts ;;
 organic) "$scratch/mise" exec -- pnpm --dir apps/organiclever-www exec next build ;;
-storybook) "$scratch/mise" exec -- pnpm exec nx run web-ui:build-storybook ;;
+storybook) "$scratch/mise" exec -- pnpm exec nx run ts-web-ui:storybook:build ;;
 *)
 	printf '%s\n' 'Expected install, organic, or storybook' >&2
 	exit 1

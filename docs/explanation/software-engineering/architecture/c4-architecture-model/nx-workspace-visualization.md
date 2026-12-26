@@ -17,7 +17,7 @@ created: 2026-02-09
 
 ## Prerequisite Knowledge
 
-**REQUIRED**: You MUST understand C4 fundamentals from [AyoKoding C4 Architecture Model](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/c4-model/) before using these standards.
+**REQUIRED**: You MUST understand C4 fundamentals from [AyoKoding C4 Architecture Model](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/c4-model/) before using these standards.
 
 **This document is OSE Platform-specific**, defining how to visualize Nx workspace structure in C4 diagrams for THIS codebase.
 
@@ -41,8 +41,8 @@ This document defines **authoritative standards** for visualizing Nx monorepo st
 
 ```
 apps/
-├── ose-web/        # Elixir Phoenix LiveView web platform
-└── ayokoding-web/  # Go web service
+├── ose-www/        # Elixir Phoenix LiveView web platform
+└── ayokoding-www/  # Go web service
 ```
 
 **C4 Container Diagram**:
@@ -80,7 +80,7 @@ graph TD
 
 **Example**:
 
-If an app has an Nx dependency on a library it builds (for example, `ayokoding-web` reads content data from `libs/ayokoding-data`), show this as a relationship in the container diagram.
+If an app has an Nx dependency on a library it builds (for example, `ayokoding-www` reads content data from `libs/ayokoding-data`), show this as a relationship in the container diagram.
 
 ## Container Naming for Nx Apps
 

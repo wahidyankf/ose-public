@@ -1,0 +1,212 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "ose-www",
+  "sourceRoot": "apps/ose-www",
+  "projectType": "application",
+  "targets": {
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix deps.get",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix phx.server",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["typecheck:js"],
+      "options": {
+        "command": "mix compile --warnings-as-errors && MIX_ENV=test mix dialyzer",
+        "cwd": "apps/ose-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/test/support/**/*.ex",
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/mix.lock"
+      ]
+    },
+    "typecheck:js": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec tsc --noEmit",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mix format --check-formatted && mix credo --strict && mix deps.unlock --check-unused && mix hex.audit && MIX_ENV=test mix deps.audit --ignore-advisory-ids GHSA-52mm-h59v-f3c7 && pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives priv/static/js tests/unit",
+        "cwd": "apps/ose-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/config/**/*.exs",
+        "{projectRoot}/test/**/*.exs",
+        "{projectRoot}/.formatter.exs",
+        "{projectRoot}/.credo.exs",
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/mix.lock",
+        "{workspaceRoot}/.oxlintrc.json",
+        "{projectRoot}/priv/static/js/**/*.js",
+        "{projectRoot}/tests/unit/**/*.ts",
+        "{projectRoot}/test/support/**/*.ex"
+      ]
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=prod mix compile",
+        "cwd": "apps/ose-www"
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/lib/**/*.ex", "{projectRoot}/mix.exs", "{projectRoot}/mix.lock"],
+      "outputs": ["{projectRoot}/_build"]
+    },
+    "test:unit:js": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "if grep -rn -E --include='*.ts' '\\b(it|test|describe)\\.(skip|only|todo)\\(' tests/unit; then echo 'ERROR: skipped tests found in browser unit tests'; exit 1; fi && pnpm exec vitest run --environment jsdom --coverage --coverage.include=priv/static/js/mermaid-init.js --coverage.include=priv/static/js/search.js --coverage.include=priv/static/js/theme.js --coverage.thresholds.lines=99 --coverage.reportsDirectory=coverage/browser tests/unit",
+        "cwd": "apps/ose-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/priv/static/js/mermaid-init.js",
+        "{projectRoot}/priv/static/js/search.js",
+        "{projectRoot}/priv/static/js/theme.js",
+        "{projectRoot}/tests/unit/**/*.ts",
+        "{projectRoot}/tsconfig.json",
+        "{workspaceRoot}/package.json",
+        "{workspaceRoot}/pnpm-lock.yaml"
+      ],
+      "outputs": ["{projectRoot}/coverage/browser"]
+    },
+    "test:unit": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["test:unit:js"],
+      "options": {
+        "command": "if grep -rn -E --include='*.exs' --exclude-dir=_build --exclude-dir=deps --exclude-dir=cover '\\\\b(ExUnit\\\\.configure|@tag :skip|@tag skip)' test; then echo 'ERROR: skipped tests found in test files above - remove before merging'; exit 1; fi && MIX_ENV=test mix test --warnings-as-errors --cover test/unit",
+        "cwd": "apps/ose-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/test/unit/**/*.exs",
+        "{projectRoot}/test/support/**/*.ex",
+        "{projectRoot}/test/test_helper.exs",
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/mix.lock",
+        "{workspaceRoot}/specs/apps/ose/www/behaviours/backend/**/*.feature",
+        "{workspaceRoot}/specs/apps/ose/www/behaviours/frontend/**/*.feature"
+      ],
+      "outputs": ["{projectRoot}/cover"]
+    },
+    "test:architecture": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=test mix test --warnings-as-errors test/architecture",
+        "cwd": "apps/ose-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/test/architecture/**/*.exs",
+        "{projectRoot}/test/support/**/*.ex",
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/test/unit/**/*.exs",
+        "{projectRoot}/test/test_helper.exs",
+        "{projectRoot}/config/**/*.exs"
+      ]
+    },
+    "test:integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=test mix test --warnings-as-errors test/integration",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false,
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/test/integration/**/*.exs",
+        "{projectRoot}/test/support/**/*.ex",
+        "{projectRoot}/mix.exs",
+        "{workspaceRoot}/specs/apps/ose/www/behaviours/backend/**/*.feature",
+        "{workspaceRoot}/specs/apps/ose/www/behaviours/frontend/**/*.feature"
+      ]
+    },
+    "test:behaviour:coverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "./rhino behaviour coverage validate",
+        "cwd": "{workspaceRoot}"
+      },
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ose-www/test/**/*.exs",
+        "{workspaceRoot}/apps/ose-www/tests/unit/**/*.ts"
+      ]
+    },
+    "test:quick": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "pnpm exec nx run ose-www:typecheck",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ose-www:lint",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ose-www:test:unit",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ose-www:test:architecture",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ose-www:test:behaviour:coverage",
+            "forwardAllArgs": false
+          }
+        ],
+        "parallel": false,
+        "forwardAllArgs": false
+      },
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/pnpm-lock.yaml",
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ose-www/test/**/*.exs",
+        "{workspaceRoot}/apps/ose-www/tests/unit/**/*.ts"
+      ]
+    },
+    "release:build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "MIX_ENV=prod mix release --overwrite",
+        "cwd": "apps/ose-www"
+      },
+      "cache": false
+    }
+  },
+  "tags": ["type:app", "platform:phoenix", "lang:elixir", "domain:ose"]
+}

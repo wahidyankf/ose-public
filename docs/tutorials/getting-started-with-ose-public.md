@@ -173,4 +173,4 @@ You now have a working public-site development loop. To understand the product d
 [product overview](../../README.md#-understand-the-product) and [plans index](../../plans/README.md).
 To explore this website's architecture and available development
 targets, continue with the [organiclever-www README](../../apps/organiclever-www/README.md). The OSE
-Platform website itself is the Phoenix app [ose-web](../../apps/ose-web/README.md).
+Platform website itself is the Phoenix app [ose-www](../../apps/ose-www/README.md).

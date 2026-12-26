@@ -2,7 +2,7 @@
 
 Language-neutral shared datasets for the AyoKoding tools (AI benchmark and
 cost-of-living calculator). One JSON source of truth, read by the TypeScript
-the Go site in `apps/ayokoding-web`, which embeds a copy at build time.
+the Go site in `apps/ayokoding-www`, which embeds a copy at build time.
 
 ## Layout
 
@@ -24,7 +24,7 @@ the Go site in `apps/ayokoding-web`, which embeds a copy at build time.
 
 ## Consumers
 
-`apps/ayokoding-web` embeds the three dataset files at build time: its `build:assets` target runs
+`apps/ayokoding-www` embeds the three dataset files at build time: its `build:assets` target runs
 `scripts/build-assets.sh`, which copies them from `data/` into the binary. ADA-015 checks that the script's
 `DATASETS` list names exactly the published files.
 

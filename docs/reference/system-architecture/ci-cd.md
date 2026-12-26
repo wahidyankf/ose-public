@@ -187,7 +187,7 @@ when no product deployment workflow owns them.
 
 ### AyoKoding Web Release
 
-**Release**: this repository has no workflow that releases ayokoding-web. The private repository's deploy pipeline releases `main` to a VM once it is enabled, and this repository only asks for that release (see the next section). There is no deploy branch, and Vercel does not build it. Until the pipeline is enabled, a merge to `main` is merged, not deployed.
+**Release**: this repository has no workflow that releases ayokoding-www. The private repository's deploy pipeline releases `main` to a VM once it is enabled, and this repository only asks for that release (see the next section). There is no deploy branch, and Vercel does not build it. Until the pipeline is enabled, a merge to `main` is merged, not deployed.
 
 **Purpose**: Serve ayokoding.com, a Go and htmx application, from a VM
 
@@ -235,14 +235,14 @@ rules are in [Scheduled Test-and-Request Workflows](https://github.com/wahidyank
 
 **Steps:**
 
-1. Compare the Storybook inputs with `prod-web-ui`: `libs/web-ui/`, its `web-ui-token` workspace
+1. Compare the Storybook inputs with `prod-web-ui`: `libs/ts-web-ui/`, its `ts-web-ui-token` workspace
    dependency, and the root package, Nx, TypeScript, and pnpm configuration files that affect the
    build.
-2. Build the shared `web-ui` lib's Storybook (`nx run web-ui:build-storybook`) only when that
+2. Build the shared `ts-web-ui` lib's Storybook (`nx run ts-web-ui:storybook:build`) only when that
    comparison finds a change.
 3. Force-push `HEAD` to `prod-web-ui` only after a successful changed-input build.
 
-**Purpose**: Poll daily for Storybook-input changes and publish the `web-ui` component library's
+**Purpose**: Poll daily for Storybook-input changes and publish the `ts-web-ui` component library's
 Storybook to `prod-web-ui` only when the deployed baseline is stale. Unchanged scheduled or manual
 runs are no-ops, avoiding both the Storybook build and the Vercel deployment.
 

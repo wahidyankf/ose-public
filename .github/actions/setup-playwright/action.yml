@@ -6,7 +6,7 @@ runs:
     - name: Get Playwright version
       id: playwright-version
       shell: bash
-      run: echo "version=$(pnpm --filter ayokoding-web-fe-e2e exec playwright --version 2>/dev/null || echo 'unknown')" >> "$GITHUB_OUTPUT"
+      run: echo "version=$(pnpm --filter ayokoding-www-fe-e2e exec playwright --version 2>/dev/null || echo 'unknown')" >> "$GITHUB_OUTPUT"
 
     - name: Cache Playwright browsers
       if: github.ref == 'refs/heads/main'
@@ -27,9 +27,9 @@ runs:
     - name: Install Playwright browsers
       if: steps.playwright-cache.outputs.cache-hit != 'true' && steps.playwright-cache-restore.outputs.cache-hit != 'true'
       shell: bash
-      run: pnpm --filter ayokoding-web-fe-e2e exec playwright install --with-deps
+      run: pnpm --filter ayokoding-www-fe-e2e exec playwright install --with-deps
 
     - name: Install Playwright OS dependencies only
       if: steps.playwright-cache.outputs.cache-hit == 'true' || steps.playwright-cache-restore.outputs.cache-hit == 'true'
       shell: bash
-      run: pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
+      run: pnpm --filter ayokoding-www-fe-e2e exec playwright install-deps

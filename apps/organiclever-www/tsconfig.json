@@ -18,8 +18,8 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./src/*"],
-      "@open-sharia-enterprise/web-ui": ["../../libs/web-ui/src/index.ts"],
-      "@open-sharia-enterprise/web-ui-token": ["../../libs/web-ui-token/src/index.ts"]
+      "@open-sharia-enterprise/ts-web-ui": ["../../libs/ts-web-ui/src/index.ts"],
+      "@open-sharia-enterprise/ts-web-ui-token": ["../../libs/ts-web-ui-token/src/index.ts"]
     },
     "target": "ES2017"
   },

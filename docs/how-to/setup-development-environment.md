@@ -24,7 +24,7 @@ tests relevant to the project you are changing.
 ## Overview
 
 The monorepo contains projects in TypeScript, Python, Go, and Elixir, plus course-example content in
-several languages under `apps/ayokoding-web/content/` (C#, Java, Go, Rust, Elixir, Dart, Lua,
+several languages under `apps/ayokoding-www/content/` (C#, Java, Go, Rust, Elixir, Dart, Lua,
 C, shell, and OpenTofu among them). Each language has its own runtime, but they all share the same Nx
 build system and git hooks. Repository tooling is not an in-tree project: `./rhino` and `./hippo`
 are wrappers that install and verify independently released executables pinned in `rhino.lock`
@@ -77,7 +77,7 @@ cd ose-public
 mise trust
 mise install node pnpm
 ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile # Installs deps + git hooks
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install # Installs test browsers
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-www-fe-e2e exec playwright install # Installs test browsers
 
 # 5. Verify
 pnpm run doctor
@@ -291,7 +291,7 @@ uncommitted.
 ### Step 6: Install Playwright Browsers
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-www-fe-e2e exec playwright install
 ```
 
 This downloads Chromium, Firefox, and WebKit (~500 MB total). Required for all `*-e2e`
@@ -300,7 +300,7 @@ projects.
 On Linux, also install system dependencies:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-www-fe-e2e exec playwright install-deps
 ```
 
 ## Verification
@@ -413,13 +413,13 @@ lsof -i :5434
 Re-install browsers:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-www-fe-e2e exec playwright install
 ```
 
 On Linux, also run:
 
 ```bash
-./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps
+./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm --filter ayokoding-www-fe-e2e exec playwright install-deps
 ```
 
 ## Version Reference

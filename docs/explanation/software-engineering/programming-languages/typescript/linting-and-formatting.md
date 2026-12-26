@@ -144,7 +144,7 @@ exec ./hippo run --class transactional --resource-tier standard --disk-path . --
 
 The `format-staged` gate passes staged paths to `scripts/format-staged`, which runs oxfmt for the supported file
 types. Rhino applies the declared formatting changes to the Git index. The pull-request gate runs `js-lint`, `js-typecheck`, `js-project-typecheck` and
-`js-ose-web-typecheck` from `repo-config.yml`. As applicable, Nx project targets
+`js-ose-www-typecheck` from `repo-config.yml`. As applicable, Nx project targets
 add their own build, test and type checks.
 
 ### Example Workflow

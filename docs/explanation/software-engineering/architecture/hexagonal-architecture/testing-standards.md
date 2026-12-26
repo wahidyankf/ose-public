@@ -238,7 +238,7 @@ Kafka, NATS, HTTP, and any other external network path (E2E through a public bou
 boundary. They verify the full stack — public adapter → application service → output port → real
 adapter → controlled resource — using isolated synthetic data and identities.
 
-E2E tests in `ayokoding-web-be-e2e` target the running `ayokoding-web` process. They MUST NOT
+E2E tests in `ayokoding-www-be-e2e` target the running `ayokoding-www` process. They MUST NOT
 bypass the HTTP layer to call application services directly or use uncontrolled external services.
 
 **See**: [Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md) for `test:e2e` caching and parallelism rules.
@@ -269,5 +269,5 @@ The port contract test pattern is the central hexagonal testing insight: the por
 - **[Composition Root Standards](./composition-root-standards.md)** — Test composition root that wires in-memory adapters for `test:unit`
 - **[Hexagonal Architecture Overview](../README.md)** — Dependency direction rule and bounded context overview
 - **[Nx Target Standards](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/development/infra/nx-targets.md)** — Canonical target names, caching, and parallelism rules
-- **[Hexagonal Architecture FP Tutorial](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Educational foundation: adapter swap for test isolation
-- **[Hexagonal Architecture OOP Tutorial](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Educational foundation: port contract tests with abstract base classes
+- **[Hexagonal Architecture FP Tutorial](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-fp-by-example/overview.md)** — Educational foundation: adapter swap for test isolation
+- **[Hexagonal Architecture OOP Tutorial](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/hexagonal-architecture/in-oop-by-example/overview.md)** — Educational foundation: port contract tests with abstract base classes

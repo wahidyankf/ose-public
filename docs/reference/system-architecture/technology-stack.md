@@ -27,11 +27,11 @@ Technology stack summary, quality tools, and future architecture considerations 
 
 **Elixir Web Application** (VM-hosted, not Vercel):
 
-- **ose-web**: Elixir Phoenix LiveView, released from `main` to a VM by the independent `ose-private` release pipeline
+- **ose-www**: Elixir Phoenix LiveView, released from `main` to a VM by the independent `ose-private` release pipeline
 
 **Go Web Application** (VM-hosted, not Vercel):
 
-- **ayokoding-web**: Go (`net/http`, `html/template`) with htmx, released from `main` to a VM by the independent `ose-private` release pipeline (no release workflow lives in this repository)
+- **ayokoding-www**: Go (`net/http`, `html/template`) with htmx, released from `main` to a VM by the independent `ose-private` release pipeline (no release workflow lives in this repository)
 
 ### CLI Tools
 

@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@source "../../../../libs/web-ui/src/**/*.{ts,tsx}";
-@import "@open-sharia-enterprise/web-ui-token/src/tokens.css";
-@import "@open-sharia-enterprise/web-ui-token/src/organiclever.css";
+@source "../../../../libs/ts-web-ui/src/**/*.{ts,tsx}";
+@import "@open-sharia-enterprise/ts-web-ui-token/src/tokens.css";
+@import "@open-sharia-enterprise/ts-web-ui-token/src/organiclever.css";
 
 @theme {
   --font-sans: var(--font-nunito), ui-rounded, system-ui, -apple-system, sans-serif;

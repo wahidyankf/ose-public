@@ -58,7 +58,7 @@ RHINO, the repository validator behind `./rhino`, is a pinned external executabl
 ```mermaid
 graph TD
   accTitle: Visual Dependency Graph 2
-  accDescr: organiclever-www-fe-e2e leads to organiclever-www; organiclever-www leads to web-ui and web-ui-token.
+  accDescr: organiclever-www-fe-e2e leads to organiclever-www; organiclever-www leads to ts-web-ui and ts-web-ui-token.
   %% E2E tests (top level)
   OLWWWFEE2E[organiclever-<br/>www-fe-e2e]
 
@@ -66,8 +66,8 @@ graph TD
   OLWWW[organiclever-www]
 
   %% Shared
-  WU[web-ui]
-  WUT[web-ui-token]
+  WU[ts-web-ui]
+  WUT[ts-web-ui-token]
 
   %% Edges
   OLWWWFEE2E --> OLWWW
@@ -98,15 +98,15 @@ graph TD
 
 | Project       | Dependencies | Spec Inputs |
 | ------------- | ------------ | ----------- |
-| ayokoding-web | (none)       | (none)      |
-| ose-web       | (none)       | (none)      |
+| ayokoding-www | (none)       | (none)      |
+| ose-www       | (none)       | (none)      |
 
 ### OrganicLever
 
-| Project                 | Dependencies         | Spec Inputs                            |
-| ----------------------- | -------------------- | -------------------------------------- |
-| organiclever-www        | web-ui, web-ui-token | organiclever-www/\* (test:integration) |
-| organiclever-www-fe-e2e | organiclever-www     | organiclever-www/\* (test:e2e)         |
+| Project                 | Dependencies               | Spec Inputs                            |
+| ----------------------- | -------------------------- | -------------------------------------- |
+| organiclever-www        | ts-web-ui, ts-web-ui-token | organiclever-www/\* (test:integration) |
+| organiclever-www-fe-e2e | organiclever-www           | organiclever-www/\* (test:e2e)         |
 
 ## Spec Directory Mapping
 
@@ -116,8 +116,8 @@ All Gherkin specs and API contracts live under `specs/` and are consumed via
 | Spec Directory             | Consumed By      | Targets                                 |
 | -------------------------- | ---------------- | --------------------------------------- |
 | `specs/apps/organiclever/` | organiclever-www | test:integration, typecheck, test:quick |
-| `specs/apps/ayokoding/`    | ayokoding-web    | test:integration                        |
-| `specs/apps/ose/`          | ose-web          | test:integration                        |
+| `specs/apps/ayokoding/`    | ayokoding-www    | test:integration                        |
+| `specs/apps/ose/`          | ose-www          | test:integration                        |
 
 ## Related Documentation
 

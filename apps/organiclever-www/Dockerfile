@@ -34,13 +34,13 @@ RUN set -eu; \
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/organiclever-www/package.json apps/organiclever-www/package.json
-COPY libs/web-ui/package.json libs/web-ui/package.json
-COPY libs/web-ui-token/package.json libs/web-ui-token/package.json
+COPY libs/ts-web-ui/package.json libs/ts-web-ui/package.json
+COPY libs/ts-web-ui-token/package.json libs/ts-web-ui-token/package.json
 COPY libs/ts-env-loader/package.json libs/ts-env-loader/package.json
 RUN pnpm --filter organiclever-www... install --frozen-lockfile --ignore-scripts
 
-COPY libs/web-ui/src/ libs/web-ui/src/
-COPY libs/web-ui-token/src/ libs/web-ui-token/src/
+COPY libs/ts-web-ui/src/ libs/ts-web-ui/src/
+COPY libs/ts-web-ui-token/src/ libs/ts-web-ui-token/src/
 COPY libs/ts-env-loader/src/ libs/ts-env-loader/src/
 COPY apps/organiclever-www/src/ apps/organiclever-www/src/
 COPY apps/organiclever-www/next-env.d.ts apps/organiclever-www/next.config.ts \

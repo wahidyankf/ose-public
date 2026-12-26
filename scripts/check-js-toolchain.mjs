@@ -1133,7 +1133,7 @@ function checkNodeImage(image, nodeVersion, where) {
  */
 function checkDockerfiles(files, nodeVersion) {
   for (const name of files.filter(
-    (file) => DOCKERFILE.test(file) && !/^apps\/ayokoding-web\/content\/[^/]+\/learn\/courses\//u.test(file),
+    (file) => DOCKERFILE.test(file) && !/^apps\/ayokoding-www\/content\/[^/]+\/learn\/courses\//u.test(file),
   )) {
     /** @type {Set<string>} */
     const stages = new Set();
@@ -1286,7 +1286,7 @@ function checkVersionLiterals(files, nodeVersion, pnpmVersion) {
   const names = files.filter(
     (file) =>
       file === "scripts/vercel-toolchain.sh" ||
-      (DOCKERFILE.test(file) && !/^apps\/ayokoding-web\/content\/[^/]+\/learn\/courses\//u.test(file)),
+      (DOCKERFILE.test(file) && !/^apps\/ayokoding-www\/content\/[^/]+\/learn\/courses\//u.test(file)),
   );
   for (const name of names) {
     const text = read(name);

@@ -67,7 +67,7 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "go build ./cmd/... ./internal/... ./tests/... && go vet ./cmd/... ./internal/... ./tests/...",
+        "command": "go build ./cmd/... ./internal/... ./tests/... && go vet ./cmd/... ./internal/... ./tests/... && go test -tags integration -run '^$' ./cmd/... ./internal/... ./tests/... && go test -tags e2e -run '^$' ./cmd/... ./internal/... ./tests/...",
         "cwd": "apps/ayokoding-www"
       },
       "cache": true,
@@ -98,6 +98,14 @@
           "target": "build:assets"
         }
       ]
+    },
+    "deps:audit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go tool govulncheck ./...",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": false
     },
     "test:unit": {
       "executor": "nx:run-commands",

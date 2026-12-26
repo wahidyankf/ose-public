@@ -563,8 +563,8 @@ func (s *Server) levelNeighbors(locale string, page content.Page) (pageLink, pag
 
 // levelParent is the route path one level up, or "" for a page at the root of its locale.
 func levelParent(path string) string {
-	if index := strings.LastIndex(path, "/"); index >= 0 {
-		return path[:index]
+	if before, _, found := strings.CutLast(path, "/"); found {
+		return before
 	}
 	return ""
 }

@@ -86,8 +86,8 @@ func (s *FakeStore) Visible(locale string) []Page {
 
 // parentPath returns the route path one level above a canonical path; a top-level path has the locale home as parent.
 func parentPath(path string) string {
-	if index := strings.LastIndex(path, "/"); index >= 0 {
-		return path[:index]
+	if before, _, found := strings.CutLast(path, "/"); found {
+		return before
 	}
 	return ""
 }

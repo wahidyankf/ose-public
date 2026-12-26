@@ -74,12 +74,16 @@ is a dated waiver here. Release dates are the upload or tag dates of the officia
   2027-03-26.
 - **golangci-lint v2.16.0** (released 2026-12-09). Finding: none. Reason: the `go-gosec` gate and `setup-go` pin, and
   the `go` tool directive of `apps/ayokoding-www`. Revisit: 2027-03-26.
-- **Go 1.27.5** (released 2026-12-04). Finding: none. Reason: the toolchain of `apps/ayokoding-www` and `setup-go`, which
+- **Go 1.27.5** (released 2026-12-08). Finding: none. Reason: the toolchain of `apps/ayokoding-www` and `setup-go`, which
   the module's `go` directive requires. Revisit: 2027-03-26.
 - **golang.org/x/tools v0.54.0** (released 2026-12-09). Finding: none. Reason: an indirect module of `apps/ayokoding-www`
   through its tool directive. Revisit: 2027-03-26.
 - **dialyxir 1.4.9** (released 2026-11-11). Finding: none. Reason: the Elixir development and test dependency of
   `apps/ose-www` that the plan pins exactly; its `mix.lock` entry is the proof. Revisit: 2027-03-26.
+
+- **phoenix_live_view 1.2.18** (released 2026-12-15). Finding: none. Reason: the version `mix.lock` already locked on the
+  base commit, now pinned exactly and not bumped. It was 11 days old on 2026-12-26, under the 14-day rule, which it
+  meets on 2026-12-29. Revisit: 2027-03-26.
 
 ### Resolver Overrides for CVE Fixes
 

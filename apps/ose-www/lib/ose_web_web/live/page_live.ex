@@ -190,9 +190,6 @@ defmodule OseWebWeb.PageLive do
     """
   end
 
-  # Repository-authored markdown, rendered to HTML by design; no visitor input reaches it.
-  # Revisit by 2027-03-26.
-  # sobelow_skip ["XSS.Raw"]
   def render(%{live_action: :about} = assigns) do
     ~H"""
     <%= if @page do %>
@@ -201,7 +198,7 @@ defmodule OseWebWeb.PageLive do
           <.breadcrumb trail={[{"Home", "/"}]} />
           <h1>{@page.title}</h1>
           <p class="page-meta">{@page.reading_time} min read</p>
-          <div class="prose">{Phoenix.HTML.raw(@page.html)}</div>
+          <div class="prose">{repository_html(@page.html)}</div>
         </article>
         <.table_of_contents entries={@page.toc} />
       </div>
@@ -233,9 +230,6 @@ defmodule OseWebWeb.PageLive do
     """
   end
 
-  # Repository-authored markdown, rendered to HTML by design; no visitor input reaches it.
-  # Revisit by 2027-03-26.
-  # sobelow_skip ["XSS.Raw"]
   def render(%{live_action: :update} = assigns) do
     ~H"""
     <div class="page-layout">
@@ -247,7 +241,7 @@ defmodule OseWebWeb.PageLive do
           <span>{@post.reading_time} min read</span>
         </p>
         <.tag_list tags={@post.tags} />
-        <div class="prose">{Phoenix.HTML.raw(@post.html)}</div>
+        <div class="prose">{repository_html(@post.html)}</div>
         <nav class="prev-next" aria-label="Previous and next updates">
           <div :if={@previous_update}>
             <span>Previous</span>
@@ -286,6 +280,11 @@ defmodule OseWebWeb.PageLive do
     </section>
     """
   end
+
+  # Repository-authored markdown, rendered to HTML by design; no visitor input reaches it.
+  # Revisit by 2027-03-26.
+  # sobelow_skip ["XSS.Raw"]
+  defp repository_html(html), do: Phoenix.HTML.raw(html)
 
   attr(:trail, :list, required: true)
 

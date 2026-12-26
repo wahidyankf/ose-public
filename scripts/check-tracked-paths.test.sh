@@ -171,8 +171,11 @@ run_guard
 shim="${work}/shim"
 mkdir -p "${shim}"
 # The shim expands its arguments and PPID when it runs, not here.
-# shellcheck disable=SC2016
-printf '#!/usr/bin/env bash\ncommand -p cp "$@"\nkill -s "$SHIM_SIGNAL" "$PPID"\n' >"${shim}/cp"
+cat >"${shim}/cp" <<'SHIM'
+#!/usr/bin/env bash
+command -p cp "$@"
+kill -s "$SHIM_SIGNAL" "$PPID"
+SHIM
 chmod +x "${shim}/cp"
 reset_fixture
 commit_paths .pi/agents/a.md

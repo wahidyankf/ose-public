@@ -1,4 +1,4 @@
-/* NO @import url(google fonts) — fonts are loaded via next/font/google */
+/* NO @import url(google fonts) — consuming apps load their fonts from their own origin */
 
 /* ── OSE reference palette (raw vars, referenced by @theme and dark block) ── */
 /* Brand: professional enterprise navy/blue tones (#0072B2 family) */

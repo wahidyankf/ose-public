@@ -58,13 +58,13 @@ These are **OSE Platform-specific C4 standards**, not an introduction to C4. If 
 
 **You MUST understand C4 fundamentals before using these standards:**
 
-- **[C4 Architecture Model Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/c4-model/)** - Educational foundation for C4 visualization
-- **[C4 Architecture Model Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/c4-model/overview.md)** - Core C4 concepts (Context, Container, Component, Code)
-- **[C4 Architecture Model By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/software-architecture/c4-model/by-example/)** - Practical C4 diagram examples
+- **[C4 Architecture Model Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/c4-model/)** - Educational foundation for C4 visualization
+- **[C4 Architecture Model Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/c4-model/overview.md)** - Core C4 concepts (Context, Container, Component, Code)
+- **[C4 Architecture Model By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/software-architecture/c4-model/by-example/)** - Practical C4 diagram examples
 
 **What this documentation covers**: OSE Platform-specific C4 patterns, Mermaid syntax conventions, color-blind friendly palettes, integration with DDD bounded contexts, repository diagram standards.
 
-**What this documentation does NOT cover**: C4 fundamentals, basic diagram types, generic C4 notation (those are in ayokoding-web).
+**What this documentation does NOT cover**: C4 fundamentals, basic diagram types, generic C4 notation (those are in ayokoding-www).
 
 **See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 

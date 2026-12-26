@@ -165,7 +165,7 @@ const allowedFiles = new Set(ALLOWLIST.map((entry) => entry.file));
 
 test("the scan reaches the executed-code files of the supported container flows", () => {
   for (const expected of [
-    "apps/ose-web-be-e2e/project.json",
+    "apps/ose-www-be-e2e/project.json",
     "infra/dev/organiclever-www/docker-compose.yml",
     "scripts/container-compose",
     "package.json",

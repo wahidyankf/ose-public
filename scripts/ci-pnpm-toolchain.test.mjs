@@ -177,21 +177,21 @@ test("the gate inventory lists every check that runs on the pull-request surface
 
 test("Playwright setup resolves its installed executable through pnpm", () => {
   const action = read(".github/actions/setup-playwright/action.yml");
-  assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright --version/u);
-  assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright install --with-deps/u);
-  assert.match(action, /pnpm --filter ayokoding-web-fe-e2e exec playwright install-deps/u);
+  assert.match(action, /pnpm --filter ayokoding-www-fe-e2e exec playwright --version/u);
+  assert.match(action, /pnpm --filter ayokoding-www-fe-e2e exec playwright install --with-deps/u);
+  assert.match(action, /pnpm --filter ayokoding-www-fe-e2e exec playwright install-deps/u);
 });
 
 test("deployment commands use the locked pnpm workspace", () => {
   const app = read("apps/organiclever-www/vercel.json");
-  const ui = read("libs/web-ui/vercel.json");
+  const ui = read("libs/ts-web-ui/vercel.json");
   assert.match(app, /"installCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh install"/u);
   assert.match(app, /"buildCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh organic"/u);
   assert.match(ui, /"installCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh install"/u);
   assert.match(ui, /"buildCommand": "bash \.\.\/\.\.\/scripts\/vercel-toolchain.sh storybook"/u);
   assert.match(read("apps/organiclever-www/package.json"), /"engines"\s*:\s*\{\s*"node"\s*:\s*"24\.x"/u);
-  assert.match(read("libs/web-ui/package.json"), /"engines"\s*:\s*\{\s*"node"\s*:\s*"24\.x"/u);
-  assert.match(read("apps/ose-web/scripts/release-gate.sh"), /pnpm exec nx run ose-web-be-e2e:test:e2e/u);
+  assert.match(read("libs/ts-web-ui/package.json"), /"engines"\s*:\s*\{\s*"node"\s*:\s*"24\.x"/u);
+  assert.match(read("apps/ose-www/scripts/release-gate.sh"), /pnpm exec nx run ose-www-be-e2e:test:e2e/u);
 });
 
 test("Vercel bootstrap refuses a downloaded binary with the wrong digest", () => {

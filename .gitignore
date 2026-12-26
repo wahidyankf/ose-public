@@ -128,7 +128,7 @@ secrets.json
 *.pfx
 
 # Java build artifacts, produced when the Maven and Gradle course examples under
-# apps/ayokoding-web/content run in place
+# apps/ayokoding-www/content run in place
 target/
 *.class
 *.jar

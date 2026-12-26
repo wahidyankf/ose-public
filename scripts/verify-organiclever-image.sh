@@ -9,7 +9,7 @@ image_inputs=(
 	.dockerignore package.json pnpm-lock.yaml pnpm-workspace.yaml
 	"$app/Dockerfile" "$app/package.json" "$app/next-env.d.ts" "$app/next.config.ts"
 	"$app/postcss.config.mjs" "$app/tsconfig.json" "$app/src"
-	libs/web-ui/package.json libs/web-ui/src libs/web-ui-token/package.json libs/web-ui-token/src
+	libs/ts-web-ui/package.json libs/ts-web-ui/src libs/ts-web-ui-token/package.json libs/ts-web-ui-token/src
 	libs/ts-env-loader/package.json libs/ts-env-loader/src scripts/next-with-port.mjs
 )
 actual_head=$(git rev-parse HEAD)

@@ -58,7 +58,7 @@ copy from a resolved full `main` commit; its history-aware range screen was port
 At pre-commit Rhino applies the formatted bytes to the index; on the pull-request surface it
 replays `format-staged` and fails on any change, so no separate verify gate exists.
 
-`format-staged` skips the teaching corpus under `apps/ayokoding-web/content/**` to preserve the original bytes.
+`format-staged` skips the teaching corpus under `apps/ayokoding-www/content/**` to preserve the original bytes.
 Operational JavaScript, TypeScript, Markdown and supported web formats use Oxfmt through the checked-in safe wrapper.
 SQL uses the locked `sql-formatter` package.
 The staged gate retains the other existing language formatters.

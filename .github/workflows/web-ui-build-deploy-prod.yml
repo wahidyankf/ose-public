@@ -26,8 +26,8 @@ jobs:
         run: |
           if git fetch origin prod-web-ui:refs/remotes/origin/prod-web-ui; then
             if git diff --quiet origin/prod-web-ui HEAD -- \
-              libs/web-ui/ \
-              libs/web-ui-token/ \
+              libs/ts-web-ui/ \
+              libs/ts-web-ui-token/ \
               package.json \
               pnpm-lock.yaml \
               pnpm-workspace.yaml \
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: ./.github/actions/setup-node
       - name: Build Storybook
-        run: ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run web-ui:build-storybook
+        run: ./hippo run --class ephemeral --resource-tier standard --disk-path . -- pnpm exec nx run ts-web-ui:storybook:build
 
   deploy:
     name: Deploy to prod-web-ui

@@ -346,7 +346,7 @@ importers:
         specifier: 1.32.0
         version: 1.32.0
 
-  apps/ayokoding-web-be-e2e:
+  apps/ayokoding-www-be-e2e:
     devDependencies:
       '@playwright/test':
         specifier: 1.66.1
@@ -361,7 +361,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
-  apps/ayokoding-web-fe-e2e:
+  apps/ayokoding-www-fe-e2e:
     devDependencies:
       '@playwright/test':
         specifier: 1.66.1
@@ -381,12 +381,12 @@ importers:
       '@open-sharia-enterprise/ts-env-loader':
         specifier: workspace:*
         version: link:../../libs/ts-env-loader
-      '@open-sharia-enterprise/web-ui':
+      '@open-sharia-enterprise/ts-web-ui':
         specifier: workspace:*
-        version: link:../../libs/web-ui
-      '@open-sharia-enterprise/web-ui-token':
+        version: link:../../libs/ts-web-ui
+      '@open-sharia-enterprise/ts-web-ui-token':
         specifier: workspace:*
-        version: link:../../libs/web-ui-token
+        version: link:../../libs/ts-web-ui-token
       '@t3-oss/env-nextjs':
         specifier: 0.13.11
         version: 0.13.11(typescript@7.0.2)(zod@4.6.6)
@@ -459,7 +459,7 @@ importers:
         specifier: 9.2.1
         version: 9.2.1(@playwright/test@1.66.1)
 
-  apps/ose-web-be-e2e:
+  apps/ose-www-be-e2e:
     dependencies:
       '@vitejs/plugin-react':
         specifier: ^5.1.4
@@ -475,7 +475,7 @@ importers:
         specifier: 2.8.1
         version: 2.8.1
 
-  apps/ose-web-fe-e2e:
+  apps/ose-www-fe-e2e:
     dependencies:
       '@vitejs/plugin-react':
         specifier: ^5.1.4
@@ -528,11 +528,11 @@ importers:
         specifier: 4.1.12
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(jsdom@29.0.0(@noble/hashes@1.8.0))(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))
 
-  libs/web-ui:
+  libs/ts-web-ui:
     dependencies:
-      '@open-sharia-enterprise/web-ui-token':
+      '@open-sharia-enterprise/ts-web-ui-token':
         specifier: workspace:*
-        version: link:../web-ui-token
+        version: link:../ts-web-ui-token
       '@radix-ui/react-dialog':
         specifier: 1.1.15
         version: 1.1.15(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -643,12 +643,12 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
 
-  libs/web-ui-token:
+  libs/ts-web-ui-token:
     devDependencies:
       '@amiceli/vitest-cucumber':
         specifier: 6.3.0
         version: 6.3.0(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.1.7(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@4.1.12)
-      '@open-sharia-enterprise/web-ui-token':
+      '@open-sharia-enterprise/ts-web-ui-token':
         specifier: workspace:*
         version: 'link:'
       '@vitest/coverage-v8':

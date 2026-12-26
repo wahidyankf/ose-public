@@ -1,7 +1,7 @@
 # ayokoding-web-test-deploy-prod
 #
 # Runs at 04:00 and 16:00 WIB (UTC+7) and on manual dispatch, and only ever on refs/heads/main. The quick, integration
-# and e2e lanes test ayokoding-web and its two end-to-end projects, one lane after another. When every lane passes, the
+# and e2e lanes test ayokoding-www and its two end-to-end projects, one lane after another. When every lane passes, the
 # deploy-request job asks the private repository to deploy the tested commit to production through a workflow dispatch
 # that names this commit and this run. The post-deploy-crawl job runs beside the lanes as a read-only check of the live
 # site.
@@ -53,7 +53,7 @@ jobs:
       - uses: ./.github/actions/setup-go
       - name: Run the quick lane serially
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:quick --projects=ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e --parallel=1
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:quick --projects=ayokoding-www,ayokoding-www-be-e2e,ayokoding-www-fe-e2e --parallel=1
 
   integration:
     name: integration
@@ -68,7 +68,7 @@ jobs:
       - uses: ./.github/actions/setup-go
       - name: Run the integration lane serially
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:integration --projects=ayokoding-web --parallel=1
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:integration --projects=ayokoding-www --parallel=1
 
   e2e:
     name: e2e
@@ -84,7 +84,7 @@ jobs:
       - uses: ./.github/actions/setup-playwright
       - name: Run the e2e lane serially
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:e2e --projects=ayokoding-web,ayokoding-web-be-e2e,ayokoding-web-fe-e2e --parallel=1
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:e2e --projects=ayokoding-www,ayokoding-www-be-e2e,ayokoding-www-fe-e2e --parallel=1
 
   # Asks the private repository to deploy the tested commit. The job holds only the dispatch token, and only in the
   # step below.
@@ -156,7 +156,7 @@ jobs:
         env:
           BASE_URL: https://www.ayokoding.com
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ayokoding-web-be-e2e:test:e2e
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ayokoding-www-be-e2e:test:e2e
       - name: Record a failed crawl
         if: failure()
         run: echo "- post-deploy crawl failed against the live site; the production deploy request was not affected" >> "$GITHUB_STEP_SUMMARY"

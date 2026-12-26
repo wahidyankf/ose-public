@@ -81,9 +81,9 @@ graph TD
 - Static assets (css/js/fonts/images): 1 year immutable cache
 - HTML pages: Standard caching
 
-### VM Release (ayokoding-web)
+### VM Release (ayokoding-www)
 
-ayokoding-web is a Go application served from a VM. It has no Vercel build and no `prod-*` deploy branch. This repository has no workflow that releases it: the private repository's deploy pipeline releases `main` to the VM once it is enabled. `ayokoding-web-test-deploy-prod.yml` tests `main` twice daily and, when every test passes, asks that pipeline to deploy the tested commit; it holds no deploy credential. Until the pipeline is enabled, a merge to `main` is merged, not deployed. The ose-web site, served from its own VM, has the same arrangement through `ose-web-test-deploy-prod.yml`.
+ayokoding-www is a Go application served from a VM. It has no Vercel build and no `prod-*` deploy branch. This repository has no workflow that releases it: the private repository's deploy pipeline releases `main` to the VM once it is enabled. `ayokoding-web-test-deploy-prod.yml` tests `main` twice daily and, when every test passes, asks that pipeline to deploy the tested commit; it holds no deploy credential. Until the pipeline is enabled, a merge to `main` is merged, not deployed. The ose-www site, served from its own VM, has the same arrangement through `ose-web-test-deploy-prod.yml`.
 
 ### Environment Branches
 

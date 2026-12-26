@@ -2,11 +2,11 @@ name: "Setup Elixir"
 description: "Install the pinned Elixir/OTP runtime, verified Hex and Rebar, and the Mix build cache"
 inputs:
   elixir-version:
-    description: "Elixir version; stays equal to the local toolchain that built apps/ose-web"
+    description: "Elixir version; stays equal to the local toolchain that built apps/ose-www"
     required: false
     default: "1.20.5"
   otp-version:
-    description: "OTP version; stays equal to the local toolchain that built apps/ose-web"
+    description: "OTP version; stays equal to the local toolchain that built apps/ose-www"
     required: false
     default: "29.2"
 runs:
@@ -38,13 +38,13 @@ runs:
       run: ./hippo run --class transactional --resource-tier standard --disk-path . -- bash scripts/install-beam-tools.sh
 
     # setup-elixir owns the Mix build cache; no second cache action touches it.
-    # Cache only compiled BEAM outputs. Keep third-party sources under apps/ose-web/deps
+    # Cache only compiled BEAM outputs. Keep third-party sources under apps/ose-www/deps
     # out of the cache, and fetch them through the project's `install` target.
     # The key includes both exact runtime versions and the OSE Web lockfile.
     - name: Cache Mix build outputs
       uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
       with:
-        path: apps/ose-web/_build
-        key: mix-build-${{ runner.os }}-${{ inputs.otp-version }}-${{ inputs.elixir-version }}-${{ hashFiles('apps/ose-web/mix.lock') }}
+        path: apps/ose-www/_build
+        key: mix-build-${{ runner.os }}-${{ inputs.otp-version }}-${{ inputs.elixir-version }}-${{ hashFiles('apps/ose-www/mix.lock') }}
         restore-keys: |
           mix-build-${{ runner.os }}-${{ inputs.otp-version }}-${{ inputs.elixir-version }}-

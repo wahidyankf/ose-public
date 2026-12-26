@@ -72,22 +72,22 @@ policies:
         - glob: "LICENSING-NOTICE.md"
         - glob: "README.md"
         - glob: "SECURITY.md"
-        - glob: "apps/ayokoding-web/README.md"
-        - glob: "apps/ayokoding-web-be-e2e/README.md"
-        - glob: "apps/ayokoding-web-fe-e2e/README.md"
+        - glob: "apps/ayokoding-www/README.md"
+        - glob: "apps/ayokoding-www-be-e2e/README.md"
+        - glob: "apps/ayokoding-www-fe-e2e/README.md"
         - glob: "apps/organiclever-www/README.md"
         - glob: "apps/organiclever-www-fe-e2e/README.md"
         - glob: "libs/ayokoding-data/README.md"
         - glob: "libs/ts-env-loader/README.md"
-        - glob: "libs/web-ui/README.md"
-        - glob: "libs/web-ui-token/README.md"
+        - glob: "libs/ts-web-ui/README.md"
+        - glob: "libs/ts-web-ui-token/README.md"
       single-h1: true
       max-level-jump: 1
     internal-link:
       exclude-sources:
         - "plans/done/**"
-        - "apps/ayokoding-web/content/**"
-        - "apps/ose-web/priv/content/**"
+        - "apps/ayokoding-www/content/**"
+        - "apps/ose-www/priv/content/**"
     mermaid:
       authoring-rule: rendered
       node-label-graphemes: 20
@@ -124,8 +124,8 @@ policies:
         - ".git/**"
         - "**/worktrees/**"
         - "**/node_modules/**"
-        - "apps/ose-web/deps/**"
-        - "apps/ose-web/_build/**"
+        - "apps/ose-www/deps/**"
+        - "apps/ose-www/_build/**"
         - "**/local-tmp/**"
         - "**/generated-reports/**"
         - "**/coverage/**"
@@ -182,11 +182,11 @@ policies:
           require-direct-children: true
         - path: specs/apps/organiclever
           require-direct-children: true
-        - path: specs/apps/ose/web/behaviours/backend
+        - path: specs/apps/ose/www/behaviours/backend
           require-direct-children: true
-        - path: specs/apps/ose/web/behaviours/frontend/landing
+        - path: specs/apps/ose/www/behaviours/frontend/landing
           require-direct-children: true
-        - path: specs/apps/ose/web/behaviours/frontend/search
+        - path: specs/apps/ose/www/behaviours/frontend/search
           require-direct-children: true
   governance:
     word-budget:
@@ -229,10 +229,10 @@ policies:
     fixtures:
       - specs/fixtures
       # Course sample code (feature files taught as examples), not specifications.
-      - apps/ayokoding-web/content
+      - apps/ayokoding-www/content
     levels:
       unit:
-        - apps/ayokoding-web/tests/bdd/**/*_test.go
+        - apps/ayokoding-www/tests/bdd/**/*_test.go
         - apps/*/test/unit/**/*_test.exs
         - apps/*/tests/unit/**/*.ts
         - apps/*/tests/unit/**/*.tsx
@@ -245,14 +245,14 @@ policies:
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
-        - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
+        - apps/ayokoding-www/tests/bdd-integration/**/*_test.go
         - apps/*/test/integration/**/*_test.exs
         - apps/*/tests/integration/**/*.ts
         - libs/*/tests/integration/**/*.ts
-        # web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
+        # ts-web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
         - libs/*/tests/e2e/**/*.ts
       e2e:
-        - apps/ayokoding-web/tests/bdd/**/*_test.go
+        - apps/ayokoding-www/tests/bdd/**/*_test.go
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
@@ -260,8 +260,8 @@ policies:
     # The test files of a runner that executes whole feature files (godog, playwright-bdd,
     # vitest-cucumber, pytest-bdd), so a `<feature>: *` reference covers the file (B05).
     whole-file:
-      - apps/ayokoding-web/tests/bdd/**/*_test.go
-      - apps/ayokoding-web/tests/bdd-integration/**/*_test.go
+      - apps/ayokoding-www/tests/bdd/**/*_test.go
+      - apps/ayokoding-www/tests/bdd-integration/**/*_test.go
       - apps/*-e2e/tests/e2e/**/*.ts
       - apps/*-e2e/steps/**/*.ts
       - apps/*-e2e/src/**/*.ts
@@ -276,9 +276,9 @@ policies:
 
 environment:
   examples:
-    - { source: apps/ayokoding-web/.env.example, target: apps/ayokoding-web/.env.local }
+    - { source: apps/ayokoding-www/.env.example, target: apps/ayokoding-www/.env.local }
     - { source: apps/organiclever-www/.env.example, target: apps/organiclever-www/.env.local }
-    - { source: apps/ose-web/.env.example, target: apps/ose-web/.env.local }
+    - { source: apps/ose-www/.env.example, target: apps/ose-www/.env.local }
   staged:
     # What the pre-commit and pull-request guard refuses anywhere in the Git index; an ignore entry does not stop
     # `git add --force`. `allowed` takes exact paths only, so scripts/check-tracked-paths.sh also allows the
@@ -313,15 +313,15 @@ environment:
     allowed:
       - .serena/project.yml
       - .serena/README.md
-      - apps/ayokoding-web/.env.example
-      - apps/ayokoding-web/content/en/learn/courses/cicd-and-release-engineering/.env.example
-      - apps/ayokoding-web/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
-      - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
-      - apps/ayokoding-web/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
+      - apps/ayokoding-www/.env.example
+      - apps/ayokoding-www/content/en/learn/courses/cicd-and-release-engineering/.env.example
+      - apps/ayokoding-www/content/en/learn/courses/cloud-and-iac/learning/capstone/.env.example
+      - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/capstone/.env.example
+      - apps/ayokoding-www/content/en/learn/courses/containers-and-orchestration/learning/code/ex-34-compose-db-cache/.env.example
       - apps/organiclever-www/.env.example
-      - apps/ose-web/.env.example
+      - apps/ose-www/.env.example
   contracts:
-    - path: apps/ayokoding-web/.env.example
+    - path: apps/ayokoding-www/.env.example
       keys:
         [
           AYOKODING_WEB_PORT,
@@ -334,7 +334,7 @@ environment:
   detectors:
     - language: go
       paths:
-        - apps/ayokoding-web/internal/wiring/environment.go
+        - apps/ayokoding-www/internal/wiring/environment.go
 
 toolchains:
   entries:
@@ -644,14 +644,14 @@ gates:
             { literal: -t },
             { literal: typecheck },
             {
-              literal: "--projects=ayokoding-web-be-e2e,ayokoding-web-fe-e2e,organiclever-www,organiclever-www-fe-e2e,ose-web-be-e2e,ose-web-fe-e2e,ayokoding-data,ts-env-loader,web-ui,web-ui-token",
+              literal: "--projects=ayokoding-www-be-e2e,ayokoding-www-fe-e2e,organiclever-www,organiclever-www-fe-e2e,ose-www-be-e2e,ose-www-fe-e2e,ayokoding-data,ts-env-loader,ts-web-ui,ts-web-ui-token",
             },
             { literal: --skip-nx-cache },
           ]
       run-on:
         pull-request:
           reason: "Type-check every TypeScript project independent of affected selection."
-    - id: js-ose-web-typecheck
+    - id: js-ose-www-typecheck
       type: check
       command:
         executable: pnpm
@@ -660,7 +660,7 @@ gates:
             { literal: exec },
             { literal: nx },
             { literal: run },
-            { literal: "ose-web:typecheck:js" },
+            { literal: "ose-www:typecheck:js" },
             { literal: --skip-nx-cache },
           ]
       run-on:
@@ -847,16 +847,16 @@ gates:
 extensions:
   software-development:
     projects:
-      ayokoding-web:
-        path: apps/ayokoding-web
+      ayokoding-www:
+        path: apps/ayokoding-www
         kind: app
         stacks: [golang]
-      ayokoding-web-be-e2e:
-        path: apps/ayokoding-web-be-e2e
+      ayokoding-www-be-e2e:
+        path: apps/ayokoding-www-be-e2e
         kind: app
         stacks: [typescript]
-      ayokoding-web-fe-e2e:
-        path: apps/ayokoding-web-fe-e2e
+      ayokoding-www-fe-e2e:
+        path: apps/ayokoding-www-fe-e2e
         kind: app
         stacks: [typescript]
       organiclever-www:
@@ -875,12 +875,12 @@ extensions:
         path: libs/ts-env-loader
         kind: library
         stacks: [typescript]
-      web-ui:
-        path: libs/web-ui
+      ts-web-ui:
+        path: libs/ts-web-ui
         kind: library
         stacks: [typescript, react]
-      web-ui-token:
-        path: libs/web-ui-token
+      ts-web-ui-token:
+        path: libs/ts-web-ui-token
         kind: library
         stacks: [typescript]
       organiclever-contracts:

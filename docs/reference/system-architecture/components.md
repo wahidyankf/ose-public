@@ -17,14 +17,14 @@ C4 Level 3 component diagrams and Level 4 code architecture for the Open Sharia 
 
 Shows the internal components within each container. Components are groupings of related functionality behind a well-defined interface.
 
-### ose-web Components (Phoenix LiveView)
+### ose-www Components (Phoenix LiveView)
 
 **Component Responsibilities:**
 
 - **Phoenix endpoint and LiveView pages**: Server-rendered routing for platform content
 - **Bounded contexts**: `content`, `search`, and `site_meta`, each split into domain, ports, and adapters
-- **Source Directory**: App source at `apps/ose-web/lib/ose_web/`
-- **Static Assets**: Images, styles, and scripts at `apps/ose-web/priv/static/`
+- **Source Directory**: App source at `apps/ose-www/lib/ose_web/`
+- **Static Assets**: Images, styles, and scripts at `apps/ose-www/priv/static/`
 
 ### RHINO (Pinned External Executable)
 
@@ -61,14 +61,14 @@ graph TD
   `./rhino md internal-link validate`)
 - **`repo-config.yml`**: Declares every value RHINO enforces
 
-### ayokoding-web Components (Go and htmx)
+### ayokoding-www Components (Go and htmx)
 
 **Component Responsibilities:**
 
-- **Go HTTP server**: `net/http` routing and `html/template` rendering, started from `cmd/ayokoding-web`
-- **Corpus manifests**: Content and course manifests at `apps/ayokoding-web/manifests/`
-- **Content Directory**: Co-located markdown content at `apps/ayokoding-web/content/`
-- **Browser assets**: Small TypeScript scripts under `apps/ayokoding-web/assets/js/`, bundled with esbuild
+- **Go HTTP server**: `net/http` routing and `html/template` rendering, started from `cmd/ayokoding-www`
+- **Corpus manifests**: Content and course manifests at `apps/ayokoding-www/manifests/`
+- **Content Directory**: Co-located markdown content at `apps/ayokoding-www/content/`
+- **Browser assets**: Small TypeScript scripts under `apps/ayokoding-www/assets/js/`, bundled with esbuild
 - **Bilingual Support**: Default English with Indonesian content
 
 ## C4 Level 4: Code Architecture

@@ -56,7 +56,7 @@ mockups. Category: **User Report**. No monitoring, test, or gate detected any of
 | 2026-06-19       | First production deploy fails: `vercel.json` `buildCommand` points at a moved path.                 |
 | 2026-06-19       | Build path fixed; redeploy succeeds; live URL still 404 until CDN/build settles.                    |
 | 2026-06-19       | Human opens production: UI is bland and off-design vs the mockups.                                  |
-| 2026-06-19       | Plan reopened to `plans/in-progress/`; styling reconciled to web-ui primitives + brand.             |
+| 2026-06-19       | Plan reopened to `plans/in-progress/`; styling reconciled to ts-web-ui primitives + brand.          |
 | 2026-06-19       | City-filter-ignored bug found and fixed; min-role ranking-inversion bug found and fixed.            |
 | 2026-06-19       | Full responsive transform (mobile cards + tablet columns) implemented across three tables.          |
 | 2026-06-19       | Production re-verified with Playwright at desktop + mobile, both locales; clean.                    |
@@ -81,7 +81,7 @@ mandatory manual visual verification (workflow Step 2d) against the `assets/` mo
 
 - **Presence-only assertions.** Tests asserted element existence, which passes under both correct
   and inverted logic and under bare, unstyled markup.
-- **Available primitives not mandated.** The shared `web-ui` `Tabs`/`Badge`/`Toggle` primitives were
+- **Available primitives not mandated.** The shared `ts-web-ui` `Tabs`/`Badge`/`Toggle` primitives were
   exported but the plan did not require their use, so hand-rolled bare elements satisfied the tests.
 - **Responsive mockups unbound.** `*-mobile`/`*-tablet` mockups existed in the plan's `assets/` but
   no delivery step bound them; a single wide table shipped.
@@ -92,7 +92,7 @@ mandatory manual visual verification (workflow Step 2d) against the `assets/` mo
 
 ## Resolution & Mitigations
 
-- **Applied fixes (this incident):** reconciled the UI to web-ui primitives + the ayokoding brand
+- **Applied fixes (this incident):** reconciled the UI to ts-web-ui primitives + the ayokoding brand
   (blue tabs/toggles, green/amber/red scheme badges, labelled preview, city-detail card); fixed the
   city-filter-scope bug and the min-role ranking inversion (with a value-bearing regression guard);
   implemented the full responsive transform; corrected the stale deploy path; re-verified production

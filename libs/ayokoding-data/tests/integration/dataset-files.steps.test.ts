@@ -61,7 +61,7 @@ function vectors(name: string): unknown {
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
-const siteBuildScriptPath = path.resolve(ROOT, "..", "..", "apps", "ayokoding-web", "scripts", "build-assets.sh");
+const siteBuildScriptPath = path.resolve(ROOT, "..", "..", "apps", "ayokoding-www", "scripts", "build-assets.sh");
 
 function siteBuildScript(): string {
   expect(existsSync(siteBuildScriptPath), `missing ${siteBuildScriptPath}`).toBe(true);

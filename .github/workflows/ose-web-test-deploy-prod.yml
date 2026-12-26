@@ -1,7 +1,7 @@
 # ose-web-test-deploy-prod
 #
 # Runs at 05:00 and 17:00 WIB (UTC+7) and on manual dispatch, and only ever on refs/heads/main. The quick, integration
-# and e2e lanes test ose-web and its two end-to-end projects, one lane after another. When every lane passes, the
+# and e2e lanes test ose-www and its two end-to-end projects, one lane after another. When every lane passes, the
 # deploy-request job asks the private repository to deploy the tested commit to production through a workflow dispatch
 # that names this commit and this run. This workflow reuses the ayokoding environment and token because a new
 # environment would need a new token that only the repository owner can create; the private repository's per-site
@@ -52,12 +52,12 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-elixir
-      - name: Install the ose-web dependencies
+      - name: Install the ose-www dependencies
         run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-www:install
       - name: Run the quick lane serially
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:quick --projects=ose-web,ose-web-be-e2e,ose-web-fe-e2e --parallel=1
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:quick --projects=ose-www,ose-www-be-e2e,ose-www-fe-e2e --parallel=1
 
   integration:
     name: integration
@@ -71,12 +71,12 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-playwright
-      - name: Install the ose-web dependencies
+      - name: Install the ose-www dependencies
         run: >-
-          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-web:install
+          ./hippo run --class transactional --resource-tier standard --disk-path . -- pnpm exec nx run ose-www:install
       - name: Run the integration lane serially
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:integration --projects=ose-web,ose-web-be-e2e,ose-web-fe-e2e --parallel=1
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:integration --projects=ose-www,ose-www-be-e2e,ose-www-fe-e2e --parallel=1
 
   e2e:
     name: e2e
@@ -92,7 +92,7 @@ jobs:
       - uses: ./.github/actions/setup-playwright
       - name: Run the e2e lane serially
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:e2e --projects=ose-web,ose-web-be-e2e,ose-web-fe-e2e --parallel=1
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:e2e --projects=ose-www,ose-www-be-e2e,ose-www-fe-e2e --parallel=1
 
   # Asks the private repository to deploy the tested commit. The job holds only the dispatch token, and only in the
   # step below.

@@ -205,13 +205,13 @@ test("whole-tree enumeration selects tracked and nonignored files, but not cours
       GIT_CEILING_DIRECTORIES: tmpdir(),
     };
     execFileSync("git", ["init", "-q", "--template=", root], { env });
-    mkdirSync(nodePath.join(root, "apps/ayokoding-web/content/en/learn/example/code"), { recursive: true });
+    mkdirSync(nodePath.join(root, "apps/ayokoding-www/content/en/learn/example/code"), { recursive: true });
     writeFileSync(nodePath.join(root, ".gitignore"), "ignored.json\n");
     writeFileSync(nodePath.join(root, "tracked.json"), "{}");
     writeFileSync(nodePath.join(root, "ignored.json"), "{}");
     writeFileSync(nodePath.join(root, "untracked.ts"), "export {};");
-    writeFileSync(nodePath.join(root, "apps/ayokoding-web/content/lesson.md"), "# Lesson");
-    writeFileSync(nodePath.join(root, "apps/ayokoding-web/content/en/learn/example/code/sample.md"), "# Sample");
+    writeFileSync(nodePath.join(root, "apps/ayokoding-www/content/lesson.md"), "# Lesson");
+    writeFileSync(nodePath.join(root, "apps/ayokoding-www/content/en/learn/example/code/sample.md"), "# Sample");
     execFileSync(
       "git",
       [
@@ -223,8 +223,8 @@ test("whole-tree enumeration selects tracked and nonignored files, but not cours
         "--",
         ".gitignore",
         "tracked.json",
-        "apps/ayokoding-web/content/lesson.md",
-        "apps/ayokoding-web/content/en/learn/example/code/sample.md",
+        "apps/ayokoding-www/content/lesson.md",
+        "apps/ayokoding-www/content/en/learn/example/code/sample.md",
       ],
       { env },
     );
@@ -232,8 +232,8 @@ test("whole-tree enumeration selects tracked and nonignored files, but not cours
     assert.ok(paths.includes("tracked.json"));
     assert.ok(paths.includes("untracked.ts"));
     assert.equal(paths.includes("ignored.json"), false);
-    assert.equal(paths.includes("apps/ayokoding-web/content/lesson.md"), true);
-    assert.equal(paths.includes("apps/ayokoding-web/content/en/learn/example/code/sample.md"), false);
+    assert.equal(paths.includes("apps/ayokoding-www/content/lesson.md"), true);
+    assert.equal(paths.includes("apps/ayokoding-www/content/en/learn/example/code/sample.md"), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -243,12 +243,12 @@ test("sorts with the real repository stylesheet and workspace token imports", as
   const root = mkdtempSync(nodePath.join(tmpdir(), "ose-formatter-safe-"));
   try {
     mkdirSync(nodePath.join(root, "apps/organiclever-www/src/app"), { recursive: true });
-    mkdirSync(nodePath.join(root, "libs/web-ui-token/src"), { recursive: true });
+    mkdirSync(nodePath.join(root, "libs/ts-web-ui-token/src"), { recursive: true });
     for (const path of [
       ".oxfmtrc.json",
       "apps/organiclever-www/src/app/globals.css",
-      "libs/web-ui-token/src/tokens.css",
-      "libs/web-ui-token/src/organiclever.css",
+      "libs/ts-web-ui-token/src/tokens.css",
+      "libs/ts-web-ui-token/src/organiclever.css",
     ]) {
       copyFileSync(nodePath.join(process.cwd(), path), nodePath.join(root, path));
     }

@@ -55,13 +55,13 @@ These are **OSE Platform-specific BDD standards**, not a first lesson in Gherkin
 
 **You MUST understand BDD fundamentals before using these standards:**
 
-- **[Behaviour-Driven Development Learning Path](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/)** - Educational foundation for BDD practices
-- **[Behaviour-Driven Development Overview](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/overview.md)** - Core BDD concepts (Gherkin, Given-When-Then, Three Amigos, Example Mapping)
-- **[Behaviour-Driven Development By Example](../../../../../apps/ayokoding-web/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/by-example/)** - Practical BDD scenarios
+- **[Behaviour-Driven Development Learning Path](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/)** - Educational foundation for BDD practices
+- **[Behaviour-Driven Development Overview](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/overview.md)** - Core BDD concepts (Gherkin, Given-When-Then, Three Amigos, Example Mapping)
+- **[Behaviour-Driven Development By Example](../../../../../apps/ayokoding-www/content/en/learn/legacy/software-engineering/development/behavior-driven-development-bdd/by-example/)** - Practical BDD scenarios
 
 **What this documentation covers**: OSE Platform-specific BDD patterns, Islamic finance scenarios, Three Amigos with Shariah scholars, repository-specific feature organization, integration with DDD bounded contexts.
 
-**What this documentation does NOT cover**: BDD fundamentals, basic Gherkin syntax, generic collaboration techniques (those are in ayokoding-web).
+**What this documentation does NOT cover**: BDD fundamentals, basic Gherkin syntax, generic collaboration techniques (those are in ayokoding-www).
 
 **See**: [Programming Language Documentation Separation Convention](https://github.com/wahidyankf/ose-public/blob/aa28eb5284f5359b6a01de92947fadd1afc729ca/repo-governance/conventions/structure/programming-language-docs-separation.md) for content separation rules.
 
@@ -187,7 +187,7 @@ specs/
   apps/organiclever/app-web/behaviours/
     zakat/zakat-calculation.feature
     donation/campaign-management.feature
-  libs/web-ui/behaviours/
+  libs/ts-web-ui/behaviours/
     button/button.feature
     dialog/dialog.feature
 ```

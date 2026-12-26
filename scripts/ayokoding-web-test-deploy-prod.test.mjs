@@ -1,4 +1,4 @@
-// Contract for the ayokoding-web scheduled test-deploy workflow. The shared contract lives in
+// Contract for the ayokoding-www scheduled test-deploy workflow. The shared contract lives in
 // scheduled-deploy-workflow.mjs; this file adds only what this workflow alone carries: the
 // post-deploy crawl, which is read-only and never gates the production dispatch.
 import { strict as assert } from "node:assert";
@@ -25,7 +25,7 @@ defineDeployRequestContract({
   cron: "0 21,9 * * *",
   dispatchTarget: "ayokoding-prod-deploy.yml",
   concurrencyGroup: "ayokoding-web-deploy-prod",
-  projects: ["ayokoding-web", "ayokoding-web-be-e2e", "ayokoding-web-fe-e2e"],
+  projects: ["ayokoding-www", "ayokoding-www-be-e2e", "ayokoding-www-fe-e2e"],
 });
 
 const crawl = () => requireJob(readWorkflow(WORKFLOW), "post-deploy-crawl");
@@ -58,9 +58,9 @@ test(`post-deploy-crawl sets env BASE_URL to ${SITE}`, () => {
   assert.ok(envEntries(crawl()).some((entry) => entry.name === "BASE_URL" && entry.value === SITE));
 });
 
-test("post-deploy-crawl runs nx run ayokoding-web-be-e2e:test:e2e", () => {
+test("post-deploy-crawl runs nx run ayokoding-www-be-e2e:test:e2e", () => {
   const commands = commandsOf(runScripts(crawl()));
-  assert.ok(commands.some((command) => /\bnx\b.*\brun ayokoding-web-be-e2e:test:e2e(?:\s|$)/u.test(command)));
+  assert.ok(commands.some((command) => /\bnx\b.*\brun ayokoding-www-be-e2e:test:e2e(?:\s|$)/u.test(command)));
 });
 
 test("no write-capable request targets the ayokoding site", () => {

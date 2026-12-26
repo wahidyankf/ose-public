@@ -1,0 +1,224 @@
+{
+  "name": "ayokoding-www",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/ayokoding-www",
+  "targets": {
+    "test:unit:browser": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --coverage",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/assets/js/**/*",
+        "{projectRoot}/tests/unit/**/*",
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/project.json",
+        "{projectRoot}/internal/adapters/in/web/server.go",
+        "{projectRoot}/internal/adapters/out/shareddata/embed.go",
+        "{projectRoot}/vitest.config.ts"
+      ]
+    },
+    "build:assets": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "./scripts/build-assets.sh",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/assets/js/**/*",
+        "{workspaceRoot}/libs/ayokoding-data/data/**/*"
+      ],
+      "outputs": ["{projectRoot}/internal/adapters/in/web/assets/dist"]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run ./cmd/ayokoding-www",
+        "cwd": "apps/ayokoding-www"
+      },
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ],
+      "cache": false
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go tool golangci-lint fmt --diff ./cmd ./internal ./tests && go tool golangci-lint run ./cmd/... ./internal/... ./tests/... && go tool nilaway -include-pkgs=github.com/wahidyankf/ose-public/apps/ayokoding-www -pretty-print=false ./cmd/... ./internal/... ./tests/... && go tool shfmt -d scripts && pnpm exec oxlint -c ../../.oxlintrc.json --deny-warnings --type-aware --report-unused-disable-directives assets/js",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/assets/js/**/*",
+        "{projectRoot}/.golangci.yml"
+      ]
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build ./cmd/... ./internal/... ./tests/... && go vet ./cmd/... ./internal/... ./tests/...",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/**/*.go", "{projectRoot}/go.mod", "{projectRoot}/go.sum"],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -trimpath -o dist/ayokoding-www ./cmd/ayokoding-www",
+        "cwd": "apps/ayokoding-www"
+      },
+      "outputs": ["{projectRoot}/dist"],
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/internal/adapters/in/web/templates/**/*",
+        "{projectRoot}/internal/adapters/in/web/assets/**/*"
+      ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "test:unit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "if grep -rn --include='*_test.go' -E '\\.(Skip|Skipf|SkipNow)\\(' internal cmd tests; then echo 'test:unit forbids skipped tests' >&2; exit 1; fi; COVERAGE_MINIMUM=99 ./scripts/coverage-gate.sh",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/scripts/coverage-gate.sh",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/internal/**/testdata/**/*",
+        "{projectRoot}/internal/adapters/in/web/templates/**/*",
+        "{projectRoot}/internal/adapters/in/web/assets/**/*",
+        "{projectRoot}/internal/domain/redirect/redirects.go",
+        "{workspaceRoot}/scripts/container-runtime-check",
+        "{workspaceRoot}/specs/apps/ayokoding/www/behaviours/**/*.feature"
+      ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "test:behaviour:coverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "./rhino behaviour coverage validate",
+        "cwd": "{workspaceRoot}"
+      },
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/*/tests/**/*",
+        "{workspaceRoot}/apps/*-e2e/steps/**/*",
+        "{workspaceRoot}/apps/*-e2e/src/**/*",
+        "{workspaceRoot}/libs/*/tests/**/*"
+      ]
+    },
+    "test:integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "AYOKODING_BDD_ADAPTER=integration go test -count=1 -timeout 30m ./tests/bdd-integration ./tests/integration/...",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": false,
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "test:e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "AYOKODING_BIN=\"$PWD/dist/ayokoding-www\" AYOKODING_BDD_ADAPTER=e2e go test -count=1 ./tests/bdd",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": false,
+      "dependsOn": [
+        {
+          "target": "build"
+        }
+      ]
+    },
+    "test:quick": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "pnpm exec nx run ayokoding-www:typecheck",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ayokoding-www:lint",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ayokoding-www:test:unit",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ayokoding-www:test:unit:browser",
+            "forwardAllArgs": false
+          },
+          {
+            "command": "pnpm exec nx run ayokoding-www:test:behaviour:coverage",
+            "forwardAllArgs": false
+          }
+        ],
+        "parallel": false,
+        "forwardAllArgs": false
+      },
+      "cache": true,
+      "inputs": [
+        "default",
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/internal/**/testdata/**/*",
+        "{projectRoot}/internal/domain/redirect/redirects.go",
+        "{workspaceRoot}/scripts/container-runtime-check",
+        "{workspaceRoot}/specs/apps/ayokoding/www/behaviours/**/*.feature",
+        "{projectRoot}/assets/js/**/*",
+        "{projectRoot}/vitest.config.ts",
+        "{workspaceRoot}/repo-config.yml",
+        "{workspaceRoot}/rhino.lock",
+        "{workspaceRoot}/specs/**/*",
+        "{workspaceRoot}/apps/ayokoding-www/content/**/*.feature",
+        "{workspaceRoot}/apps/*/tests/**/*",
+        "{workspaceRoot}/apps/*-e2e/steps/**/*",
+        "{workspaceRoot}/apps/*-e2e/src/**/*",
+        "{workspaceRoot}/libs/*/tests/**/*"
+      ]
+    }
+  },
+  "tags": ["type:app", "platform:web", "lang:go", "domain:ayokoding"]
+}

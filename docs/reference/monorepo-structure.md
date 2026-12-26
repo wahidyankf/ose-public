@@ -78,12 +78,12 @@ Flat structure - all apps at the same level, no subdirectories.
 
 **Current Apps**:
 
-- `ose-web` - OSE Platform public website (Elixir Phoenix LiveView + GraphQL, port 3210)
-- `ose-web-be-e2e` - Playwright GraphQL-boundary E2E tests for ose-web
-- `ose-web-fe-e2e` - Playwright browser-boundary E2E tests for ose-web LiveView pages
-- `ayokoding-web` - AyoKoding learning website rewrite (Go standard library + htmx, port 3102; in progress)
-- `ayokoding-web-be-e2e` - Playwright HTTP-boundary E2E tests for ayokoding-web (fixture and real-corpus configs; request-only)
-- `ayokoding-web-fe-e2e` - Playwright browser-boundary E2E tests for ayokoding-web (real-corpus config, plus a fixture config for the `@fixture` scenarios; three browsers)
+- `ose-www` - OSE Platform public website (Elixir Phoenix LiveView + GraphQL, port 3210)
+- `ose-www-be-e2e` - Playwright GraphQL-boundary E2E tests for ose-www
+- `ose-www-fe-e2e` - Playwright browser-boundary E2E tests for ose-www LiveView pages
+- `ayokoding-www` - AyoKoding learning website rewrite (Go standard library + htmx, port 3102; in progress)
+- `ayokoding-www-be-e2e` - Playwright HTTP-boundary E2E tests for ayokoding-www (fixture and real-corpus configs; request-only)
+- `ayokoding-www-fe-e2e` - Playwright browser-boundary E2E tests for ayokoding-www (real-corpus config, plus a fixture config for the `@fixture` scenarios; three browsers)
 - `organiclever-www` - OrganicLever marketing website (Next.js 16, port 3200)
 - `organiclever-www-fe-e2e` - Playwright FE E2E tests for organiclever-www
 
@@ -140,7 +140,7 @@ repository adapter's adopter decisions.
 **Current Libraries**:
 
 - `ayokoding-data` - Language-neutral AyoKoding tool datasets (JSON) with provenance and shared expectation vectors (named naming exception, see above)
-- `web-ui` - Shared React component library (shadcn/ui patterns, Radix UI primitives, Tailwind CSS)
+- `ts-web-ui` - Shared React component library (shadcn/ui patterns, Radix UI primitives, Tailwind CSS)
 
 **Examples** (planned):
 
@@ -181,7 +181,7 @@ libs/ts-utils/
 
 ### Current Scope
 
-TypeScript libraries include `web-ui`, `web-ui-token`, `ts-env-loader`, and `ayokoding-data`.
+TypeScript libraries include `ts-web-ui`, `ts-web-ui-token`, `ts-env-loader`, and `ayokoding-data`.
 
 ## Nx Monorepo Projects (`apps/` and `libs/`)
 

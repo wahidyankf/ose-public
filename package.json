@@ -12,9 +12,9 @@
   ],
   "type": "commonjs",
   "imports": {
-    "#ose-web/mermaid-init": "./apps/ose-web/priv/static/js/mermaid-init.js",
-    "#ose-web/search": "./apps/ose-web/priv/static/js/search.js",
-    "#ose-web/theme": "./apps/ose-web/priv/static/js/theme.js"
+    "#ose-www/mermaid-init": "./apps/ose-www/priv/static/js/mermaid-init.js",
+    "#ose-www/search": "./apps/ose-www/priv/static/js/search.js",
+    "#ose-www/theme": "./apps/ose-www/priv/static/js/theme.js"
   },
   "scripts": {
     "build": "./hippo run --class ephemeral --resource-tier heavy --disk-path . -- nx run-many -t build",

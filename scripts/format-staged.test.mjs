@@ -46,7 +46,7 @@ function fixture(prefix) {
 
 test("formats selected JSON and SQL while leaving Java, course content and unselected files unchanged", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-oxc-"));
-  const course = "apps/ayokoding-web/content/en/learn/courses/example/code/lesson.md";
+  const course = "apps/ayokoding-www/content/en/learn/courses/example/code/lesson.md";
   try {
     mkdirSync(path.join(root, "apps/project"), { recursive: true });
     mkdirSync(path.join(root, course, ".."), { recursive: true });
@@ -135,7 +135,7 @@ test("fails when a selected formatter is absent without downloading anything", (
 
 test("preserves each selected course source byte-for-byte and formats an operational path with spaces", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-course-"));
-  const course = "apps/ayokoding-web/content/en/learn/courses/example/code";
+  const course = "apps/ayokoding-www/content/en/learn/courses/example/code";
   const samples = {
     "a.java": "class A{int x=1;}\n",
     "a.sql": "select  * from t;\n",
@@ -181,13 +181,13 @@ test("preserves each selected course source byte-for-byte and formats an operati
 
 test("keeps course content outside code as authored, formatting only its Markdown", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-content-"));
-  const drill = "apps/ayokoding-web/content/en/learn/courses/example/drilling/kata-01/before";
+  const drill = "apps/ayokoding-www/content/en/learn/courses/example/drilling/kata-01/before";
   const samples = {
     "drill.py": "def f( x ):\n  return x\n",
     "drill.json": '{"a":1}\n',
     "capstone.toml": "a =   1\n",
   };
-  const lesson = "apps/ayokoding-web/content/en/learn/courses/example/lesson.md";
+  const lesson = "apps/ayokoding-www/content/en/learn/courses/example/lesson.md";
   const lessonText = "# Lesson\n\n```ts\nconst x=  1;\n```\n";
   try {
     mkdirSync(path.join(root, drill), { recursive: true });
@@ -234,7 +234,7 @@ function requireObject(value) {
 
 test("formats course lesson Markdown with the repository Oxfmt rules and leaves course data alone", () => {
   const root = fixture(path.join(tmpdir(), "ose-staged-lesson-"));
-  const directory = "apps/ayokoding-web/content/en/learn/courses/example";
+  const directory = "apps/ayokoding-www/content/en/learn/courses/example";
   const lesson = `${directory}/lesson.md`;
   const data = `${directory}/data.json`;
   const table = "# Lesson\n\n| Name | Value |\n| - | - |\n| a | 1 |\n";
@@ -306,9 +306,9 @@ test("keeps a Java fence intact with the repository formatter configuration", ()
       path.join(repository, "apps/organiclever-www/src/app/globals.css"),
       path.join(root, "apps/organiclever-www/src/app/globals.css"),
     );
-    mkdirSync(path.join(root, "libs/web-ui-token/src"), { recursive: true });
+    mkdirSync(path.join(root, "libs/ts-web-ui-token/src"), { recursive: true });
     for (const file of ["package.json", "src/tokens.css", "src/organiclever.css"]) {
-      cpSync(path.join(repository, "libs/web-ui-token", file), path.join(root, "libs/web-ui-token", file));
+      cpSync(path.join(repository, "libs/ts-web-ui-token", file), path.join(root, "libs/ts-web-ui-token", file));
     }
     mkdirSync(path.join(root, "node_modules/@open-sharia-enterprise"), { recursive: true });
     symlinkSync(
@@ -316,8 +316,8 @@ test("keeps a Java fence intact with the repository formatter configuration", ()
       path.join(root, "node_modules/tailwindcss"),
     );
     symlinkSync(
-      path.join(root, "libs/web-ui-token"),
-      path.join(root, "node_modules/@open-sharia-enterprise/web-ui-token"),
+      path.join(root, "libs/ts-web-ui-token"),
+      path.join(root, "node_modules/@open-sharia-enterprise/ts-web-ui-token"),
     );
     writeFileSync(path.join(root, "notes.md"), markdown);
     writeFileSync(path.join(root, "A.java"), "class A{int x=1;}\n");

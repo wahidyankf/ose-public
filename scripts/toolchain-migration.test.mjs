@@ -74,8 +74,8 @@ test("the shared policy retains hermetic unit-test imports", () => {
   for (const project of [
     "libs/ayokoding-data",
     "libs/ts-env-loader",
-    "libs/web-ui-token",
-    "libs/web-ui",
+    "libs/ts-web-ui-token",
+    "libs/ts-web-ui",
     "apps/organiclever-www",
   ]) {
     const directory = mkdtempSync(new URL(`../${project}/tests/unit/config-probe-`, import.meta.url).pathname);
@@ -102,18 +102,18 @@ test("the shared policy retains hermetic unit-test imports", () => {
 
 test("project lint routes use the shared typed policy", () => {
   for (const project of [
-    "apps/ayokoding-web-be-e2e",
-    "apps/ayokoding-web-fe-e2e",
-    "apps/ayokoding-web",
+    "apps/ayokoding-www-be-e2e",
+    "apps/ayokoding-www-fe-e2e",
+    "apps/ayokoding-www",
     "apps/organiclever-www-fe-e2e",
     "apps/organiclever-www",
-    "apps/ose-web-be-e2e",
-    "apps/ose-web-fe-e2e",
-    "apps/ose-web",
+    "apps/ose-www-be-e2e",
+    "apps/ose-www-fe-e2e",
+    "apps/ose-www",
     "libs/ayokoding-data",
     "libs/ts-env-loader",
-    "libs/web-ui-token",
-    "libs/web-ui",
+    "libs/ts-web-ui-token",
+    "libs/ts-web-ui",
   ]) {
     const targets = requireObject(requireObject(JSON.parse(read(`${project}/project.json`))).targets);
     const { command } = requireObject(requireObject(targets.lint).options);
@@ -121,7 +121,7 @@ test("project lint routes use the shared typed policy", () => {
     assert.match(command, /pnpm exec oxlint -c \.\.\/\.\.\/\.oxlintrc\.json --deny-warnings --type-aware/u);
     assert.doesNotMatch(command, /npx oxlint/u);
     const typecheck = requireObject(requireObject(targets.typecheck).options).command;
-    if (!project.endsWith("/ayokoding-web") && !project.endsWith("/ose-web")) {
+    if (!project.endsWith("/ayokoding-www") && !project.endsWith("/ose-www")) {
       assert.equal(typecheck, "pnpm exec tsc --noEmit");
     }
   }
@@ -139,8 +139,8 @@ test("the pull-request surface declares whole-source lint and both typecheck gat
 test("course examples are ignored while adjacent operational JavaScript is linted", () => {
   const directory = mkdtempSync(path.join(tmpdir(), "ose-course-lint-"));
   try {
-    const course = path.join(directory, "apps/ayokoding-web/content/en/learn/courses/example");
-    const adjacent = path.join(directory, "apps/ayokoding-web/content/en/learn/reference");
+    const course = path.join(directory, "apps/ayokoding-www/content/en/learn/courses/example");
+    const adjacent = path.join(directory, "apps/ayokoding-www/content/en/learn/reference");
     mkdirSync(course, { recursive: true });
     mkdirSync(adjacent, { recursive: true });
     writeFileSync(path.join(course, "sample.js"), "missingCourseName();\n");
@@ -149,7 +149,7 @@ test("course examples are ignored while adjacent operational JavaScript is linte
     symlinkSync(new URL("../node_modules", import.meta.url).pathname, path.join(directory, "node_modules"), "dir");
     const result = spawnSync(
       new URL("../node_modules/.bin/oxlint", import.meta.url).pathname,
-      ["-c", ".oxlintrc.json", "--format", "json", "apps/ayokoding-web/content"],
+      ["-c", ".oxlintrc.json", "--format", "json", "apps/ayokoding-www/content"],
       { cwd: directory, encoding: "utf8" },
     );
     const findings = parseDiagnostics(result.stdout);

@@ -97,22 +97,13 @@ WORK=$(mktemp -d "${TMPDIR:-/tmp}/public-safety.XXXXXX") || scan_error "cannot c
 # A scanner being extracted lives in a staging directory inside the scanner cache,
 # not under WORK, so its path is recorded here for the cleanup below.
 STAGE_DIR=""
-# Invoked by the trap below, which ShellCheck does not read as a call.
-# shellcheck disable=SC2329
-cleanup() {
-	rm -rf "${WORK}"
-	if [[ -n "${STAGE_DIR}" ]]; then
-		rm -rf "${STAGE_DIR}"
-	fi
-}
+# The cleanup is a trap string rather than a function, so every exit path runs it.
 # Bash runs a trap for a signal only after the foreground command it interrupted
 # returns, and then resumes the script unless the trap exits. An interrupted scan
 # must end here, stated as a scan error, rather than resume on whatever the
 # cleanup left behind.
-# shellcheck disable=SC2329
-interrupted() { scan_error "interrupted before the scan completed"; }
-trap cleanup EXIT
-trap interrupted INT TERM
+trap 'rm -rf "${WORK}"; if [[ -n "${STAGE_DIR}" ]]; then rm -rf "${STAGE_DIR}"; fi' EXIT
+trap 'scan_error "interrupted before the scan completed"' INT TERM
 
 FINDINGS_FILE="${WORK}/findings.txt"
 : >"${FINDINGS_FILE}"

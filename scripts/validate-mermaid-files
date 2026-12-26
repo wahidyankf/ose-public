@@ -6,8 +6,8 @@ set -euo pipefail
 
 arguments=()
 for path in "$@"; do
-  [[ -f "$path" && "$path" == *.md ]] || continue
-  arguments+=(--file "$path")
+  [[ -f "${path}" && "${path}" == *.md ]] || continue
+  arguments+=(--file "${path}")
 done
 
 (( ${#arguments[@]} == 0 )) || ./rhino md mermaid validate "${arguments[@]}"

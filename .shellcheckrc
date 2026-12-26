@@ -2,16 +2,19 @@
 # Applies repo-wide: ShellCheck reads this file from the directory of each
 # checked script and its parents, so the root copy governs every tracked .sh.
 
-# Default shell dialect for scripts whose shebang does not pin one.
+# Default shell dialect. ShellCheck 0.11 applies this even to a file whose shebang
+# names another shell, so a POSIX sh script must pin its own dialect with an
+# inline `# shellcheck shell=sh` directive, or bash-only advice (SC2292) and
+# bash-only checks would be applied to code that runs under dash.
 shell=bash
 
 # Allow ShellCheck to follow `source`/`.`-included files for cross-file checks.
 external-sources=true
 
-# Severity gating is applied at the call site: the `shellcheck` gate's wrapper,
-# scripts/lint-shell, runs `shellcheck --severity=warning` at pre-commit and on
-# the pull-request surface; it is not an .shellcheckrc directive.
-#
-# No repo-wide rule disables are configured: the tracked script set is already
-# clean at the warning-and-above threshold. Add any future disable here with an
-# inline `# rationale:` comment explaining why the rule is waived repo-wide.
+# Every optional check is on, at every severity. The gate (scripts/lint-shell)
+# applies no severity filter, so a note fails it as a warning does.
+enable=all
+
+# No repo-wide rule disables are configured. Add one here only with an inline
+# `# rationale:` comment that names the rule and the other check it truly
+# contradicts; a line-local `# shellcheck disable` is not an accepted escape.

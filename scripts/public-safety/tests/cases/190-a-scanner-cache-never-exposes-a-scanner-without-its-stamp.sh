@@ -14,7 +14,7 @@
 # The approved digest for a platform, read from the wrapper itself, so the fake
 # download is held to the value the wrapper approves and not to a copy kept here.
 approved_digest() {
-	awk -v p="$1" -F'"' 'index($0, p ") echo") > 0 { print $2; exit }' "$PREFLIGHT"
+	awk -v p="$1" -F'"' 'index($0, p ") echo") > 0 { print $2; exit }' "${PREFLIGHT}"
 }
 
 host_platform() {
@@ -29,15 +29,17 @@ host_platform() {
 	arm64 | aarch64) arch=arm64 ;;
 	*) return 1 ;;
 	esac
-	printf '%s_%s' "$os" "$arch"
+	printf '%s_%s' "${os}" "${arch}"
 }
 
 digest_file() {
+	local digest
 	if command -v shasum >/dev/null 2>&1; then
-		shasum -a 256 "$1" | cut -d' ' -f1
+		digest=$(shasum -a 256 "$1") || return
 	else
-		sha256sum "$1" | cut -d' ' -f1
+		digest=$(sha256sum "$1") || return
 	fi
+	printf '%s\n' "${digest%% *}"
 }
 
 # A stub scanner implementing the part of TruffleHog's contract the wrapper depends
@@ -45,7 +47,7 @@ digest_file() {
 # it did not. It finds the inert canary and nothing else.
 write_stub_scanner() {
 	local path=$1
-	cat >"$path" <<-'STUB'
+	cat >"${path}" <<-'STUB'
 		#!/usr/bin/env bash
 		set -uo pipefail
 		dir=""
@@ -63,15 +65,15 @@ write_stub_scanner() {
 		[[ "$found" -eq 1 ]] && exit 183
 		exit 0
 	STUB
-	chmod +x "$path"
+	chmod +x "${path}"
 }
 
 # Installs the fake download and tools. Each answers only the call the wrapper makes;
 # anything else reaches the real tool found on the original PATH.
 install_fakes() {
-	mkdir -p "$BIN" || return 1
+	mkdir -p "${BIN}" || return 1
 
-	cat >"$BIN/curl" <<-'SH'
+	cat >"${BIN}/curl" <<-'SH'
 		#!/usr/bin/env bash
 		# Fake curl: records that a download was attempted and writes dummy bytes to -o.
 		: >"$FAKE_SCENARIO/curl-called"
@@ -87,7 +89,7 @@ install_fakes() {
 		printf 'not a real archive\n' >"$out"
 	SH
 
-	cat >"$BIN/tar" <<-'SH'
+	cat >"${BIN}/tar" <<-'SH'
 		#!/usr/bin/env bash
 		# Fake tar: answers the wrapper's one extraction and hands every other call to the real tar.
 		if [[ "$1" != -xzf || "$3" != -C || "$5" != trufflehog ]]; then
@@ -120,7 +122,7 @@ install_fakes() {
 		exit 0
 	SH
 
-	cat >"$BIN/shasum" <<-'SH'
+	cat >"${BIN}/shasum" <<-'SH'
 		#!/usr/bin/env bash
 		# Fake digest tool. The pinned tarball gets the approved digest, or an override.
 		# A scanner in a staging directory can be made to fail its digest. Every other
@@ -141,9 +143,9 @@ install_fakes() {
 		esac
 		exec env PATH="$FAKE_ORIG_PATH" "$name" "$@"
 	SH
-	cp "$BIN/shasum" "$BIN/sha256sum" || return 1
+	cp "${BIN}/shasum" "${BIN}/sha256sum" || return 1
 
-	cat >"$BIN/mv" <<-'SH'
+	cat >"${BIN}/mv" <<-'SH'
 		#!/usr/bin/env bash
 		# Fake mv. With FAKE_MV_RACE=1, the first publish of a staging directory loses a
 		# race: a complete winning run publishes the entry just before this rename.
@@ -158,34 +160,34 @@ install_fakes() {
 		esac
 		exec env PATH="$FAKE_ORIG_PATH" mv "$@"
 	SH
-	chmod +x "$BIN/curl" "$BIN/tar" "$BIN/shasum" "$BIN/sha256sum" "$BIN/mv" || return 1
+	chmod +x "${BIN}/curl" "${BIN}/tar" "${BIN}/shasum" "${BIN}/sha256sum" "${BIN}/mv" || return 1
 }
 
 # Sets the per-scenario state. Each scenario gets its own cache and its own fake-tar
 # bookkeeping, so none can observe another scenario's extraction.
 use_scenario() {
-	SCN="$CASE_TMP/$1"
-	CACHE="$SCN/cache"
-	PARENT="$CACHE/trufflehog/3.97.1"
-	FINAL="$PARENT/$PLAT"
-	rm -rf "$SCN"
-	mkdir -p "$SCN" || return 1
-	export FAKE_SCENARIO="$SCN"
+	SCN="${CASE_TMP}/$1"
+	CACHE="${SCN}/cache"
+	PARENT="${CACHE}/trufflehog/3.97.1"
+	FINAL="${PARENT}/${PLAT}"
+	rm -rf "${SCN}"
+	mkdir -p "${SCN}" || return 1
+	export FAKE_SCENARIO="${SCN}"
 }
 
 # One run of the wrapper against this scenario's cache. Arguments: the fake tar mode,
 # and optionally a tarball digest override. Prints the run's output.
 run_once() {
-	FAKE_TAR_MODE="$1" FAKE_TARBALL_DIGEST="${2:-}" PATH="$BIN:$PATH" PUBLIC_SAFETY_CACHE="$CACHE" \
-		"$PREFLIGHT" --surface commit --terms "$TERMS" --text 'ordinary clean text' 2>&1
+	FAKE_TAR_MODE="$1" FAKE_TARBALL_DIGEST="${2:-}" PATH="${BIN}:${PATH}" PUBLIC_SAFETY_CACHE="${CACHE}" \
+		"${PREFLIGHT}" --surface commit --terms "${TERMS}" --text 'ordinary clean text' 2>&1
 }
 
 # Starts a run in the background whose first extraction is held. Sets HELD_PID to
 # the wrapper's own PID, which is the only process this case ever signals.
 start_held_run() {
-	FAKE_TAR_MODE=hold PATH="$BIN:$PATH" PUBLIC_SAFETY_CACHE="$CACHE" \
-		"$PREFLIGHT" --surface commit --terms "$TERMS" --text 'ordinary clean text' \
-		>"$SCN/held-output" 2>&1 &
+	FAKE_TAR_MODE=hold PATH="${BIN}:${PATH}" PUBLIC_SAFETY_CACHE="${CACHE}" \
+		"${PREFLIGHT}" --surface commit --terms "${TERMS}" --text 'ordinary clean text' \
+		>"${SCN}/held-output" 2>&1 &
 	HELD_PID=$!
 }
 
@@ -205,15 +207,15 @@ wait_for_file() {
 reap_bounded() {
 	local pid=$1 i
 	for ((i = 0; i < 300; i++)); do
-		kill -0 "$pid" 2>/dev/null || break
+		kill -0 "${pid}" 2>/dev/null || break
 		sleep 0.1
 	done
-	if kill -0 "$pid" 2>/dev/null; then
-		kill -KILL "$pid" 2>/dev/null
-		wait "$pid" 2>/dev/null
+	if kill -0 "${pid}" 2>/dev/null; then
+		kill -KILL "${pid}" 2>/dev/null
+		wait "${pid}" 2>/dev/null
 		return 124
 	fi
-	wait "$pid"
+	wait "${pid}"
 }
 
 # A cache path that holds a binary without its stamp is the exposure this case exists to catch.
@@ -238,15 +240,18 @@ expect_exit() {
 # A published entry holds exactly its scanner and its stamp, and the stamp is that scanner's digest.
 check_entry() {
 	local label=$1
-	if [[ ! -e "$FINAL/trufflehog" || ! -e "$FINAL/trufflehog.sha256" ]]; then
-		note "$label: the cache path does not hold a scanner with its stamp"
+	if [[ ! -e "${FINAL}/trufflehog" || ! -e "${FINAL}/trufflehog.sha256" ]]; then
+		note "${label}: the cache path does not hold a scanner with its stamp"
 		return 0
 	fi
-	if [[ "$(ls -A "$FINAL")" != $'trufflehog\ntrufflehog.sha256' ]]; then
-		note "$label: the published entry holds more than its scanner and stamp"
+	got_ls_3=$(ls -A "${FINAL}")
+	if [[ "${got_ls_3}" != $'trufflehog\ntrufflehog.sha256' ]]; then
+		note "${label}: the published entry holds more than its scanner and stamp"
 	fi
-	if [[ "$(digest_file "$FINAL/trufflehog")" != "$(cat "$FINAL/trufflehog.sha256")" ]]; then
-		note "$label: the stamp does not match the published scanner"
+	got_digest_file=$(digest_file "${FINAL}/trufflehog")
+	got_cat_4=$(cat "${FINAL}/trufflehog.sha256")
+	if [[ "${got_digest_file}" != "${got_cat_4}" ]]; then
+		note "${label}: the stamp does not match the published scanner"
 	fi
 	return 0
 }
@@ -258,10 +263,11 @@ expect_refused() {
 	expect_exit 2 "$1" "exit code for $4"
 	assert_contains "scan-error" "$2" "refusal for $4" || FAILS=$((FAILS + 1))
 	assert_contains "$3" "$2" "refusal for $4" || FAILS=$((FAILS + 1))
-	if [[ -e "$FINAL" ]]; then
+	if [[ -e "${FINAL}" ]]; then
 		note "$4 left an entry at the cache path"
 	fi
-	if [[ -n "$(staged_entries "$PARENT")" ]]; then
+	got_staged_entries_6=$(staged_entries "${PARENT}")
+	if [[ -n "${got_staged_entries_6}" ]]; then
 		note "$4 left its staging directory"
 	fi
 }
@@ -275,13 +281,15 @@ first_run_scenario() {
 	}
 	out=$(run_once normal)
 	rc=$?
-	expect_exit 0 "$rc" "exit code of a first run"
-	if [[ "$rc" -ne 0 ]]; then
-		printf '    the first run printed: %s\n' "$(tail -1 <<<"$out")" >&2
+	expect_exit 0 "${rc}" "exit code of a first run"
+	if [[ "${rc}" -ne 0 ]]; then
+		got_tail_4=$(tail -1 <<<"${out}")
+		printf '    the first run printed: %s\n' "${got_tail_4}" >&2
 	fi
-	[[ -e "$SCN/curl-called" ]] || note "a first run did not download the pinned scanner"
+	[[ -e "${SCN}/curl-called" ]] || note "a first run did not download the pinned scanner"
 	check_entry first-run
-	if [[ -n "$(staged_entries "$PARENT")" ]]; then
+	got_staged_entries_5=$(staged_entries "${PARENT}")
+	if [[ -n "${got_staged_entries_5}" ]]; then
 		note "a first run left a staging directory"
 	fi
 }
@@ -295,8 +303,8 @@ overlap_scenario() {
 		return 1
 	}
 	start_held_run
-	if wait_for_file "$SCN/extracted" "$HELD_PID"; then
-		if exposed "$FINAL"; then
+	if wait_for_file "${SCN}/extracted" "${HELD_PID}"; then
+		if exposed "${FINAL}"; then
 			note "paused between extraction and stamping, a scanner is at the cache path without its stamp"
 		fi
 	else
@@ -305,21 +313,24 @@ overlap_scenario() {
 
 	out=$(run_once normal)
 	rc_b=$?
-	expect_exit 0 "$rc_b" "exit code of the overlapping run"
-	if [[ "$rc_b" -ne 0 ]]; then
-		printf '    the overlapping run printed: %s\n' "$(tail -1 <<<"$out")" >&2
+	expect_exit 0 "${rc_b}" "exit code of the overlapping run"
+	if [[ "${rc_b}" -ne 0 ]]; then
+		got_tail_3=$(tail -1 <<<"${out}")
+		printf '    the overlapping run printed: %s\n' "${got_tail_3}" >&2
 	fi
 
-	: >"$SCN/release"
-	reap_bounded "$HELD_PID"
+	: >"${SCN}/release"
+	reap_bounded "${HELD_PID}"
 	rc_a=$?
-	expect_exit 0 "$rc_a" "exit code of the paused run"
+	expect_exit 0 "${rc_a}" "exit code of the paused run"
 
 	check_entry overlap
-	if [[ "$(ls -A "$PARENT" 2>/dev/null)" != "$PLAT" ]]; then
+	got_ls_2=$(ls -A "${PARENT}" 2>/dev/null)
+	if [[ "${got_ls_2}" != "${PLAT}" ]]; then
 		note "overlap: the version directory holds more than the one published entry"
 	fi
-	if [[ -n "$(staged_entries "$PARENT")" ]]; then
+	got_staged_entries_4=$(staged_entries "${PARENT}")
+	if [[ -n "${got_staged_entries_4}" ]]; then
 		note "overlap: a staging directory was left behind"
 	fi
 }
@@ -338,18 +349,21 @@ rename_race_scenario() {
 	out=$(run_once normal)
 	rc=$?
 	export FAKE_MV_RACE=0
-	expect_exit 0 "$rc" "exit code of the run that loses the rename race"
-	if [[ ! -e "$SCN/mv-raced" ]]; then
+	expect_exit 0 "${rc}" "exit code of the run that loses the rename race"
+	if [[ ! -e "${SCN}/mv-raced" ]]; then
 		note "rename race: the race was never injected, so the scenario proved nothing"
 	fi
-	if [[ "$(cat "$SCN/winner-exit" 2>/dev/null)" != 0 ]]; then
+	got_cat_3=$(cat "${SCN}/winner-exit" 2>/dev/null)
+	if [[ "${got_cat_3}" != 0 ]]; then
 		note "rename race: the winning run did not complete"
 	fi
 	check_entry rename-race
-	if [[ "$(ls -A "$PARENT" 2>/dev/null)" != "$PLAT" ]]; then
+	got_ls=$(ls -A "${PARENT}" 2>/dev/null)
+	if [[ "${got_ls}" != "${PLAT}" ]]; then
 		note "rename race: the version directory holds more than the one published entry"
 	fi
-	if [[ -n "$(staged_entries "$PARENT")" ]]; then
+	got_staged_entries_3=$(staged_entries "${PARENT}")
+	if [[ -n "${got_staged_entries_3}" ]]; then
 		note "rename race: a staging directory was left behind"
 	fi
 }
@@ -363,24 +377,25 @@ killed_scenario() {
 		return 1
 	}
 	start_held_run
-	if ! wait_for_file "$SCN/extracted" "$HELD_PID"; then
+	if ! wait_for_file "${SCN}/extracted" "${HELD_PID}"; then
 		note "the run to be killed never reached extraction"
 	fi
 
 	# SIGKILL reaches only the wrapper this case started. Its held tar is left alone:
 	# it exits on its own once the wrapper that started it is gone.
-	kill -KILL "$HELD_PID" 2>/dev/null
-	wait "$HELD_PID" 2>/dev/null
+	kill -KILL "${HELD_PID}" 2>/dev/null
+	wait "${HELD_PID}" 2>/dev/null
 
-	if [[ -e "$FINAL" ]]; then
+	if [[ -e "${FINAL}" ]]; then
 		note "a killed run left an entry at the cache path"
 	fi
 
 	out=$(run_once normal)
 	rc=$?
-	expect_exit 0 "$rc" "exit code of a fresh run after the killed run"
-	if [[ "$rc" -ne 0 ]]; then
-		printf '    the fresh run printed: %s\n' "$(tail -1 <<<"$out")" >&2
+	expect_exit 0 "${rc}" "exit code of a fresh run after the killed run"
+	if [[ "${rc}" -ne 0 ]]; then
+		got_tail_2=$(tail -1 <<<"${out}")
+		printf '    the fresh run printed: %s\n' "${got_tail_2}" >&2
 	fi
 	check_entry killed
 }
@@ -394,23 +409,25 @@ terminated_scenario() {
 		return 1
 	}
 	start_held_run
-	if ! wait_for_file "$SCN/extracted" "$HELD_PID"; then
+	if ! wait_for_file "${SCN}/extracted" "${HELD_PID}"; then
 		note "the run to be terminated never reached extraction"
 	fi
 
 	# The wrapper runs its trap only after the foreground extraction returns, so the
 	# hold is released after the signal.
-	kill -TERM "$HELD_PID" 2>/dev/null
-	: >"$SCN/release"
-	reap_bounded "$HELD_PID"
+	kill -TERM "${HELD_PID}" 2>/dev/null
+	: >"${SCN}/release"
+	reap_bounded "${HELD_PID}"
 	rc=$?
-	expect_exit 2 "$rc" "exit code of a terminated run"
-	assert_contains "scan-error interrupted" "$(cat "$SCN/held-output")" "refusal of a terminated run" ||
+	expect_exit 2 "${rc}" "exit code of a terminated run"
+	got_cat_2=$(cat "${SCN}/held-output")
+	assert_contains "scan-error interrupted" "${got_cat_2}" "refusal of a terminated run" ||
 		FAILS=$((FAILS + 1))
-	if [[ -e "$FINAL" ]]; then
+	if [[ -e "${FINAL}" ]]; then
 		note "a terminated run published a scanner"
 	fi
-	if [[ -n "$(staged_entries "$PARENT")" ]]; then
+	got_staged_entries_2=$(staged_entries "${PARENT}")
+	if [[ -n "${got_staged_entries_2}" ]]; then
 		note "a terminated run left its staging directory"
 	fi
 }
@@ -425,7 +442,7 @@ extraction_faults_scenario() {
 	}
 	out=$(run_once tar-fail)
 	rc=$?
-	expect_refused "$rc" "$out" "cannot extract the pinned scanner" "a failed extraction"
+	expect_refused "${rc}" "${out}" "cannot extract the pinned scanner" "a failed extraction"
 
 	use_scenario dangling || {
 		note "cannot prepare the dangling scenario"
@@ -433,7 +450,7 @@ extraction_faults_scenario() {
 	}
 	out=$(run_once dangling)
 	rc=$?
-	expect_refused "$rc" "$out" "cannot make the scanner executable" "a dangling extraction"
+	expect_refused "${rc}" "${out}" "cannot make the scanner executable" "a dangling extraction"
 
 	use_scenario stamp-digest-fail || {
 		note "cannot prepare the stamp-digest-fail scenario"
@@ -443,7 +460,7 @@ extraction_faults_scenario() {
 	out=$(run_once normal)
 	rc=$?
 	export FAKE_DIGEST_FAIL=0
-	expect_refused "$rc" "$out" "cannot record what was extracted" "a failed stamp digest"
+	expect_refused "${rc}" "${out}" "cannot record what was extracted" "a failed stamp digest"
 }
 
 # The tarball digest gate is not weakened: a mismatch refuses before extraction.
@@ -455,7 +472,7 @@ digest_mismatch_scenario() {
 	}
 	out=$(run_once normal 0000000000000000000000000000000000000000000000000000000000000000)
 	rc=$?
-	expect_refused "$rc" "$out" "digest mismatch" "a tarball digest mismatch"
+	expect_refused "${rc}" "${out}" "digest mismatch" "a tarball digest mismatch"
 }
 
 # A binary with no stamp at the cache path is refused, not re-downloaded and not stamped.
@@ -465,19 +482,19 @@ unstamped_scenario() {
 		note "cannot prepare the unstamped scenario"
 		return 1
 	}
-	mkdir -p "$FINAL" || return 1
-	cp "$STUB" "$FINAL/trufflehog" || return 1
-	chmod +x "$FINAL/trufflehog" || return 1
+	mkdir -p "${FINAL}" || return 1
+	cp "${STUB}" "${FINAL}/trufflehog" || return 1
+	chmod +x "${FINAL}/trufflehog" || return 1
 
 	out=$(run_once normal)
 	rc=$?
-	expect_exit 2 "$rc" "exit code for a scanner with no stamp at the cache path"
-	assert_contains "carries no record" "$out" "refusal of an unstamped scanner" ||
+	expect_exit 2 "${rc}" "exit code for a scanner with no stamp at the cache path"
+	assert_contains "carries no record" "${out}" "refusal of an unstamped scanner" ||
 		FAILS=$((FAILS + 1))
-	if [[ -e "$SCN/curl-called" ]]; then
+	if [[ -e "${SCN}/curl-called" ]]; then
 		note "an unstamped scanner sent the run to the network"
 	fi
-	if [[ -e "$FINAL/trufflehog.sha256" ]]; then
+	if [[ -e "${FINAL}/trufflehog.sha256" ]]; then
 		note "an unstamped scanner was stamped by the run"
 	fi
 }
@@ -489,20 +506,21 @@ mismatched_stamp_scenario() {
 		note "cannot prepare the mismatched-stamp scenario"
 		return 1
 	}
-	mkdir -p "$FINAL" || return 1
-	cp "$STUB" "$FINAL/trufflehog" || return 1
-	chmod +x "$FINAL/trufflehog" || return 1
-	printf '%064d\n' 0 >"$FINAL/trufflehog.sha256" || return 1
+	mkdir -p "${FINAL}" || return 1
+	cp "${STUB}" "${FINAL}/trufflehog" || return 1
+	chmod +x "${FINAL}/trufflehog" || return 1
+	printf '%064d\n' 0 >"${FINAL}/trufflehog.sha256" || return 1
 
 	out=$(run_once normal)
 	rc=$?
-	expect_exit 2 "$rc" "exit code for a scanner whose stamp does not match"
-	assert_contains "does not match what was extracted" "$out" "refusal of a mismatched stamp" ||
+	expect_exit 2 "${rc}" "exit code for a scanner whose stamp does not match"
+	assert_contains "does not match what was extracted" "${out}" "refusal of a mismatched stamp" ||
 		FAILS=$((FAILS + 1))
-	if [[ -e "$SCN/curl-called" ]]; then
+	if [[ -e "${SCN}/curl-called" ]]; then
 		note "a mismatched stamp sent the run to the network"
 	fi
-	if [[ "$(cat "$FINAL/trufflehog.sha256")" != "$(printf '%064d' 0)" ]]; then
+	got_cat=$(cat "${FINAL}/trufflehog.sha256")
+	if [[ "${got_cat}" != "$(printf '%064d' 0)" ]]; then
 		note "a mismatched stamp was rewritten by the run"
 	fi
 }
@@ -514,15 +532,15 @@ stamped_scenario() {
 		note "cannot prepare the stamped scenario"
 		return 1
 	}
-	mkdir -p "$FINAL" || return 1
-	cp "$STUB" "$FINAL/trufflehog" || return 1
-	chmod +x "$FINAL/trufflehog" || return 1
-	digest_file "$FINAL/trufflehog" >"$FINAL/trufflehog.sha256" || return 1
+	mkdir -p "${FINAL}" || return 1
+	cp "${STUB}" "${FINAL}/trufflehog" || return 1
+	chmod +x "${FINAL}/trufflehog" || return 1
+	digest_file "${FINAL}/trufflehog" >"${FINAL}/trufflehog.sha256" || return 1
 
 	out=$(run_once normal)
 	rc=$?
-	expect_exit 0 "$rc" "exit code for a verified cache entry"
-	if [[ -e "$SCN/curl-called" ]]; then
+	expect_exit 0 "${rc}" "exit code for a verified cache entry"
+	if [[ -e "${SCN}/curl-called" ]]; then
 		note "a verified cache entry sent the run to the network"
 	fi
 	check_entry stamped
@@ -535,19 +553,24 @@ empty_leftover_scenario() {
 		note "cannot prepare the empty-leftover scenario"
 		return 1
 	}
-	mkdir -p "$FINAL" || return 1
+	mkdir -p "${FINAL}" || return 1
 
 	out=$(run_once normal)
 	rc=$?
-	expect_exit 0 "$rc" "exit code with an empty leftover platform directory"
-	if [[ "$rc" -ne 0 ]]; then
-		printf '    the run printed: %s\n' "$(tail -1 <<<"$out")" >&2
+	expect_exit 0 "${rc}" "exit code with an empty leftover platform directory"
+	if [[ "${rc}" -ne 0 ]]; then
+		got_tail=$(tail -1 <<<"${out}")
+		printf '    the run printed: %s\n' "${got_tail}" >&2
 	fi
 	check_entry empty-leftover
-	if [[ -n "$(staged_entries "$PARENT")" ]]; then
+	got_staged_entries=$(staged_entries "${PARENT}")
+	if [[ -n "${got_staged_entries}" ]]; then
 		note "an empty leftover left a staging directory"
 	fi
 }
+
+# run.sh exports these before it sources this case; a missing one fails here, not mid-assertion.
+PREFLIGHT=${PREFLIGHT:?run.sh exports PREFLIGHT}
 
 run() {
 	local plat want
@@ -556,19 +579,19 @@ run() {
 		echo "    this host is outside the pinned platform matrix" >&2
 		return 1
 	}
-	want=$(approved_digest "$plat")
-	if [[ ! "$want" =~ ^[0-9a-f]{64}$ ]]; then
+	want=$(approved_digest "${plat}")
+	if [[ ! "${want}" =~ ^[0-9a-f]{64}$ ]]; then
 		echo "    no approved digest is recorded for this host" >&2
 		return 1
 	fi
 
-	PLAT=$plat
-	TERMS="$CASE_TMP/terms.txt"
-	BIN="$CASE_TMP/fake-bin"
-	STUB="$CASE_TMP/stub-scanner"
-	write_synthetic_terms "$TERMS"
-	write_stub_scanner "$STUB"
-	export PLAT TERMS BIN STUB CASE_TMP FAKE_ORIG_PATH="$PATH" FAKE_WANT="$want"
+	PLAT=${plat}
+	TERMS="${CASE_TMP}/terms.txt"
+	BIN="${CASE_TMP}/fake-bin"
+	STUB="${CASE_TMP}/stub-scanner"
+	write_synthetic_terms "${TERMS}"
+	write_stub_scanner "${STUB}"
+	export PLAT TERMS BIN STUB CASE_TMP FAKE_ORIG_PATH="${PATH}" FAKE_WANT="${want}"
 	export FAKE_MV_RACE=0 FAKE_DIGEST_FAIL=0
 	install_fakes || return 1
 
@@ -584,5 +607,5 @@ run() {
 	stamped_scenario
 	empty_leftover_scenario
 
-	[[ "$FAILS" -eq 0 ]]
+	[[ "${FAILS}" -eq 0 ]]
 }

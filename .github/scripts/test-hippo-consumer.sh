@@ -1,18 +1,22 @@
 #!/bin/sh
+# shellcheck shell=sh
 set -eu
 
 repository_root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 temporary_root=$(mktemp -d)
 trap 'rm -rf -- "$temporary_root"' EXIT HUP INT TERM
-cd "$repository_root"
+cd "${repository_root}"
 
-"$repository_root/.github/scripts/test-hippo-bootstrap.sh"
+"${repository_root}/.github/scripts/test-hippo-bootstrap.sh"
 
 # OSE owns exactly its Nx and .NET worker mappings. Ecosystem-specific mappings
 # from other consumers must never leak into this wrapper.
-[ "$(grep -c -- '--concurrency-env' hippo)" -eq 2 ]
-[ "$(grep -c -- '--concurrency-env NX_PARALLEL' hippo)" -eq 1 ]
-[ "$(grep -c -- '--concurrency-env DOTNET_PROCESSOR_COUNT' hippo)" -eq 1 ]
+got_grep_6=$(grep -c -- '--concurrency-env' hippo)
+[ "${got_grep_6}" -eq 2 ]
+got_grep_5=$(grep -c -- '--concurrency-env NX_PARALLEL' hippo)
+[ "${got_grep_5}" -eq 1 ]
+got_grep_4=$(grep -c -- '--concurrency-env DOTNET_PROCESSOR_COUNT' hippo)
+[ "${got_grep_4}" -eq 1 ]
 if grep -q -- '--concurrency-env GOMAXPROCS' hippo; then
 	echo "hippo consumer unexpectedly maps GOMAXPROCS" >&2
 	exit 1
@@ -22,9 +26,12 @@ fi
 # group HIPPO waits on; a daemon that outlives the command turns a finished run
 # into an unbounded hang. .NET has two such daemon sources and both are defaulted
 # off on the `run` branch, each still deferring to an explicit caller value.
-[ "$(grep -c -- 'MSBUILDDISABLENODEREUSE=${MSBUILDDISABLENODEREUSE:-1}' hippo)" -eq 1 ]
-[ "$(grep -c -- 'DOTNET_CLI_USE_MSBUILD_SERVER=${DOTNET_CLI_USE_MSBUILD_SERVER:-0}' hippo)" -eq 1 ]
-[ "$(grep -c -- 'export MSBUILDDISABLENODEREUSE DOTNET_CLI_USE_MSBUILD_SERVER' hippo)" -eq 1 ]
+got_grep_3=$(grep -c -- "MSBUILDDISABLENODEREUSE=\${MSBUILDDISABLENODEREUSE:-1}" hippo)
+[ "${got_grep_3}" -eq 1 ]
+got_grep_2=$(grep -c -- "DOTNET_CLI_USE_MSBUILD_SERVER=\${DOTNET_CLI_USE_MSBUILD_SERVER:-0}" hippo)
+[ "${got_grep_2}" -eq 1 ]
+got_grep=$(grep -c -- 'export MSBUILDDISABLENODEREUSE DOTNET_CLI_USE_MSBUILD_SERVER' hippo)
+[ "${got_grep}" -eq 1 ]
 
 # The committed file is a safe example; each machine's active policy remains
 # ignored and the test never creates it in the real checkout.
@@ -67,7 +74,7 @@ if (config.profiles !== undefined) process.exit(1);
 # The editor schema must identify the same immutable release that the runtime
 # wrapper verifies from rhino.lock. A stale modeline masks an accidental
 # release-pin mismatch from authoring tools while the executable uses new bytes.
-node -e '
+node <<'JS'
 const fs = require("fs");
 const lock = fs.readFileSync("rhino.lock", "utf8");
 const version = /^version=(v[^\n]+)$/m.exec(lock)?.[1];
@@ -77,7 +84,7 @@ if (!version || !config.includes(expected)) {
   console.error(`repo-config modeline must match rhino.lock version ${version ?? "<missing>"}`);
   process.exit(1);
 }
-'
+JS
 
 # Direct compute leaves carry one outer admission. Composite and lifecycle
 # aliases delegate to those leaves, so they must not add a nested admission.
@@ -85,7 +92,7 @@ if (!version || !config.includes(expected)) {
 # below) are deliberately unguarded, since those tools need no HIPPO admission in
 # any mode. The removed Rhino-CLI package aliases must stay absent
 # rather than acquiring a local compatibility implementation.
-node -e '
+node <<'JS'
 const scripts = require("./package.json").scripts;
 const guarded = [
   "build", "test", "lint",
@@ -122,15 +129,15 @@ for (const name of ["build", "test", "lint", "affected:build", "affected:test", 
   if (!scripts[name].includes("--class ephemeral")) process.exit(1);
 }
 if (scripts.doctor !== ".github/scripts/run-doctor.sh") process.exit(1);
-'
+JS
 
 # The retained package-script adapter is read-only and maps only to the direct
 # v0.4 toolchain validation. It must not translate former Doctor arguments.
-doctor_fixture="$temporary_root/doctor-fixture"
-mkdir -p "$doctor_fixture/.github/scripts"
-cp .github/scripts/run-doctor.sh "$doctor_fixture/.github/scripts/run-doctor.sh"
-chmod 755 "$doctor_fixture/.github/scripts/run-doctor.sh"
-cat >"$doctor_fixture/hippo" <<'EOF'
+doctor_fixture="${temporary_root}/doctor-fixture"
+mkdir -p "${doctor_fixture}/.github/scripts"
+cp .github/scripts/run-doctor.sh "${doctor_fixture}/.github/scripts/run-doctor.sh"
+chmod 755 "${doctor_fixture}/.github/scripts/run-doctor.sh"
+cat >"${doctor_fixture}/hippo" <<'EOF'
 #!/bin/sh
 set -eu
 : >"$HIPPO_TEST_DOCTOR_ARGUMENTS"
@@ -138,16 +145,19 @@ for argument in "$@"; do
   printf '%s\n' "$argument" >>"$HIPPO_TEST_DOCTOR_ARGUMENTS"
 done
 EOF
-chmod 755 "$doctor_fixture/hippo"
-doctor_arguments="$temporary_root/doctor-arguments"
-HIPPO_TEST_DOCTOR_ARGUMENTS="$doctor_arguments" "$doctor_fixture/.github/scripts/run-doctor.sh"
-[ "$(sed -n '3p' "$doctor_arguments")" = ephemeral ]
-[ "$(sed -n '5p' "$doctor_arguments")" = light ]
+chmod 755 "${doctor_fixture}/hippo"
+doctor_arguments="${temporary_root}/doctor-arguments"
+HIPPO_TEST_DOCTOR_ARGUMENTS="${doctor_arguments}" "${doctor_fixture}/.github/scripts/run-doctor.sh"
+got_sed_3=$(sed -n '3p' "${doctor_arguments}")
+[ "${got_sed_3}" = ephemeral ]
+got_sed_2=$(sed -n '5p' "${doctor_arguments}")
+[ "${got_sed_2}" = light ]
 expected_doctor_arguments='./rhino
 toolchain
 validate'
-[ "$(sed -n '9,11p' "$doctor_arguments")" = "$expected_doctor_arguments" ]
-if HIPPO_TEST_DOCTOR_ARGUMENTS="$doctor_arguments" "$doctor_fixture/.github/scripts/run-doctor.sh" --fix --dry-run >/dev/null 2>&1; then
+got_sed=$(sed -n '9,11p' "${doctor_arguments}")
+[ "${got_sed}" = "${expected_doctor_arguments}" ]
+if HIPPO_TEST_DOCTOR_ARGUMENTS="${doctor_arguments}" "${doctor_fixture}/.github/scripts/run-doctor.sh" --fix --dry-run >/dev/null 2>&1; then
 	echo "retired doctor arguments unexpectedly reached a toolchain command" >&2
 	exit 1
 fi
@@ -156,8 +166,8 @@ fi
 # the shared pre-push route once, rather than delegating to the removed F# CLI.
 ./rhino repo-config validate
 ./rhino env validate
-gate_inventory="$temporary_root/gates.json"
-./rhino gate list --output json >"$gate_inventory"
+gate_inventory="${temporary_root}/gates.json"
+./rhino gate list --output json >"${gate_inventory}"
 node -e '
 const inventory = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
 const surfaceGates = (name) => inventory.surfaces?.find((candidate) => candidate.surface === name)?.gates;
@@ -174,7 +184,7 @@ for (const [surface, gates] of Object.entries(localSurfaces)) {
 if (surfaceGates("pull-request")?.[0] !== "public-safety-tree") process.exit(1);
 if (!surfaceGates("pull-request")?.includes("public-safety-commit-message")) process.exit(1);
 if (inventory.surfaces?.some((entry) => entry.gates?.includes("public-safety"))) process.exit(1);
-' "$gate_inventory"
+' "${gate_inventory}"
 
 # The adapters own their public-safety vocabulary. Rhino provides only its
 # product-scoped surface marker to declared children.
@@ -190,25 +200,26 @@ test -x scripts/public-safety/check-commit-message
 # is asserted rather than one literal prefix: the node prefix stays, every entry
 # is relative, and the caller's own PATH is still appended last.
 formatter_path=$(grep -o 'PATH="[^"]*"' .github/workflows/pr-quality-gate.yml | head -1 | sed 's/^PATH="//; s/"$//')
-if [ -z "$formatter_path" ]; then
+if [ -z "${formatter_path}" ]; then
 	echo "the pull-request formatter PATH prefix is missing" >&2
 	exit 1
 fi
-case ":$formatter_path:" in
+case ":${formatter_path}:" in
 *:node_modules/.bin:*) ;;
 *)
 	echo "the pull-request formatter PATH must keep the node_modules/.bin prefix" >&2
 	exit 1
 	;;
 esac
-case ":$formatter_path" in
+case ":${formatter_path}" in
 *:/*)
-	echo "the pull-request formatter PATH must carry no absolute prefix: $formatter_path" >&2
+	echo "the pull-request formatter PATH must carry no absolute prefix: ${formatter_path}" >&2
 	exit 1
 	;;
+*) ;;
 esac
-case "$formatter_path" in
-*:'$PATH') ;;
+case "${formatter_path}" in
+*:\$PATH) ;;
 *)
 	echo "the pull-request formatter PATH must append the caller's own PATH last" >&2
 	exit 1
@@ -233,47 +244,48 @@ fi
 # Ubuntu image does not ship shfmt, so the shared Go setup must provision the
 # pinned formatter rather than relying on an image-specific tool.
 grep -F 'shfmt-version:' .github/actions/setup-go/action.yml
-grep -F 'mvdan.cc/sh/v3/cmd/shfmt@v${want}' .github/actions/setup-go/action.yml
-grep -F '"$gobin/shfmt" --version' .github/actions/setup-go/action.yml
+grep -F "mvdan.cc/sh/v3/cmd/shfmt@v\${want}" .github/actions/setup-go/action.yml
+grep -F "\"\$gobin/shfmt\" --version" .github/actions/setup-go/action.yml
 
 # Terraform files reach the declared staged formatter too. The GitHub-hosted
 # Ubuntu image does not ship tofu, so the shared lint-tools setup must provision
 # the pinned binary rather than relying on an image-specific tool.
 grep -F 'tofu-version:' .github/actions/setup-lint-tools/action.yml
-grep -F 'opentofu/opentofu/releases/download/${TOFU_VERSION}' .github/actions/setup-lint-tools/action.yml
-grep -F '"$bin/tofu" --version' .github/actions/setup-lint-tools/action.yml
+grep -F "opentofu/opentofu/releases/download/\${TOFU_VERSION}" .github/actions/setup-lint-tools/action.yml
+grep -F "\"\$bin/tofu\" --version" .github/actions/setup-lint-tools/action.yml
 
 # Teaching source files are preserved and no live project owns a .NET formatter.
-format_fixture="$temporary_root/retired-dotnet-format"
-mkdir -p "$format_fixture/apps/ayokoding-www/content" "$format_fixture/bin"
-printf '%s\n' 'let value=  1' >"$format_fixture/apps/ayokoding-www/content/example.fs"
-printf '%s\n' 'let script=  2' >"$format_fixture/apps/ayokoding-www/content/example.fsx"
-printf '%s\n' 'class Example{ public int Value=3; }' >"$format_fixture/apps/ayokoding-www/content/example.cs"
+format_fixture="${temporary_root}/retired-dotnet-format"
+mkdir -p "${format_fixture}/apps/ayokoding-www/content" "${format_fixture}/bin"
+printf '%s\n' 'let value=  1' >"${format_fixture}/apps/ayokoding-www/content/example.fs"
+printf '%s\n' 'let script=  2' >"${format_fixture}/apps/ayokoding-www/content/example.fsx"
+printf '%s\n' 'class Example{ public int Value=3; }' >"${format_fixture}/apps/ayokoding-www/content/example.cs"
 for extension in fs fsx cs; do
-	cp "$format_fixture/apps/ayokoding-www/content/example.$extension" "$format_fixture/original.$extension"
+	cp "${format_fixture}/apps/ayokoding-www/content/example.${extension}" "${format_fixture}/original.${extension}"
 done
-printf '%s\n' 'package active' >"$format_fixture/active.go"
+printf '%s\n' 'package active' >"${format_fixture}/active.go"
 for retired_tool in dotnet fantomas csharpier; do
-	cat >"$format_fixture/bin/$retired_tool" <<'SH'
+	cat >"${format_fixture}/bin/${retired_tool}" <<'SH'
 #!/bin/sh
 printf '%s\n' "retired tool invoked: $0" >&2
 exit 97
 SH
-	chmod +x "$format_fixture/bin/$retired_tool"
+	chmod +x "${format_fixture}/bin/${retired_tool}"
 done
-cat >"$format_fixture/bin/gofmt" <<'SH'
+cat >"${format_fixture}/bin/gofmt" <<'SH'
 #!/bin/sh
 printf '%s\n' "$*" >"$FORMAT_WITNESS"
 SH
-chmod +x "$format_fixture/bin/gofmt"
+chmod +x "${format_fixture}/bin/gofmt"
 (
-	cd "$format_fixture"
-	PATH="$format_fixture/bin:$PATH" FORMAT_WITNESS="$format_fixture/active-format.log" \
-		"$repository_root/scripts/format-staged" apps/ayokoding-www/content/example.fs \
+	cd "${format_fixture}"
+	PATH="${format_fixture}/bin:${PATH}" FORMAT_WITNESS="${format_fixture}/active-format.log" \
+		"${repository_root}/scripts/format-staged" apps/ayokoding-www/content/example.fs \
 		apps/ayokoding-www/content/example.fsx apps/ayokoding-www/content/example.cs active.go
 )
 for extension in fs fsx cs; do
-	cmp "$format_fixture/original.$extension" "$format_fixture/apps/ayokoding-www/content/example.$extension"
+	cmp "${format_fixture}/original.${extension}" "${format_fixture}/apps/ayokoding-www/content/example.${extension}"
 done
-test "$(cat "$format_fixture/active-format.log")" = '-w active.go'
+got_cat=$(cat "${format_fixture}/active-format.log")
+test "${got_cat}" = '-w active.go'
 echo "hippo consumer contract tests passed"

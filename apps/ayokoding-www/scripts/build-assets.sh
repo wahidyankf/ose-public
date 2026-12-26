@@ -34,32 +34,32 @@ fail() {
 }
 
 main() {
-	if [ "$#" -ne 0 ]; then
+	if [[ "$#" -ne 0 ]]; then
 		fail "takes no arguments"
 	fi
 
 	local app_dir esbuild_bin dataset pair entry name
 	app_dir=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-	cd -- "$app_dir"
+	cd -- "${app_dir}"
 
 	esbuild_bin=${ESBUILD_BIN:-../../node_modules/.bin/esbuild}
-	if ! command -v "$esbuild_bin" >/dev/null 2>&1; then
-		fail "esbuild not found or not executable: $esbuild_bin"
+	if ! command -v "${esbuild_bin}" >/dev/null 2>&1; then
+		fail "esbuild not found or not executable: ${esbuild_bin}"
 	fi
 
-	mkdir -p -- "$DATA_TARGET"
+	mkdir -p -- "${DATA_TARGET}"
 	for dataset in "${DATASETS[@]}"; do
-		cp -- "$DATA_SOURCE/$dataset" "$DATA_TARGET/"
+		cp -- "${DATA_SOURCE}/${dataset}" "${DATA_TARGET}/"
 	done
 
 	for pair in "${BUNDLES[@]}"; do
 		entry=${pair%% *}
 		name=${pair#* }
-		"$esbuild_bin" "assets/js/${entry}.ts" --bundle --minify --format=iife --outfile="${DIST_DIR}/${name}.js"
+		"${esbuild_bin}" "assets/js/${entry}.ts" --bundle --minify --format=iife --outfile="${DIST_DIR}/${name}.js"
 	done
 
 	printf 'build-assets: copied %d datasets and bundled %d scripts into %s\n' \
-		"${#DATASETS[@]}" "${#BUNDLES[@]}" "$DIST_DIR" >&2
+		"${#DATASETS[@]}" "${#BUNDLES[@]}" "${DIST_DIR}" >&2
 }
 
 main "$@"

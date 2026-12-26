@@ -9,12 +9,13 @@ set -euo pipefail
 dockerfiles=()
 for path in "$@"; do
   # Deleted paths are intentional in a change set and have no bytes to lint.
-  [[ -f "$path" ]] || continue
+  [[ -f "${path}" ]] || continue
 
   name=${path##*/}
-  case "$name" in
+  case "${name}" in
     *.dockerignore) ;;
-    Dockerfile | Dockerfile.* | *.Dockerfile) dockerfiles+=("$path") ;;
+    Dockerfile | Dockerfile.* | *.Dockerfile) dockerfiles+=("${path}") ;;
+    *) ;;
   esac
 done
 

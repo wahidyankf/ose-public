@@ -28,18 +28,18 @@
 set -uo pipefail
 
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-root=$(git -C "$here" rev-parse --show-toplevel 2>/dev/null) || {
+root=$(git -C "${here}" rev-parse --show-toplevel 2>/dev/null) || {
 	printf '[public-safety] blocked scan-error not inside a Git repository\n' >&2
 	exit 2
 }
-leaf="$here/outbound-preflight.sh"
-[[ -x "$leaf" ]] || {
+leaf="${here}/outbound-preflight.sh"
+[[ -x "${leaf}" ]] || {
 	printf '[public-safety] blocked scan-error the leaf wrapper is missing or not executable\n' >&2
 	exit 2
 }
 
 surface="${RHINO_GATE_SURFACE:-}"
-case "$surface" in
+case "${surface}" in
 commit-msg | pre-commit | pre-push | pull-request) ;;
 "")
 	printf '[public-safety] blocked scan-error RHINO_GATE_SURFACE is unset\n' >&2
@@ -51,7 +51,7 @@ commit-msg | pre-commit | pre-push | pull-request) ;;
 	;;
 esac
 
-cd "$root" || exit 2
+cd "${root}" || exit 2
 
 # ------------------------------------------------------------------------------
 # Input collection. Every helper appends to `args`, an argument vector — never a
@@ -81,14 +81,14 @@ add_paths() {
 	# or not any file inside it does.
 	local files names f
 	list_count=$((list_count + 1))
-	files="$lists/files-$list_count"
-	names="$lists/names-$list_count"
+	files="${lists}/files-${list_count}"
+	names="${lists}/names-${list_count}"
 	while IFS= read -r -d '' f; do
-		[[ -f "$f" ]] && printf '%s\0' "$f" >&3
-		printf '%s\0' "$f" >&4
-	done < <("$@") 3>"$files" 4>"$names"
-	[[ -s "$files" ]] && args+=(--file-list "$files")
-	[[ -s "$names" ]] && args+=(--names-list "$names")
+		[[ -f "${f}" ]] && printf '%s\0' "${f}" >&3
+		printf '%s\0' "${f}" >&4
+	done < <("$@" || true) 3>"${files}" 4>"${names}"
+	[[ -s "${files}" ]] && args+=(--file-list "${files}")
+	[[ -s "${names}" ]] && args+=(--names-list "${names}")
 }
 
 add_tracked_tree() {
@@ -142,62 +142,62 @@ add_range_history() {
 	# A merge contributes only what it resolved beyond the automatic merge.
 	local base=$1 head=$2 commits commit parent empty_tree status old new out
 	local -a diff_cmd statuses
-	[[ "$base" =~ ^[0-9a-fA-F]{7,64}$ && "$head" =~ ^[0-9a-fA-F]{7,64}$ ]] ||
+	[[ "${base}" =~ ^[0-9a-fA-F]{7,64}$ && "${head}" =~ ^[0-9a-fA-F]{7,64}$ ]] ||
 		range_error "range input is not a commit ID"
-	commits=$(git rev-list --reverse "$base..$head") || range_error "cannot list the range's commits"
+	commits=$(git rev-list --reverse "${base}..${head}") || range_error "cannot list the range's commits"
 	empty_tree=$(git hash-object -t tree /dev/null) || range_error "cannot resolve the empty tree"
 
-	history="$lists/history"
+	history="${lists}/history"
 	list_count=$((list_count + 1))
-	local files="$lists/files-$list_count" names="$lists/names-$list_count"
-	: >"$files"
-	: >"$names"
+	local files="${lists}/files-${list_count}" names="${lists}/names-${list_count}"
+	: >"${files}"
+	: >"${names}"
 
-	for commit in $commits; do
-		if git rev-parse --quiet --verify "$commit^2" >/dev/null; then
-			diff_cmd=(show --format= --remerge-diff "$commit")
+	for commit in ${commits}; do
+		if git rev-parse --quiet --verify "${commit}^2" >/dev/null; then
+			diff_cmd=(show --format= --remerge-diff "${commit}")
 		else
-			parent=$(git rev-parse --quiet --verify "$commit^1") || parent=$empty_tree
-			diff_cmd=(diff "$parent" "$commit")
+			parent=$(git rev-parse --quiet --verify "${commit}^1") || parent=${empty_tree}
+			diff_cmd=(diff "${parent}" "${commit}")
 		fi
-		git "${diff_cmd[@]}" -M --name-status -z --diff-filter=ACMR >"$lists/changed" ||
+		git "${diff_cmd[@]}" -M --name-status -z --diff-filter=ACMR >"${lists}/changed" ||
 			range_error "cannot list a commit's changes"
 		while IFS= read -r -d '' status; do
 			IFS= read -r -d '' old || range_error "a commit's change list is truncated"
-			new=$old
-			if [[ "$status" == R* ]]; then
+			new=${old}
+			if [[ "${status}" == R* ]]; then
 				IFS= read -r -d '' new || range_error "a commit's change list is truncated"
 			fi
-			printf '%s\0%s\0' "$old" "$new" >>"$names"
-			out="$history/${commit:0:12}/$new"
-			mkdir -p "$(dirname -- "$out")" || range_error "cannot stage a commit's additions"
+			printf '%s\0%s\0' "${old}" "${new}" >>"${names}"
+			out="${history}/${commit:0:12}/${new}"
+			mkdir -p "$(dirname -- "${out}")" || range_error "cannot stage a commit's additions"
 			git "${diff_cmd[@]}" -M -U0 --no-color --no-ext-diff --no-textconv \
-				-- ":(literal)$old" ":(literal)$new" | added_lines >"$out"
+				-- ":(literal)${old}" ":(literal)${new}" | added_lines >"${out}"
 			statuses=("${PIPESTATUS[@]}")
 			[[ ${statuses[0]} -eq 0 ]] || range_error "cannot read a commit's additions"
 			if [[ ${statuses[1]} -eq 3 ]]; then
-				git cat-file blob "$commit:$new" >"$out" || range_error "cannot read a binary addition"
+				git cat-file blob "${commit}:${new}" >"${out}" || range_error "cannot read a binary addition"
 			elif [[ ${statuses[1]} -ne 0 ]]; then
 				range_error "cannot stage a commit's additions"
 			fi
-			if [[ -s "$out" ]]; then
-				printf '%s\0' "${commit:0:12}/$new" >>"$files"
+			if [[ -s "${out}" ]]; then
+				printf '%s\0' "${commit:0:12}/${new}" >>"${files}"
 			else
-				rm -f -- "$out"
+				rm -f -- "${out}"
 			fi
-		done <"$lists/changed"
+		done <"${lists}/changed"
 	done
 
-	[[ -s "$files" ]] && history_args+=(--file-list "$files")
-	[[ -s "$names" ]] && args+=(--names-list "$names")
+	[[ -s "${files}" ]] && history_args+=(--file-list "${files}")
+	[[ -s "${names}" ]] && args+=(--names-list "${names}")
 	return 0
 }
 
 range_messages() {
 	local base=$1 head=$2
-	[[ "$base" =~ ^[0-9a-fA-F]{7,64}$ && "$head" =~ ^[0-9a-fA-F]{7,64}$ ]] ||
+	[[ "${base}" =~ ^[0-9a-fA-F]{7,64}$ && "${head}" =~ ^[0-9a-fA-F]{7,64}$ ]] ||
 		range_error "range input is not a commit ID"
-	git log --format=%B "$base..$head" || range_error "cannot read the range's messages"
+	git log --format=%B "${base}..${head}" || range_error "cannot read the range's messages"
 }
 
 run_leaf() {
@@ -207,10 +207,10 @@ run_leaf() {
 		args=()
 		return 0
 	fi
-	"$leaf" --surface "$leaf_surface" "${args[@]}"
+	"${leaf}" --surface "${leaf_surface}" "${args[@]}"
 	rc=$?
 	args=()
-	return $rc
+	return "${rc}"
 }
 
 run_history_leaf() {
@@ -219,7 +219,7 @@ run_history_leaf() {
 	# `<commit>/<path>:<line>` rather than with a temporary absolute path.
 	local leaf_surface=$1
 	[[ ${#history_args[@]} -eq 0 ]] && return 0
-	(cd "$history" && "$leaf" --surface "$leaf_surface" "${history_args[@]}")
+	(cd "${history}" && "${leaf}" --surface "${leaf_surface}" "${history_args[@]}")
 }
 
 current_ref() {
@@ -231,7 +231,7 @@ declared_range() {
 	# PUBLIC_SAFETY_BASE and PUBLIC_SAFETY_HEAD; half a range is a scan error.
 	[[ -z "${PUBLIC_SAFETY_BASE:-}" && -z "${PUBLIC_SAFETY_HEAD:-}" ]] && return 1
 	[[ -n "${PUBLIC_SAFETY_BASE:-}" && -n "${PUBLIC_SAFETY_HEAD:-}" ]] ||
-		range_error "$surface range is incomplete"
+		range_error "${surface} range is incomplete"
 	return 0
 }
 
@@ -239,12 +239,12 @@ screen_range() {
 	# screen_range: the declared range's IDs, its messages, every changed name,
 	# and each commit's own additions.
 	local messages
-	args+=(--text "$PUBLIC_SAFETY_BASE" --text "$PUBLIC_SAFETY_HEAD")
+	args+=(--text "${PUBLIC_SAFETY_BASE}" --text "${PUBLIC_SAFETY_HEAD}")
 	run_leaf ref || exit $?
-	messages=$(range_messages "$PUBLIC_SAFETY_BASE" "$PUBLIC_SAFETY_HEAD") || exit $?
-	[[ -n "$messages" ]] && args+=(--text "$messages")
+	messages=$(range_messages "${PUBLIC_SAFETY_BASE}" "${PUBLIC_SAFETY_HEAD}") || exit $?
+	[[ -n "${messages}" ]] && args+=(--text "${messages}")
 	run_leaf commit || exit $?
-	add_range_history "$PUBLIC_SAFETY_BASE" "$PUBLIC_SAFETY_HEAD"
+	add_range_history "${PUBLIC_SAFETY_BASE}" "${PUBLIC_SAFETY_HEAD}"
 	run_leaf diff || exit $?
 	run_history_leaf diff || exit $?
 }
@@ -253,7 +253,7 @@ screen_range() {
 # Surfaces
 # ------------------------------------------------------------------------------
 
-case "$surface" in
+case "${surface}" in
 commit-msg)
 	[[ $# -ge 1 && -r "$1" ]] || {
 		printf '[public-safety] blocked scan-error commit-msg received no readable message file\n' >&2
@@ -276,7 +276,7 @@ pre-push)
 	# A declared range is the history screen: every commit the push publishes.
 	if declared_range; then
 		screen_range
-		printf '[public-safety] %s: clean\n' "$surface"
+		printf '[public-safety] %s: clean\n' "${surface}"
 		exit 0
 	fi
 
@@ -286,12 +286,12 @@ pre-push)
 	ranges=()
 	while read -r local_ref local_sha remote_ref remote_sha; do
 		[[ -z "${local_ref:-}" ]] && continue
-		[[ "$local_sha" =~ ^0+$ ]] && continue
+		[[ "${local_sha}" =~ ^0+$ ]] && continue
 		local_refs+=("${local_ref#refs/heads/}" "${remote_ref#refs/heads/}")
-		if [[ "$remote_sha" =~ ^0+$ ]]; then
-			ranges+=("$local_sha --not --remotes")
+		if [[ "${remote_sha}" =~ ^0+$ ]]; then
+			ranges+=("${local_sha} --not --remotes")
 		else
-			ranges+=("$remote_sha..$local_sha")
+			ranges+=("${remote_sha}..${local_sha}")
 		fi
 	done
 
@@ -303,15 +303,15 @@ pre-push)
 	fi
 
 	for r in "${local_refs[@]}"; do
-		[[ -n "$r" ]] && args+=(--text "$r")
+		[[ -n "${r}" ]] && args+=(--text "${r}")
 	done
 	run_leaf ref || exit $?
 
 	for range in "${ranges[@]}"; do
 		# shellcheck disable=SC2086
 		while IFS= read -r sha; do
-			[[ -n "$sha" ]] && args+=(--text "$(git log -1 --format=%B "$sha")")
-		done < <(git rev-list $range 2>/dev/null)
+			[[ -n "${sha}" ]] && args+=(--text "$(git log -1 --format=%B "${sha}")")
+		done < <(git rev-list ${range} 2>/dev/null || true)
 	done
 	run_leaf commit || exit $?
 
@@ -323,16 +323,21 @@ pull-request)
 	# The declared base-to-head range replays the pre-push history screen.
 	if declared_range; then
 		screen_range
-		printf '[public-safety] %s: clean\n' "$surface"
+		printf '[public-safety] %s: clean\n' "${surface}"
 		exit 0
 	fi
 
-	args+=(--text "$(current_ref)" --text "$(git log -1 --format=%B HEAD)")
+	got_current_ref=$(current_ref)
+	args+=(--text "${got_current_ref}" --text "$(git log -1 --format=%B HEAD)")
 	run_leaf ref || exit $?
 	add_tracked_tree
 	run_leaf baseline || exit $?
 	;;
+*)
+	printf '[public-safety] blocked scan-error the surface has no handler\n' >&2
+	exit 2
+	;;
 esac
 
-printf '[public-safety] %s: clean\n' "$surface"
+printf '[public-safety] %s: clean\n' "${surface}"
 exit 0

@@ -9,14 +9,15 @@ set -euo pipefail
 
 triggered=false
 for path in "$@"; do
-  case "$path" in
+  case "${path}" in
     .github/workflows/*.yml | .github/workflows/*.yaml | .github/actions/*)
       triggered=true
       break
       ;;
+    *) ;;
   esac
 done
-[[ "$triggered" == true ]] || exit 0
+[[ "${triggered}" == true ]] || exit 0
 
 shopt -s nullglob
 workflows=(.github/workflows/*.yml .github/workflows/*.yaml)

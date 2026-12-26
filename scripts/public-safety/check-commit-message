@@ -19,4 +19,4 @@ pull-request) leaf_surface=pull-request ;;
 esac
 
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-exec "$here/outbound-preflight.sh" --surface "$leaf_surface" --text "$1"
+exec "${here}/outbound-preflight.sh" --surface "${leaf_surface}" --text "$1"

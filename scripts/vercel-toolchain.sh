@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
-cd "$repo_root"
+cd "${repo_root}"
 
 case "$(uname -m)" in
 x86_64)
@@ -23,18 +23,20 @@ scratch="$(mktemp -d "${TMPDIR:-/tmp}/ose-vercel-mise.XXXXXXXX")"
 trap 'rm -rf -- "$scratch"' EXIT
 curl --fail --location --silent --show-error \
 	"https://github.com/jdx/mise/releases/download/v2026.12.6/mise-v2026.12.6-linux-${platform}" \
-	--output "$scratch/mise"
-printf '%s  %s\n' "$expected" "$scratch/mise" | sha256sum --check --status
-chmod 755 "$scratch/mise"
-"$scratch/mise" trust .mise.toml
-"$scratch/mise" install node pnpm
-test "$("$scratch/mise" exec -- node --version)" = v24.24.0
-test "$("$scratch/mise" exec -- pnpm --version)" = 12.29.0
+	--output "${scratch}/mise"
+printf '%s  %s\n' "${expected}" "${scratch}/mise" | sha256sum --check --status
+chmod 755 "${scratch}/mise"
+"${scratch}/mise" trust .mise.toml
+"${scratch}/mise" install node pnpm
+got_scratch_mise_2=$("${scratch}/mise" exec -- node --version)
+test "${got_scratch_mise_2}" = v24.24.0
+got_scratch_mise=$("${scratch}/mise" exec -- pnpm --version)
+test "${got_scratch_mise}" = 12.29.0
 
 case "${1:-}" in
-install) "$scratch/mise" exec -- pnpm install --frozen-lockfile --ignore-scripts ;;
-organic) "$scratch/mise" exec -- pnpm --dir apps/organiclever-www exec next build ;;
-storybook) "$scratch/mise" exec -- pnpm exec nx run ts-web-ui:storybook:build ;;
+install) "${scratch}/mise" exec -- pnpm install --frozen-lockfile --ignore-scripts ;;
+organic) "${scratch}/mise" exec -- pnpm --dir apps/organiclever-www exec next build ;;
+storybook) "${scratch}/mise" exec -- pnpm exec nx run ts-web-ui:storybook:build ;;
 *)
 	printf '%s\n' 'Expected install, organic, or storybook' >&2
 	exit 1

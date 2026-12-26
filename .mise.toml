@@ -1,6 +1,12 @@
 [tools]
+erlang = "29.2"
+elixir = "1.20.5"
+go = "1.27.5"
 node = "24.24.0"
 pnpm = "12.29.0"
+python = "3.14.11"
+shellcheck = "0.11.0"
+uv = "0.13.1"
 
 # Match the public registry and empty configuration used by the locked dependency installer.
 # npm refuses one file loaded as both the user and the global configuration, so the global file is a path

@@ -23,7 +23,7 @@ export function applyFormatted(records) {
     }
     return { ...record.snapshot, changed: !record.bytes.equals(readFileSync(record.target)) };
   });
-  const helper = fileURLToPath(new URL("oxfmt-safe-exchange.py", import.meta.url));
+  const helper = fileURLToPath(new URL("oxfmt_safe_exchange.py", import.meta.url));
   const result = spawnSync("python3", ["-I", "-B", helper], {
     input: JSON.stringify({ root, mirror, records: entries }),
     encoding: "utf8",

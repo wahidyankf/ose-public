@@ -34,13 +34,17 @@ inputs:
     required: false
     default: "8ccbc6f8ee21d2827715f3c6e08a9b3e0209b1e62057c05067ef117e047c1a80"
   ruff-version:
-    description: "ruff release used by the format gate's ruff format branch; astral tags carry no v prefix"
+    description: "ruff release used by the format gate's ruff format branch and the Python lint gates; astral tags carry no v prefix"
     required: false
-    default: "0.17.1"
+    default: "0.17.3"
   ruff-sha256:
     description: "SHA-256 of that release's x86_64-unknown-linux-gnu.tar.gz asset"
     required: false
-    default: "a293ac937715ae6fb6b64da86761598379e6149f40fbc00fde9ba8a2a562ac65"
+    default: "2b0890f5a55900af741f133918c2656919bbf18c2ab7741b4ca8403a90e647a9"
+  clang-format-version:
+    description: "clang-format release used by the format gate's C and C++ branch; installed from its exact PyPI wheel"
+    required: false
+    default: "21.1.8"
 runs:
   using: "composite"
   steps:
@@ -115,3 +119,17 @@ runs:
         "$bin/actionlint" --version | grep -Fx "${ACTIONLINT_VERSION#v}"
         "$bin/tofu" --version | grep -F "v${TOFU_VERSION#v}"
         "$bin/ruff" --version | grep -Fx "ruff ${RUFF_VERSION}"
+
+    # scripts/format-staged invokes clang-format for any changed C or C++ file, and the image's own copy has no
+    # pinned release. uv installs the exact release's wheel, and the executable lands in the same directory the
+    # steps above put on PATH, so a later step finds this copy first.
+    - name: Install pinned clang-format
+      shell: bash
+      env:
+        CLANG_FORMAT_VERSION: ${{ inputs.clang-format-version }}
+      run: |
+        set -euo pipefail
+        bin="$RUNNER_TEMP/lint-tools/bin"
+        mkdir -p "$bin"
+        UV_TOOL_BIN_DIR="$bin" uv tool install --force "clang-format==${CLANG_FORMAT_VERSION}"
+        "$bin/clang-format" --version | grep -E "^clang-format version ${CLANG_FORMAT_VERSION//./\.}\$"

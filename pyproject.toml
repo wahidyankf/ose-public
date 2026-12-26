@@ -1,0 +1,35 @@
+# The pinned Python tools behind the repository's Python gates: Ruff, Pyright, pytest with coverage, and pip-audit.
+# Every gate runs them as `uv run --locked <tool>` from the repository root.
+[project]
+name = "ose-public-tools"
+version = "0.0.0"
+description = "Pinned lint, type-check, test, and dependency-audit tools for the repository's Python scripts."
+requires-python = "==3.14.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["coverage==7.17.0", "pip-audit==2.10.1", "pyright==1.1.414", "pytest==9.2.0", "ruff==0.17.3"]
+
+[tool.uv]
+# Tools only: the project is never built or installed as a package.
+package = false
+# Resolve only releases uploaded before this fixed cutoff, which is fourteen days before the 2026-12-26 pin review.
+exclude-newer = "2026-12-12T00:00:00Z"
+
+[tool.pytest.ini_options]
+# Every test file is named test_*.py, the pytest default, so the Python files stay importable snake_case modules.
+testpaths = ["scripts"]
+python_files = ["test_*.py"]
+# importlib mode imports each file by its path, so hyphenated file names are valid modules.
+addopts = ["--import-mode=importlib"]
+
+[tool.coverage.run]
+# Measure branches, not only lines, and only the gate scripts. Test files do not count toward coverage.
+branch = true
+source = ["scripts"]
+omit = ["scripts/test_*.py"]
+
+[tool.coverage.report]
+# The repository floor: line and branch coverage together must stay at or above 99 percent.
+fail_under = 99
+show_missing = true

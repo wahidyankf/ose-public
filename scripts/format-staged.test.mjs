@@ -37,7 +37,7 @@ function fixture(prefix) {
     "oxfmt-safe-mirror.mjs",
     "oxfmt-safe-toolchain.mjs",
     "oxfmt-safe-apply.mjs",
-    "oxfmt-safe-exchange.py",
+    "oxfmt_safe_exchange.py",
   ]) {
     cpSync(path.join(repository, "scripts", file), path.join(root, "scripts", file));
   }

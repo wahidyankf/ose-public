@@ -359,13 +359,15 @@ toolchains:
     # buildifier), `gofmt` (shipped with Go), the digest-pinned scanner, and base utilities.
     - { id: bash, executable: bash, probe: [--version], required: true }
     - { id: curl, executable: curl, probe: [--version], required: true }
-    - { id: rustfmt, executable: rustfmt, probe: [--version], required: true }
+    # rustfmt and clang-format carry exact pins; scripts/check-formatter-versions.mjs compares each probe with its
+    # `version`. setup-rust installs rustfmt from toolchain 1.99.1, and setup-lint-tools installs clang-format 21.1.8.
+    - { id: rustfmt, executable: rustfmt, probe: [--version], required: true, version: "1.10.0" }
     - { id: ruff, executable: ruff, probe: [--version], required: true }
     - { id: mix, executable: mix, probe: [--version], required: true }
     - { id: dart, executable: dart, probe: [--version], required: true }
     - { id: shfmt, executable: shfmt, probe: [--version], required: true }
     - { id: tofu, executable: tofu, probe: [--version], required: true }
-    - { id: clang-format, executable: clang-format, probe: [--version], required: true }
+    - { id: clang-format, executable: clang-format, probe: [--version], required: true, version: "21.1.8" }
     - { id: shellcheck, executable: shellcheck, probe: [--version], required: true }
     - { id: hadolint, executable: hadolint, probe: [--version], required: true }
     - { id: actionlint, executable: actionlint, probe: [--version], required: true }
@@ -586,7 +588,7 @@ gates:
         executable: bash
         args:
           - literal: -c
-          - literal: "node --test scripts/oxfmt-safe-apply.test.mjs scripts/oxfmt-safe-config.test.mjs scripts/oxfmt-safe-css.test.mjs scripts/oxfmt-safe-entry.test.mjs scripts/oxfmt-safe-main.test.mjs scripts/oxfmt-safe-mirror.test.mjs scripts/oxfmt-safe-toolchain.test.mjs scripts/format-oxfmt-security.test.mjs && python3 -I -B scripts/oxfmt-safe-exchange.test.py"
+          - literal: "node --test scripts/oxfmt-safe-apply.test.mjs scripts/oxfmt-safe-config.test.mjs scripts/oxfmt-safe-css.test.mjs scripts/oxfmt-safe-entry.test.mjs scripts/oxfmt-safe-main.test.mjs scripts/oxfmt-safe-mirror.test.mjs scripts/oxfmt-safe-toolchain.test.mjs scripts/format-oxfmt-security.test.mjs && python3 -I -B scripts/test_oxfmt_safe_exchange.py"
       run-on:
         pull-request:
           reason: "Exercise the safe Oxfmt wrapper: its config and CSS refusals, its mirror, and its copyback."

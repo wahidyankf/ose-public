@@ -23,7 +23,7 @@ const SHA256_HEX_LENGTH = 64;
 const root = path.resolve(import.meta.dirname, "..");
 
 await test("the managed CI Node retirement handles npm, recovery, and untrusted paths", () => {
-  const result = spawnSync("python3", ["-I", "-B", "scripts/test-ci-node-npm.py"], { cwd: root, encoding: "utf8" });
+  const result = spawnSync("python3", ["-I", "-B", "scripts/test_ci_node_npm.py"], { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 });
 
@@ -37,7 +37,7 @@ const setupStep = [
 /** @type {[string, string]} */
 const retireStep = [
   "      - name: Retire bundled npm from managed Node",
-  '        run: python3 -I -B scripts/retire-ci-node-npm.py "$(command -v mise)"',
+  '        run: python3 -I -B scripts/retire_ci_node_npm.py "$(command -v mise)"',
 ];
 /** @type {string[]} */
 const installStep = ["      - run: pnpm install --frozen-lockfile --ignore-scripts"];
@@ -154,7 +154,7 @@ function assertNodeProvisioning(runChecker) {
         jobText(
           "test",
           setupStep,
-          [retireStep[0], '        run: python3 -I -B scripts/retire-ci-node-npm.py "$(command -v mise)" || true'],
+          [retireStep[0], '        run: python3 -I -B scripts/retire_ci_node_npm.py "$(command -v mise)" || true'],
           installStep,
         ),
       ),
@@ -330,7 +330,7 @@ function assertNodeProvisioning(runChecker) {
         "  steps:",
         "    - uses: jdx/mise-action@1234",
         "    - name: Retire bundled npm from managed Node",
-        '      run: python3 -I -B scripts/retire-ci-node-npm.py "$(command -v mise)"',
+        '      run: python3 -I -B scripts/retire_ci_node_npm.py "$(command -v mise)"',
         "      shell: bash",
         "    - run: pnpm install --frozen-lockfile",
         "      shell: bash",

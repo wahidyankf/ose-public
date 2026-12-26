@@ -1,4 +1,9 @@
-# scripts/retire-ci-node-npm.py and scripts/test-ci-node-npm.py are adopted byte for byte from ose-rules, so the Python
-# formatter leaves them as they are. force-exclude keeps the exclusion when format-staged names the files explicitly.
-force-exclude = true
-exclude = ["scripts/retire-ci-node-npm.py", "scripts/test-ci-node-npm.py"]
+# Ruff configuration for the repository's Python files. Every rule runs except the ones named below, and each of those
+# is off only because it contradicts another rule or the formatter. Ruff reads this file for every Python file under
+# the repository root.
+target-version = "py314"
+line-length = 120
+
+[lint]
+select = ["ALL"]
+ignore = ["COM812", "D203", "D213", "ISC001"]

@@ -33,7 +33,10 @@
         "{projectRoot}/assets/js/**/*",
         "{workspaceRoot}/libs/ayokoding-data/data/**/*"
       ],
-      "outputs": ["{projectRoot}/internal/adapters/in/web/assets/dist"]
+      "outputs": [
+        "{projectRoot}/internal/adapters/in/web/assets/dist",
+        "{projectRoot}/internal/adapters/out/shareddata/data"
+      ]
     },
     "dev": {
       "executor": "nx:run-commands",
@@ -62,6 +65,30 @@
         "{projectRoot}/go.sum",
         "{projectRoot}/assets/js/**/*",
         "{projectRoot}/.golangci.yml"
+      ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
+    },
+    "lint:gosec": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go tool golangci-lint run --enable-only=gosec ./cmd/... ./internal/... ./tests/...",
+        "cwd": "apps/ayokoding-www"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum",
+        "{projectRoot}/.golangci.yml"
+      ],
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
       ]
     },
     "typecheck": {
@@ -105,7 +132,12 @@
         "command": "go tool govulncheck ./...",
         "cwd": "apps/ayokoding-www"
       },
-      "cache": false
+      "cache": false,
+      "dependsOn": [
+        {
+          "target": "build:assets"
+        }
+      ]
     },
     "test:unit": {
       "executor": "nx:run-commands",

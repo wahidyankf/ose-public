@@ -1,3 +1,0 @@
-ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/internal/web	1.125s
-1:ok  	github.com/wahidyankf/ose-public/apps/ayokoding-web/tests/bdd	1.301s
-EXIT=0

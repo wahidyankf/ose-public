@@ -1,3 +1,0 @@
-Usage of pixel-diff:
-  -tolerance int
-    	the largest per-channel difference, 0 to 255, that still counts as the same pixel

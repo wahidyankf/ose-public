@@ -11,11 +11,13 @@ const EXECUTABLE_MODE = 0o755;
 const checker = fileURLToPath(new URL("check-formatter-versions.mjs", import.meta.url));
 
 /**
- * Build a repository root whose repo-config.yml pins the two formatters, and a PATH directory that holds stand-in
- * executables reporting the given version text. A null text leaves that executable absent from PATH.
+ * Build a repository root whose repo-config.yml pins the two formatters and whose Brewfile records the same pins,
+ * and a PATH directory that holds stand-in executables reporting the given version text. A null text leaves that
+ * executable absent from PATH.
  */
 /**
- * @param {{ rustText?: string | null, clangText?: string | null, clangPin?: string, clangPinned?: boolean }} [options]
+ * @param {{ rustText?: string | null, clangText?: string | null, clangPin?: string, clangPinned?: boolean,
+ *   brewRust?: string | null, brewClang?: string | null, brewText?: string }} [options]
  * @returns {{ root: string, bin: string }}
  */
 function fixture({
@@ -23,6 +25,9 @@ function fixture({
   clangText = "Ubuntu clang-format version 21.1.8 (6ubuntu1)",
   clangPin = "21.1.8",
   clangPinned = true,
+  brewRust = "1.10.0",
+  brewClang = "21.1.8",
+  brewText,
 } = {}) {
   const root = mkdtempSync(path.join(os.tmpdir(), "formatter-versions-"));
   const bin = path.join(root, "bin");
@@ -38,6 +43,11 @@ function fixture({
       "",
     ].join("\n"),
   );
+  const brewLines = [
+    brewRust === null ? null : `brew "rustup" # formatter-pin: rustfmt ${brewRust}`,
+    brewClang === null ? null : `brew "clang-format" # formatter-pin: clang-format ${brewClang}`,
+  ];
+  writeFileSync(path.join(root, "Brewfile"), brewText ?? `${brewLines.filter((line) => line !== null).join("\n")}\n`);
   /** @type {[string, string | null][]} */
   const formatterTexts = [
     ["rustfmt", rustText],
@@ -115,5 +125,33 @@ test("the checker refuses a pin that has no exact version", () => {
   withFixture({ clangPinned: false }, (result) => {
     assert.equal(result.status, 1);
     assert.match(result.stderr, /clang-format has no exact version pin in repo-config.yml toolchains/u);
+  });
+});
+
+test("the checker refuses a Brewfile that records a wrong clang-format release", () => {
+  withFixture({ brewClang: "21.1.6" }, (result) => {
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /clang-format: Brewfile records 21.1.6, expected 21.1.8/u);
+  });
+});
+
+test("the checker refuses a Brewfile version that only shares the pinned prefix", () => {
+  withFixture({ brewClang: "21.1.80" }, (result) => {
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /clang-format: Brewfile records 21.1.80, expected 21.1.8/u);
+  });
+});
+
+test("the checker refuses a Brewfile that has no pin line for rustfmt", () => {
+  withFixture({ brewRust: null }, (result) => {
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /rustfmt: Brewfile has no formatter-pin line/u);
+  });
+});
+
+test("the checker refuses a pin written as a comment instead of a brew entry", () => {
+  withFixture({ brewText: '# formatter-pin: clang-format 21.1.8\nbrew "jq"\n' }, (result) => {
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /clang-format: Brewfile has no formatter-pin line/u);
   });
 });

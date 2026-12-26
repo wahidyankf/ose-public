@@ -44,8 +44,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   @doc "A handle over the content directory the application serves."
   @spec new(String.t() | nil, io()) :: OseWeb.Content.Ports.Store.handle()
-  # Reads reach the default reader only through read_contained, so every path stays inside the content
-  # directory. Revisit by 2027-03-26.
+  # Every default read goes through read_contained. That check is lexical: it compares the expanded path
+  # string with the expanded content directory. It does not resolve symlinks, so a link inside the content
+  # directory that points outside it is still read. Revisit by 2027-03-26.
   # sobelow_skip ["Traversal.FileModule"]
   def new(dir \\ nil, io \\ %{read: &File.read/1, list: &File.ls/1, regular?: &File.regular?/1}) do
     %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
@@ -65,7 +66,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp io(%{io: io}), do: io
 
-  # Every read stays inside the content directory, whatever a directory listing returns.
+  # A lexical containment check, not a realpath check: the expanded path must lie under the expanded
+  # content directory. Symlinks are not resolved, so a link inside the directory that points outside it
+  # is not refused.
   defp read_contained(store, path) do
     dir =
       store

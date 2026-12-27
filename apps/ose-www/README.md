@@ -75,10 +75,10 @@ excludes the `@graphql` scenarios), and stops the release.
 
 ## Test
 
-TDD/BDD: Gherkin first (`specs/apps/ose/www/behaviours/`), failing ExUnit
-adapter, then production code. Every scenario binds at unit
-(`test/unit/*_test.exs` with `# @scenario`) and integration
-(`test/integration/*_test.exs`); E2E binds in the two e2e homes.
+TDD/BDD: Gherkin first (`specs/apps/ose/www/behaviours/`), failing step
+definitions, then production code. ExBdd runs the scenarios at the unit and integration levels. Each level's
+`behaviour_scenarios_test.exs` holds the `# @scenario` bindings, and its steps live in `test/<level>/behaviour/steps/`.
+E2E binds in the two e2e homes.
 
 ```bash
 pnpm exec nx run ose-www:test:unit         # ExUnit unit layer, hard-fails below 99% lines
@@ -114,9 +114,8 @@ Waivers, each reasoned where it applies:
 - `priv/static/js/mermaid.min.js` and `priv/vendor/**` are out of oxlint scope: vendored
   third-party minified code, pinned by `priv/vendor/mermaid/VERSION`.
 - Unit tests are hermetic except for named environment, configuration, and file calls in
-  `test/unit/defaults_test.exs`, `adapter_shaping_test.exs`, `content_pages_test.exs`, and
-  `theme_assets_test.exs`. The architecture test lists each one with its reason and fails when
-  a waiver stops matching.
+  `test/unit/defaults_test.exs`, `adapter_shaping_test.exs`, and `content_pages_test.exs`. The architecture
+  test lists each one with its reason and fails when a waiver stops matching.
 - The test-support boundary (`OseWeb.Test`) declares `check: [in: false, out: false]`: doubles
   and fixtures are test scaffolding, outside the production boundary check.
 - HEEx formatting is not applied. The LiveView HTML formatter reflows whitespace inside rendered

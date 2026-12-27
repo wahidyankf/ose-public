@@ -1,9 +1,7 @@
-defmodule OseWebWeb.ThemeAssetsTest do
+defmodule OseWebWeb.ThemeAssetsIntegrationTest do
   @moduledoc """
-  Unit proof for the static theme and search-dialog assets: the same-origin
-  theme script keeps the choice under the old site's key and values, and the
-  stylesheet answers the system colour scheme unless a choice is saved. The
-  behaviour itself is proven live in the Playwright journeys.
+  Integration proof for the static theme and search-dialog assets, read from the built priv/static files. These checks
+  moved here from the unit level, which reads no asset file. Each test keeps the assertions it had at the unit level.
   """
 
   use ExUnit.Case, async: true

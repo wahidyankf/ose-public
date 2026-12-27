@@ -32,6 +32,12 @@
         "price": "$3.00"
       },
       {
+        "name": "Qwen3.8 Max",
+        "agreeing": "2",
+        "considered": "4",
+        "price": "$3.00"
+      },
+      {
         "name": "DeepSeek V4.1 Flash 1214",
         "agreeing": "2",
         "considered": "3",
@@ -42,6 +48,12 @@
         "agreeing": "2",
         "considered": "3",
         "price": "$2.00"
+      },
+      {
+        "name": "Mistral 5 Nano",
+        "agreeing": "2",
+        "considered": "3",
+        "price": "$0.154"
       },
       {
         "name": "Mistral Large 4",
@@ -72,15 +84,9 @@
         "agreeing": "1",
         "considered": "2",
         "price": "$4.00"
-      },
-      {
-        "name": "Qwen3.8 Max",
-        "agreeing": "1",
-        "considered": "2",
-        "price": "$3.00"
       }
     ],
-    "count": 13,
+    "count": 14,
     "empty": false
   }
 }

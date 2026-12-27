@@ -1,6 +1,6 @@
 {
   "dataset": {
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-27",
     "models": [
       {
         "id": "claude-fable-5-2",
@@ -1078,6 +1078,14 @@
             "operator": "datacurve",
             "config": "mini-swe-agent, high effort",
             "source": "https://deepswe.datacurve.ai/"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 2.73,
+            "operator": "terminal-bench",
+            "config": "Antigravity CLI, high effort",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -1588,8 +1596,8 @@
         "price": {
           "input": 0.3,
           "output": 1.2,
-          "source": "https://opencode.ai/inference/go/v1/models",
-          "listedBy": "opencode"
+          "source": "https://platform.kimi.ai/docs/pricing/chat",
+          "listedBy": "vendor"
         }
       },
       {
@@ -1742,6 +1750,14 @@
             "operator": "datacurve",
             "config": "mini-swe-agent, max effort",
             "source": "https://deepswe.datacurve.ai/"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 6.67,
+            "operator": "terminal-bench",
+            "config": "Claude Code, max effort (V4 Pro 0813)",
+            "source": "https://www.tbench.ai/leaderboard"
           }
         ],
         "price": {
@@ -1896,6 +1912,22 @@
             "operator": "datacurve",
             "config": "mini-swe-agent, xhigh effort",
             "source": "https://deepswe.datacurve.ai/"
+          },
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 17.17,
+            "operator": "artificial-analysis",
+            "config": "Claude Code (effort not published)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "benchmark": "swe-atlas-qna",
+            "version": "QnA-AA",
+            "value": 56.18,
+            "operator": "artificial-analysis",
+            "config": "Claude Code (effort not published)",
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "price": {
@@ -2954,7 +2986,7 @@
           "listedBy": "vendor"
         },
         "costPerTask": {
-          "usd": 6.86,
+          "usd": 9.96,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
@@ -3058,7 +3090,7 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 47.47,
+            "value": 49.49,
             "operator": "artificial-analysis",
             "config": "mini-SWE-agent (effort not published)",
             "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
@@ -3084,7 +3116,7 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 56.06,
+            "value": 58.59,
             "operator": "artificial-analysis",
             "config": "mini-SWE-agent, Max",
             "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
@@ -3124,14 +3156,40 @@
         }
       },
       {
+        "id": "hy4.1-flash",
+        "name": "Tencent Hy4.1 Flash",
+        "vendor": "Tencent",
+        "line": "Hy Flash",
+        "releaseDate": "2026-12-24",
+        "access": "general",
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
+        "figures": [],
+        "price": {
+          "input": 0.07,
+          "output": 0.281,
+          "source": "https://indonesia.tencentcloud.com/document/product/1300/78937",
+          "listedBy": "vendor"
+        },
+        "note": "OpenCode Go and Tencent Cloud serve it under the id hy4-flash."
+      },
+      {
         "id": "hy4-flash",
         "name": "Tencent Hy4 Flash",
         "vendor": "Tencent",
         "line": "Hy Flash",
-        "releaseDate": "2026-11-30",
+        "releaseDate": "2026-11-16",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
-        "figures": [],
+        "harnesses": ["command-code", "command-code-pro"],
+        "figures": [
+          {
+            "benchmark": "terminal-bench",
+            "version": "4.1",
+            "value": 11.82,
+            "operator": "terminal-bench",
+            "config": "mini-swe-agent, no reasoning effort",
+            "source": "https://www.tbench.ai/leaderboard"
+          }
+        ],
         "price": {
           "input": 0.07,
           "output": 0.281,
@@ -3195,7 +3253,7 @@
         "vendor": "Subquadratic",
         "line": "SubQ Savant",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
         "figures": [
           {
             "benchmark": "frontiercode-aa",
@@ -3242,7 +3300,7 @@
         "line": "SubQ Savant",
         "releaseDate": "2026-12-02",
         "access": "general",
-        "harnesses": ["command-code", "command-code-pro"],
+        "harnesses": ["command-code", "command-code-pro", "opencode-go"],
         "figures": [],
         "price": {
           "input": 0.1,
@@ -3250,23 +3308,6 @@
           "source": "https://docs.subq.ai/using-the-api/models/",
           "listedBy": "vendor",
           "note": "Published standard list price. Vendor advertised a 50% discount following free promotion ending December 20 PST."
-        }
-      },
-      {
-        "id": "subq-savant-1.4-free",
-        "name": "SubQ Savant 1.4 Free",
-        "vendor": "Subquadratic",
-        "line": "SubQ Savant",
-        "releaseDate": "2026-12-06",
-        "access": "general",
-        "harnesses": ["opencode-go", "opencode-zen"],
-        "figures": [],
-        "price": {
-          "input": 0,
-          "output": 0,
-          "source": "https://opencode.ai/inference/go/v1/models",
-          "listedBy": "opencode",
-          "note": "Catalog free serving variant."
         }
       },
       {
@@ -3343,7 +3384,7 @@
           {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
-            "value": 24.71,
+            "value": 26.43,
             "operator": "artificial-analysis",
             "config": "Mistral Vibe - Mistral 5 Flash (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3351,7 +3392,7 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 46.97,
+            "value": 53.03,
             "operator": "artificial-analysis",
             "config": "Mistral Vibe - Mistral 5 Flash (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3359,7 +3400,7 @@
           {
             "benchmark": "swe-atlas-qna",
             "version": "QnA-AA",
-            "value": 57.53,
+            "value": 62.9,
             "operator": "artificial-analysis",
             "config": "Mistral Vibe - Mistral 5 Flash (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3372,7 +3413,7 @@
           "listedBy": "vendor"
         },
         "costPerTask": {
-          "usd": 0.67,
+          "usd": 0.63,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
@@ -3389,7 +3430,7 @@
           {
             "benchmark": "frontiercode-aa",
             "version": "2.0",
-            "value": 19.16,
+            "value": 23,
             "operator": "artificial-analysis",
             "config": "Mistral Vibe - Mistral 5 Nano (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3397,7 +3438,7 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 26.26,
+            "value": 40.4,
             "operator": "artificial-analysis",
             "config": "Mistral Vibe - Mistral 5 Nano (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3405,7 +3446,7 @@
           {
             "benchmark": "swe-atlas-qna",
             "version": "QnA-AA",
-            "value": 48.39,
+            "value": 61.56,
             "operator": "artificial-analysis",
             "config": "Mistral Vibe - Mistral 5 Nano (Max)",
             "source": "https://artificialanalysis.ai/agents/coding-agents"
@@ -3418,7 +3459,7 @@
           "listedBy": "vendor"
         },
         "costPerTask": {
-          "usd": 0.35,
+          "usd": 0.42,
           "operator": "artificial-analysis",
           "source": "https://artificialanalysis.ai/agents/coding-agents"
         }
@@ -3435,10 +3476,10 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 33.94,
-            "operator": "terminal-bench",
-            "config": "mini-swe-agent, max effort",
-            "source": "https://www.tbench.ai/leaderboard"
+            "value": 50,
+            "operator": "artificial-analysis",
+            "config": "mini-SWE-agent (effort not published)",
+            "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
           }
         ],
         "price": {
@@ -3502,7 +3543,7 @@
           {
             "benchmark": "terminal-bench",
             "version": "4.1",
-            "value": 13.64,
+            "value": 14.14,
             "operator": "artificial-analysis",
             "config": "mini-SWE-agent (effort not published)",
             "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
@@ -3668,14 +3709,14 @@
       "name": "Artificial Analysis — Coding Agent Index v2.1",
       "shortName": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/agents/coding-agents",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-27"
     },
     {
       "id": "datacurve",
       "name": "Datacurve — DeepSWE v1.1 leaderboard",
       "shortName": "Datacurve",
       "url": "https://deepswe.datacurve.ai/",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-27",
       "sourceUpdated": "2026-09-22"
     },
     {
@@ -3683,133 +3724,133 @@
       "name": "Terminal-Bench — official 4.1 leaderboard",
       "shortName": "Terminal-Bench board",
       "url": "https://www.tbench.ai/leaderboard",
-      "checkedOn": "2026-12-22",
-      "sourceUpdated": "2026-12-20"
+      "checkedOn": "2026-12-27",
+      "sourceUpdated": "2026-12-22"
     },
     {
       "id": "vals",
       "name": "Vals AI — Terminal-Bench 4.1",
       "shortName": "Vals AI",
       "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
-      "checkedOn": "2026-12-22",
-      "sourceUpdated": "2026-12-21"
+      "checkedOn": "2026-12-27",
+      "sourceUpdated": "2026-12-22"
     }
   ],
   "priceSources": [
     {
       "name": "Anthropic",
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "OpenAI",
       "url": "https://developers.openai.com/api/docs/pricing",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Google",
       "url": "https://aistudio.google.com/docs/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "xAI",
       "url": "https://docs.grok.com/developers/models",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Cursor",
       "url": "https://cursor.com/en-US/composer",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Z.ai",
       "url": "https://docs.z.ai/guides/overview/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Moonshot AI",
       "url": "https://platform.kimi.ai/",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Alibaba Cloud",
       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "MiniMax",
       "url": "https://platform.minimax.io/docs/pricing/overview",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Meta",
       "url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "OpenCode Go",
       "url": "https://opencode.ai/inference/go/v1/models",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "OpenCode Zen",
       "url": "https://opencode.ai/docs/console/models/",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Xiaomi",
       "url": "https://mimo.mi.com/docs/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Mistral AI",
       "url": "https://docs.mistral.ai/inference/pricing",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "StepFun",
       "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Thinking Machines",
       "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Sakana AI",
       "url": "https://sakana.ai/fugu/",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Command Code",
       "url": "https://commandcode.ai/models",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Amazon",
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Meituan",
       "url": "https://longcat.chat/platform/docs/pricing/longcat-2.5",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Subquadratic",
       "url": "https://docs.subq.ai/using-the-api/models/",
-      "checkedOn": "2026-12-22"
+      "checkedOn": "2026-12-27"
     },
     {
       "name": "Tencent",
       "url": "https://indonesia.tencentcloud.com/document/product/1300/78937",
-      "checkedOn": "2026-12-21"
+      "checkedOn": "2026-12-27"
     }
   ]
 }

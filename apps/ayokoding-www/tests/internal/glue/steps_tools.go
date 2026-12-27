@@ -156,7 +156,7 @@ func loadBenchmarkVectorFigures() (benchmarkVector, error) {
 		return benchmarkVector{}, fail("parse benchmark vectors: %v", err)
 	}
 	vector, ok := vectors[benchVectorKey]
-	if !ok || len(vector.Models) != 13 || vector.Count != 13 || vector.Empty {
+	if !ok || len(vector.Models) != 14 || vector.Count != 14 || vector.Empty {
 		return benchmarkVector{}, fail("benchmark vector %q missing or misshapen", benchVectorKey)
 	}
 	return vector, nil
@@ -268,7 +268,7 @@ func (w *World) StepModelFiguresPricesOrderingPoliciesReferenceResul() error {
 	if err := w.get(benchVectorURL); err != nil {
 		return err
 	}
-	if err := w.mustContain(`data-count="13"`); err != nil {
+	if err := w.mustContain(`data-count="14"`); err != nil {
 		return err
 	}
 	figures, err := loadBenchmarkVectorFigures()

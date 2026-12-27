@@ -7,18 +7,28 @@ and its corresponding provenance below.
 
 ## AI benchmark — `data/ai-benchmark.json`
 
-- **Last checked as a whole** on `2026-12-22` (`dataset.lastUpdated`). The
-  2026-12-22 refresh is data-only. It adds Claude Opus 5.6, Claude Sonnet 5.6,
-  Kimi K3.2 Flash, and SubQ Savant 1.5. It removes Claude Opus 4.8 and Claude
-  Sonnet 4.6, which fall out of the three-generation window. It updates prices,
-  Codex harness listings, one Terminal-Bench figure, and cost-per-task values,
-  and it adds a release date to Gemini 3.5 Flash. Benchmark pins, tier anchors,
-  and tier rules are unchanged. The 2026-12-21 refresh moved Terminal-Bench from
-  4.0 to 4.1 and SWE-Atlas from QnA to QnA-AA; DeepSWE 1.1 and FrontierCode-AA
-  2.0 retain their pins. Superseded figures have been removed. Historical
-  figures remain where no current result on the pinned version exists. The
-  refreshed roster contains 123 models, with independent figures for 36 on
-  DeepSWE, 63 on Terminal-Bench, 33 on SWE-Atlas, and 34 on FrontierCode-AA.
+- **Last checked as a whole** on `2026-12-27` (`dataset.lastUpdated`). The
+  2026-12-27 refresh is data-only. It adds Tencent Hy4.1 Flash (released
+  2026-12-24) and removes SubQ Savant 1.4 Free, which no catalog or vendor serves
+  now. Hy4 Flash takes its 2026-11-16 release date and leaves OpenCode Go, whose
+  `hy4-flash` id now serves Hy4.1 Flash. SubQ Savant 1.4 and 1.5 join OpenCode
+  Go. Kimi K3.2 Flash's price now comes from the vendor page at the same rates.
+  Mistral 5 Flash and Mistral 5 Nano take new Artificial Analysis values and
+  costs per task, and Gemini 4 Neon takes a new cost per task. Qwen3.8 Max gains
+  Terminal-Bench 4.1 and SWE-Atlas QnA-AA values from Artificial Analysis. Qwen4
+  Max, MiniMax M4, and Inkling 2 Small take new Terminal-Bench values from the
+  Artificial Analysis evaluation page, and Amazon Ergo 1.0 moves from the official
+  board to that page at 50. Gemini 3.1 Pro (preview), DeepSeek V4 Pro, and Hy4
+  Flash gain Terminal-Bench values from the official board. The OpenCode GLM-5.3
+  Flash run stays unchanged. Benchmark pins, tier anchors, and tier rules are
+  unchanged. The roster holds 123 models: one added, one removed. Hy4.1 Flash is
+  the only model released after 2026-12-22 among the frontier vendors and catalog
+  harnesses, and no independent result exists for it yet. The refreshed roster
+  carries independent figures for 36 on DeepSWE, 67 on Terminal-Bench, 34 on
+  SWE-Atlas, and 34 on FrontierCode-AA. The 2026-12-22 refresh added Claude Opus
+  5.6, Claude Sonnet 5.6, Kimi K3.2 Flash, and SubQ Savant 1.5. Superseded
+  figures were removed. Historical figures remain where no current result on the
+  pinned version exists.
 - **Roster rule.** Every model from the four frontier vendors (Anthropic,
   OpenAI, Google, xAI); every model on the catalog harnesses (OpenCode Go and
   Command Code) with an identified vendor; each listed harness's own in-house
@@ -52,13 +62,10 @@ and its corresponding provenance below.
   model an OpenCode harness sells (`listedBy: "opencode"`), else the Command
   Code-listed rate (`listedBy: "commandcode"`).
 - **Operator checks.** The refresh read the current benchmark publications on
-  `2026-12-22`. The four benchmark operators carry `checkedOn` `2026-12-22`.
-  The official board reports an update on `2026-12-20`, Vals reports
-  `2026-12-21`, and Datacurve still reports `2026-09-22`. Of the 23 pricing
-  sources in `priceSources`, five (Anthropic, OpenAI, OpenCode Go, Command
-  Code, and Subquadratic) carry `2026-12-22`; the other 18 keep `2026-12-21`.
-  The 2026-12-21 refresh added vendor pricing sources from Amazon, Meituan,
-  Subquadratic, and Tencent.
+  `2026-12-27`. All four benchmark operators carry `checkedOn` `2026-12-27`.
+  The official board reports an update on `2026-12-22`, Vals reports
+  `2026-12-22`, and Datacurve still reports `2026-09-22`. All 23 pricing
+  sources in `priceSources` carry `2026-12-27`.
 - **Scoring configuration.** A model matches the highest anchor whose raw score
   it meets or exceeds on each pinned benchmark. Below the execution anchor it
   is fast. The model needs scores on at least two benchmarks to qualify for a

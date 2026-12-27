@@ -73,13 +73,13 @@
         "harness": "command-code-pro",
         "tier": "planning"
       },
-      "count": 13
+      "count": 14
     },
     {
       "state": {
         "harness": "opencode-go"
       },
-      "count": 33
+      "count": 34
     }
   ],
   "substitutes": {

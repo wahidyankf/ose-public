@@ -14,7 +14,6 @@ func idNotes() map[string]string {
 	return map[string]string{ //nolint:gosec // dataset note translations, not credentials
 		"Requests route to Gemini 4 Carbon and are billed at Carbon rates.":               "Permintaan diarahkan ke Gemini 4 Carbon dan ditagih dengan tarif Carbon.",
 		"50% discount until December 31, 2026 (Beijing time); $0.834 / $2.501 afterward.": "Diskon 50% sampai 31 Desember 2026 (waktu Beijing); setelah itu US$0,834 / US$2,501.",
-		"Catalog free serving variant.":                                                   "Varian gratis dalam katalog.",
 		"Free Contributor serving variant; check provider data-use terms.":                "Varian Contributor gratis; periksa ketentuan penggunaan data penyedia.",
 		"Free serving variant.": "Varian gratis.",
 		"Global cross-region standard rates; US standard rates $1.10/$3.30.": "Tarif standar global lintas wilayah; tarif standar AS US$1,10/US$3,30.",
@@ -24,6 +23,7 @@ func idNotes() map[string]string {
 		"Published standard list price. Vendor advertised a 50% discount following free promotion ending December 20 PST.": "Harga standar yang dipublikasikan. Vendor mengumumkan diskon 50% setelah promo gratis berakhir 20 Desember waktu PST.",
 		"Singapore and Virginia international API rate.":                                                                   "Tarif API internasional Singapura dan Virginia.",
 		"Tencent API retirement scheduled December 30, 2026; migration to Hy4 Flash.":                                      "API Tencent dijadwalkan berhenti pada 30 Desember 2026; migrasi ke Hy4 Flash.",
+		"OpenCode Go and Tencent Cloud serve it under the id hy4-flash.":                                                   "OpenCode Go dan Tencent Cloud menyediakannya dengan id hy4-flash.",
 		"Up to 512K input tokens; over 512K: $0.60 / $2.40. Permanent 50% discount.":                                       "Sampai 512K token input; di atas 512K: US$0,60 / US$2,40. Diskon permanen 50%.",
 		"Vendor marks preview for discontinuation.":                                                                        "Vendor menandai versi preview akan dihentikan.",
 		"Fast mode: $3 / $15.": "Mode Fast: US$3 / US$15.",

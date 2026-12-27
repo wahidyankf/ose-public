@@ -141,9 +141,12 @@ test("runs the helper with the pinned Python beside the running Node, never the 
     for (const directory of [nodeBin, pythonBin, callerBin, source, mirror]) {
       mkdirSync(directory, { recursive: true });
     }
-    // Each stand-in interpreter fails with what it received, so the thrown error shows which one ran.
+    // Each stand-in interpreter fails with what it received, so the thrown error shows which one ran. The pinned one
+    // drains its stdin first: exiting unread would close the pipe under the parent's write (EPIPE), a race.
     const report = `echo "pinned PATH=$PATH marker=\${OXFMT_TEST_MARKER-unset}" >&2`;
-    writeFileSync(nodePath.join(pythonBin, "python3"), `#!/bin/sh\n${report}\nexit 1\n`, { mode: 0o700 });
+    writeFileSync(nodePath.join(pythonBin, "python3"), `#!/bin/sh\ncat > /dev/null\n${report}\nexit 1\n`, {
+      mode: 0o700,
+    });
     writeFileSync(nodePath.join(callerBin, "python3"), "#!/bin/sh\necho caller >&2\nexit 1\n", { mode: 0o700 });
     writeFileSync(nodePath.join(source, "a.json"), "a");
     const records = mirrorFiles(source, mirror, ["a.json"]);

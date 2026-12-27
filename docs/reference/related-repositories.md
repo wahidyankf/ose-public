@@ -11,15 +11,15 @@ created: 2026-04-18
 
 # Related Repositories
 
-The **OSE Code Repositories** (`ose-projects`) are exactly the eight repositories Open Sharia
+The **OSE Code Repositories** (`ose-projects`) are exactly the seven repositories Open Sharia
 Enterprise is built and maintained in: `ose-public`, the private sibling `ose-private`, RHINO,
-HIPPO, super-agent, ose-rules, py-typekit, and ex-bdd. The name labels that set so a reader can find
-every part of the project from any one of them. It is navigation only: not a GitHub organization, not
-a parent or container repository, not a parity group, and not a shared release train — each of the
-eight versions, gates, and releases on its own schedule.
+HIPPO, ose-rules, py-typekit, and ex-bdd. The name labels that set so a reader can find every part of
+the project from any one of them. It is navigation only: not a GitHub organization, not a parent or
+container repository, not a parity group, and not a shared release train — each of the seven versions,
+gates, and releases on its own schedule.
 
-All eight are independent repositories: two supply OSE itself, three supply upstream tools, one is a
-separate product, one is a shared rules catalog, and one supplies behaviour-driven development testing.
+All seven are independent repositories: two supply OSE itself, three supply upstream tools, one is a
+shared rules catalog, and one supplies behaviour-driven development testing.
 Each has a different job, so choose the repository that matches what you are trying to understand
 rather than treating them as interchangeable copies.
 
@@ -33,7 +33,6 @@ governed by the
 | [`ose-private`](https://github.com/wahidyankf/ose-private) | Private     | Authorized product operations and infrastructure work            | You are an authorized maintainer following its private onboarding. |
 | [RHINO](https://github.com/wahidyankf/rhino)               | Public, MIT | Upstream repository-hygiene validation, specifications, releases | You are changing RHINO behavior rather than OSE integration.       |
 | [HIPPO](https://github.com/wahidyankf/hippo)               | Public, MIT | Upstream resource coordination, specifications, releases         | You are changing HIPPO behavior rather than OSE integration.       |
-| [super-agent](https://github.com/wahidyankf/super-agent)   | Public, MIT | Connects people and coding agents to data sources and channels   | You are changing super-agent rather than its use.                  |
 | [py-typekit](https://github.com/wahidyankf/py-typekit)     | Public, MIT | Upstream typed-result library the retired `ferret-cli` bundled   | You are changing py-typekit rather than FERRET's use of it.        |
 | [ose-rules](https://github.com/wahidyankf/ose-rules)       | Public, MIT | Shared rules catalog, adopted here only by explicit copy         | You want to propose a rule that holds beyond this repository.      |
 | [ex-bdd](https://github.com/wahidyankf/ex-bdd)             | Public, MIT | Behaviour-driven development testing for Elixir                  | You are changing ex-bdd rather than its use.                       |

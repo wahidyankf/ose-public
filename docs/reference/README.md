@@ -53,5 +53,5 @@ platform, the Nx workspace, and the engineering systems that support an early pr
 
 - [Related Repositories](./related-repositories.md) — the OSE Code Repositories catalogue:
   distinguish OSE Public from its independent private sibling, ose-private, and from the RHINO,
-  HIPPO, py-typekit, ose-rules, ex-bdd, and super-agent repositories, and find the right home for a question
+  HIPPO, py-typekit, ose-rules, and ex-bdd repositories, and find the right home for a question
   or pattern.

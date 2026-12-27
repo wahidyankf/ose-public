@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { chmodSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
+import { env } from "node:process";
 import test from "node:test";
 import { applyFormatted } from "./oxfmt-safe-apply.mjs";
 import { mirrorFiles } from "./oxfmt-safe-mirror.mjs";
@@ -61,5 +62,42 @@ test("refuses all copyback if any source diverged during formatting", () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
     rmSync(dest, { recursive: true, force: true });
+  }
+});
+
+test("runs the helper with the pinned Python beside the running Node, never the caller's", () => {
+  const pins = readFileSync(new URL("../.mise.toml", import.meta.url), "utf8");
+  const version = /^python = "(?<version>[^"]+)"$/mu.exec(pins)?.groups?.version;
+  assert.ok(version, "Python pin is missing from .mise.toml");
+  const sandbox = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-python-"));
+  const nodeBin = nodePath.join(sandbox, "installs/node/0.0.0/bin");
+  const pythonBin = nodePath.join(sandbox, "installs/python", version, "bin");
+  const callerBin = nodePath.join(sandbox, "caller-bin");
+  const source = nodePath.join(sandbox, "source");
+  const mirror = nodePath.join(sandbox, "mirror");
+  const priorExecPath = process.execPath;
+  const priorPath = env.PATH;
+  try {
+    for (const directory of [nodeBin, pythonBin, callerBin, source, mirror]) {
+      mkdirSync(directory, { recursive: true });
+    }
+    // Each stand-in interpreter fails with what it received, so the thrown error shows which one ran.
+    const report = `echo "pinned PATH=$PATH marker=\${OXFMT_TEST_MARKER-unset}" >&2`;
+    writeFileSync(nodePath.join(pythonBin, "python3"), `#!/bin/sh\n${report}\nexit 1\n`, { mode: 0o700 });
+    writeFileSync(nodePath.join(callerBin, "python3"), "#!/bin/sh\necho caller >&2\nexit 1\n", { mode: 0o700 });
+    writeFileSync(nodePath.join(source, "a.json"), "a");
+    const records = mirrorFiles(source, mirror, ["a.json"]);
+    process.execPath = nodePath.join(nodeBin, "node");
+    env.PATH = [callerBin, priorPath].join(nodePath.delimiter);
+    env.OXFMT_TEST_MARKER = "inherited";
+    const searched = [nodeBin, pythonBin, "/usr/bin", "/bin"].join(nodePath.delimiter);
+    assert.throws(() => applyFormatted(records), {
+      message: `Formatter copyback failed: pinned PATH=${searched} marker=unset\n`,
+    });
+  } finally {
+    process.execPath = priorExecPath;
+    env.PATH = priorPath;
+    delete env.OXFMT_TEST_MARKER;
+    rmSync(sandbox, { recursive: true, force: true });
   }
 });

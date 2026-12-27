@@ -313,7 +313,8 @@ test("the pull-request registry runs once across repository-policy and its own j
   };
   const registry = loadYaml(readFileSync("repo-config.yml", "utf8"));
   visit(isRecord(registry) && isRecord(registry.gates) ? registry.gates.entries : undefined);
-  const owned = ["behaviour-coverage", "env-validate"];
+  // Behaviour-coverage's job also runs exemption-proof, which checks the exemption alternative-proofs over every spec.
+  const owned = ["behaviour-coverage", "env-validate", "exemption-proof"];
   const workflow = readFileSync(".github/workflows/pr-quality-gate.yml", "utf8");
 
   const listed =
@@ -322,12 +323,13 @@ test("the pull-request registry runs once across repository-policy and its own j
   assert.deepEqual(
     [...listed].toSorted(byName),
     surface.filter((id) => !owned.includes(id)).toSorted(byName),
-    "the repository-policy list must name every pull-request entry except the two that own a job",
+    "the repository-policy list must name every pull-request entry except the entries that own a job",
   );
   for (const id of owned) {
     assert.ok(surface.includes(id), `${id} is not a pull-request entry`);
   }
   assert.match(workflow, /--entry behaviour-coverage/u);
+  assert.match(workflow, /--entry exemption-proof/u);
   assert.match(workflow, /uses: \.\/\.github\/workflows\/validate-env\.yml/u);
 
   const jobs = [...workflow.matchAll(/^ {2}(?<job>[a-z][a-z0-9-]*):\s*$/gmu)].map((match) => match.groups?.job ?? "");

@@ -150,13 +150,14 @@ if (serverPath === undefined) {
   const recognised = new Set(["--env", "--default", "--server", "--port"]);
   /** @type {string[]} */
   const passthrough = [];
-  for (let index = mode === undefined ? 0 : 1; index < argv.length; index += 1) {
-    const arg = argv[index];
-    if (arg === undefined) {
-      break;
+  let skipValue = false;
+  for (const arg of argv.slice(1)) {
+    if (skipValue) {
+      skipValue = false;
+      continue;
     }
     if (recognised.has(arg)) {
-      index += 1;
+      skipValue = true;
       continue;
     }
     if ([...recognised].some((name) => arg.startsWith(`${name}=`))) {
@@ -196,7 +197,7 @@ if (serverPath === undefined) {
       process.kill(process.pid, signal);
       return;
     }
-    process.exit(code ?? 0);
+    process.exit(code);
   });
 } else {
   // Standalone image path: no child process, no Next CLI — just boot the generated server with the

@@ -16,6 +16,16 @@ import { isRecord } from "./oxfmt-safe-config.mjs";
 const PERMISSION_MODULUS = 0o1000n;
 
 /**
+ * Refuse a path relative to the root that is empty, climbs out of the root, or is absolute.
+ * @param {string} rel
+ */
+export function refuseOutsideRoot(rel) {
+  if (!rel || rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+    throw new Error("Formatter input outside root");
+  }
+}
+
+/**
  * @param {string} sourceRoot
  * @param {string} input
  * @returns {{absolute: string, rel: string} | undefined}
@@ -31,9 +41,7 @@ function approvedInput(sourceRoot, input) {
   }
   const absolute = path.resolve(sourceRoot, input);
   const rel = path.relative(sourceRoot, absolute);
-  if (!rel || rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
-    throw new Error("Formatter input outside root");
-  }
+  refuseOutsideRoot(rel);
   let current = sourceRoot;
   for (const part of rel.split(path.sep)) {
     current = path.resolve(current, part);
@@ -52,6 +60,55 @@ function approvedInput(sourceRoot, input) {
 }
 
 /**
+ * Refuse anything that is not a regular file whose path has no link in it.
+ * @param {import("node:fs").BigIntStats} info
+ * @param {string} absolute
+ */
+export function assertRegularFile(info, absolute) {
+  if (!info.isFile() || realpathSync(absolute) !== absolute) {
+    throw new Error("Formatter input must be a regular file");
+  }
+}
+
+/**
+ * Refuse a file that is not the one that was checked before it was opened.
+ * @param {{ isFile: () => boolean, ino: bigint, dev: bigint }} info
+ * @param {{ isFile: () => boolean, ino: bigint, dev: bigint }} opened
+ * @param {string} absolute
+ */
+export function assertSameFile(info, opened, absolute) {
+  if (!opened.isFile() || opened.ino !== info.ino || opened.dev !== info.dev || realpathSync(absolute) !== absolute) {
+    throw new Error("Formatter input identity changed before reading");
+  }
+}
+
+/**
+ * @param {{ ino: bigint, dev: bigint }} left
+ * @param {{ ino: bigint, dev: bigint }} right
+ * @returns {boolean}
+ */
+function sameInode(left, right) {
+  return left.ino === right.ino && left.dev === right.dev;
+}
+
+/**
+ * Refuse a read during which the file, its directory, or the root changed.
+ * @param {{ opened: { ino: bigint, dev: bigint, mode: bigint, size: bigint, mtimeNs: bigint }, after: { ino: bigint, dev: bigint, mode: bigint, size: bigint, mtimeNs: bigint }, parentInfo: { ino: bigint, dev: bigint }, parentAfter: { ino: bigint, dev: bigint }, rootInfo: { ino: bigint, dev: bigint }, rootAfter: { ino: bigint, dev: bigint } }} states
+ */
+export function assertUnchanged({ opened, after, parentInfo, parentAfter, rootInfo, rootAfter }) {
+  const unchanged =
+    sameInode(opened, after) &&
+    opened.mode === after.mode &&
+    opened.size === after.size &&
+    opened.mtimeNs === after.mtimeNs &&
+    sameInode(parentInfo, parentAfter) &&
+    sameInode(rootInfo, rootAfter);
+  if (!unchanged) {
+    throw new Error("Formatter input identity changed while reading");
+  }
+}
+
+/**
  * @param {string} sourceRoot
  * @param {string} absolute
  * @returns {{bytes: Buffer, info: import("node:fs").BigIntStats, rootInfo: import("node:fs").BigIntStats, parentInfo: import("node:fs").BigIntStats}}
@@ -60,33 +117,17 @@ function readStable(sourceRoot, absolute) {
   const info = lstatSync(absolute, { bigint: true });
   const rootInfo = lstatSync(sourceRoot, { bigint: true });
   const parentInfo = lstatSync(path.dirname(absolute), { bigint: true });
-  if (!info.isFile() || realpathSync(absolute) !== absolute) {
-    throw new Error("Formatter input must be a regular file");
-  }
+  assertRegularFile(info, absolute);
   // Read-only is zero. Keep O_NOFOLLOW when opening the already resolved path.
   const fd = openSync(absolute, constants.O_NOFOLLOW);
   try {
     const opened = fstatSync(fd, { bigint: true });
-    if (!opened.isFile() || opened.ino !== info.ino || opened.dev !== info.dev || realpathSync(absolute) !== absolute) {
-      throw new Error("Formatter input identity changed before reading");
-    }
+    assertSameFile(info, opened, absolute);
     const bytes = readFileSync(fd);
     const after = fstatSync(fd, { bigint: true });
     const parentAfter = lstatSync(path.dirname(absolute), { bigint: true });
     const rootAfter = lstatSync(sourceRoot, { bigint: true });
-    if (
-      opened.ino !== after.ino ||
-      opened.dev !== after.dev ||
-      opened.mode !== after.mode ||
-      opened.size !== after.size ||
-      opened.mtimeNs !== after.mtimeNs ||
-      parentInfo.ino !== parentAfter.ino ||
-      parentInfo.dev !== parentAfter.dev ||
-      rootInfo.ino !== rootAfter.ino ||
-      rootInfo.dev !== rootAfter.dev
-    ) {
-      throw new Error("Formatter input identity changed while reading");
-    }
+    assertUnchanged({ opened, after, parentInfo, parentAfter, rootInfo, rootAfter });
     return { bytes, info, rootInfo, parentInfo };
   } finally {
     closeSync(fd);

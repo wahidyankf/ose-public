@@ -2,7 +2,6 @@ import { env as inheritedEnvironment } from "node:process";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
-  copyFileSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
@@ -21,6 +20,8 @@ import { test } from "node:test";
 const ARCHIVE_BUFFER_BYTES = 1_073_741_824;
 const SHA256_HEX_LENGTH = 64;
 const root = path.resolve(import.meta.dirname, "..");
+// The checker runs in place, with each fixture repository as its root, so its lines count toward the scripts coverage.
+const toolchainChecker = path.join(root, "scripts/check-js-toolchain.mjs");
 
 await test("the managed CI Node retirement handles npm, recovery, and untrusted paths", () => {
   const result = spawnSync("python3", ["-I", "-B", "scripts/test_ci_node_npm.py"], { cwd: root, encoding: "utf8" });
@@ -404,7 +405,7 @@ function assertShellExecutionCases(writeWorkflow, fixture, env) {
   const shellExecutionErrors = [];
   for (const [command, expected] of shellExecutionCases) {
     writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-    const run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], {
+    const run = spawnSync(process.execPath, [toolchainChecker, fixture], {
       cwd: fixture,
       encoding: "utf8",
       env,
@@ -439,10 +440,6 @@ await test("the toolchain checker accepts supported headings and rejects class f
     execFileSync("tar", ["-xf", "-", "-C", fixture], { input: archive });
     mkdirSync(path.join(fixture, "node_modules"));
     symlinkSync(realpathSync(path.join(root, "node_modules/js-yaml")), path.join(fixture, "node_modules/js-yaml"));
-    copyFileSync(
-      path.join(root, "scripts/check-js-toolchain.mjs"),
-      path.join(fixture, "scripts/check-js-toolchain.mjs"),
-    );
     execFileSync("git", ["init", "--quiet", `--template=${templates}`, fixture], { env });
     const fixturePath = realpathSync(fixture);
     const gitPath = path.join(fixturePath, ".git");
@@ -498,7 +495,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       ["f", 1],
     ]) {
       writeFileSync(config, `// (${letter}) regression fixture\n${original}`);
-      const run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], {
+      const run = spawnSync(process.execPath, [toolchainChecker, fixture], {
         cwd: fixture,
         encoding: "utf8",
         env,
@@ -516,7 +513,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
     writeFileSync(action, actionOriginal);
     guardedGit(["add", ".github/actions/setup-node/action.yml"]);
     writeFileSync(action, actionOriginal.replace("pnpm install --frozen-lockfile", "pnpm install"));
-    let run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    let run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, run.stderr);
     assert.match(run.stderr, /installs without --frozen-lockfile/u);
     for (const command of [
@@ -576,7 +573,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "command -p npm ci",
     ]) {
       writeFileSync(action, actionOriginal.replace("pnpm install --frozen-lockfile", command));
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 1, command);
       assert.match(run.stderr, /rule 4:/u);
     }
@@ -584,10 +581,10 @@ await test("the toolchain checker accepts supported headings and rejects class f
       action,
       `description: "Run pnpm install"\n${actionOriginal.replace("pnpm install --frozen-lockfile", "sudo pnpm install --frozen-lockfile")}`,
     );
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     writeFileSync(action, `description: "Run pnpm install"\n${actionOriginal}`);
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     const vercel = path.join(fixture, "scripts/vercel-toolchain.sh");
     const vercelOriginal =
@@ -595,14 +592,14 @@ await test("the toolchain checker accepts supported headings and rejects class f
     mkdirSync(path.dirname(vercel), { recursive: true });
     writeFileSync(vercel, vercelOriginal);
     guardedGit(["add", "scripts/vercel-toolchain.sh"]);
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     writeFileSync(vercel, vercelOriginal.replace("v24.24.0", "v24.23.0"));
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, "a Vercel Node.js literal that differs from .mise.toml must be rejected");
     assert.match(run.stderr, /scripts\/vercel-toolchain\.sh pins Node\.js 24\.23\.0/u);
     writeFileSync(vercel, vercelOriginal.replace("= 12.29.0", "= 12.28.0"));
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, "a Vercel pnpm literal that differs from packageManager must be rejected");
     writeFileSync(vercel, vercelOriginal);
     const pinDockerfile = path.join(fixture, "apps/organiclever-www/Dockerfile");
@@ -610,11 +607,11 @@ await test("the toolchain checker accepts supported headings and rejects class f
     writeFileSync(pinDockerfile, 'RUN pnpm_version=12.29.0; \\\n    test "$(pnpm --version)" = "$pnpm_version"\n');
     guardedGit(["add", "apps/organiclever-www/Dockerfile"]);
     writeFileSync(pinDockerfile, 'RUN pnpm_version=12.28.0; \\\n    test "$(pnpm --version)" = "$pnpm_version"\n');
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, "a Dockerfile pnpm literal that differs from packageManager must be rejected");
     assert.match(run.stderr, /apps\/organiclever-www\/Dockerfile pins pnpm 12\.28\.0/u);
     writeFileSync(pinDockerfile, 'RUN pnpm_version=12.29.0; \\\n    test "$(pnpm --version)" = "$pnpm_version"\n');
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     const workflow = path.join(fixture, ".github/workflows/fixture.yml");
     writeFileSync(
@@ -622,7 +619,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "name: Test\non: push\nenv:\n  run: >-\n    pnpm\n    install\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ready\n",
     );
     guardedGit(["add", ".github/workflows/fixture.yml"]);
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     /** @param {string} body */
     const writeWorkflow = (body) => {
@@ -633,12 +630,12 @@ await test("the toolchain checker accepts supported headings and rejects class f
       writeFileSync(workflow, `name: Test\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n${indented}`);
     };
     writeWorkflow("env:\n  node-version: harmless\nsteps:\n  - run: echo ready\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     assertShellExecutionCases(writeWorkflow, fixture, env);
     assertNodeProvisioning((relative, text) => {
       writeFileSync(path.join(fixture, relative), text);
-      return spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      return spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     });
     writeFileSync(action, actionOriginal);
     writeFileSync(workflow, workflowText(jobText("test", ["      - run: echo ready"])));
@@ -687,7 +684,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       ["./hippo --class=transactional run -- pnpm install", 1],
     ]) {
       writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, expected, `${command}: ${run.stderr}`);
       if (expected === 1) {
         assert.match(run.stderr, /rule 4:/u);
@@ -718,53 +715,53 @@ await test("the toolchain checker accepts supported headings and rejects class f
       for (const separator of [" ", "="]) {
         const command = `./hippo run --${flag}${separator}${value} -- pnpm install`;
         writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-        run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+        run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
         assert.equal(run.status, 1, command);
         assert.match(run.stderr, /rule 4:/u);
         writeWorkflow(`steps:\n  - run: |\n      ${command} --frozen-lockfile\n`);
-        run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+        run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
         assert.equal(run.status, 0, `${command}: ${run.stderr}`);
       }
     }
     writeWorkflow(
       "steps:\n  - run: |\n      ./hippo run --class transactional \\\n        --resource-tier standard --disk-path . -- pnpm install\n",
     );
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, run.stderr);
     assert.match(run.stderr, /rule 4:/u);
     writeWorkflow(
       "steps:\n  - run: >-\n      ./hippo run --class transactional\n      --resource-tier standard --disk-path . -- pnpm install --frozen-lockfile\n",
     );
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     writeFileSync(action, actionOriginal.replace("pnpm install --frozen-lockfile", `${hippoRun} npm ci`));
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, run.stderr);
     assert.match(run.stderr, /rule 4: \.github\/actions\/setup-node\/action.yml runs npm or yarn/u);
     writeFileSync(
       action,
       actionOriginal.replace("pnpm install --frozen-lockfile", `${hippoRun} pnpm install --frozen-lockfile`),
     );
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     writeFileSync(action, actionOriginal);
     writeWorkflow("steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 24\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1);
     assert.match(run.stderr, /rule 6/u);
     writeWorkflow("uses: example/reusable.yml\nwith:\n  node-version: 24\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1);
     assert.match(run.stderr, /rule 6/u);
     writeWorkflow(
       "steps:\n  - run: |\n      # pnpm install\n      pnpm install --frozen-lockfile\n    name: pnpm install\n",
     );
     guardedGit(["add", ".github/workflows/fixture.yml"]);
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     for (const command of ['"npm ci"', '"pnpm install"']) {
       writeWorkflow(`steps:\n  - run: ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 1, command);
     }
     for (const command of [
@@ -840,7 +837,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "pnpm it --resume-from fixture -- --help",
     ]) {
       writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 1, command);
     }
     for (const command of [
@@ -907,7 +904,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "pnpm it --frozen-lockfile --unknown-test-flag --no-frozen-lockfile",
     ]) {
       writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 0, command);
     }
     for (const command of [
@@ -1060,14 +1057,14 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "pnpm install --frozen-lockfile && pnpm install",
     ]) {
       writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 1, command);
     }
     writeWorkflow("steps:\n  - run: |\n      pnpm install \\\n        --frozen-lockfile\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     writeWorkflow("steps:\n  - run: |\n      sudo pnpm install \\\n        --frozen-lockfile\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     for (const command of [
       "pnpm install-test --frozen-lockfile",
@@ -1136,7 +1133,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       'echo "hello && pnpm install"',
     ]) {
       writeWorkflow(`steps:\n  - run: |\n      ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 0, `${command}: ${run.stderr}`);
     }
     for (const [command, expected] of [
@@ -1144,11 +1141,11 @@ await test("the toolchain checker accepts supported headings and rejects class f
       ["pnpm\n      install --frozen-lockfile", 0],
     ]) {
       writeWorkflow(`steps:\n  - run: >\n      ${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, expected, String(command));
     }
     writeWorkflow("steps:\n  - run: >\n      echo done\n  - run: pnpm install\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1, "next step remains independently checked");
     for (const separator of ["\n\n      ", "\n        "]) {
       for (const [suffix, expected] of [
@@ -1156,16 +1153,16 @@ await test("the toolchain checker accepts supported headings and rejects class f
         [" --frozen-lockfile", 0],
       ]) {
         writeWorkflow(`steps:\n  - run: >\n      echo ready${separator}pnpm install${suffix}\n`);
-        run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+        run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
         assert.equal(run.status, expected, `${separator} ${suffix}`);
       }
     }
     writeWorkflow("steps: [broken\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 1);
     assert.match(run.stderr, /invalid YAML/u);
     writeWorkflow("steps: &loop\n  - run: pnpm install --frozen-lockfile\n  - *loop\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     writeWorkflow("steps:\n  - run: pnpm install --frozen-lockfile\n");
     writeFileSync(action, actionOriginal);
@@ -1200,7 +1197,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       `node:24.24.0@${digest}@${digest}`,
     ]) {
       writeFileSync(dockerfile, `FROM ${image}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 1, image);
       assert.match(run.stderr, /rule 14/u);
     }
@@ -1231,11 +1228,11 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "scratch",
     ]) {
       writeFileSync(dockerfile, `FROM ${image}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 0, `${image}: ${run.stderr}`);
     }
     writeFileSync(dockerfile, "FROM node:24.24.0 AS node\nFROM node AS builder\n");
-    run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+    run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
     assert.equal(run.status, 0, run.stderr);
     for (const command of [
       "RUN apt-get update && apt-get install -y nodejs",
@@ -1276,7 +1273,7 @@ await test("the toolchain checker accepts supported headings and rejects class f
       `RUN apt-get install -y \\\n    nodejs`,
     ]) {
       writeFileSync(dockerfile, `FROM debian:stable\n${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 1, command);
       assert.match(run.stderr, /installs Node.js/u);
     }
@@ -1305,10 +1302,328 @@ await test("the toolchain checker accepts supported headings and rejects class f
       "RUN curl https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
     ]) {
       writeFileSync(dockerfile, `FROM debian:stable\n${command}\n`);
-      run = spawnSync(process.execPath, ["scripts/check-js-toolchain.mjs"], { cwd: fixture, encoding: "utf8", env });
+      run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
       assert.equal(run.status, 0, `${command}: ${run.stderr}`);
     }
   } finally {
     rmSync(fixture, { force: true, recursive: true });
+  }
+});
+
+/**
+ * A copy of HEAD with its files indexed, so the checker sees the tracked set the way a checkout does.
+ * @returns {{ fixture: string, env: NodeJS.ProcessEnv, cleanup: () => void }}
+ */
+function indexedFixture() {
+  const fixture = mkdtempSync(path.join(os.tmpdir(), "toolchain-convention-"));
+  const templates = path.join(fixture, "empty-templates");
+  mkdirSync(templates);
+  const env = Object.fromEntries(Object.entries(inheritedEnvironment).filter(([key]) => !key.startsWith("GIT_")));
+  Object.assign(env, {
+    GIT_CEILING_DIRECTORIES: path.dirname(fixture),
+    GIT_CONFIG_GLOBAL: os.devNull,
+    GIT_CONFIG_SYSTEM: os.devNull,
+    GIT_DIR: path.join(fixture, ".git"),
+  });
+  const archiveEnv = { ...env };
+  delete archiveEnv.GIT_DIR;
+  delete archiveEnv.GIT_CEILING_DIRECTORIES;
+  const archive = execFileSync("git", ["archive", "HEAD"], {
+    cwd: root,
+    env: archiveEnv,
+    maxBuffer: ARCHIVE_BUFFER_BYTES,
+  });
+  execFileSync("tar", ["-xf", "-", "-C", fixture], { input: archive });
+  mkdirSync(path.join(fixture, "node_modules"));
+  symlinkSync(realpathSync(path.join(root, "node_modules/js-yaml")), path.join(fixture, "node_modules/js-yaml"));
+  execFileSync("git", ["init", "--quiet", `--template=${templates}`, fixture], { env });
+  execFileSync("git", ["add", "-A"], { cwd: fixture, env });
+  return { fixture, env, cleanup: () => rmSync(fixture, { recursive: true, force: true }) };
+}
+
+/**
+ * Each case edits the fixture, expects the checker to refuse it with the named rule and message, and restores it.
+ * "edit" rewrites a tracked file; "untrack" removes it from the index; "add" creates and indexes a new file.
+ */
+const LONG_LINE = 130;
+
+const CONVENTION_CASES = [
+  {
+    name: "packageManager is not an exact pnpm version",
+    file: "package.json",
+    edit: [/"packageManager": "pnpm@12\.29\.0"/u, '"packageManager": "pnpm@latest"'],
+    rule: "1",
+    message: "packageManager",
+  },
+  {
+    name: "the pnpm lockfile is not tracked",
+    untrack: "pnpm-lock.yaml",
+    rule: "2",
+    message: "pnpm-lock.yaml is not tracked",
+  },
+  {
+    name: "another lockfile is tracked",
+    add: ["package-lock.json", "{}\n"],
+    rule: "2",
+    message: "package-lock.json is tracked",
+  },
+  {
+    name: "the release age is not 10080",
+    file: "pnpm-workspace.yaml",
+    edit: [/minimumReleaseAge: 10080/u, "minimumReleaseAge: 60"],
+    rule: "3",
+    message: "minimumReleaseAge",
+  },
+  {
+    name: "the workspace file is not tracked",
+    untrack: "pnpm-workspace.yaml",
+    rule: "3",
+    message: "minimumReleaseAge",
+  },
+  {
+    name: "package.json has a volta field",
+    file: "package.json",
+    edit: [/"packageManager": /u, '"volta": {}, "packageManager": '],
+    rule: "6",
+    message: "volta",
+  },
+  {
+    name: "a forbidden Node version file is tracked",
+    add: [".nvmrc", "24\n"],
+    rule: "6",
+    message: ".nvmrc is tracked",
+  },
+  {
+    name: "the js-lint gate drops --type-aware",
+    file: "repo-config.yml",
+    edit: [/\{ literal: --type-aware \},\n/u, ""],
+    rule: "7",
+    message: "--type-aware",
+  },
+  {
+    name: "devDependencies names a retired formatter",
+    file: "package.json",
+    edit: [/"devDependencies": \{/u, '"devDependencies": {\n    "prettier": "3.6.2",'],
+    rule: "9",
+    message: "prettier",
+  },
+  {
+    name: "typescript is not an exact version",
+    file: "package.json",
+    edit: [/"typescript": "7\.0\.2"/u, '"typescript": "^7.0.2"'],
+    rule: "15",
+    message: "typescript",
+  },
+  { name: "the mise file is not tracked", untrack: ".mise.toml", rule: "6", message: ".mise.toml is not tracked" },
+  {
+    name: "mise pins node to a range",
+    file: ".mise.toml",
+    edit: [/node = "24\.24\.0"/u, 'node = "24"'],
+    rule: "6",
+    message: "must pin node",
+  },
+  {
+    name: "mise pins pnpm to another version",
+    file: ".mise.toml",
+    edit: [/pnpm = "12\.29\.0"/u, 'pnpm = "12.28.0"'],
+    rule: "6",
+    message: "pins pnpm",
+  },
+  {
+    name: "mise does not pin pnpm",
+    file: ".mise.toml",
+    edit: [/pnpm = "12\.29\.0"\n/u, ""],
+    rule: "6",
+    message: "pins pnpm",
+  },
+  {
+    name: "a mise line runs past 120 columns",
+    file: ".mise.toml",
+    edit: [/$/u, `\n# ${"x".repeat(LONG_LINE)}`],
+    rule: "6",
+    message: "columns",
+  },
+  {
+    name: "the root tsconfig is not tracked",
+    untrack: "tsconfig.json",
+    rule: "15",
+    message: "tsconfig.json is not tracked",
+  },
+  {
+    name: "the root tsconfig sets no required option",
+    file: "tsconfig.json",
+    replaceAll: '{"compilerOptions": {}}\n',
+    rule: "15",
+    message: "compilerOptions.",
+  },
+  {
+    name: "the js-typecheck gate entry is missing",
+    file: "repo-config.yml",
+    edit: [/id: js-typecheck\n/u, "id: js-type-gone\n"],
+    rule: "15",
+    message: "js-typecheck",
+  },
+  {
+    name: "a bulk suppression file is tracked",
+    add: ["oxlint-suppressions.json", "{}\n"],
+    rule: "8",
+    message: "suppression",
+  },
+  {
+    name: "a disable directive has no rule and reason",
+    add: ["scripts/zz-directive-probe.mjs", ["// oxlint", "-disable-next-line\nexport {};\n"].join("")],
+    rule: "8",
+    message: "disable directive",
+  },
+  {
+    name: "a correctness category is not error",
+    file: ".oxlintrc.json",
+    edit: [/"correctness": "error"/u, '"correctness": "warn"'],
+    rule: "7",
+    message: "correctness",
+  },
+  {
+    name: "the oxlint config is not tracked",
+    untrack: ".oxlintrc.json",
+    rule: "7",
+    message: ".oxlintrc.json is not tracked",
+  },
+  { name: "a retired formatter config is tracked", add: [".prettierrc", "{}\n"], rule: "9", message: "formatter" },
+  {
+    name: "packageManager is missing",
+    file: "package.json",
+    edit: [/"packageManager": "pnpm@12\.29\.0"/u, '"packageManagerGone": "pnpm@12.29.0"'],
+    rule: "1",
+    message: "packageManager must name",
+  },
+  {
+    name: "the oxlint categories are missing",
+    file: ".oxlintrc.json",
+    edit: [/"categories":\s*\{[^}]*\}/u, '"categoriesGone": {}'],
+    rule: "7",
+    message: "the oxlint category correctness is not error",
+  },
+  {
+    name: "an off rule has no class heading above it",
+    file: ".oxlintrc.json",
+    edit: [/"rules": \{\n/u, '"rules": {\n// Reason for the probe.\n"probe-rule": "off",\n'],
+    rule: "13",
+    message: "no class heading above it",
+  },
+  {
+    name: "an off rule reason runs past one line",
+    file: ".oxlintrc.json",
+    edit: [/^ *\/\/ \(a\) .*\n/mu, '$&// First line of a reason.\n// Second line of a reason.\n"probe-rule": "off",\n'],
+    rule: "13",
+    message: "runs past one line",
+  },
+  {
+    name: "an off rule has no one-line reason",
+    file: ".oxlintrc.json",
+    edit: [/^ *\/\/ \(a\) .*\n/mu, '$&"probe-rule": "off",\n'],
+    rule: "13",
+    message: "has no one-line reason directly above it",
+  },
+  {
+    name: "a class (c) off rule sits outside a scoped override",
+    file: ".oxlintrc.json",
+    edit: [/^ *\/\/ \(a\) .*\n/mu, '// (c) Probe heading.\n// Probe reason.\n"probe-rule": "off",\n$&'],
+    rule: "13",
+    message: "outside a scoped override",
+  },
+];
+
+await test("the toolchain checker refuses each broken convention, and passes the checkout itself", () => {
+  const { fixture, env, cleanup } = indexedFixture();
+  const check = () => spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
+  try {
+    const base = check();
+    assert.equal(base.status, 0, base.stderr);
+    const failures = [];
+    for (const item of CONVENTION_CASES) {
+      const restore = [];
+      if (item.file !== undefined) {
+        const target = path.join(fixture, item.file);
+        const original = readFileSync(target, "utf8");
+        restore.push(() => writeFileSync(target, original));
+        const [pattern = /$/u, replacement = ""] = item.edit ?? [];
+        const next = item.replaceAll ?? original.replace(pattern, String(replacement));
+        assert.notEqual(next, original, `${item.name}: the edit must change the file`);
+        writeFileSync(target, next);
+      }
+      if (item.untrack !== undefined) {
+        execFileSync("git", ["rm", "--cached", "--quiet", item.untrack], { cwd: fixture, env });
+        restore.push(() => execFileSync("git", ["add", item.untrack], { cwd: fixture, env }));
+      }
+      if (item.add !== undefined) {
+        const [name = "", text = ""] = item.add ?? [];
+        mkdirSync(path.dirname(path.join(fixture, name)), { recursive: true });
+        writeFileSync(path.join(fixture, name), text);
+        execFileSync("git", ["add", name], { cwd: fixture, env });
+        restore.push(() => {
+          execFileSync("git", ["rm", "--cached", "--quiet", name], { cwd: fixture, env });
+          rmSync(path.join(fixture, name));
+        });
+      }
+      try {
+        const run = check();
+        if (
+          run.status === 0 ||
+          !new RegExp(`rule ${item.rule}:`, "u").test(run.stderr) ||
+          !run.stderr.includes(item.message)
+        ) {
+          failures.push(`${item.name}: status ${run.status} ${run.stderr.trim()}`);
+        }
+      } finally {
+        for (const undo of restore.toReversed()) {
+          undo();
+        }
+      }
+    }
+    assert.deepEqual(failures, []);
+    const after = check();
+    assert.equal(after.status, 0, after.stderr);
+    const inPlace = spawnSync(process.execPath, [toolchainChecker], { cwd: root, encoding: "utf8" });
+    assert.equal(inPlace.status, 0, inPlace.stderr);
+  } finally {
+    cleanup();
+  }
+});
+
+const SHELL_WRAPPER_CASES = [
+  ["timeout -- 60 pnpm install", 1],
+  ["timeout -v 60 pnpm install --frozen-lockfile", 0],
+  ["timeout -v 60 pnpm install", 1],
+  ["timeout -s", 0],
+  ["timeout -s 9 60 pnpm install", 1],
+  ['bash -c "pnpm install"', 1],
+  ["bash -c pnpm", 0],
+  ["pnpm install --frozen-lockfile --link-workspace-packages=deep", 0],
+  ["pnpm install --frozen-lockfile --save-workspace-protocol=rolling", 0],
+  ["pnpm install --frozen-lockfile --link-workspace-packages true", 0],
+  ["pnpm install --frozen-lockfile --link-workspace-packages", 0],
+  ["mise", 0],
+  ["pnpm --frozen-lockfile", 0],
+];
+
+await test("the toolchain checker reads each shell wrapper's arguments, including ones that end early", () => {
+  const { fixture, env, cleanup } = indexedFixture();
+  const workflow = path.join(fixture, ".github/workflows/zz-shell-probe.yml");
+  try {
+    const failures = [];
+    for (const [command, expected] of SHELL_WRAPPER_CASES) {
+      writeFileSync(
+        workflow,
+        `name: Test\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          ${command}\n`,
+      );
+      execFileSync("git", ["add", "-A"], { cwd: fixture, env });
+      const run = spawnSync(process.execPath, [toolchainChecker, fixture], { cwd: fixture, encoding: "utf8", env });
+      if (run.status !== expected || (expected === 1 && !/rule 4:/u.test(run.stderr))) {
+        failures.push(`${command}: expected ${expected}, got ${run.status}: ${run.stderr}`);
+      }
+    }
+    assert.deepEqual(failures, []);
+  } finally {
+    cleanup();
   }
 });

@@ -439,7 +439,7 @@ export function defineDeployRequestContract(spec) {
     });
 
     test("the deploy-request if: is gated on refs/heads/main", () => {
-      assert.match(mapping(job("deploy-request"), JOB_INDENT).if ?? "", /refs\/heads\/main/u);
+      assert.match(String(mapping(job("deploy-request"), JOB_INDENT).if), /refs\/heads\/main/u);
     });
 
     test("the dispatch token is referenced once, in deploy-request, as an env: mapping value", () => {

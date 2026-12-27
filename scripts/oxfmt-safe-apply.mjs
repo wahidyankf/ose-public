@@ -8,8 +8,9 @@ const PINNED_PYTHON = "3.14.11";
 
 /**
  * @param {Array<{source: string, target: string, bytes: Buffer, snapshot: {path: string, root: string[], parent: string[], original: string[]}}>} records
+ * @param {(command: string, args: readonly string[], options: import("node:child_process").SpawnSyncOptions) => import("node:child_process").SpawnSyncReturns<Buffer>} [run]
  */
-export function applyFormatted(records) {
+export function applyFormatted(records, run = spawnSync) {
   const [first] = records;
   if (!first) {
     return;
@@ -32,7 +33,7 @@ export function applyFormatted(records) {
   // system python3 runs.
   const node = path.dirname(process.execPath);
   const python = path.resolve(node, "../../../python", PINNED_PYTHON, "bin");
-  const result = spawnSync("python3", ["-I", "-B", helper], {
+  const result = run("python3", ["-I", "-B", helper], {
     input: JSON.stringify({ root, mirror, records: entries }),
     encoding: "utf8",
     env: { PATH: [node, python, "/usr/bin", "/bin"].join(path.delimiter), LANG: "C.UTF-8" },
@@ -41,6 +42,6 @@ export function applyFormatted(records) {
     throw result.error;
   }
   if (result.status !== 0) {
-    throw new Error(`Formatter copyback failed: ${result.stderr}`);
+    throw new Error(`Formatter copyback failed: ${String(result.stderr)}`);
   }
 }

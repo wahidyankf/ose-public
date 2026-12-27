@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
+  chmodSync,
   copyFileSync,
   existsSync,
   mkdirSync,
@@ -239,6 +240,28 @@ test("whole-tree enumeration selects tracked and nonignored files, but not cours
   }
 });
 
+test("refuses a repository whose core.worktree names another tree", () => {
+  const base = mkdtempSync(nodePath.join(tmpdir(), "ose-formatter-worktree-"));
+  try {
+    const root = nodePath.join(base, "root");
+    const other = nodePath.join(base, "other");
+    mkdirSync(root);
+    mkdirSync(other);
+    const env = {
+      PATH: "/usr/bin:/bin",
+      GIT_CONFIG_NOSYSTEM: "1",
+      GIT_CONFIG_GLOBAL: "/dev/null",
+      GIT_CEILING_DIRECTORIES: base,
+    };
+    execFileSync("git", ["init", "-q", "--template=", root], { env });
+    execFileSync("git", ["--git-dir", nodePath.join(root, ".git"), "config", "core.worktree", other], { env });
+    writeFileSync(nodePath.join(other, "elsewhere.ts"), "export const value = 1;\n");
+    assert.throws(() => listFormatPaths(root), /Git root differs from the formatter root/u);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
 test("sorts with the real repository stylesheet and workspace token imports", async () => {
   const root = mkdtempSync(nodePath.join(tmpdir(), "ose-formatter-safe-"));
   try {
@@ -281,6 +304,104 @@ test("staged filenames containing glob metacharacters are formatted literally", 
     writeFileSync(nodePath.join(root, "file[1].json"), '{"a":1}\n');
     await formatSafe({ root, toolRoot: process.cwd(), paths: ["file[1].json"] });
     assert.equal(readFileSync(nodePath.join(root, "file[1].json"), "utf8"), '{ "a": 1 }\n');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+const EXECUTABLE_MODE = 0o755;
+const PINNED_VERSIONS = { oxfmt: "0.82.0", tailwindcss: "4.3.5", postcss: "8.5.23" };
+
+/**
+ * A fake tool root whose pinned packages sit in a pnpm-style store, with the given oxfmt launcher.
+ * @param {{ oxfmt?: string, mode?: number }} launcher
+ * @returns {string}
+ */
+function fakeToolRoot({ oxfmt, mode = EXECUTABLE_MODE }) {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-main-tools-"));
+  writeFileSync(nodePath.join(root, "package.json"), "{}\n");
+  mkdirSync(nodePath.join(root, "node_modules/.bin"), { recursive: true });
+  for (const [name, version] of Object.entries(PINNED_VERSIONS)) {
+    const pkg = nodePath.join(root, "node_modules/.pnpm", `${name}@${version}`, "node_modules", name);
+    mkdirSync(pkg, { recursive: true });
+    writeFileSync(nodePath.join(pkg, "package.json"), JSON.stringify({ name, version }));
+    writeFileSync(nodePath.join(pkg, "index.css"), "/* fixture */\n");
+    symlinkSync(pkg, nodePath.join(root, "node_modules", name));
+  }
+  if (oxfmt !== undefined) {
+    const launcher = nodePath.join(root, "node_modules/.bin/oxfmt");
+    writeFileSync(launcher, oxfmt);
+    chmodSync(launcher, mode);
+  }
+  return root;
+}
+
+test("does not list files of a directory that sits inside a larger git checkout", () => {
+  const base = mkdtempSync(nodePath.join(tmpdir(), "ose-main-git-"));
+  try {
+    execFileSync("git", ["init", "--quiet", base]);
+    mkdirSync(nodePath.join(base, "sub"));
+    writeFileSync(nodePath.join(base, "sub/a.ts"), "export {};\n");
+    assert.throws(() => listFormatPaths(nodePath.join(base, "sub")));
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("refuses a selected file that uses the reserved formatter config name", async () => {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-main-reserved-"));
+  try {
+    writeFileSync(nodePath.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(nodePath.join(root, ".oxfmt-safe-config.json"), "{}\n");
+    await assert.rejects(
+      formatSafe({ root, toolRoot: process.cwd(), paths: [".oxfmt-safe-config.json"] }),
+      /Reserved formatter config name/u,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("does nothing when no selected file is a supported format", async () => {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-main-none-"));
+  try {
+    writeFileSync(nodePath.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(nodePath.join(root, "image.bin"), "binary");
+    await formatSafe({ root, toolRoot: process.cwd(), paths: ["image.bin"] });
+    assert.equal(readFileSync(nodePath.join(root, "image.bin"), "utf8"), "binary");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("check mode passes a formatted file and fails an unformatted one without writing", async () => {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-main-check-"));
+  try {
+    writeFileSync(nodePath.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(nodePath.join(root, "good.ts"), "export const value = 1;\n");
+    await formatSafe({ root, toolRoot: process.cwd(), paths: ["good.ts"], check: true });
+    writeFileSync(nodePath.join(root, "bad.ts"), "export const value=1\n");
+    await assert.rejects(
+      formatSafe({ root, toolRoot: process.cwd(), paths: ["bad.ts"], check: true }),
+      /Oxfmt failed/u,
+    );
+    assert.equal(readFileSync(nodePath.join(root, "bad.ts"), "utf8"), "export const value=1\n");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("reports an oxfmt launcher that cannot be executed, and one that exits with a failure", async () => {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-main-launch-"));
+  try {
+    writeFileSync(nodePath.join(root, ".oxfmtrc.json"), "{}\n");
+    writeFileSync(nodePath.join(root, "a.ts"), "export const value = 1;\n");
+    const notExecutable = fakeToolRoot({ oxfmt: "#!/bin/sh\nexit 0\n", mode: 0o644 });
+    await assert.rejects(formatSafe({ root, toolRoot: notExecutable, paths: ["a.ts"] }), /EACCES/u);
+    rmSync(notExecutable, { recursive: true, force: true });
+    const failing = fakeToolRoot({ oxfmt: "#!/bin/sh\necho bad input >&2\nexit 2\n" });
+    await assert.rejects(formatSafe({ root, toolRoot: failing, paths: ["a.ts"] }), /Oxfmt failed: bad input/u);
+    rmSync(failing, { recursive: true, force: true });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

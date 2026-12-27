@@ -1,0 +1,14 @@
+a pure library with no process or network boundary; it is consumed only through in-process imports	valid: a library with no deployed process or network boundary, consumed only in-process
+argv is always a string at the process boundary, so a numeric flag value never reaches the wrapper	valid: the process boundary carries argv as strings only
+cn is a pure string function with no browser, storage, or server boundary of its own	valid: cn is a pure string function with no browser, storage, or server boundary
+parsePersistedWidth is a pure function with no browser, storage, or server boundary of its own; the storage read happens in the hook, which the resizable-panel scenarios exercise	valid: parsePersistedWidth is a pure function with no browser, storage, or server boundary
+the claim is about the package export map, which no browser page or served route reaches; the consuming bundler resolves it at build time	valid: the export map is resolved by the consuming bundler; no page or route reaches it
+the e2e home starts one server that reads OSE_WEB_SHOW_DRAFTS once at process start and starts it with the variable false, so no public request reaches the true setting	valid: the public HTTP boundary cannot set a process-start environment variable
+the e2e homes serve only the development build, so no public request reaches a build that omits the GraphQL endpoint	valid: the e2e homes serve only the development build, so no public route reaches the release build
+the library and the site's build cross no process or network boundary; the copy list is read in-process from checked-in files	valid: the library and the site build cross no process or network boundary
+the package owns no served origin, route, or deployed process, so the e2e level has no boundary of its own to reach	valid: the package owns no served origin, route, or deployed process
+the public HTTP boundary cannot unload content, and the e2e homes boot only over a populated content directory	valid: the public HTTP boundary cannot unload content, and the e2e homes boot only with content
+the public HTTP boundary does not reach production configuration checks, which run before the server starts	valid: the public HTTP boundary does not reach production configuration checks that run before start
+the public HTTP boundary has no route that reports the shutdown drain window, which is a process setting	valid: the public HTTP boundary has no route that reports the shutdown drain window
+the public HTTP boundary has no route that writes content, and the e2e homes serve one fixed content directory	valid: the public HTTP boundary has no content-write route, and the e2e homes serve one fixed directory
+the public next-with-port process boundary does not invoke the library's tier-file loader	valid: the next-with-port process boundary does not invoke the library's tier-file loader

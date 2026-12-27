@@ -6,28 +6,28 @@ Feature: Production Operations
   Background:
     Given the API is running
 
-  # Exemption(e2e): the e2e homes boot a server that already passed production configuration and cannot boot a production build with a missing secret; alternative-proof: ose-www:test:integration reads config/runtime.exs with the variable unset
+  # Exemption(e2e): the public HTTP boundary does not reach production configuration checks, which run before the server starts; alternative-proof: ose-www:test:integration / production configuration names SECRET_KEY_BASE when it is unset
   @e2e-exempt
   # Behaviour: OSE-WEB-018
   Scenario: Booting production without a secret key base fails with a named error
     Given the production configuration is read with SECRET_KEY_BASE unset
     Then the configuration fails with an error naming "SECRET_KEY_BASE"
 
-  # Exemption(e2e): the e2e homes boot a server that already passed production configuration; alternative-proof: ose-www:test:integration reads config/runtime.exs with an invalid port
+  # Exemption(e2e): the public HTTP boundary does not reach production configuration checks, which run before the server starts; alternative-proof: ose-www:test:integration / production configuration names OSE_WEB_PORT when it is invalid
   @e2e-exempt
   # Behaviour: OSE-WEB-018
   Scenario: Booting production with an invalid port fails with a named error
     Given the production configuration is read with OSE_WEB_PORT set to "not-a-port"
     Then the configuration fails with an error naming "OSE_WEB_PORT"
 
-  # Exemption(e2e): the e2e homes boot a server that already passed production configuration; alternative-proof: ose-www:test:unit validates the site URL rules
+  # Exemption(e2e): the public HTTP boundary does not reach production configuration checks, which run before the server starts; alternative-proof: ose-www:test:unit / a site url with a path is a named error
   @e2e-exempt
   # Behaviour: OSE-WEB-018
   Scenario: Booting production with a site URL that has a path fails with a named error
     Given the production configuration is read with OSE_WEB_SITE_URL set to "https://www.oseplatform.com/updates"
     Then the configuration fails with an error naming "OSE_WEB_SITE_URL"
 
-  # Exemption(e2e): the e2e homes run the development build, which includes the GraphQL endpoint; alternative-proof: ose-www:test:integration asserts the endpoint is compiled in for the test build and the release build omits it by configuration
+  # Exemption(e2e): the e2e homes serve only the development build, so no public request reaches a build that omits the GraphQL endpoint; alternative-proof: ose-www:test:integration / the test build answers the GraphQL endpoint
   @e2e-exempt
   # Behaviour: OSE-WEB-018
   Scenario: The GraphQL endpoint is compiled in only where the build enables it
@@ -35,7 +35,7 @@ Feature: Production Operations
     When a visitor posts a GraphQL query to "/api/graphql"
     Then the path response status is not 404
 
-  # Exemption(e2e): a drain window cannot be observed through the public boundary without holding a request open; alternative-proof: ose-www:test:unit asserts the configured shutdown timeout
+  # Exemption(e2e): the public HTTP boundary has no route that reports the shutdown drain window, which is a process setting; alternative-proof: ose-www:test:unit / the drain window is a bounded positive number of milliseconds
   @e2e-exempt
   # Behaviour: OSE-WEB-018
   Scenario: Shutdown gives in-flight requests a bounded drain window

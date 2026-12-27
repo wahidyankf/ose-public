@@ -9,7 +9,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { load } from "js-yaml";
 
-const root = path.resolve(import.meta.dirname, "..");
+// The checkout is the root unless the caller names another directory, which the test suite does for its fixtures.
+const root = process.argv[2] === undefined ? path.resolve(import.meta.dirname, "..") : path.resolve(process.argv[2]);
 const PNPM_PIN = /^pnpm@\d+\.\d+\.\d+$/u;
 const EXACT_VERSION = /^\d+\.\d+\.\d+$/u;
 const NODE_PIN = /^node\s*=\s*"(?<version>\d+\.\d+\.\d+)"\s*$/mu;
@@ -397,7 +398,7 @@ function hippoPrefixWidth(part) {
   let run = false;
   const optionWidth = 2;
   while (index < part.length) {
-    const token = part[index] ?? "";
+    const token = String(part[index]);
     if (token === "run" && !run) {
       run = true;
       index += 1;
@@ -430,7 +431,7 @@ function timeoutPrefixWidth(part) {
   let index = 1;
   const optionWidth = 2;
   while (index < part.length) {
-    const token = part[index] ?? "";
+    const token = String(part[index]);
     if (token === "--") {
       index += 1;
       break;
@@ -769,9 +770,7 @@ function pnpmShortOption(option, prefix) {
   }
   // A value-taking short ends the option cluster; the attached remainder is its operand, never another flag.
   const cluster = /^-(?<flags>[rwyPDhv]*)(?<valued>[CF])?(?<attached>.*)$/u.exec(option);
-  const flags = cluster?.groups?.flags ?? "";
-  const valued = cluster?.groups?.valued;
-  const attached = cluster?.groups?.attached ?? "";
+  const { flags = "", valued, attached = "" } = { ...cluster?.groups };
   const separated = valued !== undefined && attached === "";
   const known =
     (valued === undefined ? flags !== "" && attached === "" : prefix || separated) && (prefix || !flags.includes("v"));
@@ -845,7 +844,7 @@ function pnpmUnfrozenInstall(part) {
   const consumeOptions = (previous, phase) => {
     let state = previous;
     while (part[index]?.startsWith("-") && part[index] !== "--") {
-      const option = part[index] ?? "";
+      const option = String(part[index]);
       const parsed = pnpmOption(option, part[index + 1], phase === "prefix");
       if (phase === "install-test" && !parsed.known) {
         break;
@@ -864,7 +863,7 @@ function pnpmUnfrozenInstall(part) {
   // Each of these prefixes may appear once, with options between them, in any order.
   const prefixes = new Set();
   while (index < part.length) {
-    const prefix = part[index] ?? "";
+    const prefix = String(part[index]);
     const kind = ["recursive", "multi", "m"].includes(prefix) ? "recursive" : prefix;
     if (!["recursive", "pm", "with"].includes(kind) || prefixes.has(kind)) {
       break;
@@ -905,7 +904,7 @@ function pnpmUnfrozenInstall(part) {
  */
 function checkInstallCommand(command, where) {
   for (const part of shellCommands(command)) {
-    if (["pnpm", "pn"].includes(part[0] ?? "") && pnpmUnfrozenInstall(part)) {
+    if (["pnpm", "pn"].includes(String(part[0])) && pnpmUnfrozenInstall(part)) {
       fail("4", `${where} installs without --frozen-lockfile`);
     }
     if ((part[0] === "npm" && ["ci", "install", "i"].includes(part[1] ?? "")) || part[0] === "yarn") {
@@ -958,8 +957,8 @@ const NODE_TOOL_LEAVES = new Set(["node", "nodejs"]);
  * @returns {boolean} Whether a literal tool name, with any version removed, is a Node.js name.
  */
 function isNodeTool(tool) {
-  const name = tool.split("@")[0] ?? "";
-  return NODE_TOOL_LEAVES.has(name.split(/[:/]/u).at(-1) ?? "");
+  const name = String(tool.split("@")[0]);
+  return NODE_TOOL_LEAVES.has(String(name.split(/[:/]/u).at(-1)));
 }
 
 /**
@@ -1032,7 +1031,7 @@ function isRetirementStep(step) {
  */
 function frozenPnpmInstall(part) {
   return (
-    ["pnpm", "pn"].includes(part[0] ?? "") &&
+    ["pnpm", "pn"].includes(String(part[0])) &&
     part.includes("--frozen-lockfile") &&
     part.some((token) => PNPM_INSTALL_COMMANDS.has(token)) &&
     !pnpmUnfrozenInstall(part)
@@ -1118,7 +1117,7 @@ function checkNodeImage(image, nodeVersion, where) {
     return;
   }
   const [tag, digest, ...extra] = image.slice(official[0].length).split("@");
-  const version = NODE_IMAGE_TAG.exec(tag ?? "")?.groups?.version;
+  const version = NODE_IMAGE_TAG.exec(String(tag))?.groups?.version;
   if (nodeVersion === null || version !== nodeVersion) {
     fail("14", `${where} names ${image}, not the .mise.toml node version`);
   }
@@ -1196,7 +1195,7 @@ function checkSources(files) {
  */
 function headingAbove(lines, index) {
   for (let above = index - 1; above >= 0; above -= 1) {
-    const text = lines[above] ?? "";
+    const text = String(lines[above]);
     const heading = CLASS_HEADING.exec(text);
     if (heading?.groups?.letter !== undefined) {
       return heading.groups.letter;
@@ -1221,12 +1220,12 @@ function headingAbove(lines, index) {
  * @param {string} where
  */
 function checkReason(lines, index, where) {
-  const reason = lines[index - 1] ?? "";
+  const reason = String(lines[index - 1]);
   if (!COMMENT.test(reason) || LABEL_HEADING.test(reason)) {
     fail("13", `${where} has no one-line reason directly above it`);
     return;
   }
-  const before = lines[index - REASON_GAP] ?? "";
+  const before = String(lines[index - REASON_GAP]);
   if (COMMENT.test(before) && !LABEL_HEADING.test(before)) {
     fail("13", `${where} has a reason that runs past one line`);
   }

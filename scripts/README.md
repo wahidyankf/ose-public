@@ -20,10 +20,16 @@ belong here.
   `.formatter.exs` and `import_deps` relative to the current directory, so it must `cd` into
   the project root, while `format-staged` passes paths relative to the monorepo root. Pass
   `--check` for the non-mutating form.
+- [`check-exemption-proofs.mjs`](./check-exemption-proofs.mjs) — The `exemption-proof` gate. It checks that every
+  `# Exemption(<level>): ...; alternative-proof: ...` line names a test that exists at that level, and that the e2e
+  reasons in `specs/e2e-exemption-reasons.tsv` match the features.
+- [`check-script-coverage.mjs`](./check-script-coverage.mjs) — The completeness check of the `scripts-coverage` gate. It
+  fails when a tracked `scripts/*.mjs` production file is absent from the Node coverage report.
 - [`vercel-toolchain.sh`](./vercel-toolchain.sh) — Verifies the pinned mise release and runs the frozen install,
   OrganicLever build, or Web UI Storybook build with the pinned Node.js and pnpm versions.
 
-The `js-toolchain` gate runs `scripts/check-js-toolchain.mjs`; `js-toolchain-tests` runs its regression tests.
+The `js-toolchain` gate runs `scripts/check-js-toolchain.mjs`; its regression tests run in the `scripts-coverage` gate,
+which runs every Node test under `scripts/` with a coverage floor.
 
 ## The lint gate wrappers
 
@@ -39,7 +45,8 @@ before calling the tool; the tool itself cannot be pointed at an arbitrary path 
   or local composite action path changed, because a caller can break against an unchanged file.
   Use when tracing the `actionlint` gate.
 
-`lint-gates.test.mjs` proves each selector in both directions and runs in `pnpm run test:validators`.
+`lint-gates.test.mjs` proves each selector in both directions and runs in the `scripts-coverage` gate and in
+`pnpm run test:validators`.
 
 ## The public-safety gate
 

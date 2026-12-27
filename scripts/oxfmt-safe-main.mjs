@@ -3,7 +3,7 @@
 // unchanged before writing, and does not format a mirror with nested config disabled. The wrapper does all three:
 // oxfmt-safe-config.mjs and oxfmt-safe-css.mjs refuse those inputs, oxfmt-safe-main.mjs formats a scratch mirror,
 // and oxfmt-safe-apply.mjs with oxfmt_safe_exchange.py copies back only bytes whose sources still match.
-// Its tests run in the oxfmt-safe-tests gate.
+// Its tests run in the scripts-coverage gate.
 import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -81,6 +81,8 @@ export function listFormatPaths(root) {
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CEILING_DIRECTORIES: path.dirname(source),
   };
+  // GIT_CEILING_DIRECTORIES keeps git from reading any repository above the root, but a repository-local
+  // core.worktree can still point the top level and ls-files at another tree, so the top level is compared.
   const gitRoot = realpathSync(
     execFileSync("git", ["-C", source, "rev-parse", "--show-toplevel"], { env, encoding: "utf8" }).trim(),
   );

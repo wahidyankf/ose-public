@@ -33,6 +33,16 @@ function copyDirectory(from, to) {
 }
 
 /**
+ * Refuse a manifest path, relative to the pnpm store, that is empty, climbs out of the store, or is absolute.
+ * @param {string} rel
+ */
+export function refuseOutsideStore(rel) {
+  if (!rel || rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+    throw new Error("Toolchain package outside approved store");
+  }
+}
+
+/**
  * @param {string} toolRoot
  * @param {string} mirrorRoot
  * @returns {string}
@@ -44,9 +54,8 @@ export function copyPinnedTailwind(toolRoot, mirrorRoot) {
   for (const [name, expected] of PINNED_PACKAGES) {
     const manifest = realpathSync(require.resolve(`${name}/package.json`));
     const rel = path.relative(store, manifest);
-    if (!rel || rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
-      throw new Error("Toolchain package outside approved store");
-    }
+    refuseOutsideStore(rel);
+    // Require.resolve has already read the manifest as a JSON object, so only its version is checked here.
     /** @type {unknown} */
     const metadata = JSON.parse(readFileSync(manifest, "utf8"));
     if (!isRecord(metadata) || metadata.version !== expected) {

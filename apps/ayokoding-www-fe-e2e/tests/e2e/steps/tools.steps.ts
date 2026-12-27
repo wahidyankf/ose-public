@@ -362,7 +362,7 @@ When("either implementation reads the data and generates its reference results",
 Then(
   "model figures, prices, ordering policies, and reference results remain unchanged",
   async ({ page }: ToolFixtures) => {
-    expect(bodyOf(page)).toContain('data-count="13"');
+    expect(bodyOf(page)).toContain('data-count="14"');
     expectBenchmarkOrder(bodyOf(page));
     for (const marker of benchPrices) {
       expect(bodyOf(page)).toContain(marker);

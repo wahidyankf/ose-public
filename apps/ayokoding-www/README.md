@@ -43,7 +43,11 @@ rtk ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm ex
 
 Go package patterns cover `./cmd/...`, `./internal/...`, and `./tests/...` only. The `content/` tree is course data, and its example programs are not part of this app, so package patterns never walk it.
 
-`test:quick` runs lint, typecheck, Unit (99% floor), and the static behaviour gates. Integration and browser E2E never run inside quick. Runtime E2E proof lives in `ayokoding-www-be-e2e` (HTTP-only scenarios, request by request) and `ayokoding-www-fe-e2e` (browser scenarios, `<owner>:test:e2e`). `test:behaviour:coverage` checks the `e2e` adapter reference, which asserts only that the corpus keeps its shape for those owners; it runs no browser or server.
+`test:quick` runs lint, typecheck, Unit (99% floor), and the static behaviour gates. Integration and browser E2E never run inside quick. Runtime E2E proof lives in `ayokoding-www-be-e2e` (HTTP-only scenarios, request by request) and `ayokoding-www-fe-e2e` (browser scenarios, `<owner>:test:e2e`). `test:e2e` runs the Go end-to-end suite in `tests/e2e`: it builds `cmd/parity` into a temporary directory and runs that file, so it asserts the real output and exit status. `test:behaviour:coverage` checks the scenario references for the Playwright homes; it runs no browser or server.
+
+`test:integration` runs the Go integration tests in `tests/bdd-integration` and `tests/integration`, then the
+process-level Vitest tests in `tests/integration`, which `vitest.integration.config.ts` selects. The unit Vitest run
+(`vitest.config.ts`) reads no file outside `tests/unit` and `assets/js`, so it does not run them.
 
 ## Parity tools
 
@@ -72,8 +76,10 @@ Packages follow the [hexagonal layers](../../specs/apps/ayokoding/www/architectu
 - `internal/wiring` — composition root.
 - The Learn pages (home, catalog, course, paths, arc, and path) are rendered by the `learn_*.go` files; `assets/js/progress.ts` fills their progress hooks.
 - Shell (`layout.html`, `assets/js/shell.ts`, `assets/js/mobile-nav-width.ts`, `assets/js/search-dialog.ts`): the phone sheet, locale menu, skip target, and search dialog. A blocking script in `head` applies the theme.
-- `tests/bdd` — godog glue over `specs/apps/ayokoding/www/behaviours`.
-- `tests/integration`, `tests/fixtures` — httptest suites and synthetic corpus.
+- `tests/bdd` — godog glue over `specs/apps/ayokoding/www/behaviours`, unit driver only.
+- `tests/e2e` — the parity CLI run as a built process (build tag `e2e`).
+- `tests/integration`, `tests/fixtures` — httptest suites, the real-binary godog run (`tests/bdd-integration`), and
+  the process-level build-assets contract (`build-assets.integration.test.ts`, run by `vitest.integration.config.ts`).
 - `assets/js` — browser progress, copy, last-updated, shell, swap-focus, and search-dialog scripts, each unit-tested under Vitest (`test:unit:browser`).
 
 ## Operations notes

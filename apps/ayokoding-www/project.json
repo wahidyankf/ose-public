@@ -13,7 +13,6 @@
       "cache": true,
       "inputs": [
         "{projectRoot}/assets/js/**/*",
-        "{projectRoot}/tests/unit/**/*",
         "{projectRoot}/scripts/**/*",
         "{projectRoot}/project.json",
         "{projectRoot}/internal/adapters/in/web/server.go",
@@ -185,10 +184,16 @@
     "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "AYOKODING_BDD_ADAPTER=integration go test -count=1 -timeout 30m ./tests/bdd-integration ./tests/integration/...",
+        "command": "AYOKODING_BDD_ADAPTER=integration go test -count=1 -timeout 30m ./tests/bdd-integration ./tests/integration/... && pnpm exec vitest run --config vitest.integration.config.ts",
         "cwd": "apps/ayokoding-www"
       },
       "cache": false,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/tests/integration/**/*",
+        "{projectRoot}/scripts/**/*",
+        "{projectRoot}/vitest.integration.config.ts"
+      ],
       "dependsOn": [
         {
           "target": "build:assets"
@@ -198,14 +203,16 @@
     "test:e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "AYOKODING_BIN=\"$PWD/dist/ayokoding-www\" AYOKODING_BDD_ADAPTER=e2e go test -count=1 ./tests/bdd",
+        "command": "go test -tags e2e -count=1 ./tests/e2e/...",
         "cwd": "apps/ayokoding-www"
       },
       "cache": false,
-      "dependsOn": [
-        {
-          "target": "build"
-        }
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{projectRoot}/tests/e2e/**/*",
+        "{projectRoot}/cmd/parity/**/*",
+        "{projectRoot}/go.mod",
+        "{projectRoot}/go.sum"
       ]
     },
     "test:quick": {

@@ -241,7 +241,6 @@ policies:
         - apps/*/tests/integration/**/*.ts
         - libs/*/tests/integration/**/*.ts
       e2e:
-        - apps/ayokoding-www/tests/bdd/**/*_test.go
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts

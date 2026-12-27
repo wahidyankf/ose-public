@@ -60,6 +60,9 @@ export interface SpawnedBinary {
   port: number;
   url: string;
   close: () => Promise<void>;
+  // Terminate sends SIGTERM and returns at once; exited resolves with the exit code, or null when a signal ended it.
+  terminate: () => void;
+  exited: Promise<number | null>;
 }
 
 // The `startOwnedBinary` helper starts the built binary once on a free port and waits, bounded by
@@ -69,6 +72,11 @@ export async function startOwnedBinary(env: Readonly<Record<string, string>>): P
   const url = `http://127.0.0.1:${port}`;
   const child: ChildProcess = spawn(await appBinaryPath(), [], {
     env: { ...hostEnv(), ...env, AYOKODING_WEB_PORT: String(port) },
+  });
+  const exited = new Promise<number | null>((resolve) => {
+    child.once("exit", (code: number | null) => {
+      resolve(code);
+    });
   });
   let errors = "";
   child.stderr?.on("data", (chunk: Readonly<Pick<Buffer, "toString">>) => {
@@ -93,6 +101,10 @@ export async function startOwnedBinary(env: Readonly<Record<string, string>>): P
         close: async () => {
           child.kill("SIGTERM");
         },
+        terminate: () => {
+          child.kill("SIGTERM");
+        },
+        exited,
       };
     } catch {
       // Not listening yet.
@@ -107,4 +119,43 @@ export async function startOwnedBinary(env: Readonly<Record<string, string>>): P
     return probe();
   };
   return probe();
+}
+
+const CRLF = "\r\n";
+const HEADER_END = CRLF + CRLF;
+const LOOPBACK_HOST = "127.0.0.1";
+
+// SlowRequest is one GET whose answer is still being written: finish reads the rest of it.
+export interface SlowRequest {
+  readonly finish: () => Promise<string>;
+}
+
+// The `beginSlowRequest` helper sends one GET to the app on port, reads its first chunk, then stops reading, so the rest
+// of the answer waits in the server. finish resolves with the whole answer as latin1 text, one character per byte, once
+// the connection ends.
+export async function beginSlowRequest(port: number, route: string): Promise<SlowRequest> {
+  const socket = net.connect({ host: LOOPBACK_HOST, port });
+  const chunks: string[] = [];
+  const firstChunk = new Promise<void>((resolve, reject) => {
+    socket.on("data", (chunk: Readonly<Pick<Buffer, "toString">>) => {
+      chunks.push(chunk.toString("latin1"));
+      resolve();
+    });
+    socket.once("error", reject);
+  });
+  socket.write(`GET ${route} HTTP/1.1${CRLF}Host: ayokoding.test${CRLF}Connection: close${HEADER_END}`);
+  await firstChunk;
+  // Stop reading, so the rest of the answer waits in the server until finish is called.
+  socket.pause();
+  return {
+    finish: async () => {
+      await new Promise<void>((resolve, reject) => {
+        socket.once("end", resolve);
+        socket.once("close", resolve);
+        socket.once("error", reject);
+        socket.resume();
+      });
+      return chunks.join("");
+    },
+  };
 }

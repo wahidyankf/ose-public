@@ -1,11 +1,14 @@
+/// <reference lib="es2023" />
+
 import { spawn } from "node:child_process";
 import { constants, promises } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
-// Offline contract test for scripts/build-assets.sh, the one release-build recipe for ayokoding-www. Each run goes
-// against a scratch tree with a stub esbuild that records its arguments and writes its --outfile, so no real bundle is
+// Process-level contract test for scripts/build-assets.sh, the one release-build recipe for ayokoding-www. It spawns
+// bash and reads the source tree, so it runs at the integration level, not in the unit run. Each run goes against a
+// scratch tree with a stub esbuild that records its arguments and writes its --outfile, so no real bundle is
 // built and the checkout is never written.
 const appDir = path.resolve(import.meta.dirname, "..", "..");
 const scriptPath = path.join(appDir, "scripts", "build-assets.sh");
@@ -31,11 +34,16 @@ async function embeddedDistFiles(): Promise<string[]> {
     .map((token) => token.slice(distPrefix.length));
 }
 
+// CaptureOf returns the dataset name a match captured, or undefined when the capture group took no text.
+function captureOf(match: readonly string[]): string | undefined {
+  return match[1];
+}
+
 // The shared datasets embed.go reads by name.
 async function embeddedDatasets(): Promise<string[]> {
   const embed = await promises.readFile(embedPath, "utf8");
   const names = [...embed.matchAll(/"data\/(?<dataset>[^"]+\.json)"/gu)].map((match: readonly string[]) => {
-    const [, dataset] = match;
+    const dataset = captureOf(match);
     if (dataset === undefined) {
       throw new TypeError("embedded dataset capture is missing");
     }

@@ -220,6 +220,7 @@
         "apps/organiclever-www/postcss.config.mjs",
         "apps/organiclever-www/vitest.config.ts",
         "apps/ayokoding-www/vitest.config.ts",
+        "apps/ayokoding-www/vitest.integration.config.ts",
         "libs/ts-web-ui/vitest.config.ts",
         "apps/organiclever-www/src/app/page.tsx",
         "apps/organiclever-www/src/app/layout.tsx",
@@ -1045,7 +1046,7 @@
         "apps/ayokoding-www-fe-e2e/browser-fonts.ts",
         "apps/ayokoding-www-fe-e2e/tests/e2e/support/servers.ts",
         "apps/ayokoding-www-fe-e2e/tests/e2e/support/witness.ts",
-        "apps/ayokoding-www/tests/unit/build-assets.unit.test.ts",
+        "apps/ayokoding-www/tests/integration/build-assets.integration.test.ts",
         "apps/ose-www-be-e2e/src/steps/common.steps.ts",
         "apps/ose-www-be-e2e/src/steps/content-api.steps.ts",
         "apps/ose-www-be-e2e/src/steps/http-contract.steps.ts"
@@ -2236,7 +2237,7 @@
       }
     },
     {
-      "files": ["apps/ayokoding-www/tests/unit/build-assets.unit.test.ts"],
+      "files": ["apps/ayokoding-www/tests/integration/build-assets.integration.test.ts"],
       "rules": {
         // The Node unit test runs the asset build script and inspects its temporary fixture.
         "import/no-nodejs-modules": [

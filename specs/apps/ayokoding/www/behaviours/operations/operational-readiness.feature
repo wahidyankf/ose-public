@@ -21,6 +21,8 @@ Feature: Operational readiness
     Then the response status is 200
     And the response body is "ok"
 
+  # Exemption(e2e): the binary loads its content before it listens, so no public HTTP request reaches a server whose catalog is still loading; alternative-proof: ayokoding-www:test:integration / tests/integration/readiness_loading_test.go TestReadinessAnswers503WhileTheContentCatalogIsLoading
+  @e2e-exempt
   Scenario: The readiness route answers 503 while the content catalog is loading
     Given the content catalog is still loading
     When a visitor requests "/readyz"

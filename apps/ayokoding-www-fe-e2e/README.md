@@ -22,10 +22,10 @@ Layers this home omits, and why:
 
 ## Corpus and config
 
-The home consumes `specs/apps/ayokoding/www/behaviours/` and owns no corpus. `playwright.real-corpus.config.ts` binds every
-feature file except the nine HTTP-only files, which `ayokoding-www-be-e2e` binds, and `operations/operational-readiness.feature`,
-whose steps only the Go suite binds. Its tag expression is `not @fixture`: every other scenario runs on the real corpus, and no tag
-that waits for a later unit remains in the corpus.
+The home consumes `specs/apps/ayokoding/www/behaviours/` and owns no corpus. `playwright.real-corpus.config.ts` binds
+every feature file except the nine HTTP-only files and `operations/operational-readiness.feature`, which
+`ayokoding-www-be-e2e` binds. Its tag expression is `not @fixture`: every other scenario runs on the real corpus, and no
+tag that waits for a later unit remains in the corpus.
 
 Steps find their witnesses in the real corpus by rule (`tests/e2e/support/witness.ts`), never by a copied title or slug. The
 three AC-22 scenarios (`A real lesson shows its outline, copyable code, and previous and next links`, `The catalog opens a

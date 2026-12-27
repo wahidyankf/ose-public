@@ -8,7 +8,7 @@ import { siteOrigin } from "./tests/e2e/support/origin";
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/www/behaviours");
 
-// The nine HTTP-only feature files (008). A file a later unit creates matches nothing until it exists.
+// The nine HTTP-only feature files (008), and the operations readiness file, which the HTTP home binds too.
 const httpOnlyFeatures = [
   "content/content-tree-routes.feature",
   "content/content-rendering-http.feature",
@@ -19,6 +19,7 @@ const httpOnlyFeatures = [
   "discovery/discovery-documents.feature",
   "discovery/http-caching.feature",
   "local-development/local-development-http.feature",
+  "operations/operational-readiness.feature",
 ].map((file) => path.join(behaviours, file));
 
 const testDir = defineBddConfig({
@@ -26,7 +27,7 @@ const testDir = defineBddConfig({
   features: httpOnlyFeatures,
   steps: "./tests/e2e/steps/**/*.steps.ts",
   outputDir: ".features-gen/be-real-corpus",
-  tags: "not @fixture",
+  tags: "not @fixture and not @e2e-exempt",
 });
 
 const baseUrl = process.env.BASE_URL;

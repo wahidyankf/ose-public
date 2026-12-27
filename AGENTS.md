@@ -6,7 +6,7 @@ For English replies and repository text, use clear, simple, natural English; pre
 
 open-sharia-enterprise is a pre-alpha, Sharia-compliant enterprise platform. It is an Nx monorepo that uses Node.js 24.24.0 and pnpm 12.29.0, pinned through mise. The code is MIT-licensed and public. Development is trunk-based: `main` is the only integration branch.
 
-This repository, ose-public, is one of eight ose-projects repositories: hippo, ose-public, ose-private, rhino, ose-rules, py-typekit, ex-bdd, and super-agent. The grouping is a navigation label only. The repositories share no code, release, or parent.
+This repository, ose-public, is one of seven ose-projects repositories: hippo, ose-public, ose-private, rhino, ose-rules, py-typekit, and ex-bdd. The grouping is a navigation label only. The repositories share no code, release, or parent.
 
 Layout: `apps/` holds deployable applications, `libs/` holds libraries, `specs/` holds Gherkin specifications, C4 diagrams, and OpenAPI contracts, `docs/` holds documentation, `scripts/` holds gate scripts, `infra/` holds local development infrastructure. Project Plans live outside this repository.
 

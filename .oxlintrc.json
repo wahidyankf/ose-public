@@ -97,7 +97,7 @@
     {
       // Type-only and value imports from the same package stay distinct under the consistent type-import rule.
       "files": [
-        "libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts",
+        "libs/ts-web-ui/tests/integration/steps/components-visual.steps.ts",
         "libs/ts-web-ui/src/primitives/code-block/copy-button.tsx"
       ],
       "rules": {
@@ -113,7 +113,7 @@
     },
     {
       // The e2e probes write data attributes through the DOM dataset, which the DOM lib type declares mutable.
-      "files": ["libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/integration/steps/web-ui.steps.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",
@@ -196,7 +196,7 @@
         "libs/ts-env-loader/src/index.ts",
         "libs/ts-env-loader/src/node-tier-env-port.ts",
         "libs/ts-env-loader/src/port-resolver.ts",
-        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/tests/{integration,e2e}/**/*.{ts,tsx}",
+        "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/tests/integration/**/*.{ts,tsx}",
         "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/vitest*.config.ts",
         "libs/{ts-env-loader,ayokoding-data,ts-web-ui-token}/vitest.config.ts"
       ],
@@ -302,7 +302,7 @@
         "apps/ayokoding-www-fe-e2e/playwright.fixture.config.ts",
         "apps/ayokoding-www-fe-e2e/playwright.real-corpus.config.ts",
         "apps/ose-www-be-e2e/playwright.config.ts",
-        "libs/ts-web-ui/tests/e2e/playwright.config.ts",
+        "libs/ts-web-ui/tests/integration/playwright.config.ts",
         "scripts/next-with-port.mjs"
       ],
       "rules": {
@@ -909,7 +909,7 @@
         "apps/ayokoding-www-fe-e2e/playwright.real-corpus.config.ts",
         "apps/ayokoding-www-fe-e2e/tests/e2e/support/witness.ts",
         "apps/ose-www-be-e2e/playwright.config.ts",
-        "libs/ts-web-ui/tests/e2e/playwright.config.ts"
+        "libs/ts-web-ui/tests/integration/playwright.config.ts"
       ],
       "rules": {
         // (b) Existing scoped exception under Rule 13.
@@ -1022,8 +1022,8 @@
         "libs/ts-web-ui/src/primitives/tabs/tabs-list.tsx",
         "libs/ts-web-ui/src/primitives/tabs/tabs-trigger.tsx",
         "libs/ts-web-ui/src/primitives/tabs/tabs-content.tsx",
-        "libs/ts-web-ui/tests/e2e/steps/web-ui-components.steps.ts",
-        "libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts",
+        "libs/ts-web-ui/tests/integration/steps/web-ui-components.steps.ts",
+        "libs/ts-web-ui/tests/integration/steps/web-ui.steps.ts",
         "libs/ts-web-ui/tests/unit/components/icon/icon.test.tsx",
         "libs/ts-web-ui/tests/unit/components/tab-bar/tab-bar.steps.tsx",
         "libs/ts-web-ui/tests/unit/components/tab-bar/tab-bar.test.tsx"
@@ -4681,7 +4681,7 @@
       }
     },
     {
-      "files": ["libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/integration/steps/components-visual.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -4697,7 +4697,7 @@
       }
     },
     {
-      "files": ["libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/integration/steps/web-ui.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5356,7 +5356,7 @@
       }
     },
     {
-      "files": ["libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/integration/steps/components-visual.steps.ts"],
       "rules": {
         // React, Radix, cmdk, and DOM declare these props and elements as mutable types; readonly parameters cannot express them.
         "typescript/prefer-readonly-parameter-types": [
@@ -5386,7 +5386,7 @@
       }
     },
     {
-      "files": ["libs/ts-web-ui/tests/e2e/steps/web-ui.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/integration/steps/web-ui.steps.ts"],
       "rules": {
         // The e2e probes write data attributes through the DOM dataset, which the DOM lib type declares mutable.
         "typescript/prefer-readonly-parameter-types": [
@@ -5540,7 +5540,7 @@
       }
     },
     {
-      "files": ["libs/ts-web-ui/tests/e2e/steps/components-visual.steps.ts"],
+      "files": ["libs/ts-web-ui/tests/integration/steps/components-visual.steps.ts"],
       "rules": {
         "typescript/prefer-readonly-parameter-types": [
           "error",

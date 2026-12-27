@@ -58,8 +58,8 @@
         "{workspaceRoot}/specs/libs/ts-web-ui/behaviours/**/*.feature",
         "{workspaceRoot}/libs/ts-web-ui/tests/unit/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/libs/ts-web-ui/vitest.config.ts",
-        "{workspaceRoot}/libs/ts-web-ui/tests/e2e/**/*.{ts,tsx,fs}",
-        "{workspaceRoot}/libs/ts-web-ui/tests/e2e/playwright.config.ts",
+        "{workspaceRoot}/libs/ts-web-ui/tests/integration/**/*.{ts,tsx,fs}",
+        "{workspaceRoot}/libs/ts-web-ui/tests/integration/playwright.config.ts",
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",
@@ -93,10 +93,10 @@
       },
       "cache": false
     },
-    "test:e2e": {
+    "test:integration": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "pnpm exec bddgen --config tests/e2e/playwright.config.ts && pnpm exec playwright test --config tests/e2e/playwright.config.ts",
+        "command": "pnpm exec bddgen --config tests/integration/playwright.config.ts && pnpm exec playwright test --config tests/integration/playwright.config.ts",
         "cwd": "libs/ts-web-ui"
       },
       "cache": true,
@@ -106,7 +106,7 @@
         "{workspaceRoot}/specs/libs/ts-web-ui/behaviours/**/*.feature",
         "{workspaceRoot}/libs/ts-web-ui-token/src/**/*"
       ],
-      "outputs": ["{projectRoot}/tests/e2e/test-results"]
+      "outputs": ["{projectRoot}/tests/integration/test-results"]
     },
     "test:behaviour:coverage": {
       "executor": "nx:run-commands",

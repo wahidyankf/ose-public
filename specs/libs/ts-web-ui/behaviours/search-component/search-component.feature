@@ -1,5 +1,7 @@
 Feature: Search component
 
+  # Exemption(e2e): a library has no deployed site or served origin of its own; its browser proof runs at the integration level against Storybook; alternative-proof: ts-web-ui:test:integration / tests/integration/steps/web-ui-components.steps.ts Typing updates the term and URL; Clear search empties both
+  @e2e-exempt
   # Behaviour: WUI-021
   Scenario: Typing updates the term and URL; Clear search empties both
     Given the search box is empty

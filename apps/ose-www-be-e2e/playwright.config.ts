@@ -48,7 +48,7 @@ const {
       : {
           command: "MIX_ENV=e2e mix phx.server",
           url: localBaseUrl,
-          reuseExistingServer: true,
+          reuseExistingServer: false,
           timeout: 180_000,
           cwd: path.join(workspaceRoot, "apps/ose-www"),
           env: {

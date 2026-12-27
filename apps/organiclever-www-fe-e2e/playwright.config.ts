@@ -36,7 +36,7 @@ export default defineConfig({
   webServer: {
     command: "pnpm exec nx run organiclever-www:start",
     url: "http://localhost:3200",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 120_000,
     cwd: workspaceRoot,
   },

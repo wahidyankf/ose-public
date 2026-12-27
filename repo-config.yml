@@ -240,14 +240,11 @@ policies:
         - apps/*/test/integration/**/*_test.exs
         - apps/*/tests/integration/**/*.ts
         - libs/*/tests/integration/**/*.ts
-        # ts-web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
-        - libs/*/tests/e2e/**/*.ts
       e2e:
         - apps/ayokoding-www/tests/bdd/**/*_test.go
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
-        - libs/*/tests/e2e/**/*.ts
     # The test files of a runner that executes whole feature files (godog, playwright-bdd,
     # vitest-cucumber, pytest-bdd), so a `<feature>: *` reference covers the file (B05).
     whole-file:
@@ -263,7 +260,6 @@ policies:
       - libs/*/tests/unit/**/*.ts
       - libs/*/tests/unit/**/*.tsx
       - libs/*/tests/integration/**/*.ts
-      - libs/*/tests/e2e/**/*.ts
 
 environment:
   examples:

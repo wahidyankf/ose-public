@@ -20,15 +20,15 @@ specs/libs/ts-web-ui/
 
 ```bash
 nx run ts-web-ui:test:unit
-nx run ts-web-ui:test:e2e
+nx run ts-web-ui:test:integration
 nx run ts-web-ui:test:behaviour:coverage
 ```
 
 The Unit adapter consumes every scenario through the matching `*.steps.tsx` files under
-`libs/ts-web-ui/src/`. The E2E adapter under `libs/ts-web-ui/tests/e2e/` drives Chromium against
+`libs/ts-web-ui/src/`. The Integration adapter under `libs/ts-web-ui/tests/integration/` drives Chromium against
 Storybook, the library's genuine public browser boundary. `test:behaviour:coverage` runs RHINO's
-shared static check and validates both adapters without executing them. Integration is omitted because the
-library owns no non-networked local-resource boundary.
+shared static check and validates both adapters without executing them. The library has no e2e level
+because it owns no deployed site or served origin.
 
 - [Architecture — ts-web-ui](./architecture.md) — The current, as-built shared React component library
 - [Behaviours — ts-web-ui](./behaviours/README.md) — Gherkin feature files, one folder per component

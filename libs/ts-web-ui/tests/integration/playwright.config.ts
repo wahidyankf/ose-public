@@ -7,7 +7,7 @@ const bddTestDir = defineBddConfig({
   featuresRoot: workspaceRoot,
   features: path.join(workspaceRoot, "specs/libs/ts-web-ui/behaviours/**/*.feature"),
   steps: "./steps/**/*.steps.ts",
-  tags: "not @e2e-exempt",
+  tags: "not @integration-exempt",
 });
 
 const config = defineConfig({
@@ -41,7 +41,7 @@ const config = defineConfig({
   webServer: {
     command: "pnpm exec storybook dev -p 6006 --no-open --ci",
     port: 6006,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     cwd: "../..",
   },
   projects: [

@@ -194,6 +194,10 @@ Then(/^the tooltip "(?<text>[^"]+)" is shown$/u, async ({ page }: StepFixtures, 
   await expect(page.locator('[data-slot="tooltip-content"]').filter({ hasText: text })).toBeVisible();
 });
 
+Then(/^the tooltip "(?<text>[^"]+)" is shown on keyboard focus$/u, async ({ page }: StepFixtures, text: string) => {
+  await expect(page.locator('[data-slot="tooltip-content"]').filter({ hasText: text })).toBeVisible();
+});
+
 // Scroll area (scroll-area.feature)
 Given("a scroll area 100 pixels tall holding 400 pixels of content", async ({ page }: StepFixtures) => {
   await loadHarness(page, "scroll-area");

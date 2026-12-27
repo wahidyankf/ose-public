@@ -129,11 +129,11 @@ and no deployed service has a load budget yet, so no gate runs one.
 
 ## Test Level Placement
 
-| Level       | Where the tests sit                                                                       |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| unit        | `tests/unit` of an app or library, and the BDD unit adapters; hermetic, no I/O            |
-| integration | `tests/integration`, `tests/bdd-integration`, and the `*-e2e` homes run on the machine    |
-| e2e         | the `*-e2e` homes against a deployed environment, `libs/*/tests/e2e`, scheduled workflows |
+| Level       | Where the tests sit                                                                    |
+| ----------- | -------------------------------------------------------------------------------------- |
+| unit        | `tests/unit` of an app or library, and the BDD unit adapters; hermetic, no I/O         |
+| integration | `tests/integration`, `tests/bdd-integration`, and the `*-e2e` homes run on the machine |
+| e2e         | the `*-e2e` homes against a deployed environment, scheduled workflows                  |
 
 The behaviour corpus under `specs/` is checked by `./rhino behaviour coverage validate` (the `behaviour-coverage` gate, in
 its own pull-request job): every scenario has a unit `@scenario` reference and an integration and an e2e reference or a

@@ -12,3 +12,5 @@ the public HTTP boundary does not reach production configuration checks, which r
 the public HTTP boundary has no route that reports the shutdown drain window, which is a process setting	valid: the public HTTP boundary has no route that reports the shutdown drain window
 the public HTTP boundary has no route that writes content, and the e2e homes serve one fixed content directory	valid: the public HTTP boundary has no content-write route, and the e2e homes serve one fixed directory
 the public next-with-port process boundary does not invoke the library's tier-file loader	valid: the next-with-port process boundary does not invoke the library's tier-file loader
+a library has no deployed site or served origin of its own; its browser proof runs at the integration level against Storybook	valid: a library has no deployed site or served origin; its browser proof is at the integration level
+a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level	valid: a library has no deployed process; the real-process run is at the integration level

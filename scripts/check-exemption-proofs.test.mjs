@@ -170,6 +170,181 @@ test("a comment after a string's line continuation stays a comment, with LF or C
   }
 });
 
+/**
+ * Lines that each try to pass off a test title as data, beside the titles that live code really declares.
+ * @type {{ name: string, lines: string[], titles: string[] }[]}
+ */
+const POSITION_CASES = [
+  {
+    name: "demo.test.ts",
+    lines: [
+      `const single = 'it("in a single-quoted string", () => {})';`,
+      `const double = "test('in a double-quoted string', () => {})";`,
+      `const template = ${BT}`,
+      'it("in a template literal", () => {})',
+      `${BT};`,
+      `const nested = ${BT}a \${flag ? ${BT}it("in a nested template")${BT} : "}"} b${BT};`,
+      `const literal = /it("in a regex literal")/u;`,
+      `const match = () => { return /[/]it("in a regex class")/u; };`,
+      'const quote = /"/; // it("behind a regex quote", () => {});',
+      'const half = total / 2; it("after a division", () => {});',
+      'const rest = items[0] / count++ / 2; it("after two divisions", () => {});',
+      String.raw`const bare = text.replace(/\/\*/gu, ""); it("after a regex that holds a comment opener", () => {});`,
+      'const view = <p>Do not <br /> stop</p>; it("after closing and self-closing elements", () => {});',
+      'const sized = <Box size={size} />; it("after a self-closing element with a braced value", () => {});',
+      `const run = ${BT}\${it("inside an interpolation", () => ({ done: true }))}${BT};`,
+      'const s = \'it("\'; it("after a title opener in a string", () => {});',
+      'it(/* why */ "after a comment inside the call", () => {});',
+      String.raw`if (ready(name)) /it("in a regex after a condition")/u.test(name);`,
+      `const tagged = tag${BT}\${/it("in a regex in a tagged template")/u}${BT};`,
+      'const each = total! / 2; const unit = "a/b"; it("after a non-null division", () => {});',
+    ],
+    titles: [
+      "after a division",
+      "after two divisions",
+      "after a regex that holds a comment opener",
+      "after closing and self-closing elements",
+      "after a self-closing element with a braced value",
+      "inside an interpolation",
+      "after a title opener in a string",
+      "after a comment inside the call",
+      "after a non-null division",
+    ],
+  },
+  {
+    name: "demo_test.go",
+    lines: [
+      String.raw`note := "t.Run(\"in a string\", nil)"`,
+      `doc := ${BT}`,
+      "func TestInARawString(t *testing.T) {",
+      '  t.Run("in a raw string", nil)',
+      BT,
+      `dir := ${BT}C:\\${BT}`,
+      `mark := '"'`,
+      "func TestReal(t *testing.T) {",
+      '  t.Run("real subcase", nil)',
+      "}",
+    ],
+    titles: ["real subcase", "TestReal"],
+  },
+  {
+    name: "demo_test.exs",
+    lines: [
+      '@moduledoc """',
+      '  test "in a heredoc" do',
+      '"""',
+      'text = "first line',
+      String.raw`test \"in a multi-line string\" do`,
+      '"',
+      'sigil = ~s(test("in a sigil"))',
+      'raw = ~S"""',
+      '  test "in a raw heredoc" do',
+      '"""',
+      'pattern = ~r/it("in a sigil regex")/',
+      "list = 'it(\"in a charlist\")'",
+      String.raw`mixed = "#{inspect("}")} it(\"after an interpolation\")"`,
+      'quote = ?" # test "behind a character literal" do',
+      String.raw`escaped = ?\" # it("behind an escaped character literal")`,
+      'empty?("x")',
+      '  test "real exunit" do',
+    ],
+    titles: ["real exunit"],
+  },
+  {
+    name: "demo_test.dart",
+    lines: [
+      `var one = 'test("in a string", () {})';`,
+      "var many = '''",
+      'test("in a triple-quoted string", () {})',
+      "''';",
+      `var raw = r'C:\\'; test("after a raw string", () {});`,
+      `var told = 'a \${b['c']} test("after an interpolation")';`,
+      '/* test("in a block comment", () {}); */',
+      "/*",
+      "/* an inner comment */",
+      'test("after an inner comment closes", () {});',
+      "*/",
+    ],
+    titles: ["after a raw string"],
+  },
+];
+
+test("extractTitles counts a test call only when the call itself is code", () => {
+  for (const { name, lines, titles } of POSITION_CASES) {
+    assert.deepEqual(extractTitles(lines.join("\n"), name), titles, name);
+  }
+});
+
+test("a title that only a string holds is no proof", () => {
+  const result = checkExemptionProofs(
+    fixture({
+      files: { "apps/alpha/tests/unit/cn.unit.test.ts": `const s = 'it("joins class names", () => {})';\n` },
+    }),
+  );
+  assert.equal(result.failures.length, 1);
+});
+
+test("extractTitles reads past slashes, comments, and operators that open nothing", () => {
+  const script = [
+    '/it("in a regex that opens the file")/u.test(name);',
+    'const half = value) / 2; it("after an unmatched parenthesis", () => {});',
+    "const odd = / 2;",
+    'it("after a slash that never closes", () => {});',
+    '/* it("in a block comment that never closes", () => {});',
+  ];
+  assert.deepEqual(extractTitles(script.join("\n")), [
+    "after an unmatched parenthesis",
+    "after a slash that never closes",
+  ]);
+  const elixir = ["value = a ~> b", '  test "after an operator that is no sigil" do'];
+  assert.deepEqual(extractTitles(elixir.join("\n"), "demo_test.exs"), ["after an operator that is no sigil"]);
+});
+
+/** Scenario bindings that are disabled or are data, beside the ones that are live. */
+const BINDING_CASES = [
+  {
+    name: "steps.ts",
+    lines: [
+      "// // @scenario f.feature: commented twice",
+      "/// @scenario f.feature: three slashes",
+      "//# @scenario f.feature: slashes and a hash",
+      "# @scenario f.feature: a hash outside Elixir",
+      "/*",
+      "// @scenario f.feature: inside a block comment",
+      " * @scenario f.feature: a block comment line",
+      "*/",
+      "/* closed */ // @scenario f.feature: after a block comment",
+      "run(); // @scenario f.feature: trailing code",
+      'const s = "// @scenario f.feature: inside a string";',
+      `const t = ${BT}`,
+      "// @scenario f.feature: inside a template literal",
+      `${BT};`,
+      "  // @scenario f.feature: live indented",
+      "//@scenario f.feature: live without a space",
+    ],
+    titles: ["live indented", "live without a space"],
+  },
+  {
+    name: "demo_test.exs",
+    lines: [
+      "# # @scenario f.feature: commented twice",
+      "## @scenario f.feature: two hashes",
+      '@doc """',
+      "# @scenario f.feature: inside a heredoc",
+      '"""',
+      "  # @scenario f.feature: live elixir",
+    ],
+    titles: ["live elixir"],
+  },
+];
+
+test("extractTitles reads a binding only from a line with one leading comment token", () => {
+  for (const { name, lines, titles } of BINDING_CASES) {
+    assert.deepEqual(extractTitles(lines.join("\n"), name), titles, name);
+    assert.deepEqual(extractTitles(lines.join("\r\n"), name), titles, `${name} with CRLF`);
+  }
+});
+
 test("extractTitles treats # as a comment only in Elixir files", () => {
   const text = ['# test "commented exunit" do', '  test "live exunit" do'].join("\n");
   const elixir = new Set(extractTitles(text, "apps/alpha/test/demo_test.exs"));

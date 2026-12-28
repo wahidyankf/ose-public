@@ -25,6 +25,8 @@ belong here.
   reasons in `specs/e2e-exemption-reasons.tsv` match the features.
 - [`check-script-coverage.mjs`](./check-script-coverage.mjs) — The completeness check of the `scripts-coverage` gate. It
   fails when a tracked `scripts/*.mjs` production file is absent from the Node coverage report.
+- [`source-scan.mjs`](./source-scan.mjs) — Not a gate. `check-exemption-proofs.mjs` imports it to tell test code from
+  comments, strings, and regex literals.
 - [`entry-point.mjs`](./entry-point.mjs) — Not a gate. The checkers above and `check-js-toolchain.mjs` import it to run
   their command line only when node started them, through a symlink or not.
 - [`vercel-toolchain.sh`](./vercel-toolchain.sh) — Verifies the pinned mise release and runs the frozen install,

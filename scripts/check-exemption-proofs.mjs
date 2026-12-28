@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { isEntryPoint } from "./entry-point.mjs";
+import { scanSource } from "./source-scan.mjs";
 
 const LEVELS = new Set(["unit", "integration", "e2e"]);
 const REASONS_FILE = "specs/e2e-exemption-reasons.tsv";
@@ -20,95 +21,24 @@ const PROOF = /^(?<project>[a-z0-9-]+):test:(?<level>unit|integration|e2e) \/ (?
 const FILE_REFERENCE = /^(?<file>\S+\/\S+\.(?:ts|tsx|js|mjs|cjs|exs|go|dart))(?:\s+(?<title>.+))?$/u;
 const VERDICT = /^valid: \S/u;
 const TSV_COLUMNS = 2;
-const BACKTICK_CODE = 96;
-const BACKTICK = String.fromCodePoint(BACKTICK_CODE);
-// The width of a two-character token: an escape, a comment opener, or a comment closer.
-const PAIR_WIDTH = 2;
-const TITLE_PATTERNS = [
-  /(?<![\w$.])(?:it|test|Scenario|scenario)(?:\.only)?\s*\(\s*"(?<title>[^"\n]*)"/gu,
-  /(?<![\w$.])(?:it|test|Scenario|scenario)(?:\.only)?\s*\(\s*'(?<title>[^'\n]*)'/gu,
-  new RegExp(
-    `(?<![\\w$.])(?:it|test|Scenario|scenario)(?:\\.only)?\\s*\\(\\s*${BACKTICK}(?<title>[^${BACKTICK}\\n]*)${BACKTICK}`,
-    "gu",
-  ),
-  /^\s*test "(?<title>[^"\n]*)"/gmu,
-  /^func (?<title>Test\w*)\(/gmu,
-  /\bt\.Run\(\s*"(?<title>[^"\n]*)"/gu,
+// The call that declares a test, up to the delimiter of its title. It is matched against the source without string
+// insides, so only a call that is code matches.
+const TITLE_CALLS = [
+  /(?<![\w$.])(?:it|test|Scenario|scenario)(?:\.only)?\s*\(\s*(?=["'`])/gu,
+  /^\s*test (?=")/gmu,
+  /\bt\.Run\(\s*(?=")/gu,
 ];
-// A scenario binding names its scenario in a comment, so it is read from the raw text, not the comment-free code.
-const SCENARIO_BINDING = /@scenario\s+\S+?:[ \t]*(?<title>[^\n]*?)[ \t]*$/gmu;
-
-/**
- * The index just past the string literal that opens at start. A quoted string without a closing quote ends at its line,
- * and a backtick string may span lines.
- * @param {string} text
- * @param {number} start
- * @returns {number}
- */
-function stringEnd(text, start) {
-  const quote = text.charAt(start);
-  let index = start + 1;
-  while (index < text.length) {
-    const char = text.charAt(index);
-    if (char === "\\") {
-      index += PAIR_WIDTH;
-    } else if (char === quote) {
-      return index + 1;
-    } else if (char === "\n" && quote !== BACKTICK) {
-      return index;
-    } else {
-      index += 1;
-    }
-  }
-  return text.length;
-}
-
-/**
- * The index of the line break that ends the line at start, or the text length when no break follows.
- * @param {string} text
- * @param {number} start
- * @returns {number}
- */
-function lineEnd(text, start) {
-  const end = text.indexOf("\n", start);
-  return end === -1 ? text.length : end;
-}
-
-/**
- * The source with its comments blanked, so that a commented-out test is not read as a live one. Strings are copied as
- * they are, so a comment marker inside a title stays title text. A CRLF becomes LF first, so that a backslash before it
- * continues a string as one before LF does. Line breaks survive, so line numbers stay right.
- * @param {string} text
- * @param {boolean} hashComments - whether "#" opens a line comment, as it does in Elixir
- * @returns {string}
- */
-function withoutComments(text, hashComments) {
-  const source = text.replaceAll("\r\n", "\n");
-  let out = "";
-  let index = 0;
-  while (index < source.length) {
-    const char = source.charAt(index);
-    const next = source.charAt(index + 1);
-    if (char === '"' || char === "'" || char === BACKTICK) {
-      const end = stringEnd(source, index);
-      out += source.slice(index, end);
-      index = end;
-    } else if ((char === "/" && next === "/") || (hashComments && char === "#")) {
-      const stop = lineEnd(source, index);
-      out += " ".repeat(stop - index);
-      index = stop;
-    } else if (char === "/" && next === "*") {
-      const close = source.indexOf("*/", index + PAIR_WIDTH);
-      const stop = close === -1 ? source.length : close + PAIR_WIDTH;
-      out += source.slice(index, stop).replaceAll(/[^\n]/gu, " ");
-      index = stop;
-    } else {
-      out += char;
-      index += 1;
-    }
-  }
-  return out;
-}
+// The title literal that follows such a call, read where the call match ends.
+const TITLE_LITERAL = /(?<quote>["'`])(?<title>(?:(?!\k<quote>)[^\n])*)\k<quote>/uy;
+const GO_TEST = /^func (?<title>Test\w*)\(/gmu;
+// A scenario binding names its scenario in a line comment with one comment marker.
+const SCENARIO_BINDING = /^(?:\/\/|#)[ \t]*@scenario[ \t]+\S+?:(?<title>.*)$/u;
+/** @type {[string, import("./source-scan.mjs").Language][]} */
+const LANGUAGES = [
+  [".exs", "elixir"],
+  [".go", "go"],
+  [".dart", "dart"],
+];
 
 /**
  * Find the exemption lines of one feature file. A line that opens "# Exemption(" but does not match the full form is
@@ -150,37 +80,42 @@ export function parseProofReference(proof) {
 }
 
 /**
- * Add the titles that a pattern matches in the source, trimmed, with inner whitespace collapsed.
+ * Add a title, trimmed and with inner whitespace collapsed, unless it names nothing.
  * @param {string[]} titles - the list to add to
- * @param {string} source - the text to match
- * @param {RegExp} pattern - a pattern whose "title" group names the title
+ * @param {string} title
  */
-function collectTitles(titles, source, pattern) {
-  for (const match of source.matchAll(pattern)) {
-    const { title = "" } = { ...match.groups };
-    const clean = title.replaceAll(/\s+/gu, " ").trim();
-    if (clean !== "" && clean !== "*") {
-      titles.push(clean);
-    }
+function addTitle(titles, title) {
+  const clean = title.replaceAll(/\s+/gu, " ").trim();
+  if (clean !== "" && clean !== "*") {
+    titles.push(clean);
   }
 }
 
 /**
  * Collect the test titles a test file declares: it/test/Scenario string titles (a skipped or todo test is not one),
- * scenario bindings in "@scenario <feature>: <name>" comments, ExUnit "test" names, and Go test functions and t.Run
- * names.
+ * scenario bindings in "@scenario <feature>: <name>" line comments, ExUnit "test" names, and Go test functions and
+ * t.Run names. A call inside a comment, a string, or a regex literal declares nothing.
  * @param {string} text
- * @param {string} [name] - the file name; a ".exs" file reads "#" as a comment, every other file reads "//" and block comments
+ * @param {string} [name] - the file name, whose extension picks the language: Elixir, Go, Dart, or else JavaScript
  * @returns {string[]}
  */
 export function extractTitles(text, name = "") {
-  const code = withoutComments(text, name.endsWith(".exs"));
+  const [, language = "js"] = LANGUAGES.find(([extension]) => name.endsWith(extension)) ?? [];
+  const { code, bare, lineComments } = scanSource(text, language);
   /** @type {string[]} */
   const titles = [];
-  for (const pattern of TITLE_PATTERNS) {
-    collectTitles(titles, code, pattern);
+  for (const call of TITLE_CALLS) {
+    for (const match of bare.matchAll(call)) {
+      TITLE_LITERAL.lastIndex = match.index + match[0].length;
+      addTitle(titles, TITLE_LITERAL.exec(code)?.groups?.title ?? "");
+    }
   }
-  collectTitles(titles, text, SCENARIO_BINDING);
+  for (const match of bare.matchAll(GO_TEST)) {
+    addTitle(titles, match.groups?.title ?? "");
+  }
+  for (const comment of lineComments) {
+    addTitle(titles, SCENARIO_BINDING.exec(comment)?.groups?.title ?? "");
+  }
   return titles;
 }
 

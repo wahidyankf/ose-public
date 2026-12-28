@@ -4,9 +4,10 @@ import { defineBddConfig } from "playwright-bdd";
 import { siteOrigin } from "./tests/e2e/support/origin";
 
 // Real-corpus config for the HTTP boundary. The server starts with no fixture selected, so it serves the real corpus.
-// The read-only BASE_URL mode runs only this config, against that address, and starts no server. That remote site
-// promises only its public contract, so the read-only run also leaves out the @local-binary scenarios (the probes and
-// the shutdown), which need the binary this run starts. A local run keeps every one of them.
+// The read-only BASE_URL mode runs only this config, against that address, and starts no server.
+// Only the post-deploy crawl sets AYOKODING_LIVE_CRAWL=1. The live site does not serve /healthz or /readyz (it answers
+// 404), so that run leaves out the @local-probe scenarios. Every other run, including the container run and every
+// local run, keeps all of them.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/www/behaviours");
 
@@ -26,13 +27,14 @@ const httpOnlyFeatures = [
 
 const baseUrl = process.env.BASE_URL;
 const readOnly = baseUrl !== undefined && baseUrl !== "";
+const liveCrawl = process.env.AYOKODING_LIVE_CRAWL === "1";
 
 const testDir = defineBddConfig({
   featuresRoot: workspaceRoot,
   features: httpOnlyFeatures,
   steps: "./tests/e2e/steps/**/*.steps.ts",
   outputDir: ".features-gen/be-real-corpus",
-  tags: readOnly ? "not @fixture and not @e2e-exempt and not @local-binary" : "not @fixture and not @e2e-exempt",
+  tags: liveCrawl ? "not @fixture and not @e2e-exempt and not @local-probe" : "not @fixture and not @e2e-exempt",
 });
 
 const isCI = Boolean(process.env.CI);

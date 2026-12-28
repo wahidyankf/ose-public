@@ -115,3 +115,16 @@ test("the reusable workflow sets no BASE_URL on the lane that stops the containe
   assert.ok(stopBranch.includes(`pnpm exec ${FE_E2E_RUN}`), "the stopped stack runs fe-e2e without BASE_URL");
   assert.equal(stopBranch.includes("BASE_URL"), false, "the stopped stack provides no server, so BASE_URL is unset");
 });
+
+test("the reusable workflow requires health-url, which names the compose stack on the keep-up lane", () => {
+  const workflow = readFileSync(WORKFLOW, "utf8");
+  assert.match(workflow, /health-url:\n\s+required: true\n/u);
+});
+
+test("the keep-up lane prints an error and exits when health-url is empty", () => {
+  const workflow = readFileSync(WORKFLOW, "utf8");
+  const keepUp = workflow.slice(workflow.indexOf("else", workflow.indexOf(`if [ "${STOP_INPUT}" = "true" ]; then`)));
+  assert.ok(keepUp.includes(`if [ -z "${HEALTH_INPUT}" ]; then`), "the keep-up lane must check health-url");
+  assert.match(keepUp, /::error::health-url is empty/u);
+  assert.match(keepUp, /exit 1/u);
+});

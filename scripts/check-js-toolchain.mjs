@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { load } from "js-yaml";
+import { isEntryPoint } from "./entry-point.mjs";
 
 const PNPM_PIN = /^pnpm@\d+\.\d+\.\d+$/u;
 const EXACT_VERSION = /^\d+\.\d+\.\d+$/u;
@@ -1336,7 +1337,7 @@ export function checkToolchain(root) {
   return { files: files.length, failures: [...failures] };
 }
 
-if (process.argv[1] !== undefined && import.meta.filename === path.resolve(process.argv[1])) {
+if (isEntryPoint(import.meta.filename)) {
   // The checkout is the root unless the caller names another directory, which the test suite does for its fixtures.
   const checkout =
     process.argv[2] === undefined ? path.resolve(import.meta.dirname, "..") : path.resolve(process.argv[2]);

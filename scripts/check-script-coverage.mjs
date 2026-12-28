@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { isEntryPoint } from "./entry-point.mjs";
 
 const PRODUCTION = /^scripts\/[^/]+\.mjs$/u;
 
@@ -74,6 +75,6 @@ function main(argv) {
   process.stdout.write(`all ${productionFiles(tracked).length} production scripts appear in the coverage report\n`);
 }
 
-if (process.argv[1] !== undefined && import.meta.filename === path.resolve(process.argv[1])) {
+if (isEntryPoint(import.meta.filename)) {
   main(process.argv);
 }

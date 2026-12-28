@@ -8,6 +8,7 @@
 // reads their titles.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { isEntryPoint } from "./entry-point.mjs";
 
 const LEVELS = new Set(["unit", "integration", "e2e"]);
 const REASONS_FILE = "specs/e2e-exemption-reasons.tsv";
@@ -75,29 +76,31 @@ function lineEnd(text, start) {
 
 /**
  * The source with its comments blanked, so that a commented-out test is not read as a live one. Strings are copied as
- * they are, so a comment marker inside a title stays title text. Line breaks survive, so line numbers stay right.
+ * they are, so a comment marker inside a title stays title text. A CRLF becomes LF first, so that a backslash before it
+ * continues a string as one before LF does. Line breaks survive, so line numbers stay right.
  * @param {string} text
  * @param {boolean} hashComments - whether "#" opens a line comment, as it does in Elixir
  * @returns {string}
  */
 function withoutComments(text, hashComments) {
+  const source = text.replaceAll("\r\n", "\n");
   let out = "";
   let index = 0;
-  while (index < text.length) {
-    const char = text.charAt(index);
-    const next = text.charAt(index + 1);
+  while (index < source.length) {
+    const char = source.charAt(index);
+    const next = source.charAt(index + 1);
     if (char === '"' || char === "'" || char === BACKTICK) {
-      const end = stringEnd(text, index);
-      out += text.slice(index, end);
+      const end = stringEnd(source, index);
+      out += source.slice(index, end);
       index = end;
     } else if ((char === "/" && next === "/") || (hashComments && char === "#")) {
-      const stop = lineEnd(text, index);
+      const stop = lineEnd(source, index);
       out += " ".repeat(stop - index);
       index = stop;
     } else if (char === "/" && next === "*") {
-      const close = text.indexOf("*/", index + PAIR_WIDTH);
-      const stop = close === -1 ? text.length : close + PAIR_WIDTH;
-      out += text.slice(index, stop).replaceAll(/[^\n]/gu, " ");
+      const close = source.indexOf("*/", index + PAIR_WIDTH);
+      const stop = close === -1 ? source.length : close + PAIR_WIDTH;
+      out += source.slice(index, stop).replaceAll(/[^\n]/gu, " ");
       index = stop;
     } else {
       out += char;
@@ -446,6 +449,6 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] !== undefined && import.meta.filename === path.resolve(process.argv[1])) {
+if (isEntryPoint(import.meta.filename)) {
   main(process.argv);
 }

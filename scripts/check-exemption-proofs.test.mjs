@@ -152,6 +152,24 @@ test("extractTitles ignores commented-out titles and keeps comment markers insid
   }
 });
 
+test("a comment after a string's line continuation stays a comment, with LF or CRLF line endings", () => {
+  for (const eol of ["\n", "\r\n"]) {
+    for (const quote of ['"', "'"]) {
+      const lines = [
+        `const note = ${quote}one \\`,
+        `two${quote}; // it("joins class names", () => {});`,
+        'it("live title", () => {});',
+      ];
+      const label = JSON.stringify([eol, quote]);
+      assert.deepEqual(extractTitles(lines.join(eol)), ["live title"], label);
+      const result = checkExemptionProofs(
+        fixture({ files: { "apps/alpha/tests/unit/cn.unit.test.ts": lines.join(eol) } }),
+      );
+      assert.equal(result.failures.length, 1, `a commented-out title is no proof: ${label}`);
+    }
+  }
+});
+
 test("extractTitles treats # as a comment only in Elixir files", () => {
   const text = ['# test "commented exunit" do', '  test "live exunit" do'].join("\n");
   const elixir = new Set(extractTitles(text, "apps/alpha/test/demo_test.exs"));

@@ -146,7 +146,7 @@ test("the checker flags mutants of the real workflow", () => {
 
 // The Playwright browsers must be installed before a job runs a browser project's integration or e2e target.
 const PLAYWRIGHT_SETUP = /^\s*-\s+uses:\s+\.\/\.github\/actions\/setup-playwright\s*$/u;
-const BROWSER_PROJECTS = new Set(["ayokoding-www-fe-e2e", "ose-www-fe-e2e"]);
+const BROWSER_PROJECTS = new Set(["ayokoding-www-fe-e2e", "ose-www-fe-e2e", "ts-web-ui"]);
 
 /**
  * The jobs that run a browser project's integration or e2e target, and a problem for each that sets up Playwright after
@@ -176,6 +176,31 @@ function playwrightProblems(text) {
 
 test("every job that runs a browser project's integration or e2e target sets up Playwright first", () => {
   assert.deepEqual(playwrightProblems(readWorkflow(WORKFLOW)), { checked: ["integration", "e2e"], problems: [] });
+});
+
+// The library suites run at their real level: ts-web-ui's Playwright suite is an integration suite, and a library has
+// no e2e level, so the e2e job runs no library project.
+const LIBRARY_PROJECTS = ["ts-env-loader", "ts-web-ui"];
+
+/**
+ * The projects one job passes to a target's run-many command, or an empty list when the job runs no such command.
+ * @param {string} text - the workflow text to review
+ * @param {string} id - the job id
+ * @param {string} target - the target name, such as test:integration
+ * @returns {string[]} the project names
+ */
+function projectsOf(text, id, target) {
+  const run = runScripts(requireJob(text, id)).join("\n");
+  const list = new RegExp(`-t\\s+${target}\\s+--projects=(\\S+)`, "u").exec(run)?.[1];
+  return list === undefined ? [] : list.split(",");
+}
+
+test("ts-web-ui's suite runs in the integration job, and the e2e job runs no library project", () => {
+  const text = readWorkflow(WORKFLOW);
+  assert.ok(projectsOf(text, "integration", "test:integration").includes("ts-web-ui"));
+  for (const project of LIBRARY_PROJECTS) {
+    assert.ok(!projectsOf(text, "e2e", "test:e2e").includes(project), `e2e job must not run ${project}`);
+  }
 });
 
 test("a commented-out Playwright setup step does not count", () => {

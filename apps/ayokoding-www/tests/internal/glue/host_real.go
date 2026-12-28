@@ -2,8 +2,8 @@ package glue
 
 // host_real.go is the one glue file that touches the process, the network, or
 // the file system for real. The unit path never calls these functions; the
-// integration and e2e drivers do. The hermeticity ban excludes this file by
-// path, and integration and e2e runs cover it, per the test-level contract.
+// integration driver does. The hermeticity ban excludes this file by path, and
+// the integration run covers it, per the test-level contract.
 
 import (
 	"bytes"
@@ -27,7 +27,7 @@ import (
 	"github.com/wahidyankf/ose-public/apps/ayokoding-www/internal/domain/redirect"
 )
 
-// RequestedAdapter reports the BDD adapter and e2e binary the environment
+// RequestedAdapter reports the BDD adapter and the binary path the environment
 // names. An empty adapter means the unit adapter.
 func RequestedAdapter() (string, string) {
 	return os.Getenv("AYOKODING_BDD_ADAPTER"), os.Getenv("AYOKODING_BIN")
@@ -466,4 +466,61 @@ func appRootDir() (string, error) {
 		return "", fail("runtime.Caller cannot locate the glue sources")
 	}
 	return filepath.Join(filepath.Dir(file), "..", "..", ".."), nil
+}
+
+// cliTimeout bounds one build or run of a command-line binary, so a hung process fails its test instead of the run.
+const cliTimeout = 30 * time.Second
+
+// BuildCLI compiles the package pkg, a path under moduleRoot, into a fresh temporary directory of t and returns the path
+// of the built file. The test runs that file, so it exercises the binary a release ships.
+func BuildCLI(t *testing.T, moduleRoot, pkg string) string {
+	t.Helper()
+	binary := filepath.Join(t.TempDir(), filepath.Base(pkg))
+	ctx, cancel := context.WithTimeout(context.Background(), cliTimeout)
+	defer cancel()
+	build := exec.CommandContext(ctx, "go", "build", "-trimpath", "-o", binary, pkg)
+	build.Dir = moduleRoot
+	if out, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("go build %s: %v\n%s", pkg, err, out)
+	}
+	return binary
+}
+
+// StageDir writes files, keyed by their slash-separated names under a fresh temporary directory of t, and returns the
+// directory.
+func StageDir(t *testing.T, files map[string][]byte) string {
+	t.Helper()
+	root := t.TempDir()
+	for name, content := range files {
+		path := filepath.Join(root, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, content, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return root
+}
+
+// RunCLI runs the built binary in dir with args and returns its stdout, its stderr, and its exit status. A run that
+// cannot start at all fails the test.
+func RunCLI(t *testing.T, binary, dir string, args ...string) (string, string, int) {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), cliTimeout)
+	defer cancel()
+	var stdout, stderr bytes.Buffer
+	command := exec.CommandContext(ctx, binary, args...)
+	command.Dir = dir
+	command.Stdout = &stdout
+	command.Stderr = &stderr
+	err := command.Run()
+	if err == nil {
+		return stdout.String(), stderr.String(), 0
+	}
+	var exitErr *exec.ExitError
+	if !errors.As(err, &exitErr) {
+		t.Fatalf("run %s: %v", binary, err)
+	}
+	return stdout.String(), stderr.String(), exitErr.ExitCode()
 }

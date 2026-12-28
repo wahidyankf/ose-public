@@ -3,7 +3,7 @@
 // unchanged before writing, and does not format a mirror with nested config disabled. The wrapper does all three:
 // oxfmt-safe-config.mjs and oxfmt-safe-css.mjs refuse those inputs, oxfmt-safe-main.mjs formats a scratch mirror,
 // and oxfmt-safe-apply.mjs with oxfmt_safe_exchange.py copies back only bytes whose sources still match.
-// Its tests run in the oxfmt-safe-tests gate.
+// Its tests run in the scripts-coverage gate.
 import { accessSync, constants, lstatSync } from "node:fs";
 import path from "node:path";
 import { env as inheritedEnvironment } from "node:process";

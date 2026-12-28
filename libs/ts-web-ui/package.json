@@ -6,6 +6,8 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "imports": {
+    "#ui-test/scenario-support": "./tests/unit/scenario-support.ts",
+    "#ui-test/scenario-views": "./tests/unit/scenario-views.ts",
     "#ui/components/card/card.stories": "./src/components/card/card.stories.tsx",
     "#ui/components/dialog/dialog.stories": "./src/components/dialog/dialog.stories.tsx",
     "#ui/primitives/card/card.stories": "./src/primitives/card/card.stories.tsx",

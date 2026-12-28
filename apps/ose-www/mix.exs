@@ -8,7 +8,9 @@ defmodule OseWeb.MixProject do
       elixir: "== 1.20.5",
       elixirc_paths: elixirc_paths(Mix.env()),
       test_ignore_filters: [
-        ~r/test\/support/
+        ~r/test\/support/,
+        # ExBdd step definitions are loaded by the behaviour drivers, not run as test files.
+        ~r/behaviour\/steps\//
       ],
       # Only the unit layer carries a coverage threshold. `test:integration`
       # still exercises the file adapter and the LiveViews, but its result is
@@ -83,6 +85,12 @@ defmodule OseWeb.MixProject do
       {:boundary, "== 0.11.0", runtime: false},
       {:credo, "== 1.7.19", only: [:dev, :test], runtime: false},
       {:lazy_html, "== 0.1.16", only: :test},
+      # ExBdd runs the Gherkin scenarios under specs/ at the unit and integration levels. Pinned to the tag that
+      # the other ose-projects repositories use; GitHub is the only source, so the lock records a git revision.
+      {:ex_bdd, github: "wahidyankf/ex-bdd", tag: "v0.1.0", only: :test},
+      # The unit static-assets steps check the content type the static plug would send. plug already brings this exact
+      # locked release at runtime, so declaring it adds no new package.
+      {:mime, "== 2.0.7"},
       # Dialyzer, the static security scan, and the advisory audit behind `mix deps.audit`. Each is pinned
       # exactly; erlex is dialyxir's only dependency and is pinned here so the lock cannot float past it.
       {:dialyxir, "== 1.4.9", only: [:dev, :test], runtime: false},

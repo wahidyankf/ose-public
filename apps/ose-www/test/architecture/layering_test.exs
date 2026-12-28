@@ -338,9 +338,6 @@ defmodule OseWeb.ArchitectureTest do
       {"Application.delete_env",
        "removes a configured value that was unset before the case; restores it on exit"},
       {"Application.put_env", "swaps in an in-memory store double for the configured store"}
-    ],
-    "test/unit/theme_assets_test.exs" => [
-      {"File.read!", "asserts the bytes of the shipped static assets; it only reads them"}
     ]
   }
 

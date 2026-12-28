@@ -86,7 +86,7 @@ Feature: Content Retrieval
     When a visitor requests the path "/updates/_index"
     Then the path response status is 404
 
-  # Exemption(e2e): the e2e homes start one server over a fixed content directory and cannot change files while it runs; alternative-proof: ose-www:test:integration (Content loaded at boot ignores later file changes)
+  # Exemption(e2e): the public HTTP boundary has no route that writes content, and the e2e homes serve one fixed content directory; alternative-proof: ose-www:test:integration / Content loaded at boot is served without re-reading the content directory
   @e2e-exempt
   # Behaviour: OSE-WEB-012
   Scenario: Content loaded at boot is served without re-reading the content directory

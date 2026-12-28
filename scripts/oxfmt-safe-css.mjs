@@ -22,7 +22,7 @@ import { isRecord } from "./oxfmt-safe-config.mjs";
  * @param {string} name
  * @returns {(...args: unknown[]) => unknown}
  */
-function callableMethod(target, name) {
+export function callableMethod(target, name) {
   if ((target === null || typeof target !== "object") && typeof target !== "function") {
     throw new TypeError(`Missing formatter method: ${name}`);
   }
@@ -63,7 +63,7 @@ function isCssRule(value) {
  * @param {unknown} ast
  * @param {(rule: CssRule) => void} visit
  */
-function walkRules(ast, visit) {
+export function walkRules(ast, visit) {
   /** @param {unknown} rule */
   const checkedVisit = (rule) => {
     if (!isCssRule(rule)) {
@@ -72,6 +72,19 @@ function walkRules(ast, visit) {
     visit(rule);
   };
   callableMethod(ast, "walkAtRules")(checkedVisit);
+}
+
+/**
+ * Refuse a descriptor that is not the file that was checked, or a path that now names another file.
+ * @param {{ ino: number, dev: number }} expected
+ * @param {{ isFile: () => boolean, ino: number, dev: number }} opened
+ * @param {string} recheck
+ * @param {string} filename
+ */
+export function assertOpenedFile(expected, opened, recheck, filename) {
+  if (!opened.isFile() || opened.ino !== expected.ino || opened.dev !== expected.dev || recheck !== filename) {
+    throw new Error("CSS identity changed before reading");
+  }
 }
 
 /**
@@ -111,18 +124,63 @@ export function readCheckedFile(root, file) {
   const fd = openSync(filename, constants.O_NOFOLLOW);
   try {
     const opened = fstatSync(fd);
-    if (
-      !opened.isFile() ||
-      opened.ino !== expected.ino ||
-      opened.dev !== expected.dev ||
-      checkedFile(root, file) !== filename
-    ) {
-      throw new Error("CSS identity changed before reading");
-    }
+    assertOpenedFile(expected, opened, checkedFile(root, file), filename);
     return readFileSync(fd, "utf8");
   } finally {
     closeSync(fd);
   }
+}
+
+/**
+ * Return a generated path, or refuse a file that the inspected graph did not produce.
+ * @param {string | undefined} generated
+ * @param {string} message
+ * @returns {string}
+ */
+export function requireGenerated(generated, message) {
+  if (!generated) {
+    throw new Error(message);
+  }
+  return generated;
+}
+
+/**
+ * Return a rendered stylesheet's text, or refuse a value that is not a string.
+ * @param {unknown} text
+ * @returns {string}
+ */
+export function renderedText(text) {
+  if (typeof text !== "string") {
+    throw new TypeError("Unable to materialize approved CSS");
+  }
+  return text;
+}
+
+/**
+ * Return the rendered entry's text, or refuse an entry that the approved graph did not render.
+ * @param {string | undefined} generatedEntry
+ * @param {Map<string, string>} rendered
+ * @returns {string}
+ */
+export function requireEntry(generatedEntry, rendered) {
+  const content = generatedEntry === undefined ? undefined : rendered.get(generatedEntry);
+  if (content === undefined) {
+    throw new Error("CSS entry is absent from the approved graph");
+  }
+  return content;
+}
+
+/**
+ * The quoted path and the rest of an import or reference directive.
+ * @param {string} params
+ * @returns {{ specifier: string, suffix: string }}
+ */
+export function importParts(params) {
+  const groups = /^\s*(?<quote>["'])(?<specifier>[^"'\\]+)\k<quote>(?<suffix>(?:\s.*)?)$/u.exec(params)?.groups;
+  if (groups?.specifier === undefined || groups.suffix === undefined) {
+    throw new TypeError("CSS import must use an unescaped quoted path");
+  }
+  return { specifier: groups.specifier, suffix: groups.suffix };
 }
 
 /**
@@ -190,8 +248,9 @@ export function inspectCssGraph(root, entry, mappings = {}, toolRoot = process.c
     const ast = parse(content, { from: filename });
     walkRules(ast, (rule) => {
       const name = rule.name.toLowerCase();
-      if (name.includes("\\")) {
-        throw new Error("Escaped CSS directive names are forbidden");
+      // Postcss unescapes a name, so an escape can survive only in the name or the parameters.
+      if (name.includes("\\") || rule.params.includes("\\")) {
+        throw new Error("Escaped CSS directives are forbidden");
       }
       if (name === "plugin" || name === "config") {
         throw new Error(`Executable CSS directive: @${name}`);
@@ -203,11 +262,7 @@ export function inspectCssGraph(root, entry, mappings = {}, toolRoot = process.c
       if (name !== "import" && name !== "reference") {
         return;
       }
-      const specifier = /^\s*(?<quote>["'])(?<specifier>[^"'\\]+)\k<quote>(?:\s|$)/u.exec(`${rule.params} `)?.groups
-        ?.specifier;
-      if (specifier === undefined) {
-        throw new Error("CSS import must use an unescaped quoted path");
-      }
+      const { specifier } = importParts(rule.params);
       if (specifier.includes(":") || path.isAbsolute(specifier)) {
         throw new Error("Unsupported CSS import");
       }
@@ -225,6 +280,30 @@ export function inspectCssGraph(root, entry, mappings = {}, toolRoot = process.c
   }
   visit(root, entry);
   return visited;
+}
+
+/**
+ * The only modules and stylesheets that Tailwind may load while it reads the generated entry.
+ * @param {Map<string, string>} rendered
+ * @returns {{ loadModule: () => never, loadStylesheet: (id: unknown) => { content: string, base: string } }}
+ */
+export function approvedLoaders(rendered) {
+  return {
+    loadModule() {
+      throw new Error("Executable Tailwind modules are forbidden");
+    },
+    /**
+     * @param {unknown} id
+     * @returns {{content: string, base: string}}
+     */
+    loadStylesheet(id) {
+      const stylesheet = typeof id === "string" ? rendered.get(id) : undefined;
+      if (typeof id !== "string" || stylesheet === undefined) {
+        throw new Error("Unexpected Tailwind stylesheet");
+      }
+      return { content: stylesheet, base: path.dirname(id) };
+    },
+  };
 }
 
 /**
@@ -247,55 +326,25 @@ export async function materializeCssGraph(root, entry, mappings, output, toolRoo
       if (!["import", "reference"].includes(rule.name.toLowerCase())) {
         return;
       }
-      const groups = /^\s*(?<quote>["'])(?<specifier>[^"'\\]+)\k<quote>(?<suffix>.*)$/u.exec(rule.params)?.groups;
-      const specifier = groups?.specifier;
-      const suffix = groups?.suffix;
-      if (specifier === undefined || suffix === undefined) {
-        throw new Error("Invalid approved CSS import");
-      }
+      const { specifier, suffix } = importParts(rule.params);
       const mapping = mappings[specifier];
       const target = mapping
         ? checkedFile(mapping.root, mapping.path)
         : path.resolve(path.dirname(filename), specifier);
-      const generated = targets.get(target);
-      if (!generated) {
-        throw new Error("CSS import is absent from the approved graph");
-      }
+      const generated = requireGenerated(targets.get(target), "CSS import is absent from the approved graph");
       rule.params = `"${generated}"${suffix}`;
     });
-    const generated = targets.get(filename);
-    const text = callableMethod(ast, "toString")();
-    if (!generated || typeof text !== "string") {
-      throw new Error("Unable to materialize approved CSS");
-    }
+    const generated = requireGenerated(targets.get(filename), "Unable to materialize approved CSS");
+    const text = renderedText(callableMethod(ast, "toString")());
     rendered.set(generated, text);
     writeFileSync(generated, text, { flag: "wx", mode: 0o600 });
   }
-  const entryPath = checkedFile(root, entry);
-  const generatedEntry = targets.get(entryPath);
-  const content = generatedEntry === undefined ? undefined : rendered.get(generatedEntry);
-  if (generatedEntry === undefined || content === undefined) {
-    throw new Error("CSS entry is absent from the approved graph");
-  }
-  const loadDesignSystem = toolMethod(toolRoot, "tailwindcss", "__unstable__loadDesignSystem");
-  await Promise.resolve(
-    loadDesignSystem(content, {
-      base: output,
-      loadModule() {
-        throw new Error("Executable Tailwind modules are forbidden");
-      },
-      /**
-       * @param {unknown} id
-       * @returns {{content: string, base: string}}
-       */
-      loadStylesheet(id) {
-        const stylesheet = typeof id === "string" ? rendered.get(id) : undefined;
-        if (typeof id !== "string" || stylesheet === undefined) {
-          throw new Error("Unexpected Tailwind stylesheet");
-        }
-        return { content: stylesheet, base: path.dirname(id) };
-      },
-    }),
+  const generatedEntry = requireGenerated(
+    targets.get(checkedFile(root, entry)),
+    "CSS entry is absent from the approved graph",
   );
+  const content = requireEntry(generatedEntry, rendered);
+  const loadDesignSystem = toolMethod(toolRoot, "tailwindcss", "__unstable__loadDesignSystem");
+  await Promise.resolve(loadDesignSystem(content, { base: output, ...approvedLoaders(rendered) }));
   return { entry: generatedEntry, graph };
 }

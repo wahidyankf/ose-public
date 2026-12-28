@@ -13,7 +13,7 @@ const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/www/behaviours");
 
 // The nine HTTP-only feature files (008) belong to the be home, even when one carries @fixture. The operations readiness
-// file belongs to the Go suite, which is the only binding of its steps.
+// file is excluded here too, because the be home binds it.
 const httpOnlyFeatures = [
   "content/content-tree-routes.feature",
   "content/content-rendering-http.feature",

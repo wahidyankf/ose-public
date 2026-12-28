@@ -43,7 +43,9 @@ specs/libs/ts-web-ui/behaviours/
 
 ## Consumption
 
-`nx run ts-web-ui:test:unit` binds every scenario here to a unit test under `libs/ts-web-ui/tests/unit/`: a vitest-cucumber
-`*.steps.tsx` file, or a hand-written test that cites the scenario in a `// @scenario` comment. `nx run ts-web-ui:test:e2e`
-binds them to the Playwright BDD steps under `libs/ts-web-ui/tests/e2e/steps/`, which cover the integration and e2e levels.
-A scenario tagged `@integration-exempt` or `@e2e-exempt` names its reach reason and the unit test that proves it instead.
+`nx run ts-web-ui:test:unit` binds every scenario here to a unit test under `libs/ts-web-ui/tests/unit/`: a
+vitest-cucumber `*.steps.tsx` file, or a hand-written test that cites the scenario in a `// @scenario` comment. `nx
+run ts-web-ui:test:integration` binds them to the Playwright BDD steps under
+`libs/ts-web-ui/tests/integration/steps/`, which cover the integration level. The library has no e2e level, so each
+scenario carries `@e2e-exempt`, and its reason names the integration test that proves it. A scenario tagged
+`@integration-exempt` or `@e2e-exempt` names its reach reason and the test that proves it instead.

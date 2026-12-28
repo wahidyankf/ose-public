@@ -1,17 +1,29 @@
-import { render } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
+import { mountAcrossSteps } from "#ui-test/scenario-support";
+import type { FeatureView, StepView } from "#ui-test/scenario-views";
+import { expect } from "vitest";
 import { HighlightText } from "#ui/components/highlight-text";
 
-describe("HighlightText scenarios", () => {
+const feature = await loadFeature(
+  `${import.meta.dirname}/../../../../../../specs/libs/ts-web-ui/behaviours/highlight-text/highlight-text.feature`,
+);
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/ts-web-ui/behaviours/highlight-text/highlight-text.feature: Every case-insensitive match is marked
-  it("marks every case-insensitive match", () => {
-    const { container } = render(<HighlightText text="Salt and salt, not pepper" searchTerm="salt" />);
+  Scenario("Every case-insensitive match is marked", ({ Given, Then }: StepView) => {
+    let container: HTMLElement;
 
-    const marks = Array.from(
-      container.querySelectorAll("mark"),
-      (mark: Readonly<Pick<Node, "textContent">>) => mark.textContent,
-    );
+    Given('the text "Salt and salt, not pepper" is highlighted for the search "salt"', () => {
+      container = mountAcrossSteps(<HighlightText text="Salt and salt, not pepper" searchTerm="salt" />);
+    });
 
-    expect(marks).toEqual(["Salt", "salt"]);
+    Then('the marked parts are "Salt" and "salt"', () => {
+      const marks = Array.from(
+        container.querySelectorAll("mark"),
+        (mark: Readonly<Pick<Node, "textContent">>) => mark.textContent,
+      );
+
+      expect(marks).toEqual(["Salt", "salt"]);
+    });
   });
 });

@@ -20,68 +20,69 @@ A surface is where the registry runs a check. `pre-commit`, `commit-msg`, and `p
 files` is the paths the change touches, and `the range` is the commits of the pull request or push. "none here" in the
 test location means this repository keeps no test of that check; the check's rules are its configuration.
 
-| Gate id                        | Surface                  | Scope         | Command                                                            | Test location                                                      |
-| ------------------------------ | ------------------------ | ------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `public-safety-tree`           | pull-request             | global        | `bash scripts/public-safety/check.sh`                              | see the test location column notes                                 |
-| `public-safety-commit-message` | pull-request             | the range     | `check-commit-message over the range messages`                     | see the test location column notes                                 |
-| `commit-message`               | commit-msg, pull-request | the range     | `bash scripts/check-commit-message.sh`                             | see the test location column notes                                 |
-| `commit-range-message`         | pull-request             | the range     | `bash scripts/check-commit-range.sh`                               | see the test location column notes                                 |
-| `public-safety-range`          | pre-push, pull-request   | the range     | `bash scripts/public-safety/check.sh`                              | see the test location column notes                                 |
-| `tracked-paths`                | pre-commit, pull-request | global        | `bash scripts/check-tracked-paths.sh`                              | see the test location column notes                                 |
-| `machine-local-tooling`        | pull-request             | global        | `bash scripts/check-tracked-paths.test.sh`                         | see the test location column notes                                 |
-| `scheduled-workflow-contracts` | pull-request             | global        | `node --test (three scheduled-workflow suites)`                    | the three scheduled-workflow suites it runs                        |
-| `format-staged`                | pre-commit, pull-request | changed files | `./scripts/format-staged staged.paths`                             | see the test location column notes                                 |
-| `repo-config`                  | pull-request             | global        | `./rhino repo-config validate`                                     | see the test location column notes                                 |
-| `env-validate`                 | pull-request             | global        | `./rhino env validate`                                             | see the test location column notes                                 |
-| `js-toolchain`                 | pull-request             | global        | `node scripts/check-js-toolchain.mjs`                              | see the test location column notes                                 |
-| `js-toolchain-tests`           | pull-request             | global        | `node --test scripts/check-js-toolchain.test.mjs`                  | see the test location column notes                                 |
-| `gate-contract-tests`          | pull-request             | global        | `node --test (lint-gates, go-gate-inputs suites)`                  | scripts/lint-gates.test.mjs, scripts/go-gate-inputs.test.mjs       |
-| `oxfmt-safe-tests`             | pull-request             | global        | `node --test (oxfmt-safe suites), then python3 -I -B test`         | scripts/oxfmt-safe-*.test.mjs, scripts/test_oxfmt_safe_exchange.py |
-| `js-lint`                      | pull-request             | global        | `pnpm exec oxlint --deny-warnings --type-aware (repository)`       | see the test location column notes                                 |
-| `js-typecheck`                 | pull-request             | global        | `pnpm exec tsc -p tsconfig.scripts.json --pretty false`            | see the test location column notes                                 |
-| `js-audit`                     | pull-request             | global        | `pnpm audit --audit-level=low`                                     | see the test location column notes                                 |
-| `js-project-typecheck`         | pull-request             | global        | `pnpm exec nx run-many -t typecheck (ten projects)`                | see the test location column notes                                 |
-| `js-ose-www-typecheck`         | pull-request             | global        | `pnpm exec nx run ose-www:typecheck:js`                            | see the test location column notes                                 |
-| `markdownlint`                 | pull-request             | global        | `pnpm exec markdownlint-cli2 **/*.md`                              | see the test location column notes                                 |
-| `md-mermaid`                   | pull-request             | changed files | `./scripts/validate-mermaid-files (changed files)`                 | see the test location column notes                                 |
-| `md-mermaid-repository`        | pull-request             | changed files | `./rhino md mermaid validate`                                      | see the test location column notes                                 |
-| `md-readme-index`              | pull-request             | global        | `./rhino md readme-index validate`                                 | see the test location column notes                                 |
-| `md-internal-link`             | pull-request             | global        | `./rhino md internal-link validate`                                | see the test location column notes                                 |
-| `word-budget`                  | pull-request             | global        | `./rhino governance word-budget validate`                          | see the test location column notes                                 |
-| `shellcheck`                   | pull-request             | changed files | `./scripts/lint-shell staged.paths`                                | see the test location column notes                                 |
-| `hadolint`                     | pull-request             | changed files | `./scripts/lint-dockerfiles staged.paths`                          | see the test location column notes                                 |
-| `actionlint`                   | pull-request             | changed files | `./scripts/lint-workflows staged.paths`                            | see the test location column notes                                 |
-| `md-heading-hierarchy`         | pull-request             | global        | `./rhino md heading-hierarchy validate`                            | see the test location column notes                                 |
-| `md-naming`                    | pull-request             | global        | `./rhino md naming validate`                                       | see the test location column notes                                 |
-| `md-frontmatter`               | pull-request             | global        | `./rhino md frontmatter validate`                                  | see the test location column notes                                 |
-| `convention-emoji`             | pull-request             | global        | `./rhino convention emoji validate`                                | see the test location column notes                                 |
-| `formatter-versions`           | pull-request             | global        | `node scripts/check-formatter-versions.mjs`                        | see the test location column notes                                 |
-| `python-format`                | pull-request             | global        | `uv run ruff format --check scripts`                               | see the test location column notes                                 |
-| `python-lint`                  | pull-request             | global        | `uv run ruff check scripts`                                        | see the test location column notes                                 |
-| `python-security-lint`         | pull-request             | global        | `uv run ruff check --select S scripts`                             | see the test location column notes                                 |
-| `python-typecheck`             | pull-request             | global        | `uv run pyright`                                                   | see the test location column notes                                 |
-| `python-tests`                 | pull-request             | global        | `uv run coverage run -m pytest; uv run coverage report`            | scripts/test_*.py (collected by pytest)                            |
-| `pip-audit`                    | pull-request             | global        | `uv export --locked \| uv run pip-audit --require-hashes --strict` | see the test location column notes                                 |
-| `semgrep-rules-test`           | pull-request             | global        | `uv run semgrep --test (rules against tests)`                      | scripts/security-scanners/semgrep/tests                            |
-| `semgrep`                      | pull-request             | global        | `uv run semgrep scan --config rules --error .`                     | see the test location column notes                                 |
-| `go-vulncheck`                 | pull-request             | global        | `pnpm exec nx run ayokoding-www:deps:audit`                        | see the test location column notes                                 |
-| `go-gosec`                     | pull-request             | global        | `pnpm exec nx run ayokoding-www:lint:gosec`                        | see the test location column notes                                 |
-| `mix-hex-audit`                | pull-request             | global        | `mix hex.audit (apps/ose-www)`                                     | see the test location column notes                                 |
-| `mix-deps-audit`               | pull-request             | global        | `mix deps.audit (apps/ose-www, one advisory ignored)`              | see the test location column notes                                 |
-| `sobelow`                      | pull-request             | global        | `mix sobelow --exit Low --skip (apps/ose-www)`                     | see the test location column notes                                 |
-| `behaviour-coverage`           | pull-request             | global        | `./rhino behaviour coverage validate`                              | specs corpus; unit tests under apps/*/tests                        |
+| Gate id                        | Surface                  | Scope         | Command                                                            | Test location                                               |
+| ------------------------------ | ------------------------ | ------------- | ------------------------------------------------------------------ | ----------------------------------------------------------- |
+| `public-safety-tree`           | pull-request             | global        | `bash scripts/public-safety/check.sh`                              | see the test location column notes                          |
+| `public-safety-commit-message` | pull-request             | the range     | `check-commit-message over the range messages`                     | see the test location column notes                          |
+| `commit-message`               | commit-msg, pull-request | the range     | `bash scripts/check-commit-message.sh`                             | see the test location column notes                          |
+| `commit-range-message`         | pull-request             | the range     | `bash scripts/check-commit-range.sh`                               | see the test location column notes                          |
+| `public-safety-range`          | pre-push, pull-request   | the range     | `bash scripts/public-safety/check.sh`                              | see the test location column notes                          |
+| `tracked-paths`                | pre-commit, pull-request | global        | `bash scripts/check-tracked-paths.sh`                              | see the test location column notes                          |
+| `machine-local-tooling`        | pull-request             | global        | `bash scripts/check-tracked-paths.test.sh`                         | see the test location column notes                          |
+| `format-staged`                | pre-commit, pull-request | changed files | `./scripts/format-staged staged.paths`                             | see the test location column notes                          |
+| `repo-config`                  | pull-request             | global        | `./rhino repo-config validate`                                     | see the test location column notes                          |
+| `env-validate`                 | pull-request             | global        | `./rhino env validate`                                             | see the test location column notes                          |
+| `js-toolchain`                 | pull-request             | global        | `node scripts/check-js-toolchain.mjs`                              | see the test location column notes                          |
+| `scripts-coverage`             | pull-request             | global        | `node --test`, `check-script-coverage.mjs`, 99 floor per script    | every scripts/*.test.mjs; scripts/check-script-coverage.mjs |
+| `oxfmt-safe-tests`             | pull-request             | global        | `python3 -I -B scripts/test_oxfmt_safe_exchange.py`                | scripts/test_oxfmt_safe_exchange.py                         |
+| `js-lint`                      | pull-request             | global        | `pnpm exec oxlint --deny-warnings --type-aware (repository)`       | see the test location column notes                          |
+| `js-typecheck`                 | pull-request             | global        | `pnpm exec tsc -p tsconfig.scripts.json --pretty false`            | see the test location column notes                          |
+| `js-audit`                     | pull-request             | global        | `pnpm audit --audit-level=low`                                     | see the test location column notes                          |
+| `js-project-typecheck`         | pull-request             | global        | `pnpm exec nx run-many -t typecheck (ten projects)`                | see the test location column notes                          |
+| `js-ose-www-typecheck`         | pull-request             | global        | `pnpm exec nx run ose-www:typecheck:js`                            | see the test location column notes                          |
+| `markdownlint`                 | pull-request             | global        | `pnpm exec markdownlint-cli2 **/*.md`                              | see the test location column notes                          |
+| `md-mermaid`                   | pull-request             | changed files | `./scripts/validate-mermaid-files (changed files)`                 | see the test location column notes                          |
+| `md-mermaid-repository`        | pull-request             | changed files | `./rhino md mermaid validate`                                      | see the test location column notes                          |
+| `md-readme-index`              | pull-request             | global        | `./rhino md readme-index validate`                                 | see the test location column notes                          |
+| `md-internal-link`             | pull-request             | global        | `./rhino md internal-link validate`                                | see the test location column notes                          |
+| `word-budget`                  | pull-request             | global        | `./rhino governance word-budget validate`                          | see the test location column notes                          |
+| `shellcheck`                   | pull-request             | changed files | `./scripts/lint-shell staged.paths`                                | see the test location column notes                          |
+| `hadolint`                     | pull-request             | changed files | `./scripts/lint-dockerfiles staged.paths`                          | see the test location column notes                          |
+| `actionlint`                   | pull-request             | changed files | `./scripts/lint-workflows staged.paths`                            | see the test location column notes                          |
+| `md-heading-hierarchy`         | pull-request             | global        | `./rhino md heading-hierarchy validate`                            | see the test location column notes                          |
+| `md-naming`                    | pull-request             | global        | `./rhino md naming validate`                                       | see the test location column notes                          |
+| `md-frontmatter`               | pull-request             | global        | `./rhino md frontmatter validate`                                  | see the test location column notes                          |
+| `convention-emoji`             | pull-request             | global        | `./rhino convention emoji validate`                                | see the test location column notes                          |
+| `formatter-versions`           | pull-request             | global        | `node scripts/check-formatter-versions.mjs`                        | see the test location column notes                          |
+| `python-format`                | pull-request             | global        | `uv run ruff format --check scripts`                               | see the test location column notes                          |
+| `python-lint`                  | pull-request             | global        | `uv run ruff check scripts`                                        | see the test location column notes                          |
+| `python-security-lint`         | pull-request             | global        | `uv run ruff check --select S scripts`                             | see the test location column notes                          |
+| `python-typecheck`             | pull-request             | global        | `uv run pyright`                                                   | see the test location column notes                          |
+| `python-tests`                 | pull-request             | global        | `uv run coverage run -m pytest; uv run coverage report`            | scripts/test_*.py (collected by pytest)                     |
+| `pip-audit`                    | pull-request             | global        | `uv export --locked \| uv run pip-audit --require-hashes --strict` | see the test location column notes                          |
+| `semgrep-rules-test`           | pull-request             | global        | `uv run semgrep --test (rules against tests)`                      | scripts/security-scanners/semgrep/tests                     |
+| `semgrep`                      | pull-request             | global        | `uv run semgrep scan --config rules --error .`                     | see the test location column notes                          |
+| `go-vulncheck`                 | pull-request             | global        | `pnpm exec nx run ayokoding-www:deps:audit`                        | see the test location column notes                          |
+| `go-gosec`                     | pull-request             | global        | `pnpm exec nx run ayokoding-www:lint:gosec`                        | see the test location column notes                          |
+| `mix-hex-audit`                | pull-request             | global        | `mix hex.audit (apps/ose-www)`                                     | see the test location column notes                          |
+| `mix-deps-audit`               | pull-request             | global        | `mix deps.audit (apps/ose-www, one advisory ignored)`              | see the test location column notes                          |
+| `sobelow`                      | pull-request             | global        | `mix sobelow --exit Low --skip (apps/ose-www)`                     | see the test location column notes                          |
+| `behaviour-coverage`           | pull-request             | global        | `./rhino behaviour coverage validate`                              | specs corpus; unit tests under apps/*/tests                 |
+| `exemption-proof`              | pull-request             | global        | `node scripts/check-exemption-proofs.mjs`                          | specs corpus; scripts/check-exemption-proofs.test.mjs       |
 
 ## Pull-Request Jobs
 
-The `repository-policy` job replays every pull-request entry above except `behaviour-coverage` and `env-validate`, in
-declaration order, from one list in `pr-quality-gate.yml`. The `gate-contract-tests` entry runs the contract test `lint-gates.test.mjs`, which fails when that list
-drifts from the registry. The other jobs run the two entries they own, the Nx lanes, and the image and consumer checks.
+The `repository-policy` job replays every pull-request entry above except `behaviour-coverage`, `exemption-proof`, and
+`env-validate`, in
+declaration order, from one list in `pr-quality-gate.yml`. The `scripts-coverage` entry runs every Node test of
+`scripts/`, including the contract test `lint-gates.test.mjs`, which fails when that list drifts from the registry. The
+other jobs run the two entries they own, the Nx lanes, and the image and consumer checks.
 
 | Job                                                                                    | Runs                                                                                 | Failure handling                                                                                        |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `detect`                                                                               | the affected projects, by language lane                                              | fails the aggregate; a language lane never starts without it                                            |
-| `repository-policy`                                                                    | the 46 registry entries listed in its workflow                                       | a failed entry fails the job and the aggregate                                                          |
-| `behaviour-coverage`                                                                   | the `behaviour-coverage` entry, over the whole specs corpus                          | fails the aggregate                                                                                     |
+| `repository-policy`                                                                    | the 44 registry entries listed in its workflow                                       | a failed entry fails the job and the aggregate                                                          |
+| `behaviour-coverage`                                                                   | the `behaviour-coverage` and `exemption-proof` entries, over the whole specs corpus  | fails the aggregate                                                                                     |
 | `validate-env`                                                                         | the `env-validate` entry, from `validate-env.yml` (reusable, also on push to `main`) | fails the aggregate                                                                                     |
 | `hippo-consumer-smoke`                                                                 | `hippo-consumer-smoke.yml` (reusable) on Ubuntu and macOS                            | fails the aggregate                                                                                     |
 | `rhino-consumer-smoke`                                                                 | `rhino-consumer-smoke.yml` (reusable) on Ubuntu and macOS                            | fails the aggregate                                                                                     |
@@ -128,15 +129,17 @@ and no deployed service has a load budget yet, so no gate runs one.
 
 ## Test Level Placement
 
-| Level       | Where the tests sit                                                                       |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| unit        | `tests/unit` of an app or library, and the BDD unit adapters; hermetic, no I/O            |
-| integration | `tests/integration`, `tests/bdd-integration`, and the `*-e2e` homes run on the machine    |
-| e2e         | the `*-e2e` homes against a deployed environment, `libs/*/tests/e2e`, scheduled workflows |
+| Level       | Where the tests sit                                                                    |
+| ----------- | -------------------------------------------------------------------------------------- |
+| unit        | `tests/unit` of an app or library, and the BDD unit adapters; hermetic, no I/O         |
+| integration | `tests/integration`, `tests/bdd-integration`, and the `*-e2e` homes run on the machine |
+| e2e         | the `*-e2e` homes against a deployed environment, scheduled workflows                  |
 
 The behaviour corpus under `specs/` is checked by `./rhino behaviour coverage validate` (the `behaviour-coverage` gate, in
 its own pull-request job): every scenario has a unit `@scenario` reference and an integration and an e2e reference or a
-valid exemption with a reach reason.
+valid exemption with a reach reason. The `exemption-proof` gate (`scripts/check-exemption-proofs.mjs`) runs in the same
+job: every exemption's alternative-proof must name an existing test at its level, and the e2e reasons in
+`specs/e2e-exemption-reasons.tsv` must match the features.
 
 ## Exempt Layers and Infeasible Network Denial
 

@@ -97,8 +97,8 @@ jobs:
             pnpm exec nx run ose-www:install
       # oxfmt is installed into node_modules rather than onto PATH, so the pull-request surface that
       # formats every changed path prepends its bin directory before it runs.
-      # Every pull-request registry entry runs here except the two that own a job: env-validate runs in validate-env, and
-      # behaviour-coverage in its own job. scripts/lint-gates.test.mjs fails when this list drifts from the
+      # Every pull-request registry entry runs here except the three that own a job: env-validate runs in validate-env, and
+      # behaviour-coverage and exemption-proof in their own job. scripts/lint-gates.test.mjs fails when this list drifts from the
       # registry, so no entry runs twice and none is dropped.
       - name: Verify the declared lifecycle surface
         env:
@@ -106,7 +106,7 @@ jobs:
           RHINO_HEAD: ${{ github.event.pull_request.head.sha }}
           RHINO_GATE_SURFACE: pull-request
           GATE_ENTRIES: >-
-            public-safety-tree public-safety-commit-message commit-message commit-range-message public-safety-range tracked-paths machine-local-tooling scheduled-workflow-contracts format-staged repo-config js-toolchain js-toolchain-tests gate-contract-tests oxfmt-safe-tests js-lint js-typecheck js-audit js-project-typecheck js-ose-www-typecheck markdownlint md-mermaid md-mermaid-repository md-readme-index md-internal-link word-budget md-heading-hierarchy md-naming md-frontmatter convention-emoji shellcheck hadolint actionlint formatter-versions python-format python-lint python-security-lint python-typecheck python-tests pip-audit semgrep-rules-test semgrep go-vulncheck go-gosec mix-hex-audit mix-deps-audit sobelow
+            public-safety-tree public-safety-commit-message commit-message commit-range-message public-safety-range tracked-paths machine-local-tooling format-staged repo-config js-toolchain scripts-coverage oxfmt-safe-tests js-lint js-typecheck js-audit js-project-typecheck js-ose-www-typecheck markdownlint md-mermaid md-mermaid-repository md-readme-index md-internal-link word-budget md-heading-hierarchy md-naming md-frontmatter convention-emoji shellcheck hadolint actionlint formatter-versions python-format python-lint python-security-lint python-typecheck python-tests pip-audit semgrep-rules-test semgrep go-vulncheck go-gosec mix-hex-audit mix-deps-audit sobelow
         run: |
           set -euo pipefail
           read -r -a ids <<< "$GATE_ENTRIES"
@@ -358,8 +358,9 @@ jobs:
           --exclude='tag:lang:ts,tag:lang:rust,tag:lang:dart,tag:lang:go,tag:lang:elixir'
           --parallel=1
 
-  # The behaviour corpus check runs in its own pull-request job, so a corpus failure is reported on its own. It is the
-  # one pull-request entry that the repository-policy job does not run.
+  # The behaviour corpus check and the exemption-proof check run in their own pull-request job, so a corpus failure is
+  # reported on its own. They are the pull-request entries that the repository-policy job does not run. exemption-proof is
+  # a Node script, so the job installs the pinned Node.
   behaviour-coverage:
     name: Behaviour coverage
     runs-on: ubuntu-latest
@@ -368,14 +369,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Validate the behaviour corpus
+      - uses: ./.github/actions/setup-node
+      - name: Validate the behaviour corpus and the exemption proofs
         env:
           RHINO_BASE: ${{ github.event.pull_request.base.sha }}
           RHINO_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           ./hippo run --class ephemeral --resource-tier light --disk-path . -- \
-            ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD" --entry behaviour-coverage
+            ./rhino gate run --surface pull-request --base "$RHINO_BASE" --head "$RHINO_HEAD" --entry behaviour-coverage --entry exemption-proof
 
   # The env-contract check is the env-validate entry of the pull-request surface. Its reusable workflow runs it.
   validate-env:

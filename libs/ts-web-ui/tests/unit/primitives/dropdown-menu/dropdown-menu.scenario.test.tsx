@@ -1,6 +1,9 @@
 import type { JSX } from "react/jsx-runtime";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
+import { screen, fireEvent } from "@testing-library/react";
+import { mountAcrossSteps } from "#ui-test/scenario-support";
+import type { FeatureView, StepView } from "#ui-test/scenario-views";
+import { expect } from "vitest";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "#ui/primitives/dropdown-menu";
 import { ViewOptions } from "./view-options";
 
@@ -30,37 +33,62 @@ function AccountMenu(): JSX.Element {
   );
 }
 
-describe("DropdownMenu scenarios", () => {
+const feature = await loadFeature(
+  `${import.meta.dirname}/../../../../../../specs/libs/ts-web-ui/behaviours/dropdown-menu/dropdown-menu.feature`,
+);
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/ts-web-ui/behaviours/dropdown-menu/dropdown-menu.feature: A dropdown menu opens from its trigger and moves by keyboard
-  it("opens from its trigger and moves focus by keyboard", () => {
-    render(<AccountMenu />);
+  Scenario("A dropdown menu opens from its trigger and moves by keyboard", ({ Given, When, Then }: StepView) => {
+    Given('a dropdown menu with the items "Profile", "Billing", and "Log out"', () => {
+      mountAcrossSteps(<AccountMenu />);
+    });
 
-    openMenu(screen.getByText("Account"));
+    When("the user clicks the menu trigger", () => {
+      openMenu(screen.getByText("Account"));
+    });
 
-    expect(screen.getByRole("menuitem", { name: "Profile" })).toBeTruthy();
-    expect(screen.getByRole("menuitem", { name: "Billing" })).toBeTruthy();
-    expect(screen.getByRole("menuitem", { name: "Log out" })).toBeTruthy();
+    Then('the menu lists the items "Profile", "Billing", and "Log out"', () => {
+      expect(screen.getByRole("menuitem", { name: "Profile" })).toBeTruthy();
+      expect(screen.getByRole("menuitem", { name: "Billing" })).toBeTruthy();
+      expect(screen.getByRole("menuitem", { name: "Log out" })).toBeTruthy();
+    });
 
-    fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowDown" });
+    When("the user presses ArrowDown in the menu", () => {
+      fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowDown" });
+    });
 
-    expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "Profile" }));
+    Then('the item "Profile" has keyboard focus', () => {
+      expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "Profile" }));
+    });
   });
 
   // @scenario specs/libs/ts-web-ui/behaviours/dropdown-menu/dropdown-menu.feature: Checkbox and radio items show and change their selection
-  it("shows and changes checkbox and radio selection", () => {
-    render(<ViewOptions />);
+  Scenario("Checkbox and radio items show and change their selection", ({ Given, When, Then }: StepView) => {
+    Given('a dropdown menu with the checkbox item "Show hidden" and the radio items "Small" and "Large"', () => {
+      mountAcrossSteps(<ViewOptions />);
+      openMenu(screen.getByText("View"));
+      expect(screen.getByRole("menuitemcheckbox", { name: "Show hidden" }).getAttribute("aria-checked")).toBe("false");
+    });
 
-    openMenu(screen.getByText("View"));
-    expect(screen.getByRole("menuitemcheckbox", { name: "Show hidden" }).getAttribute("aria-checked")).toBe("false");
-    fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "Show hidden" }));
+    When('the user clicks the checkbox item "Show hidden"', () => {
+      fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "Show hidden" }));
+    });
 
-    // Selecting an item closes the menu, so reopen it to read the new state.
-    openMenu(screen.getByText("View"));
-    expect(screen.getByRole("menuitemcheckbox", { name: "Show hidden" }).getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(screen.getByRole("menuitemradio", { name: "Large" }));
+    Then('the checkbox item "Show hidden" is checked', () => {
+      // Selecting an item closes the menu, so reopen it to read the new state.
+      openMenu(screen.getByText("View"));
+      expect(screen.getByRole("menuitemcheckbox", { name: "Show hidden" }).getAttribute("aria-checked")).toBe("true");
+    });
 
-    openMenu(screen.getByText("View"));
-    expect(screen.getByRole("menuitemradio", { name: "Large" }).getAttribute("aria-checked")).toBe("true");
-    expect(screen.getByRole("menuitemradio", { name: "Small" }).getAttribute("aria-checked")).toBe("false");
+    When('the user selects the radio item "Large"', () => {
+      fireEvent.click(screen.getByRole("menuitemradio", { name: "Large" }));
+    });
+
+    Then('the radio item "Large" is checked and the radio item "Small" is not checked', () => {
+      openMenu(screen.getByText("View"));
+      expect(screen.getByRole("menuitemradio", { name: "Large" }).getAttribute("aria-checked")).toBe("true");
+      expect(screen.getByRole("menuitemradio", { name: "Small" }).getAttribute("aria-checked")).toBe("false");
+    });
   });
 });

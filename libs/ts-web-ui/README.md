@@ -90,6 +90,6 @@ All components follow the patterns in [Component Patterns Convention](https://gi
 ## BDD and Testing
 
 The canonical corpus is `specs/libs/ts-web-ui/behaviours/`. `test:unit` runs component adapters in
-process, while `test:e2e` drives Chromium against Storybook as the library's genuine public browser
-boundary. `test:behaviour:coverage` validates both adapters statically. Integration is omitted because the
-library owns no non-networked local-resource boundary.
+process, while `test:integration` drives Chromium against Storybook as the library's genuine public browser
+boundary. `test:behaviour:coverage` validates both adapters statically. The library has no e2e level because it
+owns no deployed site or served origin.

@@ -77,23 +77,6 @@ defmodule OseWeb.FrontMatterTest do
     assert FrontMatter.render_html("# Hi\n") =~ ~s(<h1 id="hi">Hi</h1>)
   end
 
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
-  test "rendered headings carry anchor ids derived from their text" do
-    html =
-      FrontMatter.render_html("## Mission\n\nBody.\n\n### Two Words!\n")
-
-    assert html =~ ~s(<h2 id="mission">Mission</h2>)
-    assert html =~ ~s(<h3 id="two-words">Two Words!</h3>)
-  end
-
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: A heading whose text ends in a hash keeps the hash
-  test "a heading ending in a hash keeps the hash and its anchor id" do
-    html = FrontMatter.render_html("## The Backend Language Odyssey: F# → Java → Rust → F#\n")
-
-    assert html =~
-             ~s(<h2 id="the-backend-language-odyssey-f--java--rust--f">The Backend Language Odyssey: F# → Java → Rust → F#</h2>)
-  end
-
   test "a closing hash preceded by a space is still stripped" do
     assert FrontMatter.render_html("## Title #\n") =~ ~s(<h2 id="title">Title</h2>)
   end
@@ -124,7 +107,14 @@ defmodule OseWeb.FrontMatterTest do
     refute html =~ <<0xE000::utf8>>
   end
 
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Apostrophes in page text stay ASCII as on the reference site
+  test "rendered headings carry anchor ids derived from their text" do
+    html =
+      FrontMatter.render_html("## Mission\n\nBody.\n\n### Two Words!\n")
+
+    assert html =~ ~s(<h2 id="mission">Mission</h2>)
+    assert html =~ ~s(<h3 id="two-words">Two Words!</h3>)
+  end
+
   test "apostrophes and quotes stay ASCII" do
     html = FrontMatter.render_html("## What's Next\n\nIt's \"quoted\" -- ok.\n")
 

@@ -46,6 +46,66 @@ test("preserves the original file mode under a restrictive umask", () => {
   }
 });
 
+/**
+ * @param {Partial<import("node:child_process").SpawnSyncReturns<Buffer>>} fields
+ * @returns {import("node:child_process").SpawnSyncReturns<Buffer>}
+ */
+function spawnResult(fields) {
+  return {
+    pid: 0,
+    output: [],
+    stdout: Buffer.alloc(0),
+    stderr: Buffer.alloc(0),
+    status: null,
+    signal: null,
+    ...fields,
+  };
+}
+
+test("copies nothing when there are no records", () => {
+  assert.doesNotThrow(() => applyFormatted([]));
+});
+
+test("refuses a record whose source is outside the root its siblings share", () => {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-source-"));
+  const dest = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-dest-"));
+  try {
+    writeFileSync(nodePath.join(root, "a.json"), "a");
+    writeFileSync(nodePath.join(root, "b.json"), "b");
+    const records = mirrorFiles(root, dest, ["a.json", "b.json"]);
+    const altered = records.map((record, index) => {
+      if (index === 1) {
+        record.source = nodePath.join(root, "elsewhere.json");
+      }
+      return record;
+    });
+    assert.throws(() => applyFormatted(altered), /inconsistent roots/u);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(dest, { recursive: true, force: true });
+  }
+});
+
+test("reports a copyback helper that cannot start, and one that exits with a failure", () => {
+  const root = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-source-"));
+  const dest = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-dest-"));
+  try {
+    writeFileSync(nodePath.join(root, "a.json"), "a");
+    const records = mirrorFiles(root, dest, ["a.json"]);
+    assert.throws(
+      () => applyFormatted(records, () => spawnResult({ error: new Error("python3 unavailable") })),
+      /python3 unavailable/u,
+    );
+    assert.throws(
+      () => applyFormatted(records, () => spawnResult({ status: 1, stderr: Buffer.from("bad input") })),
+      /Formatter copyback failed: bad input/u,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(dest, { recursive: true, force: true });
+  }
+});
+
 test("refuses all copyback if any source diverged during formatting", () => {
   const root = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-source-"));
   const dest = mkdtempSync(nodePath.join(tmpdir(), "ose-apply-dest-"));
@@ -81,9 +141,12 @@ test("runs the helper with the pinned Python beside the running Node, never the 
     for (const directory of [nodeBin, pythonBin, callerBin, source, mirror]) {
       mkdirSync(directory, { recursive: true });
     }
-    // Each stand-in interpreter fails with what it received, so the thrown error shows which one ran.
+    // Each stand-in interpreter fails with what it received, so the thrown error shows which one ran. The pinned one
+    // drains its stdin first: exiting unread would close the pipe under the parent's write (EPIPE), a race.
     const report = `echo "pinned PATH=$PATH marker=\${OXFMT_TEST_MARKER-unset}" >&2`;
-    writeFileSync(nodePath.join(pythonBin, "python3"), `#!/bin/sh\n${report}\nexit 1\n`, { mode: 0o700 });
+    writeFileSync(nodePath.join(pythonBin, "python3"), `#!/bin/sh\ncat > /dev/null\n${report}\nexit 1\n`, {
+      mode: 0o700,
+    });
     writeFileSync(nodePath.join(callerBin, "python3"), "#!/bin/sh\necho caller >&2\nexit 1\n", { mode: 0o700 });
     writeFileSync(nodePath.join(source, "a.json"), "a");
     const records = mirrorFiles(source, mirror, ["a.json"]);

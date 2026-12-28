@@ -5,15 +5,15 @@ import { browserEnv } from "./browser-fonts";
 import { hostEnv } from "./tests/e2e/support/env";
 
 // The browser boundary's one config. It binds every feature file under the corpus except the HTTP-only files: the nine
-// the HTTP home binds (008), and the operations readiness file, whose steps only the Go suite binds. The server starts
+// the HTTP home binds (008), and the operations readiness file, which the be home binds. The server starts
 // with no fixture selected, so it serves the real corpus.
 // The Go server owns port 3191 for the acceptance suite. The binary under test is built by `ayokoding-www-fe-e2e:test:e2e`
 // through its declared dependency on `ayokoding-www:build`, and Playwright always owns this server's lifecycle.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/www/behaviours");
 
-// The nine HTTP-only feature files (008), and the operations readiness file that only the Go suite binds. The browser
-// home excludes them by negated globs.
+// The nine HTTP-only feature files (008), and the operations readiness file. The browser home excludes them by negated
+// globs.
 const httpOnlyFeatures = [
   "content/content-tree-routes.feature",
   "content/content-rendering-http.feature",

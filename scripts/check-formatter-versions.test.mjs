@@ -17,7 +17,7 @@ const checker = fileURLToPath(new URL("check-formatter-versions.mjs", import.met
  */
 /**
  * @param {{ rustText?: string | null, clangText?: string | null, clangPin?: string, clangPinned?: boolean,
- *   brewRust?: string | null, brewClang?: string | null, brewText?: string }} [options]
+ *   brewRust?: string | null, brewClang?: string | null, brewText?: string, repoConfig?: string }} [options]
  * @returns {{ root: string, bin: string }}
  */
 function fixture({
@@ -28,6 +28,7 @@ function fixture({
   brewRust = "1.10.0",
   brewClang = "21.1.8",
   brewText,
+  repoConfig,
 } = {}) {
   const root = mkdtempSync(path.join(os.tmpdir(), "formatter-versions-"));
   const bin = path.join(root, "bin");
@@ -43,6 +44,9 @@ function fixture({
       "",
     ].join("\n"),
   );
+  if (repoConfig !== undefined) {
+    writeFileSync(path.join(root, "repo-config.yml"), repoConfig);
+  }
   const brewLines = [
     brewRust === null ? null : `brew "rustup" # formatter-pin: rustfmt ${brewRust}`,
     brewClang === null ? null : `brew "clang-format" # formatter-pin: clang-format ${brewClang}`,
@@ -153,5 +157,24 @@ test("the checker refuses a pin written as a comment instead of a brew entry", (
   withFixture({ brewText: '# formatter-pin: clang-format 21.1.8\nbrew "jq"\n' }, (result) => {
     assert.equal(result.status, 1);
     assert.match(result.stderr, /clang-format: Brewfile has no formatter-pin line/u);
+  });
+});
+
+test("refuses a repo-config without a usable toolchain list, and accepts a probe written as one scalar", () => {
+  for (const repoConfig of ["3\n", "name: x\n", "toolchains: 3\n", "toolchains:\n  entries: 3\n"]) {
+    withFixture({ repoConfig }, (result) => {
+      assert.notEqual(result.status, 0, repoConfig);
+      assert.match(result.stderr, /has no exact version pin in repo-config\.yml/u, repoConfig);
+    });
+  }
+  const scalarProbe = [
+    "toolchains:",
+    "  entries:",
+    '    - { id: rustfmt, executable: rustfmt, probe: --version, required: true, version: "1.10.0" }',
+    '    - { id: clang-format, executable: clang-format, probe: --version, required: true, version: "21.1.8" }',
+    "",
+  ].join("\n");
+  withFixture({ repoConfig: scalarProbe }, (result) => {
+    assert.equal(result.status, 0, result.stderr);
   });
 });

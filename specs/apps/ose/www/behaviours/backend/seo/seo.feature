@@ -43,9 +43,9 @@ Feature: SEO
   # Behaviour: OSE-WEB-017
   Scenario: The sitemap and robots responses are cacheable
     When a visitor requests the path "/sitemap.xml"
-    Then the path response has a max-age of at least 3600 seconds
+    Then the path response has a max-age of 3600 seconds
     When a visitor requests the path "/robots.txt"
-    Then the path response has a max-age of at least 3600 seconds
+    Then the path response has a max-age of 3600 seconds
 
   # Behaviour: OSE-WEB-006
   Scenario: Each page title ends with the site name

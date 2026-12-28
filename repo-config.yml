@@ -240,14 +240,10 @@ policies:
         - apps/*/test/integration/**/*_test.exs
         - apps/*/tests/integration/**/*.ts
         - libs/*/tests/integration/**/*.ts
-        # ts-web-ui runs its Playwright suite against a local Storybook and Chromium on the machine.
-        - libs/*/tests/e2e/**/*.ts
       e2e:
-        - apps/ayokoding-www/tests/bdd/**/*_test.go
         - apps/*-e2e/tests/e2e/**/*.ts
         - apps/*-e2e/steps/**/*.ts
         - apps/*-e2e/src/**/*.ts
-        - libs/*/tests/e2e/**/*.ts
     # The test files of a runner that executes whole feature files (godog, playwright-bdd,
     # vitest-cucumber, pytest-bdd), so a `<feature>: *` reference covers the file (B05).
     whole-file:
@@ -263,7 +259,6 @@ policies:
       - libs/*/tests/unit/**/*.ts
       - libs/*/tests/unit/**/*.tsx
       - libs/*/tests/integration/**/*.ts
-      - libs/*/tests/e2e/**/*.ts
 
 environment:
   examples:
@@ -500,18 +495,6 @@ gates:
       run-on:
         pull-request:
           reason: "C6: no local surface lists this check, so it runs at pull-request only."
-    - id: scheduled-workflow-contracts
-      type: check
-      command:
-        executable: node
-        args:
-          - literal: --test
-          - literal: scripts/ayokoding-web-test-deploy-prod.test.mjs
-          - literal: scripts/ose-web-test-deploy-prod.test.mjs
-          - literal: scripts/non-product-full-quality.test.mjs
-      run-on:
-        pull-request:
-          reason: "C6: no local surface lists this check, so it runs at pull-request only."
     - id: format-staged
       type: mutation
       inputs:
@@ -564,37 +547,31 @@ gates:
       run-on:
         pull-request:
           reason: "Validate the tracked JavaScript toolchain against the adopted convention."
-    - id: js-toolchain-tests
-      type: check
-      command:
-        executable: node
-        args:
-          - { literal: --test }
-          - { literal: scripts/check-js-toolchain.test.mjs }
-      run-on:
-        pull-request:
-          reason: "Exercise the JavaScript toolchain validator's positive and negative cases."
-    - id: gate-contract-tests
-      type: check
-      command:
-        executable: node
-        args:
-          - { literal: --test }
-          - { literal: scripts/lint-gates.test.mjs }
-          - { literal: scripts/go-gate-inputs.test.mjs }
-      run-on:
-        pull-request:
-          reason: "Enforce the gate registry contract: the lint selectors, the lint-tool install order, the pull-request list that repository-policy replays, and the generated inputs of the Go gates."
-    - id: oxfmt-safe-tests
+    # One Node process runs every scripts/*.test.mjs file, so each test runs once. The coverage floor applies to the
+    # production scripts together and, through check-script-coverage.mjs, to each one; that check also fails when a
+    # tracked scripts/*.mjs is loaded by no test. This entry replaces the node-test entries that ran a subset of these
+    # files.
+    - id: scripts-coverage
       type: check
       command:
         executable: bash
         args:
           - literal: -c
-          - literal: "node --test scripts/oxfmt-safe-apply.test.mjs scripts/oxfmt-safe-config.test.mjs scripts/oxfmt-safe-css.test.mjs scripts/oxfmt-safe-entry.test.mjs scripts/oxfmt-safe-main.test.mjs scripts/oxfmt-safe-mirror.test.mjs scripts/oxfmt-safe-toolchain.test.mjs scripts/format-oxfmt-security.test.mjs && python3 -I -B scripts/test_oxfmt_safe_exchange.py"
+          - literal: "node --test --test-concurrency=2 --experimental-test-coverage --test-coverage-include='scripts/*.mjs' --test-coverage-exclude='scripts/*.test.mjs' --test-coverage-lines=99 --test-coverage-branches=99 --test-coverage-functions=99 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=local-tmp/scripts-coverage.lcov scripts/*.test.mjs && node scripts/check-script-coverage.mjs local-tmp/scripts-coverage.lcov"
       run-on:
         pull-request:
-          reason: "Exercise the safe Oxfmt wrapper: its config and CSS refusals, its mirror, and its copyback."
+          reason: "Run every Node test of scripts/ with a 99 percent floor for lines, branches, and functions, over all production scripts and over each one, and fail when a tracked script no test loads."
+    - id: oxfmt-safe-tests
+      type: check
+      command:
+        executable: python3
+        args:
+          - { literal: -I }
+          - { literal: -B }
+          - { literal: scripts/test_oxfmt_safe_exchange.py }
+      run-on:
+        pull-request:
+          reason: "Exercise the Python copyback helper of the safe Oxfmt wrapper; its Node suites run in scripts-coverage."
     - id: js-lint
       type: check
       command:
@@ -1037,6 +1014,16 @@ gates:
       run-on:
         pull-request:
           reason: "Every scenario in the whole specs corpus is bound to a unit test and bound or exempt at the other levels."
+    # Runs in the behaviour-coverage job, over every feature under specs/, beside the behaviour corpus check.
+    - id: exemption-proof
+      type: check
+      command:
+        executable: node
+        args:
+          - { literal: scripts/check-exemption-proofs.mjs }
+      run-on:
+        pull-request:
+          reason: "Every exemption names an alternative proof that resolves to an existing test at its level, and the e2e reasons table matches the features."
 
 extensions:
   software-development:

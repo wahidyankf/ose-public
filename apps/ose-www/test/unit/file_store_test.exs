@@ -139,37 +139,6 @@ defmodule OseWeb.FileStoreTest do
     assert %{adapter: FileStore} = FileStore.new()
   end
 
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is read from the directory named by OSE_WEB_CONTENT_DIR
-  test "reads updates from the handle's directory" do
-    files = %{
-      "/named/updates/2026-02-08-phase-0.md" =>
-        "---\ntitle: Phase 0 End\ndate: 2026-02-08T00:00:00Z\n---\n# Phase 0 End\n"
-    }
-
-    store = FileStore.new("/named", FakeFileSystem.io(files))
-
-    assert [%{slug: "2026-02-08-phase-0"}] = FileStore.list_updates(store)
-  end
-
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
-  test "section index files are not listed as updates" do
-    files = %{
-      "/c/updates/_index.md" => "---\ntitle: Project Updates\n---\n# Project Updates\n",
-      "/c/updates/2026-02-04-phase-1.md" =>
-        "---\ntitle: P1\ndate: 2026-02-04T00:00:00Z\n---\n# P1\n"
-    }
-
-    store = FileStore.new("/c", FakeFileSystem.io(files))
-
-    slugs =
-      store
-      |> FileStore.list_updates()
-      |> Enum.map(& &1.slug)
-
-    assert slugs == ["2026-02-04-phase-1"]
-    assert FileStore.get_page(store, "_index") == nil
-  end
-
   # Regression: a listed name that climbs out of the updates directory must never reach the reader.
   test "a listed name that climbs out of the updates directory is never read" do
     io = %{
@@ -200,5 +169,23 @@ defmodule OseWeb.FileStoreTest do
 
     assert FileStore.get_page(store, "../secret") == nil
     refute_received {:probed, _}
+  end
+
+  test "section index files are not listed as updates" do
+    files = %{
+      "/c/updates/_index.md" => "---\ntitle: Project Updates\n---\n# Project Updates\n",
+      "/c/updates/2026-02-04-phase-1.md" =>
+        "---\ntitle: P1\ndate: 2026-02-04T00:00:00Z\n---\n# P1\n"
+    }
+
+    store = FileStore.new("/c", FakeFileSystem.io(files))
+
+    slugs =
+      store
+      |> FileStore.list_updates()
+      |> Enum.map(& &1.slug)
+
+    assert slugs == ["2026-02-04-phase-1"]
+    assert FileStore.get_page(store, "_index") == nil
   end
 end

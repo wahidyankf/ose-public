@@ -8,8 +8,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { load } from "js-yaml";
+import { isEntryPoint } from "./entry-point.mjs";
 
-const root = path.resolve(import.meta.dirname, "..");
 const PNPM_PIN = /^pnpm@\d+\.\d+\.\d+$/u;
 const EXACT_VERSION = /^\d+\.\d+\.\d+$/u;
 const NODE_PIN = /^node\s*=\s*"(?<version>\d+\.\d+\.\d+)"\s*$/mu;
@@ -64,18 +64,20 @@ function fail(rule, message) {
 const GIT_OUTPUT_LIMIT = 67_108_864;
 
 /**
+ * @param {string} root
  * @returns {string[]}
  */
-function tracked() {
+function tracked(root) {
   const out = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: GIT_OUTPUT_LIMIT });
   return out.split("\0").filter((name) => name !== "");
 }
 
 /**
+ * @param {string} root
  * @param {string} name
  * @returns {string}
  */
-function read(name) {
+function read(root, name) {
   return readFileSync(path.join(root, name), "utf8");
 }
 
@@ -107,11 +109,12 @@ function parseRecord(text) {
 
 /**
  * The literal arguments of a repo-config gate, so a check can read the command the gate actually runs.
+ * @param {string} root
  * @param {string} id
  * @returns {unknown[]}
  */
-function gateArguments(id) {
-  const document = recordOf(load(read("repo-config.yml")));
+function gateArguments(root, id) {
+  const document = recordOf(load(read(root, "repo-config.yml")));
   const { entries } = recordOf(document.gates);
   const entry = Array.isArray(entries)
     ? entries.map((item) => recordOf(item)).find((item) => item.id === id)
@@ -121,10 +124,11 @@ function gateArguments(id) {
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  * @param {Readonly<Record<string, unknown>>} pkg
  */
-function checkPackage(files, pkg) {
+function checkPackage(root, files, pkg) {
   if (typeof pkg.packageManager !== "string" || !PNPM_PIN.test(pkg.packageManager)) {
     fail("1", "package.json packageManager must name one exact pnpm version");
   }
@@ -136,7 +140,7 @@ function checkPackage(files, pkg) {
       fail("2", `${other} is tracked`);
     }
   }
-  const workspace = files.includes("pnpm-workspace.yaml") ? read("pnpm-workspace.yaml") : "";
+  const workspace = files.includes("pnpm-workspace.yaml") ? read(root, "pnpm-workspace.yaml") : "";
   if (!MIN_RELEASE_AGE.test(workspace)) {
     fail("3", "pnpm-workspace.yaml must set minimumReleaseAge to 10080");
   }
@@ -149,7 +153,7 @@ function checkPackage(files, pkg) {
     }
   }
   // The strict profile runs through the js-lint gate, so the arguments of that gate are checked.
-  const lintArguments = gateArguments("js-lint");
+  const lintArguments = gateArguments(root, "js-lint");
   if (!lintArguments.includes("--type-aware") || !lintArguments.includes("--deny-warnings")) {
     fail("7", "the js-lint gate must pass --type-aware and --deny-warnings");
   }
@@ -166,16 +170,17 @@ function checkPackage(files, pkg) {
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  * @param {Readonly<Record<string, unknown>>} pkg
  * @returns {string | null}
  */
-function checkMise(files, pkg) {
+function checkMise(root, files, pkg) {
   if (!files.includes(".mise.toml")) {
     fail("6", ".mise.toml is not tracked");
     return null;
   }
-  const text = read(".mise.toml");
+  const text = read(root, ".mise.toml");
   const match = NODE_PIN.exec(text);
   if (!match?.groups?.version) {
     fail("6", ".mise.toml must pin node to one exact version");
@@ -195,24 +200,26 @@ function checkMise(files, pkg) {
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  */
-function checkTypeCheck(files) {
+function checkTypeCheck(root, files) {
   if (!files.includes("tsconfig.json")) {
     fail("15", "tsconfig.json is not tracked");
     return;
   }
   // The root tsconfig.json extends tsconfig.scripts.json, which holds the compiler options.
-  const rootConfig = parseRecord(read("tsconfig.json"));
+  const rootConfig = parseRecord(read(root, "tsconfig.json"));
   const options = recordOf(
-    parseRecord(read(typeof rootConfig.extends === "string" ? rootConfig.extends : "tsconfig.json")).compilerOptions,
+    parseRecord(read(root, typeof rootConfig.extends === "string" ? rootConfig.extends : "tsconfig.json"))
+      .compilerOptions,
   );
   for (const key of ["allowJs", "checkJs", "strict", "noUncheckedIndexedAccess"]) {
     if (options[key] !== true) {
       fail("15", `tsconfig.json must set compilerOptions.${key} to true`);
     }
   }
-  const repoConfig = read("repo-config.yml");
+  const repoConfig = read(root, "repo-config.yml");
   if (!repoConfig.includes("id: js-typecheck")) {
     fail("15", "repo-config.yml has no js-typecheck gate entry");
   }
@@ -397,7 +404,7 @@ function hippoPrefixWidth(part) {
   let run = false;
   const optionWidth = 2;
   while (index < part.length) {
-    const token = part[index] ?? "";
+    const token = String(part[index]);
     if (token === "run" && !run) {
       run = true;
       index += 1;
@@ -430,7 +437,7 @@ function timeoutPrefixWidth(part) {
   let index = 1;
   const optionWidth = 2;
   while (index < part.length) {
-    const token = part[index] ?? "";
+    const token = String(part[index]);
     if (token === "--") {
       index += 1;
       break;
@@ -769,9 +776,7 @@ function pnpmShortOption(option, prefix) {
   }
   // A value-taking short ends the option cluster; the attached remainder is its operand, never another flag.
   const cluster = /^-(?<flags>[rwyPDhv]*)(?<valued>[CF])?(?<attached>.*)$/u.exec(option);
-  const flags = cluster?.groups?.flags ?? "";
-  const valued = cluster?.groups?.valued;
-  const attached = cluster?.groups?.attached ?? "";
+  const { flags = "", valued, attached = "" } = { ...cluster?.groups };
   const separated = valued !== undefined && attached === "";
   const known =
     (valued === undefined ? flags !== "" && attached === "" : prefix || separated) && (prefix || !flags.includes("v"));
@@ -845,7 +850,7 @@ function pnpmUnfrozenInstall(part) {
   const consumeOptions = (previous, phase) => {
     let state = previous;
     while (part[index]?.startsWith("-") && part[index] !== "--") {
-      const option = part[index] ?? "";
+      const option = String(part[index]);
       const parsed = pnpmOption(option, part[index + 1], phase === "prefix");
       if (phase === "install-test" && !parsed.known) {
         break;
@@ -864,7 +869,7 @@ function pnpmUnfrozenInstall(part) {
   // Each of these prefixes may appear once, with options between them, in any order.
   const prefixes = new Set();
   while (index < part.length) {
-    const prefix = part[index] ?? "";
+    const prefix = String(part[index]);
     const kind = ["recursive", "multi", "m"].includes(prefix) ? "recursive" : prefix;
     if (!["recursive", "pm", "with"].includes(kind) || prefixes.has(kind)) {
       break;
@@ -905,7 +910,7 @@ function pnpmUnfrozenInstall(part) {
  */
 function checkInstallCommand(command, where) {
   for (const part of shellCommands(command)) {
-    if (["pnpm", "pn"].includes(part[0] ?? "") && pnpmUnfrozenInstall(part)) {
+    if (["pnpm", "pn"].includes(String(part[0])) && pnpmUnfrozenInstall(part)) {
       fail("4", `${where} installs without --frozen-lockfile`);
     }
     if ((part[0] === "npm" && ["ci", "install", "i"].includes(part[1] ?? "")) || part[0] === "yarn") {
@@ -958,8 +963,8 @@ const NODE_TOOL_LEAVES = new Set(["node", "nodejs"]);
  * @returns {boolean} Whether a literal tool name, with any version removed, is a Node.js name.
  */
 function isNodeTool(tool) {
-  const name = tool.split("@")[0] ?? "";
-  return NODE_TOOL_LEAVES.has(name.split(/[:/]/u).at(-1) ?? "");
+  const name = String(tool.split("@")[0]);
+  return NODE_TOOL_LEAVES.has(String(name.split(/[:/]/u).at(-1)));
 }
 
 /**
@@ -1032,7 +1037,7 @@ function isRetirementStep(step) {
  */
 function frozenPnpmInstall(part) {
   return (
-    ["pnpm", "pn"].includes(part[0] ?? "") &&
+    ["pnpm", "pn"].includes(String(part[0])) &&
     part.includes("--frozen-lockfile") &&
     part.some((token) => PNPM_INSTALL_COMMANDS.has(token)) &&
     !pnpmUnfrozenInstall(part)
@@ -1072,14 +1077,15 @@ function checkNodeProvisioning(where, steps) {
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  */
-function checkWorkflows(files) {
+function checkWorkflows(root, files) {
   for (const name of files.filter((file) => WORKFLOW.test(file))) {
     /** @type {unknown} */
     let document;
     try {
-      document = load(read(name));
+      document = load(read(root, name));
     } catch {
       fail("4", `${name} has invalid YAML`);
       continue;
@@ -1118,7 +1124,7 @@ function checkNodeImage(image, nodeVersion, where) {
     return;
   }
   const [tag, digest, ...extra] = image.slice(official[0].length).split("@");
-  const version = NODE_IMAGE_TAG.exec(tag ?? "")?.groups?.version;
+  const version = NODE_IMAGE_TAG.exec(String(tag))?.groups?.version;
   if (nodeVersion === null || version !== nodeVersion) {
     fail("14", `${where} names ${image}, not the .mise.toml node version`);
   }
@@ -1128,16 +1134,17 @@ function checkNodeImage(image, nodeVersion, where) {
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  * @param {string | null} nodeVersion
  */
-function checkDockerfiles(files, nodeVersion) {
+function checkDockerfiles(root, files, nodeVersion) {
   for (const name of files.filter(
     (file) => DOCKERFILE.test(file) && !/^apps\/ayokoding-www\/content\/[^/]+\/learn\/courses\//u.test(file),
   )) {
     /** @type {Set<string>} */
     const stages = new Set();
-    const lines = read(name)
+    const lines = read(root, name)
       .replaceAll(/\\\r?\n/gu, " ")
       .split("\n");
     for (const [index, line] of lines.entries()) {
@@ -1169,9 +1176,10 @@ function checkDockerfiles(files, nodeVersion) {
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  */
-function checkSources(files) {
+function checkSources(root, files) {
   for (const name of files) {
     if (SUPPRESSION_FILE.test(name)) {
       fail("8", `${name} is a bulk suppression or baseline file`);
@@ -1179,7 +1187,7 @@ function checkSources(files) {
     if (!SOURCE.test(name)) {
       continue;
     }
-    for (const [index, line] of read(name).split("\n").entries()) {
+    for (const [index, line] of read(root, name).split("\n").entries()) {
       if (DIRECTIVE.test(line) && !DIRECTIVE_FORM.test(line)) {
         fail("8", `${name}:${index + 1} is a disable directive without one rule and a reason`);
       }
@@ -1196,7 +1204,7 @@ function checkSources(files) {
  */
 function headingAbove(lines, index) {
   for (let above = index - 1; above >= 0; above -= 1) {
-    const text = lines[above] ?? "";
+    const text = String(lines[above]);
     const heading = CLASS_HEADING.exec(text);
     if (heading?.groups?.letter !== undefined) {
       return heading.groups.letter;
@@ -1221,26 +1229,27 @@ function headingAbove(lines, index) {
  * @param {string} where
  */
 function checkReason(lines, index, where) {
-  const reason = lines[index - 1] ?? "";
+  const reason = String(lines[index - 1]);
   if (!COMMENT.test(reason) || LABEL_HEADING.test(reason)) {
     fail("13", `${where} has no one-line reason directly above it`);
     return;
   }
-  const before = lines[index - REASON_GAP] ?? "";
+  const before = String(lines[index - REASON_GAP]);
   if (COMMENT.test(before) && !LABEL_HEADING.test(before)) {
     fail("13", `${where} has a reason that runs past one line`);
   }
 }
 
 /**
+ * @param {string} root
  * @param {readonly string[]} files
  */
-function checkOxlintConfig(files) {
+function checkOxlintConfig(root, files) {
   if (!files.includes(".oxlintrc.json")) {
     fail("7", ".oxlintrc.json is not tracked");
     return;
   }
-  const lines = read(".oxlintrc.json").split("\n");
+  const lines = read(root, ".oxlintrc.json").split("\n");
   const categories = /"categories":\s*\{(?<body>[^}]*)\}/u.exec(lines.join("\n"))?.groups?.body ?? "";
   for (const category of CATEGORIES) {
     if (!new RegExp(`"${category}":\\s*"error"`, "u").test(categories)) {
@@ -1278,18 +1287,19 @@ function checkOxlintConfig(files) {
 /**
  * Each version literal that a script or a Dockerfile repeats must equal its source, so a bump that misses one fails
  * here rather than in a production build.
+ * @param {string} root
  * @param {readonly string[]} files
  * @param {string | null} nodeVersion
  * @param {string} pnpmVersion
  */
-function checkVersionLiterals(files, nodeVersion, pnpmVersion) {
+function checkVersionLiterals(root, files, nodeVersion, pnpmVersion) {
   const names = files.filter(
     (file) =>
       file === "scripts/vercel-toolchain.sh" ||
       (DOCKERFILE.test(file) && !/^apps\/ayokoding-www\/content\/[^/]+\/learn\/courses\//u.test(file)),
   );
   for (const name of names) {
-    const text = read(name);
+    const text = read(root, name);
     for (const match of text.matchAll(NODE_LITERAL)) {
       if (match.groups?.version !== nodeVersion) {
         fail("6", `${name} pins Node.js ${match.groups?.version}, not the .mise.toml version`);
@@ -1303,28 +1313,43 @@ function checkVersionLiterals(files, nodeVersion, pnpmVersion) {
   }
 }
 
-const files = tracked();
-const pkg = parseRecord(read("package.json"));
-checkPackage(files, pkg);
-const nodeVersion = checkMise(files, pkg);
-checkWorkflows(files);
-checkDockerfiles(files, nodeVersion);
-const packageManager = typeof pkg.packageManager === "string" ? pkg.packageManager : "";
-checkVersionLiterals(files, nodeVersion, packageManager.replace(/^pnpm@/u, ""));
-checkSources(files);
-checkOxlintConfig(files);
-checkTypeCheck(files);
-for (const name of files.filter((file) => FORMATTER_FILE.test(file))) {
-  fail("9", `${name} configures a formatter or linter the convention retires`);
+/**
+ * Run every rule over the tracked files of a checkout. The failures are returned, so the caller decides how to report them.
+ * @param {string} root - the checkout to judge
+ * @returns {{ files: number, failures: string[] }}
+ */
+export function checkToolchain(root) {
+  failures.length = 0;
+  const files = tracked(root);
+  const pkg = parseRecord(read(root, "package.json"));
+  checkPackage(root, files, pkg);
+  const nodeVersion = checkMise(root, files, pkg);
+  checkWorkflows(root, files);
+  checkDockerfiles(root, files, nodeVersion);
+  const packageManager = typeof pkg.packageManager === "string" ? pkg.packageManager : "";
+  checkVersionLiterals(root, files, nodeVersion, packageManager.replace(/^pnpm@/u, ""));
+  checkSources(root, files);
+  checkOxlintConfig(root, files);
+  checkTypeCheck(root, files);
+  for (const name of files.filter((file) => FORMATTER_FILE.test(file))) {
+    fail("9", `${name} configures a formatter or linter the convention retires`);
+  }
+  return { files: files.length, failures: [...failures] };
 }
 
-if (failures.length > 0) {
-  for (const failure of failures) {
-    process.stderr.write(`${failure}\n`);
+if (isEntryPoint(import.meta.filename)) {
+  // The checkout is the root unless the caller names another directory, which the test suite does for its fixtures.
+  const checkout =
+    process.argv[2] === undefined ? path.resolve(import.meta.dirname, "..") : path.resolve(process.argv[2]);
+  const { files, failures: found } = checkToolchain(checkout);
+  if (found.length > 0) {
+    for (const failure of found) {
+      process.stderr.write(`${failure}\n`);
+    }
+    process.exitCode = 1;
+  } else {
+    process.stdout.write(
+      `js-toolchain: rules 1-3, 6-9, 14, and 15 hold, and rule 4 install checks and rule 13 heading, reason, and scope checks hold, over ${files} tracked files\n`,
+    );
   }
-  process.exitCode = 1;
-} else {
-  process.stdout.write(
-    `js-toolchain: rules 1-3, 6-9, 14, and 15 hold, and rule 4 install checks and rule 13 heading, reason, and scope checks hold, over ${files.length} tracked files\n`,
-  );
 }

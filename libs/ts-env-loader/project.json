@@ -51,25 +51,12 @@
       },
       "cache": true,
       "inputs": [
+        "{workspaceRoot}/scripts/next-with-port.mjs",
         "{projectRoot}/src/**/*",
         "{projectRoot}/tests/integration/**/*",
         "{projectRoot}/vitest.integration.config.ts"
       ],
       "outputs": ["{projectRoot}/coverage"]
-    },
-    "test:e2e": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "pnpm exec vitest run --config vitest.e2e.config.ts",
-        "cwd": "libs/ts-env-loader"
-      },
-      "cache": true,
-      "inputs": [
-        "{workspaceRoot}/scripts/next-with-port.mjs",
-        "{projectRoot}/src/**/*",
-        "{projectRoot}/tests/e2e/**/*",
-        "{projectRoot}/vitest.e2e.config.ts"
-      ]
     },
     "test:quick": {
       "executor": "nx:run-commands",
@@ -104,8 +91,6 @@
         "{workspaceRoot}/libs/ts-env-loader/vitest.config.ts",
         "{workspaceRoot}/libs/ts-env-loader/tests/integration/**/*.{ts,tsx,fs}",
         "{workspaceRoot}/libs/ts-env-loader/vitest.integration.config.ts",
-        "{workspaceRoot}/libs/ts-env-loader/tests/e2e/**/*.{ts,tsx,fs}",
-        "{workspaceRoot}/libs/ts-env-loader/vitest.e2e.config.ts",
         "{workspaceRoot}/repo-config.yml",
         "{workspaceRoot}/rhino.lock",
         "{workspaceRoot}/specs/**/*",

@@ -31,43 +31,6 @@ defmodule OseWeb.ContentPagesTest do
     %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}, live_action: action}}
   end
 
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The About page renders at /about with its title and content
-  test "about live loads the about page with title and headings", %{store: store} do
-    page = PageLive.about_page(store)
-
-    assert page.title == "About OSE Platform"
-
-    html =
-      %{live_action: :about, page: page}
-      |> PageLive.render()
-      |> rendered_to_string()
-
-    assert html =~ "<h1>About OSE Platform</h1>"
-    assert html =~ "Mission body."
-    refute html =~ "<h2>Mission</h2>"
-    refute html =~ "<h2>Principles</h2>"
-  end
-
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first
-  test "updates live lists published updates newest first", %{store: store} do
-    updates = PageLive.updates_list(store, false)
-
-    assert Enum.map(updates, & &1.slug) == ["2026-02-06-phase-2", "2026-02-04-phase-1"]
-
-    html =
-      %{live_action: :updates, updates: updates}
-      |> PageLive.render()
-      |> rendered_to_string()
-
-    assert html =~ "Phase 2 End"
-    assert html =~ "Phase 1 End"
-  end
-
-  # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Opening an unknown update URL returns 404
-  test "unknown update slug loads nothing", %{store: store} do
-    assert PageLive.update_page("no-such-update", store) == nil
-  end
-
   test "mount assigns the about page from the configured store" do
     assert {:ok, socket} = PageLive.mount(%{}, %{}, socket_for(:about))
     assert socket.assigns.page.title == "About OSE Platform"

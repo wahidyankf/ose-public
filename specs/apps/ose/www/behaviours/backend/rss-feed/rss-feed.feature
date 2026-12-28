@@ -63,9 +63,9 @@ Feature: RSS Feed
   # Behaviour: OSE-WEB-005
   Scenario: The feed is served as application/xml like the reference feed
     When a visitor requests the path "/feed.xml"
-    Then the path response content type starts with "application/xml"
+    Then the path response content type is "application/xml"
 
   # Behaviour: OSE-WEB-005
   Scenario: The feed response is cacheable
     When a visitor requests the path "/feed.xml"
-    Then the path response has a max-age of at least 3600 seconds
+    Then the path response has a max-age of 3600 seconds

@@ -3,6 +3,8 @@ Feature: Runtime listener port resolution
   I want one precedence rule for the listener port across every app in the repository
   So that the same flag and the same prefixed variable move the port in local development and in a container alike
 
+  # Exemption(e2e): a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level; alternative-proof: ts-env-loader:test:integration / tests/integration/port-resolver.integration.test.ts A port resolves from the highest source that supplies one
+  @e2e-exempt
   # Behaviour: OAW-030
   # Behaviour: OWW-012
   # Behaviour: OSA-003
@@ -22,6 +24,8 @@ Feature: Runtime listener port resolution
       |           | 4000     | 4000     |
       |           |          | 3100     |
 
+  # Exemption(e2e): a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level; alternative-proof: ts-env-loader:test:integration / tests/integration/port-resolver.integration.test.ts A bare PORT variable never moves the listener
+  @e2e-exempt
   # Behaviour: TEL-012
   Scenario: A bare PORT variable never moves the listener
     Given the app declares the prefixed variable "OSE_WWW_PORT" with fallback 3100
@@ -30,6 +34,8 @@ Feature: Runtime listener port resolution
     When the port resolves with no "--port" flag
     Then the resolved port is 3100
 
+  # Exemption(e2e): a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level; alternative-proof: ts-env-loader:test:integration / tests/integration/port-resolver.integration.test.ts A blank value at a tier falls through to the next tier
+  @e2e-exempt
   Scenario Outline: A blank value at a tier falls through to the next tier
     Given the app declares the prefixed variable "OSE_WWW_PORT" with fallback 3100
     And the environment sets "OSE_WWW_PORT" to "<envValue>"
@@ -42,6 +48,8 @@ Feature: Runtime listener port resolution
       |           |          | 3100     |
       | 5000      |          | 5000     |
 
+  # Exemption(e2e): a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level; alternative-proof: ts-env-loader:test:integration / tests/integration/port-resolver.integration.test.ts A malformed port is rejected with an error naming its source and the valid range
+  @e2e-exempt
   # Behaviour: TEL-016
   Scenario Outline: A malformed port is rejected with an error naming its source and the valid range
     Given the app declares the prefixed variable "OSE_WWW_PORT" with fallback 3100
@@ -63,6 +71,8 @@ Feature: Runtime listener port resolution
       | --port       | +3100     |            |
       | OSE_WWW_PORT |           | not-a-port |
 
+  # Exemption(e2e): a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level; alternative-proof: ts-env-loader:test:integration / tests/integration/port-resolver.integration.test.ts An out-of-range compiled-in fallback is caught at startup
+  @e2e-exempt
   # Behaviour: TEL-017
   Scenario: An out-of-range compiled-in fallback is caught at startup
     Given the app declares the prefixed variable "OSE_WWW_PORT" with fallback 70000
@@ -70,6 +80,8 @@ Feature: Runtime listener port resolution
     When the port resolves with no "--port" flag
     Then resolution throws, naming "OSE_WWW_PORT" and the valid range
 
+  # Exemption(e2e): a library has no deployed process of its own; the real-process run of the port wrapper is at the integration level; alternative-proof: ts-env-loader:test:integration / tests/integration/port-resolver.integration.test.ts A whitespace-only flag or variable is blank and falls through to the next tier
+  @e2e-exempt
   # Behaviour: TEL-014
   Scenario: A whitespace-only flag or variable is blank and falls through to the next tier
     Given the app declares the prefixed variable "OSE_WWW_PORT" with fallback 3100

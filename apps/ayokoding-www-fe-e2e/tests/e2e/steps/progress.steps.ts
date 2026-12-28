@@ -487,6 +487,7 @@ Then("the existing site's saved progress remains unchanged", async ({ page }: Pr
 
 // An extension counts its own finished courses, and each core phase and extension line reads its status word from them
 // (AYB-064). The same rows the core phase step counts are used, so the expected word follows the reader's record.
+// @scenario specs/apps/ayokoding/www/behaviours/learning-progress/browser-progress.feature: An extension summary counts the courses the reader has finished
 
 Then("each extension summary counts the courses the reader has finished", async ({ page }: ProgressFixtures) => {
   const extensions = page.locator("details[data-extension]");
@@ -499,6 +500,19 @@ Then("each extension summary counts the courses the reader has finished", async 
   );
 });
 
+// @scenario specs/apps/ayokoding/www/behaviours/learning-progress/browser-progress.feature: A phase line reads its status word, icon, and meter from its count
+// The meter fills to FULL_PERCENT of the phase's completed share, as progress.ts computes it.
+const FULL_PERCENT = 100;
+const phaseStates = ["not-started", "in-progress", "done"] as const;
+
+// PhaseStateOf names the state a phase line shows for its completed count, as progress.ts chooses it.
+function phaseStateOf(finished: number, total: number): (typeof phaseStates)[number] {
+  if (finished === 0) {
+    return "not-started";
+  }
+  return finished === total ? "done" : "in-progress";
+}
+
 Then(
   "each phase line reads {string}, {string}, or {string} from its completed courses",
   async ({ page }: ProgressFixtures, notStarted: string, inProgress: string, done: string) => {
@@ -506,10 +520,27 @@ Then(
     const containerCount = await containers.count();
     await Promise.all(
       Array.from({ length: containerCount }, async (_, index): Promise<void> => {
-        const { done: finished, total } = await countDone(containers.nth(index).locator("li[data-course]"));
+        const phase = containers.nth(index);
+        const { done: finished, total } = await countDone(phase.locator("li[data-course]"));
         const startedLabel = finished === total ? done : inProgress;
         const expected = finished === 0 ? notStarted : startedLabel;
-        await expect(containers.nth(index).locator("[data-phase-status]").first()).toHaveText(expected);
+        await expect(phase.locator("[data-phase-status]").first()).toHaveText(expected);
+        // The status word, the icon of its state, and the meter fill come from the same count, so each must follow it.
+        const state = phaseStateOf(finished, total);
+        await expect(phase.locator("[data-phase-line]").first()).toHaveAttribute("data-phase-status-state", state);
+        await Promise.all(
+          phaseStates.map(async (iconState): Promise<void> => {
+            const icon = phase.locator(`[data-phase-icon="${iconState}"]`).first();
+            await (iconState === state
+              ? expect(icon).not.toHaveAttribute("hidden")
+              : expect(icon).toHaveAttribute("hidden", ""));
+          }),
+        );
+        const width = total > 0 ? (finished / total) * FULL_PERCENT : 0;
+        await expect(phase.locator("[data-phase-fill]").first()).toHaveAttribute(
+          "style",
+          new RegExp(`width: ${width}%`, "u"),
+        );
       }),
     );
   },
@@ -972,6 +1003,7 @@ Then(
 
 // P8T-23 (DWT-013): the course landing status word carries the icon of its state, and the icon follows the word as the
 // progress changes. Behaviour: AYB-115.
+// @scenario specs/apps/ayokoding/www/behaviours/learning-progress/browser-progress.feature: The course landing status shows the icon of its state
 const courseIconStates: Record<string, string> = {
   circle: "not-started",
   "dashed circle": "in-progress",

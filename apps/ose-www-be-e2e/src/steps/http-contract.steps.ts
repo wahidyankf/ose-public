@@ -118,6 +118,14 @@ Then("the path response content type starts with {string}", async ({}: object, p
   );
 });
 
+Then("the path response content type is {string}", async ({}: object, contentType: string) => {
+  expect(recorded().headers["content-type"]).toBe(contentType);
+});
+
+Then("the path response has a max-age of {int} seconds", async ({}: object, seconds: number) => {
+  expect(recorded().headers["cache-control"]).toBe(`public, max-age=${seconds}`);
+});
+
 Then("the path response has a max-age of at least {int} seconds", async ({}: object, seconds: number) => {
   const match = /max-age=(?<seconds>\d+)/u.exec(recorded().headers["cache-control"] ?? "");
   expect(match).not.toBeNull();

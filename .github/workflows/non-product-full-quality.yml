@@ -58,7 +58,7 @@ jobs:
       - name: Run every applicable non-product Integration target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:integration
-          --projects=ts-env-loader,ose-www,ose-www-be-e2e,ose-www-fe-e2e
+          --projects=ts-env-loader,ts-web-ui,ose-www,ose-www-be-e2e,ose-www-fe-e2e
           --parallel=1
 
   e2e:
@@ -80,5 +80,5 @@ jobs:
       - name: Run every applicable non-product E2E target
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run-many -t test:e2e
-          --projects=ts-env-loader,ts-web-ui,ayokoding-www,ayokoding-www-be-e2e,ayokoding-www-fe-e2e,ose-www-be-e2e,ose-www-fe-e2e
+          --projects=ayokoding-www,ayokoding-www-be-e2e,ayokoding-www-fe-e2e,ose-www-be-e2e,ose-www-fe-e2e
           --parallel=1

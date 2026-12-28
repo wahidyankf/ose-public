@@ -1,6 +1,9 @@
 import type { JSX } from "react/jsx-runtime";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { describeFeature, loadFeature } from "@amiceli/vitest-cucumber";
+import { screen, fireEvent } from "@testing-library/react";
+import { mountAcrossSteps } from "#ui-test/scenario-support";
+import type { FeatureView, StepView } from "#ui-test/scenario-views";
+import { expect } from "vitest";
 import { Command, CommandInput, CommandList, CommandEmpty, CommandItem } from "#ui/primitives/command";
 
 const EMPTY_COMMAND_MESSAGE = "No matching commands";
@@ -35,34 +38,59 @@ function Palette({
   );
 }
 
-describe("Command palette scenarios", () => {
+const feature = await loadFeature(
+  `${import.meta.dirname}/../../../../../../specs/libs/ts-web-ui/behaviours/command/command.feature`,
+);
+
+describeFeature(feature, ({ Scenario }: FeatureView) => {
   // @scenario specs/libs/ts-web-ui/behaviours/command/command.feature: A command palette filters items as the user types and runs the chosen item
-  it("filters items as the user types and runs the chosen item", () => {
-    const chosen: string[] = [];
-    render(
-      <Palette
-        onChoose={(item) => {
-          chosen.push(item);
-        }}
-      />,
-    );
+  Scenario(
+    "A command palette filters items as the user types and runs the chosen item",
+    ({ Given, When, Then }: StepView) => {
+      const chosen: string[] = [];
 
-    fireEvent.change(screen.getByPlaceholderText("Type a command..."), { target: { value: "set" } });
+      Given('a command palette lists the items "Home", "Settings", and "Sign out"', () => {
+        mountAcrossSteps(
+          <Palette
+            onChoose={(item) => {
+              chosen.push(item);
+            }}
+          />,
+        );
+      });
 
-    expect(screen.queryByRole("option", { name: "Home" })).toBeNull();
-    expect(screen.getByRole("option", { name: "Settings" })).toBeTruthy();
-    expect(screen.queryByRole("option", { name: "Sign out" })).toBeNull();
+      When('the user types "set" into the command palette', () => {
+        fireEvent.change(screen.getByPlaceholderText("Type a command..."), { target: { value: "set" } });
+      });
 
-    fireEvent.click(screen.getByRole("option", { name: "Settings" }));
-    expect(chosen).toEqual(["Settings"]);
-  });
+      Then('only the item "Settings" is listed', () => {
+        expect(screen.queryByRole("option", { name: "Home" })).toBeNull();
+        expect(screen.getByRole("option", { name: "Settings" })).toBeTruthy();
+        expect(screen.queryByRole("option", { name: "Sign out" })).toBeNull();
+      });
+
+      When('the user chooses the item "Settings"', () => {
+        fireEvent.click(screen.getByRole("option", { name: "Settings" }));
+      });
+
+      Then('the chosen item is "Settings"', () => {
+        expect(chosen).toEqual(["Settings"]);
+      });
+    },
+  );
 
   // @scenario specs/libs/ts-web-ui/behaviours/command/command.feature: A command palette shows its empty message when nothing matches
-  it("shows its empty message when nothing matches", () => {
-    render(<Palette />);
+  Scenario("A command palette shows its empty message when nothing matches", ({ Given, When, Then }: StepView) => {
+    Given('a command palette lists the items "Home", "Settings", and "Sign out"', () => {
+      mountAcrossSteps(<Palette />);
+    });
 
-    fireEvent.change(screen.getByPlaceholderText("Type a command..."), { target: { value: "zzz" } });
+    When('the user types "zzz" into the command palette', () => {
+      fireEvent.change(screen.getByPlaceholderText("Type a command..."), { target: { value: "zzz" } });
+    });
 
-    expect(screen.getByText("No matching commands")).toBeTruthy();
+    Then('the empty message "No matching commands" is shown', () => {
+      expect(screen.getByText("No matching commands")).toBeTruthy();
+    });
   });
 });

@@ -35,8 +35,8 @@ The canonical corpus is `specs/libs/ts-env-loader/behaviours/`. `test:unit` runs
 adapter against an injected in-memory `TierEnvPort`; `test:integration` exercises isolated real
 temporary files and dotenv loading. `test:behaviour:coverage` validates all three Gherkin adapters
 statically.
-The manually selected `test:e2e` target implements the applicable port-resolution scenarios through
-the repository's `scripts/next-with-port.mjs` public process boundary and a synthetic standalone
-server fixture. Tier-file scenarios are E2E-exempt because that public wrapper never invokes the
-library loader; their named Integration proof uses isolated real files. Neither Integration nor
-E2E runs through `test:quick`.
+The `test:integration` target implements the applicable port-resolution scenarios through the repository's
+`scripts/next-with-port.mjs` public process boundary and a synthetic standalone server fixture. The library has no
+deployed process, so those scenarios are E2E-exempt and their Integration proof is this real-process run. Tier-file
+scenarios are E2E-exempt because that public wrapper never invokes the library loader; their named Integration proof
+uses isolated real files. `test:integration` does not run through `test:quick`.

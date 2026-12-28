@@ -34,3 +34,14 @@ for (const value of [
   test(`rejects unsafe sorting ${JSON.stringify(value)}`, () =>
     assert.throws(() => validateConfig({ sortTailwindcss: value })));
 }
+
+test("refuses a boolean Tailwind option given as text, a non-object config, plugins, and non-array overrides", () => {
+  const sorting = { stylesheet: "a.css" };
+  assert.throws(
+    () => validateConfig({ sortTailwindcss: { ...sorting, preserveDuplicates: "yes" } }),
+    /preserveDuplicates/u,
+  );
+  assert.throws(() => validateConfig(null), /Invalid Oxfmt config/u);
+  assert.throws(() => validateConfig({ plugins: [], sortTailwindcss: sorting }), /Executable formatter plugins/u);
+  assert.throws(() => validateConfig({ sortTailwindcss: sorting, overrides: {} }), /Invalid overrides/u);
+});

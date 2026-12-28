@@ -1,7 +1,8 @@
 # ayokoding-www-be-e2e
 
-Playwright `playwright-bdd` home for the HTTP boundary of the Go web app. It runs the nine HTTP-only feature files of the
-corpus in `specs/apps/ayokoding/www/behaviours/` through `request` only. It has no browser project.
+Playwright `playwright-bdd` home for the HTTP boundary of the Go web app. It runs the nine HTTP-only feature files and
+the operations readiness file of the corpus in `specs/apps/ayokoding/www/behaviours/` through `request` only. It has no
+browser project.
 
 ## Targets
 
@@ -27,7 +28,8 @@ Layers this home omits, and why:
 
 The home consumes `specs/apps/ayokoding/www/behaviours/`. It owns no corpus.
 
-- `playwright.real-corpus.config.ts` binds the nine HTTP-only files, `not @fixture`.
+- `playwright.real-corpus.config.ts` binds the nine HTTP-only files and `operations/operational-readiness.feature`, with
+  `not @fixture and not @e2e-exempt`.
 - `playwright.fixture.config.ts` binds the same nine files, `@fixture and not @fixture-unavailable`. It runs the parity
   fixture. Its `http-specs` project runs the request-level `htmx-fragments.spec.ts` over the same fixture, with no browser,
   and `crawl.spec.ts`, which runs the crawler against its own local stub server.
@@ -40,6 +42,10 @@ The nine files are `content/content-rendering-http.feature`, `navigation/routes-
 and the later-unit files `content/content-tree-routes.feature`, `navigation/url-compatibility.feature`,
 `navigation/entry-pages-http.feature`, `discovery/http-caching.feature`. A file that a later unit creates matches nothing
 until it exists.
+
+The operations readiness file belongs to the real-corpus config alone. Its loading-catalog scenario is `@e2e-exempt`:
+the binary loads its content before it listens, so no request reaches that state. `ayokoding-www:test:integration`
+proves it in `tests/integration/readiness_loading_test.go`.
 
 ## Server and settings
 

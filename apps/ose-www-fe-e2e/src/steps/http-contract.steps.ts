@@ -119,6 +119,20 @@ then(
 );
 
 then(
+  "the path response content type is {string}",
+  ({ request: _request }: { readonly request: APIRequestContext }, contentType: string) => {
+    expect(recorded().headers["content-type"]).toBe(contentType);
+  },
+);
+
+then(
+  "the path response has a max-age of {int} seconds",
+  ({ request: _request }: { readonly request: APIRequestContext }, seconds: number) => {
+    expect(recorded().headers["cache-control"]).toBe(`public, max-age=${seconds}`);
+  },
+);
+
+then(
   "the path response has a max-age of at least {int} seconds",
   ({ request: _request }: { readonly request: APIRequestContext }, seconds: number) => {
     const match = /max-age=(?<seconds>\d+)/u.exec(recorded().headers["cache-control"] ?? "");

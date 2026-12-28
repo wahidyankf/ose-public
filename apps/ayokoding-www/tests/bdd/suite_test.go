@@ -1,6 +1,7 @@
-// Package bdd runs the web-contract corpus through the unit and e2e
-// drivers. The integration driver owns tests/bdd-integration, which runs the
-// corpus except browser-progress (bound by name in the Playwright home).
+// Package bdd runs the web-contract corpus through the unit driver. The
+// integration driver owns tests/bdd-integration, which runs the real binary.
+// The end-to-end boundary is the Playwright homes: the Go suite no longer runs
+// the corpus against the built binary.
 package bdd_test
 
 import (
@@ -39,12 +40,11 @@ import (
 // @scenario specs/apps/ayokoding/www/behaviours/tools/ai-benchmark.feature: *
 // @scenario specs/apps/ayokoding/www/behaviours/tools/cost-of-living-calculator.feature: *
 
-// TestContract runs the web-contract corpus through the driver the
-// AYOKODING_BDD_ADAPTER environment names.
-//
-//nolint:paralleltest // under the e2e adapter it sets the shared glue.SuiteBinary and binds the fixed test port 3191
+// TestContract runs the web-contract corpus through the unit driver. The
+// AYOKODING_BDD_ADAPTER environment may name only the unit adapter here.
 func TestContract(t *testing.T) {
-	adapter, binary := glue.RequestedAdapter()
+	t.Parallel()
+	adapter, _ := glue.RequestedAdapter()
 	if adapter == "" {
 		adapter = "unit"
 	}
@@ -52,12 +52,6 @@ func TestContract(t *testing.T) {
 	switch adapter {
 	case "unit":
 		driver = glue.UnitDriver{}
-	case "e2e":
-		if binary == "" {
-			t.Fatal("AYOKODING_BIN is empty")
-		}
-		glue.SuiteBinary = binary
-		driver = &glue.BinaryDriver{Binary: binary}
 	default:
 		t.Fatalf("unknown BDD adapter %q for this suite", adapter)
 	}

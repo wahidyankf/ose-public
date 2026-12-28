@@ -15,6 +15,7 @@ AYOKODING_WEB_PORT=3200 go run ./cmd/ayokoding-www
 Flags override variables: `--port` over `AYOKODING_WEB_PORT`, `--site-url` over `AYOKODING_WEB_SITE_URL`, and `--fixture` over `AYOKODING_WEB_FIXTURE`. Bare `PORT` is ignored. Test servers use `AYOKODING_WEB_PORT=3191`.
 
 - `AYOKODING_WEB_PORT`: listen port, default 3102.
+- `AYOKODING_WEB_HOST`: IPv4 or IPv6 bind address, default `127.0.0.1`. The container image sets `0.0.0.0` so a published port is reachable. Any other value, including a name or a host with a port, stops startup.
 - `AYOKODING_WEB_SITE_URL`: origin for the sitemap, feed, robots `Sitemap` line, and canonical and alternate links, default `https://www.ayokoding.com`. It must be an absolute http or https origin with no path, query, fragment, or user information (one trailing slash is accepted). An invalid origin stops startup, and its message names the setting.
 - `AYOKODING_WEB_CONTENT_DIR` and `AYOKODING_WEB_MANIFESTS_DIR`: roots of the real corpus, which the launcher serves by default from the repository root. An unreadable root stops startup before the listener opens; the server never falls back to the fixture.
 - `AYOKODING_WEB_FIXTURE`: `parity` or `unavailable-catalog`. The canned fixture is served only when selected, for owned tests and authoring.

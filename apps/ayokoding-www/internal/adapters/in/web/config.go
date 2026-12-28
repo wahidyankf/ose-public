@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"net"
 	"net/url"
 	"path"
 	"strconv"
@@ -15,6 +16,9 @@ const (
 	DefaultPort = 3102
 	TestPort    = 3191
 )
+
+// DefaultHost is the address the listener binds when no setting names another. Loopback keeps the deployed VM where it is.
+const DefaultHost = "127.0.0.1"
 
 // DefaultSiteURL is the public origin every absolute discovery URL is built from when no setting names another.
 const DefaultSiteURL = "https://www.ayokoding.com"
@@ -33,7 +37,9 @@ const (
 // Config is the validated runtime configuration. Fixture is empty when no
 // fixture is selected, and the launcher then serves the real corpus.
 type Config struct {
-	Port    int
+	Port int
+	// Host is the IP address the listener binds. A container sets 0.0.0.0 so its published port is reachable.
+	Host    string
 	Fixture string
 	// SiteURL is the origin every absolute URL is built from. The launcher validates it; NewServer defaults it.
 	SiteURL string
@@ -56,6 +62,25 @@ func parsePort(source, value string) (int, error) {
 		return 0, &invalidPortError{source: source, value: value}
 	}
 	return port, nil
+}
+
+// invalidHostError reports a bind address that is not an IPv4 or IPv6 address literal.
+type invalidHostError struct {
+	source string
+	value  string
+}
+
+func (e *invalidHostError) Error() string {
+	return fmt.Sprintf("invalid %s %q: want an IPv4 or IPv6 address literal", e.source, e.value)
+}
+
+// parseHost validates one bind address and returns its canonical text.
+func parseHost(source, value string) (string, error) {
+	ip := net.ParseIP(strings.TrimSpace(value))
+	if ip == nil {
+		return "", &invalidHostError{source: source, value: value}
+	}
+	return ip.String(), nil
 }
 
 // invalidSiteURLError reports a site origin that is not an absolute http or https origin.
@@ -96,8 +121,11 @@ func ResolveConfig(args []string, environment Environment) (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
-	cfg := Config{Port: DefaultPort, SiteURL: DefaultSiteURL}
+	cfg := Config{Port: DefaultPort, Host: DefaultHost, SiteURL: DefaultSiteURL}
 	if cfg.Port, err = resolvePort(flags, environment); err != nil {
+		return Config{}, err
+	}
+	if cfg.Host, err = resolveHost(environment); err != nil {
 		return Config{}, err
 	}
 	if cfg.SiteURL, err = resolveSiteURL(flags, environment); err != nil {
@@ -160,6 +188,14 @@ func resolvePort(flags launcherFlags, environment Environment) (int, error) {
 		return parsePort("AYOKODING_WEB_PORT", value)
 	}
 	return DefaultPort, nil
+}
+
+// resolveHost takes AYOKODING_WEB_HOST, then the loopback default. No command-line flag names the host.
+func resolveHost(environment Environment) (string, error) {
+	if value, ok := environment("AYOKODING_WEB_HOST"); ok {
+		return parseHost("AYOKODING_WEB_HOST", value)
+	}
+	return DefaultHost, nil
 }
 
 // resolveSiteURL takes --site-url, then AYOKODING_WEB_SITE_URL, then the default origin.

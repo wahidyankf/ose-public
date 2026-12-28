@@ -138,6 +138,27 @@ func TestRunReportsListenFailure(t *testing.T) {
 	}
 }
 
+// TestRunListensOnConfiguredHost binds the address the environment names, so a container can accept traffic on its network.
+func TestRunListensOnConfiguredHost(t *testing.T) {
+	t.Parallel()
+	var stderr bytes.Buffer
+	process := testHost(&stderr, func(address string) (net.Listener, error) {
+		if address != "0.0.0.0:3300" {
+			t.Fatalf("listen address = %q, want 0.0.0.0:3300", address)
+		}
+		return nil, errors.New("address in use")
+	}, quietNotify)
+	process.environment = func(key string) (string, bool) {
+		if key == "AYOKODING_WEB_HOST" {
+			return "0.0.0.0", true
+		}
+		return "", false
+	}
+	if status := run([]string{"--port", "3300", "--fixture", "parity"}, process); status != 1 {
+		t.Fatalf("status = %d, want 1 when the listener cannot bind", status)
+	}
+}
+
 func TestRunServesUntilShutdown(t *testing.T) {
 	t.Parallel()
 	var stderr bytes.Buffer

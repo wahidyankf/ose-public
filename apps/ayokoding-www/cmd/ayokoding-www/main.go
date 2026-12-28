@@ -99,7 +99,7 @@ func run(args []string, process host) int {
 		return 1
 	}
 	server := web.NewServer(cfg, deps)
-	listener, err := process.listen("127.0.0.1:" + strconv.Itoa(cfg.Port))
+	listener, err := process.listen(net.JoinHostPort(cfg.Host, strconv.Itoa(cfg.Port)))
 	if err != nil {
 		diagnosef(process.stderr, "ayokoding-web: listen: %v\n", err)
 		return 1

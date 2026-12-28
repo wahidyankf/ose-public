@@ -1,0 +1,222 @@
+# container-images
+#
+# The one reviewed route that publishes container images. It builds the OSE Platform and AyoKoding images, runs their
+# end-to-end suites against the built containers, and saves the tested images only when every suite passes. The publish
+# job pushes those same images to GHCR under the commit SHA and signs each digest keylessly. The verify job then reads
+# the tags back with the classic read token and checks each signature against this workflow's identity.
+#
+# Pinned contract: scripts/container-images-workflow.test.mjs and scripts/setup-podman-contract.test.mjs. A change to the
+# triggers, permissions, tags, login, cosign pins or signing identity fails those tests first.
+#
+# The OSE Platform suite runs in release-gate mode. The production image serves no GraphQL, so the release gate excludes
+# the scenarios that need it.
+
+name: container-images
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-images
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    name: Test the built images
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-podman
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-playwright
+      - name: Build the OSE Platform image
+        run: |
+          set -euo pipefail
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- \
+            podman build --layers --format docker -f apps/ose-www/Dockerfile \
+            -t ghcr.io/wahidyankf/ose-www:${{ github.sha }} \
+            .
+      - name: Build the AyoKoding image
+        run: |
+          set -euo pipefail
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- \
+            podman build --layers --format docker -f apps/ayokoding-www/Dockerfile \
+            -t ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} \
+            .
+      - name: Start both containers on loopback
+        run: |
+          set -euo pipefail
+          secret_key_base="$(openssl rand -hex 48)"
+          podman run -d --name ose-www \
+            -e SECRET_KEY_BASE="$secret_key_base" \
+            -e OSE_WEB_CONTENT_DIR=/fixtures \
+            -v "$GITHUB_WORKSPACE/apps/ose-www/tests/e2e-fixtures/content:/fixtures:ro" \
+            -p 127.0.0.1:3310:3210 \
+            ghcr.io/wahidyankf/ose-www:${{ github.sha }} > /dev/null
+          podman run -d --name ayokoding-www \
+            -e AYOKODING_WEB_SITE_URL=http://127.0.0.1:3302 \
+            -p 127.0.0.1:3302:3102 \
+            ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} > /dev/null
+          for url in http://127.0.0.1:3310/readyz http://127.0.0.1:3302/readyz; do
+            ready=""
+            for _ in $(seq 1 60); do
+              if curl -fsS "$url" > /dev/null; then
+                ready=yes
+                break
+              fi
+              sleep 1
+            done
+            test -n "$ready"
+          done
+      - name: Run the OSE Platform suite in release-gate mode
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-be-e2e:test:e2e
+      - name: Run the AyoKoding backend suite against its container
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env BASE_URL=http://127.0.0.1:3302 pnpm exec nx run ayokoding-www-be-e2e:test:e2e
+      - name: Run the AyoKoding frontend suite against its container
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env BASE_URL=http://127.0.0.1:3302 pnpm exec nx run ayokoding-www-fe-e2e:test:e2e
+      - name: Stop and remove the containers
+        if: always()
+        run: podman rm -f ose-www ayokoding-www
+      - name: Save the tested images
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/images"
+          podman save --output "$RUNNER_TEMP/images/ose-www.tar" ghcr.io/wahidyankf/ose-www:${{ github.sha }}
+          podman save --output "$RUNNER_TEMP/images/ayokoding-www.tar" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}
+      - name: Upload the tested images
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: container-images-${{ github.sha }}
+          path: ${{ runner.temp }}/images
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: Publish the tested images
+    needs: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    outputs:
+      ose-www-digest: ${{ steps.push.outputs.ose-www-digest }}
+      ayokoding-www-digest: ${{ steps.push.outputs.ayokoding-www-digest }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-podman
+      - name: Download the tested images
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: container-images-${{ github.sha }}
+          path: ${{ runner.temp }}/images
+      - name: Load the tested images
+        run: |
+          set -euo pipefail
+          podman load --input "$RUNNER_TEMP/images/ose-www.tar"
+          podman load --input "$RUNNER_TEMP/images/ayokoding-www.tar"
+      - name: Install the pinned cosign and check its SHA-256
+        env:
+          COSIGN_VERSION: "3.1.6"
+          COSIGN_SHA256: "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
+          printf '%s  %s\n' "$COSIGN_SHA256" "$RUNNER_TEMP/cosign" | sha256sum --check --strict
+          chmod 0755 "$RUNNER_TEMP/cosign"
+      - name: Log in to GHCR with the run token
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+          REGISTRY_ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ghcr-docker"
+          auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
+          printf '%s' "$REGISTRY_TOKEN" | podman login ghcr.io --username "$REGISTRY_ACTOR" --password-stdin --authfile "$auth_file"
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/ghcr-docker" >> "$GITHUB_ENV"
+      - name: Push each tested image under its commit SHA
+        id: push
+        run: |
+          set -euo pipefail
+          auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
+          podman push --authfile "$auth_file" --digestfile "$RUNNER_TEMP/ose-www.digest" ghcr.io/wahidyankf/ose-www:${{ github.sha }}
+          podman push --authfile "$auth_file" --digestfile "$RUNNER_TEMP/ayokoding-www.digest" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}
+          echo "ose-www-digest=$(cat "$RUNNER_TEMP/ose-www.digest")" >> "$GITHUB_OUTPUT"
+          echo "ayokoding-www-digest=$(cat "$RUNNER_TEMP/ayokoding-www.digest")" >> "$GITHUB_OUTPUT"
+      - name: Sign each pushed digest keylessly
+        env:
+          OSE_WWW_DIGEST: ${{ steps.push.outputs.ose-www-digest }}
+          AYOKODING_WWW_DIGEST: ${{ steps.push.outputs.ayokoding-www-digest }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST"
+          "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"
+      - name: Remove the registry credentials
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/ghcr-docker"
+
+  verify:
+    name: Verify the published images from GHCR
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-podman
+      - name: Install the pinned cosign and check its SHA-256
+        env:
+          COSIGN_VERSION: "3.1.6"
+          COSIGN_SHA256: "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/cosign" "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
+          printf '%s  %s\n' "$COSIGN_SHA256" "$RUNNER_TEMP/cosign" | sha256sum --check --strict
+          chmod 0755 "$RUNNER_TEMP/cosign"
+      - name: Log in to GHCR with the classic read token
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
+          REGISTRY_ACTOR: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ghcr-docker"
+          auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
+          printf '%s' "$REGISTRY_TOKEN" | podman login ghcr.io --username "$REGISTRY_ACTOR" --password-stdin --authfile "$auth_file"
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/ghcr-docker" >> "$GITHUB_ENV"
+      - name: Inspect the commit-tagged manifests
+        run: |
+          set -euo pipefail
+          auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
+          podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ose-www:${{ github.sha }} > /dev/null
+          podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} > /dev/null
+      - name: Verify each signature against this workflow identity
+        env:
+          OSE_WWW_DIGEST: ${{ needs.publish.outputs.ose-www-digest }}
+          AYOKODING_WWW_DIGEST: ${{ needs.publish.outputs.ayokoding-www-digest }}
+        run: |
+          set -euo pipefail
+          for ref in "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"; do
+            "$RUNNER_TEMP/cosign" verify --certificate-identity "https://github.com/wahidyankf/ose-public/.github/workflows/container-images.yml@refs/heads/main" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$ref"
+          done
+      - name: Remove the registry credentials
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/ghcr-docker"

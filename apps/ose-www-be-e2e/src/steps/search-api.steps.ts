@@ -8,7 +8,7 @@ import { graphql, requireFields, requireRows, requireSequence, requireText, stat
 // @scenario specs/apps/ose/www/behaviours/backend/search/search.feature: Search with no matches returns empty results
 // @scenario specs/apps/ose/www/behaviours/backend/search/search.feature: Search results respect the limit parameter
 
-const { When, Then } = createBdd();
+const { Given, When, Then } = createBdd();
 
 type StepRegistration = Parameters<typeof When>;
 type StepCallback = Extract<StepRegistration, [unknown, unknown]>[1];
@@ -83,6 +83,19 @@ Then("the results are empty", async () => {
 Then("at most {int} results are returned", async ({}: object, limit: number) => {
   expect(requireSequence(state.searchResults, "search results").length).toBeLessThanOrEqual(limit);
 });
+
+async function expectIndexed(request: RequestFixtures["request"], term: string): Promise<void> {
+  const response = await request.get("/api/search", { params: { q: term } });
+  expect(response.ok()).toBeTruthy();
+  expect(requireSequence(await response.json(), `search results for ${term}`).length).toBeGreaterThan(0);
+}
+
+Given(
+  "the search endpoint index contains pages about {string} and {string}",
+  async ({ request }: RequestFixtures, first: string, second: string) => {
+    await Promise.all([first, second].map(async (term) => expectIndexed(request, term)));
+  },
+);
 
 When("the search endpoint is queried for {string}", async ({ request }: RequestFixtures, query: string) => {
   const response = await request.get("/api/search", { params: { q: query } });

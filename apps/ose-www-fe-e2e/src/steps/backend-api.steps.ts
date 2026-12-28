@@ -6,7 +6,7 @@ import { graphql, backendState } from "./backend-helpers";
 // through the same live boundary here, while the be-e2e home owns their
 // static `@scenario` bindings.
 
-const { When: when, Then: then } = createBdd();
+const { Given: given, When: when, Then: then } = createBdd();
 const { expect } = test;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -355,6 +355,19 @@ then(
   "the sitemap URL is on the canonical host {string}",
   ({ request: _request }: { readonly request: APIRequestContext }, host: string) => {
     expect(text(backendState.robotsTxt)).toContain(`https://${host}/sitemap.xml`);
+  },
+);
+
+async function expectIndexed(request: APIRequestContext, term: string): Promise<void> {
+  const response = await request.get("/api/search", { params: { q: term } });
+  expect(response.ok()).toBeTruthy();
+  expect(array(await response.json()).length).toBeGreaterThan(0);
+}
+
+given(
+  "the search endpoint index contains pages about {string} and {string}",
+  async ({ request }: { readonly request: APIRequestContext }, first: string, second: string) => {
+    await Promise.all([first, second].map(async (term) => expectIndexed(request, term)));
   },
 );
 

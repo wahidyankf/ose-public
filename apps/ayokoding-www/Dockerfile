@@ -3,7 +3,7 @@
 FROM docker.io/library/node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS assets
 WORKDIR /src
 ENV PATH="/opt/pnpm:${PATH}"
-RUN apk add --no-cache --upgrade bash
+RUN apk add --no-cache bash=5.3.9-r1
 RUN set -eu; \
     pnpm_version=12.29.0; \
     architecture=$(node -p 'process.arch'); \
@@ -44,7 +44,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/ayokoding-www ./cmd/ayokoding-www
 FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
 LABEL org.opencontainers.image.source="https://github.com/wahidyankf/ose-public"
 LABEL org.opencontainers.image.description="AyoKoding learning site (Go net/http and htmx server)"
-RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client ca-certificates \
+RUN apk add --no-cache busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.37.0-r35 ca-certificates=20261020-r0 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
     && addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=build --chown=app:app /out/ayokoding-www /app/ayokoding-www

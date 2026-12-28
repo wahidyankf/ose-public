@@ -208,6 +208,23 @@ jobs:
           auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
           podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ose-www:${{ github.sha }} > /dev/null
           podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} > /dev/null
+      - name: Bind each commit tag to its signed digest
+        env:
+          OSE_WWW_DIGEST: ${{ needs.publish.outputs.ose-www-digest }}
+          AYOKODING_WWW_DIGEST: ${{ needs.publish.outputs.ayokoding-www-digest }}
+        run: |
+          set -euo pipefail
+          auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
+          bind_tag() {
+            local tag_ref="$1" signed_ref="$2"
+            podman pull --authfile "$auth_file" "$tag_ref" > /dev/null
+            if ! podman image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$tag_ref" | grep -Fxq "$signed_ref"; then
+              echo "::error::$tag_ref does not resolve to the signed digest $signed_ref" >&2
+              exit 1
+            fi
+          }
+          bind_tag "ghcr.io/wahidyankf/ose-www:${{ github.sha }}" "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST"
+          bind_tag "ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"
       - name: Verify each signature against this workflow identity
         env:
           OSE_WWW_DIGEST: ${{ needs.publish.outputs.ose-www-digest }}

@@ -17,6 +17,10 @@ const LOCAL_URL = "http://localhost:3200";
 const LOAD_TIMEOUT_MS = 120_000;
 
 // The workflow's own expressions. The escaped dollar keeps a template placeholder out of the literal text.
+/**
+ * @param {string} name
+ * @returns {string}
+ */
 const expr = (name) => `\${{ inputs.${name} }}`;
 const APP_INPUT = expr("app-name");
 const HEALTH_INPUT = expr("health-url");
@@ -47,6 +51,7 @@ function isResolvedConfig(value) {
  * @returns {ResolvedConfig}
  */
 function resolvedConfig(baseUrl) {
+  /** @type {Record<string, string | undefined>} */
   const env = { ...inheritedEnvironment, CI: "" };
   delete env.BASE_URL;
   if (baseUrl !== "") {

@@ -1,3 +1,4 @@
+@local-binary
 Feature: Operational readiness
 
   As the release controller

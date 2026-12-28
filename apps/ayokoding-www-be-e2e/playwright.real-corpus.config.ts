@@ -4,7 +4,9 @@ import { defineBddConfig } from "playwright-bdd";
 import { siteOrigin } from "./tests/e2e/support/origin";
 
 // Real-corpus config for the HTTP boundary. The server starts with no fixture selected, so it serves the real corpus.
-// The read-only BASE_URL mode runs only this config, against that address, and starts no server.
+// The read-only BASE_URL mode runs only this config, against that address, and starts no server. That remote site
+// promises only its public contract, so the read-only run also leaves out the @local-binary scenarios (the probes and
+// the shutdown), which need the binary this run starts. A local run keeps every one of them.
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/www/behaviours");
 
@@ -22,15 +24,16 @@ const httpOnlyFeatures = [
   "operations/operational-readiness.feature",
 ].map((file) => path.join(behaviours, file));
 
+const baseUrl = process.env.BASE_URL;
+const readOnly = baseUrl !== undefined && baseUrl !== "";
+
 const testDir = defineBddConfig({
   featuresRoot: workspaceRoot,
   features: httpOnlyFeatures,
   steps: "./tests/e2e/steps/**/*.steps.ts",
   outputDir: ".features-gen/be-real-corpus",
-  tags: "not @fixture and not @e2e-exempt",
+  tags: readOnly ? "not @fixture and not @e2e-exempt and not @local-binary" : "not @fixture and not @e2e-exempt",
 });
-
-const baseUrl = process.env.BASE_URL;
 
 const isCI = Boolean(process.env.CI);
 
@@ -60,21 +63,20 @@ const {
     trace: "retain-on-failure",
   },
   // Playwright owns a fresh server on 3191 unless BASE_URL names the server under test.
-  webServer:
-    baseUrl !== undefined && baseUrl !== ""
-      ? undefined
-      : {
-          command: "apps/ayokoding-www/dist/ayokoding-www",
-          url: "http://localhost:3191/en",
-          reuseExistingServer: false,
-          // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
-          timeout: 10_000,
-          cwd: workspaceRoot,
-          env: {
-            AYOKODING_WEB_PORT: "3191",
-            AYOKODING_WEB_SITE_URL: siteOrigin,
-          },
+  webServer: readOnly
+    ? undefined
+    : {
+        command: "apps/ayokoding-www/dist/ayokoding-www",
+        url: "http://localhost:3191/en",
+        reuseExistingServer: false,
+        // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
+        timeout: 10_000,
+        cwd: workspaceRoot,
+        env: {
+          AYOKODING_WEB_PORT: "3191",
+          AYOKODING_WEB_SITE_URL: siteOrigin,
         },
+      },
   projects: [
     {
       name: "bdd-http",

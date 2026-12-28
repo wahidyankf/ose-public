@@ -1314,7 +1314,7 @@ function checkVersionLiterals(root, files, nodeVersion, pnpmVersion) {
 
 /**
  * Run every rule over the tracked files of a checkout. The failures are returned, so the caller decides how to report them.
- * @param {string} root the checkout to judge
+ * @param {string} root - the checkout to judge
  * @returns {{ files: number, failures: string[] }}
  */
 export function checkToolchain(root) {

@@ -446,7 +446,7 @@ test("the command exits 1 with the failing line for a prose-only proof, and 0 fo
 
 test("extractTitles scans escaped quotes and strings that end at a line or at the file", () => {
   const text = [
-    'const note = "escaped \\" quote"; it("after escape", () => {});',
+    String.raw`const note = "escaped \" quote"; it("after escape", () => {});`,
     "const broken = 'unterminated",
     'it("after newline", () => {});',
     "const dangling = `unclosed to the end of the file",

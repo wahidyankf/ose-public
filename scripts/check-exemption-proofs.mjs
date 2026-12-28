@@ -21,6 +21,8 @@ const VERDICT = /^valid: \S/u;
 const TSV_COLUMNS = 2;
 const BACKTICK_CODE = 96;
 const BACKTICK = String.fromCodePoint(BACKTICK_CODE);
+// The width of a two-character token: an escape, a comment opener, or a comment closer.
+const PAIR_WIDTH = 2;
 const TITLE_PATTERNS = [
   /(?<![\w$.])(?:it|test|Scenario|scenario)(?:\.only)?\s*\(\s*"(?<title>[^"\n]*)"/gu,
   /(?<![\w$.])(?:it|test|Scenario|scenario)(?:\.only)?\s*\(\s*'(?<title>[^'\n]*)'/gu,
@@ -36,40 +38,6 @@ const TITLE_PATTERNS = [
 const SCENARIO_BINDING = /@scenario\s+\S+?:[ \t]*(?<title>[^\n]*?)[ \t]*$/gmu;
 
 /**
- * The source with its comments blanked, so that a commented-out test is not read as a live one. Strings are copied as
- * they are, so a comment marker inside a title stays title text. Line breaks survive, so line numbers stay right.
- * @param {string} text
- * @param {boolean} hashComments whether "#" opens a line comment, as it does in Elixir
- * @returns {string}
- */
-function withoutComments(text, hashComments) {
-  let out = "";
-  let index = 0;
-  while (index < text.length) {
-    const char = text.charAt(index);
-    const next = text.charAt(index + 1);
-    if (char === '"' || char === "'" || char === BACKTICK) {
-      const end = stringEnd(text, index);
-      out += text.slice(index, end);
-      index = end;
-    } else if ((char === "/" && next === "/") || (hashComments && char === "#")) {
-      const stop = lineEnd(text, index);
-      out += " ".repeat(stop - index);
-      index = stop;
-    } else if (char === "/" && next === "*") {
-      const close = text.indexOf("*/", index + 2);
-      const stop = close === -1 ? text.length : close + 2;
-      out += text.slice(index, stop).replaceAll(/[^\n]/gu, " ");
-      index = stop;
-    } else {
-      out += char;
-      index += 1;
-    }
-  }
-  return out;
-}
-
-/**
  * The index just past the string literal that opens at start. A quoted string without a closing quote ends at its line,
  * and a backtick string may span lines.
  * @param {string} text
@@ -82,7 +50,7 @@ function stringEnd(text, start) {
   while (index < text.length) {
     const char = text.charAt(index);
     if (char === "\\") {
-      index += 2;
+      index += PAIR_WIDTH;
     } else if (char === quote) {
       return index + 1;
     } else if (char === "\n" && quote !== BACKTICK) {
@@ -103,6 +71,40 @@ function stringEnd(text, start) {
 function lineEnd(text, start) {
   const end = text.indexOf("\n", start);
   return end === -1 ? text.length : end;
+}
+
+/**
+ * The source with its comments blanked, so that a commented-out test is not read as a live one. Strings are copied as
+ * they are, so a comment marker inside a title stays title text. Line breaks survive, so line numbers stay right.
+ * @param {string} text
+ * @param {boolean} hashComments - whether "#" opens a line comment, as it does in Elixir
+ * @returns {string}
+ */
+function withoutComments(text, hashComments) {
+  let out = "";
+  let index = 0;
+  while (index < text.length) {
+    const char = text.charAt(index);
+    const next = text.charAt(index + 1);
+    if (char === '"' || char === "'" || char === BACKTICK) {
+      const end = stringEnd(text, index);
+      out += text.slice(index, end);
+      index = end;
+    } else if ((char === "/" && next === "/") || (hashComments && char === "#")) {
+      const stop = lineEnd(text, index);
+      out += " ".repeat(stop - index);
+      index = stop;
+    } else if (char === "/" && next === "*") {
+      const close = text.indexOf("*/", index + PAIR_WIDTH);
+      const stop = close === -1 ? text.length : close + PAIR_WIDTH;
+      out += text.slice(index, stop).replaceAll(/[^\n]/gu, " ");
+      index = stop;
+    } else {
+      out += char;
+      index += 1;
+    }
+  }
+  return out;
 }
 
 /**
@@ -145,30 +147,37 @@ export function parseProofReference(proof) {
 }
 
 /**
+ * Add the titles that a pattern matches in the source, trimmed, with inner whitespace collapsed.
+ * @param {string[]} titles - the list to add to
+ * @param {string} source - the text to match
+ * @param {RegExp} pattern - a pattern whose "title" group names the title
+ */
+function collectTitles(titles, source, pattern) {
+  for (const match of source.matchAll(pattern)) {
+    const { title = "" } = { ...match.groups };
+    const clean = title.replaceAll(/\s+/gu, " ").trim();
+    if (clean !== "" && clean !== "*") {
+      titles.push(clean);
+    }
+  }
+}
+
+/**
  * Collect the test titles a test file declares: it/test/Scenario string titles (a skipped or todo test is not one),
  * scenario bindings in "@scenario <feature>: <name>" comments, ExUnit "test" names, and Go test functions and t.Run
  * names.
  * @param {string} text
- * @param {string} [name] the file name; a ".exs" file reads "#" as a comment, every other file reads "//" and block comments
+ * @param {string} [name] - the file name; a ".exs" file reads "#" as a comment, every other file reads "//" and block comments
  * @returns {string[]}
  */
 export function extractTitles(text, name = "") {
   const code = withoutComments(text, name.endsWith(".exs"));
   /** @type {string[]} */
   const titles = [];
-  const collect = (source, pattern) => {
-    for (const match of source.matchAll(pattern)) {
-      const { title = "" } = { ...match.groups };
-      const clean = title.replaceAll(/\s+/gu, " ").trim();
-      if (clean !== "" && clean !== "*") {
-        titles.push(clean);
-      }
-    }
-  };
   for (const pattern of TITLE_PATTERNS) {
-    collect(code, pattern);
+    collectTitles(titles, code, pattern);
   }
-  collect(text, SCENARIO_BINDING);
+  collectTitles(titles, text, SCENARIO_BINDING);
   return titles;
 }
 

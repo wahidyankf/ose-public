@@ -113,24 +113,23 @@ const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, web
   retries: 0,
   reporter: isCI ? [["list"], ["html"]] : "list",
   use: {
-    baseURL: baseUrl ?? "http://localhost:3191",
+    baseURL: containerMode ? baseUrl : "http://localhost:3191",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  webServer:
-    baseUrl !== undefined && baseUrl !== ""
-      ? undefined
-      : {
-          command: "apps/ayokoding-www/dist/ayokoding-www",
-          url: "http://localhost:3191/en",
-          reuseExistingServer: false,
-          // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
-          timeout: 10_000,
-          cwd: workspaceRoot,
-          env: {
-            AYOKODING_WEB_PORT: "3191",
-          },
+  webServer: containerMode
+    ? undefined
+    : {
+        command: "apps/ayokoding-www/dist/ayokoding-www",
+        url: "http://localhost:3191/en",
+        reuseExistingServer: false,
+        // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
+        timeout: 10_000,
+        cwd: workspaceRoot,
+        env: {
+          AYOKODING_WEB_PORT: "3191",
         },
+      },
   projects: browsers.flatMap((browser: BrowserSpec) => [
     {
       name: `bdd-${browser.name}`,

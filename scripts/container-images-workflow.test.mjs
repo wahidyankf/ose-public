@@ -535,22 +535,40 @@ const SUITE_PROJECTS = ["ose-www-be-e2e", "ayokoding-www-be-e2e", "ayokoding-www
 const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
+ * @param {unknown} project - The parsed project.json of a suite.
+ * @param {string} name - The project's name, for the message.
+ * @returns {string[]} The projects its test:e2e target depends on.
+ */
+function e2eDependencyProjects(project, name) {
+  if (!isRecord(project) || !isRecord(project.targets)) {
+    throw new Error(`${name}: project.json has no targets`);
+  }
+  const target = project.targets["test:e2e"];
+  if (!isRecord(target) || !Array.isArray(target.dependsOn)) {
+    throw new Error(`${name}: the test:e2e target has no dependsOn list`);
+  }
+  if (target.dependsOn.length === 0) {
+    throw new Error(`${name}: the test:e2e dependsOn list is empty`);
+  }
+  /** @type {string[]} */
+  const names = [];
+  for (const dependency of target.dependsOn) {
+    if (!isRecord(dependency) || typeof dependency.projects !== "string") {
+      throw new Error(`${name}: a test:e2e dependency names no project`);
+    }
+    names.push(dependency.projects);
+  }
+  return names;
+}
+
+/**
  * @param {string} project - A project name under apps/.
  * @returns {string[]} The projects that its test:e2e target depends on, as its project.json names them.
  */
 function e2eDependencies(project) {
   /** @type {unknown} */
   const config = JSON.parse(readFileSync(nodePath.join(REPO, "apps", project, "project.json"), "utf8"));
-  if (!isRecord(config) || !isRecord(config.targets)) {
-    return [];
-  }
-  const target = config.targets["test:e2e"];
-  if (!isRecord(target) || !Array.isArray(target.dependsOn)) {
-    return [];
-  }
-  return target.dependsOn
-    .filter(isRecord)
-    .map((dependency) => (typeof dependency.projects === "string" ? dependency.projects : ""));
+  return e2eDependencyProjects(config, project);
 }
 
 test("the e2e job installs the toolchain that each suite's test:e2e dependencies run", () => {
@@ -635,39 +653,119 @@ test("the AyoKoding frontend BASE_URL branch runs the real-corpus config only, a
   assert.ok(local.indexOf(AYO_REAL_CONFIG) < local.indexOf(AYO_FIXTURE_CONFIG), "the default lane keeps its order");
 });
 
+/**
+ * @param {string} text - The text to search.
+ * @param {RegExp} pattern - A global pattern.
+ * @returns {number} How many times it matches.
+ */
+function countMatches(text, pattern) {
+  return (text.match(pattern) ?? []).length;
+}
+
 test("the real-corpus config starts no server when BASE_URL names one, and points at it", () => {
   const config = feFile(AYO_REAL_CONFIG);
   assert.match(config, /const baseUrl = process\.env\.BASE_URL;/u);
-  assert.match(config, /baseURL: baseUrl \?\? "http:\/\/localhost:3191"/u);
-  assert.match(config, /baseUrl !== undefined && baseUrl !== ""\s*\?\s*undefined/u);
+  assert.match(config, /const containerMode = baseUrl !== undefined && baseUrl !== "";/u);
+  assert.match(config, /baseURL:\s*containerMode \? baseUrl : "http:\/\/localhost:3191"/u);
+  assert.match(config, /webServer:\s*containerMode\s*\?\s*undefined/u);
+  assert.doesNotMatch(config, /baseUrl \?\?/u, "no path may read BASE_URL with ?? while another reads containerMode");
+  assert.equal(
+    countMatches(config, /baseUrl !== undefined/gu),
+    1,
+    "only the containerMode definition compares BASE_URL",
+  );
 });
 
-test("the container mode excludes only explicit specs and features, each with a reason, and each is in the default lane", () => {
+/**
+ * @param {string} config - The real-corpus config text.
+ * @param {string} name - An exclusion constant's name.
+ * @returns {{ key: string, reason: string }[]} The entries that constant declares, in order.
+ */
+function exclusionEntries(config, name) {
+  const body = new RegExp(`const ${name}[^=]*=\\s*\\{(?<body>[\\s\\S]*?)\\n\\};`, "u").exec(config)?.groups?.body ?? "";
+  return [...body.matchAll(/"(?<key>[^"]+)":\s*"(?<reason>[^"]+)"/gu)].map((entry) => ({
+    key: entry.groups?.key ?? "",
+    reason: entry.groups?.reason ?? "",
+  }));
+}
+
+test("the container mode excludes only explicit specs and features, each with a reason that says why", () => {
   const config = feFile(AYO_REAL_CONFIG);
+  /** @type {[string, string][]} */
   const exclusions = [
     ["CONTAINER_EXCLUDED_SPECS", nodePath.join(REPO, AYO_FE, "tests/e2e")],
     ["CONTAINER_EXCLUDED_FEATURES", nodePath.join(REPO, "specs/apps/ayokoding/www/behaviours")],
   ];
   for (const [name, root] of exclusions) {
-    const block =
-      new RegExp(`const ${name}[^=]*=\\s*\\{(?<body>[\\s\\S]*?)\\n\\};`, "u").exec(config)?.groups?.body ?? "";
-    const entries = [...block.matchAll(/"(?<key>[^"]+)":\s*"(?<reason>[^"]+)"/gu)];
+    const entries = exclusionEntries(config, name);
     assert.ok(entries.length > 0, `${name} must declare its exclusions`);
     for (const entry of entries) {
-      const key = entry.groups?.key ?? "";
-      const reason = entry.groups?.reason ?? "";
-      assert.ok(reason.length >= MIN_REASON_LENGTH, `${key} needs a reason that says why the container cannot run it`);
-      assert.ok(existsSync(nodePath.join(root, key)), `${key} must exist`);
+      assert.ok(
+        entry.reason.length >= MIN_REASON_LENGTH,
+        `${entry.key} needs a reason that says why the container cannot run it`,
+      );
+      assert.ok(existsSync(nodePath.join(root, entry.key)), `${entry.key} must exist`);
     }
   }
-  const specKeys = [
-    ...(/const CONTAINER_EXCLUDED_SPECS[\s\S]*?\n\};/u.exec(config)?.[0] ?? "").matchAll(
-      /"(?<spec>[^"]+\.spec\.ts)":/gu,
-    ),
-  ].map((match) => match.groups?.spec ?? "");
-  for (const spec of specKeys) {
-    assert.ok(config.includes(`"${spec}",`), `${spec} must be in the default specFiles list`);
+});
+
+test("the container mode excludes exactly one spec and exactly one feature, no more and no fewer", () => {
+  const config = feFile(AYO_REAL_CONFIG);
+  assert.deepEqual(
+    exclusionEntries(config, "CONTAINER_EXCLUDED_SPECS").map((entry) => entry.key),
+    ["playwright-owned-server.spec.ts"],
+  );
+  assert.deepEqual(
+    exclusionEntries(config, "CONTAINER_EXCLUDED_FEATURES").map((entry) => entry.key),
+    ["local-development/local-development.feature"],
+  );
+});
+
+test("each excluded spec is one the default lane runs", () => {
+  const config = feFile(AYO_REAL_CONFIG);
+  for (const entry of exclusionEntries(config, "CONTAINER_EXCLUDED_SPECS")) {
+    assert.ok(config.includes(`"${entry.key}",`), `${entry.key} must be in the default specFiles list`);
   }
+});
+
+test("container mode is wired into both spec selection and feature selection", () => {
+  const config = feFile(AYO_REAL_CONFIG);
+  assert.equal(
+    countMatches(config, /testMatch: specFilesForTarget,/gu),
+    1,
+    "the specs project must select specFilesForTarget",
+  );
+  assert.equal(
+    countMatches(config, /\.\.\.containerExcludedFeatures\]/gu),
+    1,
+    "the features list must spread containerExcludedFeatures",
+  );
+  assert.equal(
+    countMatches(config, /const specFilesForTarget = containerMode \?/gu),
+    1,
+    "specFilesForTarget must follow containerMode",
+  );
+});
+
+test("the e2e dependency reader refuses a project.json it cannot read", () => {
+  /** @type {unknown[]} */
+  const unreadable = [
+    {},
+    { targets: {} },
+    { targets: { "test:e2e": {} } },
+    { targets: { "test:e2e": { dependsOn: "ose-www" } } },
+    { targets: { "test:e2e": { dependsOn: [] } } },
+    { targets: { "test:e2e": { dependsOn: [{ target: "install" }] } } },
+  ];
+  for (const project of unreadable) {
+    assert.throws(() => e2eDependencyProjects(project, "fixture"), /fixture/u);
+  }
+});
+
+test("the e2e dependency reader returns the project names of a real suite", () => {
+  /** @type {unknown} */
+  const project = JSON.parse(feFile("project.json"));
+  assert.deepEqual(e2eDependencyProjects(project, AYO_FE), ["ayokoding-www"]);
 });
 
 test("the fixture config refuses to run against an external server", () => {

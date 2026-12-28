@@ -38,6 +38,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-podman
       - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-go
+      - uses: ./.github/actions/setup-elixir
       - uses: ./.github/actions/setup-playwright
       - name: Build the OSE Platform image
         run: |

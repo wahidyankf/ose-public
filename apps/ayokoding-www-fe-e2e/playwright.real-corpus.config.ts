@@ -27,11 +27,26 @@ const httpOnlyFeatures = [
   "operations/operational-readiness.feature",
 ].map((file) => `!${path.join(behaviours, file)}`);
 
+// BASE_URL names a server the caller started, such as the AyoKoding container. Then this config starts no server, and the
+// scenarios and specs that container mode keeps run against that server. The exclusions below name what it leaves out.
+// Unset, the config owns the 3191 server and runs everything, as before.
+const baseUrl = process.env.BASE_URL;
+const containerMode = baseUrl !== undefined && baseUrl !== "";
+
+// Feature files that container mode leaves out, each with its reason. The default lane runs every one of them.
+const CONTAINER_EXCLUDED_FEATURES: Readonly<Record<string, string>> = {
+  "local-development/local-development.feature":
+    "its scenarios spawn the binary on free ports to check its own ports and startup messages, and its htmx fragment scenario stays in the default lane only",
+};
+const containerExcludedFeatures = containerMode
+  ? Object.keys(CONTAINER_EXCLUDED_FEATURES).map((file) => `!${path.join(behaviours, file)}`)
+  : [];
+
 // Bddgen generates the browser corpus specs below the project root. The ordinary specs in tests/e2e run under the
 // specs-<browser> projects with their own testDir, because the BDD runtime resolves its config from the generated directory.
 const testDir = defineBddConfig({
   featuresRoot: workspaceRoot,
-  features: [path.join(behaviours, "**/*.feature"), ...httpOnlyFeatures],
+  features: [path.join(behaviours, "**/*.feature"), ...httpOnlyFeatures, ...containerExcludedFeatures],
   // Fixture-owned scenarios run only on the parity fixture (playwright.fixture.config.ts), which selects the @fixture
   // tag. Every other scenario runs here on real-corpus witnesses.
   tags: "not @fixture",
@@ -51,6 +66,14 @@ const specFiles = [
   "theme-contrast.spec.ts",
   "playwright-owned-server.spec.ts",
 ];
+
+// Specs that only make sense when Playwright owns the 3191 server. Container mode (BASE_URL set) runs every other spec in
+// specFiles; the default lane runs all of them, as before.
+const CONTAINER_EXCLUDED_SPECS: Readonly<Record<string, string>> = {
+  "playwright-owned-server.spec.ts":
+    "asserts that Playwright starts its own Go server on port 3191 and never reuses a listener, which a container run never does",
+};
+const specFilesForTarget = containerMode ? specFiles.filter((spec) => !(spec in CONTAINER_EXCLUDED_SPECS)) : specFiles;
 
 // The server answers every page with an ETag and `max-age=0, must-revalidate` (http-caching.feature). A second
 // navigation to the same URL in one page, such as a Given and a When that both open a route, therefore sends a
@@ -90,21 +113,24 @@ const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, web
   retries: 0,
   reporter: isCI ? [["list"], ["html"]] : "list",
   use: {
-    baseURL: "http://localhost:3191",
+    baseURL: baseUrl ?? "http://localhost:3191",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  webServer: {
-    command: "apps/ayokoding-www/dist/ayokoding-www",
-    url: "http://localhost:3191/en",
-    reuseExistingServer: false,
-    // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
-    timeout: 10_000,
-    cwd: workspaceRoot,
-    env: {
-      AYOKODING_WEB_PORT: "3191",
-    },
-  },
+  webServer:
+    baseUrl !== undefined && baseUrl !== ""
+      ? undefined
+      : {
+          command: "apps/ayokoding-www/dist/ayokoding-www",
+          url: "http://localhost:3191/en",
+          reuseExistingServer: false,
+          // Measured basis: five starts reached the first 200 in at most 63 ms (evidence/P3-E2E/server-start-measure.txt).
+          timeout: 10_000,
+          cwd: workspaceRoot,
+          env: {
+            AYOKODING_WEB_PORT: "3191",
+          },
+        },
   projects: browsers.flatMap((browser: BrowserSpec) => [
     {
       name: `bdd-${browser.name}`,
@@ -117,7 +143,7 @@ const { timeout, fullyParallel, workers, forbidOnly, retries, reporter, use, web
     {
       name: `specs-${browser.name}`,
       testDir: "tests/e2e",
-      testMatch: specFiles,
+      testMatch: specFilesForTarget,
       use: {
         ...devices[browser.deviceName],
         launchOptions: { ...browser.launchOptions, env: browserEnv(hostEnv(), __dirname) },

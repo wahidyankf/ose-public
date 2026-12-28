@@ -9,6 +9,12 @@ import { hostEnv } from "./tests/e2e/support/env";
 // shell, and the two course-catalog scenarios). The real-corpus config excludes @fixture, so each of these runs exactly
 // once, on the fixture. The request-level htmx spec moved to the HTTP home's fixture config. It starts its own server on
 // 3191 with the parity fixture and never reuses a listener.
+// The fixture config serves the parity fixture from its own server on 3191, which no external server can serve. It refuses
+// BASE_URL, so container mode never runs these scenarios against a server that cannot serve them.
+if (process.env.BASE_URL !== undefined && process.env.BASE_URL !== "") {
+  throw new Error("playwright.fixture.config.ts runs only on the parity fixture it starts; unset BASE_URL to run it");
+}
+
 const workspaceRoot = path.resolve(__dirname, "../..");
 const behaviours = path.join(workspaceRoot, "specs/apps/ayokoding/www/behaviours");
 

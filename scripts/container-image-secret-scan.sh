@@ -7,6 +7,7 @@
 #   exit 0  no finding in any image
 #   exit 1  at least one finding; every image is still scanned
 #   exit 2  usage
+#   exit 4  Trivy wrote no usable report: empty, not JSON, or not a completed container-image scan
 #   other   the scanner or podman failed; that status stops the scan, and it is not a pass
 set -euo pipefail
 
@@ -32,6 +33,13 @@ for image in "$@"; do
 	podman save --format docker-archive --output "${archive}" "${image}"
 	env -i HOME="${work}/home" PATH=/usr/bin:/bin "${trivy_bin}" image \
 		--input "${archive}" --scanners secret --format json --output "${report}"
+	# Trivy exits 0 with an empty or "{}" report when nothing ran, so a report is counted only after it shows a completed
+	# container-image scan. Trivy 0.77.0 sets SchemaVersion, CreatedAt and ArtifactType on every report, and it omits Results
+	# when nothing was found (pkg/types/report.go), so Results may be absent, null or an array.
+	if ! jq -e '.SchemaVersion == 2 and .ArtifactType == "container_image" and (.CreatedAt | type == "string") and ((.Results == null) or (.Results | type == "array"))' "${report}" >/dev/null 2>&1; then
+		printf 'secret scan: no usable Trivy report for %s; the scan is not a pass\n' "${image}" >&2
+		exit 4
+	fi
 	count=$(jq '[.Results[]? | (.Secrets // [])[]] | length' "${report}")
 	if ((count > 0)); then
 		jq -r --arg image "${image}" \

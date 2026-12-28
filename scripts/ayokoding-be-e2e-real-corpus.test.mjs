@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { env as inheritedEnvironment } from "node:process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -19,18 +20,30 @@ const CONFIG_REL = "apps/ayokoding-www-be-e2e/playwright.real-corpus.config.ts";
 const LIVE_SITE = "https://www.ayokoding.com";
 const LOCAL_TAG = "@local-binary";
 const OPERATIONS_GROUP = "› Operational readiness ›";
+const OPERATIONS_COUNT = 6;
 const LISTING_TIMEOUT_MS = 240_000;
 
+/**
+ * @param {string} rel
+ * @returns {string}
+ */
 const read = (rel) => readFileSync(path.join(ROOT, rel), "utf8");
+
+/**
+ * @typedef {{ title: string, tags: string[] }} Scenario
+ */
 
 /**
  * The scenarios of a feature, each with the tags it inherits from the Feature line and its own.
  * @param {string} featureText
- * @returns {{ title: string, tags: string[] }[]}
+ * @returns {Scenario[]}
  */
 function scenariosOf(featureText) {
+  /** @type {Scenario[]} */
   const scenarios = [];
+  /** @type {string[]} */
   let featureTags = [];
+  /** @type {string[]} */
   let tags = [];
   for (const raw of featureText.split("\n")) {
     const line = raw.trim();
@@ -50,14 +63,15 @@ function scenariosOf(featureText) {
 }
 
 /**
- * The test titles Playwright lists for the real-corpus config, with BASE_URL set to baseUrl or unset.
- * @param {string | undefined} baseUrl
+ * The test titles Playwright lists for the real-corpus config. An empty baseUrl runs the local config; a URL runs the
+ * read-only BASE_URL config against that address.
+ * @param {string} baseUrl
  * @returns {string[]}
  */
 function listedTests(baseUrl) {
-  const env = { ...process.env };
+  const env = { ...inheritedEnvironment };
   delete env.BASE_URL;
-  if (baseUrl !== undefined) {
+  if (baseUrl !== "") {
     env.BASE_URL = baseUrl;
   }
   const generate = spawnSync("pnpm", ["exec", "bddgen", `--config=${CONFIG}`], { cwd: APP, env, encoding: "utf8" });
@@ -88,7 +102,7 @@ test("every non-exempt operations scenario keeps its step binding", () => {
   for (const title of operationsTitles) {
     assert.ok(steps.includes(`@scenario ${FEATURE_REL}: ${title}`), title);
   }
-  assert.equal(operationsTitles.length, 6);
+  assert.equal(operationsTitles.length, OPERATIONS_COUNT);
 });
 
 test("the real-corpus config names the local-binary tag", () => {
@@ -102,7 +116,7 @@ test("the README names the local-binary tag and the read-only exclusion", () => 
 });
 
 test("the local run lists every non-exempt operations scenario", { timeout: LISTING_TIMEOUT_MS }, () => {
-  const lines = listedTests(undefined);
+  const lines = listedTests("");
   const operations = lines.filter((line) => line.includes(OPERATIONS_GROUP));
   assert.equal(operations.length, operationsTitles.length);
   for (const title of operationsTitles) {
@@ -117,7 +131,7 @@ test(
   "the read-only BASE_URL run lists no operations scenario and keeps the rest",
   { timeout: LISTING_TIMEOUT_MS },
   () => {
-    const local = listedTests(undefined);
+    const local = listedTests("");
     const live = listedTests(LIVE_SITE);
     assert.equal(live.filter((line) => line.includes(OPERATIONS_GROUP)).length, 0);
     assert.equal(live.length, local.length - operationsTitles.length);

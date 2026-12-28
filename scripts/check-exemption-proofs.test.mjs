@@ -443,3 +443,15 @@ test("the command exits 1 with the failing line for a prose-only proof, and 0 fo
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /demo\.feature:3/u);
 });
+
+test("extractTitles scans escaped quotes and strings that end at a line or at the file", () => {
+  const text = [
+    'const note = "escaped \\" quote"; it("after escape", () => {});',
+    "const broken = 'unterminated",
+    'it("after newline", () => {});',
+    "const dangling = `unclosed to the end of the file",
+  ].join("\n");
+  const titles = new Set(extractTitles(text));
+  assert.ok(titles.has("after escape"), "an escaped quote does not end the string");
+  assert.ok(titles.has("after newline"), "a quote that never closes ends at its line");
+});

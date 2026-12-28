@@ -8,8 +8,9 @@
 # Pinned contract: scripts/container-images-workflow.test.mjs and scripts/setup-podman-contract.test.mjs. A change to the
 # triggers, permissions, tags, login, cosign pins or signing identity fails those tests first.
 #
-# The OSE Platform suite runs in release-gate mode. The production image serves no GraphQL, so the release gate excludes
-# the scenarios that need it.
+# The OSE Platform suites (backend and frontend) run in release-gate mode. The production image serves no GraphQL, so the
+# release gate excludes the scenarios that need it, each named in its suite config. A secret scan reads both built images
+# before any container starts or any image is saved.
 
 name: container-images
 
@@ -55,6 +56,23 @@ jobs:
             podman build --layers --format docker -f apps/ayokoding-www/Dockerfile \
             -t ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} \
             .
+      - name: Install the pinned Trivy and check its SHA-256
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/trivy.XXXXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --output "$work/trivy.tar.gz" \
+            https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$work/trivy.tar.gz" > "$work/trivy.sha256"
+          sha256sum --check --strict "$work/trivy.sha256"
+          tar -xzf "$work/trivy.tar.gz" -C "$work" trivy
+          install -m 0755 "$work/trivy" "$RUNNER_TEMP/trivy"
+      - name: Scan both built images for secrets
+        run: |
+          set -euo pipefail
+          bash scripts/container-image-secret-scan.sh "$RUNNER_TEMP/trivy" \
+            ghcr.io/wahidyankf/ose-www:${{ github.sha }} \
+            ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}
       - name: Start both containers on loopback
         run: |
           set -euo pipefail
@@ -83,6 +101,9 @@ jobs:
       - name: Run the OSE Platform suite in release-gate mode
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-be-e2e:test:e2e
+      - name: Run the OSE Platform frontend suite in release-gate mode
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-fe-e2e:test:e2e
       - name: Run the AyoKoding backend suite against its container
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env BASE_URL=http://127.0.0.1:3302 pnpm exec nx run ayokoding-www-be-e2e:test:e2e

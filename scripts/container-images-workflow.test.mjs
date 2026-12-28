@@ -2,7 +2,7 @@
 // scripts/setup-podman-contract.test.mjs admits. Each value here is exact, so a change fails here first, and the review
 // of that change happens on the pull request. Every other workflow stays refused by the guard test.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import nodePath from "node:path";
 import test from "node:test";
 
@@ -56,8 +56,11 @@ const STEP_INVENTORY = {
     "uses: ./.github/actions/setup-playwright",
     "Build the OSE Platform image",
     "Build the AyoKoding image",
+    "Install the pinned Trivy and check its SHA-256",
+    "Scan both built images for secrets",
     "Start both containers on loopback",
     "Run the OSE Platform suite in release-gate mode",
+    "Run the OSE Platform frontend suite in release-gate mode",
     "Run the AyoKoding backend suite against its container",
     "Run the AyoKoding frontend suite against its container",
     "Stop and remove the containers",
@@ -89,6 +92,8 @@ const STEP_INVENTORY = {
 const ARTIFACT_STEPS = 2;
 const LOGIN_JOBS = 2;
 const COSIGN_INSTALLS = 2;
+// The one Trivy install checks its checksum too; the OrganicLever scan pins the same Trivy.
+const TRIVY_CHECKS = 1;
 const CHECKOUT_JOBS = 3;
 const LOGIN =
   'printf \'%s\' "$REGISTRY_TOKEN" | podman login ghcr.io --username "$REGISTRY_ACTOR" --password-stdin --authfile "$auth_file"';
@@ -422,7 +427,11 @@ test("cosign is pinned to one version and one SHA-256, checked before it runs, a
   assert.equal(occurrences(text, `COSIGN_VERSION: "${COSIGN_VERSION}"`), COSIGN_INSTALLS);
   assert.equal(occurrences(text, `COSIGN_SHA256: "${COSIGN_SHA256}"`), COSIGN_INSTALLS);
   assert.equal(occurrences(text, `releases/download/v\${COSIGN_VERSION}/cosign-linux-amd64`), COSIGN_INSTALLS);
-  assert.equal(occurrences(text, "sha256sum --check --strict"), COSIGN_INSTALLS);
+  assert.equal(
+    occurrences(text, "sha256sum --check --strict"),
+    COSIGN_INSTALLS + TRIVY_CHECKS,
+    "one checksum check per cosign install and one for Trivy",
+  );
   assert.equal(occurrences(text, "curl -fsSL"), COSIGN_INSTALLS, "curl appears only in the two cosign installs");
 });
 
@@ -778,4 +787,237 @@ test("the port the frontend suite's BASE_URL names is the port the AyoKoding con
   const run =
     /podman run -d --name ayokoding-www[\s\S]*?ghcr\.io\/wahidyankf\/ayokoding-www/u.exec(source())?.[0] ?? "";
   assert.ok(run.includes(`-p 127.0.0.1:${port}:`), "the AyoKoding container must publish the port the suite targets");
+});
+
+// The OSE Platform frontend suite runs against the production container in release-gate mode, like the backend suite.
+const OSE_FRONTEND_SUITE = `      - name: Run the OSE Platform frontend suite in release-gate mode
+        run: >-
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-fe-e2e:test:e2e`;
+
+// The secret scan of both built images, before the containers start and before any image is saved or pushed.
+const SECRET_SCAN = `      - name: Scan both built images for secrets
+        run: |
+          set -euo pipefail
+          bash scripts/container-image-secret-scan.sh "$RUNNER_TEMP/trivy" \\
+            ghcr.io/wahidyankf/ose-www:${SHA} \\
+            ghcr.io/wahidyankf/ayokoding-www:${SHA}`;
+
+/** @returns {{ version: string, sha256: string }} The Trivy pin that the OrganicLever image scan uses. */
+function organicleverTrivyPin() {
+  const script = readFileSync(nodePath.join(REPO, "scripts/verify-organiclever-image.sh"), "utf8");
+  return {
+    version: /trivy_version=(?<version>\d+\.\d+\.\d+)/u.exec(script)?.groups?.version ?? "",
+    sha256: /printf '%s {2}%s\\n' (?<sha>[0-9a-f]{64}) /u.exec(script)?.groups?.sha ?? "",
+  };
+}
+
+test("the e2e job pins Trivy to the version and checksum the OrganicLever image scan uses", () => {
+  const pin = organicleverTrivyPin();
+  assert.match(pin.version, /^\d+\.\d+\.\d+$/u, "the OrganicLever scan must pin a Trivy version");
+  assert.match(pin.sha256, /^[0-9a-f]{64}$/u, "the OrganicLever scan must pin a Trivy checksum");
+  const job = jobText("e2e");
+  assert.ok(
+    job.includes(
+      `https://github.com/aquasecurity/trivy/releases/download/v${pin.version}/trivy_${pin.version}_Linux-64bit.tar.gz`,
+    ),
+    "the Trivy download must name the pinned version",
+  );
+  assert.ok(
+    job.includes(String.raw`printf '%s  %s\n' ${pin.sha256} "$work/trivy.tar.gz"`),
+    "the checksum line must carry the pinned checksum",
+  );
+});
+
+test("the e2e job installs Trivy over https and checks its checksum before it runs it", () => {
+  const job = jobText("e2e");
+  assert.ok(job.includes("--proto '=https' --proto-redir '=https'"), "the Trivy download must be https only");
+  const check = job.indexOf("sha256sum --check --strict");
+  const run = job.indexOf('scripts/container-image-secret-scan.sh "$RUNNER_TEMP/trivy"');
+  assert.ok(check !== -1 && run !== -1 && check < run, "the checksum must be checked before the scanner runs");
+});
+
+test("the e2e job scans both built images for secrets after they are built and before any container starts", () => {
+  const labels = stepsOf("e2e").map((step) => stepLabel(step));
+  const scan = labels.indexOf("Scan both built images for secrets");
+  assert.notEqual(scan, -1, "the scan step must exist");
+  assert.ok(scan > labels.indexOf("Build the AyoKoding image"), "the scan follows the builds");
+  assert.ok(scan < labels.indexOf("Start both containers on loopback"), "the scan precedes the containers");
+  assert.ok(scan < labels.indexOf("Save the tested images"), "the scan precedes any saved image");
+  assert.ok(jobText("e2e").includes(SECRET_SCAN), "the scan step must name both images by commit SHA");
+});
+
+test("the OSE Platform frontend suite runs in release-gate mode against the container it publishes", () => {
+  const job = jobText("e2e");
+  assert.ok(job.includes(OSE_FRONTEND_SUITE), "the frontend step must keep its exact text");
+  const port = /WEB_BASE_URL=http:\/\/127\.0\.0\.1:(?<port>\d+)/u.exec(OSE_FRONTEND_SUITE)?.groups?.port ?? "";
+  assert.notEqual(port, "", "the frontend step must name a loopback WEB_BASE_URL");
+  assert.ok(
+    source().includes(`-p 127.0.0.1:${port}:3210`),
+    "the OSE Platform container must publish the port the frontend suite targets",
+  );
+});
+
+const OSE_FE_CONFIG = "apps/ose-www-fe-e2e/playwright.config.ts";
+const OSE_FE_STEP_DIR = "apps/ose-www-fe-e2e/src/steps";
+const OSE_FEATURE_DIR = "specs/apps/ose/www/behaviours";
+
+/**
+ * @param {string} dir - A directory under the repository.
+ * @returns {string[]} Every file under it, relative to the repository.
+ */
+function filesUnder(dir) {
+  const found = [];
+  for (const entry of readdirSync(nodePath.join(REPO, dir), { withFileTypes: true })) {
+    const relative = nodePath.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      found.push(...filesUnder(relative));
+    } else {
+      found.push(relative);
+    }
+  }
+  return found;
+}
+
+/** @returns {string[]} The step texts of every step definition whose body calls graphql(). */
+function graphqlStepTexts() {
+  const texts = [];
+  for (const file of filesUnder(OSE_FE_STEP_DIR)) {
+    if (!file.endsWith(".steps.ts")) {
+      continue;
+    }
+    const contents = readFileSync(nodePath.join(REPO, file), "utf8");
+    for (const chunk of contents.split(/\n(?=(?:given|when|then|Given|When|Then)\()/u)) {
+      const text = /^(?:given|when|then|Given|When|Then)\(\s*"(?<text>[^"]+)"/u.exec(chunk)?.groups?.text;
+      if (text !== undefined && chunk.includes("graphql(")) {
+        texts.push(text);
+      }
+    }
+  }
+  return texts;
+}
+
+/**
+ * @param {string} text - A step text, with {string} and {int} placeholders.
+ * @returns {RegExp} A pattern for the same step line in a feature file.
+ */
+function stepPattern(text) {
+  const escaped = text.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
+  const body = escaped.replaceAll(String.raw`\{string\}`, '"[^"]*"').replaceAll(String.raw`\{int\}`, String.raw`\d+`);
+  return new RegExp(`^(?:Given|When|Then|And|But) ${body}$`, "u");
+}
+
+/** @returns {{ feature: string, title: string, graphqlTag: boolean, exempt: boolean, steps: string[] }[]} Every scenario in the OSE corpus. */
+function scenarios() {
+  const result = [];
+  for (const file of filesUnder(OSE_FEATURE_DIR)) {
+    if (!file.endsWith(".feature")) {
+      continue;
+    }
+    const lines = readFileSync(nodePath.join(REPO, file), "utf8")
+      .split("\n")
+      .map((line) => line.trim());
+    /** @type {string[]} */
+    let tags = [];
+    for (let index = 0; index < lines.length; index += 1) {
+      const line = lines[index] ?? "";
+      if (line.startsWith("@")) {
+        tags.push(...line.split(/\s+/u));
+        continue;
+      }
+      const heading = /^Scenario(?: Outline)?:\s*(?<title>.+)$/u.exec(line)?.groups?.title;
+      if (heading === undefined) {
+        continue;
+      }
+      const steps = [];
+      for (let next = index + 1; next < lines.length; next += 1) {
+        const body = lines[next] ?? "";
+        if (/^(?:Scenario|Feature|Rule|Background|Examples|@)/u.test(body)) {
+          break;
+        }
+        if (/^(?:Given|When|Then|And|But) /u.test(body)) {
+          steps.push(body);
+        }
+      }
+      result.push({
+        feature: file,
+        title: heading.trim(),
+        graphqlTag: tags.includes("@graphql"),
+        exempt: tags.includes("@e2e-exempt"),
+        steps,
+      });
+      tags = [];
+    }
+  }
+  return result;
+}
+
+/** @returns {{ feature: string, title: string, graphqlTag: boolean, exempt: boolean }[]} The scenarios that run a GraphQL-calling step. */
+function graphqlScenarios() {
+  const patterns = graphqlStepTexts().map((text) => stepPattern(text));
+  return scenarios()
+    .filter((scenario) => scenario.steps.some((step) => patterns.some((pattern) => pattern.test(step))))
+    .map(({ feature, title, graphqlTag, exempt }) => ({ feature, title, graphqlTag, exempt }));
+}
+
+/**
+ * @param {string} config - The OSE frontend Playwright config text.
+ * @returns {{ title: string, reason: string }[]} The entries of RELEASE_GATE_EXCLUDED_SCENARIOS.
+ */
+function releaseGateExclusions(config) {
+  const block =
+    /const RELEASE_GATE_EXCLUDED_SCENARIOS[^=]*=\s*\[(?<body>[\s\S]*?)\n\];/u.exec(config)?.groups?.body ?? "";
+  return [...block.matchAll(/title:\s*"(?<title>[^"]+)",\s*reason:\s*"(?<reason>[^"]+)"/gu)].map((entry) => ({
+    title: entry.groups?.title ?? "",
+    reason: entry.groups?.reason ?? "",
+  }));
+}
+
+test("the OSE frontend config derives its base URL and its server from one container flag", () => {
+  const config = readFileSync(nodePath.join(REPO, OSE_FE_CONFIG), "utf8");
+  assert.match(config, /const containerMode = externalBaseUrl !== undefined && externalBaseUrl !== "";/u);
+  assert.match(config, /baseURL:\s*containerMode \? externalBaseUrl : localBaseUrl/u);
+  assert.match(config, /webServer:\s*containerMode\s*\?\s*undefined/u);
+  assert.doesNotMatch(
+    config,
+    /externalBaseUrl \?\? localBaseUrl/u,
+    "no path may read the base URL with ?? while another reads containerMode",
+  );
+});
+
+test("the default lane keeps its tag expression, and release-gate mode adds only the @graphql tag and the listed titles", () => {
+  const config = readFileSync(nodePath.join(REPO, OSE_FE_CONFIG), "utf8");
+  assert.match(config, /tags: isReleaseGate \? "not @e2e-exempt and not @graphql" : "not @e2e-exempt"/u);
+  assert.match(config, /grepInvert:\s*isReleaseGate\s*\?\s*RELEASE_GATE_EXCLUDED_SCENARIOS\.map\(/u);
+});
+
+test("release-gate mode excludes exactly the untagged scenarios whose setup calls /api/graphql, and no other", () => {
+  const config = readFileSync(nodePath.join(REPO, OSE_FE_CONFIG), "utf8");
+  const untagged = graphqlScenarios()
+    .filter((scenario) => !scenario.graphqlTag && !scenario.exempt)
+    .map((scenario) => scenario.title)
+    .toSorted();
+  const listed = releaseGateExclusions(config)
+    .map((entry) => entry.title)
+    .toSorted();
+  assert.deepEqual(listed, untagged);
+  assert.ok(
+    graphqlScenarios().some((scenario) => scenario.graphqlTag),
+    "the @graphql tag must cover the other GraphQL scenarios",
+  );
+});
+
+test("each release-gate exclusion names why the scenario needs GraphQL", () => {
+  const entries = releaseGateExclusions(readFileSync(nodePath.join(REPO, OSE_FE_CONFIG), "utf8"));
+  assert.ok(entries.length > 0, "the exclusions must be declared");
+  for (const entry of entries) {
+    assert.ok(entry.reason.length >= MIN_REASON_LENGTH, `${entry.title} needs a reason`);
+    assert.match(entry.reason, /GraphQL|\/api\/graphql/u, `${entry.title} must name GraphQL as its reason`);
+  }
+});
+
+test("the production build compiles GraphQL out, which is the premise of the release-gate exclusions", () => {
+  assert.match(
+    readFileSync(nodePath.join(REPO, "apps/ose-www/config/prod.exs"), "utf8"),
+    /config :ose_web, graphql_enabled: false/u,
+  );
 });

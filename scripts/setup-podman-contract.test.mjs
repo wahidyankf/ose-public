@@ -18,7 +18,13 @@ const PODMAN_FILES = [ACTION, ...WORKFLOWS];
 // A new image-publishing route must restore reviewed trigger, tag and credential contracts below.
 const PUBLISH_ROUTE =
   /(?:^|[\s;&|(`$])(?:podman|docker|buildah)\s+(?:login|build|push)\b|\bghcr\.io\b|uses:\s*docker\/(?:build-push-action|login-action)/mu;
-const TAGS_PER_BUILD = 2;
+const CONTAINER_WORKFLOW = ".github/workflows/container-images.yml";
+// The reviewed route tags each build with its commit SHA only.
+const TAGS_PER_BUILD = 1;
+// The three jobs that install Podman: e2e, publish and verify.
+const PODMAN_JOBS = 3;
+// One build per reviewed app image.
+const IMAGE_BUILDS = 2;
 const NON_PRODUCT = ".github/workflows/non-product-full-quality.yml";
 const PODMAN_STEP = "      - uses: ./.github/actions/setup-podman";
 const ASSERT_STEP = "Assert the rootless engine and the explicit provider";
@@ -27,6 +33,10 @@ const CAPABILITY_STEP = "Assert cgroup v2, netavark DNS and overlay storage befo
 // Pins the pre-migration externally visible contract (names, tags, triggers, permissions), captured once from origin/main.
 /** @type {Record<string, string>} */
 const PINNED_ON = {
+  [CONTAINER_WORKFLOW]: `on:
+  push:
+    branches:
+      - main`,
   [REUSABLE]: `on:
   workflow_call:
     inputs:
@@ -41,18 +51,27 @@ const PINNED_ON = {
         type: string
         default: ""`,
 };
-const PINNED_PERMISSIONS = `permissions:
+/** @type {Record<string, string>} */
+const PINNED_PERMISSIONS = {
+  [REUSABLE]: `permissions:
   contents: read
-  packages: write`;
+  packages: write`,
+  [CONTAINER_WORKFLOW]: `permissions:
+  contents: read`,
+};
 /** @type {Record<string, readonly string[]>} */
 const PINNED_TAGS = {
+  [CONTAINER_WORKFLOW]: [
+    `ghcr.io/wahidyankf/ayokoding-www:\${{ github.sha }}`,
+    `ghcr.io/wahidyankf/ose-www:\${{ github.sha }}`,
+  ],
   [REUSABLE]: [`\${{ inputs.image-name }}:latest`, `\${{ inputs.image-name }}:\${{ github.sha }}`],
 };
 
 const LOGIN_LINE =
   /^[ \t]*printf '%s' "\$REGISTRY_TOKEN" \| podman login ghcr\.io --username "\$REGISTRY_ACTOR" --password-stdin --authfile "\$auth_file"$/u;
 const BUILD_LINE = /^[ \t]*podman build --layers --format docker -f apps\/.+\/Dockerfile \\$/u;
-const CLEANUP = /if: always\(\)\n[ \t]+run: rm -f "\$\{RUNNER_TEMP\}\/ghcr-auth\.json"/gu;
+const CLEANUP = /if: always\(\)\n[ \t]+run: rm -rf "\$\{RUNNER_TEMP\}\/ghcr-docker"/gu;
 const IMAGE_TAG = /(?:ghcr\.io\/[\w./-]+|\$\{\{ inputs\.image-name \}\}):(?:latest|\$\{\{ github\.sha \}\})/gu;
 const DOCKER_COMMAND = /(?:^|[\s;&|(`$])docker(?:\s|$)/u;
 
@@ -218,7 +237,7 @@ test("retired backend image publishing stays absent until a new route is reviewe
   assert.equal(existsSync(nodePath.join(REPO, REUSABLE)), false);
   assert.deepEqual(
     PUBLISH_FILES,
-    [],
+    [CONTAINER_WORKFLOW],
     "a new image-publishing route needs reviewed trigger, tag and credential contracts",
   );
   for (const path of WORKFLOWS) {
@@ -261,8 +280,8 @@ for (const path of PUBLISH_FILES) {
     );
     assert.equal(
       text.match(/uses: \.\/\.github\/actions\/setup-podman$/gmu)?.length ?? 0,
-      logins.length,
-      "each publishing job installs Podman through the setup action",
+      PODMAN_JOBS,
+      "each of the three jobs (e2e, publish, verify) installs Podman through the setup action",
     );
   });
 
@@ -274,16 +293,14 @@ for (const path of PUBLISH_FILES) {
       builds.length,
       "every build must use the exact podman build argv",
     );
-    assert.equal(
-      builds.length,
-      commandLines(text).filter((line) => line.includes("podman login")).length,
-      "each login has one build",
-    );
+    assert.equal(builds.length, IMAGE_BUILDS, "one build per reviewed app image");
     const tags = [...text.matchAll(/^[ \t]*-t (?<tag>.+?) \\$/gmu)].map((match) => readTag(match)).toSorted();
-    const pushes = [...text.matchAll(/^[ \t]*podman push --authfile "\$auth_file" (?<tag>.+?)[ \t]*$/gmu)]
+    const pushes = [
+      ...text.matchAll(/^[ \t]*podman push --authfile "\$auth_file" --digestfile "[^"]+" (?<tag>.+?)[ \t]*$/gmu),
+    ]
       .map((match) => readTag(match))
       .toSorted();
-    assert.equal(tags.length, TAGS_PER_BUILD * builds.length, "each build tags :latest and :<sha>");
+    assert.equal(tags.length, TAGS_PER_BUILD * builds.length, "each build tags its commit SHA only");
     assert.deepEqual(pushes, tags, "each built tag is pushed once with the auth file");
   });
 }
@@ -292,7 +309,7 @@ for (const path of PUBLISH_FILES) {
   test(`${path} keeps the pinned triggers and permissions`, () => {
     const text = read(path);
     assert.equal(topLevelBlock(text, "on"), PINNED_ON[path], "triggers changed");
-    assert.equal(topLevelBlock(text, "permissions"), PINNED_PERMISSIONS, "permissions changed");
+    assert.equal(topLevelBlock(text, "permissions"), PINNED_PERMISSIONS[path], "permissions changed");
   });
 
   test(`${path} keeps the pinned GHCR image names and tags`, () => {

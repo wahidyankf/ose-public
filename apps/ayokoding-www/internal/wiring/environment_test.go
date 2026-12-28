@@ -9,6 +9,7 @@ import (
 
 func TestOSEnvironmentSnapshotsLauncher(t *testing.T) {
 	t.Setenv("AYOKODING_WEB_PORT", "3200")
+	t.Setenv("AYOKODING_WEB_HOST", "0.0.0.0")
 	t.Setenv("AYOKODING_WEB_FIXTURE", "parity")
 	t.Setenv("AYOKODING_WEB_CONTENT_DIR", "content")
 	t.Setenv("AYOKODING_WEB_MANIFESTS_DIR", "manifests")
@@ -17,6 +18,7 @@ func TestOSEnvironmentSnapshotsLauncher(t *testing.T) {
 	environment := wiring.OSEnvironment()
 	for key, want := range map[string]string{
 		"AYOKODING_WEB_PORT":          "3200",
+		"AYOKODING_WEB_HOST":          "0.0.0.0",
 		"AYOKODING_WEB_FIXTURE":       "parity",
 		"AYOKODING_WEB_CONTENT_DIR":   "content",
 		"AYOKODING_WEB_MANIFESTS_DIR": "manifests",

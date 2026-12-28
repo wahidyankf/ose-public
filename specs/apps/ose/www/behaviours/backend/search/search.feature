@@ -30,7 +30,7 @@ Feature: Search
 
   # Behaviour: OSE-WEB-024
   Scenario: The search endpoint returns a title, slug, excerpt, and href for each match
-    Given the search index contains pages about "enterprise" and "compliance"
+    Given the search endpoint index contains pages about "enterprise" and "compliance"
     When the search endpoint is queried for "enterprise"
     Then the results contain pages matching "enterprise"
     And each result contains a title, slug, excerpt, and href

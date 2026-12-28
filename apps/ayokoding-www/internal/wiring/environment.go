@@ -12,10 +12,13 @@ import (
 // seam, so config resolution and the seed keep reading injected values under
 // test.
 func OSEnvironment() web.Environment {
-	const launcherVariables = 6 // the variables read below
+	const launcherVariables = 7 // the variables read below
 	values := make(map[string]string, launcherVariables)
 	if value, ok := os.LookupEnv("AYOKODING_WEB_PORT"); ok {
 		values["AYOKODING_WEB_PORT"] = value
+	}
+	if value, ok := os.LookupEnv("AYOKODING_WEB_HOST"); ok {
+		values["AYOKODING_WEB_HOST"] = value
 	}
 	if value, ok := os.LookupEnv("AYOKODING_WEB_CONTENT_DIR"); ok {
 		values["AYOKODING_WEB_CONTENT_DIR"] = value

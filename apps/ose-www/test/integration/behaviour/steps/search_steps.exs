@@ -38,6 +38,18 @@ defmodule OseWeb.Test.Behaviour.Integration.SearchSteps do
     context
   end
 
+  step "the search endpoint index contains pages about {string} and {string}",
+       %{args: [first, second]} = context do
+    DiskContent.install_search()
+
+    # The index must answer the REST search for both terms before the scenario queries it.
+    for term <- [first, second] do
+      assert json_response(get(build_conn(), "/api/search?q=" <> term), 200) != []
+    end
+
+    context
+  end
+
   step "the search endpoint is queried for {string}", %{args: [query]} = context do
     raw = json_response(get(build_conn(), "/api/search?q=" <> query), 200)
 

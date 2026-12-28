@@ -51,6 +51,7 @@ const PINNED_ON = {
         type: string
         default: ""`,
 };
+/** @type {Record<string, string>} */
 const PINNED_PERMISSIONS = {
   [REUSABLE]: `permissions:
   contents: read

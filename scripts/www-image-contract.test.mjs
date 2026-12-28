@@ -102,13 +102,13 @@ for (const image of IMAGES) {
   });
 
   test(`${image.name}: the runtime stage runs as the app user, and no stage runs as root`, () => {
-    const runtime = stageBlocks(read(image.dockerfile)).at(-1);
+    const runtime = stageBlocks(read(image.dockerfile)).at(-1) ?? "";
     assert.match(runtime, /^USER app$/mu);
     assert.doesNotMatch(read(image.dockerfile), /^USER (?:root|0)\b/mu);
   });
 
   test(`${image.name}: the runtime exposes its port, names its health probe, binds its listener and starts the app`, () => {
-    const runtime = stageBlocks(read(image.dockerfile)).at(-1);
+    const runtime = stageBlocks(read(image.dockerfile)).at(-1) ?? "";
     assert.match(runtime, new RegExp(`^EXPOSE ${image.port}$`, "mu"));
     assert.match(runtime, image.health);
     assert.match(runtime, image.listen);

@@ -23,6 +23,7 @@ const LOGIN_JOBS = 2;
 const COSIGN_INSTALLS = 2;
 const ARTIFACT_STEPS = 2;
 // Every action this file may use, with its reviewed commit SHA and tag comment.
+/** @type {Record<string, string[]>} */
 const ACTIONS = {
   "actions/checkout": ["d23441a48e516b6c34aea4fa41551a30e30af803", "# v6"],
   "actions/upload-artifact": ["cf430e030ddbb5b0abf93d22962f4752f3646cd9", "# v7.0.2"],
@@ -36,11 +37,13 @@ const LOCAL_ACTIONS = new Set([
 const ON = "on:\n  push:\n    branches:\n      - main";
 const CONCURRENCY = "concurrency:\n  group: container-images\n  cancel-in-progress: false";
 const PERMISSIONS = "permissions:\n  contents: read";
+/** @type {Record<string, string>} */
 const JOB_PERMISSIONS = {
   e2e: "    permissions:\n      contents: read",
   publish: "    permissions:\n      contents: read\n      packages: write\n      id-token: write",
   verify: "    permissions:\n      contents: read",
 };
+/** @type {Record<string, string[]>} */
 const NEEDS = { e2e: [], publish: ["    needs: e2e"], verify: ["    needs: publish"] };
 const LOGIN =
   'printf \'%s\' "$REGISTRY_TOKEN" | podman login ghcr.io --username "$REGISTRY_ACTOR" --password-stdin --authfile "$auth_file"';
@@ -178,21 +181,27 @@ test("the e2e job runs the three suites against the built containers before it s
   const ayoFrontend = at("ayokoding-www-fe-e2e:test:e2e");
   const save = at("podman save");
   const upload = at("actions/upload-artifact@");
+  const oseStep = steps[ose] ?? "";
+  const ayoBackendStep = steps[ayoBackend] ?? "";
+  const ayoFrontendStep = steps[ayoFrontend] ?? "";
   assert.ok(ose >= 0 && ayoBackend >= 0 && ayoFrontend >= 0, "all three suites must run");
   assert.ok(ose < save && ayoBackend < save && ayoFrontend < save, "every suite must pass before the save step");
   assert.ok(save < upload, "the save step must come before the upload");
-  assert.ok(steps[ose].includes("OSE_WEB_RELEASE_GATE=1"), "the OSE suite runs in release-gate mode");
-  assert.ok(steps[ose].includes("WEB_BASE_URL=http://127.0.0.1:3310"), "the OSE suite targets its container");
+  assert.ok(oseStep.includes("OSE_WEB_RELEASE_GATE=1"), "the OSE suite runs in release-gate mode");
+  assert.ok(oseStep.includes("WEB_BASE_URL=http://127.0.0.1:3310"), "the OSE suite targets its container");
   assert.ok(
-    steps[ayoBackend].includes("BASE_URL=http://127.0.0.1:3302"),
+    ayoBackendStep.includes("BASE_URL=http://127.0.0.1:3302"),
     "the AyoKoding backend suite targets its container",
   );
   assert.ok(
-    steps[ayoFrontend].includes("BASE_URL=http://127.0.0.1:3302"),
+    ayoFrontendStep.includes("BASE_URL=http://127.0.0.1:3302"),
     "the AyoKoding frontend suite targets its container",
   );
-  for (const step of [steps[ose], steps[ayoBackend], steps[ayoFrontend]]) {
-    assert.ok(step.includes("./hippo run --class ephemeral"), "each suite runs under the HIPPO wrapper");
+  for (const step of [oseStep, ayoBackendStep, ayoFrontendStep]) {
+    assert.ok(
+      step.includes("./hippo run --class ephemeral --resource-tier heavy --disk-path . -- "),
+      "each suite runs under the HIPPO wrapper with the heavy resource tier the workflow uses",
+    );
   }
 });
 
@@ -255,7 +264,7 @@ test("each login job removes its auth directory under if: always()", () => {
 test("the publish token is the run token, and the read token is the vault secret used only by verify", () => {
   const text = source();
   assert.deepEqual(
-    [...text.matchAll(/secrets\.(?<name>[A-Za-z_]+)/gu)].map((match) => match.groups.name),
+    [...text.matchAll(/secrets\.(?<name>[A-Za-z_]+)/gu)].map((match) => match.groups?.name ?? ""),
     ["GHCR_READ_TOKEN"],
   );
   assert.equal(occurrences(jobText("verify"), "secrets.GHCR_READ_TOKEN"), 1);
@@ -269,7 +278,9 @@ test("every GHCR reference names the commit SHA as its only tag, and no mutable 
   assert.doesNotMatch(text, /:latest\b/u);
   assert.doesNotMatch(text, /ghcr\.io\/[\w./-]+:(?!\$\{\{ github\.sha \}\})/u);
   const names = [
-    ...new Set([...text.matchAll(/ghcr\.io\/wahidyankf\/(?<name>[\w-]+)[:@]/gu)].map((match) => match.groups.name)),
+    ...new Set(
+      [...text.matchAll(/ghcr\.io\/wahidyankf\/(?<name>[\w-]+)[:@]/gu)].map((match) => match.groups?.name ?? ""),
+    ),
   ];
   assert.deepEqual(new Set(names), new Set(APPS.map((app) => app.name)));
 });
@@ -315,7 +326,7 @@ test("every uses line is a local action or a reviewed action pinned to its SHA",
       assert.ok(LOCAL_ACTIONS.has(ref), ref);
       continue;
     }
-    const [name, sha] = ref.split("@");
+    const [name = "", sha = ""] = ref.split("@");
     assert.ok(Object.hasOwn(ACTIONS, name), `unreviewed action ${name}`);
     assert.deepEqual([sha, trimmed], ACTIONS[name], name);
   }

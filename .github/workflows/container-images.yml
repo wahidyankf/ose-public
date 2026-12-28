@@ -1,6 +1,6 @@
 # container-images
 #
-# The one reviewed route that publishes container images. It builds the OSE Platform and AyoKoding images, runs their
+# The one reviewed route that publishes container images. It builds the OSE Platform, AyoKoding and probe images, runs their
 # end-to-end suites against the built containers, and saves the tested images only when every suite passes. The publish
 # job pushes those same images to GHCR under the commit SHA and signs each digest keylessly. The verify job then reads
 # the tags back with the classic read token and checks each signature against this workflow's identity.
@@ -8,7 +8,7 @@
 # Pinned contract: scripts/container-images-workflow.test.mjs and scripts/setup-podman-contract.test.mjs. A change to the
 # triggers, permissions, tags, login, cosign pins or signing identity fails those tests first.
 #
-# The OSE Platform suites (backend and frontend) run in release-gate mode. The production image serves no GraphQL, so the
+# The OSE Platform suites (backend and frontend) run in release-gate mode. The release image serves no GraphQL, so the
 # release gate excludes the scenarios that need it, each named in its suite config. A secret scan reads both built images
 # before any container starts or any image is saved.
 
@@ -56,6 +56,17 @@ jobs:
             podman build --layers --format docker -f apps/ayokoding-www/Dockerfile \
             -t ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} \
             .
+      - name: Build the probe image
+        run: |
+          set -euo pipefail
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- \
+            podman build --layers --format docker -f apps/ose-probe/Dockerfile \
+            -t ghcr.io/wahidyankf/ose-probe:${{ github.sha }} \
+            .
+      - name: Check the probe image offers the tools its probe runs
+        run: |
+          set -euo pipefail
+          podman run --rm --network none --pull never ghcr.io/wahidyankf/ose-probe:${{ github.sha }} sh -c 'test "$(id -u)" = 65534 && for tool in sleep wget nslookup; do command -v "$tool" > /dev/null || exit 1; done'
       - name: Install the pinned Trivy and check its SHA-256
         run: |
           set -euo pipefail
@@ -67,12 +78,13 @@ jobs:
           sha256sum --check --strict "$work/trivy.sha256"
           tar -xzf "$work/trivy.tar.gz" -C "$work" trivy
           install -m 0755 "$work/trivy" "$RUNNER_TEMP/trivy"
-      - name: Scan both built images for secrets
+      - name: Scan the built images for secrets
         run: |
           set -euo pipefail
           bash scripts/container-image-secret-scan.sh "$RUNNER_TEMP/trivy" \
             ghcr.io/wahidyankf/ose-www:${{ github.sha }} \
-            ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}
+            ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} \
+            ghcr.io/wahidyankf/ose-probe:${{ github.sha }}
       - name: Start both containers on loopback
         run: |
           set -euo pipefail
@@ -119,6 +131,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/images"
           podman save --output "$RUNNER_TEMP/images/ose-www.tar" ghcr.io/wahidyankf/ose-www:${{ github.sha }}
           podman save --output "$RUNNER_TEMP/images/ayokoding-www.tar" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}
+          podman save --output "$RUNNER_TEMP/images/ose-probe.tar" ghcr.io/wahidyankf/ose-probe:${{ github.sha }}
       - name: Upload the tested images
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -139,6 +152,7 @@ jobs:
     outputs:
       ose-www-digest: ${{ steps.push.outputs.ose-www-digest }}
       ayokoding-www-digest: ${{ steps.push.outputs.ayokoding-www-digest }}
+      ose-probe-digest: ${{ steps.push.outputs.ose-probe-digest }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -154,6 +168,7 @@ jobs:
           set -euo pipefail
           podman load --input "$RUNNER_TEMP/images/ose-www.tar"
           podman load --input "$RUNNER_TEMP/images/ayokoding-www.tar"
+          podman load --input "$RUNNER_TEMP/images/ose-probe.tar"
       - name: Install the pinned cosign and check its SHA-256
         env:
           COSIGN_VERSION: "3.1.6"
@@ -180,16 +195,22 @@ jobs:
           auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
           podman push --authfile "$auth_file" --digestfile "$RUNNER_TEMP/ose-www.digest" ghcr.io/wahidyankf/ose-www:${{ github.sha }}
           podman push --authfile "$auth_file" --digestfile "$RUNNER_TEMP/ayokoding-www.digest" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}
-          echo "ose-www-digest=$(cat "$RUNNER_TEMP/ose-www.digest")" >> "$GITHUB_OUTPUT"
-          echo "ayokoding-www-digest=$(cat "$RUNNER_TEMP/ayokoding-www.digest")" >> "$GITHUB_OUTPUT"
+          podman push --authfile "$auth_file" --digestfile "$RUNNER_TEMP/ose-probe.digest" ghcr.io/wahidyankf/ose-probe:${{ github.sha }}
+          {
+            echo "ose-www-digest=$(cat "$RUNNER_TEMP/ose-www.digest")"
+            echo "ayokoding-www-digest=$(cat "$RUNNER_TEMP/ayokoding-www.digest")"
+            echo "ose-probe-digest=$(cat "$RUNNER_TEMP/ose-probe.digest")"
+          } >> "$GITHUB_OUTPUT"
       - name: Sign each pushed digest keylessly
         env:
           OSE_WWW_DIGEST: ${{ steps.push.outputs.ose-www-digest }}
           AYOKODING_WWW_DIGEST: ${{ steps.push.outputs.ayokoding-www-digest }}
+          OSE_PROBE_DIGEST: ${{ steps.push.outputs.ose-probe-digest }}
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST"
           "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"
+          "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ose-probe@$OSE_PROBE_DIGEST"
       - name: Remove the registry credentials
         if: always()
         run: rm -rf "${RUNNER_TEMP}/ghcr-docker"
@@ -231,10 +252,12 @@ jobs:
           auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
           podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ose-www:${{ github.sha }} > /dev/null
           podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} > /dev/null
+          podman manifest inspect --authfile "$auth_file" ghcr.io/wahidyankf/ose-probe:${{ github.sha }} > /dev/null
       - name: Bind each commit tag to its signed digest
         env:
           OSE_WWW_DIGEST: ${{ needs.publish.outputs.ose-www-digest }}
           AYOKODING_WWW_DIGEST: ${{ needs.publish.outputs.ayokoding-www-digest }}
+          OSE_PROBE_DIGEST: ${{ needs.publish.outputs.ose-probe-digest }}
         run: |
           set -euo pipefail
           auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
@@ -248,13 +271,15 @@ jobs:
           }
           bind_tag "ghcr.io/wahidyankf/ose-www:${{ github.sha }}" "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST"
           bind_tag "ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }}" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"
+          bind_tag "ghcr.io/wahidyankf/ose-probe:${{ github.sha }}" "ghcr.io/wahidyankf/ose-probe@$OSE_PROBE_DIGEST"
       - name: Verify each signature against this workflow identity
         env:
           OSE_WWW_DIGEST: ${{ needs.publish.outputs.ose-www-digest }}
           AYOKODING_WWW_DIGEST: ${{ needs.publish.outputs.ayokoding-www-digest }}
+          OSE_PROBE_DIGEST: ${{ needs.publish.outputs.ose-probe-digest }}
         run: |
           set -euo pipefail
-          for ref in "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"; do
+          for ref in "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST" "ghcr.io/wahidyankf/ose-probe@$OSE_PROBE_DIGEST"; do
             "$RUNNER_TEMP/cosign" verify --certificate-identity "https://github.com/wahidyankf/ose-public/.github/workflows/container-images.yml@refs/heads/main" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$ref"
           done
       - name: Remove the registry credentials

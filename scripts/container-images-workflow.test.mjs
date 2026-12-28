@@ -17,6 +17,7 @@ const CHECKOUT = "uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af80
 const APPS = [
   { name: "ose-www", dockerfile: "apps/ose-www/Dockerfile", digest: "OSE_WWW_DIGEST" },
   { name: "ayokoding-www", dockerfile: "apps/ayokoding-www/Dockerfile", digest: "AYOKODING_WWW_DIGEST" },
+  { name: "ose-probe", dockerfile: "apps/ose-probe/Dockerfile", digest: "OSE_PROBE_DIGEST" },
 ];
 const JOB_NAMES = ["e2e", "publish", "verify"];
 // Every action this file may use, with its reviewed commit SHA and tag comment.
@@ -56,8 +57,10 @@ const STEP_INVENTORY = {
     "uses: ./.github/actions/setup-playwright",
     "Build the OSE Platform image",
     "Build the AyoKoding image",
+    "Build the probe image",
+    "Check the probe image offers the tools its probe runs",
     "Install the pinned Trivy and check its SHA-256",
-    "Scan both built images for secrets",
+    "Scan the built images for secrets",
     "Start both containers on loopback",
     "Run the OSE Platform suite in release-gate mode",
     "Run the OSE Platform frontend suite in release-gate mode",
@@ -115,6 +118,7 @@ const BIND_STEP = `      - name: Bind each commit tag to its signed digest
         env:
           OSE_WWW_DIGEST: \${{ needs.publish.outputs.ose-www-digest }}
           AYOKODING_WWW_DIGEST: \${{ needs.publish.outputs.ayokoding-www-digest }}
+          OSE_PROBE_DIGEST: \${{ needs.publish.outputs.ose-probe-digest }}
         run: |
           set -euo pipefail
           auth_file="$RUNNER_TEMP/ghcr-docker/config.json"
@@ -127,11 +131,13 @@ const BIND_STEP = `      - name: Bind each commit tag to its signed digest
             fi
           }
           bind_tag "ghcr.io/wahidyankf/ose-www:\${{ github.sha }}" "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST"
-          bind_tag "ghcr.io/wahidyankf/ayokoding-www:\${{ github.sha }}" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"`;
+          bind_tag "ghcr.io/wahidyankf/ayokoding-www:\${{ github.sha }}" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"
+          bind_tag "ghcr.io/wahidyankf/ose-probe:\${{ github.sha }}" "ghcr.io/wahidyankf/ose-probe@$OSE_PROBE_DIGEST"`;
 // The exact signing and verifying lines. Both use the digest, never a tag.
 const SIGN_OSE = `          "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST"`;
 const SIGN_AYO = `          "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"`;
-const VERIFY_LOOP = `          for ref in "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST"; do`;
+const SIGN_PROBE = `          "$RUNNER_TEMP/cosign" sign --yes "ghcr.io/wahidyankf/ose-probe@$OSE_PROBE_DIGEST"`;
+const VERIFY_LOOP = `          for ref in "ghcr.io/wahidyankf/ose-www@$OSE_WWW_DIGEST" "ghcr.io/wahidyankf/ayokoding-www@$AYOKODING_WWW_DIGEST" "ghcr.io/wahidyankf/ose-probe@$OSE_PROBE_DIGEST"; do`;
 const VERIFY_CMD = `            "$RUNNER_TEMP/cosign" verify --certificate-identity "${IDENTITY}" --certificate-oidc-issuer "${ISSUER}" "$ref"`;
 // Patterns that would let a step pass while its check fails. None may appear anywhere in the workflow.
 const NON_BLOCKING = [/continue-on-error/u, /\|\|\s*true\b/u, /\|\|\s*:\s*$/mu, /\|\|\s*exit 0\b/u, /\bset \+e\b/u];
@@ -439,6 +445,7 @@ test("each signature is made over a digest, with the exact argv, and no signing 
   const publish = jobText("publish");
   assert.equal(occurrences(publish, `${SIGN_OSE}\n`), 1, "the OSE sign line, exactly");
   assert.equal(occurrences(publish, `${SIGN_AYO}\n`), 1, "the AyoKoding sign line, exactly");
+  assert.equal(occurrences(publish, `${SIGN_PROBE}\n`), 1, "the probe sign line, exactly");
   assert.equal(occurrences(publish, " sign --yes"), APPS.length, "one signing call per image");
 });
 
@@ -477,8 +484,10 @@ test("the publish outputs carry the pushed digests, and verify reads them from n
   const publish = jobText("publish");
   const verify = jobText("verify");
   assert.ok(publish.includes(`ose-www-digest: \${{ steps.push.outputs.ose-www-digest }}`));
+  assert.ok(publish.includes(`ose-probe-digest: \${{ steps.push.outputs.ose-probe-digest }}`));
   assert.ok(publish.includes(`ayokoding-www-digest: \${{ steps.push.outputs.ayokoding-www-digest }}`));
   assert.ok(verify.includes(`\${{ needs.publish.outputs.ose-www-digest }}`));
+  assert.ok(verify.includes(`\${{ needs.publish.outputs.ose-probe-digest }}`));
   assert.ok(verify.includes(`\${{ needs.publish.outputs.ayokoding-www-digest }}`));
 });
 
@@ -510,8 +519,23 @@ test("the workflow uses no Docker action, no Docker command and no Buildx", () =
   assert.doesNotMatch(text, /buildx/iu);
 });
 
-test("no probe image is built or published from this workflow", () => {
-  assert.doesNotMatch(source(), /probe/iu);
+test("the only images this workflow names are the reviewed apps, and the probe is ose-probe alone", () => {
+  const names = [
+    ...new Set(
+      [...source().matchAll(/ghcr\.io\/wahidyankf\/(?<name>[a-z-]+)[:@]/gu)].map((match) => match.groups?.name ?? ""),
+    ),
+  ];
+  assert.deepEqual(names.toSorted(), APPS.map((app) => app.name).toSorted());
+  const probeWords = [
+    ...new Set([...source().matchAll(/[\w-]*probe[\w-]*/giu)].map((match) => match[0].toLowerCase())),
+  ];
+  for (const word of probeWords) {
+    assert.match(
+      word,
+      /^(?:ose-probe(?:-digest)?|ose_probe_digest|probe)$/u,
+      `${word} is not the reviewed probe image or its digest`,
+    );
+  }
 });
 
 test("no step prints a credential or copies a secret path into an image", () => {
@@ -789,18 +813,114 @@ test("the port the frontend suite's BASE_URL names is the port the AyoKoding con
   assert.ok(run.includes(`-p 127.0.0.1:${port}:`), "the AyoKoding container must publish the port the suite targets");
 });
 
-// The OSE Platform frontend suite runs against the production container in release-gate mode, like the backend suite.
+// The OSE Platform frontend suite runs against the release container in release-gate mode, like the backend suite.
 const OSE_FRONTEND_SUITE = `      - name: Run the OSE Platform frontend suite in release-gate mode
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-fe-e2e:test:e2e`;
 
 // The secret scan of both built images, before the containers start and before any image is saved or pushed.
-const SECRET_SCAN = `      - name: Scan both built images for secrets
+const SECRET_SCAN = `      - name: Scan the built images for secrets
         run: |
           set -euo pipefail
           bash scripts/container-image-secret-scan.sh "$RUNNER_TEMP/trivy" \\
             ghcr.io/wahidyankf/ose-www:${SHA} \\
-            ghcr.io/wahidyankf/ayokoding-www:${SHA}`;
+            ghcr.io/wahidyankf/ayokoding-www:${SHA} \\
+            ghcr.io/wahidyankf/ose-probe:${SHA}`;
+
+// The probe image offers the tools its check runs: sh, sleep, busybox wget and nslookup, as UID 65534.
+// The check runs in the e2e job before the image is scanned or saved.
+const PROBE_TOOLS_STEP = `      - name: Check the probe image offers the tools its probe runs
+        run: |
+          set -euo pipefail
+          podman run --rm --network none --pull never ghcr.io/wahidyankf/ose-probe:${SHA} sh -c 'test "$(id -u)" = 65534 && for tool in sleep wget nslookup; do command -v "$tool" > /dev/null || exit 1; done'`;
+
+const PROBE_DOCKERFILE = "apps/ose-probe/Dockerfile";
+
+/**
+ * @param {string} relative - A path under the repository.
+ * @returns {string} The file text.
+ */
+function repoFile(relative) {
+  return readFileSync(nodePath.join(REPO, relative), "utf8");
+}
+
+/**
+ * @param {string} dockerfile - The text of a Dockerfile stage that starts its apk instruction.
+ * @returns {string[]} The name=version pins of its apk add instruction, sorted.
+ */
+function apkPins(dockerfile) {
+  const start = dockerfile.indexOf("RUN apk add --no-cache");
+  if (start === -1) {
+    return [];
+  }
+  const instruction = [];
+  for (const line of dockerfile.slice(start).split("\n")) {
+    instruction.push(line);
+    if (!line.trimEnd().endsWith("\\")) {
+      break;
+    }
+  }
+  return [...instruction.join(" ").matchAll(/\b(?<pin>[a-z][\w.+-]*=[^\s\\]+)/gu)]
+    .map((match) => match.groups?.pin ?? "")
+    .toSorted();
+}
+
+/**
+ * @param {string} text - A Dockerfile text.
+ * @returns {string} The digest-pinned Alpine base of its first FROM line, or the empty string.
+ */
+function alpineBaseOf(text) {
+  return /^FROM (?<base>docker\.io\/library\/alpine:3\.24@sha256:[0-9a-f]{64})/mu.exec(text)?.groups?.base ?? "";
+}
+
+test("the probe image is one stage on the same pinned Alpine base as the AyoKoding runtime", () => {
+  const base = alpineBaseOf(repoFile(PROBE_DOCKERFILE));
+  assert.notEqual(base, "", "the probe base is pinned by digest");
+  assert.equal(
+    base,
+    alpineBaseOf(repoFile("apps/ayokoding-www/Dockerfile")),
+    "the same base digest as the AyoKoding runtime",
+  );
+  assert.equal(countMatches(repoFile(PROBE_DOCKERFILE), /^FROM /gmu), 1, "one stage");
+});
+
+test("the probe image pins only apk versions the AyoKoding runtime stage reviews", () => {
+  const ayo = repoFile("apps/ayokoding-www/Dockerfile");
+  const reviewed = apkPins(ayo.slice(ayo.indexOf("AS runtime")));
+  const probePins = apkPins(repoFile(PROBE_DOCKERFILE));
+  assert.ok(reviewed.length > 0, "the reviewed runtime pins exist");
+  assert.ok(probePins.length > 0, "the probe image pins its packages");
+  for (const pin of probePins) {
+    assert.ok(reviewed.includes(pin), `${pin} must be a version the AyoKoding runtime reviews`);
+  }
+});
+
+test("the probe image keeps busybox at the reviewed version, which provides the tools its probe runs", () => {
+  const pins = apkPins(repoFile(PROBE_DOCKERFILE));
+  assert.ok(pins.includes("busybox=1.37.0-r35"));
+  assert.ok(pins.includes("busybox-binsh=1.37.0-r35"));
+});
+
+test("the probe image runs as a fixed numeric UID, copies nothing in, and sleeps", () => {
+  const probe = repoFile(PROBE_DOCKERFILE);
+  assert.match(probe, /^USER 65534:65534$/mu);
+  assert.equal(countMatches(probe, /^(?:COPY|ADD) /gmu), 0, "the probe image copies nothing in");
+  assert.match(probe, /^CMD \["sleep", "600"\]$/mu);
+  assert.doesNotMatch(probe, /^(?:ENV|ARG) .*(?:SECRET|TOKEN|PASSWORD|KEY)/mu);
+});
+
+test("the probe image has its README, as every new directory does", () => {
+  assert.ok(existsSync(nodePath.join(REPO, "apps/ose-probe/README.md")));
+});
+
+test("the e2e job checks the probe image before it is scanned, and keeps the check text exact", () => {
+  const labels = stepsOf("e2e").map((step) => stepLabel(step));
+  const check = labels.indexOf("Check the probe image offers the tools its probe runs");
+  assert.notEqual(check, -1, "the tools check must exist");
+  assert.ok(check > labels.indexOf("Build the probe image"), "the check follows the probe build");
+  assert.ok(check < labels.indexOf("Scan the built images for secrets"), "the check precedes the scan");
+  assert.ok(jobText("e2e").includes(PROBE_TOOLS_STEP), "the tools check keeps its exact text");
+});
 
 /** @returns {{ version: string, sha256: string }} The Trivy pin that the OrganicLever image scan uses. */
 function organicleverTrivyPin() {
@@ -836,14 +956,14 @@ test("the e2e job installs Trivy over https and checks its checksum before it ru
   assert.ok(check !== -1 && run !== -1 && check < run, "the checksum must be checked before the scanner runs");
 });
 
-test("the e2e job scans both built images for secrets after they are built and before any container starts", () => {
+test("the e2e job scans the built images for secrets after they are built and before any container starts", () => {
   const labels = stepsOf("e2e").map((step) => stepLabel(step));
-  const scan = labels.indexOf("Scan both built images for secrets");
+  const scan = labels.indexOf("Scan the built images for secrets");
   assert.notEqual(scan, -1, "the scan step must exist");
   assert.ok(scan > labels.indexOf("Build the AyoKoding image"), "the scan follows the builds");
   assert.ok(scan < labels.indexOf("Start both containers on loopback"), "the scan precedes the containers");
   assert.ok(scan < labels.indexOf("Save the tested images"), "the scan precedes any saved image");
-  assert.ok(jobText("e2e").includes(SECRET_SCAN), "the scan step must name both images by commit SHA");
+  assert.ok(jobText("e2e").includes(SECRET_SCAN), "the scan step must name every built image by commit SHA");
 });
 
 test("the OSE Platform frontend suite runs in release-gate mode against the container it publishes", () => {
@@ -1015,7 +1135,7 @@ test("each release-gate exclusion names why the scenario needs GraphQL", () => {
   }
 });
 
-test("the production build compiles GraphQL out, which is the premise of the release-gate exclusions", () => {
+test("the release build compiles GraphQL out, which is the premise of the release-gate exclusions", () => {
   assert.match(
     readFileSync(nodePath.join(REPO, "apps/ose-www/config/prod.exs"), "utf8"),
     /config :ose_web, graphql_enabled: false/u,

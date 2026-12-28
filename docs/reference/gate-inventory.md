@@ -33,7 +33,7 @@ test location means this repository keeps no test of that check; the check's rul
 | `repo-config`                  | pull-request             | global        | `./rhino repo-config validate`                                     | see the test location column notes                          |
 | `env-validate`                 | pull-request             | global        | `./rhino env validate`                                             | see the test location column notes                          |
 | `js-toolchain`                 | pull-request             | global        | `node scripts/check-js-toolchain.mjs`                              | see the test location column notes                          |
-| `scripts-coverage`             | pull-request             | global        | `node --test`, 99 floor, `check-script-coverage.mjs`               | every scripts/*.test.mjs; scripts/check-script-coverage.mjs |
+| `scripts-coverage`             | pull-request             | global        | `node --test`, `check-script-coverage.mjs`, 99 floor per script    | every scripts/*.test.mjs; scripts/check-script-coverage.mjs |
 | `oxfmt-safe-tests`             | pull-request             | global        | `python3 -I -B scripts/test_oxfmt_safe_exchange.py`                | scripts/test_oxfmt_safe_exchange.py                         |
 | `js-lint`                      | pull-request             | global        | `pnpm exec oxlint --deny-warnings --type-aware (repository)`       | see the test location column notes                          |
 | `js-typecheck`                 | pull-request             | global        | `pnpm exec tsc -p tsconfig.scripts.json --pretty false`            | see the test location column notes                          |

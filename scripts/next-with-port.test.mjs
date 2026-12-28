@@ -132,6 +132,27 @@ test("a run with no mode and no --server fails", () => {
   });
 });
 
+test("a startup failure that is not an Error is still reported", () => {
+  // Nothing in the resolver throws a non-Error, so a preload makes reading the port variable do it.
+  const preload = [
+    "const real = process.env;",
+    "process.env = new Proxy(real, { get(target, key) {",
+    '  if (key === "OSE_WWW_PORT") { throw "the port variable is unreadable"; }',
+    "  return Reflect.get(target, key);",
+    "} });",
+  ].join("\n");
+  inProject((root) => {
+    const url = `data:text/javascript,${encodeURIComponent(preload)}`;
+    const result = spawnSync(process.execPath, ["--import", url, wrapper, "dev", ...BASE], {
+      cwd: root,
+      encoding: "utf8",
+      env: { PATH: inheritedEnvironment.PATH ?? "" },
+    });
+    assert.equal(result.status, 1);
+    assert.equal(result.stderr, "next-with-port: the port variable is unreadable\n");
+  });
+});
+
 test("--server imports the standalone server with PORT set to the resolved port", () => {
   inProject((root) => {
     writeFileSync(path.join(root, "server.js"), 'process.stdout.write("served " + process.env.PORT + "\\n");\n');

@@ -1605,6 +1605,7 @@ const SHELL_WRAPPER_CASES = [
   ["pnpm install --frozen-lockfile --link-workspace-packages", 0],
   ["mise", 0],
   ["pnpm --frozen-lockfile", 0],
+  ["pnpm install --frozen-lockfile --config.save-workspace-protocol=rolling", 0],
 ];
 
 await test("the toolchain checker reads each shell wrapper's arguments, including ones that end early", () => {
@@ -1626,6 +1627,34 @@ await test("the toolchain checker reads each shell wrapper's arguments, includin
     assert.deepEqual(failures, []);
   } finally {
     cleanup();
+  }
+});
+
+test("checkToolchain reads a sparse checkout: no gate entries, and off rules with no class heading above them", () => {
+  const sparse = mkdtempSync(path.join(os.tmpdir(), "toolchain-sparse-"));
+  try {
+    const oxlint = [
+      '  "no-var": "off",',
+      "// (z) a label that names no class",
+      '  "eqeqeq": "off",',
+      "// (a) a class heading that a blank line cuts off",
+      "",
+      '  "curly": "off",',
+    ];
+    writeFileSync(path.join(sparse, "package.json"), "{}\n");
+    writeFileSync(path.join(sparse, "repo-config.yml"), "version: 1\n");
+    writeFileSync(path.join(sparse, ".oxlintrc.json"), `${oxlint.join("\n")}\n`);
+    execFileSync("git", ["init", "--quiet", sparse]);
+    execFileSync("git", ["-C", sparse, "add", "-A"]);
+    const { failures } = checkToolchain(sparse);
+    assert.ok(failures.includes("rule 7: the js-lint gate must pass --type-aware and --deny-warnings"));
+    for (const rule of ["no-var", "eqeqeq", "curly"]) {
+      const line = oxlint.findIndex((text) => text.includes(rule)) + 1;
+      const expected = `rule 13: .oxlintrc.json:${line} turns a rule off with no class heading above it`;
+      assert.ok(failures.includes(expected), expected);
+    }
+  } finally {
+    rmSync(sparse, { recursive: true, force: true });
   }
 });
 

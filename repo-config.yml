@@ -548,8 +548,9 @@ gates:
         pull-request:
           reason: "Validate the tracked JavaScript toolchain against the adopted convention."
     # One Node process runs every scripts/*.test.mjs file, so each test runs once. The coverage floor applies to the
-    # production scripts; the completeness check fails when a tracked scripts/*.mjs is loaded by no test. This entry
-    # replaces the node-test entries that ran a subset of these files.
+    # production scripts together and, through check-script-coverage.mjs, to each one; that check also fails when a
+    # tracked scripts/*.mjs is loaded by no test. This entry replaces the node-test entries that ran a subset of these
+    # files.
     - id: scripts-coverage
       type: check
       command:
@@ -559,7 +560,7 @@ gates:
           - literal: "node --test --test-concurrency=2 --experimental-test-coverage --test-coverage-include='scripts/*.mjs' --test-coverage-exclude='scripts/*.test.mjs' --test-coverage-lines=99 --test-coverage-branches=99 --test-coverage-functions=99 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=local-tmp/scripts-coverage.lcov scripts/*.test.mjs && node scripts/check-script-coverage.mjs local-tmp/scripts-coverage.lcov"
       run-on:
         pull-request:
-          reason: "Run every Node test of scripts/ with a 99 percent floor for lines, branches, and functions over the production scripts, and fail when a tracked script no test loads."
+          reason: "Run every Node test of scripts/ with a 99 percent floor for lines, branches, and functions, over all production scripts and over each one, and fail when a tracked script no test loads."
     - id: oxfmt-safe-tests
       type: check
       command:

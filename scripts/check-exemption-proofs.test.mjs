@@ -134,6 +134,31 @@ test("extractTitles reads vitest, cucumber, scenario comments, ExUnit, and Go te
   assert.ok(!titles.has("not a test"), "a call named like a test is not a test");
 });
 
+test("extractTitles ignores commented-out titles and keeps comment markers inside a title", () => {
+  const text = [
+    '// it("line commented title", () => {});',
+    '/* test("block commented title", () => {}); */',
+    "/*",
+    ' * it("multi-line commented title", () => {});',
+    " */",
+    'it("live title // not a comment, #12", () => {});',
+    "// @scenario specs/apps/alpha/demo.feature: bound scenario name",
+  ].join("\n");
+  const titles = new Set(extractTitles(text));
+  assert.ok(titles.has("live title // not a comment, #12"), "a title with comment markers is still a title");
+  assert.ok(titles.has("bound scenario name"), "a scenario binding comment still names its scenario");
+  for (const commented of ["line commented title", "block commented title", "multi-line commented title"]) {
+    assert.ok(!titles.has(commented), `commented-out title ${commented} is not a proof`);
+  }
+});
+
+test("extractTitles treats # as a comment only in Elixir files", () => {
+  const text = ['# test "commented exunit" do', '  test "live exunit" do'].join("\n");
+  const elixir = new Set(extractTitles(text, "apps/alpha/test/demo_test.exs"));
+  assert.ok(elixir.has("live exunit"));
+  assert.ok(!elixir.has("commented exunit"), "a # comment in Elixir is not a test");
+});
+
 test("checkExemptionProofs passes when the proof names an existing unit test by title", () => {
   const result = checkExemptionProofs(fixture());
   assert.deepEqual(result.failures, []);

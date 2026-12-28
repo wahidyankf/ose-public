@@ -28,11 +28,82 @@ const TITLE_PATTERNS = [
     `(?<![\\w$.])(?:it|test|Scenario|scenario)(?:\\.only)?\\s*\\(\\s*${BACKTICK}(?<title>[^${BACKTICK}\\n]*)${BACKTICK}`,
     "gu",
   ),
-  /@scenario\s+\S+?:[ \t]*(?<title>[^\n]*?)[ \t]*$/gmu,
   /^\s*test "(?<title>[^"\n]*)"/gmu,
   /^func (?<title>Test\w*)\(/gmu,
   /\bt\.Run\(\s*"(?<title>[^"\n]*)"/gu,
 ];
+// A scenario binding names its scenario in a comment, so it is read from the raw text, not the comment-free code.
+const SCENARIO_BINDING = /@scenario\s+\S+?:[ \t]*(?<title>[^\n]*?)[ \t]*$/gmu;
+
+/**
+ * The source with its comments blanked, so that a commented-out test is not read as a live one. Strings are copied as
+ * they are, so a comment marker inside a title stays title text. Line breaks survive, so line numbers stay right.
+ * @param {string} text
+ * @param {boolean} hashComments whether "#" opens a line comment, as it does in Elixir
+ * @returns {string}
+ */
+function withoutComments(text, hashComments) {
+  let out = "";
+  let index = 0;
+  while (index < text.length) {
+    const char = text.charAt(index);
+    const next = text.charAt(index + 1);
+    if (char === '"' || char === "'" || char === BACKTICK) {
+      const end = stringEnd(text, index);
+      out += text.slice(index, end);
+      index = end;
+    } else if ((char === "/" && next === "/") || (hashComments && char === "#")) {
+      const stop = lineEnd(text, index);
+      out += " ".repeat(stop - index);
+      index = stop;
+    } else if (char === "/" && next === "*") {
+      const close = text.indexOf("*/", index + 2);
+      const stop = close === -1 ? text.length : close + 2;
+      out += text.slice(index, stop).replaceAll(/[^\n]/gu, " ");
+      index = stop;
+    } else {
+      out += char;
+      index += 1;
+    }
+  }
+  return out;
+}
+
+/**
+ * The index just past the string literal that opens at start. A quoted string without a closing quote ends at its line,
+ * and a backtick string may span lines.
+ * @param {string} text
+ * @param {number} start
+ * @returns {number}
+ */
+function stringEnd(text, start) {
+  const quote = text.charAt(start);
+  let index = start + 1;
+  while (index < text.length) {
+    const char = text.charAt(index);
+    if (char === "\\") {
+      index += 2;
+    } else if (char === quote) {
+      return index + 1;
+    } else if (char === "\n" && quote !== BACKTICK) {
+      return index;
+    } else {
+      index += 1;
+    }
+  }
+  return text.length;
+}
+
+/**
+ * The index of the line break that ends the line at start, or the text length when no break follows.
+ * @param {string} text
+ * @param {number} start
+ * @returns {number}
+ */
+function lineEnd(text, start) {
+  const end = text.indexOf("\n", start);
+  return end === -1 ? text.length : end;
+}
 
 /**
  * Find the exemption lines of one feature file. A line that opens "# Exemption(" but does not match the full form is
@@ -78,20 +149,26 @@ export function parseProofReference(proof) {
  * scenario bindings in "@scenario <feature>: <name>" comments, ExUnit "test" names, and Go test functions and t.Run
  * names.
  * @param {string} text
+ * @param {string} [name] the file name; a ".exs" file reads "#" as a comment, every other file reads "//" and block comments
  * @returns {string[]}
  */
-export function extractTitles(text) {
+export function extractTitles(text, name = "") {
+  const code = withoutComments(text, name.endsWith(".exs"));
   /** @type {string[]} */
   const titles = [];
-  for (const pattern of TITLE_PATTERNS) {
-    for (const match of text.matchAll(pattern)) {
+  const collect = (source, pattern) => {
+    for (const match of source.matchAll(pattern)) {
       const { title = "" } = { ...match.groups };
       const clean = title.replaceAll(/\s+/gu, " ").trim();
       if (clean !== "" && clean !== "*") {
         titles.push(clean);
       }
     }
+  };
+  for (const pattern of TITLE_PATTERNS) {
+    collect(code, pattern);
   }
+  collect(text, SCENARIO_BINDING);
   return titles;
 }
 
@@ -212,7 +289,7 @@ function unresolvedProof(root, projects, proof, exemptionLevel) {
     if (!existsSync(path.join(root, resolved))) {
       return `file ${file} does not exist`;
     }
-    const titles = extractTitles(readFileSync(path.join(root, resolved), "utf8"));
+    const titles = extractTitles(readFileSync(path.join(root, resolved), "utf8"), resolved);
     if (title === null) {
       return titles.length === 0 ? `file ${file} declares no test` : null;
     }
@@ -220,7 +297,7 @@ function unresolvedProof(root, projects, proof, exemptionLevel) {
   }
   const titles = testsDirs
     .flatMap((dir) => filesUnder(root, dir, (name) => TEST_EXTENSIONS.test(name)))
-    .flatMap((relative) => extractTitles(readFileSync(path.join(root, relative), "utf8")));
+    .flatMap((relative) => extractTitles(readFileSync(path.join(root, relative), "utf8"), relative));
   return titles.includes(proof.reference)
     ? null
     : `no test titled "${proof.reference}" at ${proof.project}:test:${proof.level}`;

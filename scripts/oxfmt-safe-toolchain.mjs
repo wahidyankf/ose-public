@@ -55,7 +55,7 @@ export function copyPinnedTailwind(toolRoot, mirrorRoot) {
     const manifest = realpathSync(require.resolve(`${name}/package.json`));
     const rel = path.relative(store, manifest);
     refuseOutsideStore(rel);
-    // Require.resolve has already read the manifest as a JSON object, so only its version is checked here.
+    // Require.resolve only resolves the manifest path; the manifest is read and parsed here, as a JSON object.
     /** @type {unknown} */
     const metadata = JSON.parse(readFileSync(manifest, "utf8"));
     if (!isRecord(metadata) || metadata.version !== expected) {

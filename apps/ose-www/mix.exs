@@ -7,11 +7,7 @@ defmodule OseWeb.MixProject do
       version: "0.1.0",
       elixir: "== 1.20.5",
       elixirc_paths: elixirc_paths(Mix.env()),
-      test_ignore_filters: [
-        ~r/test\/support/,
-        # ExBdd step definitions are loaded by the behaviour drivers, not run as test files.
-        ~r/behaviour\/steps\//
-      ],
+      test_ignore_filters: [~r/test\/support/],
       # Only the unit layer carries a coverage threshold. `test:integration`
       # still exercises the file adapter and the LiveViews, but its result is
       # a pass or fail, not a measured denominator.

@@ -16,6 +16,7 @@ import {
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { checkToolchain } from "./check-js-toolchain.mjs";
 
 const ARCHIVE_BUFFER_BYTES = 1_073_741_824;
 const SHA256_HEX_LENGTH = 64;
@@ -1626,4 +1627,10 @@ await test("the toolchain checker reads each shell wrapper's arguments, includin
   } finally {
     cleanup();
   }
+});
+
+test("checkToolchain judges the checkout it is given, in process, and reports its failures as data", () => {
+  const result = checkToolchain(root);
+  assert.deepEqual(result.failures, []);
+  assert.ok(result.files > 0, "the checkout has tracked files to judge");
 });

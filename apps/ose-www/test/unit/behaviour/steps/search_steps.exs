@@ -46,6 +46,16 @@ defmodule OseWeb.Test.Behaviour.Unit.SearchSteps do
     context
   end
 
+  step "the search endpoint index contains pages about {string} and {string}",
+       %{args: [first, second]} = context do
+    source = FakePageSource.handle()
+
+    # The index must answer the REST search for both terms before the scenario queries it.
+    for term <- [first, second], do: assert(SearchController.results(term, source) != [])
+
+    Map.put(context, :source, source)
+  end
+
   step "the search endpoint is queried for {string}", %{args: [query]} = context do
     # A scenario with no index step searches the default in-memory pages.
     source = Map.get_lazy(context, :source, &FakePageSource.handle/0)

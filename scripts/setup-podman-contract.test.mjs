@@ -24,7 +24,7 @@ const TAGS_PER_BUILD = 1;
 // The three jobs that install Podman: e2e, publish and verify.
 const PODMAN_JOBS = 3;
 // One build per reviewed app image.
-const IMAGE_BUILDS = 2;
+const IMAGE_BUILDS = 3;
 const NON_PRODUCT = ".github/workflows/non-product-full-quality.yml";
 const PODMAN_STEP = "      - uses: ./.github/actions/setup-podman";
 const ASSERT_STEP = "Assert the rootless engine and the explicit provider";
@@ -64,6 +64,7 @@ const PINNED_TAGS = {
   [CONTAINER_WORKFLOW]: [
     `ghcr.io/wahidyankf/ayokoding-www:\${{ github.sha }}`,
     `ghcr.io/wahidyankf/ose-www:\${{ github.sha }}`,
+    `ghcr.io/wahidyankf/ose-probe:\${{ github.sha }}`,
   ],
   [REUSABLE]: [`\${{ inputs.image-name }}:latest`, `\${{ inputs.image-name }}:\${{ github.sha }}`],
 };

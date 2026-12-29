@@ -2,8 +2,10 @@
 // Copyright (c) 2026 wahidyankf
 /**
  * Retire the bundled npm from the selected mise-managed CI Node image. Every command runs as an argument list with no
- * shell, and every unsafe path or selection is refused before anything is changed.
- * Usage: node scripts/retire-ci-node-npm.mjs <absolute path to the mise executable>
+ * shell, and every unsafe path or selection is refused before anything is changed. The script reads no environment
+ * variable: the caller passes HOME and the mise data settings as arguments, and child processes inherit the
+ * environment.
+ * Usage: node scripts/retire-ci-node-npm.mjs <mise executable> <HOME> <MISE_DATA_DIR or ""> <XDG_DATA_HOME or "">
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -17,6 +19,7 @@ const WRAPPERS = new Set([
   "b5b9e4ea55578d78472243a8c65cf0d27264a226d4596ea7203379b42a167192",
   "0a6f43cb58b81269aad0d3eff77f68b5d06ea7c241c199a63bee8b0dd337effc",
 ]);
+
 // The mode of the marker directory that holds the npm tree while it is retired.
 const PRIVATE_DIRECTORY_MODE = 0o700;
 // The permission bits of a mode, below the file-type bits.
@@ -25,13 +28,13 @@ const GROUP_WRITE = 0o20;
 const OTHER_WRITE = 0o2;
 const BINARY_BASE = 2;
 const ROOT_UID = 0;
+// The program, this script, the mise executable, HOME, MISE_DATA_DIR, and XDG_DATA_HOME.
+const ARGUMENT_COUNT = 6;
 const MARKER_NAME = ".ci-npm-retirement-pending";
 const NPM_LAUNCHERS = ["npm", "npx"];
 const RESHIM_TIMEOUT_MS = 60_000;
 const VERSION_PATTERN = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/u;
 const LAUNCHER_TARGET = "../lib/node_modules/npm/bin/";
-// The program and this script, then the mise executable.
-const ARGUMENT_COUNT = 3;
 
 /** A safety refusal: the retirement stops with this reason, and nothing after it runs. */
 export class RefusalError extends Error {
@@ -131,16 +134,16 @@ function currentUid() {
 }
 
 /**
- * Run an argument list with no shell, fail on a non-zero exit, and return stdout when it is captured.
+ * Run an argument list with no shell, fail on a non-zero exit, and return stdout when it is captured. The child
+ * inherits this process's environment.
  * @param {string[]} argv - the executable and its arguments
- * @param {{ env: Record<string, string | undefined>, timeoutMs?: number, capture?: boolean }} options
+ * @param {{ timeoutMs?: number, capture?: boolean }} [options]
  * @returns {string}
  */
-function runTool(argv, { env, timeoutMs, capture = true }) {
+function runTool(argv, { timeoutMs, capture = true } = {}) {
   const [file = "", ...args] = argv;
   const output = execFileSync(file, args, {
     encoding: "utf8",
-    env,
     timeout: timeoutMs,
     stdio: capture ? ["ignore", "pipe", "inherit"] : "inherit",
   });
@@ -306,13 +309,15 @@ export function inspectShims(data, mise) {
 }
 
 /**
- * The resolved mise data directory, from MISE_DATA_DIR, XDG_DATA_HOME, or the home directory.
+ * The resolved mise data directory: MISE_DATA_DIR when it is given, else a mise directory under XDG_DATA_HOME, else one
+ * under HOME. An empty argument stands for an unset setting.
  * @param {string} home
- * @param {Record<string, string | undefined>} env
+ * @param {string} misedata
+ * @param {string} xdg
  * @returns {string}
  */
-export function dataDirectory(home, env) {
-  const configured = env.MISE_DATA_DIR || path.join(env.XDG_DATA_HOME || path.join(home, ".local", "share"), "mise");
+export function dataDirectory(home, misedata, xdg) {
+  const configured = misedata || path.join(xdg || path.join(home, ".local", "share"), "mise");
   if (!path.isAbsolute(home) || !path.isAbsolute(configured) || configured.split("/").includes("..")) {
     refuse("invalid mise data directory");
   }
@@ -322,11 +327,10 @@ export function dataDirectory(home, env) {
 /**
  * The exact installed Node version that mise selects for this project, and its install path.
  * @param {string} mise
- * @param {Record<string, string | undefined>} env
  * @returns {[string, string]}
  */
-export function selectedNode(mise, env) {
-  const records = asList(JSON.parse(runTool([mise, "ls", "--current", "--json", "node"], { env })));
+export function selectedNode(mise) {
+  const records = asList(JSON.parse(runTool([mise, "ls", "--current", "--json", "node"])));
   const record = records?.length === 1 ? asObject(records[0]) : null;
   if (record === null) {
     refuse("one active Node selection required");
@@ -370,10 +374,9 @@ export function selectedNode(mise, env) {
  * @param {string} data
  * @param {string} version
  * @param {string} expected
- * @param {Record<string, string | undefined>} env
  * @returns {void}
  */
-export function verifyInstall(data, version, expected, env) {
+export function verifyInstall(data, version, expected) {
   let current = data;
   ownedDirectory(current);
   for (const part of ["installs", "node", version]) {
@@ -391,7 +394,7 @@ export function verifyInstall(data, version, expected, env) {
   if (!info.isFile() || info.uid !== currentUid() || hasGroupOrOtherWrite(info.mode)) {
     refuse("unsafe Node binary");
   }
-  if (runTool([node, "--version"], { env }).trim() !== `v${version}`) {
+  if (runTool([node, "--version"]).trim() !== `v${version}`) {
     refuse("unexpected Node version");
   }
 }
@@ -509,10 +512,10 @@ export function collectLaunchers(expected, wrappers = WRAPPERS) {
  * @param {string} data
  * @param {string} expected
  * @param {string[]} launchers
- * @param {{ env: Record<string, string | undefined>, shimsOf?: (data: string, mise: string) => string[] }} options
+ * @param {{ shimsOf?: (data: string, mise: string) => string[] }} [options]
  * @returns {void}
  */
-export function retire(mise, data, expected, launchers, { env, shimsOf = inspectShims }) {
+export function retire(mise, data, expected, launchers, { shimsOf = inspectShims } = {}) {
   const { package: pkg, marker, quarantine } = retirementPaths(expected);
   if (!exists(marker)) {
     fs.mkdirSync(marker, { mode: PRIVATE_DIRECTORY_MODE });
@@ -526,7 +529,7 @@ export function retire(mise, data, expected, launchers, { env, shimsOf = inspect
   if (exists(quarantine)) {
     fs.rmSync(quarantine, { recursive: true });
   }
-  runTool([mise, "reshim"], { env, timeoutMs: RESHIM_TIMEOUT_MS, capture: false });
+  runTool([mise, "reshim"], { timeoutMs: RESHIM_TIMEOUT_MS, capture: false });
   for (const shim of shimsOf(data, mise)) {
     fs.unlinkSync(shim);
   }
@@ -538,33 +541,35 @@ export function retire(mise, data, expected, launchers, { env, shimsOf = inspect
 
 /**
  * Check the selected Node install, then retire its bundled npm if anything remains to remove.
- * @param {string[]} argv - the process arguments: the runtime, this script, and the mise executable
- * @param {Record<string, string | undefined>} env
+ * @param {string[]} argv - the runtime, this script, the mise executable, HOME, MISE_DATA_DIR, and XDG_DATA_HOME
  * @param {{ wrappers?: Set<string>, shimsOf?: (data: string, mise: string) => string[] }} [options]
  * @returns {string} the line the command prints on success
  */
-export function main(argv, env, { wrappers = WRAPPERS, shimsOf = inspectShims } = {}) {
+export function main(argv, { wrappers = WRAPPERS, shimsOf = inspectShims } = {}) {
   const mise = argv[2] ?? "";
+  const home = argv[3] ?? "";
+  const misedata = argv[4] ?? "";
+  const xdg = argv[5] ?? "";
   if (argv.length !== ARGUMENT_COUNT || !path.isAbsolute(mise)) {
     refuse("absolute mise executable required");
   }
-  if (env.HOME === undefined) {
+  if (home === "") {
     refuse("HOME is not set");
   }
-  const data = dataDirectory(env.HOME, env);
-  const [version, installPath] = selectedNode(mise, env);
+  const data = dataDirectory(home, misedata, xdg);
+  const [version, installPath] = selectedNode(mise);
   const expected = path.join(data, "installs/node", version);
-  const selected = runTool([mise, "where", "node"], { env }).trim();
+  const selected = runTool([mise, "where", "node"]).trim();
   if (fs.realpathSync(installPath) !== expected || fs.realpathSync(selected) !== expected) {
     refuse("unexpected Node install path");
   }
-  verifyInstall(data, version, expected, env);
+  verifyInstall(data, version, expected);
   const { package: pkg, marker, quarantine } = retirementPaths(expected);
   checkRetirementState(pkg, marker, quarantine);
   const shims = shimsOf(data, mise);
   const launchers = collectLaunchers(expected, wrappers);
   if (launchers.length > 0 || exists(pkg) || exists(marker) || shims.length > 0) {
-    retire(mise, data, expected, launchers, { env, shimsOf });
+    retire(mise, data, expected, launchers, { shimsOf });
   }
   return "bundled npm retired\n";
 }
@@ -572,20 +577,19 @@ export function main(argv, env, { wrappers = WRAPPERS, shimsOf = inspectShims } 
 /**
  * Run the retirement as the command line does: the success line, or the refusal with a non-zero exit.
  * @param {string[]} argv
- * @param {Record<string, string | undefined>} env
  * @param {{ wrappers?: Set<string>, shimsOf?: (data: string, mise: string) => string[] }} [options]
  * @returns {{ exitCode: number, stdout: string, stderr: string }}
  */
-export function runCli(argv, env, options = {}) {
+export function runCli(argv, options = {}) {
   try {
-    return { exitCode: 0, stdout: main(argv, env, options), stderr: "" };
+    return { exitCode: 0, stdout: main(argv, options), stderr: "" };
   } catch (error) {
     return { exitCode: 1, stdout: "", stderr: `npm retirement refused: ${messageOf(error)}\n` };
   }
 }
 
 if (isEntryPoint(import.meta.filename)) {
-  const result = runCli(process.argv, process.env);
+  const result = runCli(process.argv);
   process.stdout.write(result.stdout);
   process.stderr.write(result.stderr);
   process.exitCode = result.exitCode;

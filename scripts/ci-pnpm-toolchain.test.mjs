@@ -63,7 +63,7 @@ test("CI installs pinned mise tools and uses the frozen pnpm lock", () => {
 
 // Rule 4 requires the retirement step after provisioning Node.js, and its name and command name npm on purpose.
 const retirementStep =
-  /^\s*(?:- name: Retire bundled npm from managed Node|run: node scripts\/retire-ci-node-npm\.mjs "\$\(command -v mise\)")$/u;
+  /^\s*(?:- name: Retire bundled npm from managed Node|run: node scripts\/retire-ci-node-npm\.mjs "\$\(command -v mise\)" "\$HOME" "\$\{MISE_DATA_DIR-\}" "\$\{XDG_DATA_HOME-\}")$/u;
 
 test("active GitHub workflows and actions do not invoke retired JavaScript tools", () => {
   const findings = files(".github").flatMap((file) =>

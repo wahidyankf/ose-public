@@ -1,5 +1,6 @@
 // Copyright (c) 2026 wahidyankf
 // Tests for retire-ci-node-npm.mjs: the retirement of the bundled npm and its refusals, against a temporary home.
+// The command line takes HOME and the mise data settings as arguments, so the tests never set an environment variable.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -32,6 +33,7 @@ const LOOSE_FILE_MODE = 0o664;
 const OPEN_FILE_MODE = 0o666;
 const OTHER_WRITABLE_MODE = 0o646;
 const PRIVATE_MODE = 0o700;
+const NO_ACCESS_MODE = 0o000;
 const PERMISSION_SPACE = 4096;
 const GROUP_WRITE = 0o20;
 const OTHER_WRITE = 0o2;
@@ -161,7 +163,8 @@ function selectionOf(version, image, config) {
 }
 
 /**
- * Write the mise stand-in, whose reshim step runs the given shell text.
+ * Write the mise stand-in. Its ls and where answers are read from files beside it, and its reshim step runs the
+ * given shell text.
  * @param {string} mise
  * @param {string} [reshim]
  * @returns {void}
@@ -169,18 +172,24 @@ function selectionOf(version, image, config) {
 function writeMise(mise, reshim = ":") {
   writeFile(
     mise,
-    '#!/bin/sh\ncase "$1" in\n' +
-      'ls) printf "%s\\n" "$TEST_SELECTION" ;;\n' +
-      'where) printf "%s\\n" "$TEST_IMAGE" ;;\n' +
-      `reshim) ${reshim} ;;\n` +
-      "*) exit 1 ;;\nesac\n",
+    [
+      "#!/bin/sh",
+      'here=$(/usr/bin/dirname "$0")',
+      'case "$1" in',
+      'ls) /bin/cat "$here/selection.json" ;;',
+      'where) /bin/cat "$here/where.txt" ;;',
+      `reshim) ${reshim} ;;`,
+      "*) exit 1 ;;",
+      "esac",
+      "",
+    ].join("\n"),
     TIGHT_MODE,
   );
 }
 
 /**
- * A temporary home with a pinned Node image, a mise stand-in, and an explicit environment.
- * @returns {{ home: string, version: string, config: string, image: string, mise: string, env: Record<string, string> }}
+ * A temporary home with a pinned Node image, a mise stand-in, and the default mise data settings.
+ * @returns {{ home: string, version: string, config: string, image: string, mise: string, misedata: string, xdg: string }}
  */
 function makeFixture() {
   const home = tempDir();
@@ -197,29 +206,45 @@ function makeFixture() {
   }
   const mise = path.join(home, "mise");
   writeMise(mise);
-  return {
-    home,
-    version: VERSION,
-    config,
-    image,
-    mise,
-    env: { HOME: home, TEST_IMAGE: image, PATH: "/usr/bin:/bin" },
-  };
+  return { home, version: VERSION, config, image, mise, misedata: "", xdg: "" };
 }
 
 /**
- * Run the retirement in this process, from the fixture's home, against the stand-in mise and the given selections.
- * @param {ReturnType<typeof makeFixture>} fixture
- * @param {{ selection?: unknown[], options?: { wrappers?: Set<string>, shimsOf?: (data: string, mise: string) => string[] } }} [run]
+ * The command-line arguments of a fixture: the runtime, this script, mise, HOME, MISE_DATA_DIR, and XDG_DATA_HOME.
+ * @param {ReturnType<typeof makeFixture>} f
+ * @returns {string[]}
+ */
+function argvOf(f) {
+  return [process.execPath, SCRIPT, f.mise, f.home, f.misedata, f.xdg];
+}
+
+/**
+ * Write the selection and the image that the mise stand-in reports for a run.
+ * @param {ReturnType<typeof makeFixture>} f
+ * @param {unknown} [selection] - a list of selection records, or the raw text that mise would print
+ * @returns {void}
+ */
+function prepare(f, selection) {
+  const text =
+    typeof selection === "string"
+      ? selection
+      : JSON.stringify(selection ?? [selectionOf(f.version, f.image, f.config)]);
+  writeFile(path.join(f.home, "selection.json"), `${text}\n`);
+  writeFile(path.join(f.home, "where.txt"), `${f.image}\n`);
+}
+
+/**
+ * Run the retirement in this process, from the fixture's home, against the stand-in mise.
+ * @param {ReturnType<typeof makeFixture>} f
+ * @param {{ selection?: unknown, options?: { wrappers?: Set<string>, shimsOf?: (data: string, mise: string) => string[] } }} [run]
  * @returns {{ code: number, stdout: string, stderr: string }}
  */
-function runScript(fixture, { selection, options } = {}) {
-  const selections = selection ?? [selectionOf(fixture.version, fixture.image, fixture.config)];
-  const env = { ...fixture.env, TEST_SELECTION: JSON.stringify(selections) };
+function runScript(f, { selection, options } = {}) {
+  prepare(f, selection);
   const previous = process.cwd();
-  process.chdir(fixture.home);
+  process.chdir(f.home);
   try {
-    const result = runCli([process.execPath, SCRIPT, fixture.mise], env, options);
+    const result = runCli(argvOf(f), options);
     return { code: result.exitCode, stdout: result.stdout, stderr: result.stderr };
   } finally {
     process.chdir(previous);
@@ -254,7 +279,6 @@ test("a repinned image is retired alone and the previous pin keeps its npm", () 
   writeFile(f.config, `[tools]\nnode = "${NEW_VERSION}"\n`);
   f.image = newImage;
   f.version = NEW_VERSION;
-  f.env.TEST_IMAGE = newImage;
   const repinned = runScript(f);
   expect(repinned.code === 0, `the run for the repinned image must exit 0; the helper said: ${repinned.stderr}`);
   expect(!isSymlink(path.join(newImage, "bin/npm")), "the selected image must lose bin/npm");
@@ -400,7 +424,7 @@ test("a package manifest that is not a JSON object is refused without a stack tr
 
 test("an image outside the configured mise data directory is refused", () => {
   const f = makeFixture();
-  f.env.MISE_DATA_DIR = path.join(f.home, "other");
+  f.misedata = path.join(f.home, "other");
   expect(runScript(f).code !== 0, "an image outside MISE_DATA_DIR must be refused with a non-zero exit");
   expect(isSymlink(path.join(f.image, "bin/npx")), "a refused external image must leave bin/npx in place");
 });
@@ -409,7 +433,7 @@ test("a data directory reached through a symlinked ancestor is accepted", () => 
   const f = makeFixture();
   const alias = path.join(f.home, "ancestor-alias");
   fs.symlinkSync(path.join(f.home, ".local"), alias, "dir");
-  f.env.MISE_DATA_DIR = path.join(alias, "share/mise");
+  f.misedata = path.join(alias, "share/mise");
   expect(runScript(f).code === 0, "a data directory behind a symlinked ancestor must be accepted with exit 0");
   expect(!isSymlink(path.join(f.image, "bin/npm")), "the image behind a symlinked ancestor must lose bin/npm");
 });
@@ -419,8 +443,7 @@ test("a custom MISE_DATA_DIR is accepted", () => {
   const newData = path.join(f.home, "custom-data");
   fs.renameSync(path.join(f.home, ".local/share/mise"), newData);
   f.image = path.join(newData, "installs/node", VERSION);
-  f.env.MISE_DATA_DIR = newData;
-  f.env.TEST_IMAGE = f.image;
+  f.misedata = newData;
   const shims = directory(path.join(newData, "shims"));
   fs.symlinkSync(f.mise, path.join(shims, "npm"));
   expect(runScript(f).code === 0, "a custom MISE_DATA_DIR must be accepted with exit 0");
@@ -430,8 +453,7 @@ test("a custom MISE_DATA_DIR is accepted", () => {
 test("a foreign shim that a reshim step restores is kept and refused", () => {
   const f = makeFixture();
   const shims = directory(path.join(path.resolve(f.image, "../../.."), "shims"));
-  writeMise(f.mise, 'ln -s /bin/sh "$MISE_SHIMS/npm"');
-  f.env.MISE_SHIMS = shims;
+  writeMise(f.mise, `/bin/ln -s /bin/sh ${shims}/npm`);
   expect(runScript(f).code !== 0, "a foreign shim that reshim restores must be refused with a non-zero exit");
   // The link is read raw, so its target is the seven bytes of /bin/sh.
   expect(fs.readlinkSync(path.join(shims, "npm")) === "/bin/sh", "the restored foreign shim must keep its raw target");
@@ -448,8 +470,7 @@ test("a data directory set by XDG_DATA_HOME is accepted", () => {
   const newData = path.join(xdg, "mise");
   fs.renameSync(path.join(f.home, ".local/share/mise"), newData);
   f.image = path.join(newData, "installs/node", VERSION);
-  f.env.XDG_DATA_HOME = xdg;
-  f.env.TEST_IMAGE = f.image;
+  f.xdg = xdg;
   expect(runScript(f).code === 0, "an XDG_DATA_HOME data directory must be accepted with exit 0");
   expect(!isSymlink(path.join(f.image, "bin/npm")), "the image under XDG_DATA_HOME must lose bin/npm");
 });
@@ -533,10 +554,20 @@ test("shims refuse a symlinked root and an unsafe mise executable", () => {
   refusal(() => inspectShims(data, mise));
 });
 
-test("the data directory refuses a relative home and a parent reference", () => {
+test("the data directory is computed from its arguments and refuses a relative home or a parent reference", () => {
   const root = tempDir();
-  refusal(() => dataDirectory("relative-home", {}));
-  refusal(() => dataDirectory(root, { MISE_DATA_DIR: `${root}/a/../b` }));
+  directory(path.join(root, ".local/share"));
+  directory(path.join(root, "xdg"));
+  refusal(() => dataDirectory("relative-home", "", ""), "invalid mise data directory");
+  refusal(() => dataDirectory(root, `${root}/a/../b`, ""), "invalid mise data directory");
+  expect(
+    dataDirectory(root, "", "") === path.join(root, ".local/share/mise"),
+    "the default data directory is under HOME",
+  );
+  expect(
+    dataDirectory(root, "", `${root}/xdg`) === path.join(root, "xdg/mise"),
+    "XDG_DATA_HOME is used when MISE_DATA_DIR is empty",
+  );
 });
 
 test("the retirement refuses when a shim survives the removal", () => {
@@ -544,22 +575,46 @@ test("the retirement refuses when a shim survives the removal", () => {
   const shim = path.join(f.home, "npm-shim");
   fs.symlinkSync(f.home, shim);
   const data = path.resolve(f.image, "../../..");
-  refusal(() => retire(f.mise, data, f.image, [], { env: f.env, shimsOf: () => [shim] }), "mise shims remain");
+  refusal(() => retire(f.mise, data, f.image, [], { shimsOf: () => [shim] }), "mise shims remain");
 });
 
-test("the retirement state refuses a marker that is a link and an npm tree that is a link", () => {
+test("the retirement state refuses a marker that is a link", () => {
   const f = makeFixture();
   const { package: pkg, marker, quarantine } = retirementPaths(f.image);
   fs.symlinkSync(f.home, marker);
   refusal(() => checkRetirementState(pkg, marker, quarantine), "unsafe marker");
 });
 
-test("main requires an absolute mise executable before anything is read or changed", () => {
-  refusal(() => main(["node", "script", "mise"], { HOME: tempDir() }), "absolute mise executable required");
+test("the command refuses a missing mise argument, a relative one, and an unset HOME before anything is read", () => {
+  const f = makeFixture();
+  const short = runCli([process.execPath, SCRIPT, f.mise]);
+  expect(short.exitCode === 1, "a command with too few arguments must exit 1");
+  expect(
+    short.stderr === "npm retirement refused: absolute mise executable required\n",
+    `too few arguments must name the mise requirement: ${short.stderr}`,
+  );
+  const relative = runCli([process.execPath, SCRIPT, "mise", f.home, "", ""]);
+  expect(
+    relative.stderr === "npm retirement refused: absolute mise executable required\n",
+    `a relative mise must be refused: ${relative.stderr}`,
+  );
+  const unset = runCli([process.execPath, SCRIPT, f.mise, "", "", ""]);
+  expect(
+    unset.stderr === "npm retirement refused: HOME is not set\n",
+    `an empty HOME argument must be refused: ${unset.stderr}`,
+  );
 });
 
-test("main refuses an unset HOME before anything is read", () => {
-  refusal(() => main(["node", "script", "/bin/sh"], {}), "HOME is not set");
+test("main is the retirement itself, and returns the success line", () => {
+  const f = makeFixture();
+  prepare(f);
+  const previous = process.cwd();
+  process.chdir(f.home);
+  try {
+    expect(main(argvOf(f)) === "bundled npm retired\n", "main must return the success line");
+  } finally {
+    process.chdir(previous);
+  }
 });
 
 test("an unsafe Node binary and an unexpected Node version are refused through a run", () => {
@@ -656,21 +711,14 @@ test("an allow-listed launcher's group write bit is repaired before it is collec
 
 test("the command line prints the retirement and exits 0, and prints a refusal and exits 1", () => {
   const f = makeFixture();
-  const env = { ...f.env, TEST_IMAGE: f.image };
-  const ran = spawnSync(process.execPath, [SCRIPT, f.mise], {
-    cwd: f.home,
-    encoding: "utf8",
-    env: { ...env, TEST_SELECTION: JSON.stringify([selectionOf(f.version, f.image, f.config)]) },
-  });
+  prepare(f);
+  const ran = spawnSync(process.execPath, argvOf(f).slice(1), { cwd: f.home, encoding: "utf8" });
   expect(
     ran.status === 0 && ran.stdout === "bundled npm retired\n",
     `the command must retire and print the line: ${ran.stderr}`,
   );
-  const refused = spawnSync(process.execPath, [SCRIPT, f.mise], {
-    cwd: f.home,
-    encoding: "utf8",
-    env: { ...env, TEST_SELECTION: "[]" },
-  });
+  prepare(f, "[]");
+  const refused = spawnSync(process.execPath, argvOf(f).slice(1), { cwd: f.home, encoding: "utf8" });
   expect(refused.status === 1, "a refused command must exit 1");
   expect(
     refused.stderr === "npm retirement refused: one active Node selection required\n",
@@ -681,7 +729,7 @@ test("the command line prints the retirement and exits 0, and prints a refusal a
 test("an unreadable launcher directory is an error, not an absent launcher", () => {
   const f = makeFixture();
   const bin = path.join(f.image, "bin");
-  fs.chmodSync(bin, 0o000);
+  fs.chmodSync(bin, NO_ACCESS_MODE);
   try {
     assert.throws(() => collectLaunchers(f.image), { code: "EACCES" });
   } finally {
@@ -709,18 +757,12 @@ test("a repair clears a lone other-write bit and keeps the other bits", () => {
 
 test("a selection that mise reports as an object, not a list, is refused", () => {
   const f = makeFixture();
-  const previous = process.cwd();
-  process.chdir(f.home);
-  try {
-    const result = runCli([process.execPath, SCRIPT, f.mise], { ...f.env, TEST_SELECTION: "{}" });
-    expect(result.exitCode === 1, "a selection that is not a list must refuse with exit 1");
-    expect(
-      result.stderr === "npm retirement refused: one active Node selection required\n",
-      `the refusal must name the selection: ${result.stderr}`,
-    );
-  } finally {
-    process.chdir(previous);
-  }
+  const result = runScript(f, { selection: "{}" });
+  expect(result.code === 1, "a selection that is not a list must refuse with exit 1");
+  expect(
+    result.stderr === "npm retirement refused: one active Node selection required\n",
+    `the refusal must name the selection: ${result.stderr}`,
+  );
 });
 
 test("inspectShims refuses a mise executable that cannot be run", () => {
@@ -739,16 +781,12 @@ test("an unreadable shim is an error, not an absent shim", () => {
   const mise = path.join(root, "mise");
   writeFile(mise, "x", TIGHT_MODE);
   fs.symlinkSync(mise, path.join(shims, "npm"));
-  fs.chmodSync(shims, 0o000);
+  fs.chmodSync(shims, NO_ACCESS_MODE);
   try {
     assert.throws(() => inspectShims(data, mise), { code: "EACCES" });
   } finally {
     fs.chmodSync(shims, TIGHT_MODE);
   }
-});
-
-test("main without a mise argument refuses before anything is read", () => {
-  refusal(() => main(["node"], { HOME: tempDir() }), "absolute mise executable required");
 });
 
 test("a failure without a system code is rethrown unchanged", () => {
@@ -761,4 +799,19 @@ test("a failure without a system code is rethrown unchanged", () => {
   } finally {
     lstat.mock.restore();
   }
+});
+
+test("a failure that is not an error is reported as its text, through the shim lookup option", () => {
+  const f = makeFixture();
+  /** @type {unknown} */
+  const plain = "plain text";
+  const result = runScript(f, {
+    options: {
+      shimsOf: () => {
+        throw plain;
+      },
+    },
+  });
+  expect(result.code === 1, "a non-error failure must refuse with exit 1");
+  expect(result.stderr === "npm retirement refused: plain text\n", `the text must be reported: ${result.stderr}`);
 });

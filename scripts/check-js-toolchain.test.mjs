@@ -42,7 +42,7 @@ const setupStep = [
 /** @type {[string, string]} */
 const retireStep = [
   "      - name: Retire bundled npm from managed Node",
-  '        run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)"',
+  `        run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)" "$HOME" "\${MISE_DATA_DIR-}" "\${XDG_DATA_HOME-}"`,
 ];
 /** @type {string[]} */
 const installStep = ["      - run: pnpm install --frozen-lockfile --ignore-scripts"];
@@ -159,7 +159,10 @@ function assertNodeProvisioning(runChecker) {
         jobText(
           "test",
           setupStep,
-          [retireStep[0], '        run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)" || true'],
+          [
+            retireStep[0],
+            `        run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)" "$HOME" "\${MISE_DATA_DIR-}" "\${XDG_DATA_HOME-}" || true`,
+          ],
           installStep,
         ),
       ),
@@ -335,7 +338,7 @@ function assertNodeProvisioning(runChecker) {
         "  steps:",
         "    - uses: jdx/mise-action@1234",
         "    - name: Retire bundled npm from managed Node",
-        '      run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)"',
+        `      run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)" "$HOME" "\${MISE_DATA_DIR-}" "\${XDG_DATA_HOME-}"`,
         "      shell: bash",
         "    - run: pnpm install --frozen-lockfile",
         "      shell: bash",

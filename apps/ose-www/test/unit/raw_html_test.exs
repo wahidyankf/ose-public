@@ -80,4 +80,23 @@ defmodule OseWeb.RawHtmlTest do
              "c"
            ]
   end
+
+  test "named references in the HTML list decode to their characters" do
+    assert RawHtml.decode(
+             "&copy; &reg; &trade; &mdash; &ndash; &hellip; &lsquo; &rsquo; &ldquo; &rdquo;"
+           ) ==
+             "© ® ™ — – … ‘ ’ “ ”"
+
+    assert RawHtml.decode(
+             "&bull; &middot; &euro; &deg; &times; &larr; &rarr; &frac12; &unknownname;"
+           ) ==
+             "• · € ° × ← → ½ &unknownname;"
+  end
+
+  test "an unterminated run of tag openers finishes in linear time" do
+    task = Task.async(fn -> RawHtml.nodes(String.duplicate("<a ", 8_000)) end)
+
+    assert {:ok, nodes} = Task.yield(task, 1_000) || Task.shutdown(task, :brutal_kill)
+    assert is_list(nodes)
+  end
 end

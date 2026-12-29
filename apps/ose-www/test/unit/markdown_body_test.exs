@@ -157,7 +157,7 @@ defmodule OseWeb.MarkdownBodyTest do
   end
 
   test "an inline tag inside a paragraph is an element" do
-    assert html("a <b>bold</b> text\n") =~ "<b>bold</b>"
+    assert html("a <b>bold</b> text\n") =~ "a &lt;b&gt;bold&lt;/b&gt; text"
   end
 
   test "an ordered list keeps its start number" do
@@ -199,5 +199,76 @@ defmodule OseWeb.MarkdownBodyTest do
 
     assert out =~ "&lt;scope&gt;(-&lt;qualifier&gt;)*"
     assert out =~ "a &amp;amp; b"
+  end
+
+  test "a multi-line raw list keeps its items inside the list" do
+    out = html("<div>\n<ul>\n<li>one</li>\n</ul>\n</div>\n")
+
+    assert out =~ ~r{<ul>\s*<li>one</li>\s*</ul>}
+  end
+
+  test "a multi-line raw table keeps its cells inside the table" do
+    out =
+      html(
+        "<table>\n<thead>\n<tr><th>h</th></tr>\n</thead>\n<tbody>\n<tr><td>a</td></tr>\n</tbody>\n</table>\n"
+      )
+
+    assert out =~
+             ~r{<table>\s*<thead>\s*<tr>\s*<th>h</th>\s*</tr>\s*</thead>\s*<tbody>\s*<tr>\s*<td>a</td>\s*</tr>\s*</tbody>\s*</table>}
+  end
+
+  test "a link and a figcaption split over lines keep their text inside" do
+    out =
+      html(
+        "<div>\n<a href=\"/x\">\nlink\n</a>\n</div>\n<figure>\n<figcaption>\nCaption\n</figcaption>\n</figure>\n"
+      )
+
+    assert out =~ ~r{<a href="/x">\s*link\s*</a>}
+    assert out =~ ~r{<figcaption>\s*Caption\s*</figcaption>}
+  end
+
+  test "style and script bodies inside a multi-line block are dropped" do
+    out =
+      html(
+        "<div>\n<style>\np{color:red}\n</style>\n<script>\nalert(1)\n</script>\n<p>x</p>\n</div>\n"
+      )
+
+    refute out =~ "color:red"
+    refute out =~ "alert(1)"
+    assert out =~ "<p>x</p>"
+  end
+
+  test "prose that contains angle brackets is shown as written" do
+    assert html("Use List<String> here\n") =~ "Use List&lt;String&gt; here"
+    assert html("git clone <repo> <dir> now\n") =~ "git clone &lt;repo&gt; &lt;dir&gt; now"
+
+    assert html("Use the <template> element, then read the docs.\n") =~
+             "Use the &lt;template&gt; element, then read the docs."
+
+    assert html("If a<b and c>d then stop\n") =~ "If a&lt;b and c&gt;d then stop"
+  end
+
+  test "angle brackets in a table cell and in a heading are shown as written" do
+    assert html("| Type |\n| --- |\n| Option<T> value |\n") =~ "Option&lt;T&gt; value"
+    assert html("## The <repo> layout\n") =~ "The &lt;repo&gt; layout"
+  end
+
+  test "prose character references decode once and stay text" do
+    out = html("Tom &amp; Jerry &lt;3\n")
+
+    assert out =~ "Tom &amp; Jerry &lt;3"
+  end
+
+  test "a raw pre block decodes its references and keeps its inner elements" do
+    out = html("<pre>\nA &copy; <b>x</b>\n</pre>\n")
+
+    assert out =~ "A © "
+    assert out =~ "<b>x</b>"
+  end
+
+  test "fenced code keeps its references and markup literal" do
+    out = html("```\nA &copy; <b>\n```\n")
+
+    assert out =~ "A &amp;copy; &lt;b&gt;"
   end
 end

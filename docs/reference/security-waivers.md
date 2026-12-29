@@ -101,12 +101,12 @@ is recorded in `pyproject.toml` beside its `override-dependencies` entry.
 - **GHSA-52mm-h59v-f3c7 / CVE-2026-48591 (earmark 1.4.50, `apps/ose-www`).** Finding: stored XSS in earmark, with no
   patched release. Reason: the owner accepted it on 2026-12-12; the `mix-deps-audit` gate ignores this one advisory with
   `--ignore-advisory-ids`. Revisit: 2027-03-26. Void this waiver if a request path can write content.
-- **Sobelow `Traversal.FileModule` (`apps/ose-www/lib/ose_web/content/adapters/file_system.ex`, `read/1`).** Finding:
-  `File.read` of a path the content store builds from the configured content directory. Reason: the path is a markdown
-  file the store listed inside that directory, and it is read only after every symbolic link on the way is resolved and
-  the real location is checked to lie under the real content directory. No request path reaches this read: the runtime
-  serves the snapshot loaded at boot, and the development store reads only a slug that the listing matched. Revisit:
-  2027-03-26.
+- **Sobelow `Traversal.FileModule` (`apps/ose-www/lib/ose_web/content/adapters/file_system.ex`, `read/1`).**
+  Finding: `File.read` of a path the content store builds from the configured content directory. Reason: the read path
+  is either a top-level `<slug>.md` whose slug passes `valid_slug?`, or a markdown file the store listed inside that
+  directory. Either way every symbolic link on the way is resolved, and the real location must lie under the real
+  content directory before the read. The runtime serves the snapshot loaded at boot, and the development store reads a
+  request's slug only after `valid_slug?` accepts it. Revisit: 2027-03-26.
 - **Sobelow `Config.HTTPS` (`apps/ose-www/.sobelow-conf`).** Finding: the HTTPS check. Reason: TLS ends at the edge,
   and a `force_ssl` redirect inside the release would loop. Revisit: 2027-03-26.
 - **Semgrep scope (`.semgrepignore`, and the rule `js-hardcoded-secret-assignment`).** Finding: the rule's deliberately

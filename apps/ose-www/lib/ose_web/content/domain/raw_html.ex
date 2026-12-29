@@ -1,26 +1,59 @@
 defmodule OseWeb.Content.Domain.RawHtml do
   @moduledoc """
   Reads the HTML that markdown leaves as text into a tree of text and elements, and decodes character references.
-  Earmark passes a raw block, and an inline tag it does not parse, through as text. The tree is data: the page renders
-  it through HEEx, which escapes every text and attribute value, so the tree cannot add markup to the page. A comment
-  is dropped. A raw-text element such as style or script loses its contents with its tag, and an unclosed one drops
+  The front-matter reader passes here only the text of a raw HTML node that Earmark marks verbatim; prose is never read
+  as HTML. The tree is data: the page renders it through HEEx, which escapes every text and attribute value, so the
+  tree cannot add markup to the page. A comment is dropped. A raw-text element such as style or script loses its contents with its tag, and an unclosed one drops
   the rest of the text. An element that is never closed closes at the end of its parent.
   """
 
   @void ~w(area base br col embed hr img input link meta source track wbr)
   @raw_text ~w(iframe noscript object script style template textarea title)
+  # Named references the reader decodes. Any other name stays as written, so the reader never invents a character.
   @names %{
-    "amp" => "&",
-    "lt" => "<",
-    "gt" => ">",
-    "quot" => "\"",
-    "apos" => "'",
-    "nbsp" => <<0xC2, 0xA0>>
+    "amp" => 0x26,
+    "lt" => 0x3C,
+    "gt" => 0x3E,
+    "quot" => 0x22,
+    "apos" => 0x27,
+    "nbsp" => 0xA0,
+    "copy" => 0xA9,
+    "reg" => 0xAE,
+    "trade" => 0x2122,
+    "mdash" => 0x2014,
+    "ndash" => 0x2013,
+    "hellip" => 0x2026,
+    "lsquo" => 0x2018,
+    "rsquo" => 0x2019,
+    "ldquo" => 0x201C,
+    "rdquo" => 0x201D,
+    "bull" => 0x2022,
+    "middot" => 0xB7,
+    "euro" => 0x20AC,
+    "pound" => 0xA3,
+    "yen" => 0xA5,
+    "cent" => 0xA2,
+    "sect" => 0xA7,
+    "para" => 0xB6,
+    "deg" => 0xB0,
+    "plusmn" => 0xB1,
+    "times" => 0xD7,
+    "divide" => 0xF7,
+    "frac14" => 0xBC,
+    "frac12" => 0xBD,
+    "frac34" => 0xBE,
+    "laquo" => 0xAB,
+    "raquo" => 0xBB,
+    "larr" => 0x2190,
+    "uarr" => 0x2191,
+    "rarr" => 0x2192,
+    "darr" => 0x2193,
+    "harr" => 0x2194
   }
   @reference ~r/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/
-  @open ~r/\A<([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s"'>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>]+))?)*)\s*(\/?)>/
+  @open ~r/\A<([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s"'<>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>]+))?)*)\s*(\/?)>/
   @close ~r/\A<\/([a-zA-Z][a-zA-Z0-9-]*)\s*>/
-  @attribute ~r/([^\s"'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/
+  @attribute ~r/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/
 
   @typedoc "A node: decoded text, or an element with its decoded attributes and its children."
   @type node_t ::
@@ -42,7 +75,13 @@ defmodule OseWeb.Content.Domain.RawHtml do
   defp reference(whole, "#x" <> hex), do: codepoint(whole, hex, 16)
   defp reference(whole, "#X" <> hex), do: codepoint(whole, hex, 16)
   defp reference(whole, "#" <> decimal), do: codepoint(whole, decimal, 10)
-  defp reference(whole, name), do: Map.get(@names, name, whole)
+
+  defp reference(whole, name) do
+    case Map.fetch(@names, name) do
+      {:ok, value} -> <<value::utf8>>
+      :error -> whole
+    end
+  end
 
   defp codepoint(whole, digits, base) do
     case Integer.parse(digits, base) do

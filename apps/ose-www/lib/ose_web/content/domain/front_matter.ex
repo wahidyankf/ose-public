@@ -80,26 +80,39 @@ defmodule OseWeb.Content.Domain.FrontMatter do
     nodes
   end
 
-  # Code and preformatted text are literal: Earmark escapes them, so their text is shown as written. Other text
-  # is read as HTML, since Earmark passes raw HTML through, and its character references are decoded once.
+  # Code and preformatted text written in markdown are literal: Earmark escapes them, so their text is shown as written.
+  # A raw HTML node is one Earmark marks verbatim; its inner lines are joined and read once as HTML. Any other text is
+  # prose: its character references decode once, and its angle brackets stay text.
   defp to_tree(node, literal \\ false)
 
-  defp to_tree(text, true) when is_binary(text),
-    do: [String.replace(text, @hash_placeholder, "#")]
+  defp to_tree(text, true) when is_binary(text), do: [restore(text)]
 
   defp to_tree(text, false) when is_binary(text) do
-    replaced = String.replace(text, @hash_placeholder, "#")
-    RawHtml.nodes(replaced)
+    decoded =
+      text
+      |> restore()
+      |> RawHtml.decode()
+
+    [decoded]
   end
 
-  defp to_tree({tag, attrs, children, _}, literal) when is_binary(tag) do
-    literal? = literal or tag in @literal_tags
-    children = Enum.flat_map(children, &to_tree(&1, literal?))
-
-    [%{tag: tag, attrs: RawHtml.decode_attributes(attrs), children: children}]
+  defp to_tree({tag, attrs, children, meta}, literal) when is_binary(tag) do
+    if verbatim?(meta) and Enum.all?(children, &is_binary/1) do
+      raw = Enum.map_join(children, "\n", &restore/1)
+      [%{tag: tag, attrs: RawHtml.decode_attributes(attrs), children: RawHtml.nodes(raw)}]
+    else
+      literal? = literal or tag in @literal_tags
+      children = Enum.flat_map(children, &to_tree(&1, literal?))
+      [%{tag: tag, attrs: RawHtml.decode_attributes(attrs), children: children}]
+    end
   end
 
   defp to_tree(_, _), do: []
+
+  defp restore(text), do: String.replace(text, @hash_placeholder, "#")
+
+  defp verbatim?(%{verbatim: true}), do: true
+  defp verbatim?(_), do: false
 
   defp number_heading(text, seen) when is_binary(text), do: {text, seen}
 

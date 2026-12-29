@@ -30,6 +30,7 @@ const TIGHT_FILE_MODE = 0o644;
 const LOOSE_MODE = 0o775;
 const LOOSE_FILE_MODE = 0o664;
 const OPEN_FILE_MODE = 0o666;
+const OTHER_WRITABLE_MODE = 0o646;
 const PRIVATE_MODE = 0o700;
 const PERMISSION_SPACE = 4096;
 const GROUP_WRITE = 0o20;
@@ -675,4 +676,89 @@ test("the command line prints the retirement and exits 0, and prints a refusal a
     refused.stderr === "npm retirement refused: one active Node selection required\n",
     `the refusal must be printed: ${refused.stderr}`,
   );
+});
+
+test("an unreadable launcher directory is an error, not an absent launcher", () => {
+  const f = makeFixture();
+  const bin = path.join(f.image, "bin");
+  fs.chmodSync(bin, 0o000);
+  try {
+    assert.throws(() => collectLaunchers(f.image), { code: "EACCES" });
+  } finally {
+    fs.chmodSync(bin, TIGHT_MODE);
+  }
+});
+
+test("a platform without user ids refuses every ownership check", () => {
+  const original = process.getuid;
+  Reflect.deleteProperty(process, "getuid");
+  try {
+    refusal(() => ownedDirectory(tempDir()), "POSIX user ids are required");
+  } finally {
+    process.getuid = original;
+  }
+});
+
+test("a repair clears a lone other-write bit and keeps the other bits", () => {
+  const root = tempDir();
+  const file = path.join(root, "other-writable");
+  writeFile(file, "x", OTHER_WRITABLE_MODE);
+  repairOwnedMode(file);
+  expect(permissionsOf(file) === TIGHT_FILE_MODE, "the other-write bit must be cleared and the read bits kept");
+});
+
+test("a selection that mise reports as an object, not a list, is refused", () => {
+  const f = makeFixture();
+  const previous = process.cwd();
+  process.chdir(f.home);
+  try {
+    const result = runCli([process.execPath, SCRIPT, f.mise], { ...f.env, TEST_SELECTION: "{}" });
+    expect(result.exitCode === 1, "a selection that is not a list must refuse with exit 1");
+    expect(
+      result.stderr === "npm retirement refused: one active Node selection required\n",
+      `the refusal must name the selection: ${result.stderr}`,
+    );
+  } finally {
+    process.chdir(previous);
+  }
+});
+
+test("inspectShims refuses a mise executable that cannot be run", () => {
+  const root = tempDir();
+  const data = path.join(root, "data");
+  directory(path.join(data, "shims"));
+  const mise = path.join(root, "mise");
+  writeFile(mise, "x", TIGHT_FILE_MODE);
+  refusal(() => inspectShims(data, mise), "unsafe mise executable");
+});
+
+test("an unreadable shim is an error, not an absent shim", () => {
+  const root = tempDir();
+  const data = path.join(root, "data");
+  const shims = directory(path.join(data, "shims"));
+  const mise = path.join(root, "mise");
+  writeFile(mise, "x", TIGHT_MODE);
+  fs.symlinkSync(mise, path.join(shims, "npm"));
+  fs.chmodSync(shims, 0o000);
+  try {
+    assert.throws(() => inspectShims(data, mise), { code: "EACCES" });
+  } finally {
+    fs.chmodSync(shims, TIGHT_MODE);
+  }
+});
+
+test("main without a mise argument refuses before anything is read", () => {
+  refusal(() => main(["node"], { HOME: tempDir() }), "absolute mise executable required");
+});
+
+test("a failure without a system code is rethrown unchanged", () => {
+  const f = makeFixture();
+  const lstat = mock.method(fs, "lstatSync", () => {
+    throw new Error("no code here");
+  });
+  try {
+    assert.throws(() => collectLaunchers(f.image), /^Error: no code here$/u);
+  } finally {
+    lstat.mock.restore();
+  }
 });

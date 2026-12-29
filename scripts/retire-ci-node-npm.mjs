@@ -60,10 +60,18 @@ function isRecord(value) {
 
 /**
  * @param {unknown} error
+ * @returns {error is NodeJS.ErrnoException} whether the value is an error that carries a system code
+ */
+function isSystemError(error) {
+  return error instanceof Error && "code" in error && typeof error.code === "string";
+}
+
+/**
+ * @param {unknown} error
  * @returns {string | undefined} the error's system code, such as ENOENT
  */
 function errorCode(error) {
-  return isRecord(error) && typeof error.code === "string" ? error.code : undefined;
+  return isSystemError(error) ? error.code : undefined;
 }
 
 /**

@@ -25,16 +25,16 @@ defmodule OseWeb.FrontMatterTest do
   end
 
   test "heading texts come from the rendered headings, trimmed and in order" do
-    html = FrontMatter.render_html("# Title   \n\ntext\n### Deep\n")
+    tree = FrontMatter.body_tree("# Title   \n\ntext\n### Deep\n")
 
-    assert FrontMatter.heading_texts(html) == ["Title", "Deep"]
+    assert FrontMatter.heading_texts(tree) == ["Title", "Deep"]
   end
 
   test "the table of contents keeps the second to fourth level headings only" do
-    html = FrontMatter.render_html("# Title\n\n## Two\n\n##### Five\n\n### Three\n")
+    tree = FrontMatter.body_tree("# Title\n\n## Two\n\n##### Five\n\n### Three\n")
 
     texts =
-      html
+      tree
       |> FrontMatter.toc()
       |> Enum.map(& &1.text)
 
@@ -42,10 +42,10 @@ defmodule OseWeb.FrontMatterTest do
   end
 
   test "headings inside fenced code are not in the table of contents" do
-    html = FrontMatter.render_html("```\n## Not a heading\n```\n\n## Real\n")
+    tree = FrontMatter.body_tree("```\n## Not a heading\n```\n\n## Real\n")
 
     ids =
-      html
+      tree
       |> FrontMatter.toc()
       |> Enum.map(& &1.id)
 
@@ -53,10 +53,10 @@ defmodule OseWeb.FrontMatterTest do
   end
 
   test "repeated headings get distinct table of contents ids" do
-    html = FrontMatter.render_html("## Notes\n\n## Notes\n")
+    tree = FrontMatter.body_tree("## Notes\n\n## Notes\n")
 
     notes_ids =
-      html
+      tree
       |> FrontMatter.toc()
       |> Enum.map(& &1.id)
 

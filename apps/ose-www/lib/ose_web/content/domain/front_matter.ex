@@ -12,7 +12,6 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   @atx_closing_run ~r/^( {0,3}\#{1,6}[ \t]+.*[^\s#])(#+)[ \t]*$/
   @fence_open ~r/^ {0,3}(`{3,}|~{3,})/
   @heading ~r/<h([1-6])>(.*?)<\/h\1>/s
-  @heading_entry ~r/<h([1-6]) id="([^"]*)">(.*?)<\/h\1>/s
 
   @doc """
   Parses `---`-delimited front-matter. Returns `{:ok, meta, body}` with `meta` a
@@ -50,6 +49,59 @@ defmodule OseWeb.Content.Domain.FrontMatter do
     html
     |> String.replace(@hash_placeholder, "#")
     |> add_heading_ids()
+  end
+
+  @heading_tags ~w(h1 h2 h3 h4 h5 h6)
+
+  @typedoc "A node of the body tree: text, or an element with its attributes and children."
+  @type body_node ::
+          String.t()
+          | %{tag: String.t(), attrs: [{String.t(), String.t()}], children: [body_node()]}
+
+  @doc """
+  Parses the markdown body into a tree of text and elements, which the page renders through HEEx. Each heading has
+  the id that `render_html/1` gives it, and a comment is dropped.
+  """
+  @spec body_tree(String.t()) :: [body_node()]
+  def body_tree(body) do
+    {_, ast, _} =
+      body
+      |> protect_closing_runs()
+      |> Earmark.as_ast(%Earmark.Options{smartypants: false})
+
+    {nodes, _} =
+      ast
+      |> Enum.flat_map(&to_tree/1)
+      |> Enum.map_reduce(%{}, &number_heading/2)
+
+    nodes
+  end
+
+  defp to_tree(text) when is_binary(text), do: [String.replace(text, @hash_placeholder, "#")]
+
+  defp to_tree({tag, attrs, children, _}) when is_binary(tag) do
+    [%{tag: tag, attrs: attrs, children: Enum.flat_map(children, &to_tree/1)}]
+  end
+
+  defp to_tree(_), do: []
+
+  defp number_heading(text, seen) when is_binary(text), do: {text, seen}
+
+  defp number_heading(%{tag: tag, children: children} = node, seen) when tag in @heading_tags do
+    {id, seen} = unique_id(anchor(plain_text(children)), seen)
+    {%{node | attrs: List.keystore(node.attrs, "id", 0, {"id", id})}, seen}
+  end
+
+  defp number_heading(%{children: children} = node, seen) do
+    {children, seen} = Enum.map_reduce(children, seen, &number_heading/2)
+    {%{node | children: children}, seen}
+  end
+
+  defp plain_text(nodes) do
+    Enum.map_join(nodes, fn
+      text when is_binary(text) -> text
+      %{children: children} -> plain_text(children)
+    end)
   end
 
   @doc "Gives every h1 to h6 element an id derived from its text, unique within the document."
@@ -152,28 +204,37 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   @typedoc "One heading of rendered HTML: its level, its anchor id, and its plain text."
   @type heading :: %{level: 1..6, id: String.t(), text: String.t()}
 
-  @doc "Every heading of rendered HTML, in document order."
-  @spec heading_entries(String.t()) :: [heading()]
-  def heading_entries(html) do
-    @heading_entry
-    |> Regex.scan(html, capture: :all_but_first)
-    |> Enum.map(fn [level, id, inner] ->
-      %{level: String.to_integer(level), id: id, text: text_of(inner)}
-    end)
+  @doc "Every heading of the body tree, in document order, with its level, id, and text."
+  @spec heading_entries([body_node()]) :: [heading()]
+  def heading_entries(nodes) do
+    Enum.flat_map(nodes, &heading_entries_in/1)
   end
 
-  @doc "The plain text of every heading of rendered HTML, in order."
-  @spec heading_texts(String.t()) :: [String.t()]
-  def heading_texts(html) do
-    html
+  defp heading_entries_in(%{tag: tag, attrs: attrs, children: children})
+       when tag in @heading_tags do
+    {"id", id} = List.keyfind(attrs, "id", 0)
+    digits = String.trim_leading(tag, "h")
+    level = String.to_integer(digits)
+    [%{level: level, id: id, text: plain_text(children)}]
+  end
+
+  defp heading_entries_in(%{children: children}),
+    do: Enum.flat_map(children, &heading_entries_in/1)
+
+  defp heading_entries_in(_), do: []
+
+  @doc "The plain text of every heading of the body tree, in order."
+  @spec heading_texts([body_node()]) :: [String.t()]
+  def heading_texts(nodes) do
+    nodes
     |> heading_entries()
     |> Enum.map(& &1.text)
   end
 
-  @doc "The table of contents: the second to fourth level headings of rendered HTML."
-  @spec toc(String.t()) :: [heading()]
-  def toc(html) do
-    html
+  @doc "The table of contents: the second to fourth level headings of the body tree."
+  @spec toc([body_node()]) :: [heading()]
+  def toc(nodes) do
+    nodes
     |> heading_entries()
     |> Enum.filter(&(&1.level in 2..4))
   end

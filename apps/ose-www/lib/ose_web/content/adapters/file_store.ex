@@ -8,12 +8,13 @@ defmodule OseWeb.Content.Adapters.FileStore do
   `priv/content` in all environments).
 
   File access goes through the `:io` handle entry (`read`, `list`,
-  `regular?`), defaulting to `File`. Tests inject in-memory doubles, so no
+  `regular?`), defaulting to `OseWeb.Content.Adapters.FileSystem`. Tests inject in-memory doubles, so no
   test reads a real directory unless it means to.
   """
 
   @behaviour OseWeb.Content.Ports.Store
 
+  alias OseWeb.Content.Adapters.FileSystem
   alias OseWeb.Content.Domain.FrontMatter
   alias OseWeb.Content.Domain.Page
 
@@ -44,11 +45,14 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   @doc "A handle over the content directory the application serves."
   @spec new(String.t() | nil, io()) :: OseWeb.Content.Ports.Store.handle()
-  # Every default read goes through read_contained. That check is lexical: it compares the expanded path
-  # string with the expanded content directory. It does not resolve symlinks, so a link inside the content
-  # directory that points outside it is still read. Revisit by 2027-03-26.
-  # sobelow_skip ["Traversal.FileModule"]
-  def new(dir \\ nil, io \\ %{read: &File.read/1, list: &File.ls/1, regular?: &File.regular?/1}) do
+  def new(
+        dir \\ nil,
+        io \\ %{
+          read: &FileSystem.read/1,
+          list: &FileSystem.list/1,
+          regular?: &FileSystem.regular?/1
+        }
+      ) do
     %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
   end
 
@@ -66,22 +70,49 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp io(%{io: io}), do: io
 
-  # A lexical containment check, not a realpath check: the expanded path must lie under the expanded
-  # content directory. Symlinks are not resolved, so a link inside the directory that points outside it
-  # is not refused.
+  # A file is read only when its real location lies under the real content directory. Every symbolic link on
+  # the way is followed, so a link that points outside is refused and a link that stays inside is read. A read
+  # opens the path as written, so a link swapped between this check and the read is not covered; the content
+  # directory is written by the repository, not by a visitor.
   defp read_contained(store, path) do
-    dir =
-      store
-      |> content_dir()
-      |> Path.expand()
+    root = real_path(content_dir(store))
+    target = real_path(path)
 
-    expanded = Path.expand(path)
-    inside? = Path.relative_to(expanded, dir) != expanded
-
-    if inside?,
+    if is_binary(root) and is_binary(target) and inside?(target, root),
       do: io(store).read.(path),
       else: {:error, :outside_content_dir}
   end
+
+  @max_links 40
+
+  # The real location of a path. Each component is resolved in turn; a symbolic link is replaced by its target,
+  # which is resolved the same way. A component that does not exist is kept as written. nil means too many links.
+  defp real_path(path) do
+    expanded = Path.expand(path)
+    [root | parts] = Path.split(expanded)
+    resolve(parts, root, 0)
+  end
+
+  defp resolve([], current, _), do: current
+
+  defp resolve([part | rest], current, links) do
+    candidate = Path.join(current, part)
+
+    case FileSystem.read_link(candidate) do
+      {:ok, _} when links >= @max_links ->
+        nil
+
+      {:ok, target} ->
+        expanded = Path.expand(target, current)
+        [root | parts] = Path.split(expanded)
+        resolve(parts ++ rest, root, links + 1)
+
+      {:error, _} ->
+        resolve(rest, candidate, links)
+    end
+  end
+
+  defp inside?(target, root), do: String.starts_with?(target, Path.join(root, ""))
 
   defp content_dir(%{dir: dir}) when is_binary(dir), do: dir
 
@@ -130,6 +161,7 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp build_page(meta, body, slug, update?) do
     html = FrontMatter.render_html(body)
+    tree = FrontMatter.body_tree(body)
 
     %Page{
       slug: slug,
@@ -140,8 +172,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
       tags: List.wrap(meta["tags"]),
       draft: meta["draft"] == true,
       html: html,
-      headings: FrontMatter.heading_texts(html),
-      toc: FrontMatter.toc(html),
+      body: tree,
+      headings: FrontMatter.heading_texts(tree),
+      toc: FrontMatter.toc(tree),
       reading_time: FrontMatter.reading_time(body),
       update: update?
     }

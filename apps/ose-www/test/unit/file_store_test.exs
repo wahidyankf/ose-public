@@ -94,7 +94,9 @@ defmodule OseWeb.FileStoreTest do
     io = %{
       read: fn _ -> {:error, :enoent} end,
       list: fn _ -> {:error, :enoent} end,
-      regular?: fn _ -> false end
+      regular?: fn _ -> false end,
+      read_link: fn _ -> {:error, :einval} end,
+      cwd: fn -> "/" end
     }
 
     store = FileStore.new("/gone", io)
@@ -147,7 +149,9 @@ defmodule OseWeb.FileStoreTest do
         send(self(), {:read, path})
         {:ok, @phase1}
       end,
-      regular?: fn _ -> false end
+      regular?: fn _ -> false end,
+      read_link: fn _ -> {:error, :einval} end,
+      cwd: fn -> "/" end
     }
 
     store = FileStore.new("/c", io)
@@ -187,5 +191,65 @@ defmodule OseWeb.FileStoreTest do
 
     assert slugs == ["2026-02-04-phase-1"]
     assert FileStore.get_page(store, "_index") == nil
+  end
+
+  test "a link is followed through the injected link reader, not the disk" do
+    files = %{"/content/about.md" => "---\ntitle: \"About\"\n---\n# About\n"}
+
+    io =
+      files
+      |> FakeFileSystem.io()
+      |> Map.merge(%{
+        read_link: fn
+          "/content/alias.md" -> {:ok, "about.md"}
+          _ -> {:error, :einval}
+        end,
+        regular?: fn path -> path in ["/content/about.md", "/content/alias.md"] end,
+        cwd: fn -> "/" end
+      })
+
+    store = FileStore.new("/content", io)
+
+    assert %{title: "About"} = FileStore.get_page(store, "alias")
+  end
+
+  test "a relative content directory is resolved from the working directory" do
+    files = %{"/work/content/about.md" => @about, "content/about.md" => @about}
+    base = FakeFileSystem.io(files)
+    io = Map.merge(base, %{cwd: fn -> "/work" end})
+    store = FileStore.new("content", io)
+
+    assert %{title: "About OSE Platform"} = FileStore.get_page(store, "about")
+  end
+
+  test "a listed name with current and parent components resolves inside the directory" do
+    files = %{"/c/updates/2026-01-01-real.md" => @phase2}
+
+    io =
+      files
+      |> FakeFileSystem.io()
+      |> Map.put(:list, fn _ -> {:ok, ["./../updates/2026-01-01-real.md"]} end)
+
+    store = FileStore.new("/c", io)
+
+    assert [%{slug: "2026-01-01-real"}] = FileStore.list_updates(store)
+  end
+
+  test "a link loop is refused rather than followed forever" do
+    files = %{"/c/about.md" => @about}
+    base = FakeFileSystem.io(files)
+    io = Map.merge(base, %{read_link: fn _ -> {:ok, "loop"} end})
+    store = FileStore.new("/c", io)
+
+    assert FileStore.get_page(store, "about") == nil
+  end
+
+  test "a content directory that is a link loop refuses every page" do
+    files = %{"/c/about.md" => @about}
+    base = FakeFileSystem.io(files)
+    io = Map.merge(base, %{read_link: fn _ -> {:ok, "loop"} end})
+    store = FileStore.new("/c", io)
+
+    assert FileStore.list_updates(store) == []
   end
 end

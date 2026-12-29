@@ -14,11 +14,11 @@ defmodule OseWeb.MarkdownBodyTest do
     |> rendered_to_string()
   end
 
-  test "a script in the markdown shows its text and never becomes a tag" do
+  test "a script in the markdown is dropped with its contents" do
     out = html("<script>alert(1)</script>\n")
 
     refute out =~ "<script"
-    assert out =~ "alert(1)"
+    refute out =~ "alert(1)"
   end
 
   test "text is escaped by the template" do
@@ -63,7 +63,7 @@ defmodule OseWeb.MarkdownBodyTest do
 
   test "every tag of the page vocabulary renders as its element" do
     element_tags =
-      ~w(a blockquote code del div em h1 h2 h3 h4 h5 h6 li ol p pre span strong sub sup table tbody td th thead tr ul)
+      ~w(a abbr b blockquote cite code dd del details dfn dl dt div em figcaption figure h1 h2 h3 h4 h5 h6 i ins kbd li mark ol p pre q s small span strong sub summary sup table tbody td th thead tr u ul)
 
     void_tags = ~w(br hr img input)
 
@@ -121,5 +121,83 @@ defmodule OseWeb.MarkdownBodyTest do
     for entry <- entries do
       assert out =~ ~s(<h#{entry.level} id="#{entry.id}">)
     end
+  end
+
+  test "a raw block's nested elements render as elements, not as source text" do
+    out = html("<div><a href=\"/x\">l</a></div>\n")
+
+    assert out =~ ~r/<a href="\/x">l<\/a>/
+    refute out =~ "&lt;a"
+  end
+
+  test "a comment inside a raw block is dropped" do
+    out = html("<div>\n<!-- private note -->\n<p>x</p>\n</div>\n")
+
+    refute out =~ "private note"
+    assert out =~ "<p>x</p>"
+  end
+
+  test "style and script bodies are dropped, not shown as text" do
+    out = html("<style>p{color:red}</style>\n<script>alert(1)</script>\n")
+
+    refute out =~ "color:red"
+    refute out =~ "alert(1)"
+  end
+
+  test "details, summary, figure, and figcaption keep their elements" do
+    out =
+      html(
+        "<details><summary>s</summary>d</details>\n<figure><figcaption>f</figcaption></figure>\n"
+      )
+
+    assert out =~ "<details>"
+    assert out =~ "<summary>s</summary>"
+    assert out =~ "<figure>"
+    assert out =~ "<figcaption>f</figcaption>"
+  end
+
+  test "an inline tag inside a paragraph is an element" do
+    assert html("a <b>bold</b> text\n") =~ "<b>bold</b>"
+  end
+
+  test "an ordered list keeps its start number" do
+    assert html("5. first\n6. second\n") =~ ~s(<ol start="5">)
+  end
+
+  test "image size and loading attributes are kept" do
+    out = html(~s(<img src="/i.png" width="10" height="20" loading="lazy">\n))
+
+    assert out =~ ~s(width="10")
+    assert out =~ ~s(height="20")
+    assert out =~ ~s(loading="lazy")
+  end
+
+  test "an entity in a link address is escaped once" do
+    out = html("[x](https://a.com/?a=1&amp;b=2)\n")
+
+    assert out =~ ~s(href="https://a.com/?a=1&amp;b=2")
+    refute out =~ "&amp;amp;"
+  end
+
+  test "an entity in text is shown once" do
+    out = html("Tom &amp; Jerry\n")
+
+    assert out =~ "Tom &amp; Jerry"
+    refute out =~ "&amp;amp;"
+  end
+
+  test "a custom heading id is kept, and the table of contents links to it" do
+    tree = FrontMatter.body_tree("<h2 id=\"custom\">Title</h2>\n")
+
+    entries = FrontMatter.toc(tree)
+    assert Enum.map(entries, & &1.id) == ["custom"]
+    assert html("<h2 id=\"custom\">Title</h2>\n") =~ ~s(<h2 id="custom">Title</h2>)
+  end
+
+  test "angle brackets and entities inside a code span are shown as written" do
+    out = html("`<scope>(-<qualifier>)*` and `a &amp; b`\n")
+
+    assert out =~ "&lt;scope&gt;(-&lt;qualifier&gt;)*"
+    assert out =~ "a &amp;amp; b"
   end
 end

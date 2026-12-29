@@ -7,8 +7,8 @@ defmodule OseWeb.Content.Adapters.FileStore do
   variable, falling back to the application's `:content_dir` (the shipped
   `priv/content` in all environments).
 
-  File access goes through the `:io` handle entry (`read`, `list`,
-  `regular?`), defaulting to `OseWeb.Content.Adapters.FileSystem`. Tests inject in-memory doubles, so no
+  File access goes through the `:io` handle entry (`read`, `list`, `regular?`, `read_link`,
+  `cwd`), defaulting to `OseWeb.Content.Adapters.FileSystem`. Tests inject in-memory doubles, so no
   test reads a real directory unless it means to.
   """
 
@@ -18,10 +18,14 @@ defmodule OseWeb.Content.Adapters.FileStore do
   alias OseWeb.Content.Domain.FrontMatter
   alias OseWeb.Content.Domain.Page
 
+  require Logger
+
   @type io :: %{
           read: (Path.t() -> {:ok, String.t()} | {:error, term()}),
           list: (Path.t() -> {:ok, [String.t()]} | {:error, term()}),
-          regular?: (Path.t() -> boolean())
+          regular?: (Path.t() -> boolean()),
+          read_link: (Path.t() -> {:ok, Path.t()} | {:error, term()}),
+          cwd: (-> Path.t())
         }
 
   @impl OseWeb.Content.Ports.Store
@@ -50,7 +54,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
         io \\ %{
           read: &FileSystem.read/1,
           list: &FileSystem.list/1,
-          regular?: &FileSystem.regular?/1
+          regular?: &FileSystem.regular?/1,
+          read_link: &FileSystem.read_link/1,
+          cwd: &FileSystem.cwd/0
         }
       ) do
     %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
@@ -70,49 +76,64 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp io(%{io: io}), do: io
 
-  # A file is read only when its real location lies under the real content directory. Every symbolic link on
-  # the way is followed, so a link that points outside is refused and a link that stays inside is read. A read
-  # opens the path as written, so a link swapped between this check and the read is not covered; the content
-  # directory is written by the repository, not by a visitor.
+  # A file is read only when its real location lies under the real content directory. Every symbolic link on the way
+  # is followed, so a link that points outside is refused and a link that stays inside is read. A refused file is
+  # logged, and a read opens the path as written, so a link swapped between the check and the read is not covered;
+  # the content directory is written by the repository, not by a visitor.
   defp read_contained(store, path) do
-    root = real_path(content_dir(store))
-    target = real_path(path)
+    with root when is_binary(root) <- real_path(store, content_dir(store)),
+         target when is_binary(target) <- real_path(store, path),
+         true <- inside?(target, root) do
+      io(store).read.(target)
+    else
+      _ -> refused(path)
+    end
+  end
 
-    if is_binary(root) and is_binary(target) and inside?(target, root),
-      do: io(store).read.(path),
-      else: {:error, :outside_content_dir}
+  defp refused(path) do
+    Logger.warning("content file refused: " <> path <> " resolves outside the content directory")
+    {:error, :outside_content_dir}
   end
 
   @max_links 40
 
-  # The real location of a path. Each component is resolved in turn; a symbolic link is replaced by its target,
-  # which is resolved the same way. A component that does not exist is kept as written. nil means too many links.
-  defp real_path(path) do
-    expanded = Path.expand(path)
-    [root | parts] = Path.split(expanded)
-    resolve(parts, root, 0)
+  # The real location of a path, walked one component at a time from the root. A parent reference climbs from the
+  # directory already resolved, never from the text, and a symbolic link is replaced by its target, which is walked
+  # the same way from the directory that holds the link. A relative path starts from the working directory. nil
+  # means too many links.
+  defp real_path(store, path) do
+    absolute = if Path.type(path) == :absolute, do: path, else: Path.join(io(store).cwd.(), path)
+    resolve(components(absolute), "/", store, 0)
   end
 
-  defp resolve([], current, _), do: current
+  defp components(path), do: String.split(path, "/", trim: true)
 
-  defp resolve([part | rest], current, links) do
+  defp resolve([], current, _, _), do: current
+  defp resolve(["." | rest], current, store, links), do: resolve(rest, current, store, links)
+
+  defp resolve([".." | rest], current, store, links),
+    do: resolve(rest, Path.dirname(current), store, links)
+
+  defp resolve([part | rest], current, store, links) do
     candidate = Path.join(current, part)
 
-    case FileSystem.read_link(candidate) do
+    case io(store).read_link.(candidate) do
       {:ok, _} when links >= @max_links ->
         nil
 
       {:ok, target} ->
-        expanded = Path.expand(target, current)
-        [root | parts] = Path.split(expanded)
-        resolve(parts ++ rest, root, links + 1)
+        base = if Path.type(target) == :absolute, do: "/", else: current
+        resolve(components(target) ++ rest, base, store, links + 1)
 
       {:error, _} ->
-        resolve(rest, candidate, links)
+        resolve(rest, candidate, store, links)
     end
   end
 
-  defp inside?(target, root), do: String.starts_with?(target, Path.join(root, ""))
+  # The root with a trailing slash, so a sibling whose name starts with the same text is never inside it.
+  defp inside?(target, root) do
+    target == root or String.starts_with?(target, String.trim_trailing(root, "/") <> "/")
+  end
 
   defp content_dir(%{dir: dir}) when is_binary(dir), do: dir
 

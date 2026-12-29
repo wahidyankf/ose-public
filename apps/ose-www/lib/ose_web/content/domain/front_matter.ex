@@ -4,6 +4,8 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   body helpers (HTML, heading ids, excerpt). Pure: the caller supplies the text.
   """
 
+  alias OseWeb.Content.Domain.RawHtml
+
   # Earmark reads a run of `#` at the end of an ATX heading as a closing sequence
   # even when no space precedes it, so `F#` would lose its hash. CommonMark only
   # treats a run after a space as closing. Such a run is swapped for this
@@ -52,6 +54,7 @@ defmodule OseWeb.Content.Domain.FrontMatter do
   end
 
   @heading_tags ~w(h1 h2 h3 h4 h5 h6)
+  @literal_tags ~w(code pre)
 
   @typedoc "A node of the body tree: text, or an element with its attributes and children."
   @type body_node ::
@@ -77,19 +80,36 @@ defmodule OseWeb.Content.Domain.FrontMatter do
     nodes
   end
 
-  defp to_tree(text) when is_binary(text), do: [String.replace(text, @hash_placeholder, "#")]
+  # Code and preformatted text are literal: Earmark escapes them, so their text is shown as written. Other text
+  # is read as HTML, since Earmark passes raw HTML through, and its character references are decoded once.
+  defp to_tree(node, literal \\ false)
 
-  defp to_tree({tag, attrs, children, _}) when is_binary(tag) do
-    [%{tag: tag, attrs: attrs, children: Enum.flat_map(children, &to_tree/1)}]
+  defp to_tree(text, true) when is_binary(text),
+    do: [String.replace(text, @hash_placeholder, "#")]
+
+  defp to_tree(text, false) when is_binary(text) do
+    replaced = String.replace(text, @hash_placeholder, "#")
+    RawHtml.nodes(replaced)
   end
 
-  defp to_tree(_), do: []
+  defp to_tree({tag, attrs, children, _}, literal) when is_binary(tag) do
+    literal? = literal or tag in @literal_tags
+    children = Enum.flat_map(children, &to_tree(&1, literal?))
+
+    [%{tag: tag, attrs: RawHtml.decode_attributes(attrs), children: children}]
+  end
+
+  defp to_tree(_, _), do: []
 
   defp number_heading(text, seen) when is_binary(text), do: {text, seen}
 
   defp number_heading(%{tag: tag, children: children} = node, seen) when tag in @heading_tags do
-    {id, seen} = unique_id(anchor(plain_text(children)), seen)
-    {%{node | attrs: List.keystore(node.attrs, "id", 0, {"id", id})}, seen}
+    if List.keymember?(node.attrs, "id", 0) do
+      {node, seen}
+    else
+      {id, seen} = unique_id(anchor(plain_text(children)), seen)
+      {%{node | attrs: [{"id", id} | node.attrs]}, seen}
+    end
   end
 
   defp number_heading(%{children: children} = node, seen) do

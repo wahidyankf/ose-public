@@ -4,9 +4,11 @@ defmodule OseWebWeb.ErrorHTML do
   shows the site navigation.
   """
 
+  use Phoenix.Component
+
   alias OseWebWeb.Layouts
 
-  @doc "The error page body for `template`, inside the root layout."
+  @doc "The error page body for the template, inside the root layout."
   @spec render(String.t(), map()) :: Phoenix.LiveView.Rendered.t()
   def render("404.html", _),
     do: page("Not Found", "The page you asked for does not exist.")
@@ -15,9 +17,14 @@ defmodule OseWebWeb.ErrorHTML do
     do: page("Internal Server Error", "Something went wrong. Try again later.")
 
   defp page(title, message) do
-    inner = Phoenix.HTML.raw(~s(<section><h1>#{title}</h1><p>#{message}</p></section>))
+    inner = inner_content(%{title: title, message: message})
 
-    # The rendered layout is safe markup; a plain binary would be escaped.
     Layouts.root(%{inner_content: inner, page_title: OseWeb.SiteMeta.page_title(title)})
+  end
+
+  defp inner_content(assigns) do
+    ~H"""
+    <section><h1>{@title}</h1><p>{@message}</p></section>
+    """
   end
 end

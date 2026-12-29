@@ -1,14 +1,20 @@
 defmodule OseWeb.PageBodyArchitectureTest do
   @moduledoc """
-  Architecture proof for the page view: the body of a content page is rendered through HEEx, so no HTML string is
-  passed to a raw render.
+  Architecture proof for the web layer: no production web module calls a raw render. Content and constant markup are
+  rendered through HEEx, which escapes every text and attribute value.
   """
 
   use ExUnit.Case, async: true
 
-  @page_live Path.expand("../../lib/ose_web_web/live/page_live.ex", __DIR__)
+  @web Path.expand("../../lib/ose_web_web", __DIR__)
+  @sources Path.join(@web, "**/*.ex")
 
-  test "the page view renders its body through HEEx, with no raw call" do
-    refute File.read!(@page_live) =~ "raw("
+  test "no production web module calls a raw render" do
+    offenders =
+      for file <- Path.wildcard(@sources),
+          File.read!(file) =~ ~r/\braw\(/,
+          do: Path.relative_to(file, @web)
+
+    assert offenders == []
   end
 end

@@ -2,7 +2,8 @@ defmodule OseWeb.Test.FakeFileSystem do
   @moduledoc """
   The in-memory file-system double for FileStore unit proof: `io/1` serves
   `files` (a `%{path => text}` map) through the same `read`/`list`/`regular?`
-  shape the production `File` functions provide. `mutable/1` serves a map that a
+  shape the production `File` functions provide. It has no symbolic links and a fixed
+  working directory, so a unit test never reads the real disk. `mutable/1` serves a map that a
   test can change after the handle is built, so a scenario can change a file on
   disk after boot.
   """
@@ -44,7 +45,9 @@ defmodule OseWeb.Test.FakeFileSystem do
 
         {:ok, entries}
       end,
-      regular?: fn path -> Map.has_key?(current.(), path) end
+      regular?: fn path -> Map.has_key?(current.(), path) end,
+      read_link: fn _ -> {:error, :einval} end,
+      cwd: fn -> "/" end
     }
   end
 end

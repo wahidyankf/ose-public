@@ -101,15 +101,14 @@ is recorded in `pyproject.toml` beside its `override-dependencies` entry.
 - **GHSA-52mm-h59v-f3c7 / CVE-2026-48591 (earmark 1.4.50, `apps/ose-www`).** Finding: stored XSS in earmark, with no
   patched release. Reason: the owner accepted it on 2026-12-12; the `mix-deps-audit` gate ignores this one advisory with
   `--ignore-advisory-ids`. Revisit: 2027-03-26. Void this waiver if a request path can write content.
-- **Sobelow `# sobelow_skip` comments (`apps/ose-www`).** Finding: `XSS.Raw` in `ose_web_web/live/page_live.ex` (one
-  helper, `repository_html/1`, for both content pages) and `Traversal.FileModule` in
-  `ose_web/content/adapters/file_store.ex` (the default reader). Reason: the markdown is repository content, and no
-  request reaches it. `read_contained` is a lexical check on expanded path strings, not a realpath check, so a symlink
-  inside the content directory that points outside it is still read. Revisit: 2027-03-26.
+- **Sobelow `Traversal.FileModule` (`apps/ose-www/lib/ose_web/content/adapters/file_system.ex`, `read/1`).**
+  Finding: `File.read` of a path the content store builds from the configured content directory. Reason: the read path
+  is either a top-level `<slug>.md` whose slug passes `valid_slug?`, or a markdown file the store listed inside that
+  directory. Either way every symbolic link on the way is resolved, and the real location must lie under the real
+  content directory before the read. The runtime serves the snapshot loaded at boot, and the development store reads a
+  request's slug only after `valid_slug?` accepts it. Revisit: 2027-03-26.
 - **Sobelow `Config.HTTPS` (`apps/ose-www/.sobelow-conf`).** Finding: the HTTPS check. Reason: TLS ends at the edge,
   and a `force_ssl` redirect inside the release would loop. Revisit: 2027-03-26.
-- **Ruff `S603` (`scripts/retire_ci_node_npm.py`, line 37).** Finding: a subprocess call. Reason: the argument list has
-  no shell, and each caller passes an absolute executable it has checked. Revisit: 2027-03-26.
 - **Semgrep scope (`.semgrepignore`, and the rule `js-hardcoded-secret-assignment`).** Finding: the rule's deliberately
   insecure test inputs, the vendored minified bundles under `apps/ayokoding-www/internal/adapters/in/web/assets/vendor/`,
   and Storybook stories, whose literals are display copy. Reason: the test inputs are read by `semgrep-rules-test`; the

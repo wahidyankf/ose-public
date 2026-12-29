@@ -7,20 +7,25 @@ defmodule OseWeb.Content.Adapters.FileStore do
   variable, falling back to the application's `:content_dir` (the shipped
   `priv/content` in all environments).
 
-  File access goes through the `:io` handle entry (`read`, `list`,
-  `regular?`), defaulting to `File`. Tests inject in-memory doubles, so no
+  File access goes through the `:io` handle entry (`read`, `list`, `regular?`, `read_link`,
+  `cwd`), defaulting to `OseWeb.Content.Adapters.FileSystem`. Tests inject in-memory doubles, so no
   test reads a real directory unless it means to.
   """
 
   @behaviour OseWeb.Content.Ports.Store
 
+  alias OseWeb.Content.Adapters.FileSystem
   alias OseWeb.Content.Domain.FrontMatter
   alias OseWeb.Content.Domain.Page
+
+  require Logger
 
   @type io :: %{
           read: (Path.t() -> {:ok, String.t()} | {:error, term()}),
           list: (Path.t() -> {:ok, [String.t()]} | {:error, term()}),
-          regular?: (Path.t() -> boolean())
+          regular?: (Path.t() -> boolean()),
+          read_link: (Path.t() -> {:ok, Path.t()} | {:error, term()}),
+          cwd: (-> Path.t())
         }
 
   @impl OseWeb.Content.Ports.Store
@@ -44,11 +49,16 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   @doc "A handle over the content directory the application serves."
   @spec new(String.t() | nil, io()) :: OseWeb.Content.Ports.Store.handle()
-  # Every default read goes through read_contained. That check is lexical: it compares the expanded path
-  # string with the expanded content directory. It does not resolve symlinks, so a link inside the content
-  # directory that points outside it is still read. Revisit by 2027-03-26.
-  # sobelow_skip ["Traversal.FileModule"]
-  def new(dir \\ nil, io \\ %{read: &File.read/1, list: &File.ls/1, regular?: &File.regular?/1}) do
+  def new(
+        dir \\ nil,
+        io \\ %{
+          read: &FileSystem.read/1,
+          list: &FileSystem.list/1,
+          regular?: &FileSystem.regular?/1,
+          read_link: &FileSystem.read_link/1,
+          cwd: &FileSystem.cwd/0
+        }
+      ) do
     %{adapter: __MODULE__, dir: dir || content_dir(%{}), io: io}
   end
 
@@ -66,21 +76,63 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp io(%{io: io}), do: io
 
-  # A lexical containment check, not a realpath check: the expanded path must lie under the expanded
-  # content directory. Symlinks are not resolved, so a link inside the directory that points outside it
-  # is not refused.
+  # A file is read only when its real location lies under the real content directory. Every symbolic link on the way
+  # is followed, so a link that points outside is refused and a link that stays inside is read. A refused file is
+  # logged, and a read opens the path as written, so a link swapped between the check and the read is not covered;
+  # the content directory is written by the repository, not by a visitor.
   defp read_contained(store, path) do
-    dir =
-      store
-      |> content_dir()
-      |> Path.expand()
+    with root when is_binary(root) <- real_path(store, content_dir(store)),
+         target when is_binary(target) <- real_path(store, path),
+         true <- inside?(target, root) do
+      io(store).read.(target)
+    else
+      _ -> refused(path)
+    end
+  end
 
-    expanded = Path.expand(path)
-    inside? = Path.relative_to(expanded, dir) != expanded
+  defp refused(path) do
+    Logger.warning("content file refused: " <> path <> " resolves outside the content directory")
+    {:error, :outside_content_dir}
+  end
 
-    if inside?,
-      do: io(store).read.(path),
-      else: {:error, :outside_content_dir}
+  @max_links 40
+
+  # The real location of a path, walked one component at a time from the root. A parent reference climbs from the
+  # directory already resolved, never from the text, and a symbolic link is replaced by its target, which is walked
+  # the same way from the directory that holds the link. A relative path starts from the working directory. nil
+  # means too many links.
+  defp real_path(store, path) do
+    absolute = if Path.type(path) == :absolute, do: path, else: Path.join(io(store).cwd.(), path)
+    resolve(components(absolute), "/", store, 0)
+  end
+
+  defp components(path), do: String.split(path, "/", trim: true)
+
+  defp resolve([], current, _, _), do: current
+  defp resolve(["." | rest], current, store, links), do: resolve(rest, current, store, links)
+
+  defp resolve([".." | rest], current, store, links),
+    do: resolve(rest, Path.dirname(current), store, links)
+
+  defp resolve([part | rest], current, store, links) do
+    candidate = Path.join(current, part)
+
+    case io(store).read_link.(candidate) do
+      {:ok, _} when links >= @max_links ->
+        nil
+
+      {:ok, target} ->
+        base = if Path.type(target) == :absolute, do: "/", else: current
+        resolve(components(target) ++ rest, base, store, links + 1)
+
+      {:error, _} ->
+        resolve(rest, candidate, store, links)
+    end
+  end
+
+  # The root with a trailing slash, so a sibling whose name starts with the same text is never inside it.
+  defp inside?(target, root) do
+    target == root or String.starts_with?(target, String.trim_trailing(root, "/") <> "/")
   end
 
   defp content_dir(%{dir: dir}) when is_binary(dir), do: dir
@@ -130,6 +182,7 @@ defmodule OseWeb.Content.Adapters.FileStore do
 
   defp build_page(meta, body, slug, update?) do
     html = FrontMatter.render_html(body)
+    tree = FrontMatter.body_tree(body)
 
     %Page{
       slug: slug,
@@ -140,8 +193,9 @@ defmodule OseWeb.Content.Adapters.FileStore do
       tags: List.wrap(meta["tags"]),
       draft: meta["draft"] == true,
       html: html,
-      headings: FrontMatter.heading_texts(html),
-      toc: FrontMatter.toc(html),
+      body: tree,
+      headings: FrontMatter.heading_texts(tree),
+      toc: FrontMatter.toc(tree),
       reading_time: FrontMatter.reading_time(body),
       update: update?
     }

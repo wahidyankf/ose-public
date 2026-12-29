@@ -1,10 +1,10 @@
 // Copyright (c) 2026 wahidyankf
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -37,6 +37,16 @@ function e2eFeature(proof, reason = REASON) {
   ].join("\n");
 }
 
+/** Every temporary repository root a fixture made, removed when this file's tests end. */
+/** @type {string[]} */
+const fixtureRoots = [];
+
+after(() => {
+  for (const root of fixtureRoots) {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 /**
  * Write a repository root with the given projects, files, and feature files.
  * @param {{ projects?: Record<string, string[]>, files?: Record<string, string>, features?: Record<string, string>, reasons?: string | null }} [options]
@@ -51,6 +61,7 @@ function fixture({
   reasons = TSV_OK,
 } = {}) {
   const root = mkdtempSync(path.join(os.tmpdir(), "exemption-proofs-"));
+  fixtureRoots.push(root);
   /**
    * @param {string} relative
    * @param {string} text
@@ -187,6 +198,8 @@ const POSITION_CASES = [
       `const literal = /it("in a regex literal")/u;`,
       `const match = () => { return /[/]it("in a regex class")/u; };`,
       'const quote = /"/; // it("behind a regex quote", () => {});',
+      'const ratio = /"/ / 2; // it("behind a division after a regex quote", () => {});',
+      'const share = /"/ / 2; it("after a division after a regex", () => {});',
       'const half = total / 2; it("after a division", () => {});',
       'const rest = items[0] / count++ / 2; it("after two divisions", () => {});',
       String.raw`const bare = text.replace(/\/\*/gu, ""); it("after a regex that holds a comment opener", () => {});`,
@@ -200,6 +213,7 @@ const POSITION_CASES = [
       'const each = total! / 2; const unit = "a/b"; it("after a non-null division", () => {});',
     ],
     titles: [
+      "after a division after a regex",
       "after a division",
       "after two divisions",
       "after a regex that holds a comment opener",
@@ -279,6 +293,17 @@ test("a title that only a string holds is no proof", () => {
   const result = checkExemptionProofs(
     fixture({
       files: { "apps/alpha/tests/unit/cn.unit.test.ts": `const s = 'it("joins class names", () => {})';\n` },
+    }),
+  );
+  assert.equal(result.failures.length, 1);
+});
+
+test("a commented-out title behind a regex and a division is no proof", () => {
+  const result = checkExemptionProofs(
+    fixture({
+      files: {
+        "apps/alpha/tests/unit/cn.unit.test.ts": 'const ratio = /"/ / 2; // it("joins class names", () => {});\n',
+      },
     }),
   );
   assert.equal(result.failures.length, 1);

@@ -69,8 +69,9 @@ defmodule OseWebWeb.ContentChromeTest do
   end
 
   test "the table of contents lists the second to fourth level headings of the page" do
-    html = FrontMatter.render_html("## Mission\n\n### Scope\n")
-    page = about(html: html, toc: FrontMatter.toc(html))
+    markdown = "## Mission\n\n### Scope\n"
+    tree = FrontMatter.body_tree(markdown)
+    page = about(html: FrontMatter.render_html(markdown), body: tree, toc: FrontMatter.toc(tree))
     rendered = render(%{live_action: :about, page: page})
 
     assert rendered =~ ~s(<aside aria-label="Table of contents">)

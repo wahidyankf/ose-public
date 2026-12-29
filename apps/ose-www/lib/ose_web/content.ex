@@ -17,7 +17,7 @@ defmodule OseWeb.Content do
   use Boundary,
     top_level?: true,
     type: :strict,
-    deps: [OseWeb.Content.Domain, OseWeb.Content.Ports],
+    deps: [OseWeb.Content.Domain, OseWeb.Content.Ports, Logger],
     exports: [{OseWeb.Content.Domain, []}, {OseWeb.Content.Ports, []}]
 
   alias OseWeb.Content.Domain.Page

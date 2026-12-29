@@ -35,7 +35,7 @@ runs:
 
     - name: Retire bundled npm from managed Node
       shell: bash
-      run: python3 -I -B scripts/retire_ci_node_npm.py "$(command -v mise)"
+      run: node scripts/retire-ci-node-npm.mjs "$(command -v mise)" "$HOME" "${MISE_DATA_DIR-}" "${XDG_DATA_HOME-}"
 
     - name: Install locked dependencies
       if: inputs.install-dependencies == 'true'

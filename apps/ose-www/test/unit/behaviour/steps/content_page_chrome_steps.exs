@@ -28,12 +28,15 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentPageChromeSteps do
   step "a visitor opens the About page", context do
     html = FrontMatter.render_html(@about_markdown)
 
+    tree = FrontMatter.body_tree(@about_markdown)
+
     page = %Page{
       slug: "about",
       title: "About OSE Platform",
       html: html,
+      body: tree,
       reading_time: 1,
-      toc: FrontMatter.toc(html)
+      toc: FrontMatter.toc(tree)
     }
 
     rendered = render(%{live_action: :about, page: page})
@@ -186,6 +189,7 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentPageChromeSteps do
         date: ~U[2026-02-08 00:00:00Z],
         tags: ["phase", "compliance"],
         html: "<h1>Phase 0 End</h1>",
+        body: FrontMatter.body_tree("# Phase 0 End\n"),
         reading_time: 3
       },
       attrs

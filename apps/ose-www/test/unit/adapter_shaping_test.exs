@@ -8,6 +8,8 @@ defmodule OseWeb.AdapterShapingTest do
 
   use ExUnit.Case, async: false
 
+  alias OseWeb.Content.Domain.FrontMatter
+
   defmodule SparseStore do
     @moduledoc false
     @behaviour OseWeb.Content.Ports.Store
@@ -28,6 +30,7 @@ defmodule OseWeb.AdapterShapingTest do
           tags: [],
           draft: false,
           html: "<p>Bare body text.</p>",
+          body: FrontMatter.body_tree("Bare body text.\n"),
           headings: [],
           update: true
         },

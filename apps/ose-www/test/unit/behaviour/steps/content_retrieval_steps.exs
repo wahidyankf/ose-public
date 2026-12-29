@@ -207,7 +207,8 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
           page = %Page{
             slug: "about",
             title: "About OSE Platform",
-            html: FrontMatter.render_html(@about_markdown)
+            html: FrontMatter.render_html(@about_markdown),
+            body: FrontMatter.body_tree(@about_markdown)
           }
 
           render(%{live_action: :about, page: page})

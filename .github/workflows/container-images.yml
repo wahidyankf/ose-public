@@ -9,7 +9,7 @@
 # triggers, permissions, tags, login, cosign pins or signing identity fails those tests first.
 #
 # The OSE Platform suites (backend and frontend) run in release-gate mode. The release image serves no GraphQL, so the
-# release gate excludes the scenarios that need it, each named in its suite config. A secret scan reads both built images
+# release gate excludes the scenarios that need it, each named in its suite config. A secret scan reads every built image
 # before any container starts or any image is saved.
 
 name: container-images
@@ -63,10 +63,6 @@ jobs:
             podman build --layers --format docker -f apps/ose-probe/Dockerfile \
             -t ghcr.io/wahidyankf/ose-probe:${{ github.sha }} \
             .
-      - name: Check the probe image offers the tools its probe runs
-        run: |
-          set -euo pipefail
-          podman run --rm --network none --pull never ghcr.io/wahidyankf/ose-probe:${{ github.sha }} sh -c 'test "$(id -u)" = 65534 && for tool in sleep wget nslookup; do command -v "$tool" > /dev/null || exit 1; done'
       - name: Install the pinned Trivy and check its SHA-256
         run: |
           set -euo pipefail
@@ -85,6 +81,10 @@ jobs:
             ghcr.io/wahidyankf/ose-www:${{ github.sha }} \
             ghcr.io/wahidyankf/ayokoding-www:${{ github.sha }} \
             ghcr.io/wahidyankf/ose-probe:${{ github.sha }}
+      - name: Check the probe image offers the tools its probe runs
+        run: |
+          set -euo pipefail
+          podman run --rm --network none --pull never ghcr.io/wahidyankf/ose-probe:${{ github.sha }} sh -c 'test "$(id -u)" = 65534 && for tool in sleep wget nslookup; do command -v "$tool" > /dev/null || exit 1; done'
       - name: Start both containers on loopback
         run: |
           set -euo pipefail

@@ -58,9 +58,9 @@ const STEP_INVENTORY = {
     "Build the OSE Platform image",
     "Build the AyoKoding image",
     "Build the probe image",
-    "Check the probe image offers the tools its probe runs",
     "Install the pinned Trivy and check its SHA-256",
     "Scan the built images for secrets",
+    "Check the probe image offers the tools its probe runs",
     "Start both containers on loopback",
     "Run the OSE Platform suite in release-gate mode",
     "Run the OSE Platform frontend suite in release-gate mode",
@@ -913,12 +913,19 @@ test("the probe image has its README, as every new directory does", () => {
   assert.ok(existsSync(nodePath.join(REPO, "apps/ose-probe/README.md")));
 });
 
-test("the e2e job checks the probe image before it is scanned, and keeps the check text exact", () => {
+test("the e2e job checks the probe image after it is scanned, and before any container starts, with its exact text", () => {
   const labels = stepsOf("e2e").map((step) => stepLabel(step));
   const check = labels.indexOf("Check the probe image offers the tools its probe runs");
   assert.notEqual(check, -1, "the tools check must exist");
   assert.ok(check > labels.indexOf("Build the probe image"), "the check follows the probe build");
-  assert.ok(check < labels.indexOf("Scan the built images for secrets"), "the check precedes the scan");
+  assert.ok(
+    check > labels.indexOf("Scan the built images for secrets"),
+    "the scan reads every image before the check runs one",
+  );
+  assert.ok(
+    check < labels.indexOf("Start both containers on loopback"),
+    "the check runs before the containers start, after the scan",
+  );
   assert.ok(jobText("e2e").includes(PROBE_TOOLS_STEP), "the tools check keeps its exact text");
 });
 

@@ -1,10 +1,10 @@
 // Copyright (c) 2026 wahidyankf
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -37,6 +37,16 @@ function e2eFeature(proof, reason = REASON) {
   ].join("\n");
 }
 
+/** Every temporary repository root a fixture made, removed when this file's tests end. */
+/** @type {string[]} */
+const fixtureRoots = [];
+
+after(() => {
+  for (const root of fixtureRoots) {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 /**
  * Write a repository root with the given projects, files, and feature files.
  * @param {{ projects?: Record<string, string[]>, files?: Record<string, string>, features?: Record<string, string>, reasons?: string | null }} [options]
@@ -51,6 +61,7 @@ function fixture({
   reasons = TSV_OK,
 } = {}) {
   const root = mkdtempSync(path.join(os.tmpdir(), "exemption-proofs-"));
+  fixtureRoots.push(root);
   /**
    * @param {string} relative
    * @param {string} text

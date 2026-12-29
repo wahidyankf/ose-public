@@ -11,11 +11,13 @@ Feature: Operational readiness
   Background:
     Given the app is running
 
+  @local-probe
   Scenario: Liveness answers while the app serves
     When a visitor requests "/healthz"
     Then the response status is 200
     And the response body is "ok"
 
+  @local-probe
   Scenario: Readiness answers when the content is loaded
     When a visitor requests "/readyz"
     Then the response status is 200
@@ -46,6 +48,7 @@ Feature: Operational readiness
     When SIGTERM arrives
     Then the app exits with status 0 within 25 seconds
 
+  @local-probe
   Scenario: The liveness and readiness routes carry the headers too and expose no extra information
     When a visitor requests "/healthz"
     Then the response carries the DR-48 security headers

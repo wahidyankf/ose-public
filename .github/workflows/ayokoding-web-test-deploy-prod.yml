@@ -155,6 +155,8 @@ jobs:
       - name: Crawl the live site read-only
         env:
           BASE_URL: https://www.ayokoding.com
+          # The live site does not serve the probe routes, so this crawl alone leaves the probe scenarios out.
+          AYOKODING_LIVE_CRAWL: "1"
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ayokoding-www-be-e2e:test:e2e
       - name: Record a failed crawl

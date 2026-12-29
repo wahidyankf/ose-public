@@ -108,8 +108,6 @@ is recorded in `pyproject.toml` beside its `override-dependencies` entry.
   inside the content directory that points outside it is still read. Revisit: 2027-03-26.
 - **Sobelow `Config.HTTPS` (`apps/ose-www/.sobelow-conf`).** Finding: the HTTPS check. Reason: TLS ends at the edge,
   and a `force_ssl` redirect inside the release would loop. Revisit: 2027-03-26.
-- **Ruff `S603` (`scripts/retire_ci_node_npm.py`, line 37).** Finding: a subprocess call. Reason: the argument list has
-  no shell, and each caller passes an absolute executable it has checked. Revisit: 2027-03-26.
 - **Semgrep scope (`.semgrepignore`, and the rule `js-hardcoded-secret-assignment`).** Finding: the rule's deliberately
   insecure test inputs, the vendored minified bundles under `apps/ayokoding-www/internal/adapters/in/web/assets/vendor/`,
   and Storybook stories, whose literals are display copy. Reason: the test inputs are read by `semgrep-rules-test`; the

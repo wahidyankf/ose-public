@@ -818,7 +818,7 @@ const OSE_FRONTEND_SUITE = `      - name: Run the OSE Platform frontend suite in
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-fe-e2e:test:e2e`;
 
-// The secret scan of both built images, before the containers start and before any image is saved or pushed.
+// The secret scan of every built image, before any container starts and before any image is saved or pushed.
 const SECRET_SCAN = `      - name: Scan the built images for secrets
         run: |
           set -euo pipefail
@@ -828,7 +828,7 @@ const SECRET_SCAN = `      - name: Scan the built images for secrets
             ghcr.io/wahidyankf/ose-probe:${SHA}`;
 
 // The probe image offers the tools its check runs: sh, sleep, busybox wget and nslookup, as UID 65534.
-// The check runs in the e2e job before the image is scanned or saved.
+// The check runs in the e2e job after the images are scanned, and before the containers start.
 const PROBE_TOOLS_STEP = `      - name: Check the probe image offers the tools its probe runs
         run: |
           set -euo pipefail

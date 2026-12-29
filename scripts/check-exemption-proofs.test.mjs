@@ -187,6 +187,8 @@ const POSITION_CASES = [
       `const literal = /it("in a regex literal")/u;`,
       `const match = () => { return /[/]it("in a regex class")/u; };`,
       'const quote = /"/; // it("behind a regex quote", () => {});',
+      'const ratio = /"/ / 2; // it("behind a division after a regex quote", () => {});',
+      'const share = /"/ / 2; it("after a division after a regex", () => {});',
       'const half = total / 2; it("after a division", () => {});',
       'const rest = items[0] / count++ / 2; it("after two divisions", () => {});',
       String.raw`const bare = text.replace(/\/\*/gu, ""); it("after a regex that holds a comment opener", () => {});`,
@@ -200,6 +202,7 @@ const POSITION_CASES = [
       'const each = total! / 2; const unit = "a/b"; it("after a non-null division", () => {});',
     ],
     titles: [
+      "after a division after a regex",
       "after a division",
       "after two divisions",
       "after a regex that holds a comment opener",
@@ -279,6 +282,17 @@ test("a title that only a string holds is no proof", () => {
   const result = checkExemptionProofs(
     fixture({
       files: { "apps/alpha/tests/unit/cn.unit.test.ts": `const s = 'it("joins class names", () => {})';\n` },
+    }),
+  );
+  assert.equal(result.failures.length, 1);
+});
+
+test("a commented-out title behind a regex and a division is no proof", () => {
+  const result = checkExemptionProofs(
+    fixture({
+      files: {
+        "apps/alpha/tests/unit/cn.unit.test.ts": 'const ratio = /"/ / 2; // it("joins class names", () => {});\n',
+      },
     }),
   );
   assert.equal(result.failures.length, 1);

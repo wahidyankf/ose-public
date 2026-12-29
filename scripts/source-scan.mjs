@@ -18,6 +18,7 @@
  * @property {string[]} bare - the code with the insides of strings and regex literals blanked as well
  * @property {string[]} lineComments - the line comments that open their line, from the comment marker on
  * @property {number} last - the offset of the last character of code that is not space or comment
+ * @property {number} regexEnd - the offset of the closing slash of the last regex literal, or -1
  * @typedef {(scan: Scan, start: number, interpolated: boolean) => number} ReadCode
  */
 
@@ -230,6 +231,10 @@ function regexMayOpen(scan, start) {
   if (previous === ")") {
     return closesCondition(scan, last);
   }
+  // A slash that closes a regex literal ends a value, so the slash after it divides. Any other slash opens a regex.
+  if (previous === "/") {
+    return last !== scan.regexEnd;
+  }
   // A closing tag, a self-closing tag after a braced value, and a closed value all divide or end.
   const selfClosing = previous === "}" && source.charAt(start + 1) === ">";
   return !selfClosing && !VALUE_END.test(before);
@@ -253,6 +258,7 @@ function skipRegex(scan, start) {
     if (char === "\\") {
       index += 1;
     } else if (char === "/" && !inClass) {
+      scan.regexEnd = index;
       blank(scan.bare, start + 1, index);
       return index + 1;
     } else {
@@ -338,7 +344,7 @@ export function scanSource(text, language) {
   // Split by code unit, as every offset above counts code units.
   const units = source.split("");
   /** @type {Scan} */
-  const scan = { source, language, code: [...units], bare: [...units], lineComments: [], last: -1 };
+  const scan = { source, language, code: [...units], bare: [...units], lineComments: [], last: -1, regexEnd: -1 };
   scanCode(scan, 0, false);
   return { code: scan.code.join(""), bare: scan.bare.join(""), lineComments: scan.lineComments };
 }

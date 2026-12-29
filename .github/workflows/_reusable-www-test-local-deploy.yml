@@ -10,9 +10,8 @@ on:
         required: true
         type: string
       health-url:
-        required: false
+        required: true
         type: string
-        default: ""
       health-timeout:
         required: false
         type: number
@@ -116,8 +115,16 @@ jobs:
           fi
           if [ "${{ inputs.stop-containers-before-fe-e2e }}" = "true" ]; then
             podman compose -f infra/dev/${{ inputs.app-name }}/docker-compose.yml down
+            ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ${{ inputs.app-name }}-fe-e2e:test:e2e
+          else
+            # The compose stack above provides the server under test. BASE_URL names it, so the fe-e2e
+            # Playwright config starts no server on the port the stack already holds.
+            if [ -z "${{ inputs.health-url }}" ]; then
+              echo "::error::health-url is empty; the keep-up lane needs the address of the compose stack" >&2
+              exit 1
+            fi
+            ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env BASE_URL="${{ inputs.health-url }}" pnpm exec nx run ${{ inputs.app-name }}-fe-e2e:test:e2e
           fi
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- pnpm exec nx run ${{ inputs.app-name }}-fe-e2e:test:e2e
       - if: always()
         run: podman compose -f infra/dev/${{ inputs.app-name }}/docker-compose.yml down
 

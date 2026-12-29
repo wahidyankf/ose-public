@@ -29,7 +29,7 @@ Layers this home omits, and why:
 The home consumes `specs/apps/ayokoding/www/behaviours/`. It owns no corpus.
 
 - `playwright.real-corpus.config.ts` binds the nine HTTP-only files and `operations/operational-readiness.feature`, with
-  `not @fixture and not @e2e-exempt`.
+  `not @fixture and not @e2e-exempt`. With `AYOKODING_LIVE_CRAWL=1` set it adds `and not @local-probe`.
 - `playwright.fixture.config.ts` binds the same nine files, `@fixture and not @fixture-unavailable`. It runs the parity
   fixture. Its `http-specs` project runs the request-level `htmx-fragments.spec.ts` over the same fixture, with no browser,
   and `crawl.spec.ts`, which runs the crawler against its own local stub server.
@@ -46,6 +46,11 @@ until it exists.
 The operations readiness file belongs to the real-corpus config alone. Its loading-catalog scenario is `@e2e-exempt`:
 the binary loads its content before it listens, so no request reaches that state. `ayokoding-www:test:integration`
 proves it in `tests/integration/readiness_loading_test.go`.
+
+The three probe scenarios carry the `@local-probe` tag. They request `/healthz` and `/readyz` on the server under test,
+and the live site answers 404 for both routes by design. Only the post-deploy crawl leaves them out: its job sets
+`AYOKODING_LIVE_CRAWL=1`, and no other job does. The shutdown scenarios start their own copy of the built binary, so they
+run in every run, including the live crawl. The loading-catalog scenario stays `@e2e-exempt`.
 
 ## Server and settings
 
@@ -64,8 +69,11 @@ proves it in `tests/integration/readiness_loading_test.go`.
 ## Read-only `BASE_URL` mode
 
 With `BASE_URL` set, `test:e2e` runs only the real-corpus config, against that address. It starts no server and runs the
-fixture config not at all. The steps issue GET requests only. The crawl steps issue GET requests only, so this read-only
-mode runs them.
+fixture config not at all. The steps issue GET requests only, and the crawl steps issue GET requests only.
+
+With `AYOKODING_LIVE_CRAWL=1` as well, the run also leaves out the `@local-probe` scenarios. Only the post-deploy-crawl job
+of `ayokoding-web-test-deploy-prod.yml` sets that variable. Every other `BASE_URL` run keeps all six non-exempt
+operations scenarios: the container run in `container-images.yml` (`BASE_URL=http://127.0.0.1:3302`) and every local run.
 
 The origin that expected URLs (canonical, sitemap, feed, robots) are built from is `AYOKODING_WEB_SITE_URL` when it is
 set, and otherwise the `BASE_URL` origin (`resolveSiteOrigin` in `tests/e2e/support/origin.ts`).

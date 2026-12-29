@@ -13,6 +13,9 @@ const ciRetries = 2;
 const configuredBaseUrl = process.env.BASE_URL;
 const baseUrl =
   configuredBaseUrl === undefined || configuredBaseUrl === "" ? "http://localhost:3200" : configuredBaseUrl;
+// A BASE_URL names a server the workflow provides (the compose stack on 3200), so Playwright starts none and never
+// finds its own port taken. Locally, Playwright starts its own server and never reuses one it did not start.
+const providedServer = configuredBaseUrl !== undefined && configuredBaseUrl !== "";
 
 const testDir = defineBddConfig({
   featuresRoot: workspaceRoot,
@@ -33,13 +36,15 @@ export default defineConfig({
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
-  webServer: {
-    command: "pnpm exec nx run organiclever-www:start",
-    url: "http://localhost:3200",
-    reuseExistingServer: false,
-    timeout: 120_000,
-    cwd: workspaceRoot,
-  },
+  webServer: providedServer
+    ? undefined
+    : {
+        command: "pnpm exec nx run organiclever-www:start",
+        url: "http://localhost:3200",
+        reuseExistingServer: false,
+        timeout: 120_000,
+        cwd: workspaceRoot,
+      },
   projects: inCi
     ? [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }]
     : [

@@ -135,7 +135,7 @@ function currentUid() {
 
 /**
  * Run an argument list with no shell, fail on a non-zero exit, and return stdout when it is captured. The child
- * inherits this process's environment.
+ * inherits this process's environment, and a child that outlives its timeout is killed with SIGKILL.
  * @param {string[]} argv - the executable and its arguments
  * @param {{ timeoutMs?: number, capture?: boolean }} [options]
  * @returns {string}
@@ -144,12 +144,12 @@ function runTool(argv, { timeoutMs, capture = true } = {}) {
   const [file = "", ...args] = argv;
   const output = execFileSync(file, args, {
     encoding: "utf8",
+    killSignal: "SIGKILL",
     timeout: timeoutMs,
     stdio: capture ? ["ignore", "pipe", "inherit"] : "inherit",
   });
   return capture ? output : "";
 }
-
 /**
  * @param {string} target
  * @returns {boolean} whether the path is a symbolic link, without following it
@@ -229,25 +229,26 @@ export function ownedDirectory(target) {
 
 /**
  * Remove the group and other write bits from an owned file or directory, refusing any other target. The mode changes
- * through a descriptor opened without following links, after the target is checked again.
+ * through a descriptor opened without following links, after the target is checked again. Device and inode numbers
+ * are compared as exact integers, so two inodes that differ only beyond 2^53 are told apart.
  * @param {string} target
  * @param {{ directory?: boolean }} [options]
  * @returns {void}
  */
 export function repairOwnedMode(target, { directory = false } = {}) {
-  const info = fs.lstatSync(target);
+  const info = fs.lstatSync(target, { bigint: true });
   const validType = directory ? info.isDirectory() : info.isFile();
-  if (!validType || info.uid !== currentUid() || (!directory && info.nlink !== 1)) {
+  if (!validType || Number(info.uid) !== currentUid() || (!directory && Number(info.nlink) !== 1)) {
     refuse("unsafe permission repair target");
   }
-  if (!hasGroupOrOtherWrite(info.mode)) {
+  if (!hasGroupOrOtherWrite(Number(info.mode))) {
     return;
   }
   // The flags are distinct bits, so adding them is the same as joining them.
   const flags = fs.constants.O_RDONLY + fs.constants.O_NOFOLLOW + (directory ? fs.constants.O_DIRECTORY : 0);
   const descriptor = fs.openSync(target, flags);
   try {
-    const current = fs.fstatSync(descriptor);
+    const current = fs.fstatSync(descriptor, { bigint: true });
     if (
       current.dev !== info.dev ||
       current.ino !== info.ino ||
@@ -256,7 +257,7 @@ export function repairOwnedMode(target, { directory = false } = {}) {
     ) {
       refuse("permission repair target changed");
     }
-    fs.fchmodSync(descriptor, withoutGroupOrOtherWrite(permissionsOf(info.mode)));
+    fs.fchmodSync(descriptor, withoutGroupOrOtherWrite(permissionsOf(Number(info.mode))));
   } finally {
     fs.closeSync(descriptor);
   }
@@ -310,20 +311,20 @@ export function inspectShims(data, mise) {
 
 /**
  * The resolved mise data directory: MISE_DATA_DIR when it is given, else a mise directory under XDG_DATA_HOME, else one
- * under HOME. An empty argument stands for an unset setting.
+ * under HOME. An empty argument stands for an unset setting. The parent-reference check reads the joined text before
+ * any normalisation, so a parent reference in HOME, XDG_DATA_HOME, or MISE_DATA_DIR is refused.
  * @param {string} home
  * @param {string} misedata
  * @param {string} xdg
  * @returns {string}
  */
 export function dataDirectory(home, misedata, xdg) {
-  const configured = misedata || path.join(xdg || path.join(home, ".local", "share"), "mise");
-  if (!path.isAbsolute(home) || !path.isAbsolute(configured) || configured.split("/").includes("..")) {
+  const raw = misedata || `${xdg || `${home}/.local/share`}/mise`;
+  if (!path.isAbsolute(home) || !path.isAbsolute(raw) || raw.split("/").includes("..")) {
     refuse("invalid mise data directory");
   }
-  return path.join(fs.realpathSync(path.dirname(configured)), path.basename(configured));
+  return path.join(fs.realpathSync(path.dirname(raw)), path.basename(raw));
 }
-
 /**
  * The exact installed Node version that mise selects for this project, and its install path.
  * @param {string} mise
@@ -472,7 +473,8 @@ export function checkRetirementState(pkg, marker, quarantine) {
 }
 
 /**
- * Return the npm and npx launchers to remove, refusing any launcher this script does not recognise.
+ * Return the npm and npx launchers to remove, refusing any launcher this script does not recognise. A launcher is
+ * checked for its type, owner, and link count before it is read, so a FIFO or a device is refused rather than read.
  * @param {string} expected
  * @param {Set<string>} [wrappers] - the digests of the launcher wrappers that may be removed
  * @returns {string[]}
@@ -493,8 +495,11 @@ export function collectLaunchers(expected, wrappers = WRAPPERS) {
       }
     } else if (exists(launcher)) {
       const info = fs.lstatSync(launcher);
+      if (name !== "npm" || !info.isFile() || info.uid !== currentUid() || info.nlink !== 1) {
+        refuse("unexpected launcher");
+      }
       const digest = createHash("sha256").update(fs.readFileSync(launcher)).digest("hex");
-      if (name !== "npm" || !info.isFile() || info.uid !== currentUid() || info.nlink !== 1 || !wrappers.has(digest)) {
+      if (!wrappers.has(digest)) {
         refuse("unexpected launcher");
       }
       repairOwnedMode(launcher);
@@ -505,20 +510,53 @@ export function collectLaunchers(expected, wrappers = WRAPPERS) {
   }
   return launchers;
 }
+/**
+ * Whether removing a tree leaves the directory that one of its links points at in place. Node has no descriptor-based
+ * removal, as Python had, so the retirement checks the behaviour it relies on before it removes anything: a link in a
+ * probe tree is removed as a link, and the directory it points at survives. The probe lives in the 0700 marker
+ * directory and is removed afterwards.
+ * @param {string} marker
+ * @returns {boolean}
+ */
+function removalKeepsLinks(marker) {
+  const probe = path.join(marker, "probe");
+  const victim = path.join(marker, "victim");
+  try {
+    fs.mkdirSync(victim);
+    fs.writeFileSync(path.join(victim, "keep"), "keep");
+    fs.mkdirSync(probe);
+    fs.symlinkSync(victim, path.join(probe, "link"));
+    fs.rmSync(probe, { recursive: true });
+    return !exists(probe) && exists(path.join(victim, "keep"));
+  } finally {
+    fs.rmSync(victim, { recursive: true, force: true });
+    fs.rmSync(probe, { recursive: true, force: true });
+  }
+}
 
 /**
- * Remove the launchers and the npm tree through a marker, then reshim and remove the npm shims.
+ * Remove the launchers and the npm tree through a marker, then reshim and remove the npm shims. The removal is probed
+ * first, and nothing is changed when the probe fails.
  * @param {string} mise
  * @param {string} data
  * @param {string} expected
  * @param {string[]} launchers
- * @param {{ shimsOf?: (data: string, mise: string) => string[] }} [options]
+ * @param {{ shimsOf?: (data: string, mise: string) => string[], reshimTimeoutMs?: number }} [options]
  * @returns {void}
  */
-export function retire(mise, data, expected, launchers, { shimsOf = inspectShims } = {}) {
+export function retire(
+  mise,
+  data,
+  expected,
+  launchers,
+  { shimsOf = inspectShims, reshimTimeoutMs = RESHIM_TIMEOUT_MS } = {},
+) {
   const { package: pkg, marker, quarantine } = retirementPaths(expected);
   if (!exists(marker)) {
     fs.mkdirSync(marker, { mode: PRIVATE_DIRECTORY_MODE });
+  }
+  if (!removalKeepsLinks(marker)) {
+    refuse("safe removal unavailable");
   }
   for (const launcher of launchers) {
     fs.unlinkSync(launcher);
@@ -529,7 +567,7 @@ export function retire(mise, data, expected, launchers, { shimsOf = inspectShims
   if (exists(quarantine)) {
     fs.rmSync(quarantine, { recursive: true });
   }
-  runTool([mise, "reshim"], { timeoutMs: RESHIM_TIMEOUT_MS, capture: false });
+  runTool([mise, "reshim"], { timeoutMs: reshimTimeoutMs, capture: false });
   for (const shim of shimsOf(data, mise)) {
     fs.unlinkSync(shim);
   }
@@ -538,7 +576,6 @@ export function retire(mise, data, expected, launchers, { shimsOf = inspectShims
   }
   fs.rmdirSync(marker);
 }
-
 /**
  * Check the selected Node install, then retire its bundled npm if anything remains to remove.
  * @param {string[]} argv - the runtime, this script, the mise executable, HOME, MISE_DATA_DIR, and XDG_DATA_HOME

@@ -24,12 +24,42 @@ const root = path.resolve(import.meta.dirname, "..");
 // The checker runs in place, with each fixture repository as its root, so its lines count toward the scripts coverage.
 const toolchainChecker = path.join(root, "scripts/check-js-toolchain.mjs");
 
-await test("the managed CI Node retirement handles npm, recovery, and untrusted paths", () => {
-  const result = spawnSync(process.execPath, ["--test", "scripts/retire-ci-node-npm.test.mjs"], {
+/**
+ * Runs one test file in a child test runner and returns the child's exit status and its TAP report. The child gets no
+ * NODE_TEST_CONTEXT: when this runner sets it, the child reports into this runner and skips every file it was given.
+ * @param {string} file - a test file, relative to the checkout root or absolute
+ * @returns {import("node:child_process").SpawnSyncReturns<string>}
+ */
+function runTestFile(file) {
+  const environment = { ...inheritedEnvironment };
+  delete environment.NODE_TEST_CONTEXT;
+  return spawnSync(process.execPath, ["--test", "--test-reporter=tap", file], {
     cwd: root,
     encoding: "utf8",
+    env: environment,
   });
-  assert.equal(result.status, 0, result.stderr);
+}
+
+await test("the wrapper reports a failing test file as a failure", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "wrapper-regression-"));
+  try {
+    writeFileSync(
+      path.join(dir, "fails.test.mjs"),
+      'import { test } from "node:test";\nimport assert from "node:assert/strict";\ntest("fails", () => assert.equal(1, 2));\n',
+    );
+    const result = runTestFile(path.join(dir, "fails.test.mjs"));
+    assert.notEqual(result.status, 0, `a failing test file must fail the wrapper: ${result.stdout}${result.stderr}`);
+    assert.match(result.stdout, /^# fail 1$/mu);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+await test("the managed CI Node retirement handles npm, recovery, and untrusted paths", () => {
+  const result = runTestFile("scripts/retire-ci-node-npm.test.mjs");
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /^# fail 0$/mu);
+  assert.match(result.stdout, /^# pass [1-9]\d*$/mu);
 });
 
 // Node provisioning is checked per job over the parsed YAML of every workflow and composite action.

@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, mock, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
   RefusalError,
@@ -42,6 +42,7 @@ const WRAPPER_BODY = "#!/bin/sh\necho stand-in launcher\n";
 const VERSION = "24.24.0";
 const NEW_VERSION = "24.99.1";
 const MARKER = ".ci-npm-retirement-pending";
+const TIMEOUT_LIMIT_MS = 10_000;
 
 /** @type {string[]} */
 const temporary = [];
@@ -814,4 +815,89 @@ test("a failure that is not an error is reported as its text, through the shim l
   });
   expect(result.code === 1, "a non-error failure must refuse with exit 1");
   expect(result.stderr === "npm retirement refused: plain text\n", `the text must be reported: ${result.stderr}`);
+});
+
+test("a HOME or XDG_DATA_HOME with a parent reference is refused, before the path is normalised", () => {
+  const root = tempDir();
+  directory(path.join(root, ".local/share"));
+  directory(path.join(root, "xdg"));
+  refusal(() => dataDirectory(`${root}/a/../b`, "", ""), "invalid mise data directory");
+  refusal(() => dataDirectory(root, "", `${root}/x/../xdg`), "invalid mise data directory");
+  const f = makeFixture();
+  directory(path.join(f.home, "a"));
+  const result = runCli([process.execPath, SCRIPT, f.mise, `${f.home}/a/../${path.basename(f.home)}`, "", ""]);
+  expect(result.exitCode === 1, "a HOME with a parent reference must refuse with exit 1");
+  expect(
+    result.stderr === "npm retirement refused: invalid mise data directory\n",
+    `the refusal must name the data directory: ${result.stderr}`,
+  );
+});
+
+test("a removal that leaves a link's target in place is verified before the npm tree is removed", () => {
+  const f = makeFixture();
+  const removal = mock.method(fs, "rmSync", () => {
+    // The removal does nothing, so the probe tree stays in place.
+  });
+  try {
+    const result = runScript(f);
+    expect(result.code === 1, "a removal that does not remove the tree must be refused");
+    expect(
+      result.stderr === "npm retirement refused: safe removal unavailable\n",
+      `the refusal must name the removal: ${result.stderr}`,
+    );
+  } finally {
+    removal.mock.restore();
+  }
+  expect(
+    fs.statSync(path.join(f.image, "lib/node_modules/npm")).isDirectory(),
+    "a refused removal must keep the npm tree",
+  );
+});
+
+test("a symlink inside the npm tree is removed as a link, and its target survives", () => {
+  const f = makeFixture();
+  const outside = path.join(f.home, "outside.txt");
+  writeFile(outside, "keep me");
+  fs.symlinkSync(outside, path.join(f.image, "lib/node_modules/npm/linked.txt"));
+  expect(runScript(f).code === 0, "a run over a tree with a link must succeed");
+  expect(fs.readFileSync(outside, "utf8") === "keep me", "the target of a link in the npm tree must survive");
+});
+
+test("a launcher that is not a regular file is refused without being read", () => {
+  const f = makeFixture();
+  const launcher = path.join(f.image, "bin/npm");
+  fs.unlinkSync(launcher);
+  const mkfifo = spawnSync("/usr/bin/mkfifo", [launcher], { encoding: "utf8" });
+  expect(mkfifo.status === 0, `the fixture needs a FIFO: ${mkfifo.stderr}`);
+  const importUrl = pathToFileURL(SCRIPT).href;
+  const code = `import { collectLaunchers } from "${
+    importUrl
+  }"; try { collectLaunchers(process.argv[1]); console.log("no refusal"); } catch (error) { console.log(error.name + ": " + error.message); }`;
+  const probe = spawnSync(process.execPath, ["--input-type=module", "-e", code, f.image], {
+    encoding: "utf8",
+    timeout: TIMEOUT_LIMIT_MS,
+  });
+  expect(probe.signal === null, `reading the FIFO must not block: ${probe.signal}`);
+  expect(
+    probe.stdout === "RefusalError: unexpected launcher\n",
+    `a FIFO launcher must be refused by name: ${probe.stdout}${probe.stderr}`,
+  );
+});
+
+test("a reshim that ignores SIGTERM is killed at its timeout, and the retirement refuses", () => {
+  const f = makeFixture();
+  writeMise(f.mise, "trap '' TERM; exec /bin/sleep 30");
+  const started = Date.now();
+  /** @type {unknown} */
+  let thrown = null;
+  try {
+    retire(f.mise, path.resolve(f.image, "../../.."), f.image, [], { reshimTimeoutMs: 300 });
+  } catch (error) {
+    thrown = error;
+  }
+  expect(
+    thrown instanceof Error && "code" in thrown && thrown.code === "ETIMEDOUT",
+    "the reshim must time out with ETIMEDOUT",
+  );
+  expect(Date.now() - started < TIMEOUT_LIMIT_MS, "the reshim must be killed at its timeout, not waited on");
 });

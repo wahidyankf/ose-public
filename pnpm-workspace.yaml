@@ -2,11 +2,13 @@ packages:
   - "apps/*"
   - "libs/*"
 minimumReleaseAge: 10080
-# Owner-approved browser security patch. Remove after 2026-12-24T23:46:02Z.
+# Owner-approved age exception (2026-12-30) for minimatch 11.0.25, the patch for GHSA-p9q2-3w37-w9wr (minimatch
+# superlinear CPU DoS, 11.0.0 to 11.0.24). Its required dependency, @isaacs/nonrecursive-glob-match@1.1.13, is excluded
+# as part of that patch under the recorded-decision rule, not as a separate owner approval. Remove after 2027-01-01T21:29Z,
+# when 11.0.25 is 7 days old.
 minimumReleaseAgeExclude:
-  - "@playwright/test@1.66.1"
-  - "playwright@1.66.1"
-  - "playwright-core@1.66.1"
+  - "minimatch@11.0.25"
+  - "@isaacs/nonrecursive-glob-match@1.1.13"
 blockExoticSubdeps: true
 strictDepBuilds: true
 allowBuilds:
@@ -47,7 +49,11 @@ overrides:
   "katex@<0.18.2": 0.18.2
   "lodash@<=4.17.23": 4.18.1
   "markdown-it@<14.3.3": 14.3.3
-  "minimatch@>=7.0.0 <11.0.10": 11.0.10
+  # Pins every minimatch from 7.0.0 to 11.0.24 to 11.0.25. GHSA-p9q2-3w37-w9wr (11.0.0 to 11.0.24), GHSA-g3hv-75wg-m249
+  # (below 11.0.1), and GHSA-c859-jr93-m5j4 (11.0.7 and below) are all fixed there. The selector covers the ^11 requests
+  # of @ts-morph/common too. 11.0.25 is inside the age window, covered by the exclusion above. Remove this
+  # override once a patched 11.x is old enough to install without the exception.
+  "minimatch@>=7.0.0 <11.0.25": 11.0.25
   "parse5@>=7.0.0 <8.1.1": 8.1.1
   "postcss@<8.5.23": 8.5.23
   "semver@>=6.0.0 <6.3.2": 6.3.2

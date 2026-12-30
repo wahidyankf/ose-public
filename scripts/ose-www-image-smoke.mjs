@@ -46,7 +46,7 @@ const USER_AGENT = /user-agent/iu;
  * @returns {string[]}
  */
 function pathsOf(body, pattern) {
-  return [...body.matchAll(pattern)].map((match) => new URL(match.groups?.value ?? "").pathname);
+  return [...body.matchAll(pattern)].map((match) => new URL(String(match.groups?.value)).pathname);
 }
 
 /**
@@ -177,10 +177,19 @@ export async function main(argv, { request, out, err }) {
   return 0;
 }
 
+/**
+ * A writer that sends each line, with its newline, to a stream.
+ * @param {NodeJS.WriteStream} stream
+ * @returns {(line: string) => void}
+ */
+function lineWriter(stream) {
+  return (line) => stream.write(`${line}\n`);
+}
+
 if (isEntryPoint(import.meta.filename)) {
   process.exitCode = await main(process.argv.slice(FIRST_ARGUMENT), {
     request: fetch,
-    out: (line) => process.stdout.write(`${line}\n`),
-    err: (line) => process.stderr.write(`${line}\n`),
+    out: lineWriter(process.stdout),
+    err: lineWriter(process.stderr),
   });
 }

@@ -275,6 +275,21 @@ test("the command line fails and names each failed check", async () => {
   assert.match(err.join("\n"), /1 of \d+ checks failed/u);
 });
 
+test("the command line names an unreachable site when the client throws something other than an error", async () => {
+  const { err, io } = captured();
+  const code = await main([BASE], {
+    ...io,
+    request: async () => {
+      /** @type {unknown} */
+      const thrown = "connection refused";
+      throw thrown;
+    },
+  });
+
+  assert.equal(code, 1);
+  assert.match(err.join("\n"), /cannot reach http:\/\/127\.0\.0\.1:3310: connection refused/u);
+});
+
 test("the command line fails when the site cannot be reached", async () => {
   const { err, io } = captured();
   const code = await main([BASE], {

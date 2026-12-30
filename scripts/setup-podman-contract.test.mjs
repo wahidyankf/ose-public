@@ -254,6 +254,23 @@ test("retired backend image publishing stays absent until a new route is reviewe
   }
 });
 
+test(`${CONTAINER_WORKFLOW} names the test-only image exactly three times: build, secret scan and run`, () => {
+  const text = read(CONTAINER_WORKFLOW);
+  assert.equal(
+    text.split(TEST_ONLY_TAG).length - 1,
+    3,
+    "the fixture image is built, scanned and run, and never saved, tagged or pushed",
+  );
+});
+
+test(`${CONTAINER_WORKFLOW} passes --build-arg exactly once, for the fixture content`, () => {
+  assert.equal(
+    read(CONTAINER_WORKFLOW).split("--build-arg").length - 1,
+    1,
+    "only the test-only build changes CONTENT_SOURCE",
+  );
+});
+
 for (const path of PODMAN_FILES) {
   test(`${path} uses no Docker action, no docker command and no Buildx`, () => {
     const text = read(path);

@@ -1,9 +1,11 @@
 defmodule OseWeb.ContentBuildArchitectureTest do
   @moduledoc """
   Architecture proof for the content source: the site content is read only while the build compiles. Only the build-time
-  snapshot may touch a file or run a command. Every other production module is checked by its syntax tree against the
-  ways Elixir and Erlang open, read, list or run anything: a call, a reference, an alias, an import, a capture, or a
-  dynamic apply. A read that does not go through File.read is caught too.
+  snapshot may touch a file or run a command. Every other production module is checked by its syntax tree for static
+  references to the ways Elixir and Erlang open, read, list, or run files and commands: calls, references, aliases,
+  imports, captures, structs, and apply. A reference that exists only at run time, such as a module held in a variable,
+  is outside what a syntax check sees. So are dependencies that read their own files, such as Plug.Static serving
+  priv/static.
   """
 
   use ExUnit.Case, async: true
@@ -25,7 +27,28 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     :zip
   ]
 
-  # Functions that open a file, read one, or run a command, from modules that also do pure work.
+  # Atoms that name a file or command module, so passing one to a function that runs another module is a violation too.
+  @denied_atoms [
+    :file,
+    :filelib,
+    :prim_file,
+    :erl_prim_loader,
+    :dets,
+    :disk_log,
+    :erl_tar,
+    :zip,
+    :os,
+    :ets
+  ]
+
+  # Modules that the bare-name checks below already cover. Importing one brings in no name the checks miss: send_file is
+  # caught wherever it is called bare, so importing Plug.Conn is not itself a read.
+  @named_checked [Plug.Conn]
+
+  # Modules whose functions run another module, function, or process: a denied atom passed to one is a violation.
+  @indirect_callers [Function, Task, Process, Kernel, Agent, GenServer, :erlang, :proc_lib]
+
+  # Functions that open a file, read one, send one, or run a command, from modules that also do pure work.
   @file_functions %{
     Code => [
       :require_file,
@@ -39,7 +62,9 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     EEx => [:compile_file, :eval_file],
     IO => [:binread, :read, :gets, :getn, :stream, :binstream],
     Path => [:wildcard],
-    System => [:cmd],
+    Plug.Conn => [:send_file],
+    System => [:cmd, :shell],
+    YamlElixir => [:read_from_file, :read_all_from_file],
     :os => [:cmd],
     Port => [:open],
     :erlang => [:open_port, :apply],
@@ -56,10 +81,11 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     |> Enum.map(fn {line, what} -> "#{file}:#{line}: #{what}" end)
   end
 
-  defp collect({{:., meta, [mod, fun]}, _, _} = node, acc) when is_atom(fun) do
+  defp collect({{:., meta, [mod, fun]}, _, args} = node, acc)
+       when is_atom(fun) and is_list(args) do
     module = module_of(mod)
 
-    if module != nil and denied_call?(module, fun),
+    if module != nil and (denied_call?(module, fun) or indirect_file_call?(module, args)),
       do: {node, [{line(meta), "#{inspect(module)}.#{fun}"} | acc]},
       else: {node, acc}
   end
@@ -68,21 +94,28 @@ defmodule OseWeb.ContentBuildArchitectureTest do
        when op in [:alias, :import, :require] do
     module = module_named(parts)
 
-    if module != nil and (module in @file_modules or Map.has_key?(@file_functions, module)),
-      do: {node, [{line(meta), "#{op} #{inspect(module)}"} | acc]},
-      else: {node, acc}
+    if module != nil and
+         (file_module?(module) or
+            (Map.has_key?(@file_functions, module) and module not in @named_checked)),
+       do: {node, [{line(meta), "#{op} #{inspect(module)}"} | acc]},
+       else: {node, acc}
   end
 
   defp collect({:__aliases__, meta, parts} = node, acc) do
     module = module_named(parts)
 
-    if module != nil and module in @file_modules,
+    if module != nil and file_module?(module),
       do: {node, [{line(meta), "reference to #{inspect(module)}"} | acc]},
       else: {node, acc}
   end
 
   defp collect({:apply, meta, args} = node, acc) when is_list(args) and length(args) in [2, 3] do
     {node, [{line(meta), "apply/#{length(args)}"} | acc]}
+  end
+
+  defp collect({:send_file, meta, args} = node, acc)
+       when is_list(args) and length(args) in 3..5 do
+    {node, [{line(meta), "send_file/#{length(args)}"} | acc]}
   end
 
   defp collect(node, acc), do: {node, acc}
@@ -98,8 +131,17 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     ArgumentError -> nil
   end
 
+  defp file_module?(module) do
+    name = inspect(module)
+    module in @file_modules or String.starts_with?(name, "File.")
+  end
+
   defp denied_call?(module, fun) do
     module in @file_modules or fun in Map.get(@file_functions, module, [])
+  end
+
+  defp indirect_file_call?(module, args) do
+    module in @indirect_callers and Enum.any?(args, &(&1 in @denied_atoms))
   end
 
   defp line(meta), do: Keyword.get(meta, :line, 0)
@@ -109,7 +151,7 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     for file <- Path.wildcard(pattern), file != @builder, do: file
   end
 
-  test "no production module outside the build-time snapshot opens, reads, lists, or runs a file" do
+  test "no production module outside the build-time snapshot statically references a file or command API" do
     offenders =
       for file <- production_sources(),
           violation <- violations(File.read!(file), file),
@@ -123,7 +165,7 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     assert File.read!(@builder) =~ "&File.read/1"
   end
 
-  test "the check catches a read through File.read and through every other file or command API" do
+  test "the check catches each static form of a file or command API" do
     reads = [
       "File.read!(path)",
       "File.read(path)",
@@ -131,6 +173,7 @@ defmodule OseWeb.ContentBuildArchitectureTest do
       "File.open(path, [:read])",
       "File.ls!(path)",
       "File.cwd!()",
+      "%File.Stream{path: path}",
       ":file.read_file(path)",
       ":file.open(path, [:read])",
       ":filelib.wildcard(pattern)",
@@ -153,12 +196,20 @@ defmodule OseWeb.ContentBuildArchitectureTest do
       "Code.eval_file(path)",
       "EEx.eval_file(path)",
       "System.cmd(\"cat\", [path])",
+      "System.shell(\"cat \" <> path)",
       ":os.cmd(~c\"cat x\")",
       "Port.open({:spawn, \"cat\"}, [])",
       ":erlang.open_port({:spawn, \"cat\"}, [])",
       ":ets.file2tab(path)",
       ":dets.open_file(path)",
-      ":erl_tar.extract(path)"
+      ":erl_tar.extract(path)",
+      "Plug.Conn.send_file(device, 200, path)",
+      "&Plug.Conn.send_file/5",
+      "send_file(device, 200, path)",
+      "YamlElixir.read_from_file(path)",
+      "YamlElixir.read_all_from_file(path)",
+      "Function.capture(:file, :read_file, 1)",
+      "Task.async(:os, :cmd, [~c\"cat x\"])"
     ]
 
     for snippet <- reads do
@@ -169,13 +220,16 @@ defmodule OseWeb.ContentBuildArchitectureTest do
     end
   end
 
-  test "ordinary work is not flagged" do
+  test "ordinary work is not flagged, including lookups that name a file or os key" do
     source = """
     defmodule Probe do
-      def work(text) do
+      def work(text, opts, meta) do
         IO.puts(String.upcase(text))
         Path.join("content", text)
         Enum.map([1, 2], &(&1 + 1))
+        Keyword.get(opts, :file)
+        Map.get(meta, :os)
+        Task.async(fn -> text end)
       end
     end
     """

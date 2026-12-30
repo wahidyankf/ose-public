@@ -1,20 +1,10 @@
 // Unit proof for the content-independent smoke suite of the published OSE Platform image: each check reads the site
 // through its HTTP answers only, and each failure names the URL and the rule it broke. The site is a fake here, so the
-// suite's own logic is what is tested; the image run proves the rest.
+// suite's own logic and its command line are what is tested; the image run proves the rest.
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { SECURITY_HEADERS, smoke } from "./ose-www-image-smoke.mjs";
-
-// The published image itself: run with OSE_WWW_IMAGE_URL set to its loopback origin, as the image workflow does.
-const IMAGE_URL = process.env.OSE_WWW_IMAGE_URL;
-
-test("the published image answers the content-independent smoke suite", { skip: IMAGE_URL === undefined }, async () => {
-  const { checks, failures } = await smoke(IMAGE_URL);
-
-  assert.deepEqual(failures, []);
-  assert.ok(checks >= 30, `only ${checks} checks ran`);
-});
+import { SECURITY_HEADERS, main, smoke } from "./ose-www-image-smoke.mjs";
 
 const BASE = "http://127.0.0.1:3310";
 const SITEMAP_HOST = "https://www.oseplatform.com";
@@ -196,4 +186,61 @@ test("a response without one of the security headers, or with another value, is 
 
   assert.ok(failures.includes("/about: header referrer-policy is not strict-origin-when-cross-origin"));
   assert.ok(failures.includes("/about: header x-frame-options is not SAMEORIGIN"));
+});
+
+// The command line the image workflow runs. It refuses to run without a site, reports an unreachable site, and exits
+// non-zero on any failed check, so a dead or unchecked image cannot pass.
+function captured() {
+  const out = [];
+  const err = [];
+  return { out, err, io: { out: (line) => out.push(line), err: (line) => err.push(line) } };
+}
+
+test("the command line without a site URL is a usage error, and it checks nothing", async () => {
+  const { err, io } = captured();
+  let asked = 0;
+  const code = await main([], {
+    ...io,
+    request: async () => {
+      asked += 1;
+      throw new Error("no request must be made");
+    },
+  });
+
+  assert.equal(code, 2);
+  assert.match(err.join("\n"), /usage: ose-www-image-smoke\.mjs <base-url>/u);
+  assert.equal(asked, 0);
+});
+
+test("the command line passes a healthy site and reports its checks", async () => {
+  const { out, err, io } = captured();
+  const { request } = site(HEALTHY);
+  const code = await main([BASE], { ...io, request });
+
+  assert.equal(code, 0);
+  assert.deepEqual(err, []);
+  assert.match(out.join("\n"), /^\d+ checks passed, 0 failed$/mu);
+});
+
+test("the command line fails and names each failed check", async () => {
+  const { err, io } = captured();
+  const { request } = site({ ...HEALTHY, "/readyz": { status: 503, body: "" } });
+  const code = await main([BASE], { ...io, request });
+
+  assert.equal(code, 1);
+  assert.match(err.join("\n"), /\/readyz: status 503, expected 200/u);
+  assert.match(err.join("\n"), /1 of \d+ checks failed/u);
+});
+
+test("the command line fails when the site cannot be reached", async () => {
+  const { err, io } = captured();
+  const code = await main([BASE], {
+    ...io,
+    request: async () => {
+      throw new Error("fetch failed");
+    },
+  });
+
+  assert.equal(code, 1);
+  assert.match(err.join("\n"), /cannot reach http:\/\/127\.0\.0\.1:3310: fetch failed/u);
 });

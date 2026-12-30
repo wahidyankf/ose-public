@@ -127,7 +127,7 @@ jobs:
           done
       - name: Check the published OSE Platform image with the content-independent suite
         run: >-
-          ./hippo run --class ephemeral --resource-tier light --disk-path . -- env OSE_WWW_IMAGE_URL=http://127.0.0.1:3310 node --test --test-name-pattern "published image" scripts/ose-www-image-smoke.test.mjs
+          ./hippo run --class ephemeral --resource-tier light --disk-path . -- node scripts/ose-www-image-smoke.mjs http://127.0.0.1:3310
       - name: Run the OSE Platform suite in release-gate mode
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3311 pnpm exec nx run ose-www-be-e2e:test:e2e

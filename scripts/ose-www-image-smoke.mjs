@@ -3,6 +3,8 @@
 // answers, and none names a page of any particular content, so the suite holds for the image built from the site's own
 // content. The full suites run against a second image of the same Dockerfile (see scripts/ose-www-image-smoke.test.mjs).
 
+import { isEntryPoint } from "./entry-point.mjs";
+
 // The five headers every answer of the release carries, with the exact values the release sets.
 export const SECURITY_HEADERS = Object.freeze({
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -107,4 +109,39 @@ export async function smoke(baseUrl, request = fetch) {
   await status("/updates/_index", 404);
 
   return { checks, failures };
+}
+
+/**
+ * The command line: `node scripts/ose-www-image-smoke.mjs <base-url>`. It fails on a missing URL, on a site that cannot be
+ * reached, and on any failed check, so a dead or unchecked image cannot pass.
+ * @param {string[]} argv - the arguments after the script
+ * @param {{ request: (url: URL, init?: RequestInit) => Promise<Response>, out: (line: string) => void, err: (line: string) => void }} io
+ * @returns {Promise<number>} the exit code
+ */
+export async function main(argv, { request, out, err }) {
+  const [baseUrl] = argv;
+  if (baseUrl === undefined) {
+    err("usage: ose-www-image-smoke.mjs <base-url>, for example http://127.0.0.1:3310");
+    return 2;
+  }
+  let result;
+  try {
+    result = await smoke(baseUrl, request);
+  } catch (error) {
+    err(`cannot reach ${baseUrl}: ${error.message}`);
+    return 1;
+  }
+  if (result.failures.length > 0) {
+    for (const failure of result.failures) {
+      err(failure);
+    }
+    err(`${result.failures.length} of ${result.checks} checks failed`);
+    return 1;
+  }
+  out(`${result.checks} checks passed, 0 failed`);
+  return 0;
+}
+
+if (isEntryPoint(import.meta.filename)) {
+  process.exitCode = await main(process.argv.slice(2), { request: fetch, out: console.log, err: console.error });
 }

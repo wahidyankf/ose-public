@@ -1160,7 +1160,7 @@ test("the release build compiles GraphQL out, which is the premise of the releas
 // fixture image, which the same Dockerfile builds with only its content source changed.
 const SMOKE_STEP = `      - name: Check the published OSE Platform image with the content-independent suite
         run: >-
-          ./hippo run --class ephemeral --resource-tier light --disk-path . -- env OSE_WWW_IMAGE_URL=http://127.0.0.1:3310 node --test --test-name-pattern "published image" scripts/ose-www-image-smoke.test.mjs`;
+          ./hippo run --class ephemeral --resource-tier light --disk-path . -- node scripts/ose-www-image-smoke.mjs http://127.0.0.1:3310`;
 
 test("the e2e job builds a second OSE Platform image from the same Dockerfile, changing only the content source", () => {
   const text = jobText("e2e");

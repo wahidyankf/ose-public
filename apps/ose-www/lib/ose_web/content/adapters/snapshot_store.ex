@@ -1,21 +1,17 @@
 defmodule OseWeb.Content.Adapters.SnapshotStore do
   @moduledoc """
-  The content store that serves a snapshot loaded once at boot. The snapshot
-  (the about page plus every update, drafts included) lives in
-  `:persistent_term`, so a page view, a listing, or a search never reads the
-  content directory again. Readiness reads the same snapshot.
-
-  The boot load goes through a file store handle, so a unit test builds a
-  snapshot from an in-memory file system. Files changed on disk after boot
-  are not seen until the next release starts.
+  The content store that serves the snapshot compiled into the build (OseWeb.Content.Adapters.CompiledSnapshot). A page
+  view, a listing, or a search reads that snapshot, so no request reads a content file. A test may publish another
+  snapshot, built from a file store it names, and put the compiled one back afterwards.
   """
 
   @behaviour OseWeb.Content.Ports.Store
   @behaviour OseWeb.Content.Ports.Snapshot
 
+  alias OseWeb.Content.Adapters.CompiledSnapshot
   alias OseWeb.Content.Adapters.FileStore
 
-  @key {__MODULE__, :snapshot}
+  @key {__MODULE__, :published}
   @empty %{about: nil, updates: []}
 
   @type snapshot :: %{
@@ -30,7 +26,7 @@ defmodule OseWeb.Content.Adapters.SnapshotStore do
   def get_page(%{snapshot: snapshot}, "about"), do: snapshot.about
   def get_page(%{snapshot: snapshot}, slug), do: Enum.find(snapshot.updates, &(&1.slug == slug))
 
-  @doc "A handle over the snapshot the running application loaded at boot."
+  @doc "A handle over the snapshot the running application serves."
   @spec new() :: OseWeb.Content.Ports.Store.handle()
   def new, do: handle(current())
 
@@ -44,34 +40,37 @@ defmodule OseWeb.Content.Adapters.SnapshotStore do
     %{about: FileStore.get_page(file_store, "about"), updates: FileStore.list_updates(file_store)}
   end
 
-  @doc "Builds the snapshot from a file store and publishes it as the running content."
+  @doc "Builds a snapshot from a file store and publishes it in place of the compiled one (tests)."
   @spec load!(OseWeb.Content.Ports.Store.handle()) :: snapshot()
   def load!(file_store) do
     snapshot = build(file_store)
-    :persistent_term.put(@key, snapshot)
+    :ok = restore(snapshot)
     snapshot
   end
 
-  @doc "Loads the configured content directory: the boot entry point."
-  @impl OseWeb.Content.Ports.Snapshot
-  @spec load_configured() :: snapshot()
-  def load_configured, do: load!(FileStore.new())
-
-  @doc "The published snapshot, or an empty one before any load."
+  @doc "The snapshot the store serves: a published one when a test put one in place, else the compiled one."
   @impl OseWeb.Content.Ports.Snapshot
   @spec current() :: snapshot()
-  def current, do: :persistent_term.get(@key, @empty)
+  def current, do: :persistent_term.get(@key, nil) || CompiledSnapshot.snapshot()
 
-  @doc "Publishes an earlier snapshot again."
+  @doc "The published snapshot, or nil when the compiled one serves."
+  @spec override() :: snapshot() | nil
+  def override, do: :persistent_term.get(@key, nil)
+
+  @doc "Publishes a snapshot in place of the one that serves."
   @spec restore(snapshot()) :: :ok
   def restore(snapshot), do: :persistent_term.put(@key, snapshot)
 
-  @doc "Removes the published snapshot."
-  @spec clear() :: :ok
-  def clear do
-    :persistent_term.erase(@key)
+  @doc "Puts the compiled snapshot back in place of any published one."
+  @spec reset() :: :ok
+  def reset do
+    _ = :persistent_term.erase(@key)
     :ok
   end
+
+  @doc "Publishes an empty snapshot, so the store reads as not ready."
+  @spec clear() :: :ok
+  def clear, do: restore(@empty)
 
   @doc "True when the snapshot has an about page and at least one update."
   @impl OseWeb.Content.Ports.Snapshot

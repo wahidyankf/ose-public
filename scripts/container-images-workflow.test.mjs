@@ -56,12 +56,14 @@ const STEP_INVENTORY = {
     "uses: ./.github/actions/setup-elixir",
     "uses: ./.github/actions/setup-playwright",
     "Build the OSE Platform image",
+    "Build the OSE Platform image with the fixture content",
     "Build the AyoKoding image",
     "Build the probe image",
     "Install the pinned Trivy and check its SHA-256",
     "Scan the built images for secrets",
     "Check the probe image offers the tools its probe runs",
-    "Start both containers on loopback",
+    "Start the containers on loopback",
+    "Check the published OSE Platform image with the content-independent suite",
     "Run the OSE Platform suite in release-gate mode",
     "Run the OSE Platform frontend suite in release-gate mode",
     "Run the AyoKoding backend suite against its container",
@@ -106,7 +108,7 @@ const CLEANUP = `      - name: Remove the registry credentials
 // The exact text of each suite step. A suite may not be made non-blocking, and its argv may not change silently.
 const OSE_SUITE = `      - name: Run the OSE Platform suite in release-gate mode
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-be-e2e:test:e2e`;
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3311 pnpm exec nx run ose-www-be-e2e:test:e2e`;
 const AYO_BACKEND_SUITE = `      - name: Run the AyoKoding backend suite against its container
         run: >-
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env BASE_URL=http://127.0.0.1:3302 pnpm exec nx run ayokoding-www-be-e2e:test:e2e`;
@@ -342,8 +344,8 @@ test("the e2e job runs the three suites against the built containers before it s
   }
   assert.ok(save < upload, "the save step must come before the upload");
   assert.ok(
-    stepNamed("e2e", "Run the OSE Platform suite in release-gate mode").includes("WEB_BASE_URL=http://127.0.0.1:3310"),
-    "the OSE suite targets its container",
+    stepNamed("e2e", "Run the OSE Platform suite in release-gate mode").includes("WEB_BASE_URL=http://127.0.0.1:3311"),
+    "the OSE suite targets the fixture container",
   );
   assert.ok(
     stepNamed("e2e", "Run the AyoKoding backend suite against its container").includes(
@@ -364,10 +366,14 @@ test("the e2e job builds each reviewed Dockerfile once, with the exact argv and 
   for (const app of APPS) {
     const build = `            podman build --layers --format docker -f ${app.dockerfile} \\\n`;
     const tag = `            -t ghcr.io/wahidyankf/${app.name}:${SHA} \\\n`;
-    assert.equal(occurrences(text, build), 1, app.dockerfile);
+    assert.equal(occurrences(text, build + tag), 1, app.dockerfile);
     assert.equal(occurrences(text, tag), 1, app.name);
   }
-  assert.equal(occurrences(source(), "podman build"), APPS.length, "one build per reviewed image in the whole file");
+  assert.equal(
+    occurrences(source(), "podman build"),
+    APPS.length + 1,
+    "one build per reviewed image, plus the fixture build",
+  );
 });
 
 test("only the publish job pushes and signs; only verify reads the registry back", () => {
@@ -816,7 +822,7 @@ test("the port the frontend suite's BASE_URL names is the port the AyoKoding con
 // The OSE Platform frontend suite runs against the release container in release-gate mode, like the backend suite.
 const OSE_FRONTEND_SUITE = `      - name: Run the OSE Platform frontend suite in release-gate mode
         run: >-
-          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3310 pnpm exec nx run ose-www-fe-e2e:test:e2e`;
+          ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- env OSE_WEB_RELEASE_GATE=1 WEB_BASE_URL=http://127.0.0.1:3311 pnpm exec nx run ose-www-fe-e2e:test:e2e`;
 
 // The secret scan of every built image, before any container starts and before any image is saved or pushed.
 const SECRET_SCAN = `      - name: Scan the built images for secrets
@@ -824,6 +830,7 @@ const SECRET_SCAN = `      - name: Scan the built images for secrets
           set -euo pipefail
           bash scripts/container-image-secret-scan.sh "$RUNNER_TEMP/trivy" \\
             ghcr.io/wahidyankf/ose-www:${SHA} \\
+            localhost/ose-www-fixtures:${SHA} \\
             ghcr.io/wahidyankf/ayokoding-www:${SHA} \\
             ghcr.io/wahidyankf/ose-probe:${SHA}`;
 
@@ -923,7 +930,7 @@ test("the e2e job checks the probe image after it is scanned, and before any con
     "the scan reads every image before the check runs one",
   );
   assert.ok(
-    check < labels.indexOf("Start both containers on loopback"),
+    check < labels.indexOf("Start the containers on loopback"),
     "the check runs before the containers start, after the scan",
   );
   assert.ok(jobText("e2e").includes(PROBE_TOOLS_STEP), "the tools check keeps its exact text");
@@ -968,7 +975,7 @@ test("the e2e job scans the built images for secrets after they are built and be
   const scan = labels.indexOf("Scan the built images for secrets");
   assert.notEqual(scan, -1, "the scan step must exist");
   assert.ok(scan > labels.indexOf("Build the AyoKoding image"), "the scan follows the builds");
-  assert.ok(scan < labels.indexOf("Start both containers on loopback"), "the scan precedes the containers");
+  assert.ok(scan < labels.indexOf("Start the containers on loopback"), "the scan precedes the containers");
   assert.ok(scan < labels.indexOf("Save the tested images"), "the scan precedes any saved image");
   assert.ok(jobText("e2e").includes(SECRET_SCAN), "the scan step must name every built image by commit SHA");
 });
@@ -1147,4 +1154,48 @@ test("the release build compiles GraphQL out, which is the premise of the releas
     readFileSync(nodePath.join(REPO, "apps/ose-www/config/prod.exs"), "utf8"),
     /config :ose_web, graphql_enabled: false/u,
   );
+});
+
+// The published image is checked by the content-independent suite before any suite runs, and the suites run against the
+// fixture image, which the same Dockerfile builds with only its content source changed.
+const SMOKE_STEP = `      - name: Check the published OSE Platform image with the content-independent suite
+        run: >-
+          ./hippo run --class ephemeral --resource-tier light --disk-path . -- node scripts/ose-www-image-smoke.mjs http://127.0.0.1:3310`;
+
+test("the e2e job builds a second OSE Platform image from the same Dockerfile, changing only the content source", () => {
+  const text = jobText("e2e");
+  const build =
+    "            podman build --layers --format docker -f apps/ose-www/Dockerfile \\\n" +
+    "            --build-arg CONTENT_SOURCE=apps/ose-www/tests/e2e-fixtures/content \\\n" +
+    `            -t localhost/ose-www-fixtures:\${{ github.sha }} \\\n`;
+  assert.equal(occurrences(text, build), 1, "the fixture build keeps the Dockerfile and changes only CONTENT_SOURCE");
+});
+
+test("no step mounts the fixture corpus or sets the removed content override", () => {
+  assert.doesNotMatch(source(), /OSE_WEB_CONTENT_DIR/u);
+  assert.doesNotMatch(source(), /e2e-fixtures\/content:\/fixtures/u);
+});
+
+test("the published image is checked by the content-independent suite before any suite runs", () => {
+  const labels = stepsOf("e2e").map((step) => stepLabel(step));
+  const smoke = labels.indexOf("Check the published OSE Platform image with the content-independent suite");
+  assert.notEqual(smoke, -1, "the smoke step must exist");
+  assert.ok(smoke > labels.indexOf("Start the containers on loopback"), "the smoke check follows the containers");
+  assert.ok(
+    smoke < labels.indexOf("Run the OSE Platform suite in release-gate mode"),
+    "the smoke check precedes the suites",
+  );
+  assert.ok(jobText("e2e").includes(SMOKE_STEP), "the smoke step keeps its exact text");
+});
+
+test("the OSE suites target the fixture image only, and only the published images are saved", () => {
+  for (const suite of [
+    "Run the OSE Platform suite in release-gate mode",
+    "Run the OSE Platform frontend suite in release-gate mode",
+  ]) {
+    assert.match(stepNamed("e2e", suite), /WEB_BASE_URL=http:\/\/127\.0\.0\.1:3311 /u, suite);
+  }
+  const save = stepNamed("e2e", "Save the tested images");
+  assert.doesNotMatch(save, /fixtures/u, "the fixture image is never saved");
+  assert.match(save, /ose-www\.tar/u, "the published OSE Platform image is saved");
 });

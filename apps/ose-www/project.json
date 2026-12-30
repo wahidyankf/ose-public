@@ -32,7 +32,9 @@
         "{projectRoot}/lib/**/*.ex",
         "{projectRoot}/test/support/**/*.ex",
         "{projectRoot}/mix.exs",
-        "{projectRoot}/mix.lock"
+        "{projectRoot}/mix.lock",
+        "{projectRoot}/priv/content/**/*",
+        "{projectRoot}/config/**/*"
       ]
     },
     "typecheck:js": {
@@ -87,7 +89,13 @@
         "cwd": "apps/ose-www"
       },
       "cache": true,
-      "inputs": ["{projectRoot}/lib/**/*.ex", "{projectRoot}/mix.exs", "{projectRoot}/mix.lock"],
+      "inputs": [
+        "{projectRoot}/lib/**/*.ex",
+        "{projectRoot}/mix.exs",
+        "{projectRoot}/mix.lock",
+        "{projectRoot}/priv/content/**/*",
+        "{projectRoot}/config/**/*"
+      ],
       "outputs": ["{projectRoot}/_build"]
     },
     "test:unit:js": {
@@ -124,7 +132,9 @@
         "{projectRoot}/mix.exs",
         "{projectRoot}/mix.lock",
         "{workspaceRoot}/specs/apps/ose/www/behaviours/backend/**/*.feature",
-        "{workspaceRoot}/specs/apps/ose/www/behaviours/frontend/**/*.feature"
+        "{workspaceRoot}/specs/apps/ose/www/behaviours/frontend/**/*.feature",
+        "{projectRoot}/priv/content/**/*",
+        "{projectRoot}/config/**/*"
       ],
       "outputs": ["{projectRoot}/cover"]
     },
@@ -142,7 +152,9 @@
         "{projectRoot}/mix.exs",
         "{projectRoot}/test/unit/**/*.exs",
         "{projectRoot}/test/test_helper.exs",
-        "{projectRoot}/config/**/*.exs"
+        "{projectRoot}/config/**/*.exs",
+        "{projectRoot}/priv/content/**/*",
+        "{projectRoot}/config/**/*"
       ]
     },
     "test:integration": {

@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { APIRequestContext } from "@playwright/test";
 import { createBdd, test } from "playwright-bdd";
+import { promises } from "node:fs";
+import path from "node:path";
 
 // Shared HTTP contract steps: each visit records the status, headers, and body
 // of one public request, and the assertions read that record.
@@ -68,15 +68,15 @@ const SECURITY_HEADERS: Record<string, string> = {
   "x-xss-protection": "1; mode=block",
 };
 
+// The fixture corpus the e2e build compiles in (apps/ose-www/tests/e2e-fixtures/content, named by config/e2e.exs and
+// config/gate.exs). The suite runs from its package directory, and the read below throws when the fixture is missing.
+const fixtureContentDir = path.resolve(process.cwd(), "../ose-www/tests/e2e-fixtures/content");
+const fixtureUpdatesDir = path.join(fixtureContentDir, "updates");
+
 given(
   "the updates directory contains a section index file named {string}",
-  ({ request: _request }: { readonly request: APIRequestContext }, name: string) => {
-    const dir = process.env.OSE_WEB_CONTENT_DIR;
-    expect(dir).toBeTruthy();
-    if (dir === undefined || dir.length === 0) {
-      throw new TypeError("OSE_WEB_CONTENT_DIR must be set");
-    }
-    expect(existsSync(path.join(dir, "updates", name))).toBe(true);
+  async ({ request: _request }: { readonly request: APIRequestContext }, name: string) => {
+    expect(await promises.readdir(fixtureUpdatesDir)).toContain(name);
   },
 );
 

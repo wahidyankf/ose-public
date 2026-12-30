@@ -66,7 +66,11 @@ const IMAGES = [
     listen: /^ENV .*OSE_WEB_PORT=3210\b/mu,
     port: "3210",
     stages: ["build", "runtime"],
-    copies: [/^COPY (?:--\S+ )*apps\/ose-www\/mix\.(?:exs|lock) /mu, /^COPY (?:--\S+ )*apps\/ose-www\/lib /mu],
+    copies: [
+      /^COPY (?:--\S+ )*apps\/ose-www\/mix\.(?:exs|lock) /mu,
+      /^COPY (?:--\S+ )*apps\/ose-www\/lib /mu,
+      /^COPY \$\{CONTENT_SOURCE\} priv\/content$/mu,
+    ],
     versionPins: ["1.20.5", "29.2"],
   },
   {
@@ -214,6 +218,19 @@ for (const image of IMAGES) {
     for (const copy of image.copies) {
       assert.match(text, copy);
     }
+  });
+
+  test(`${image.name}: the site content is one build argument, copied over an emptied priv/content`, () => {
+    if (image.name !== "ose-www") {
+      return;
+    }
+    const lines = instructions(read(image.dockerfile));
+    const args = lines.filter((line) => /^ARG\s/u.test(line));
+    assert.deepEqual(args, ["ARG CONTENT_SOURCE=apps/ose-www/priv/content"]);
+    const emptied = lines.indexOf("RUN rm -rf priv/content");
+    const copied = lines.indexOf(`COPY \${CONTENT_SOURCE} priv/content`);
+    assert.ok(emptied !== -1 && copied !== -1 && emptied < copied, "priv/content is not emptied before the copy");
+    assert.ok(lines.indexOf("COPY apps/ose-www/priv priv") < emptied, "the copy of priv must come first");
   });
 
   test(`${image.name}: no instruction sets a secret value, and none is named in ENV or ARG`, () => {

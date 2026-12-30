@@ -75,11 +75,7 @@ defmodule OseWeb.Content do
   @spec long_date(DateTime.t() | nil) :: String.t() | nil
   def long_date(date), do: Page.long_date(date)
 
-  @doc "Loads the configured content directory into the boot snapshot."
-  @spec load_snapshot() :: Snapshot.snapshot()
-  def load_snapshot, do: snapshot_adapter().load_configured()
-
-  @doc "The snapshot published at boot."
+  @doc "The snapshot the store serves: the one compiled into the build, unless a test published another."
   @spec snapshot() :: Snapshot.snapshot()
   def snapshot, do: snapshot_adapter().current()
 

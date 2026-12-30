@@ -88,7 +88,7 @@
       "executor": "nx:run-commands",
       "dependsOn": [{ "target": "install", "projects": "ose-www" }],
       "options": {
-        "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\\\\$?test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && pnpm exec bddgen && OSE_WEB_SHOW_DRAFTS=false OSE_WEB_CONTENT_DIR=\"$PWD/../ose-www/tests/e2e-fixtures/content\" env -u WEB_BASE_URL -u BASE_URL pnpm exec playwright test",
+        "command": "if grep -rn -E --include='*.ts' --exclude-dir=node_modules --exclude-dir=.features-gen --exclude-dir=test-results --exclude-dir=playwright-report '\\\\$?test\\\\.skip\\\\([^,)]*\\\\)' .; then echo 'ERROR: unconditional test.skip() found in test files above - use test.skip(condition, reason) for legitimate environment guards, or remove'; exit 1; fi && pnpm exec bddgen && OSE_WEB_SHOW_DRAFTS=false env -u WEB_BASE_URL -u BASE_URL pnpm exec playwright test",
         "cwd": "apps/ose-www-be-e2e"
       },
       "cache": false
@@ -128,7 +128,7 @@
       "executor": "nx:run-commands",
       "dependsOn": [{ "target": "install", "projects": "ose-www" }],
       "options": {
-        "command": "bash ../ose-www/scripts/release-gate.sh",
+        "command": "bash apps/ose-www/scripts/release-gate.sh",
         "cwd": "{workspaceRoot}"
       },
       "cache": false

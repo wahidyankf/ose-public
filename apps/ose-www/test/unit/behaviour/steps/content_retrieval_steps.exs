@@ -1,7 +1,7 @@
 defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
   @moduledoc """
   Unit steps for content retrieval: the Content facade and the LiveView's page and listing helpers over in-memory
-  stores, the file store over an in-memory file system, and the boot snapshot read through a counting file double.
+  stores, the file store over an in-memory file system, and the build-time snapshot read through a counting file double.
   No real directory is read. A scenario that names no store renders the About page from markdown in process.
   """
 
@@ -46,7 +46,7 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
     Map.put(context, :show_drafts, value == "true")
   end
 
-  step "the OSE_WEB_CONTENT_DIR environment variable names the content directory", context do
+  step "the site content directory is the content source of the build", context do
     files = %{
       "/named/updates/2026-02-08-phase-0.md" =>
         "---\ntitle: Phase 0 End\ndate: 2026-02-08T00:00:00Z\n---\n# Phase 0 End\n"
@@ -66,7 +66,7 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
     Map.put(context, :store, FileStore.new("/c", FakeFileSystem.io(files)))
   end
 
-  step "the content directory has been loaded at boot", context do
+  step "the content directory has been compiled into the build", context do
     counter = :counters.new(1, [])
 
     {base, disk} =
@@ -85,10 +85,10 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
     |> Map.put(:disk, disk)
     |> Map.put(:disk_store, store)
     |> Map.put(:counter, counter)
-    |> Map.put(:reads_at_boot, :counters.get(counter, 1))
+    |> Map.put(:reads_at_build, :counters.get(counter, 1))
   end
 
-  step "an update file is changed on disk after boot", context do
+  step "an update file is changed on disk after the build", context do
     FakeFileSystem.write(
       context.disk,
       "/c/updates/2026-02-04-phase-1.md",
@@ -150,7 +150,7 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
     context
   end
 
-  step "every listed update is read from that directory", context do
+  step "every listed update is one of the files in that directory", context do
     assert [%{slug: "2026-02-08-phase-0"}] = context.updates
     context
   end
@@ -244,15 +244,15 @@ defmodule OseWeb.Test.Behaviour.Unit.ContentRetrievalSteps do
     context
   end
 
-  step "a visitor opening the Updates page sees the content loaded at boot", context do
+  step "a visitor opening the Updates page sees the content compiled into the build", context do
     handle = SnapshotStore.handle(context.snapshot)
     assert %{title: "About"} = SnapshotStore.get_page(handle, "about")
 
     assert [%{slug: "2026-02-04-phase-1", title: "Phase 1 End"}] =
              SnapshotStore.list_updates(handle)
 
-    assert context.reads_at_boot > 0
-    assert :counters.get(context.counter, 1) == context.reads_at_boot
+    assert context.reads_at_build > 0
+    assert :counters.get(context.counter, 1) == context.reads_at_build
 
     # The disk did change: the file store, which reads the directory again, now serves the changed title.
     assert [%{title: "Phase 1 Changed"}] = FileStore.list_updates(context.disk_store)

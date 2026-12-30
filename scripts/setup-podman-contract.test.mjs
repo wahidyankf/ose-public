@@ -23,8 +23,16 @@ const CONTAINER_WORKFLOW = ".github/workflows/container-images.yml";
 const TAGS_PER_BUILD = 1;
 // The three jobs that install Podman: e2e, publish and verify.
 const PODMAN_JOBS = 3;
-// One build per reviewed app image.
-const IMAGE_BUILDS = 3;
+// The three reviewed app images are published: ose-www, ayokoding-www and ose-probe.
+const REVIEWED_APP_BUILDS = 3;
+// The one test-only image: the OSE Platform built from the same Dockerfile with only CONTENT_SOURCE changed to the e2e
+// fixture corpus. The e2e suites run against it. It is tagged localhost, is never pushed, signed, or saved, and so names
+// no GHCR repository.
+const TEST_ONLY_TAG = "localhost/ose-www-fixtures";
+const TEST_ONLY_BUILDS = 1;
+const IMAGE_BUILDS = REVIEWED_APP_BUILDS + TEST_ONLY_BUILDS;
+const TEST_ONLY_BUILD =
+  /^[ \t]*podman build --layers --format docker -f apps\/ose-www\/Dockerfile \\\n[ \t]*--build-arg CONTENT_SOURCE=apps\/ose-www\/tests\/e2e-fixtures\/content \\\n[ \t]*-t localhost\/ose-www-fixtures:\$\{\{ github\.sha \}\} \\$/mu;
 const NON_PRODUCT = ".github/workflows/non-product-full-quality.yml";
 const PODMAN_STEP = "      - uses: ./.github/actions/setup-podman";
 const ASSERT_STEP = "Assert the rootless engine and the explicit provider";
@@ -246,6 +254,24 @@ test("retired backend image publishing stays absent until a new route is reviewe
   }
 });
 
+test(`${CONTAINER_WORKFLOW} names the test-only image exactly three times: build, secret scan and run`, () => {
+  const text = read(CONTAINER_WORKFLOW);
+  const references = 3;
+  assert.equal(
+    text.split(TEST_ONLY_TAG).length - 1,
+    references,
+    "the fixture image is built, scanned and run, and never saved, tagged or pushed",
+  );
+});
+
+test(`${CONTAINER_WORKFLOW} passes --build-arg exactly once, for the fixture content`, () => {
+  assert.equal(
+    read(CONTAINER_WORKFLOW).split("--build-arg").length - 1,
+    1,
+    "only the test-only build changes CONTENT_SOURCE",
+  );
+});
+
 for (const path of PODMAN_FILES) {
   test(`${path} uses no Docker action, no docker command and no Buildx`, () => {
     const text = read(path);
@@ -294,15 +320,28 @@ for (const path of PUBLISH_FILES) {
       builds.length,
       "every build must use the exact podman build argv",
     );
-    assert.equal(builds.length, IMAGE_BUILDS, "one build per reviewed app image");
-    const tags = [...text.matchAll(/^[ \t]*-t (?<tag>.+?) \\$/gmu)].map((match) => readTag(match)).toSorted();
+    assert.equal(builds.length, IMAGE_BUILDS, "three reviewed app images, and one test-only fixture image");
+    assert.equal(
+      [...text.matchAll(new RegExp(TEST_ONLY_BUILD.source, "gmu"))].length,
+      TEST_ONLY_BUILDS,
+      "the test-only build differs from the reviewed one only in CONTENT_SOURCE",
+    );
+    const tags = [...text.matchAll(/^[ \t]*-t (?<tag>.+?) \\$/gmu)].map((match) => readTag(match));
+    const testOnly = tags.filter((tag) => tag.startsWith(`${TEST_ONLY_TAG}:`));
+    const published = tags.filter((tag) => !testOnly.includes(tag)).toSorted();
     const pushes = [
       ...text.matchAll(/^[ \t]*podman push --authfile "\$auth_file" --digestfile "[^"]+" (?<tag>.+?)[ \t]*$/gmu),
     ]
       .map((match) => readTag(match))
       .toSorted();
     assert.equal(tags.length, TAGS_PER_BUILD * builds.length, "each build tags its commit SHA only");
-    assert.deepEqual(pushes, tags, "each built tag is pushed once with the auth file");
+    assert.equal(testOnly.length, TEST_ONLY_BUILDS, "the test-only build is tagged once");
+    assert.deepEqual(pushes, published, "each published tag is pushed once with the auth file");
+    assert.doesNotMatch(
+      text,
+      new RegExp(`podman (?:push|save)[^\\n]*${TEST_ONLY_TAG}`, "u"),
+      "the test-only image is never pushed or saved",
+    );
   });
 }
 

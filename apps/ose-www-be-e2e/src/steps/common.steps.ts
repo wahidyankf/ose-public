@@ -1,9 +1,8 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { graphql, requireRows, requireSequence, requireText } from "./helpers";
-import { hostEnv } from "./env";
+import { graphql, requireRows, requireSequence } from "./helpers";
+import { readdir } from "node:fs/promises";
+import path from "node:path";
 
 const SEARCH_LIMIT_HEADROOM = 5;
 const UTC_DATE_START_INDEX = 5;
@@ -25,6 +24,11 @@ const PAGE_QUERY = `query($slug: String!) {
 }`;
 
 const UPDATES_QUERY = `{ updates { slug title date summary tags } }`;
+
+// The fixture corpus the e2e build compiles in (apps/ose-www/tests/e2e-fixtures/content, named by config/e2e.exs and
+// config/gate.exs). The suite runs from its package directory, and the read below throws when the fixture is missing.
+const fixtureContentDir = path.resolve(process.cwd(), "../ose-www/tests/e2e-fixtures/content");
+const fixtureUpdatesDir = path.join(fixtureContentDir, "updates");
 
 // Shared Background step proves the GraphQL boundary is live before scenario-specific requests.
 Given("the API is running", async ({ request }: RequestFixtures) => {
@@ -70,11 +74,11 @@ Given(
   },
 );
 
-Given("the OSE_WEB_CONTENT_DIR environment variable names the content directory", async () => {
-  const dir = hostEnv().OSE_WEB_CONTENT_DIR;
-  expect(dir).toBeTruthy();
-  const entries = await readdir(path.join(requireText(dir, "content directory"), "updates"));
-  expect(entries.filter((entry) => entry.endsWith(".md")).length).toBeGreaterThan(0);
+Given("the site content directory is the content source of the build", async () => {
+  const entries = await readdir(fixtureContentDir);
+  expect(entries).toContain("about.md");
+  const updateEntries = await readdir(fixtureUpdatesDir);
+  expect(updateEntries.some((entry) => entry.endsWith(".md"))).toBe(true);
 });
 
 Given(

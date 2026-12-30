@@ -29,10 +29,11 @@ Every bounded context under `lib/ose_web/<context>/` keeps the same four parts:
 - `domain.ex` + `domain/` — pure functions and structs: front-matter parsing, page and
   excerpt rules, heading anchors, feed and sitemap rules. No files, no environment, no clock.
 - `ports.ex` + `ports/` — behaviours the application needs: `Store` for pages and
-  updates, and `Snapshot` for the boot snapshot. The facade depends on ports, and the
+  updates, and `Snapshot` for the served snapshot. The facade depends on ports, and the
   adapter behind each port is chosen by configuration.
 - `adapters.ex` + `adapters/` — the file-backed store (markdown under a content
-  directory), and the boot snapshot store that serves what was loaded at boot.
+  directory), the build-time snapshot that reads that directory while the build compiles,
+  and the snapshot store that serves it.
 - `<context>.ex` — the application-service facade: the only module resolvers,
   LiveViews, and other contexts may call. It publishes the port and domain types its
   callers name, so the web layer never names a port or domain module.
@@ -40,7 +41,7 @@ Every bounded context under `lib/ose_web/<context>/` keeps the same four parts:
 The web layer (`lib/ose_web_web/`) reaches a context only through its facade. `Boundary`
 is strict on the root, the web layer, and each context part, and
 `test/architecture/layering_test.exs` checks every production file against the same rules.
-Known gap: the boot snapshot adapter reads through the file adapter module directly, an
+Known gap: the build-time snapshot adapter reads through the file adapter module directly, an
 adapter-to-adapter reference the architecture test does not yet forbid.
 
 `use Boundary` with `type: :strict` on every context part rejects cross-context calls
@@ -49,22 +50,24 @@ schema/types/resolvers, controllers, plugs) depends only on facades.
 
 ## Bounded contexts
 
-| Context     | Facade            | Owns                                                                              |
-| ----------- | ----------------- | --------------------------------------------------------------------------------- |
-| `content`   | `OseWeb.Content`  | Page lookup by slug, update listing newest-first, draft gating, the boot snapshot |
-| `search`    | `OseWeb.Search`   | Full-text search over loaded pages with limit                                     |
-| `site_meta` | `OseWeb.SiteMeta` | RSS feed, sitemap with last-modified dates, robots.txt, canonical host rules      |
+| Context     | Facade            | Owns                                                                                |
+| ----------- | ----------------- | ----------------------------------------------------------------------------------- |
+| `content`   | `OseWeb.Content`  | Page lookup by slug, update listing newest-first, draft gating, the served snapshot |
+| `search`    | `OseWeb.Search`   | Full-text search over loaded pages with limit                                       |
+| `site_meta` | `OseWeb.SiteMeta` | RSS feed, sitemap with last-modified dates, robots.txt, canonical host rules        |
 
 Health is a plug-level probe: `/health` is liveness (always `ok`), `/readyz` is readiness
 (200 once the snapshot has the about page and at least one update, 503 until then).
 
 ## Runtime
 
-- **Content loads once at boot.** The application start loads the configured content
-  directory into a snapshot published in `:persistent_term`. Production and e2e serve every
-  page, listing, feed, sitemap, and search from that snapshot; the directory is not read
-  again until the next start. Test builds keep the per-call file store so integration tests
-  can point at temporary directories.
+- **Content is compiled into the build.** `OseWeb.Content.Adapters.CompiledSnapshot` reads the
+  content directory (`priv/content`, or the fixture corpus in the e2e and gate builds) while the
+  build compiles, and embeds the snapshot. Every page, listing, feed, sitemap, and search reads
+  that snapshot, so a running release reads no content file and needs no source tree. Each file
+  and directory under the content directory is a recompile trigger, so a development server picks
+  up an edit on the next compile. Tests publish a snapshot built from their own temporary
+  directory, and restore the compiled one afterwards.
 - **Section files are not content.** A file whose name starts with `_` (for example
   `updates/_index.md`) is never listed or served as an update.
 - **Security headers on every response.** An endpoint-level plug sets the six headers of the
@@ -82,7 +85,6 @@ Health is a plug-level probe: `/health` is liveness (always `ok`), `/readyz` is 
 | Variable                   | Meaning                                                                                        | Default                       |
 | -------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------- |
 | `OSE_WEB_PORT`             | Listener port; an integer from 1 to 65535, validated at production boot                        | `3210`                        |
-| `OSE_WEB_CONTENT_DIR`      | Directory of `about.md` + `updates/*.md`, read at boot in production and e2e                   | `priv/content`                |
 | `OSE_WEB_SEARCH_DATA_PATH` | Reserved: external search index path (unused; search derives from the content store)           | —                             |
 | `OSE_WEB_SHOW_DRAFTS`      | `true` includes `draft: true` pages in listings                                                | unset (excluded)              |
 | `OSE_WEB_SITE_URL`         | Canonical origin: an absolute http or https origin with no path, query, fragment, or user info | `https://www.oseplatform.com` |
@@ -103,10 +105,11 @@ from 1 to 65535`).
 - `test:unit` hard-fails below 99% line coverage over `lib/`.
 - `test:architecture` checks the layer rules over `lib/` and keeps `test/unit` hermetic, with
   named, reasoned waivers that fail once they stop matching.
-- **Cutover gate.** `apps/ose-www/scripts/release-gate.sh` builds the production release, boots
-  it with the fixture content and a throwaway secret, checks that `/api/graphql` answers 404,
+- **Cutover gate.** `apps/ose-www/scripts/release-gate.sh` builds the gate release (`MIX_ENV=gate`),
+  boots it with a throwaway secret, checks that `/api/graphql` answers 404,
   and runs the backend e2e suite against it through `WEB_BASE_URL`. Scenarios tagged
-  `@graphql` are excluded there because the release has no GraphQL route.
+  `@graphql` are excluded there because the release has no GraphQL route. The gate is built with
+  `MIX_ENV=gate`, which is production settings over the fixture corpus.
 
 ## Related
 

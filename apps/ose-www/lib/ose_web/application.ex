@@ -6,14 +6,10 @@ defmodule OseWeb.Application do
   use Boundary,
     top_level?: true,
     type: :strict,
-    deps: [OseWebWeb, OseWeb.Content, Phoenix.PubSub, Supervisor]
+    deps: [OseWebWeb, Phoenix.PubSub, Supervisor]
 
   @impl Application
   def start(_, _) do
-    # Content is read once here (C-11); readiness reports 503 until it has an
-    # about page and at least one update.
-    _ = OseWeb.Content.load_snapshot()
-
     children = [
       {Phoenix.PubSub, name: OseWeb.PubSub},
       OseWebWeb.Endpoint

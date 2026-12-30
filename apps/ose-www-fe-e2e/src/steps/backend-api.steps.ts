@@ -121,14 +121,6 @@ then("the response is null", () => {
   expect(backendState.pageResult).toBeNull();
 });
 
-then("every listed update is read from that directory", () => {
-  const updates = array(backendState.updatesResult).map((value: unknown) => record(value));
-  expect(updates.length).toBeGreaterThan(0);
-  for (const update of updates) {
-    expect(update.slug).toMatch(/^\d{4}-\d{2}-\d{2}-/u);
-  }
-});
-
 when(
   "a search query {string} is executed",
   async ({ request }: { readonly request: APIRequestContext }, query: string) => {

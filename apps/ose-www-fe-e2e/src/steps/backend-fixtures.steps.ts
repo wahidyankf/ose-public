@@ -1,10 +1,10 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { createBdd, test } from "playwright-bdd";
-import { graphql } from "./backend-helpers";
+import { graphql, backendState } from "./backend-helpers";
+import { readdir } from "node:fs/promises";
+import path from "node:path";
 
-const { Given: given } = createBdd();
+const { Given: given, Then: then } = createBdd();
 const { expect } = test;
 const EXTRA_RESULTS = 5;
 const DATE_WEEKDAY_PREFIX = 5;
@@ -29,6 +29,11 @@ const PAGE_QUERY = `query($slug: String!) {
 }`;
 
 const UPDATES_QUERY = `{ updates { slug title date summary tags } }`;
+
+// The fixture corpus the e2e build compiles in (apps/ose-www/tests/e2e-fixtures/content, named by config/e2e.exs and
+// config/gate.exs). The suite runs from its package directory, and the read below throws when the fixture is missing.
+const fixtureContentDir = path.resolve(process.cwd(), "../ose-www/tests/e2e-fixtures/content");
+const fixtureUpdatesDir = path.join(fixtureContentDir, "updates");
 
 // Shared Background step proves the process boundary is live before scenario-specific requests.
 given("the API is running", async ({ request }: { readonly request: APIRequestContext }) => {
@@ -84,14 +89,30 @@ given(
   },
 );
 
-given("the OSE_WEB_CONTENT_DIR environment variable names the content directory", async () => {
-  const dir = process.env.OSE_WEB_CONTENT_DIR;
-  expect(dir).toBeTruthy();
-  if (dir === undefined || dir === "") {
-    throw new TypeError("OSE_WEB_CONTENT_DIR must be set");
+given("the site content directory is the content source of the build", async () => {
+  const contentEntries = await readdir(fixtureContentDir);
+  expect(contentEntries).toContain("about.md");
+  const updateEntries = await readdir(fixtureUpdatesDir);
+  expect(updateEntries.some((entry) => entry.endsWith(".md"))).toBe(true);
+});
+
+function slugOf(value: unknown): string {
+  if (typeof value === "object" && value !== null && "slug" in value && typeof value.slug === "string") {
+    return value.slug;
   }
-  const files = await readdir(path.join(dir, "updates"));
-  expect(files.filter((entry) => entry.endsWith(".md")).length).toBeGreaterThan(0);
+  throw new TypeError("Expected an update with a slug");
+}
+
+then("every listed update is one of the files in that directory", async () => {
+  const files = await readdir(fixtureUpdatesDir);
+  const updates: unknown = backendState.updatesResult;
+  if (!Array.isArray(updates)) {
+    throw new TypeError("Expected an array response");
+  }
+  expect(updates.length).toBeGreaterThan(0);
+  for (const update of updates) {
+    expect(files).toContain(`${slugOf(update)}.md`);
+  }
 });
 
 given(

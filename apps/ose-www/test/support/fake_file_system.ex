@@ -5,7 +5,7 @@ defmodule OseWeb.Test.FakeFileSystem do
   shape the production `File` functions provide. It has no symbolic links and a fixed
   working directory, so a unit test never reads the real disk. `mutable/1` serves a map that a
   test can change after the handle is built, so a scenario can change a file on
-  disk after boot.
+  disk after the build.
   """
 
   @doc "An io handle serving exactly `files`."

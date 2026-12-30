@@ -4771,8 +4771,7 @@
     {
       "files": [
         "apps/ayokoding-www-be-e2e/tests/e2e/support/env.ts",
-        "apps/ayokoding-www-fe-e2e/tests/e2e/support/env.ts",
-        "apps/ose-www-be-e2e/src/steps/env.ts"
+        "apps/ayokoding-www-fe-e2e/tests/e2e/support/env.ts"
       ],
       "env": { "node": true },
       "rules": {

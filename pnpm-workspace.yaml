@@ -3,9 +3,9 @@ packages:
   - "libs/*"
 minimumReleaseAge: 10080
 # Owner-approved age exception (2026-12-30) for minimatch 11.0.25, the patch for GHSA-p9q2-3w37-w9wr (minimatch
-# superlinear CPU DoS, 11.0.0 to 11.0.24). Its required dependency, @isaacs/nonrecursive-glob-match@1.1.13, is excluded
-# as part of that patch under the recorded-decision rule, not as a separate owner approval. Remove after 2027-01-01T21:29Z,
-# when 11.0.25 is 7 days old.
+# superlinear CPU DoS, 11.0.0 to 11.0.24). Its required dependency, @isaacs/nonrecursive-glob-match@1.1.13, is also
+# excluded. It is included as that patch's required dependency and was not separately approved by the owner.
+# Remove after 2027-01-01T21:29Z, when 11.0.25 is 7 days old.
 minimumReleaseAgeExclude:
   - "minimatch@11.0.25"
   - "@isaacs/nonrecursive-glob-match@1.1.13"

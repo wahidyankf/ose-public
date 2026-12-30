@@ -13,6 +13,7 @@ defmodule OseWeb.Content.Adapters.CompiledSnapshot do
   except the e2e and gate builds, which name the fixture corpus.
   """
 
+  alias OseWeb.Content.Adapters.BuildCheck
   alias OseWeb.Content.Adapters.FileStore
   alias OseWeb.Content.Adapters.SnapshotStore
 
@@ -34,8 +35,35 @@ defmodule OseWeb.Content.Adapters.CompiledSnapshot do
     @external_resource path
   end
 
+  directory_present? = File.dir?(@content_dir)
+  content_present? = BuildCheck.require_dir(directory_present?)
+
+  unless content_present? == :ok do
+    raise CompileError,
+      description:
+        "the content directory #{@content_dir} does not exist, so the build has no pages to compile",
+      file: __ENV__.file,
+      line: __ENV__.line
+  end
+
   store = FileStore.new(@content_dir, @io)
   @snapshot SnapshotStore.build(store)
+
+  # Every markdown file of the directory must have become a page, so a page the build would drop fails the build.
+  @markdown_pattern Path.join(@content_dir, "**/*.md")
+  @markdown for path <- Path.wildcard(@markdown_pattern), do: Path.relative_to(path, @content_dir)
+
+  case BuildCheck.verify(@markdown, @snapshot) do
+    :ok ->
+      :ok
+
+    {:error, missing} ->
+      raise CompileError,
+        description:
+          "content pages dropped at build: #{Enum.join(missing, ", ")} (bad front matter, or a refused link)",
+        file: __ENV__.file,
+        line: __ENV__.line
+  end
 
   @doc "The directory the snapshot was compiled from."
   @spec content_dir() :: Path.t()

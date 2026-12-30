@@ -6,9 +6,12 @@ defmodule OseWeb.CompiledSnapshotIntegrationTest do
 
   use ExUnit.Case, async: true
 
+  alias OseWeb.Content.Adapters.BuildCheck
   alias OseWeb.Content.Adapters.CompiledSnapshot
+  alias OseWeb.Content.Adapters.FileStore
   alias OseWeb.Content.Adapters.SnapshotStore
   alias OseWeb.Content.Domain.Page
+  alias OseWeb.Test.DiskContent
 
   @dir CompiledSnapshot.content_dir()
 
@@ -43,5 +46,24 @@ defmodule OseWeb.CompiledSnapshotIntegrationTest do
       assert path in tracked,
              "#{path} is not tracked, so a change to it would not recompile the snapshot"
     end
+  end
+
+  test "a content file the store would drop is reported by the build check" do
+    dir = Path.join(System.tmp_dir!(), "build-check-#{System.unique_integer([:positive])}")
+    updates = Path.join(dir, "updates")
+    about = Path.join(dir, "about.md")
+    broken = Path.join(updates, "2026-02-04-broken.md")
+    File.mkdir_p!(updates)
+    on_exit(fn -> File.rm_rf!(dir) end)
+    File.write!(about, "---\ntitle: About\n---\n# About\n")
+    File.write!(broken, "no front matter here\n")
+
+    pattern = Path.join(dir, "**/*.md")
+    paths = Path.wildcard(pattern)
+    files = Enum.map(paths, &Path.relative_to(&1, dir))
+    store = FileStore.new(dir, DiskContent.io())
+    snapshot = SnapshotStore.build(store)
+
+    assert BuildCheck.verify(files, snapshot) == {:error, ["2026-02-04-broken"]}
   end
 end

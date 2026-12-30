@@ -38,3 +38,9 @@ storybook-static/
 
 # Archived applications (legacy code, not part of active build graph)
 archived/
+
+# The site's markdown content is a compile input of ose-www (apps/ose-www/lib/ose_web/content/adapters/compiled_snapshot.ex),
+# so Nx hashes it. The rule above hides every other markdown file from hashing, and these two negations re-admit only the
+# content directories: the site's own content and the e2e fixture corpus that the e2e and gate builds compile in.
+!apps/ose-www/priv/content/**/*.md
+!apps/ose-www/tests/e2e-fixtures/content/**/*.md

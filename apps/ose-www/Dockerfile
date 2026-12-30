@@ -38,6 +38,12 @@ RUN mix deps.get --only prod
 COPY apps/ose-www/config config
 COPY apps/ose-www/lib lib
 COPY apps/ose-www/priv priv
+# The site content is compiled into the release (lib/ose_web/content/adapters/compiled_snapshot.ex). CONTENT_SOURCE names
+# the directory that becomes priv/content: the site's content by default, and the e2e fixture corpus for the image that
+# the full suites run against. Nothing else differs between the two images. A missing source fails the copy.
+ARG CONTENT_SOURCE=apps/ose-www/priv/content
+RUN rm -rf priv/content
+COPY ${CONTENT_SOURCE} priv/content
 RUN mix compile && mix release --overwrite
 
 FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime

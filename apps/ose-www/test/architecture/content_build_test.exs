@@ -42,7 +42,8 @@ defmodule OseWeb.ContentBuildArchitectureTest do
   ]
 
   # Modules that the bare-name checks below already cover. Importing one brings in no name the checks miss: send_file is
-  # caught wherever it is called bare, so importing Plug.Conn is not itself a read.
+  # caught wherever it is called bare, so importing Plug.Conn is not itself a read. An alias is not exempt, because it
+  # lets a call escape those checks as Conn.send_file.
   @named_checked [Plug.Conn]
 
   # Modules whose functions run another module, function, or process: a denied atom passed to one is a violation.
@@ -96,7 +97,7 @@ defmodule OseWeb.ContentBuildArchitectureTest do
 
     if module != nil and
          (file_module?(module) or
-            (Map.has_key?(@file_functions, module) and module not in @named_checked)),
+            (Map.has_key?(@file_functions, module) and not named_import?(op, module))),
        do: {node, [{line(meta), "#{op} #{inspect(module)}"} | acc]},
        else: {node, acc}
   end
@@ -114,7 +115,7 @@ defmodule OseWeb.ContentBuildArchitectureTest do
   end
 
   defp collect({:send_file, meta, args} = node, acc)
-       when is_list(args) and length(args) in 3..5 do
+       when is_list(args) and length(args) in 2..5 do
     {node, [{line(meta), "send_file/#{length(args)}"} | acc]}
   end
 
@@ -139,6 +140,8 @@ defmodule OseWeb.ContentBuildArchitectureTest do
   defp denied_call?(module, fun) do
     module in @file_modules or fun in Map.get(@file_functions, module, [])
   end
+
+  defp named_import?(op, module), do: op == :import and module in @named_checked
 
   defp indirect_file_call?(module, args) do
     module in @indirect_callers and Enum.any?(args, &(&1 in @denied_atoms))
@@ -206,6 +209,8 @@ defmodule OseWeb.ContentBuildArchitectureTest do
       "Plug.Conn.send_file(device, 200, path)",
       "&Plug.Conn.send_file/5",
       "send_file(device, 200, path)",
+      "device |> send_file(200, path)",
+      "alias Plug.Conn\n    Conn.send_file(device, 200, path)",
       "YamlElixir.read_from_file(path)",
       "YamlElixir.read_all_from_file(path)",
       "Function.capture(:file, :read_file, 1)",

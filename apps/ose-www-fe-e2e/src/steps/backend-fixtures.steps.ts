@@ -34,8 +34,8 @@ const UPDATES_QUERY = `{ updates { slug title date summary tags } }`;
 // config/gate.exs). The suite runs from its package directory, and the read below throws when the fixture is missing.
 const fixtureContentDir = path.resolve(process.cwd(), "../ose-www/tests/e2e-fixtures/content");
 const fixtureUpdatesDir = path.join(fixtureContentDir, "updates");
-// Shared Background step proves the process boundary is live before scenario-specific requests.
 
+// Shared Background step proves the process boundary is live before scenario-specific requests.
 given("the API is running", async ({ request }: { readonly request: APIRequestContext }) => {
   const response = await request.get("/health");
   expect(response.ok()).toBeTruthy();

@@ -7,14 +7,20 @@ import test from "node:test";
 test("started as the command line, the module runs its checks and exits non-zero on an unreachable site", async () => {
   const savedArgv = process.argv;
   const savedExitCode = process.exitCode;
-  const savedError = console.error;
+  const savedWrite = process.stderr.write.bind(process.stderr);
+  /** @type {string[]} */
   const errors = [];
   process.argv = [
-    process.argv[0],
-    fileURLToPath(new URL("./ose-www-image-smoke.mjs", import.meta.url)),
+    process.execPath,
+    fileURLToPath(new URL("ose-www-image-smoke.mjs", import.meta.url)),
     "http://127.0.0.1:1",
   ];
-  console.error = (line) => errors.push(line);
+  /** @type {(chunk: string | Uint8Array) => boolean} */
+  const capture = (chunk) => {
+    errors.push(String(chunk));
+    return true;
+  };
+  process.stderr.write = capture;
   try {
     await import("./ose-www-image-smoke.mjs");
 
@@ -23,6 +29,6 @@ test("started as the command line, the module runs its checks and exits non-zero
   } finally {
     process.argv = savedArgv;
     process.exitCode = savedExitCode;
-    console.error = savedError;
+    process.stderr.write = savedWrite;
   }
 });

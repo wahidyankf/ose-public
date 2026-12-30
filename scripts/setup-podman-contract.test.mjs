@@ -256,9 +256,10 @@ test("retired backend image publishing stays absent until a new route is reviewe
 
 test(`${CONTAINER_WORKFLOW} names the test-only image exactly three times: build, secret scan and run`, () => {
   const text = read(CONTAINER_WORKFLOW);
+  const references = 3;
   assert.equal(
     text.split(TEST_ONLY_TAG).length - 1,
-    3,
+    references,
     "the fixture image is built, scanned and run, and never saved, tagged or pushed",
   );
 });
@@ -321,7 +322,7 @@ for (const path of PUBLISH_FILES) {
     );
     assert.equal(builds.length, IMAGE_BUILDS, "three reviewed app images, and one test-only fixture image");
     assert.equal(
-      text.match(TEST_ONLY_BUILD)?.length ?? 0,
+      [...text.matchAll(new RegExp(TEST_ONLY_BUILD.source, "gmu"))].length,
       TEST_ONLY_BUILDS,
       "the test-only build differs from the reviewed one only in CONTENT_SOURCE",
     );

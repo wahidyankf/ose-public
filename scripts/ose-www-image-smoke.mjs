@@ -14,12 +14,24 @@ export const SECURITY_HEADERS = Object.freeze({
   "x-xss-protection": "1; mode=block",
 });
 
+const HTTP_OK = 200;
+const HTTP_MOVED_PERMANENTLY = 301;
+const HTTP_NOT_FOUND = 404;
+const EXIT_USAGE = 2;
+const FIRST_ARGUMENT = 2;
+
 const HEADING = /<h1[\s>]/u;
 
 // The release answers /health with its status as JSON: {"status":"ok"}.
+/**
+ * @param {string} body
+ * @returns {boolean}
+ */
 function reportsOk(body) {
   try {
-    return JSON.parse(body).status === "ok";
+    /** @type {unknown} */
+    const parsed = JSON.parse(body);
+    return typeof parsed === "object" && parsed !== null && "status" in parsed && parsed.status === "ok";
   } catch {
     return false;
   }
@@ -28,20 +40,41 @@ const TITLE = /<title>[^<]+<\/title>/u;
 const USER_AGENT = /user-agent/iu;
 
 /**
+ * The pathnames of the URLs a pattern captures. The pattern names its capture `value`.
+ * @param {string} body
+ * @param {RegExp} pattern
+ * @returns {string[]}
+ */
+function pathsOf(body, pattern) {
+  return [...body.matchAll(pattern)].map((match) => new URL(match.groups?.value ?? "").pathname);
+}
+
+/**
  * Checks a running OSE Platform site. Resolves to the number of checks made and the failures, each naming its URL.
  * @param {string} baseUrl - the origin of the site, for example http://127.0.0.1:3310
  * @param {(url: URL, init?: RequestInit) => Promise<Response>} [request] - the HTTP client; fetch by default
  * @returns {Promise<{ checks: number, failures: string[] }>}
  */
 export async function smoke(baseUrl, request = fetch) {
+  /** @type {string[]} */
   const failures = [];
   let checks = 0;
+  /**
+   * @param {boolean} passed
+   * @param {string} message
+   * @returns {void}
+   */
   const check = (passed, message) => {
     checks += 1;
     if (!passed) {
       failures.push(message);
     }
   };
+  /**
+   * @param {string} path
+   * @param {RequestInit} [init]
+   * @returns {Promise<{ status: number, body: string, location: string }>}
+   */
   const ask = async (path, init = {}) => {
     const response = await request(new URL(path, baseUrl), { redirect: "manual", ...init });
     const body = await response.text();
@@ -50,63 +83,64 @@ export async function smoke(baseUrl, request = fetch) {
     }
     return { status: response.status, body, location: response.headers.get("location") ?? "" };
   };
+  /**
+   * @param {string} path
+   * @param {number} expected
+   * @param {RequestInit} [init]
+   * @returns {Promise<{ status: number, body: string, location: string }>}
+   */
   const status = async (path, expected, init) => {
     const answer = await ask(path, init);
     check(answer.status === expected, `${path}: status ${answer.status}, expected ${expected}`);
     return answer;
   };
 
-  const health = await status("/health", 200);
+  const health = await status("/health", HTTP_OK);
   check(reportsOk(health.body), '/health does not report {"status":"ok"}');
-  await status("/readyz", 200);
+  await status("/readyz", HTTP_OK);
 
-  const home = await status("/", 200);
+  const home = await status("/", HTTP_OK);
   check(TITLE.test(home.body), "/ has no title");
   check(home.body.includes("<nav"), "/ has no navigation");
-  for (const path of ["/about", "/updates"]) {
-    const page = await status(path, 200);
-    check(HEADING.test(page.body), `${path} has no heading`);
-  }
+  const [about, updates] = await Promise.all([status("/about", HTTP_OK), status("/updates", HTTP_OK)]);
+  check(HEADING.test(about.body), "/about has no heading");
+  check(HEADING.test(updates.body), "/updates has no heading");
 
-  const sitemap = await status("/sitemap.xml", 200);
-  const listed = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => new URL(match[1]).pathname);
+  const sitemap = await status("/sitemap.xml", HTTP_OK);
+  const listed = pathsOf(sitemap.body, /<loc>(?<value>[^<]+)<\/loc>/gu);
   check(listed.includes("/about"), "sitemap lists no about page");
   check(
     listed.some((path) => path.startsWith("/updates/")),
     "sitemap lists no update",
   );
-  for (const path of listed) {
-    await status(path, 200);
-  }
+  await Promise.all(listed.map((path) => status(path, HTTP_OK)));
 
-  const feed = await status("/feed.xml", 200);
+  const feed = await status("/feed.xml", HTTP_OK);
   check(feed.body.includes("<rss"), "/feed.xml is not an RSS feed");
-  const items = [...feed.body.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/gu)].map(
-    (match) => new URL(match[1]).pathname,
-  );
+  const items = pathsOf(feed.body, /<item>[\s\S]*?<link>(?<value>[^<]+)<\/link>/gu);
   check(items.length > 0, "feed has no items");
   // A feed link carries the trailing slash of the reference feed; the release redirects it to the canonical path.
-  for (const path of items) {
-    const answer = await ask(path);
+  const answers = await Promise.all(items.map(async (path) => ({ path, answer: await ask(path) })));
+  for (const { path, answer } of answers) {
     const canonical = path.replace(/\/$/u, "");
     check(
-      answer.status === 301 && answer.location.endsWith(canonical),
+      answer.status === HTTP_MOVED_PERMANENTLY && answer.location.endsWith(canonical),
       `${path}: status ${answer.status}, expected a redirect to ${canonical}`,
     );
   }
 
-  const robots = await status("/robots.txt", 200);
+  const robots = await status("/robots.txt", HTTP_OK);
   check(USER_AGENT.test(robots.body), "/robots.txt has no user-agent rule");
 
-  await status("/search", 200);
-  await status("/search?q=platform", 200);
-  await status("/api/graphql", 404, {
+  await status("/search", HTTP_OK);
+  await status("/search?q=platform", HTTP_OK);
+  await status("/api/graphql", HTTP_NOT_FOUND, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ query: "{ updates { slug } }" }),
   });
-  await status("/no-such-page-for-the-smoke-suite", 404);
-  await status("/updates/_index", 404);
+  await status("/no-such-page-for-the-smoke-suite", HTTP_NOT_FOUND);
+  await status("/updates/_index", HTTP_NOT_FOUND);
 
   return { checks, failures };
 }
@@ -122,13 +156,14 @@ export async function main(argv, { request, out, err }) {
   const [baseUrl] = argv;
   if (baseUrl === undefined) {
     err("usage: ose-www-image-smoke.mjs <base-url>, for example http://127.0.0.1:3310");
-    return 2;
+    return EXIT_USAGE;
   }
   let result;
   try {
     result = await smoke(baseUrl, request);
   } catch (error) {
-    err(`cannot reach ${baseUrl}: ${error.message}`);
+    const reason = error instanceof Error ? error.message : String(error);
+    err(`cannot reach ${baseUrl}: ${reason}`);
     return 1;
   }
   if (result.failures.length > 0) {
@@ -143,5 +178,9 @@ export async function main(argv, { request, out, err }) {
 }
 
 if (isEntryPoint(import.meta.filename)) {
-  process.exitCode = await main(process.argv.slice(2), { request: fetch, out: console.log, err: console.error });
+  process.exitCode = await main(process.argv.slice(FIRST_ARGUMENT), {
+    request: fetch,
+    out: (line) => process.stdout.write(`${line}\n`),
+    err: (line) => process.stderr.write(`${line}\n`),
+  });
 }

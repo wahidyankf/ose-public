@@ -7,16 +7,34 @@ import test from "node:test";
 import { SECURITY_HEADERS, main, smoke } from "./ose-www-image-smoke.mjs";
 
 const BASE = "http://127.0.0.1:3310";
+const MIN_CHECKS = 30;
+const USAGE_EXIT = 2;
 const SITEMAP_HOST = "https://www.oseplatform.com";
 const headers = { ...SECURITY_HEADERS, "content-type": "text/html; charset=utf-8" };
 
 // A fake site: `pages` maps a path to { status, body }. Every answer carries the security headers unless `bare` says so.
+/**
+ * @typedef {{ status: number, body: string, location?: string }} Page
+ */
+
+/**
+ * @param {Record<string, Page>} pages
+ * @param {{ bare?: Set<string> }} [options]
+ * @returns {{ request: (url: string | URL, init?: RequestInit) => Promise<Response>, seen: string[] }}
+ */
 function site(pages, { bare = new Set() } = {}) {
+  /** @type {string[]} */
   const seen = [];
+  /**
+   * @param {string | URL} url
+   * @param {RequestInit} [init]
+   * @returns {Promise<Response>}
+   */
   const request = async (url, init = {}) => {
     const path = new URL(url).pathname + new URL(url).search;
     seen.push(`${init.method ?? "GET"} ${path}`);
     const page = pages[path] ?? { status: 404, body: "not found" };
+    /** @type {Record<string, string>} */
     const answerHeaders = bare.has(path) ? { "content-type": "text/plain" } : { ...headers };
     if (page.location !== undefined) {
       answerHeaders.location = page.location;
@@ -50,12 +68,33 @@ const HEALTHY = {
   "/updates/_index": { status: 404, body: "" },
 };
 
+/**
+ * The failures of a fake site, read from one smoke run.
+ * @param {(url: string | URL, init?: RequestInit) => Promise<Response>} request
+ * @returns {Promise<string[]>}
+ */
+async function failuresOf(request) {
+  const { failures } = await smoke(BASE, request);
+  return failures;
+}
+
+/**
+ * Whether a fake site's smoke run names one failure.
+ * @param {(url: string | URL, init?: RequestInit) => Promise<Response>} request
+ * @param {string} message
+ * @returns {Promise<boolean>}
+ */
+async function reports(request, message) {
+  const failures = await failuresOf(request);
+  return failures.includes(message);
+}
+
 test("a healthy site passes every check, and the suite checks each listed page", async () => {
   const { request, seen } = site(HEALTHY);
   const result = await smoke(BASE, request);
 
   assert.deepEqual(result.failures, []);
-  assert.ok(result.checks >= 30);
+  assert.ok(result.checks >= MIN_CHECKS);
   assert.ok(seen.includes("GET /updates/2026-02-04-phase-1"), "the sitemap's update page was not fetched");
   assert.ok(seen.includes("GET /feed.xml"));
   assert.ok(seen.includes("POST /api/graphql"), "the GraphQL route was not probed");
@@ -83,10 +122,10 @@ test("a failing liveness or readiness answer is named", async () => {
 
 test("a health answer that does not report status ok, or is not JSON, is named", async () => {
   const notOk = site({ ...HEALTHY, "/health": { status: 200, body: '{"status":"down"}' } });
-  assert.deepEqual((await smoke(BASE, notOk.request)).failures, ['/health does not report {"status":"ok"}']);
+  assert.deepEqual(await failuresOf(notOk.request), ['/health does not report {"status":"ok"}']);
 
   const notJson = site({ ...HEALTHY, "/health": { status: 200, body: "fine" } });
-  assert.deepEqual((await smoke(BASE, notJson.request)).failures, ['/health does not report {"status":"ok"}']);
+  assert.deepEqual(await failuresOf(notJson.request), ['/health does not report {"status":"ok"}']);
 });
 
 test("a page without its title or navigation, or the about and updates headings, is named", async () => {
@@ -130,15 +169,13 @@ test("every page the sitemap lists must answer 200", async () => {
 
 test("a feed without items, or with an item whose link does not answer, is named", async () => {
   const empty = site({ ...HEALTHY, "/feed.xml": { status: 200, body: "<rss><channel></channel></rss>" } });
-  assert.ok((await smoke(BASE, empty.request)).failures.includes("feed has no items"));
+  assert.ok(await reports(empty.request, "feed has no items"));
 
   const broken = site({
     ...HEALTHY,
     "/feed.xml": { status: 200, body: `<rss><item><link>${SITEMAP_HOST}/updates/x/</link></item></rss>` },
   });
-  assert.ok(
-    (await smoke(BASE, broken.request)).failures.includes("/updates/x/: status 404, expected a redirect to /updates/x"),
-  );
+  assert.ok(await reports(broken.request, "/updates/x/: status 404, expected a redirect to /updates/x"));
 
   const unslashed = site({
     ...HEALTHY,
@@ -148,13 +185,14 @@ test("a feed without items, or with an item whose link does not answer, is named
     },
   });
   assert.ok(
-    (await smoke(BASE, unslashed.request)).failures.includes(
+    await reports(
+      unslashed.request,
       "/updates/2026-02-04-phase-1: status 200, expected a redirect to /updates/2026-02-04-phase-1",
     ),
   );
 
   const notFeed = site({ ...HEALTHY, "/feed.xml": { status: 200, body: "<html></html>" } });
-  assert.ok((await smoke(BASE, notFeed.request)).failures.includes("/feed.xml is not an RSS feed"));
+  assert.ok(await reports(notFeed.request, "/feed.xml is not an RSS feed"));
 });
 
 test("robots, search, and the 404 paths are checked by status", async () => {
@@ -190,8 +228,13 @@ test("a response without one of the security headers, or with another value, is 
 
 // The command line the image workflow runs. It refuses to run without a site, reports an unreachable site, and exits
 // non-zero on any failed check, so a dead or unchecked image cannot pass.
+/**
+ * @returns {{ out: string[], err: string[], io: { out: (line: string) => void, err: (line: string) => void } }}
+ */
 function captured() {
+  /** @type {string[]} */
   const out = [];
+  /** @type {string[]} */
   const err = [];
   return { out, err, io: { out: (line) => out.push(line), err: (line) => err.push(line) } };
 }
@@ -207,7 +250,7 @@ test("the command line without a site URL is a usage error, and it checks nothin
     },
   });
 
-  assert.equal(code, 2);
+  assert.equal(code, USAGE_EXIT);
   assert.match(err.join("\n"), /usage: ose-www-image-smoke\.mjs <base-url>/u);
   assert.equal(asked, 0);
 });

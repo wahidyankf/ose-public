@@ -1167,7 +1167,7 @@ test("the e2e job builds a second OSE Platform image from the same Dockerfile, c
   const build =
     "            podman build --layers --format docker -f apps/ose-www/Dockerfile \\\n" +
     "            --build-arg CONTENT_SOURCE=apps/ose-www/tests/e2e-fixtures/content \\\n" +
-    "            -t localhost/ose-www-fixtures:${{ github.sha }} \\\n";
+    `            -t localhost/ose-www-fixtures:\${{ github.sha }} \\\n`;
   assert.equal(occurrences(text, build), 1, "the fixture build keeps the Dockerfile and changes only CONTENT_SOURCE");
 });
 

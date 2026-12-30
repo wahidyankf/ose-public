@@ -228,7 +228,7 @@ for (const image of IMAGES) {
     const args = lines.filter((line) => /^ARG\s/u.test(line));
     assert.deepEqual(args, ["ARG CONTENT_SOURCE=apps/ose-www/priv/content"]);
     const emptied = lines.indexOf("RUN rm -rf priv/content");
-    const copied = lines.indexOf("COPY ${CONTENT_SOURCE} priv/content");
+    const copied = lines.indexOf(`COPY \${CONTENT_SOURCE} priv/content`);
     assert.ok(emptied !== -1 && copied !== -1 && emptied < copied, "priv/content is not emptied before the copy");
     assert.ok(lines.indexOf("COPY apps/ose-www/priv priv") < emptied, "the copy of priv must come first");
   });

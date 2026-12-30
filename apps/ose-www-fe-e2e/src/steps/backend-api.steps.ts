@@ -1,5 +1,6 @@
 import type { APIRequestContext } from "@playwright/test";
 import { createBdd, test } from "playwright-bdd";
+import { fixtureUpdateSlugs } from "./fixture-content";
 import { graphql, backendState } from "./backend-helpers";
 
 // Api-level steps for the full-corpus run: the service scenarios execute
@@ -121,11 +122,11 @@ then("the response is null", () => {
   expect(backendState.pageResult).toBeNull();
 });
 
-then("every listed update is read from that directory", () => {
+then("every listed update is one of the files in that directory", () => {
   const updates = array(backendState.updatesResult).map((value: unknown) => record(value));
   expect(updates.length).toBeGreaterThan(0);
   for (const update of updates) {
-    expect(update.slug).toMatch(/^\d{4}-\d{2}-\d{2}-/u);
+    expect(fixtureUpdateSlugs).toContain(String(update.slug));
   }
 });
 

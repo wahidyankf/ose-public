@@ -10,6 +10,7 @@ defmodule OseWeb.ContentContainmentTest do
   import ExUnit.CaptureLog, only: [capture_log: 1]
 
   alias OseWeb.Content.Adapters.FileStore
+  alias OseWeb.Test.DiskContent
 
   @post """
   ---
@@ -41,7 +42,7 @@ defmodule OseWeb.ContentContainmentTest do
   test "a page that is a link to a file outside the content directory is refused", ctx do
     leak = Path.join(ctx.content, "leak.md")
     File.ln_s!(ctx.secret, leak)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert FileStore.get_page(store, "leak") == nil
   end
@@ -53,7 +54,7 @@ defmodule OseWeb.ContentContainmentTest do
     File.mkdir_p!(outside_updates)
     File.write!(outside_post, @post)
     File.ln_s!(outside_updates, ctx.updates)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert FileStore.list_updates(store) == []
   end
@@ -65,7 +66,7 @@ defmodule OseWeb.ContentContainmentTest do
 
     slugs =
       ctx.content
-      |> FileStore.new()
+      |> FileStore.new(DiskContent.io())
       |> FileStore.list_updates()
       |> Enum.map(& &1.slug)
 
@@ -75,7 +76,7 @@ defmodule OseWeb.ContentContainmentTest do
   test "an update found by slug through a link outside is refused", ctx do
     leak = Path.join(ctx.updates, "2026-02-01-leak.md")
     File.ln_s!(ctx.secret, leak)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert FileStore.get_page(store, "2026-02-01-leak") == nil
   end
@@ -83,7 +84,7 @@ defmodule OseWeb.ContentContainmentTest do
   test "a link that stays inside the content directory is still read", ctx do
     alias_path = Path.join(ctx.content, "alias.md")
     File.ln_s!("about.md", alias_path)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert %{title: "About"} = FileStore.get_page(store, "alias")
   end
@@ -96,7 +97,7 @@ defmodule OseWeb.ContentContainmentTest do
     File.mkdir_p!(sibling)
     File.write!(sibling_secret, "---\ntitle: \"Sibling\"\n---\n# Sibling\n")
     File.ln_s!(sibling_secret, sibling_link)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert FileStore.get_page(store, "sib") == nil
   end
@@ -110,7 +111,7 @@ defmodule OseWeb.ContentContainmentTest do
     File.ln_s!(outside_sub, linked_dir)
     File.ln_s!("d/../secret.md", leak)
     File.ln_s!("../d/../secret.md", climb)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert FileStore.get_page(store, "leak") == nil
 
@@ -127,7 +128,7 @@ defmodule OseWeb.ContentContainmentTest do
     File.mkdir_p!(tilde)
     File.write!(tilde_page, "---\ntitle: \"Tilde\"\n---\n# Tilde\n")
     File.ln_s!("~/page.md", tilde_link)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     assert %{title: "Tilde"} = FileStore.get_page(store, "tilde")
   end
@@ -135,7 +136,7 @@ defmodule OseWeb.ContentContainmentTest do
   test "a refused file is logged with the reason", ctx do
     log_link = Path.join(ctx.content, "log-leak.md")
     File.ln_s!(ctx.secret, log_link)
-    store = FileStore.new(ctx.content)
+    store = FileStore.new(ctx.content, DiskContent.io())
 
     log = capture_log(fn -> assert FileStore.get_page(store, "log-leak") == nil end)
 

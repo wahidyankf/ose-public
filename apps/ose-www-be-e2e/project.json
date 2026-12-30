@@ -128,7 +128,7 @@
       "executor": "nx:run-commands",
       "dependsOn": [{ "target": "install", "projects": "ose-www" }],
       "options": {
-        "command": "bash ../ose-www/scripts/release-gate.sh",
+        "command": "bash apps/ose-www/scripts/release-gate.sh",
         "cwd": "{workspaceRoot}"
       },
       "cache": false

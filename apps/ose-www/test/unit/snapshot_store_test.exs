@@ -1,6 +1,6 @@
 defmodule OseWeb.SnapshotStoreTest do
   @moduledoc """
-  Unit proof for content loaded once at boot: the snapshot is built through an injected file double and later reads never touch the file system.
+  Unit proof for the snapshot store: the snapshot is built through an injected file double and later reads never touch the file system.
   """
 
   use ExUnit.Case, async: true

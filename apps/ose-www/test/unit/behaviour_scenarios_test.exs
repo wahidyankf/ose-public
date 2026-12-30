@@ -31,7 +31,7 @@
 
 # @scenario specs/apps/ose/www/behaviours/frontend/diagrams/diagrams.feature: Mermaid diagrams render as pictures on the About page
 
-# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is read from the directory named by OSE_WEB_CONTENT_DIR
+# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is compiled into the build from the site content directory
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: A heading whose text ends in a hash keeps the hash
@@ -116,7 +116,7 @@
 # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: An update page meta description comes from its summary
 # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: A page without its own description uses the site description
 
-# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content loaded at boot is served without re-reading the content directory
+# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content compiled into the build is served without re-reading the content directory
 
 # @scenario specs/apps/ose/www/behaviours/backend/static-assets/static-assets.feature: The week-38 update image is served
 # @scenario specs/apps/ose/www/behaviours/backend/static-assets/static-assets.feature: The favicon is served

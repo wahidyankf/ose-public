@@ -1,7 +1,6 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { APIRequestContext } from "@playwright/test";
 import { createBdd, test } from "playwright-bdd";
+import { fixtureUpdateFiles } from "./fixture-content";
 
 // Shared HTTP contract steps: each visit records the status, headers, and body
 // of one public request, and the assertions read that record.
@@ -71,12 +70,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 given(
   "the updates directory contains a section index file named {string}",
   ({ request: _request }: { readonly request: APIRequestContext }, name: string) => {
-    const dir = process.env.OSE_WEB_CONTENT_DIR;
-    expect(dir).toBeTruthy();
-    if (dir === undefined || dir.length === 0) {
-      throw new TypeError("OSE_WEB_CONTENT_DIR must be set");
-    }
-    expect(existsSync(path.join(dir, "updates", name))).toBe(true);
+    expect(fixtureUpdateFiles).toContain(name);
   },
 );
 

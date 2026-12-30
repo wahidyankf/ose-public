@@ -1,9 +1,7 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { graphql, requireRows, requireSequence, requireText } from "./helpers";
-import { hostEnv } from "./env";
+import { graphql, requireRows, requireSequence } from "./helpers";
+import { fixtureUpdateSlugs } from "./fixture-content";
 
 const SEARCH_LIMIT_HEADROOM = 5;
 const UTC_DATE_START_INDEX = 5;
@@ -70,11 +68,8 @@ Given(
   },
 );
 
-Given("the OSE_WEB_CONTENT_DIR environment variable names the content directory", async () => {
-  const dir = hostEnv().OSE_WEB_CONTENT_DIR;
-  expect(dir).toBeTruthy();
-  const entries = await readdir(path.join(requireText(dir, "content directory"), "updates"));
-  expect(entries.filter((entry) => entry.endsWith(".md")).length).toBeGreaterThan(0);
+Given("the site content directory is the content source of the build", () => {
+  expect(fixtureUpdateSlugs.length).toBeGreaterThan(0);
 });
 
 Given(

@@ -1,8 +1,7 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import type { APIRequestContext, Page } from "@playwright/test";
 import { createBdd, test } from "playwright-bdd";
 import { graphql } from "./backend-helpers";
+import { fixtureUpdateSlugs } from "./fixture-content";
 
 const { Given: given } = createBdd();
 const { expect } = test;
@@ -84,14 +83,8 @@ given(
   },
 );
 
-given("the OSE_WEB_CONTENT_DIR environment variable names the content directory", async () => {
-  const dir = process.env.OSE_WEB_CONTENT_DIR;
-  expect(dir).toBeTruthy();
-  if (dir === undefined || dir === "") {
-    throw new TypeError("OSE_WEB_CONTENT_DIR must be set");
-  }
-  const files = await readdir(path.join(dir, "updates"));
-  expect(files.filter((entry) => entry.endsWith(".md")).length).toBeGreaterThan(0);
+given("the site content directory is the content source of the build", () => {
+  expect(fixtureUpdateSlugs.length).toBeGreaterThan(0);
 });
 
 given(

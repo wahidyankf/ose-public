@@ -1,16 +1,14 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { graphql, requireFields, requireRows, requireSequence, requireText, state } from "./helpers";
-import { hostEnv } from "./env";
+import { fixtureUpdateSlugs } from "./fixture-content";
 
 // @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Retrieve a page by slug
 // @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Updates are listed newest first
 // @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Each update shows title, date, summary, and tags
 // @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Draft pages are excluded from listings
 // @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Non-existent slug returns null
-// @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is read from the directory named by OSE_WEB_CONTENT_DIR
+// @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is compiled into the build from the site content directory
 
 const { When, Then } = createBdd();
 
@@ -102,13 +100,10 @@ Then("the response is null", async () => {
   expect(state.pageResult).toBeNull();
 });
 
-Then("every listed update is read from that directory", async () => {
-  const dir = requireText(hostEnv().OSE_WEB_CONTENT_DIR, "content directory");
-  const files = await readdir(path.join(dir, "updates"));
-  const slugs = new Set(files.filter((file) => file.endsWith(".md")).map((file) => file.replace(/\.md$/u, "")));
+Then("every listed update is one of the files in that directory", () => {
   const updates = requireRows(state.updatesResult, "updates");
   expect(updates.length).toBeGreaterThan(0);
   for (const update of updates) {
-    expect(slugs.has(requireText(update.slug, "update slug"))).toBe(true);
+    expect(fixtureUpdateSlugs).toContain(requireText(update.slug, "update slug"));
   }
 });

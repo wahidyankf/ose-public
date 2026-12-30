@@ -11,7 +11,7 @@
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The Updates page lists the published updates newest first
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Opening an unknown update URL returns 404
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Setting OSE_WEB_SHOW_DRAFTS to true includes draft pages in listings
-# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is read from the directory named by OSE_WEB_CONTENT_DIR
+# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content is compiled into the build from the site content directory
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Section index files are not published as updates
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: The About page shows each heading once
 # @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Headings in a page carry anchor ids
@@ -97,7 +97,7 @@
 # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Sitemap contains all public pages
 # @scenario specs/apps/ose/www/behaviours/backend/seo/seo.feature: Robots.txt allows all crawlers
 
-# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content loaded at boot is served without re-reading the content directory
+# @scenario specs/apps/ose/www/behaviours/backend/content/content-retrieval.feature: Content compiled into the build is served without re-reading the content directory
 
 # @scenario specs/apps/ose/www/behaviours/backend/static-assets/static-assets.feature: The week-38 update image is served
 # @scenario specs/apps/ose/www/behaviours/backend/static-assets/static-assets.feature: The favicon is served

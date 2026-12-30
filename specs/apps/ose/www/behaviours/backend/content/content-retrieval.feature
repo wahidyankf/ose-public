@@ -73,10 +73,10 @@ Feature: Content Retrieval
 
   # Behaviour: OSE-WEB-003
   @graphql
-  Scenario: Content is read from the directory named by OSE_WEB_CONTENT_DIR
-    Given the OSE_WEB_CONTENT_DIR environment variable names the content directory
+  Scenario: Content is compiled into the build from the site content directory
+    Given the site content directory is the content source of the build
     When the content service lists all updates
-    Then every listed update is read from that directory
+    Then every listed update is one of the files in that directory
 
   # Behaviour: OSE-WEB-011
   Scenario: Section index files are not published as updates
@@ -86,13 +86,13 @@ Feature: Content Retrieval
     When a visitor requests the path "/updates/_index"
     Then the path response status is 404
 
-  # Exemption(e2e): the public HTTP boundary has no route that writes content, and the e2e homes serve one fixed content directory; alternative-proof: ose-www:test:integration / Content loaded at boot is served without re-reading the content directory
+  # Exemption(e2e): the public HTTP boundary has no route that writes content, and the e2e homes serve one fixed content directory; alternative-proof: ose-www:test:integration / Content compiled into the build is served without re-reading the content directory
   @e2e-exempt
   # Behaviour: OSE-WEB-012
-  Scenario: Content loaded at boot is served without re-reading the content directory
-    Given the content directory has been loaded at boot
-    When an update file is changed on disk after boot
-    Then a visitor opening the Updates page sees the content loaded at boot
+  Scenario: Content compiled into the build is served without re-reading the content directory
+    Given the content directory has been compiled into the build
+    When an update file is changed on disk after the build
+    Then a visitor opening the Updates page sees the content compiled into the build
 
   # Behaviour: OSE-WEB-002
   Scenario: The About page shows each heading once

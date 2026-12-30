@@ -137,8 +137,8 @@ defmodule OseWeb.FileStoreTest do
     assert FileStore.get_page(empty, "about") == nil
   end
 
-  test "new/0 builds a handle over the configured directory" do
-    assert %{adapter: FileStore} = FileStore.new()
+  test "new/2 builds a handle over the directory it is given, read through the io it is given" do
+    assert %{adapter: FileStore, dir: "/c"} = FileStore.new("/c", FakeFileSystem.io(%{}))
   end
 
   # Regression: a listed name that climbs out of the updates directory must never reach the reader.

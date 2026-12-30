@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Cutover gate for ose-www. Builds the production release, boots it on a gate
-# port with the fixture content and a throwaway secret, checks that the GraphQL
+# Cutover gate for ose-www. Builds the gate release (production settings over the fixture content, MIX_ENV=gate),
+# boots it on a gate port with a throwaway secret, checks that the GraphQL
 # route is absent from the release, then runs the backend e2e suite against the
 # running release through WEB_BASE_URL (GraphQL-only scenarios are excluded by
 # the OSE_WEB_RELEASE_GATE tag filter). The release is stopped on exit.
@@ -11,16 +11,15 @@ set -euo pipefail
 app_dir="$(cd "$(dirname "$0")/.." && pwd)"
 repo_dir="$(cd "${app_dir}/../.." && pwd)"
 port="${OSE_WEB_GATE_PORT:-3230}"
-release="${app_dir}/_build/prod/rel/ose_web"
+release="${app_dir}/_build/gate/rel/ose_web"
 
 cd "${app_dir}"
-MIX_ENV=prod mix release --overwrite
+MIX_ENV=gate mix release --overwrite
 
 # A throwaway secret for this gate run only; never a real value.
 SECRET_KEY_BASE="$(head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 64)"
 export SECRET_KEY_BASE
 export OSE_WEB_PORT="${port}"
-export OSE_WEB_CONTENT_DIR="${app_dir}/tests/e2e-fixtures/content"
 unset OSE_WEB_SITE_URL || true
 
 "${release}/bin/ose_web" daemon

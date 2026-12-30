@@ -31,9 +31,6 @@ const RELEASE_GATE_EXCLUDED_SCENARIOS: readonly { readonly title: string; readon
     reason: "its Given indexes the pages through /api/graphql, which the release build compiles out",
   },
 ];
-// The fixture corpus the suite asserts against. Set here, before workers start,
-// so the step definitions read the same directory the webServer serves.
-process.env.OSE_WEB_CONTENT_DIR ??= path.join(workspaceRoot, "apps/ose-www/tests/e2e-fixtures/content");
 
 const escapeRegExp = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
 
@@ -70,7 +67,6 @@ export default defineConfig({
         cwd: path.join(workspaceRoot, "apps/ose-www"),
         env: {
           OSE_WEB_SHOW_DRAFTS: "false",
-          OSE_WEB_CONTENT_DIR: path.join(workspaceRoot, "apps/ose-www/tests/e2e-fixtures/content"),
         },
       },
 });

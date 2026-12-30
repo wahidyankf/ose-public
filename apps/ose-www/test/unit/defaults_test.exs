@@ -23,7 +23,6 @@ defmodule OseWeb.DefaultsTest do
   end
 
   setup do
-    System.delete_env("OSE_WEB_CONTENT_DIR")
     System.delete_env("OSE_WEB_SHOW_DRAFTS")
 
     previous = %{
@@ -42,7 +41,6 @@ defmodule OseWeb.DefaultsTest do
     Application.put_env(:ose_web, OseWeb.SiteMeta, page_source: SiteMeta.Adapters.ContentSource)
 
     on_exit(fn ->
-      System.delete_env("OSE_WEB_CONTENT_DIR")
       System.delete_env("OSE_WEB_SHOW_DRAFTS")
 
       for {key, value} <- [

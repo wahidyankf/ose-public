@@ -14,8 +14,12 @@ config :ose_web, OseWebWeb.Endpoint,
   secret_key_base: secret_key_base,
   server: true
 
-# The e2e servers serve from the boot snapshot, the same store production uses.
+# The e2e build compiles the fixture corpus in place of the site content, so its suites assert fixed pages. The store
+# is the same one production serves from.
 config :ose_web, OseWeb.Content, store: OseWeb.Content.Adapters.SnapshotStore
+
+config :ose_web, OseWeb.Content.Adapters.CompiledSnapshot,
+  content_dir: Path.expand("../tests/e2e-fixtures/content", __DIR__)
 
 config :logger, level: :warning
 

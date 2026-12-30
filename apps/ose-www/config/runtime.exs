@@ -2,8 +2,9 @@ import Config
 
 # Production settings read from the environment at boot. Each rule lives in
 # OseWeb.RuntimeSettings and fails with a named error when it is violated, so a
-# misconfigured server stops here instead of serving with a bad setting.
-if config_env() == :prod do
+# misconfigured server stops here instead of serving with a bad setting. The gate
+# build (config/gate.exs) is a production release, so it reads the same settings.
+if config_env() in [:prod, :gate] do
   env = System.get_env()
 
   unwrap = fn
@@ -27,7 +28,4 @@ if config_env() == :prod do
       thousand_island_options: [shutdown_timeout: 15_000]
     ],
     secret_key_base: secret_key_base
-
-  # Content is read once at boot and served from the snapshot.
-  config :ose_web, OseWeb.Content, store: OseWeb.Content.Adapters.SnapshotStore
 end

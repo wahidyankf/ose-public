@@ -1,9 +1,7 @@
-import { promises } from "node:fs";
-import path from "node:path";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { requireText } from "./helpers";
-import { hostEnv } from "./env";
+import { fixtureUpdateFiles } from "./fixture-content";
 
 // Shared HTTP contract steps: each visit records the status, headers, and body
 // of one public request, and the assertions read that record.
@@ -78,18 +76,8 @@ const SECURITY_HEADERS: Record<string, string> = {
   "x-xss-protection": "1; mode=block",
 };
 
-Given("the updates directory contains a section index file named {string}", async ({}: object, name: string) => {
-  const dir = hostEnv().OSE_WEB_CONTENT_DIR;
-  expect(dir).toBeTruthy();
-  const index = path.join(requireText(dir, "content directory"), "updates", name);
-  let indexExists = false;
-  try {
-    await promises.access(index);
-    indexExists = true;
-  } catch {
-    // The same existence assertion reports an absent or inaccessible fixture.
-  }
-  expect(indexExists).toBe(true);
+Given("the updates directory contains a section index file named {string}", ({}: object, name: string) => {
+  expect(fixtureUpdateFiles).toContain(name);
 });
 
 When("a visitor requests the path {string}", async ({ request }: RequestFixtures, target: string) => {

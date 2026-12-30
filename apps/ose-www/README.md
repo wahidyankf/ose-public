@@ -11,13 +11,13 @@ release omits GraphQL.
 
 Hexagonal + DDD per bounded context under `lib/ose_web/`:
 
-- `content` — pages and update posts from markdown (`OseWeb.Content` facade), loaded
-  once at boot into a snapshot
+- `content` — pages and update posts from markdown (`OseWeb.Content` facade), compiled
+  into the build as a snapshot
 - `search` — full-text search over published pages (`OseWeb.Search` facade)
 - `site_meta` — RSS feed, sitemap, robots (`OseWeb.SiteMeta` facade)
 
-Each context splits `domain/` (pure) + `ports/` (behaviours, including the boot snapshot
-port) + `adapters/` (file store and boot snapshot store). Resolvers, LiveViews, and
+Each context splits `domain/` (pure) + `ports/` (behaviours, including the snapshot
+port) + `adapters/` (file store, build-time snapshot, and snapshot store). Resolvers, LiveViews, and
 controllers call facades only, and each facade publishes the port and domain types it
 exposes (`OseWeb.Content.page()`, `OseWeb.Search.source()`). `Boundary` is strict on the
 root, the web layer, and every context part, so an unlisted dependency fails the compile.
@@ -48,8 +48,11 @@ pnpm exec nx run ose-www:install    # mix deps.get
 pnpm exec nx run ose-www:dev        # Phoenix server on OSE_WEB_PORT (default 3210)
 ```
 
-Environment (see `.env.example`): `OSE_WEB_PORT`, `OSE_WEB_CONTENT_DIR` (default
-`priv/content`), `OSE_WEB_SHOW_DRAFTS`, `OSE_WEB_SITE_URL`. Production also needs
+The site content is `priv/content`, compiled into every build: a change to a content file takes
+effect on the next compile (in development, on the next request). It is not read from the
+environment, so the running release needs no content directory.
+
+Environment (see `.env.example`): `OSE_WEB_PORT`, `OSE_WEB_SHOW_DRAFTS`, `OSE_WEB_SITE_URL`. Production also needs
 `SECRET_KEY_BASE` (at least 64 characters). Production settings are read in
 `config/runtime.exs`; a violated rule stops the boot with a named error.
 

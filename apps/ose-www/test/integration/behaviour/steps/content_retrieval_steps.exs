@@ -11,9 +11,10 @@ defmodule OseWeb.Test.Behaviour.Integration.ContentRetrievalSteps do
   import Phoenix.LiveViewTest
 
   alias OseWeb.Content
-  alias OseWeb.Content.Adapters.FileStore
+  alias OseWeb.Content.Adapters.CompiledSnapshot
   alias OseWeb.Content.Adapters.SnapshotStore
   alias OseWeb.Test.Behaviour.Checks
+  alias OseWeb.Test.DiskContent
 
   @endpoint OseWebWeb.Endpoint
 
@@ -45,32 +46,35 @@ defmodule OseWeb.Test.Behaviour.Integration.ContentRetrievalSteps do
     context
   end
 
-  step "the OSE_WEB_CONTENT_DIR environment variable names the content directory", context do
-    dir = Application.get_env(:ose_web, :content_dir)
-    System.put_env("OSE_WEB_CONTENT_DIR", dir)
-    Application.delete_env(:ose_web, :content_dir)
-
-    ExUnit.Callbacks.on_exit(fn ->
-      System.delete_env("OSE_WEB_CONTENT_DIR")
-      Application.put_env(:ose_web, :content_dir, dir)
-    end)
-
-    context
+  step "the site content directory is the content source of the build", context do
+    previous = SnapshotStore.override()
+    SnapshotStore.reset()
+    ExUnit.Callbacks.on_exit(fn -> DiskContent.put_back(previous) end)
+    Map.put(context, :content_dir, CompiledSnapshot.content_dir())
   end
 
-  step "every listed update is read from that directory", context do
-    assert "2026-02-08-phase-0" in Enum.map(context.updates, & &1.slug)
+  step "every listed update is one of the files in that directory", context do
+    files =
+      context.content_dir
+      |> Path.join("updates")
+      |> File.ls!()
+      |> Enum.filter(&String.ends_with?(&1, ".md"))
+      |> Enum.map(&Path.basename(&1, ".md"))
+
+    assert context.updates != []
+    assert Enum.all?(context.updates, &(&1.slug in files))
     context
   end
 
   step "the updates directory contains a section index file named {string}",
        %{args: [name]} = context do
-    dir = Application.get_env(:ose_web, :content_dir)
+    dir = DiskContent.dir()
 
     dir
     |> Path.join("updates/#{name}")
     |> File.write!("---\ntitle: Section Index Marker\n---\n# Section Index Marker\n")
 
+    DiskContent.publish(dir)
     context
   end
 
@@ -198,29 +202,21 @@ defmodule OseWeb.Test.Behaviour.Integration.ContentRetrievalSteps do
     context
   end
 
-  step "the content directory has been loaded at boot", context do
-    previous = SnapshotStore.current()
-    dir = Application.get_env(:ose_web, :content_dir)
-
-    dir
-    |> FileStore.new()
-    |> SnapshotStore.load!()
-
-    ExUnit.Callbacks.on_exit(fn -> SnapshotStore.restore(previous) end)
-    context
+  step "the content directory has been compiled into the build", context do
+    dir = DiskContent.dir()
+    :ok = DiskContent.publish(dir)
+    Map.put(context, :content_dir, dir)
   end
 
-  step "an update file is changed on disk after boot", context do
-    dir = Application.get_env(:ose_web, :content_dir)
-
-    dir
+  step "an update file is changed on disk after the build", context do
+    context.content_dir
     |> Path.join("updates/2026-02-04-phase-1.md")
     |> File.write!("---\ntitle: Changed Title\ndate: 2026-02-04T00:00:00Z\n---\n# Changed\n")
 
     context
   end
 
-  step "a visitor opening the Updates page sees the content loaded at boot", context do
+  step "a visitor opening the Updates page sees the content compiled into the build", context do
     titles =
       SnapshotStore.new()
       |> SnapshotStore.list_updates()

@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"testing/fstest"
 
 	"github.com/wahidyankf/ose-public/apps/ayokoding-www/internal/adapters/in/web"
 	"github.com/wahidyankf/ose-public/apps/ayokoding-www/internal/wiring"
@@ -27,10 +28,19 @@ func productionHandler(t *testing.T, sources web.Sources) http.Handler {
 	return web.NewServer(cfg, deps).Handler()
 }
 
+// draftRoute is a course page that only the draft setting shows.
+const draftRoute = "/en/learn/courses/go-basics/draft-note"
+
 // pageExchange performs one GET of the validator page, carrying the given request headers.
 func pageExchange(t *testing.T, handler http.Handler, header http.Header) *httptest.ResponseRecorder {
 	t.Helper()
-	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, validatorPage, nil)
+	return exchangeAt(t, handler, validatorPage, header)
+}
+
+// exchangeAt performs one GET of the path, carrying the given request headers.
+func exchangeAt(t *testing.T, handler http.Handler, path string, header http.Header) *httptest.ResponseRecorder {
+	t.Helper()
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil)
 	maps.Copy(request.Header, header)
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, request)
@@ -74,5 +84,47 @@ func TestEditedContentIssuesANewValidator(t *testing.T) {
 	}
 	if got := again.Header().Get("ETag"); got == validator {
 		t.Fatalf("edited content kept the old validator %q", got)
+	}
+}
+
+// TestEditedManifestIssuesANewValidator proves a server that loads an edited path manifest answers the validator of the
+// unedited server with 200 and a new validator, so no cache keeps the old path.
+func TestEditedManifestIssuesANewValidator(t *testing.T) {
+	t.Parallel()
+	validator := pageExchange(t, productionHandler(t, fileBacked("/content", "/manifests", "").sources()), nil).Header().Get("ETag")
+	edited := fileBacked("/content", "/manifests", "")
+	edited.trees["/manifests"] = fstest.MapFS{"careers/backend.json": seedFile(`{
+  "pathId": "careers/backend",
+  "title": "Backend, Edited",
+  "phases": [{"id": "fundamentals", "title": "Fundamentals", "courses": ["go-basics"]}]
+}`)}
+	assertNewValidator(t, productionHandler(t, edited.sources()), validator)
+}
+
+// TestShowDraftsFlipIssuesANewValidator proves a server that turns drafts on answers the validator of the server that
+// hides them with 200 and a new validator, and that the draft it now serves is really visible.
+func TestShowDraftsFlipIssuesANewValidator(t *testing.T) {
+	t.Parallel()
+	hidden := productionHandler(t, fileBacked("/content", "/manifests", "").sources())
+	if code := exchangeAt(t, hidden, draftRoute, nil).Code; code == http.StatusOK {
+		t.Fatalf("the draft is served with drafts hidden, want it hidden")
+	}
+	validator := pageExchange(t, hidden, nil).Header().Get("ETag")
+	shown := productionHandler(t, fileBacked("/content", "/manifests", "true").sources())
+	assertNewValidator(t, shown, validator)
+	if code := exchangeAt(t, shown, draftRoute, nil).Code; code != http.StatusOK {
+		t.Fatalf("the draft answered %d with drafts shown, want 200", code)
+	}
+}
+
+// assertNewValidator fails unless the handler answers the old validator with 200 and a different ETag.
+func assertNewValidator(t *testing.T, handler http.Handler, old string) {
+	t.Helper()
+	again := pageExchange(t, handler, http.Header{"If-None-Match": {old}})
+	if again.Code != http.StatusOK {
+		t.Fatalf("answered %d to the old validator %q, want 200", again.Code, old)
+	}
+	if got := again.Header().Get("ETag"); got == old {
+		t.Fatalf("kept the old validator %q", got)
 	}
 }

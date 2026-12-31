@@ -91,11 +91,11 @@ func overlayFiles(fallback web.Deps, sources web.Sources, contentDir, manifestsD
 	diagnostics := append(manifests.Diagnostics(), malformed...)
 	fallback.Paths = coursepaths.NewFakeStore(manifests.Paths(), courses, diagnostics)
 	fallback.Index = search.Build(store.Searchable(), web.CourseTitles(fallback.Paths), runtime.GOMAXPROCS(0))
-	roots := []fs.FS{sources.Root(contentDir)}
+	trees := []sourceTree{{root: sources.Root(contentDir), files: corpus.SourcePaths}}
 	if manifestsDir != "" {
-		roots = append(roots, sources.Root(manifestsDir))
+		trees = append(trees, sourceTree{root: sources.Root(manifestsDir), files: manifestfs.DocumentPaths})
 	}
-	source, err := sourceDigest(roots, showDrafts)
+	source, err := sourceDigest(trees, showDrafts)
 	if err != nil {
 		return web.Deps{}, fmt.Errorf("digest the source roots: %w", err)
 	}

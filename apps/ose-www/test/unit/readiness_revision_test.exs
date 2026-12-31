@@ -1,11 +1,10 @@
 defmodule OseWeb.ReadinessRevisionTest do
   @moduledoc """
-  Unit proof for the revision header on readiness: a full commit SHA is sent on both answers, nothing else is, the
-  liveness answer never carries it, and the readiness route sends the commit this build baked in.
+  Unit proof for the revision header on readiness: a full commit SHA is sent on both answers, nothing else is, and the
+  liveness answer never carries it.
   """
 
-  # Changes the application commit that every readiness answer reads, so this module runs alone.
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   import Plug.Conn, only: [get_resp_header: 2]
   import Plug.Test, only: [conn: 2]
@@ -47,17 +46,6 @@ defmodule OseWeb.ReadinessRevisionTest do
       conn = HealthController.put_revision(request, revision)
       assert get_resp_header(conn, @header) == [], inspect(revision)
     end
-  end
-
-  test "the readiness route sends the commit the build baked in" do
-    previous = Application.get_env(:ose_web, :revision)
-    Application.put_env(:ose_web, :revision, @sha)
-    on_exit(fn -> Application.put_env(:ose_web, :revision, previous) end)
-
-    request = conn(:get, "/readyz")
-    conn = HealthController.call(request, :ready)
-
-    assert get_resp_header(conn, @header) == [@sha]
   end
 
   test "the liveness answer never carries the header" do

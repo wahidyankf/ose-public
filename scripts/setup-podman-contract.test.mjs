@@ -25,6 +25,8 @@ const TAGS_PER_BUILD = 1;
 const PODMAN_JOBS = 3;
 // The three reviewed app images are published: ose-www, ayokoding-www and ose-probe.
 const REVIEWED_APP_BUILDS = 3;
+// The workflow passes --build-arg three times: the test-only fixture build and the two OSE Platform builds.
+const BUILD_ARG_FLAGS = 3;
 // The one test-only image: the OSE Platform built from the same Dockerfile with only CONTENT_SOURCE changed to the e2e
 // fixture corpus. The e2e suites run against it. It is tagged localhost, is never pushed, signed, or saved, and so names
 // no GHCR repository.
@@ -267,7 +269,7 @@ test(`${CONTAINER_WORKFLOW} names the test-only image exactly three times: build
 test(`${CONTAINER_WORKFLOW} passes --build-arg three times: the fixture content, and the built commit to both OSE Platform builds`, () => {
   assert.equal(
     read(CONTAINER_WORKFLOW).split("--build-arg").length - 1,
-    3,
+    BUILD_ARG_FLAGS,
     "only the test-only build changes CONTENT_SOURCE, and both OSE Platform builds pass the built commit",
   );
 });

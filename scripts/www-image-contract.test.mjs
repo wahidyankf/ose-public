@@ -244,7 +244,7 @@ for (const image of IMAGES) {
 test("ose-www: the built commit is set in the build stage before the release compiles, and the runtime never holds it", () => {
   const text = read("apps/ose-www/Dockerfile");
   const lines = instructions(text);
-  const baked = lines.indexOf("ENV OSE_WEB_REVISION=${OSE_WEB_REVISION}");
+  const baked = lines.indexOf(`ENV OSE_WEB_REVISION=\${OSE_WEB_REVISION}`);
   const compiled = lines.indexOf("RUN mix compile && mix release --overwrite");
   assert.ok(baked !== -1 && compiled !== -1 && baked < compiled, "the commit is set before the release compiles");
   assert.doesNotMatch(

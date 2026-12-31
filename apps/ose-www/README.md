@@ -64,10 +64,8 @@ pnpm exec nx run ose-www:release:build    # MIX_ENV=prod mix release --overwrite
 
 The release is written to `apps/ose-www/_build/prod/rel/ose_web/`; `bin/ose_web start` runs it.
 
-The image build passes the commit it builds from as the `OSE_WEB_REVISION` build argument
-(`apps/ose-www/Dockerfile`), and `config/config.exs` bakes it into the release at compile time. Both answers of
-`GET /readyz`, ready and unavailable, then carry that commit in the `x-ose-web-revision` header. A build with no commit,
-such as a local run or a test, sends no such header.
+The image build passes its commit as the `OSE_WEB_REVISION` build argument, baked in at compile
+time. Readiness answers send it in the `x-ose-web-revision` header; builds without one send none.
 
 ## Cutover gate
 

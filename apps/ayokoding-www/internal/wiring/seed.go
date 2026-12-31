@@ -74,7 +74,8 @@ func overlayFiles(fallback web.Deps, sources web.Sources, contentDir, manifestsD
 	if err != nil {
 		return web.Deps{}, fmt.Errorf("%s root %q cannot be read: %w", web.EnvContentDir, contentDir, err)
 	}
-	store.ShowDrafts(web.ShowDraftsEnabled(sources.Environment))
+	showDrafts := web.ShowDraftsEnabled(sources.Environment)
+	store.ShowDrafts(showDrafts)
 	fallback.Content = store
 	var courses []coursepaths.Course
 	var malformed []string
@@ -90,6 +91,15 @@ func overlayFiles(fallback web.Deps, sources web.Sources, contentDir, manifestsD
 	diagnostics := append(manifests.Diagnostics(), malformed...)
 	fallback.Paths = coursepaths.NewFakeStore(manifests.Paths(), courses, diagnostics)
 	fallback.Index = search.Build(store.Searchable(), web.CourseTitles(fallback.Paths), runtime.GOMAXPROCS(0))
+	roots := []fs.FS{sources.Root(contentDir)}
+	if manifestsDir != "" {
+		roots = append(roots, sources.Root(manifestsDir))
+	}
+	source, err := sourceDigest(roots, showDrafts)
+	if err != nil {
+		return web.Deps{}, fmt.Errorf("digest the source roots: %w", err)
+	}
+	fallback.Source = source
 	return fallback, nil
 }
 

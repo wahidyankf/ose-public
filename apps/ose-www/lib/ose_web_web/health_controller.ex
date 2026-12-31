@@ -13,9 +13,6 @@ defmodule OseWebWeb.HealthController do
 
   @revision_header "x-ose-web-revision"
 
-  # The commit the image was built from (config/config.exs). Nil or empty outside an image build.
-  @revision Application.compile_env(:ose_web, :revision)
-
   @doc false
   @spec init(atom()) :: atom()
   def init(action), do: action
@@ -35,7 +32,7 @@ defmodule OseWebWeb.HealthController do
   Either answer names `revision`, the commit the image was built from, when it is a full commit SHA.
   """
   @spec respond_ready(Plug.Conn.t(), map(), String.t() | nil) :: Plug.Conn.t()
-  def respond_ready(conn, snapshot, revision \\ @revision) do
+  def respond_ready(conn, snapshot, revision \\ Application.get_env(:ose_web, :revision)) do
     conn = put_revision(conn, revision)
 
     if OseWeb.Content.snapshot_ready?(snapshot) do

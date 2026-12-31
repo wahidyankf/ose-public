@@ -31,6 +31,9 @@ defmodule OseWeb.Test.Behaviour.Integration.HealthSteps do
   end
 
   step "no commit was built into the image", context do
+    previous = Application.get_env(:ose_web, :revision)
+    Application.put_env(:ose_web, :revision, nil)
+    ExUnit.Callbacks.on_exit(fn -> Application.put_env(:ose_web, :revision, previous) end)
     context
   end
 

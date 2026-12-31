@@ -897,26 +897,47 @@ test("the probe image is one stage on the pinned Node 24 Alpine base the Organic
   assert.equal(countMatches(repoFile(PROBE_DOCKERFILE), /^FROM /gmu), 1, "one stage");
 });
 
-test("the probe image runs the Node version the repository pins, with npm, npx, corepack and yarn removed and checked", () => {
+test("the probe image runs the Node version the repository pins, with npm, npx, corepack, yarn and yarnpkg removed and checked", () => {
   const probe = repoFile(PROBE_DOCKERFILE);
   assert.match(repoFile(".mise.toml"), /^node = "24\.24\.0"$/mu, "the repository pins Node 24.24.0");
   assert.match(probe, /test "\$\(node --version\)" = v24\.24\.0/u, "the build checks the Node version");
   assert.match(probe, /rm -rf .*\/opt\/yarn-\*/u, "the yarn tree the official image ships under /opt is removed");
-  for (const tool of ["npm", "npx", "corepack", "yarn"]) {
+  for (const tool of ["npm", "npx", "corepack", "yarn", "yarnpkg"]) {
     assert.match(probe, new RegExp(`/usr/local/bin/${tool}\\b`, "u"), `${tool} is removed`);
     assert.match(probe, new RegExp(`! command -v ${tool}`, "u"), `the build checks ${tool} is absent`);
   }
+  for (const pkg of ["npm", "corepack", "yarn"]) {
+    assert.match(
+      probe,
+      new RegExp(`rm -rf [^\\n]*/usr/local/lib/node_modules/${pkg}\\b`, "u"),
+      `the ${pkg} package tree is removed`,
+    );
+  }
 });
 
-test("the probe image pins only apk versions a repository runtime stage reviews", () => {
-  const ayo = repoFile("apps/ayokoding-www/Dockerfile");
-  const ose = repoFile("apps/ose-www/Dockerfile");
-  const reviewed = [...apkPins(ayo.slice(ayo.indexOf("AS runtime"))), ...apkPins(ose.slice(ose.indexOf("AS runtime")))];
+// Zlib is the one probe pin the AyoKoding runtime does not review. The ose-www runtime reviews zlib=1.4-r0, the version that
+// fixes CVE-2026-4738, so that single pin is the explicit allowance.
+const ZLIB_ALLOWANCE = ["zlib=1.4-r0"];
+
+test("the probe image pins only apk versions the AyoKoding runtime reviews, plus the zlib allowance", () => {
+  const reviewed = apkPins(
+    repoFile("apps/ayokoding-www/Dockerfile").slice(repoFile("apps/ayokoding-www/Dockerfile").indexOf("AS runtime")),
+  );
+  const oseReviewed = apkPins(
+    repoFile("apps/ose-www/Dockerfile").slice(repoFile("apps/ose-www/Dockerfile").indexOf("AS runtime")),
+  );
   const probePins = apkPins(repoFile(PROBE_DOCKERFILE));
-  assert.ok(reviewed.length > 0, "the reviewed runtime pins exist");
+  assert.ok(reviewed.length > 0, "the AyoKoding reviewed runtime pins exist");
   assert.ok(probePins.length > 0, "the probe image pins its packages");
+  assert.ok(
+    ZLIB_ALLOWANCE.every((pin) => oseReviewed.includes(pin)),
+    "the zlib allowance is a version the ose-www runtime reviews",
+  );
   for (const pin of probePins) {
-    assert.ok(reviewed.includes(pin), `${pin} must be a version a repository runtime stage reviews`);
+    assert.ok(
+      reviewed.includes(pin) || ZLIB_ALLOWANCE.includes(pin),
+      `${pin} must be a version the AyoKoding runtime reviews, or the zlib allowance`,
+    );
   }
 });
 

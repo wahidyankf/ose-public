@@ -7,6 +7,6 @@ RUN apk add --no-cache busybox=1.37.0-r35 busybox-binsh=1.37.0-r35 ssl_client=1.
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/lib/node_modules/yarn /opt/yarn-* \
     && test "$(node --version)" = v24.24.0 \
-    && ! command -v npm && ! command -v npx && ! command -v corepack && ! command -v yarn
+    && ! command -v npm && ! command -v npx && ! command -v corepack && ! command -v yarn && ! command -v yarnpkg
 USER 65534:65534
 CMD ["sleep", "600"]

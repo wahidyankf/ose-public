@@ -877,31 +877,46 @@ function apkPins(dockerfile) {
 
 /**
  * @param {string} text - A Dockerfile text.
- * @returns {string} The digest-pinned Alpine base of its first FROM line, or the empty string.
+ * @returns {string} The digest-pinned Node 24 Alpine base of its first FROM line, or the empty string.
  */
-function alpineBaseOf(text) {
-  return /^FROM (?<base>docker\.io\/library\/alpine:3\.24@sha256:[0-9a-f]{64})/mu.exec(text)?.groups?.base ?? "";
+function nodeBaseOf(text) {
+  return (
+    /^FROM (?<base>docker\.io\/library\/node:24\.24\.0-alpine3\.24@sha256:[0-9a-f]{64})/mu.exec(text)?.groups?.base ??
+    ""
+  );
 }
 
-test("the probe image is one stage on the same pinned Alpine base as the AyoKoding runtime", () => {
-  const base = alpineBaseOf(repoFile(PROBE_DOCKERFILE));
-  assert.notEqual(base, "", "the probe base is pinned by digest");
+test("the probe image is one stage on the pinned Node 24 Alpine base the OrganicLever runtime uses", () => {
+  const base = nodeBaseOf(repoFile(PROBE_DOCKERFILE));
+  assert.notEqual(base, "", "the probe base is the Node 24 Alpine image, pinned by digest");
   assert.equal(
     base,
-    alpineBaseOf(repoFile("apps/ayokoding-www/Dockerfile")),
-    "the same base digest as the AyoKoding runtime",
+    nodeBaseOf(repoFile("apps/organiclever-www/Dockerfile")),
+    "the same Node base digest as the OrganicLever runtime",
   );
   assert.equal(countMatches(repoFile(PROBE_DOCKERFILE), /^FROM /gmu), 1, "one stage");
 });
 
-test("the probe image pins only apk versions the AyoKoding runtime stage reviews", () => {
+test("the probe image runs the Node version the repository pins, with npm, npx, corepack and yarn removed and checked", () => {
+  const probe = repoFile(PROBE_DOCKERFILE);
+  assert.match(repoFile(".mise.toml"), /^node = "24\.24\.0"$/mu, "the repository pins Node 24.24.0");
+  assert.match(probe, /test "\$\(node --version\)" = v24\.24\.0/u, "the build checks the Node version");
+  assert.match(probe, /rm -rf .*\/opt\/yarn-\*/u, "the yarn tree the official image ships under /opt is removed");
+  for (const tool of ["npm", "npx", "corepack", "yarn"]) {
+    assert.match(probe, new RegExp(`/usr/local/bin/${tool}\\b`, "u"), `${tool} is removed`);
+    assert.match(probe, new RegExp(`! command -v ${tool}`, "u"), `the build checks ${tool} is absent`);
+  }
+});
+
+test("the probe image pins only apk versions a repository runtime stage reviews", () => {
   const ayo = repoFile("apps/ayokoding-www/Dockerfile");
-  const reviewed = apkPins(ayo.slice(ayo.indexOf("AS runtime")));
+  const ose = repoFile("apps/ose-www/Dockerfile");
+  const reviewed = [...apkPins(ayo.slice(ayo.indexOf("AS runtime"))), ...apkPins(ose.slice(ose.indexOf("AS runtime")))];
   const probePins = apkPins(repoFile(PROBE_DOCKERFILE));
   assert.ok(reviewed.length > 0, "the reviewed runtime pins exist");
   assert.ok(probePins.length > 0, "the probe image pins its packages");
   for (const pin of probePins) {
-    assert.ok(reviewed.includes(pin), `${pin} must be a version the AyoKoding runtime reviews`);
+    assert.ok(reviewed.includes(pin), `${pin} must be a version a repository runtime stage reviews`);
   }
 });
 
@@ -909,6 +924,7 @@ test("the probe image keeps busybox at the reviewed version, which provides the 
   const pins = apkPins(repoFile(PROBE_DOCKERFILE));
   assert.ok(pins.includes("busybox=1.37.0-r35"));
   assert.ok(pins.includes("busybox-binsh=1.37.0-r35"));
+  assert.ok(pins.includes("zlib=1.4-r0"), "zlib is pinned at the version that fixes CVE-2026-4738");
 });
 
 test("the probe image runs as a fixed numeric UID, copies nothing in, and sleeps", () => {

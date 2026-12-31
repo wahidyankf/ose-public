@@ -99,6 +99,8 @@ const LOGIN_JOBS = 2;
 const COSIGN_INSTALLS = 2;
 // The one Trivy install checks its checksum too; the OrganicLever scan pins the same Trivy.
 const TRIVY_CHECKS = 1;
+// The two OSE Platform builds, the published image and the fixture image, each pass the built commit.
+const REVISION_BUILD_ARGS = 2;
 const CHECKOUT_JOBS = 3;
 const LOGIN =
   'printf \'%s\' "$REGISTRY_TOKEN" | podman login ghcr.io --username "$REGISTRY_ACTOR" --password-stdin --authfile "$auth_file"';
@@ -366,7 +368,8 @@ test("the e2e job builds each reviewed Dockerfile once, with the exact argv and 
   for (const app of APPS) {
     const build = `            podman build --layers --format docker -f ${app.dockerfile} \\\n`;
     const tag = `            -t ghcr.io/wahidyankf/${app.name}:${SHA} \\\n`;
-    assert.equal(occurrences(text, build + tag), 1, app.dockerfile);
+    const revision = app.name === "ose-www" ? `            --build-arg OSE_WEB_REVISION=${SHA} \\\n` : "";
+    assert.equal(occurrences(text, build + revision + tag), 1, app.dockerfile);
     assert.equal(occurrences(text, tag), 1, app.name);
   }
   assert.equal(
@@ -1167,8 +1170,23 @@ test("the e2e job builds a second OSE Platform image from the same Dockerfile, c
   const build =
     "            podman build --layers --format docker -f apps/ose-www/Dockerfile \\\n" +
     "            --build-arg CONTENT_SOURCE=apps/ose-www/tests/e2e-fixtures/content \\\n" +
+    `            --build-arg OSE_WEB_REVISION=\${{ github.sha }} \\\n` +
     `            -t localhost/ose-www-fixtures:\${{ github.sha }} \\\n`;
   assert.equal(occurrences(text, build), 1, "the fixture build keeps the Dockerfile and changes only CONTENT_SOURCE");
+});
+
+test("the e2e job passes the built commit to both OSE Platform builds, and to no other build", () => {
+  const text = jobText("e2e");
+  assert.equal(
+    occurrences(text, `--build-arg OSE_WEB_REVISION=\${{ github.sha }} \\\n`),
+    REVISION_BUILD_ARGS,
+    "the published and the fixture OSE Platform builds bake the commit",
+  );
+  assert.equal(
+    occurrences(source(), "OSE_WEB_REVISION"),
+    REVISION_BUILD_ARGS,
+    "no other step names the revision variable",
+  );
 });
 
 test("no step mounts the fixture corpus or sets the removed content override", () => {

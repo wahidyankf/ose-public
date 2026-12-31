@@ -30,6 +30,18 @@ defmodule OseWeb.Test.Behaviour.Integration.HealthSteps do
     context
   end
 
+  step "no commit was built into the image", context do
+    previous = Application.get_env(:ose_web, :revision)
+    Application.put_env(:ose_web, :revision, nil)
+    ExUnit.Callbacks.on_exit(fn -> Application.put_env(:ose_web, :revision, previous) end)
+    context
+  end
+
+  step "the path response has no header {string}", %{args: [name]} = context do
+    assert Plug.Conn.get_resp_header(context.response, name) == []
+    context
+  end
+
   step "the path response body contains {string}", %{args: [text]} = context do
     body = context.response.resp_body
     assert body =~ text

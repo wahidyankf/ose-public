@@ -1,6 +1,7 @@
 defmodule OseWeb.Test.Behaviour.Unit.HealthSteps do
   @moduledoc """
-  Unit steps for the health feature: the probe and the readiness answer, in process, with the snapshot passed in.
+  Unit steps for the health feature: the probe and the readiness answer, in process, with the snapshot and the built
+  commit passed in.
   """
 
   use ExBdd.StepDefinition
@@ -19,10 +20,21 @@ defmodule OseWeb.Test.Behaviour.Unit.HealthSteps do
     Map.put(context, :snapshot, %{about: nil, updates: []})
   end
 
+  step "the image was built from the commit {string}", %{args: [sha]} = context do
+    Map.put(context, :revision, sha)
+  end
+
+  step "no commit was built into the image", context do
+    Map.put(context, :revision, nil)
+  end
+
   step "a visitor requests the path {string}", %{args: [path]} = context do
     snapshot = Map.get(context, :snapshot, @loaded)
     request = conn(:get, path)
-    conn = OseWebWeb.HealthController.respond_ready(request, snapshot)
+
+    conn =
+      OseWebWeb.HealthController.respond_ready(request, snapshot, Map.get(context, :revision))
+
     Map.put(context, :response, conn)
   end
 
@@ -42,6 +54,16 @@ defmodule OseWeb.Test.Behaviour.Unit.HealthSteps do
     body = context.response.resp_body
     assert body =~ text
     assert Jason.decode!(body) == %{"status" => text}
+    context
+  end
+
+  step "the path response header {string} is {string}", %{args: [name, value]} = context do
+    assert Plug.Conn.get_resp_header(context.response, name) == [value]
+    context
+  end
+
+  step "the path response has no header {string}", %{args: [name]} = context do
+    assert Plug.Conn.get_resp_header(context.response, name) == []
     context
   end
 end

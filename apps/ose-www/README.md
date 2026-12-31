@@ -64,6 +64,9 @@ pnpm exec nx run ose-www:release:build    # MIX_ENV=prod mix release --overwrite
 
 The release is written to `apps/ose-www/_build/prod/rel/ose_web/`; `bin/ose_web start` runs it.
 
+The image build passes its commit as the `OSE_WEB_REVISION` build argument, baked in at compile
+time. Readiness answers send it in the `x-ose-web-revision` header; builds without one send none.
+
 ## Cutover gate
 
 ```bash

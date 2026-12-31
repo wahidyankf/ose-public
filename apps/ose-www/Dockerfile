@@ -44,6 +44,10 @@ COPY apps/ose-www/priv priv
 ARG CONTENT_SOURCE=apps/ose-www/priv/content
 RUN rm -rf priv/content
 COPY ${CONTENT_SOURCE} priv/content
+# The commit the image is built from. GET /readyz sends it as x-ose-web-revision, so a deployment proof can read the
+# commit a running image was built from. The container-images workflow passes it; a build without one sends no header.
+ARG OSE_WEB_REVISION=
+ENV OSE_WEB_REVISION=${OSE_WEB_REVISION}
 RUN mix compile && mix release --overwrite
 
 FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime

@@ -32,7 +32,7 @@ const TEST_ONLY_TAG = "localhost/ose-www-fixtures";
 const TEST_ONLY_BUILDS = 1;
 const IMAGE_BUILDS = REVIEWED_APP_BUILDS + TEST_ONLY_BUILDS;
 const TEST_ONLY_BUILD =
-  /^[ \t]*podman build --layers --format docker -f apps\/ose-www\/Dockerfile \\\n[ \t]*--build-arg CONTENT_SOURCE=apps\/ose-www\/tests\/e2e-fixtures\/content \\\n[ \t]*-t localhost\/ose-www-fixtures:\$\{\{ github\.sha \}\} \\$/mu;
+  /^[ \t]*podman build --layers --format docker -f apps\/ose-www\/Dockerfile \\\n[ \t]*--build-arg CONTENT_SOURCE=apps\/ose-www\/tests\/e2e-fixtures\/content \\\n[ \t]*--build-arg OSE_WEB_REVISION=\$\{\{ github\.sha \}\} \\\n[ \t]*-t localhost\/ose-www-fixtures:\$\{\{ github\.sha \}\} \\$/mu;
 const NON_PRODUCT = ".github/workflows/non-product-full-quality.yml";
 const PODMAN_STEP = "      - uses: ./.github/actions/setup-podman";
 const ASSERT_STEP = "Assert the rootless engine and the explicit provider";
@@ -264,11 +264,11 @@ test(`${CONTAINER_WORKFLOW} names the test-only image exactly three times: build
   );
 });
 
-test(`${CONTAINER_WORKFLOW} passes --build-arg exactly once, for the fixture content`, () => {
+test(`${CONTAINER_WORKFLOW} passes --build-arg three times: the fixture content, and the built commit to both OSE Platform builds`, () => {
   assert.equal(
     read(CONTAINER_WORKFLOW).split("--build-arg").length - 1,
-    1,
-    "only the test-only build changes CONTENT_SOURCE",
+    3,
+    "only the test-only build changes CONTENT_SOURCE, and both OSE Platform builds pass the built commit",
   );
 });
 

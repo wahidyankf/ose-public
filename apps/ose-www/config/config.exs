@@ -22,6 +22,10 @@ config :ose_web, OseWeb.Search, page_source: OseWeb.Search.Adapters.ContentSourc
 
 config :ose_web, OseWeb.SiteMeta, page_source: OseWeb.SiteMeta.Adapters.ContentSource
 
+# The commit the image was built from. The image build sets OSE_WEB_REVISION, and it is read here at compile
+# time, so the release carries it. Outside an image build it is empty, and readiness sends no revision header.
+config :ose_web, revision: System.get_env("OSE_WEB_REVISION")
+
 config :logger, :default_formatter,
   format: "$time $metadata[$level] $message\n",
   metadata: [:request_id]

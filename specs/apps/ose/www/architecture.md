@@ -57,7 +57,8 @@ schema/types/resolvers, controllers, plugs) depends only on facades.
 | `site_meta` | `OseWeb.SiteMeta` | RSS feed, sitemap with last-modified dates, robots.txt, canonical host rules        |
 
 Health is a plug-level probe: `/health` is liveness (always `ok`), `/readyz` is readiness
-(200 once the snapshot has the about page and at least one update, 503 until then).
+(200 once the snapshot has the about page and at least one update, 503 until then). Both readiness answers carry the
+commit the image was built from in `x-ose-web-revision`, when the build set `OSE_WEB_REVISION`.
 
 ## Runtime
 

@@ -51,6 +51,7 @@ jobs:
           set -euo pipefail
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- \
             podman build --layers --format docker -f apps/ose-www/Dockerfile \
+            --build-arg OSE_WEB_REVISION=${{ github.sha }} \
             -t ghcr.io/wahidyankf/ose-www:${{ github.sha }} \
             .
       - name: Build the OSE Platform image with the fixture content
@@ -59,6 +60,7 @@ jobs:
           ./hippo run --class ephemeral --resource-tier heavy --disk-path . -- \
             podman build --layers --format docker -f apps/ose-www/Dockerfile \
             --build-arg CONTENT_SOURCE=apps/ose-www/tests/e2e-fixtures/content \
+            --build-arg OSE_WEB_REVISION=${{ github.sha }} \
             -t localhost/ose-www-fixtures:${{ github.sha }} \
             .
       - name: Build the AyoKoding image

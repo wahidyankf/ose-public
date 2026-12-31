@@ -40,6 +40,7 @@
 # @scenario specs/apps/ose/www/behaviours/backend/health/health.feature: Health endpoint returns ok status
 # @scenario specs/apps/ose/www/behaviours/backend/health/health.feature: Readiness answers ready once the about page and an update are loaded
 # @scenario specs/apps/ose/www/behaviours/backend/health/health.feature: Readiness answers unavailable while no content is loaded
+# @scenario specs/apps/ose/www/behaviours/backend/health/health.feature: Readiness sends no revision header when no commit was built into the image
 
 # @scenario specs/apps/ose/www/behaviours/frontend/landing/landing-page.feature: The landing page is served at / with the site title
 # @scenario specs/apps/ose/www/behaviours/frontend/landing/landing-page.feature: Hero shows the title and mission description

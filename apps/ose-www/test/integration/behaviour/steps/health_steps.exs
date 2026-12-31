@@ -30,6 +30,15 @@ defmodule OseWeb.Test.Behaviour.Integration.HealthSteps do
     context
   end
 
+  step "no commit was built into the image", context do
+    context
+  end
+
+  step "the path response has no header {string}", %{args: [name]} = context do
+    assert Plug.Conn.get_resp_header(context.response, name) == []
+    context
+  end
+
   step "the path response body contains {string}", %{args: [text]} = context do
     body = context.response.resp_body
     assert body =~ text

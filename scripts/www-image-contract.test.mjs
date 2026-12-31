@@ -220,13 +220,13 @@ for (const image of IMAGES) {
     }
   });
 
-  test(`${image.name}: the site content is one build argument, copied over an emptied priv/content`, () => {
+  test(`${image.name}: the build arguments are the site content and the built commit, copied over an emptied priv/content`, () => {
     if (image.name !== "ose-www") {
       return;
     }
     const lines = instructions(read(image.dockerfile));
     const args = lines.filter((line) => /^ARG\s/u.test(line));
-    assert.deepEqual(args, ["ARG CONTENT_SOURCE=apps/ose-www/priv/content"]);
+    assert.deepEqual(args, ["ARG CONTENT_SOURCE=apps/ose-www/priv/content", "ARG OSE_WEB_REVISION="]);
     const emptied = lines.indexOf("RUN rm -rf priv/content");
     const copied = lines.indexOf(`COPY \${CONTENT_SOURCE} priv/content`);
     assert.ok(emptied !== -1 && copied !== -1 && emptied < copied, "priv/content is not emptied before the copy");
@@ -240,6 +240,19 @@ for (const image of IMAGES) {
     }
   });
 }
+
+test("ose-www: the built commit is set in the build stage before the release compiles, and the runtime never holds it", () => {
+  const text = read("apps/ose-www/Dockerfile");
+  const lines = instructions(text);
+  const baked = lines.indexOf("ENV OSE_WEB_REVISION=${OSE_WEB_REVISION}");
+  const compiled = lines.indexOf("RUN mix compile && mix release --overwrite");
+  assert.ok(baked !== -1 && compiled !== -1 && baked < compiled, "the commit is set before the release compiles");
+  assert.doesNotMatch(
+    stageBlocks(text).at(-1) ?? "",
+    /OSE_WEB_REVISION/u,
+    "the runtime stage holds no build-time commit",
+  );
+});
 
 test("ose-www: the runtime installs exactly the reviewed package set", () => {
   assert.ok(read("apps/ose-www/Dockerfile").includes(APK_LINES["ose-www"] ?? "missing-pin"), "the reviewed apk line");

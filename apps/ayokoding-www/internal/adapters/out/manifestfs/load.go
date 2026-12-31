@@ -57,7 +57,7 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 	}
 	var paths []coursepaths.LearningPath
 	var malformed []string
-	for _, rel := range manifestDocuments(fsys) {
+	for _, rel := range DocumentPaths(fsys) {
 		learningPath, problem := loadManifest(fsys, rel)
 		if problem != "" {
 			malformed = append(malformed, problem)
@@ -69,8 +69,8 @@ func LoadFS(fsys fs.FS) (*coursepaths.FakeStore, error) {
 	return coursepaths.NewFakeStore(paths, nil, malformed), nil
 }
 
-// manifestDocuments lists the JSON documents under the root in sorted order.
-func manifestDocuments(fsys fs.FS) []string {
+// DocumentPaths lists the manifest documents the loader reads under fsys: every JSON file under the root, sorted.
+func DocumentPaths(fsys fs.FS) []string {
 	var documents []string
 	// The callback swallows every walk error and never returns one, so WalkDir cannot fail and its result is discarded.
 	_ = fs.WalkDir(fsys, ".", func(name string, entry fs.DirEntry, err error) error { //nolint:errcheck // the callback swallows every walk error and never returns one

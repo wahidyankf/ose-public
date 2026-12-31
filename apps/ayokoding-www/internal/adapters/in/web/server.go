@@ -72,6 +72,9 @@ type Deps struct {
 	// only). Content and discovery handlers answer a generic 500 instead of
 	// masking the outage as an empty page or a miss.
 	CatalogErr error
+	// Source digests the content and manifest trees this snapshot was loaded from, so an edited page issues a new
+	// validator. The canned corpus, which the binary carries, leaves it empty.
+	Source string
 }
 
 // Server is the bilingual site listener.
@@ -80,7 +83,8 @@ type Server struct {
 	deps  Deps
 	mux   *http.ServeMux
 	pages *template.Template
-	// generation names this server's content snapshot; every strong validator it issues carries it.
+	// generation names this server's build and content snapshot; every strong validator it issues carries it, so every
+	// replica of one build serving the same content issues the same validators.
 	generation string
 	// assets is this server's copy of the script and style allowlist, and favicon the embedded path of its icon. Each
 	// server holds its own, so a test can point one at a file the bundle lacks.
@@ -95,7 +99,7 @@ func NewServer(cfg Config, deps Deps) *Server {
 	if cfg.SiteURL == "" {
 		cfg.SiteURL = DefaultSiteURL
 	}
-	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux(), generation: newGeneration(), assets: staticFiles(), favicon: faviconAsset}
+	server := &Server{cfg: cfg, deps: deps, mux: http.NewServeMux(), generation: generationOf(programDigest(), deps.Source, cfg.SiteURL), assets: staticFiles(), favicon: faviconAsset}
 	server.pages = template.Must(template.New("pages").Funcs(template.FuncMap{"assetQuery": assetQuery}).ParseFS(templates,
 		"templates/layout.html",
 		"templates/home.html",

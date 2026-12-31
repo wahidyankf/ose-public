@@ -201,6 +201,21 @@ func listMarkdownFiles(fsys fs.FS, root string) []string {
 	return out
 }
 
+// SourcePaths lists the markdown sources the loader reads under fsys, sorted by full path: every markdown file under each
+// top-level locale directory. The source digest reads this same list, so it covers what a page can come from. An
+// unreadable root lists nothing; the loader fails on that root before any digest runs.
+func SourcePaths(fsys fs.FS) []string {
+	entries, _ := fs.ReadDir(fsys, ".") //nolint:errcheck // an unreadable root lists nothing; the loader reports it first
+	var out []string
+	for _, entry := range entries {
+		if entry.IsDir() {
+			out = append(out, listMarkdownFiles(fsys, entry.Name())...)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 // loadPage parses one course or legacy source into a catalog page and marks it
 // consumed so the generic pass leaves it alone.
 func (l *loader) loadPage(locale, course, kind, slug, full, display string) {

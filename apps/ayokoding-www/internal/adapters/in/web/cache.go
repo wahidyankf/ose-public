@@ -3,13 +3,14 @@ package web
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
+	"os"
 	"path"
-	"strconv"
 	"strings"
 	"sync"
-	"time"
 )
 
 // Cache policies by response class, per the production caching table (tech-docs 006). This file is the only place that
@@ -24,10 +25,53 @@ const (
 // versionLength is the number of hex characters of an asset's content hash that fingerprint its URL.
 const versionLength = 12
 
-// newGeneration returns the snapshot generation of one server. The content store loads once at start, so a reload is a
-// restart, and a restart changes the generation and therefore every validator.
-func newGeneration() string {
-	return strconv.FormatInt(time.Now().UnixNano(), 36)
+// programDigest is the SHA-256 of the running binary, computed once per process. The binary carries the Go code, the
+// templates, the embedded assets, and the embedded datasets, so its bytes change whenever any of them changes.
+//
+//nolint:gochecknoglobals // a process-wide digest of an immutable file, computed once and never written after
+var programDigest = sync.OnceValue(func() string {
+	return mustDigest(func() (string, error) { return digestBinary(os.Executable) })
+})
+
+// mustDigest returns the digest, failing loudly when the running binary cannot be read. A process that cannot name its own
+// build must not start, because it could not honour the validators it issues.
+func mustDigest(digest func() (string, error)) string {
+	value, err := digest()
+	if err != nil {
+		panic(fmt.Sprintf("ayokoding-www: cannot digest the running binary: %v", err))
+	}
+	return value
+}
+
+// digestBinary returns the SHA-256 of the file that locate names. It streams the file, so the binary is never held whole.
+func digestBinary(locate func() (string, error)) (string, error) {
+	name, err := locate()
+	if err != nil {
+		return "", fmt.Errorf("locate running binary: %w", err)
+	}
+	file, err := os.Open(name) //nolint:gosec // name is this process's own executable path from os.Executable, never request input
+	if err != nil {
+		return "", fmt.Errorf("open running binary: %w", err)
+	}
+	digest, err := digestOf(file)
+	return digest, errors.Join(err, file.Close())
+}
+
+// digestOf returns the hex SHA-256 of everything the reader yields.
+func digestOf(reader io.Reader) (string, error) {
+	hash := sha256.New()
+	if _, err := io.Copy(hash, reader); err != nil {
+		return "", fmt.Errorf("read stream: %w", err)
+	}
+	return hex.EncodeToString(hash.Sum(nil)), nil
+}
+
+// generationOf names one server's validators. The program digest, the source digest, and the site origin decide every
+// rendered byte, so two servers with the same three issue the same validator for the same route, and a change to any one
+// of them issues a new validator.
+func generationOf(program, source, siteURL string) string {
+	sum := sha256.Sum256([]byte(fmt.Sprintf("%q|%q|%q", program, source, siteURL)))
+	return hex.EncodeToString(sum[:8])
 }
 
 // policy returns the Cache-Control value of a response of the given class. Fixture mode keeps no-store on every

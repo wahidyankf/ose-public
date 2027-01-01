@@ -91,6 +91,11 @@ is a dated waiver here. Release dates are the upload or tag dates of the officia
   base commit, now pinned exactly and not bumped. It was 11 days old on 2026-12-26, under the 14-day rule, which it
   meets on 2026-12-29. Revisit: 2027-03-26.
 
+- **HIPPO v0.15.0** (released 2027-01-01). Finding: none; OSV lists no advisory. Reason: the first-party execution
+  guard pinned in `hippo.lock`; this release keeps a guarded command and everything it starts inside one process group
+  that it can stop. Owner decision, 2027-01-01: repin it the day it is released, ahead of both age rules. Revisit:
+  2027-03-26.
+
 ### Resolver Overrides for CVE Fixes
 
 Each override forces a version past a pin that semgrep 1.189.0 declares, so the lock carries the fixed version. Each one
